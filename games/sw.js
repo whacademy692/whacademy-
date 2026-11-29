@@ -11,7 +11,7 @@
 // v174: a failed network fetch + empty cache used to answer undefined -> Chrome "This site can't be reached ERR_FAILED"
 // (pages then opened a few seconds later on the next try). Now: one quick retry, then cache, then a friendly self-retrying page.
 // v175: Class 11 Physics Unit 3 (Translatory Motion) game content + notes page added.
-const CACHE_VERSION = 'wha-v176';
+const CACHE_VERSION = 'wha-v177';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -43,7 +43,7 @@ const STATIC_ASSETS = [
   'animations.html', 'anim-player.html', 'upgrade.html', 'fee.html',
   'assets/css/pages/upgrade.css', 'assets/js/upgrade.js',
   'assets/css/pages/requests.css', 'assets/js/requests.js',
-  'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',
+  'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',
   'assets/js/anim-expr.js', 'assets/js/anim-engine.js', 'assets/js/anim-shapes.js', 'assets/js/anim-ui.js',
   'assets/js/anim-controls.js', 'assets/js/anim-scenes.js', 'assets/css/pages/anim-scenes.css',
   'assets/css/pages/boss-battle.css', 'assets/js/boss-battle.js', 'assets/js/badges.js',

@@ -47,12 +47,23 @@
    * `\$` is treated as a literal dollar sign. An unclosed `$` renders the
    * remainder as text so nothing is lost.
    */
+  // Prose around the maths: bare quantities (v_x, N_A, x^2) and undelimited TeX are typeset too (anim-text.js).
+  function textHtml(t) {
+    const W = global.WHAText;
+    if (!W) return escapeHtml(t).replace(/\n/g, '<br>');
+    return W.split(t).map(function (p) {
+      return p.t === 'math' ? renderExpr(p.tex) : escapeHtml(p.v).replace(/\n/g, '<br>');
+    }).join('');
+  }
+
   function toHtml(str) {
     const src = String(str == null ? '' : str);
     // No $ delimiters at all: if the text carries a math signal (^ _ \), render
     // the WHOLE thing as math (so "x^2+1" works without dollars); otherwise it's
     // plain prose — escape it. This keeps word-answers like "None of these" text.
     if (src.indexOf('$') === -1) {
+      // A sentence with maths in it (words + v_x / x^2 / \\frac) is prose: only the maths parts are typeset.
+      if (global.WHAText && /[A-Za-z]{3,}\s+\S/.test(src.replace(/\\[A-Za-z]+|\b(?:sin|cos|tan|cot|sec|csc|log|ln|exp|lim|min|max|det|mod)\b/g, ''))) return textHtml(src);
       if (/[\^_\\]/.test(src)) return renderExpr(src);
       return escapeHtml(src).replace(/\n/g, '<br>');
     }
@@ -64,7 +75,7 @@
       const ch = src[i];
       if (ch === '\\' && src[i + 1] === '$') { buf += '$'; i += 2; continue; } // literal $
       if (ch === '$') {
-        if (!inMath) { out += escapeHtml(buf).replace(/\n/g, '<br>'); buf = ''; inMath = true; }
+        if (!inMath) { out += textHtml(buf); buf = ''; inMath = true; }
         else { out += renderExpr(buf); buf = ''; inMath = false; }
         i++; continue;
       }
@@ -72,7 +83,7 @@
     }
     // Flush the tail. If we were still "in math" (unclosed $), treat as text.
     if (inMath) out += escapeHtml('$' + buf).replace(/\n/g, '<br>');
-    else out += escapeHtml(buf).replace(/\n/g, '<br>');
+    else out += textHtml(buf);
     return out;
   }
 

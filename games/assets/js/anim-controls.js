@@ -382,9 +382,10 @@
         row.href = 'anim-player.html?a=' + encodeURIComponent(a.id);
         if (a.id === curId) row.classList.add('is-cur');
         var full = a.question ? a.question : (a.title || a.label || a.id);
-        row.title = full;
+        row.title = window.WHAText ? window.WHAText.plain(full) : full;
         el('span', 'anim-sheet__chip', row, a.label || a.group || '•');
-        el('span', 'anim-sheet__ttl', row, full);
+        var ttl = el('span', 'anim-sheet__ttl', row);
+        if (window.WHAText) window.WHAText.set(ttl, full); else ttl.textContent = full;
         var done = false;
         try { var s = store && store.get ? store.get('anim:' + a.id) : null; done = !!(s && s.completed); } catch (e) { done = false; }
         if (done) row.appendChild(svgIcon(ICONS.check, 'anim-ico anim-sheet__tick'));

@@ -68,13 +68,17 @@
   }
 
   /** Question card above the animation + Back → the same tab of the hub + Previous / Next question. */
+  /** put text into el with maths (v_x, N_A, x^2, \\( \\)) rendered */
+  function T(e, text) { if (window.WHAText) window.WHAText.set(e, text); else e.textContent = text; return e; }
+  function P(text) { return window.WHAText ? window.WHAText.plain(text) : String(text); }
+
   function showQuestion(found) {
     var a = found.anim, sec = sectionOf(found);
     if (backEl && sec) backEl.setAttribute('href', 'animations.html#' + found.chapter.n + '-' + encodeURIComponent(sec.key));
     if (!qBox) return;
     if (!(a.question && a.label)) { qBox.hidden = true; return; }
-    qLabel.textContent = a.label;
-    qText.textContent = a.question;
+    T(qLabel, a.label);
+    T(qText, a.question);
     qNav.textContent = '';
     var list = (found.chapter.animations || []).filter(function (x) { return (x.section || '') === (a.section || ''); });
     var i = list.indexOf(a);
@@ -128,8 +132,8 @@
     if (!found) { message('This animation is not available for you', 'It may belong to another class or subject.'); return; }
 
     var a = found.anim, isQ = !!(a.question && a.label);
-    document.title = (isQ ? a.label : a.title) + ' — W.H. Academy';
-    titleEl.textContent = isQ ? a.label : a.title;
+    document.title = P(isQ ? a.label : a.title) + ' — W.H. Academy';
+    T(titleEl, isQ ? a.label : a.title);
     metaEl.textContent = 'Class ' + found.classLevel + ' · ' + found.subjectName + ' · Chapter ' + found.chapter.n + ' · ' + sectionName(found);
     showQuestion(found);
 

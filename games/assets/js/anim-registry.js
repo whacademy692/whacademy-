@@ -17506,7 +17506,7 @@ window.WHA_ANIMS = {
                 "id": "g11-math-c9-rev-q1iii",
                 "title": "Review Exercise 9 · Q1(iii)",
                 "topic": "Review Exercise 9",
-                "summary": "For 2sin θ+1/2cosec θ at θ=45^°, the value is",
+                "summary": "For 2sin θ+1/2cosec θ at θ=45°, the value is",
                 "file": "anim-data/federal/11/math/ch9/rev-q1iii.json",
                 "minutes": 4,
                 "level": "Starter",
@@ -17514,13 +17514,13 @@ window.WHA_ANIMS = {
                 "section": "rev",
                 "group": "Review Exercise 9",
                 "label": "Review · Q1(iii)",
-                "question": "For 2sin θ+1/2cosec θ at θ=45^°, the value is"
+                "question": "For 2sin θ+1/2cosec θ at θ=45°, the value is"
               },
               {
                 "id": "g11-math-c9-rev-q1iv",
                 "title": "Review Exercise 9 · Q1(iv)",
                 "topic": "Review Exercise 9",
-                "summary": "If sin (270^°+θ)=x and the terminal side of θ is in quadrant IV, then x= ?",
+                "summary": "If sin (270°+θ)=x and the terminal side of θ is in quadrant IV, then x= ?",
                 "file": "anim-data/federal/11/math/ch9/rev-q1iv.json",
                 "minutes": 4,
                 "level": "Core",
@@ -17528,7 +17528,7 @@ window.WHA_ANIMS = {
                 "section": "rev",
                 "group": "Review Exercise 9",
                 "label": "Review · Q1(iv)",
-                "question": "If sin (270^°+θ)=x and the terminal side of θ is in quadrant IV, then x= ?"
+                "question": "If sin (270°+θ)=x and the terminal side of θ is in quadrant IV, then x= ?"
               },
               {
                 "id": "g11-math-c9-rev-q1v",
@@ -17744,7 +17744,7 @@ window.WHA_ANIMS = {
                 "id": "g11-math-c9-rev-q3b",
                 "title": "Review Exercise 9 · Q3(b)",
                 "topic": "Review Exercise 9",
-                "summary": "Verify the identities: (sec ^4x-tan ^4x)/(sec ²x+tan ²x)=sec ²x-tan ²x",
+                "summary": "Verify the identities: (sec⁴x−tan⁴x)/(sec²x+tan²x)=sec²x−tan²x",
                 "file": "anim-data/federal/11/math/ch9/rev-q3b.json",
                 "minutes": 5,
                 "level": "Core",
@@ -17752,7 +17752,7 @@ window.WHA_ANIMS = {
                 "section": "rev",
                 "group": "Review Exercise 9",
                 "label": "Review · Q3(b)",
-                "question": "Verify the identities: (sec ^4x-tan ^4x)/(sec ²x+tan ²x)=sec ²x-tan ²x"
+                "question": "Verify the identities: (sec⁴x−tan⁴x)/(sec²x+tan²x)=sec²x−tan²x"
               },
               {
                 "id": "g11-math-c9-rev-q3c",

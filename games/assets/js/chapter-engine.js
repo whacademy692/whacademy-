@@ -289,14 +289,20 @@
   ];
 
   function renderMathIn(rootEl) {
-    if (!rootEl || typeof window.renderMathInElement !== 'function') return;
-    try {
-      window.renderMathInElement(rootEl, {
-        delimiters: KATEX_DELIMITERS,
-        throwOnError: false
-      });
-    } catch (e) {
-      console.warn('[chapter-engine] KaTeX render failed:', e);
+    if (!rootEl) return;
+    if (typeof window.renderMathInElement === 'function') {
+      try {
+        window.renderMathInElement(rootEl, {
+          delimiters: KATEX_DELIMITERS,
+          throwOnError: false
+        });
+      } catch (e) {
+        console.warn('[chapter-engine] KaTeX render failed:', e);
+      }
+    }
+    // Bare quantities (v_i, N_A, x^2) and undelimited TeX (-\frac{4}{5}) are maths too — see anim-text.js.
+    if (window.WHAText) {
+      try { window.WHAText.typesetIn(rootEl); window.WHAText.watch(rootEl); } catch (e2) { /* never break a card over typesetting */ }
     }
   }
 
@@ -868,7 +874,7 @@
         answerStrip.innerHTML = '';
         poolStrip.innerHTML = '';
         chosen.forEach(function (word, index) {
-          var chip = el('button', { class: 'word-chip word-chip--chosen', type: 'button', text: word, 'aria-label': 'Remove ' + word });
+          var chip = el('button', { class: 'word-chip word-chip--chosen', type: 'button', text: word, 'data-label': word, 'aria-label': 'Remove ' + word });
           chip.addEventListener('click', function () {
             chosen.splice(index, 1);
             repaint();
@@ -881,7 +887,7 @@
         pool.forEach(function (word, index) {
           if (chosen.indexOf(word) !== -1 && chosen.filter(function (w) { return w === word; }).length >
               pool.slice(0, index).filter(function (w) { return w === word; }).length) { /* allow duplicates */ }
-          var chip = el('button', { class: 'word-chip', type: 'button', text: word });
+          var chip = el('button', { class: 'word-chip', type: 'button', text: word, 'data-label': word });
           chip.addEventListener('click', function () {
             chosen.push(word);
             repaint();
@@ -893,7 +899,7 @@
         var used = {};
         chosen.forEach(function (w) { used[w] = (used[w] || 0) + 1; });
         Utils.qsa('.word-chip', poolStrip).forEach(function (chip) {
-          var word = chip.textContent;
+          var word = chip.getAttribute('data-label') || chip.textContent;
           var available = pool.filter(function (w) { return w === word; }).length - (used[word] || 0);
           if (available <= 0) chip.disabled = true;
         });
@@ -941,7 +947,7 @@
     var submit = el('button', { class: 'btn btn--primary btn--full', type: 'button', text: 'Check groups', disabled: true });
 
     function makeChip(item, inBucket) {
-      var chip = el('span', { class: 'word-chip drag-chip' + (inBucket ? ' word-chip--chosen' : ''), text: item.label });
+      var chip = el('span', { class: 'word-chip drag-chip' + (inBucket ? ' word-chip--chosen' : ''), text: item.label, 'data-label': item.label });
       drag.makeDraggable(chip, { getData: function () { return item.label; } });
       return chip;
     }
@@ -989,7 +995,7 @@
       Utils.qsa('.bucket', buckets).forEach(function (box, boxIndex) {
         var categoryId = payload.categories[boxIndex].id;
         Utils.qsa('.drag-chip', box).forEach(function (chip) {
-          var item = payload.items.filter(function (i) { return i.label === chip.textContent; })[0];
+          var item = payload.items.filter(function (i) { return i.label === (chip.getAttribute('data-label') || chip.textContent); })[0];
           chip.setAttribute('data-locked', 'true');
           if (item) chip.classList.add(item.categoryId === categoryId ? 'word-chip--right' : 'word-chip--wrong');
         });

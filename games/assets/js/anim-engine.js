@@ -759,30 +759,44 @@
     } else span.textContent = tex.replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '');
     return span;
   };
-  /** Safe rich text: {{expr}} values, \( tex \), **bold**, [[role|coloured word]]. Never uses innerHTML. */
+  /** Safe rich text: {{expr}} values, \( tex \), **bold**, [[role|coloured word]], and bare quantities like v_x, N_A, x^2, 22^25
+   *  (the last are turned into maths automatically — see anim-text.js). Never uses innerHTML. */
   Engine.prototype.renderRich = function (el, tpl, env) {
     var s = X.hasTemplate(tpl) ? X.runTemplate(tpl, env) : String(tpl);
     var coloured = s.indexOf('\\role{') >= 0 || s.indexOf('[[') >= 0;
     var key = coloured ? s + '|' + this.colorSig : s;
     if (el.__rk === key) return;
     el.__rk = key;
-    if (!/\\\(|\\\[|\[\[|\*\*/.test(s)) { el.textContent = s; return; }
+    var T = root.WHAText, implicit = !!(T && (s.indexOf('_') >= 0 || s.indexOf('^') >= 0 || s.indexOf('\\') >= 0));
+    if (!/\\\(|\\\[|\[\[|\*\*/.test(s) && !(implicit && T.has(s))) { el.textContent = s; return; }
     var frag = document.createDocumentFragment();
+    this._richInto(frag, s, true);
+    el.textContent = ''; el.appendChild(frag);
+  };
+  /** Append s to `parent`; bold segments are rendered recursively (so maths inside **bold** works too). */
+  Engine.prototype._richInto = function (parent, s, allowBold) {
+    var T = root.WHAText, self = this;
+    function addText(t) {
+      if (!t) return;
+      if (!T) { parent.appendChild(document.createTextNode(t)); return; }
+      T.split(t).forEach(function (p) {
+        parent.appendChild(p.t === 'text' ? document.createTextNode(p.v) : self.mathNode(p.tex, false));
+      });
+    }
     var re = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]|\[\[([A-Za-z0-9_-]+)\|([^\]]+?)\]\]|\*\*([^*]+?)\*\*/g;
     var last = 0, m;
     while ((m = re.exec(s))) {
-      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
-      if (m[1] !== undefined) frag.appendChild(this.mathNode(m[1], false));
-      else if (m[2] !== undefined) frag.appendChild(this.mathNode(m[2], true));
+      if (m.index > last) addText(s.slice(last, m.index));
+      if (m[1] !== undefined) parent.appendChild(this.mathNode(m[1], false));
+      else if (m[2] !== undefined) parent.appendChild(this.mathNode(m[2], true));
       else if (m[3] !== undefined) {
         var sp = html('span', 'anim-role'); sp.setAttribute('data-role', m[3]);
         sp.style.color = this.roles[m[3]] ? 'var(--anim-c-' + m[3] + ')' : '';
-        sp.textContent = m[4]; frag.appendChild(sp);
-      } else { var st = html('strong'); st.textContent = m[5]; frag.appendChild(st); }
+        sp.textContent = m[4]; parent.appendChild(sp);
+      } else { var st = html('strong'); this._richInto(st, m[5], false); parent.appendChild(st); }
       last = re.lastIndex;
     }
-    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
-    el.textContent = ''; el.appendChild(frag);
+    if (last < s.length) addText(s.slice(last));
   };
   Engine.prototype.text = function (tpl) { return X.hasTemplate(tpl) ? X.runTemplate(tpl, this.env || this.buildEnv(this.values)) : String(tpl); };
 

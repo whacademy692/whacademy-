@@ -34,6 +34,9 @@
     return e;
   }
   function attr(e, k, v) { e.setAttribute(k, v); return e; }
+  /** put label text into el with maths (v_x, N_A, x^2, \\( \\)) rendered; plain text stays textContent */
+  function T(e, text) { if (root.WHAText) root.WHAText.set(e, text); else e.textContent = text; return e; }
+  function P(text) { return root.WHAText ? root.WHAText.plain(text) : String(text); }
 
   var ICONS = {
     play: [['path', { d: 'M8 5.5v13l11-6.5z', fill: 'currentColor', stroke: 'none' }]],
@@ -202,7 +205,7 @@
       dotsEl = h('div', 'anim-dots', narr); attr(dotsEl, 'role', 'group'); attr(dotsEl, 'aria-label', 'Lesson steps');
       eng.steps.forEach(function (st, i) {
         var d = h('button', 'anim-sdot', dotsEl); d.type = 'button';
-        attr(d, 'aria-label', 'Step ' + (i + 1) + (st.title ? ': ' + eng.text(st.title).replace(/\\\(|\\\)|\*\*/g, '') : ''));
+        attr(d, 'aria-label', 'Step ' + (i + 1) + (st.title ? ': ' + P(eng.text(st.title)) : ''));
         d.addEventListener('click', function () { eng.pause(); eng.goto(i, true); });
         dots.push(d);
       });
@@ -217,7 +220,7 @@
       var b = h('button', 'anim-lchip', legend); b.type = 'button';
       attr(b, 'aria-pressed', 'false'); b.setAttribute('data-role', k);
       var sw2 = h('span', 'anim-lchip__sw', b); sw2.style.background = 'var(--anim-c-' + k + ')';
-      h('span', 'anim-lchip__t', b, r.label);
+      T(h('span', 'anim-lchip__t', b), r.label);
       b.addEventListener('click', function () { eng.setFocus(eng.focusRole === k ? null : k); });
       legendBtns[k] = b;
     });
@@ -237,7 +240,7 @@
     (spec.readouts || []).forEach(function (rd) {
       var chip = h('div', 'anim-ro', readoutEl);
       if (rd.role) chip.style.setProperty('--ro', 'var(--anim-c-' + rd.role + ')');
-      h('span', 'anim-ro__k', chip, rd.label || '');
+      T(h('span', 'anim-ro__k', chip), rd.label || '');
       var v = h('span', 'anim-ro__v', chip);
       var when = rd.when ? X.compile(rd.when) : null;
       readouts.push({ chip: chip, v: v, tpl: String(rd.value !== undefined ? rd.value : ''), when: when && !when.error ? when.fn : null });
@@ -354,7 +357,7 @@
       var lab = h('label', 'anim-prm__label', top);
       attr(lab, 'for', id);
       if (d.role && eng.roles[d.role]) { var dot = h('span', 'anim-dotrole', lab); dot.style.background = 'var(--anim-c-' + d.role + ')'; }
-      h('span', null, lab, d.label);
+      T(h('span', null, lab), d.label);
       var rec = { d: d, row: row };
       rows[d.id] = rec;
 
@@ -367,7 +370,7 @@
         var seg = h('div', 'anim-seg', row); attr(seg, 'role', 'radiogroup'); attr(seg, 'aria-labelledby', id);
         lab.removeAttribute('for'); lab.id = id; rec.opts = [];
         (d.options || []).forEach(function (o) {
-          var b = h('button', 'anim-seg__b', seg, o.label !== undefined ? o.label : String(o.value)); b.type = 'button';
+          var b = T(h('button', 'anim-seg__b', seg), o.label !== undefined ? String(o.label) : String(o.value)); b.type = 'button';
           attr(b, 'role', 'radio');
           b.addEventListener('click', function () { eng.pause(); eng.setParam(d.id, o.value, 'user'); });
           rec.opts.push({ v: Number(o.value), b: b });
@@ -375,14 +378,14 @@
       } else {
         var vbox = h('span', 'anim-prm__val', top);
         var num = h('input', 'anim-num', vbox); num.type = 'number'; num.inputMode = 'decimal';
-        num.min = d.min; num.max = d.max; num.step = d.step; attr(num, 'aria-label', d.label + ' value');
+        num.min = d.min; num.max = d.max; num.step = d.step; attr(num, 'aria-label', P(d.label) + ' value');
         if (d.unit) h('span', 'anim-prm__unit', vbox, d.unit);
         var line = h('div', 'anim-prm__line', row);
-        if (d.type === 'clock') rec.cb = iconBtn('anim-step anim-step--play', line, 'play', 'Play ' + d.label, function () { eng.toggleClock(d.id); });
-        var minus = iconBtn('anim-step', line, 'minus', 'Decrease ' + d.label, function () { eng.pause(); eng.setParam(d.id, eng.values[d.id] - d.step, 'user'); });
+        if (d.type === 'clock') rec.cb = iconBtn('anim-step anim-step--play', line, 'play', 'Play ' + P(d.label), function () { eng.toggleClock(d.id); });
+        var minus = iconBtn('anim-step', line, 'minus', 'Decrease ' + P(d.label), function () { eng.pause(); eng.setParam(d.id, eng.values[d.id] - d.step, 'user'); });
         var rg = h('input', 'anim-range', line); rg.type = 'range'; rg.id = id;
         rg.min = d.min; rg.max = d.max; rg.step = d.step;
-        var plus = iconBtn('anim-step', line, 'plus', 'Increase ' + d.label, function () { eng.pause(); eng.setParam(d.id, eng.values[d.id] + d.step, 'user'); });
+        var plus = iconBtn('anim-step', line, 'plus', 'Increase ' + P(d.label), function () { eng.pause(); eng.setParam(d.id, eng.values[d.id] + d.step, 'user'); });
         if (d.role && eng.roles[d.role]) rg.style.setProperty('--rg', 'var(--anim-c-' + d.role + ')');
         rg.addEventListener('input', function () {
           eng.pause();
@@ -408,7 +411,7 @@
         r.row.classList.toggle('is-off', !en);
         if (r.cb) {
           var run = eng.clockRunning(id);
-          if (r.cb._run !== run) { r.cb._run = run; r.cb.replaceChild(icon(run ? 'pause' : 'play'), r.cb.firstChild); attr(r.cb, 'aria-label', (run ? 'Pause ' : 'Play ') + d.label); r.cb.title = r.cb.getAttribute('aria-label'); r.cb.classList.toggle('is-on', run); }
+          if (r.cb._run !== run) { r.cb._run = run; r.cb.replaceChild(icon(run ? 'pause' : 'play'), r.cb.firstChild); attr(r.cb, 'aria-label', (run ? 'Pause ' : 'Play ') + P(d.label)); r.cb.title = r.cb.getAttribute('aria-label'); r.cb.classList.toggle('is-on', run); }
         }
         if (r.sw) { attr(r.sw, 'aria-checked', v ? 'true' : 'false'); r.sw.classList.toggle('is-on', !!v); r.sw.disabled = !en; }
         if (r.opts) r.opts.forEach(function (o) { var on = o.v === Number(v); o.b.classList.toggle('is-on', on); attr(o.b, 'aria-checked', on ? 'true' : 'false'); o.b.disabled = !en; });
@@ -439,13 +442,13 @@
           var r = eng.roles[k], row = h('div', 'anim-cr', p), id = uid();
           var head = h('div', 'anim-cr__head', row);
           var well = h('input', 'anim-well', head); well.type = 'color'; well.id = id; well.value = eng.roleHex(k);
-          attr(well, 'aria-label', 'Colour for ' + r.label);
-          var lab = h('label', 'anim-cr__l', head); attr(lab, 'for', id); lab.textContent = r.label;
+          attr(well, 'aria-label', 'Colour for ' + P(r.label));
+          var lab = h('label', 'anim-cr__l', head); attr(lab, 'for', id); T(lab, r.label);
           if (r.text) h('span', 'anim-cr__t', head, eng.text(r.text).replace(/\*\*/g, ''));
           well.addEventListener('input', function () { eng.setRoleColor(k, well.value); });
           var sws = h('div', 'anim-sws', row);
           A.SWATCHES.forEach(function (hex) {
-            var s = h('button', 'anim-sw', sws); s.type = 'button'; s.style.background = hex; attr(s, 'aria-label', r.label + ' ' + hex);
+            var s = h('button', 'anim-sw', sws); s.type = 'button'; s.style.background = hex; attr(s, 'aria-label', P(r.label) + ' ' + hex);
             s.addEventListener('click', function () { eng.setRoleColor(k, hex); });
           });
           roleRows[k] = well;
@@ -496,7 +499,7 @@
     function buildFormulas(p) {
       (spec.formulas || []).forEach(function (f) {
         var card = h('article', 'anim-fcard', p);
-        if (f.title) h('h3', 'anim-fcard__t', card, f.title);
+        if (f.title) T(h('h3', 'anim-fcard__t', card), f.title);
         if (f.tex) rich(h('div', 'anim-fcard__g', card), '\\[' + f.tex + '\\]');
         if (f.filled) {
           h('p', 'anim-sub', card, 'With your numbers');
@@ -514,7 +517,7 @@
         var card = h('article', 'anim-ch', p); card.setAttribute('data-ch', ch.id);
         var head = h('div', 'anim-ch__head', card);
         var tick = h('span', 'anim-ch__tick', head); tick.appendChild(icon('check'));
-        h('h3', 'anim-ch__t', head, ch.title);
+        T(h('h3', 'anim-ch__t', head), ch.title);
         if (ch.required) h('span', 'anim-ch__req', head, 'needed to continue');
         var prompt = rich(h('div', 'anim-ch__p', card), ch.prompt);
         var body = h('div', 'anim-ch__body', card);
@@ -632,7 +635,7 @@
       }
       (spec.notes || []).forEach(function (n) {
         var c = h('article', 'anim-note', p);
-        if (n.title) h('h3', 'anim-note__t', c, n.title);
+        if (n.title) T(h('h3', 'anim-note__t', c), n.title);
         rich(h('div', 'anim-note__b', c), n.text || '');
       });
     }

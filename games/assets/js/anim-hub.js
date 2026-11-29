@@ -80,6 +80,14 @@
     return a ? '--subject-accent: var(--subject-' + a + '-primary); --subject-accent-tint: var(--subject-' + a + '-secondary);' : '';
   }
 
+  /** element whose text may carry maths (v_x, N_A, x^2, \\( \\)) — rendered by anim-text.js */
+  function mt(tag, cls, text) {
+    var e = Utils.createEl(tag, { class: cls });
+    if (window.WHAText) window.WHAText.set(e, text); else e.textContent = text;
+    return e;
+  }
+  function pl(text) { return window.WHAText ? window.WHAText.plain(text) : String(text); }
+
   function playerHref(a) { return 'anim-player.html?a=' + encodeURIComponent(a.id); }
 
   /* ------------------------------------------------------------------ plain card (chapters without sections) */
@@ -89,10 +97,10 @@
     if (a.minutes) meta.push(a.minutes + ' min');
     if (a.level) meta.push(a.level);
     var body = [
-      Utils.createEl('p', { class: 'card--nav__title', text: a.title }),
+      mt('p', 'card--nav__title', a.title),
       Utils.createEl('p', { class: 'card--nav__meta', text: meta.join(' · ') })
     ];
-    if (a.summary) body.push(Utils.createEl('p', { class: 'anim-hubcard__desc', text: a.summary }));
+    if (a.summary) body.push(mt('p', 'anim-hubcard__desc', a.summary));
     var kids = [
       Utils.createEl('div', { class: 'card--nav__icon' }, [
         Utils.createEl('span', { 'aria-hidden': 'true', text: a.icon || ICON[row.subjectKey] || '🎬' })
@@ -115,17 +123,17 @@
     if (st) meta.push(Utils.createEl('span', { class: 'anim-qrow__st' + (st === 'done' ? ' is-done' : ''), text: st === 'done' ? '✓ Done' : 'In progress' }));
     var textKids = [];
     if (theory) {
-      textKids.push(Utils.createEl('span', { class: 'anim-qrow__title', text: a.title }));
-      if (a.summary) textKids.push(Utils.createEl('span', { class: 'anim-qrow__text', text: a.summary }));
+      textKids.push(mt('span', 'anim-qrow__title', a.title));
+      if (a.summary) textKids.push(mt('span', 'anim-qrow__text', a.summary));
     } else {
-      textKids.push(Utils.createEl('span', { class: 'anim-qrow__text', text: a.question || a.summary || a.title }));
+      textKids.push(mt('span', 'anim-qrow__text', a.question || a.summary || a.title));
     }
     return Utils.createEl('a', {
       class: 'anim-qrow' + (st === 'done' ? ' is-done' : ''),
       href: playerHref(a),
-      title: theory ? a.title : (a.label || a.title)
+      title: pl(theory ? a.title : (a.label || a.title))
     }, [
-      Utils.createEl('span', { class: 'anim-qrow__chip', text: a.label || a.title }),
+      mt('span', 'anim-qrow__chip', a.label || a.title),
       Utils.createEl('span', { class: 'anim-qrow__body' }, textKids),
       Utils.createEl('span', { class: 'anim-qrow__meta' }, meta)
     ]);
