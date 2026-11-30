@@ -1417,9 +1417,9 @@ window.WHA_CONTENT = {
             "n": 4,
             "unit": 4,
             "title": "Rotational and Circular Motion",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-11/physics/rotational-and-circular-motion.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=11/phys/rotational_and_circular_motion"
           },
           {
             "n": 5,
