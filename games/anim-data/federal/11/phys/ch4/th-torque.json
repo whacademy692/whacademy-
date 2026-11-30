@@ -1,0 +1,536 @@
+{
+ "id": "g11-phys-c4-th-torque",
+ "title": "Torque: τ = r F sin φ",
+ "summary": "Only the part of the force perpendicular to the lever arm turns the body: τ = r F sin φ.",
+ "alt": "What is torque and how does it depend on the angle of the force?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "mom": {
+   "label": "Momentum",
+   "color": "#0891b2",
+   "text": "Momentum and angular momentum.",
+   "legend": true
+  },
+  "hx": {
+   "label": "Horizontal part",
+   "color": "#0891b2",
+   "text": "The horizontal (x) component.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "F",
+   "label": "Force F (N)",
+   "type": "number",
+   "min": 2,
+   "max": 20,
+   "step": 1,
+   "default": 10,
+   "unit": "N",
+   "role": "acc"
+  },
+  {
+   "id": "d",
+   "label": "Distance r from pivot (m)",
+   "type": "number",
+   "min": 0.1,
+   "max": 0.6,
+   "step": 0.05,
+   "default": 0.4,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "ph",
+   "label": "Angle φ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 90,
+   "step": 5,
+   "default": 90,
+   "unit": "°",
+   "role": "ang"
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "tau": "d*F*sin(ph)",
+  "Fp": "F*sin(ph)",
+  "Fq": "F*cos(ph)",
+  "Lf": "0.12*F+0.4",
+  "px": "2.4+10*d"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s180",
+   "from": [
+    2.4,
+    9.6
+   ],
+   "to": [
+    8.4,
+    9.6
+   ],
+   "role": "wall",
+   "strokeWidth": 6
+  },
+  {
+   "type": "circle",
+   "id": "c181",
+   "c": [
+    2.4,
+    9.6
+   ],
+   "r": 0.25,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t182",
+   "at": [
+    2.1999999999999997,
+    8.799999999999999
+   ],
+   "text": "pivot",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c183",
+   "c": [
+    "px",
+    9.6
+   ],
+   "r": 0.15,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s184",
+   "from": [
+    2.4,
+    8.7
+   ],
+   "to": [
+    "px",
+    8.7
+   ],
+   "role": "dis",
+   "strokeWidth": 3,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t185",
+   "at": [
+    "2.4+5*d",
+    8.15
+   ],
+   "text": "r = {{d|2}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v186",
+   "from": [
+    "px",
+    9.6
+   ],
+   "to": [
+    "px+Lf*cos(ph)",
+    "9.6+Lf*sin(ph)"
+   ],
+   "role": "acc",
+   "strokeWidth": 5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t187",
+   "at": [
+    "px+Lf*cos(ph)+0.5",
+    "9.6+Lf*sin(ph)+0.4"
+   ],
+   "text": "F",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "segment",
+   "id": "s188",
+   "from": [
+    "px",
+    9.6
+   ],
+   "to": [
+    "px",
+    "9.6+Lf*sin(ph)"
+   ],
+   "role": "vel",
+   "strokeWidth": 3.5,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "segment",
+   "id": "s189",
+   "from": [
+    "px",
+    "9.6+Lf*sin(ph)"
+   ],
+   "to": [
+    "px+Lf*cos(ph)",
+    "9.6+Lf*sin(ph)"
+   ],
+   "role": "hx",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ],
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t190",
+   "at": [
+    "px-1.0",
+    "9.6+0.5*Lf*sin(ph)"
+   ],
+   "text": "F sin φ",
+   "role": "vel",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2 && ph>20"
+  },
+  {
+   "type": "arc",
+   "id": "a191",
+   "c": [
+    "px",
+    9.6
+   ],
+   "r": 0.9,
+   "from": 0,
+   "to": "ph",
+   "role": "ang",
+   "strokeWidth": 2.5,
+   "visible": "lv>=1 && ph>3"
+  },
+  {
+   "type": "arc",
+   "id": "a192",
+   "c": [
+    2.4,
+    9.6
+   ],
+   "r": 1.1,
+   "from": 20,
+   "to": "20+tau*9",
+   "role": "mom",
+   "strokeWidth": 4,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t193",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "only F sin φ turns the bar",
+   "role": "vel",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t194",
+   "at": [
+    6.45,
+    4.2
+   ],
+   "text": "τ = r F sin φ = {{tau|2}} N m",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t195",
+   "at": [
+    6.45,
+    3.2
+   ],
+   "text": "φ = 90° gives the largest τ\\;  φ = 0° gives zero",
+   "role": "tim",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Push a bar about a pivot",
+   "text": "A bar can turn about a pivot. A force \\( F \\) acts at distance \\( r \\) from the pivot, at angle \\( \\varphi \\) to the bar.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "F": 10,
+      "d": 0.4,
+      "ph": 60
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Split the force",
+   "text": "Only the component **perpendicular** to the bar, \\( F\\sin\\varphi \\), turns it. The part along the bar, \\( F\\cos\\varphi \\), only pulls on the pivot.",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "F": 10,
+      "d": 0.4,
+      "ph": 60
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Torque",
+   "text": "\\( \\tau = rF\\sin\\varphi = {{tau|2}} \\) N m (here \\( r = 0.4 \\) m, \\( F = 10 \\) N, \\( \\varphi = 60^\\circ \\)). The turning effect grows with \\( r \\) and with \\( F \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "F": 10,
+      "d": 0.4,
+      "ph": 60
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Best angle",
+   "text": "Turn the force to \\( 90^\\circ \\): \\( \\sin 90^\\circ = 1 \\), the torque is the largest possible, \\( rF \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "F": 10,
+      "d": 0.4,
+      "ph": 60
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "ph": 90
+     },
+     "at": 0,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "No turning",
+   "text": "Along the bar (\\( \\varphi = 0 \\)) the torque is zero.",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "F": 10,
+      "d": 0.4,
+      "ph": 90
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "ph": 0
+     },
+     "at": 0,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Try it",
+   "text": "Change \\( F \\), \\( r \\) and \\( \\varphi \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "F": 10,
+      "d": 0.4,
+      "ph": 90
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "τ",
+   "value": "{{tau|2}} N m",
+   "role": "mom"
+  },
+  {
+   "label": "F sin φ",
+   "value": "{{Fp|1}} N",
+   "role": "vel"
+  },
+  {
+   "label": "r",
+   "value": "{{d|2}} m",
+   "role": "dis"
+  },
+  {
+   "label": "φ",
+   "value": "{{ph|0}}°",
+   "role": "ang"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Torque",
+   "tex": "\\tau = rF\\sin\\varphi,\\qquad \\vec\\tau = \\vec r\\times\\vec F",
+   "text": "Unit: N m."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 20 N force acts perpendicular to a bar at 0.5 m from the pivot. Find τ (N m).",
+   "answer": 10.0,
+   "hint": "τ = rF sin 90°.",
+   "explain": "\\( 0.5\\times20 = 10 \\) N m.",
+   "tolerance": 0.05,
+   "unit": "N m"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 10 N force at 0.4 m makes 30° with the bar. Find τ (N m).",
+   "answer": 2.0,
+   "hint": "τ = rF sin φ.",
+   "explain": "\\( 0.4\\times10\\times0.5 = 2 \\) N m.",
+   "tolerance": 0.05,
+   "unit": "N m"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "A force acts along the line of the bar (φ = 0). The torque is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "Zero"
+    },
+    {
+     "id": "b",
+     "label": "Maximum"
+    },
+    {
+     "id": "c",
+     "label": "Half of the maximum"
+    }
+   ],
+   "answer": "a",
+   "hint": "sin 0 = 0.",
+   "explain": "It only pulls on the pivot."
+  }
+ ],
+ "takeaways": [
+  "**τ = rF sin φ**: only the perpendicular part of F turns the body."
+ ]
+}

@@ -1,0 +1,553 @@
+{
+ "id": "g11-phys-c4-th-artificial-gravity",
+ "title": "Artificial gravity: g = ω² r",
+ "summary": "A rotating ring pushes the astronaut with N = m ω² r\\; choosing ω and r gives any apparent g.",
+ "alt": "How can a rotating space station give astronauts weight?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#059669",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / zero",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or lost.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "Rs",
+   "label": "Station radius r (m)",
+   "type": "number",
+   "min": 50,
+   "max": 300,
+   "step": 10,
+   "default": 100,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "w",
+   "label": "Spin rate ω (rad/s)",
+   "type": "number",
+   "min": 0.05,
+   "max": 0.6,
+   "step": 0.01,
+   "default": 0.31,
+   "unit": "rad/s",
+   "role": "ang"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "ge": "w*w*Rs",
+  "gg": "ge/9.8",
+  "rpm": "w*60/(2*pi)",
+  "ang": "t*w*60",
+  "wr": "sqrt(9.8/Rs)",
+  "bh": "min(3.9*gg/3,3.9)+0.02"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c285",
+   "c": [
+    4.4,
+    10.4
+   ],
+   "r": 3.2,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 4
+  },
+  {
+   "type": "circle",
+   "id": "c286",
+   "c": [
+    4.4,
+    10.4
+   ],
+   "r": 2.85,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "circle",
+   "id": "c287",
+   "c": [
+    4.4,
+    10.4
+   ],
+   "r": 0.12,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s288",
+   "from": [
+    4.4,
+    10.4
+   ],
+   "to": [
+    "4.4+(3.2)*cos(ang+0)",
+    "10.4+(3.2)*sin(ang+0)"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s289",
+   "from": [
+    4.4,
+    10.4
+   ],
+   "to": [
+    "4.4+(3.2)*cos(ang+90)",
+    "10.4+(3.2)*sin(ang+90)"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s290",
+   "from": [
+    4.4,
+    10.4
+   ],
+   "to": [
+    "4.4+(3.2)*cos(ang+180)",
+    "10.4+(3.2)*sin(ang+180)"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s291",
+   "from": [
+    4.4,
+    10.4
+   ],
+   "to": [
+    "4.4+(3.2)*cos(ang+270)",
+    "10.4+(3.2)*sin(ang+270)"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "circle",
+   "id": "c292",
+   "c": [
+    "4.4+(2.85)*cos(ang)",
+    "10.4+(2.85)*sin(ang)"
+   ],
+   "r": 0.25,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v293",
+   "from": [
+    "4.4+(2.85)*cos(ang)",
+    "10.4+(2.85)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(2.85)*cos(ang)-1.5*cos(ang)",
+    "10.4+(2.85)*sin(ang)-1.5*sin(ang)"
+   ],
+   "role": "acc",
+   "strokeWidth": 4.5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t294",
+   "at": [
+    "4.4+(2.85)*cos(ang)+0.9*cos(ang)",
+    "10.4+(2.85)*sin(ang)+0.9*sin(ang)"
+   ],
+   "text": "N",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t295",
+   "at": [
+    4.4,
+    6.45
+   ],
+   "text": "rotating ring station",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=0"
+  },
+  {
+   "type": "rect",
+   "id": "r296",
+   "x": 9.4,
+   "y": 7.0,
+   "w": 1.0,
+   "h": 3.9,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "rect",
+   "id": "r297",
+   "x": 9.4,
+   "y": 7.0,
+   "w": 1.0,
+   "h": "bh",
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.5,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t298",
+   "at": [
+    9.9,
+    6.55
+   ],
+   "text": "g_eff",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t299",
+   "at": [
+    11.4,
+    8.3
+   ],
+   "text": "1 g",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=0"
+  },
+  {
+   "type": "segment",
+   "id": "s300",
+   "from": [
+    9.2,
+    8.3
+   ],
+   "to": [
+    10.6,
+    8.3
+   ],
+   "role": "ok",
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    3
+   ],
+   "visible": "lv>=0"
+  },
+  {
+   "type": "text",
+   "id": "t301",
+   "at": [
+    6.45,
+    5.3
+   ],
+   "text": "the floor pushes inward:  N = m ω² r",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t302",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "g_eff = ω² r = {{ge|2}} m/s²  ({{gg|2}} g)",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t303",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "for 1 g:  ω = √(g / r) = {{wr|3}} rad/s  ({{rpm|2}} rpm now)",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A rotating ring",
+   "text": "A ring-shaped station of radius \\( r \\) spins about its axis. The astronaut stands on the **inside** of the rim.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "Rs": 100,
+      "w": 0.31
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The floor supplies F_c",
+   "text": "To move on the circle she needs a centripetal force \\( m\\omega^2r \\). Only the floor can give it: \\( N = m\\omega^2r \\). She feels this push as her **weight**: \\( g_{eff} = \\omega^2r \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "Rs": 100,
+      "w": 0.31
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Design for 1 g",
+   "text": "Set \\( \\omega^2r = g \\): \\( \\omega = \\sqrt{g/r} = {{wr|3}} \\) rad s⁻¹ for \\( r = 100 \\) m, about 3 rotations per minute.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "Rs": 100,
+      "w": 0.31
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A smaller station",
+   "text": "Halve the radius and the same 1 g needs a faster spin (\\( \\omega\\propto1/\\sqrt r \\)): here \\( r = 50 \\) m needs \\( \\omega = 0.443 \\) rad s⁻¹.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "Rs": 100,
+      "w": 0.31
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "Rs": 50,
+      "w": 0.44
+     },
+     "at": 0,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change \\( r \\) and \\( \\omega \\) and watch \\( g_{eff} \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "Rs": 100,
+      "w": 0.31
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "ω",
+   "value": "{{w|2}} rad/s",
+   "role": "ang"
+  },
+  {
+   "label": "g_eff = ω² r",
+   "value": "{{ge|2}} m/s²",
+   "role": "ok"
+  },
+  {
+   "label": "In g",
+   "value": "{{gg|2}} g",
+   "role": "ok"
+  },
+  {
+   "label": "Spin",
+   "value": "{{rpm|2}} rpm",
+   "role": "tim"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Artificial gravity",
+   "tex": "N = m\\omega^2 r,\\qquad g_{eff} = \\omega^2 r,\\qquad \\omega = \\sqrt{g/r}",
+   "text": "Weight comes from the centripetal push of the floor."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Find ω (rad/s) for 1 g (9.8 m/s²) in a station of radius 100 m.",
+   "answer": 0.313,
+   "hint": "ω = √(g/r).",
+   "explain": "\\( \\sqrt{9.8/100} = 0.313 \\) rad/s.",
+   "tolerance": 0.005,
+   "unit": "rad/s"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A station has r = 50 m and ω = 0.4 rad/s. Find g_eff (m/s²).",
+   "answer": 8.0,
+   "hint": "g = ω² r.",
+   "explain": "\\( 0.16\\times50 = 8 \\) m/s².",
+   "tolerance": 0.05,
+   "unit": "m/s²"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "In the rotating station the astronaut’s “weight” is really:",
+   "options": [
+    {
+     "id": "a",
+     "label": "The centripetal force from the floor"
+    },
+    {
+     "id": "b",
+     "label": "Gravity from the station"
+    },
+    {
+     "id": "c",
+     "label": "A centrifugal force acting outward on the floor"
+    }
+   ],
+   "answer": "a",
+   "hint": "N = mω²r.",
+   "explain": "The floor pushes her toward the axis."
+  }
+ ],
+ "takeaways": [
+  "**g_eff = ω² r** from the floor’s centripetal push."
+ ]
+}

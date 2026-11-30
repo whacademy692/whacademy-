@@ -1,0 +1,436 @@
+{
+ "id": "g11-phys-c4-th-moment-inertia",
+ "title": "Moment of inertia: I = Σ m r²",
+ "summary": "I measures how hard it is to change the spin\\; masses far from the axis count as r², so moving mass outward raises I a lot.",
+ "alt": "What is moment of inertia and why does the distance from the axis matter so much?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "mom": {
+   "label": "Momentum",
+   "color": "#0891b2",
+   "text": "Momentum and angular momentum.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Object 2",
+   "color": "#ea580c",
+   "text": "The second object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass of each ball m (kg)",
+   "type": "number",
+   "min": 0.5,
+   "max": 2,
+   "step": 0.5,
+   "default": 1,
+   "unit": "kg",
+   "role": "dis"
+  },
+  {
+   "id": "r",
+   "label": "Distance r (m)",
+   "type": "number",
+   "min": 0.5,
+   "max": 2,
+   "step": 0.25,
+   "default": 1,
+   "unit": "m",
+   "role": "ang"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "I1": "m*r*r",
+  "I": "2*m*r*r",
+  "ang": "t*80",
+  "R": "1.5*r",
+  "bh": "0.12*I+0.05"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c196",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": 0.12,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s197",
+   "from": [
+    "4.4+(R)*cos(ang)",
+    "10.0+(R)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(R)*cos(ang+180)",
+    "10.0+(R)*sin(ang+180)"
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c198",
+   "c": [
+    "4.4+(R)*cos(ang)",
+    "10.0+(R)*sin(ang)"
+   ],
+   "r": 0.3,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c199",
+   "c": [
+    "4.4+(R)*cos(ang+180)",
+    "10.0+(R)*sin(ang+180)"
+   ],
+   "r": 0.3,
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "segment",
+   "id": "s200",
+   "from": [
+    4.4,
+    10.0
+   ],
+   "to": [
+    "4.4+(R)*cos(ang)",
+    "10.0+(R)*sin(ang)"
+   ],
+   "role": "ang",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ],
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t201",
+   "at": [
+    4.4,
+    6.7
+   ],
+   "text": "axis through O",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=0"
+  },
+  {
+   "type": "rect",
+   "id": "r202",
+   "x": 9.4,
+   "y": 7.0,
+   "w": 1.2,
+   "h": "bh",
+   "role": "mom",
+   "fill": "mom",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t203",
+   "at": [
+    10.0,
+    6.6
+   ],
+   "text": "I",
+   "role": "mom",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t204",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "one ball:  I = m r² = {{I1|2}} kg m²",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1 && lv<2"
+  },
+  {
+   "type": "text",
+   "id": "t205",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "I = m r² + m r² = 2 m r²",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t206",
+   "at": [
+    6.45,
+    4.2
+   ],
+   "text": "I = {{I|2}} kg m²",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t207",
+   "at": [
+    6.45,
+    3.2
+   ],
+   "text": "double r  →  I becomes 4 times",
+   "role": "tim",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "One ball",
+   "text": "A small ball of mass \\( m \\) at distance \\( r \\) from the axis has moment of inertia \\( I = mr^2 = {{I1|2}} \\) kg m².",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "m": 1,
+      "r": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Add up the parts",
+   "text": "For a body made of several small masses add them: \\( I = \\sum m_i r_i^2 \\). Two equal balls, one each side: \\( I = 2mr^2 = {{I|2}} \\) kg m².",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "m": 1,
+      "r": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Same mass, farther out",
+   "text": "Move both balls from \\( 1 \\) m to \\( 2 \\) m. The mass is the same but \\( I \\) becomes **4 times** as large: \\( r \\) is squared.",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "m": 1,
+      "r": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "r": 2
+     },
+     "at": 0,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Heavier balls",
+   "text": "Double \\( m \\) at the same \\( r \\) and \\( I \\) only doubles: \\( I \\) is **proportional to \\( m \\)** but to \\( r^2 \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "m": 1,
+      "r": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "m": 2
+     },
+     "at": 0,
+     "dur": 2800
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change \\( m \\) and \\( r \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "m": 1,
+      "r": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "m",
+   "value": "{{m|1}} kg",
+   "role": "dis"
+  },
+  {
+   "label": "r",
+   "value": "{{r|2}} m",
+   "role": "ang"
+  },
+  {
+   "label": "I",
+   "value": "{{I|2}} kg m²",
+   "role": "mom"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Moment of inertia",
+   "tex": "I = \\sum_i m_i r_i^2",
+   "text": "Unit: kg m². The rotational analogue of mass."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Two 2 kg balls sit 1.5 m from the axis. Find I (kg m²).",
+   "answer": 9.0,
+   "hint": "I = Σ m r².",
+   "explain": "\\( 2\\times2\\times2.25 = 9 \\) kg m².",
+   "tolerance": 0.05,
+   "unit": "kg m²"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "The distance of the masses from the axis is doubled. I becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "4 times"
+    },
+    {
+     "id": "b",
+     "label": "2 times"
+    },
+    {
+     "id": "c",
+     "label": "8 times"
+    }
+   ],
+   "answer": "a",
+   "hint": "I ∝ r².",
+   "explain": "Doubling r multiplies r² by 4."
+  }
+ ],
+ "takeaways": [
+  "**I = Σ m r²**: distance from the axis counts as r²."
+ ]
+}

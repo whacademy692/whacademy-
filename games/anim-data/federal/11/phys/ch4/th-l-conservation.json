@@ -1,0 +1,450 @@
+{
+ "id": "g11-phys-c4-th-l-conservation",
+ "title": "Conservation of angular momentum",
+ "summary": "With no external torque L = Iω stays constant: pull the arms in, I falls, ω rises.",
+ "alt": "Why does a skater spin faster when she pulls her arms in?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "mom": {
+   "label": "Momentum",
+   "color": "#0891b2",
+   "text": "Momentum and angular momentum.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Object 2",
+   "color": "#ea580c",
+   "text": "The second object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ra",
+   "label": "Arm distance r (m)",
+   "type": "number",
+   "min": 0.2,
+   "max": 1.0,
+   "step": 0.1,
+   "default": 1.0,
+   "unit": "m",
+   "role": "ang"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "I": "1+4*ra*ra",
+  "L0": "5",
+  "w": "L0/I",
+  "ang": "t*w*40",
+  "R": "3.0*ra",
+  "bh": "0.5*I",
+  "bw": "0.9*w"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c248",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": 0.5,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c249",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": 0.08,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s250",
+   "from": [
+    "4.4+(0.5)*cos(ang)",
+    "10.0+(0.5)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(R+0.5)*cos(ang)",
+    "10.0+(R+0.5)*sin(ang)"
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s251",
+   "from": [
+    "4.4+(0.5)*cos(ang+180)",
+    "10.0+(0.5)*sin(ang+180)"
+   ],
+   "to": [
+    "4.4+(R+0.5)*cos(ang+180)",
+    "10.0+(R+0.5)*sin(ang+180)"
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c252",
+   "c": [
+    "4.4+(R+0.5)*cos(ang)",
+    "10.0+(R+0.5)*sin(ang)"
+   ],
+   "r": 0.28,
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c253",
+   "c": [
+    "4.4+(R+0.5)*cos(ang+180)",
+    "10.0+(R+0.5)*sin(ang+180)"
+   ],
+   "r": 0.28,
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t254",
+   "at": [
+    4.4,
+    6.3
+   ],
+   "text": "spinning skater, top view",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r255",
+   "x": 8.6,
+   "y": 7.0,
+   "w": 0.9,
+   "h": "bh",
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t256",
+   "at": [
+    9.05,
+    6.6
+   ],
+   "text": "I",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r257",
+   "x": 10.3,
+   "y": 7.0,
+   "w": 0.9,
+   "h": "bw",
+   "role": "vel",
+   "fill": "vel",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t258",
+   "at": [
+    10.75,
+    6.6
+   ],
+   "text": "ω",
+   "role": "vel",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t259",
+   "at": [
+    6.45,
+    5.3
+   ],
+   "text": "no external torque  →  L = I ω = constant",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t260",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "I = {{I|2}} kg m²,  ω = {{w|2}} rad/s,  L = {{L0|1}}",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t261",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "arms in: I falls,  ω rises",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "No external torque",
+   "text": "A skater spins on smooth ice with arms out. No external torque acts, so \\( \\tau = dL/dt = 0 \\) and \\( L = I\\omega \\) does not change.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "ra": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Arms out",
+   "text": "With arms out \\( I_1 = {{I|2}} \\) kg m² and \\( \\omega_1 = {{w|2}} \\) rad s⁻¹ (\\( L = 5 \\) kg m² s⁻¹).",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "ra": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Pull the arms in",
+   "text": "Mass moves toward the axis, \\( I \\) drops, so \\( \\omega = L/I \\) **rises**: the skater spins faster.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "ra": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "ra": 0.2
+     },
+     "at": 0,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Arms out again",
+   "text": "Stretch the arms out and she slows down. Her \\( L \\) was never changed.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "ra": 0.2
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "ra": 1
+     },
+     "at": 0,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change the arm distance.",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "ra": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "r",
+   "value": "{{ra|2}} m",
+   "role": "ang"
+  },
+  {
+   "label": "I",
+   "value": "{{I|2}} kg m²",
+   "role": "dis"
+  },
+  {
+   "label": "ω",
+   "value": "{{w|2}} rad/s",
+   "role": "vel"
+  },
+  {
+   "label": "L = I ω",
+   "value": "{{L0|1}} kg m²/s",
+   "role": "mom"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Conservation of L",
+   "tex": "I_1\\omega_1 = I_2\\omega_2\\quad(\\tau_{ext} = 0)",
+   "text": "The rotational analogue of conservation of linear momentum."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A skater has I = 4 kg m², ω = 2 rad/s. She pulls her arms in until I = 2 kg m². Find the new ω (rad/s).",
+   "answer": 4.0,
+   "hint": "I₁ω₁ = I₂ω₂.",
+   "explain": "\\( 4\\times2/2 = 4 \\) rad/s.",
+   "tolerance": 0.05,
+   "unit": "rad/s"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "When the arms are pulled in, the angular momentum:",
+   "options": [
+    {
+     "id": "a",
+     "label": "Stays the same"
+    },
+    {
+     "id": "b",
+     "label": "Increases"
+    },
+    {
+     "id": "c",
+     "label": "Decreases"
+    }
+   ],
+   "answer": "a",
+   "hint": "No external torque.",
+   "explain": "Only I and ω change\\; L is constant."
+  }
+ ],
+ "takeaways": [
+  "**τ_ext = 0 → Iω = constant**."
+ ]
+}

@@ -1,0 +1,507 @@
+{
+ "id": "g11-phys-c4-th-centripetal-accel",
+ "title": "Centripetal acceleration: a_c = v²/r",
+ "summary": "At constant speed the velocity keeps turning\\; the change of velocity points to the centre, so a_c = v²/r = rω².",
+ "alt": "Why does a body moving on a circle at constant speed accelerate toward the centre?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "Speed v (m/s)",
+   "type": "number",
+   "min": 1,
+   "max": 6,
+   "step": 0.5,
+   "default": 3,
+   "unit": "m/s",
+   "role": "vel"
+  },
+  {
+   "id": "r",
+   "label": "Radius r (m)",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 0.5,
+   "default": 2,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "w": "v/r",
+  "ac": "v*v/r",
+  "ang": "w*t*180/pi",
+  "rw": "1.05*r",
+  "la": "min(0.3*ac+0.5,3.4)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c94",
+   "c": [
+    4.4,
+    9.9
+   ],
+   "r": "rw",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c95",
+   "c": [
+    4.4,
+    9.9
+   ],
+   "r": 0.09,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "c96",
+   "c": [
+    "4.4+(rw)*cos(ang)",
+    "9.9+(rw)*sin(ang)"
+   ],
+   "r": 0.25,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v97",
+   "from": [
+    "4.4+(rw)*cos(ang)",
+    "9.9+(rw)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(rw)*cos(ang)+0.5*v*cos(ang+90)",
+    "9.9+(rw)*sin(ang)+0.5*v*sin(ang+90)"
+   ],
+   "role": "vel",
+   "strokeWidth": 4.5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v98",
+   "from": [
+    "4.4+(rw)*cos(ang)",
+    "9.9+(rw)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(rw)*cos(ang)+la*cos(ang+180)",
+    "9.9+(rw)*sin(ang)+la*sin(ang+180)"
+   ],
+   "role": "acc",
+   "strokeWidth": 4.5,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "segment",
+   "id": "s99",
+   "from": [
+    4.4,
+    9.9
+   ],
+   "to": [
+    "4.4+(rw)*cos(ang)",
+    "9.9+(rw)*sin(ang)"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ],
+   "visible": "lv>=2"
+  },
+  {
+   "type": "circle",
+   "id": "c100",
+   "c": [
+    9.7,
+    11.6
+   ],
+   "r": "0.38*v",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ],
+   "visible": "lv>=1"
+  },
+  {
+   "type": "circle",
+   "id": "c101",
+   "c": [
+    9.7,
+    11.6
+   ],
+   "r": 0.07,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v102",
+   "from": [
+    9.7,
+    11.6
+   ],
+   "to": [
+    "9.7+(0.38*v)*cos(ang+90)",
+    "11.6+(0.38*v)*sin(ang+90)"
+   ],
+   "role": "vel",
+   "strokeWidth": 3.5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v103",
+   "from": [
+    "9.7+(0.38*v)*cos(ang+90)",
+    "11.6+(0.38*v)*sin(ang+90)"
+   ],
+   "to": [
+    "9.7+(0.38*v)*cos(ang+90)+0.9*cos(ang+180)",
+    "11.6+(0.38*v)*sin(ang+90)+0.9*sin(ang+180)"
+   ],
+   "role": "acc",
+   "strokeWidth": 3.5,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t104",
+   "at": [
+    9.7,
+    14.5
+   ],
+   "text": "v vectors, one point",
+   "role": "vel",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t105",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "a_c points to the centre",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t106",
+   "at": [
+    6.45,
+    4.2
+   ],
+   "text": "a_c = v² / r = {{ac|2}} m/s²",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t107",
+   "at": [
+    6.45,
+    3.2
+   ],
+   "text": "a_c = ω² r = {{w|2}}² × {{r|1}} = {{ac|2}} m/s²",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Constant speed, changing velocity",
+   "text": "The speed is constant but the **direction** of \\( \\vec v \\) keeps changing, so \\( \\vec v \\) is changing: there **is** an acceleration. On the right the velocity vectors are drawn from one point\\; the tip moves round a circle.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "v": 3,
+      "r": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Toward the centre",
+   "text": "The tip of \\( \\vec v \\) moves in the direction opposite to the position vector, so the change \\( \\Delta\\vec v \\) and the acceleration point to the **centre**: \\( a_c = \\dfrac{v^2}{r} = {{ac|2}} \\) m s⁻².",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "v": 3,
+      "r": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "In terms of ω",
+   "text": "With \\( v = r\\omega \\): \\( a_c = \\dfrac{(r\\omega)^2}{r} = \\omega^2 r \\). The same value, {{ac|2}} m s⁻².",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "v": 3,
+      "r": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Double the speed",
+   "text": "Double \\( v \\): \\( a_c \\) becomes **four times** as large (\\( v^2 \\)).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "v": 3,
+      "r": 2
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "v": 6
+     },
+     "at": 0,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Smaller circle",
+   "text": "At the same speed a **smaller** radius needs a larger \\( a_c \\) (\\( \\propto 1/r \\)): the turn is sharper.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "v": 3,
+      "r": 3
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "r": 1
+     },
+     "at": 0,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Try it",
+   "text": "Change \\( v \\) and \\( r \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "v": 3,
+      "r": 2
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "v",
+   "value": "{{v|1}} m/s",
+   "role": "vel"
+  },
+  {
+   "label": "r",
+   "value": "{{r|1}} m",
+   "role": "dis"
+  },
+  {
+   "label": "ω",
+   "value": "{{w|2}} rad/s",
+   "role": "ang"
+  },
+  {
+   "label": "a_c",
+   "value": "{{ac|2}} m/s²",
+   "role": "acc"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Centripetal acceleration",
+   "tex": "a_c = \\dfrac{v^2}{r} = \\omega^2 r,\\qquad \\text{directed toward the centre}",
+   "text": "Unit: m s⁻²."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A body moves at 6 m/s on a circle of radius 3 m. Find a_c (m/s²).",
+   "answer": 12.0,
+   "hint": "a_c = v²/r.",
+   "explain": "\\( 36/3 = 12 \\) m/s².",
+   "tolerance": 0.05,
+   "unit": "m/s²"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A point on a circle of radius 0.5 m turns at ω = 4 rad/s. Find a_c (m/s²).",
+   "answer": 8.0,
+   "hint": "a_c = ω² r.",
+   "explain": "\\( 16\\times0.5 = 8 \\) m/s².",
+   "tolerance": 0.05,
+   "unit": "m/s²"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "The speed is doubled on the same circle. a_c becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "4 times"
+    },
+    {
+     "id": "b",
+     "label": "2 times"
+    },
+    {
+     "id": "c",
+     "label": "Half"
+    }
+   ],
+   "answer": "a",
+   "hint": "a_c = v²/r.",
+   "explain": "a_c ∝ v²."
+  }
+ ],
+ "takeaways": [
+  "**a_c = v²/r = ω²r**, toward the centre."
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "g11-phys-c4-th-a-components",
+ "title": "Tangential and radial acceleration",
+ "summary": "When the speed also changes, a_T = rα along the tangent adds to a_c = rω² toward the centre.",
+ "alt": "What are the tangential and radial parts of the acceleration in circular motion?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "al",
+   "label": "Angular acceleration α (rad/s²)",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "unit": "rad/s²",
+   "role": "acc"
+  },
+  {
+   "id": "w0",
+   "label": "Initial ω (rad/s)",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "unit": "rad/s",
+   "role": "vel"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 3,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 0.8,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "w": "w0+al*t",
+  "ang": "(w0*t+0.5*al*t*t)*180/pi",
+  "aT": "2.4*al",
+  "ac": "2.4*w*w",
+  "a": "hypot(aT,ac)",
+  "lt": "0.5*aT",
+  "lc": "min(0.12*ac+0.3,3.6)",
+  "v": "2.4*w"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c108",
+   "c": [
+    5.4,
+    9.8
+   ],
+   "r": 2.4,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c109",
+   "c": [
+    5.4,
+    9.8
+   ],
+   "r": 0.09,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "c110",
+   "c": [
+    "5.4+(2.4)*cos(ang)",
+    "9.8+(2.4)*sin(ang)"
+   ],
+   "r": 0.24,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s111",
+   "from": [
+    5.4,
+    9.8
+   ],
+   "to": [
+    "5.4+(2.4)*cos(ang)",
+    "9.8+(2.4)*sin(ang)"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "vector",
+   "id": "v112",
+   "from": [
+    "5.4+(2.4)*cos(ang)",
+    "9.8+(2.4)*sin(ang)"
+   ],
+   "to": [
+    "5.4+(2.4)*cos(ang)+lc*cos(ang+180)",
+    "9.8+(2.4)*sin(ang)+lc*sin(ang+180)"
+   ],
+   "role": "ang",
+   "strokeWidth": 4.5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v113",
+   "from": [
+    "5.4+(2.4)*cos(ang)",
+    "9.8+(2.4)*sin(ang)"
+   ],
+   "to": [
+    "5.4+(2.4)*cos(ang)+lt*cos(ang+90)",
+    "9.8+(2.4)*sin(ang)+lt*sin(ang+90)"
+   ],
+   "role": "acc",
+   "strokeWidth": 4.5,
+   "visible": "lv>=2 && al>0"
+  },
+  {
+   "type": "vector",
+   "id": "v114",
+   "from": [
+    "5.4+(2.4)*cos(ang)",
+    "9.8+(2.4)*sin(ang)"
+   ],
+   "to": [
+    "5.4+(2.4)*cos(ang)+lc*cos(ang+180)+lt*cos(ang+90)",
+    "9.8+(2.4)*sin(ang)+lc*sin(ang+180)+lt*sin(ang+90)"
+   ],
+   "role": "vel",
+   "strokeWidth": 3,
+   "visible": "lv>=3 && al>0"
+  },
+  {
+   "type": "text",
+   "id": "t115",
+   "at": [
+    "5.4+(2.4)*cos(ang)+(lc+0.7)*cos(ang+180)",
+    "9.8+(2.4)*sin(ang)+(lc+0.7)*sin(ang+180)"
+   ],
+   "text": "a_c",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t116",
+   "at": [
+    "5.4+(2.4)*cos(ang)+(lt+0.7)*cos(ang+90)",
+    "9.8+(2.4)*sin(ang)+(lt+0.7)*sin(ang+90)"
+   ],
+   "text": "a_T",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2 && al>0"
+  },
+  {
+   "type": "text",
+   "id": "t117",
+   "at": [
+    10.2,
+    12.8
+   ],
+   "text": "a_T = r α = {{aT|1}} m/s²",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t118",
+   "at": [
+    10.2,
+    11.7
+   ],
+   "text": "a_c = r ω² = {{ac|1}} m/s²",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t119",
+   "at": [
+    10.2,
+    10.6
+   ],
+   "text": "a = √(a_T² + a_c²) = {{a|1}} m/s²",
+   "role": "vel",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t120",
+   "at": [
+    6.45,
+    4.4
+   ],
+   "text": "a_T changes the speed,  a_c changes the direction",
+   "role": "tim",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Uniform circular motion",
+   "text": "With \\( \\alpha = 0 \\) the speed is constant: the only acceleration is the radial one, \\( a_c = r\\omega^2 \\), toward the centre. (Radius \\( r = 2.4 \\) m.)",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "al": 0,
+      "w0": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Speeding up",
+   "text": "With \\( \\alpha > 0 \\) the speed grows. The acceleration now has a part **along the tangent**: \\( a_T = r\\alpha = {{aT|1}} \\) m s⁻².",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "al": 1.5,
+      "w0": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The total",
+   "text": "The two parts are at right angles, so \\( a = \\sqrt{a_T^2 + a_c^2} \\). As \\( \\omega \\) grows, \\( a_c \\) grows too (\\( \\propto \\omega^2 \\)).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "al": 1.5,
+      "w0": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Who does what",
+   "text": "\\( a_T \\) lies along \\( \\vec v \\): it changes only the **speed**. \\( a_c \\) is perpendicular to \\( \\vec v \\): it changes only the **direction**.",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "al": 1.5,
+      "w0": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change \\( \\alpha \\) and \\( \\omega \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "al": 1,
+      "w0": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "ω",
+   "value": "{{w|2}} rad/s",
+   "role": "vel"
+  },
+  {
+   "label": "a_T",
+   "value": "{{aT|1}} m/s²",
+   "role": "acc"
+  },
+  {
+   "label": "a_c",
+   "value": "{{ac|1}} m/s²",
+   "role": "ang"
+  },
+  {
+   "label": "a",
+   "value": "{{a|1}} m/s²",
+   "role": "vel"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Components",
+   "tex": "a_T = r\\alpha,\\qquad a_c = r\\omega^2 = \\dfrac{v^2}{r},\\qquad a = \\sqrt{a_T^2 + a_c^2}",
+   "text": "a_T is tangential, a_c is radial (toward the centre)."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "At one instant r = 2 m, α = 3 rad/s², ω = 2 rad/s. Find a_T (m/s²).",
+   "answer": 6.0,
+   "hint": "a_T = rα.",
+   "explain": "\\( 2\\times3 = 6 \\).",
+   "tolerance": 0.05,
+   "unit": "m/s²"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "For the same instant find the total acceleration a (m/s²). (a_c = rω² = 8)",
+   "answer": 10.0,
+   "hint": "a = √(a_T² + a_c²).",
+   "explain": "\\( \\sqrt{36 + 64} = 10 \\).",
+   "tolerance": 0.05,
+   "unit": "m/s²"
+  }
+ ],
+ "takeaways": [
+  "**a_T = rα** changes speed\\; **a_c = rω²** changes direction."
+ ]
+}

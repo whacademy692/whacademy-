@@ -1,0 +1,498 @@
+{
+ "id": "g11-phys-c4-th-ang-accel",
+ "title": "Angular acceleration: ω = ω_i + αt",
+ "summary": "A steady torque changes ω at a steady rate α, so the ω–t graph is a straight line of slope α.",
+ "alt": "What is angular acceleration and how does the angular velocity change with it?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "wi",
+   "label": "Initial ω_i (rad/s)",
+   "type": "number",
+   "min": 0,
+   "max": 6,
+   "step": 0.5,
+   "default": 2,
+   "unit": "rad/s",
+   "role": "vel"
+  },
+  {
+   "id": "al",
+   "label": "Angular acceleration α (rad/s²)",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.5,
+   "default": 1.5,
+   "unit": "rad/s²",
+   "role": "acc"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "number",
+   "min": 0,
+   "max": 6,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim"
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "default": 4,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "w": "wi+al*t",
+  "thr": "wi*t+0.5*al*t*t",
+  "ang": "thr*180/pi",
+  "wm": "max(8,wi+al*6)",
+  "n": "thr/(2*pi)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c26",
+   "c": [
+    3.5,
+    10.3
+   ],
+   "r": 2.5,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.15,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "s27",
+   "from": [
+    3.5,
+    10.3
+   ],
+   "to": [
+    "3.5+(2.5)*cos(ang)",
+    "10.3+(2.5)*sin(ang)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s28",
+   "from": [
+    3.5,
+    10.3
+   ],
+   "to": [
+    "3.5+(2.5)*cos(ang+120)",
+    "10.3+(2.5)*sin(ang+120)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s29",
+   "from": [
+    3.5,
+    10.3
+   ],
+   "to": [
+    "3.5+(2.5)*cos(ang+240)",
+    "10.3+(2.5)*sin(ang+240)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c30",
+   "c": [
+    "3.5+(2.2)*cos(ang)",
+    "10.3+(2.2)*sin(ang)"
+   ],
+   "r": 0.22,
+   "role": "ang",
+   "fill": "ang",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "circle",
+   "id": "c31",
+   "c": [
+    3.5,
+    10.3
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t32",
+   "at": [
+    3.5,
+    13.600000000000001
+   ],
+   "text": "α = Δω / t",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "vector",
+   "id": "v33",
+   "from": [
+    8.0,
+    7.7
+   ],
+   "to": [
+    12.8,
+    7.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v34",
+   "from": [
+    8.0,
+    7.7
+   ],
+   "to": [
+    8.0,
+    13.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t35",
+   "at": [
+    12.200000000000001,
+    7.2
+   ],
+   "text": "t (s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t36",
+   "at": [
+    8.5,
+    13.549999999999999
+   ],
+   "text": "ω (rad/s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g37",
+   "role": "vel",
+   "strokeWidth": 3,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "8.0+4.3*u",
+   "y": "7.7+5.0*(wi+al*6*u)/wm",
+   "var": "u"
+  },
+  {
+   "type": "circle",
+   "id": "c38",
+   "c": [
+    "8.0+4.3*t/6",
+    "7.7+5.0*w/wm"
+   ],
+   "r": 0.22,
+   "role": "acc",
+   "fill": "acc",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s39",
+   "from": [
+    8.0,
+    "7.7+5.0*wi/wm"
+   ],
+   "to": [
+    12.3,
+    "7.7+5.0*wi/wm"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ],
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t40",
+   "at": [
+    6.45,
+    5.3
+   ],
+   "text": "ω = ω_i + α t = {{w|1}} rad/s",
+   "role": "vel",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t41",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "θ = ω_i t + ½ α t² = {{thr|1}} rad",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t42",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "slope of the line = α = {{al|1}} rad/s²",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "α = 0: steady spin",
+   "text": "With no angular acceleration \\( \\omega \\) stays at \\( \\omega_i = 3 \\) rad s⁻¹: the ω–t graph is flat.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "wi": 3,
+      "al": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 4
+     },
+     "at": 0,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "α > 0: speeding up",
+   "text": "Now \\( \\alpha = 1.5 \\) rad s⁻². The velocity grows by the same amount every second, so the graph is a straight line: \\( \\alpha = \\dfrac{\\Delta\\omega}{t} \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "wi": 2,
+      "al": 1.5,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 4
+     },
+     "at": 0,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Final angular velocity",
+   "text": "After \\( t = 4 \\) s: \\( \\omega_f = \\omega_i + \\alpha t = 2 + 1.5\\times4 = {{w|1}} \\) rad s⁻¹.",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "wi": 2,
+      "al": 1.5,
+      "t": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Angle turned",
+   "text": "The angle turned is \\( \\theta = \\omega_i t + \\tfrac12\\alpha t^2 = {{thr|1}} \\) rad, about \\( {{n|1}} \\) turns.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "wi": 2,
+      "al": 1.5,
+      "t": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change \\( \\omega_i \\), \\( \\alpha \\) and \\( t \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "wi": 2,
+      "al": 1.5,
+      "t": 2
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "ω",
+   "value": "{{w|1}} rad/s",
+   "role": "vel"
+  },
+  {
+   "label": "θ",
+   "value": "{{thr|1}} rad",
+   "role": "dis"
+  },
+  {
+   "label": "Turns",
+   "value": "{{n|2}}",
+   "role": "dis"
+  },
+  {
+   "label": "t",
+   "value": "{{t|1}} s",
+   "role": "tim"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Constant α",
+   "tex": "\\alpha = \\dfrac{\\omega_f-\\omega_i}{t},\\quad \\omega_f = \\omega_i + \\alpha t,\\quad \\theta = \\omega_i t + \\tfrac12\\alpha t^2",
+   "text": "Unit of α: rad s⁻²."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A wheel starts at ω_i = 2 rad/s with α = 1.5 rad/s². Find ω after 4 s (rad/s).",
+   "answer": 8.0,
+   "hint": "ω_f = ω_i + αt.",
+   "explain": "\\( 2 + 1.5\\times4 = 8 \\).",
+   "tolerance": 0.05,
+   "unit": "rad/s"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A fan speeds up from rest to 30 rad/s in 5 s. Find α (rad/s²).",
+   "answer": 6.0,
+   "hint": "α = Δω/t.",
+   "explain": "\\( 30/5 = 6 \\).",
+   "tolerance": 0.05,
+   "unit": "rad/s²"
+  }
+ ],
+ "takeaways": [
+  "**ω_f = ω_i + αt**\\; α is the slope of the ω–t graph."
+ ]
+}

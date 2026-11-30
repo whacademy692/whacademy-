@@ -1,0 +1,518 @@
+{
+ "id": "g11-phys-c4-th-linear-angular",
+ "title": "Linear and angular quantities: S = rθ, v = rω, a_T = rα",
+ "summary": "A point at distance r moves along an arc S = rθ, with speed v = rω and tangential acceleration a_T = rα.",
+ "alt": "How are the linear quantities of a point on a rotating body related to the angular ones?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "Radius r (m)",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5,
+   "default": 2,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "th",
+   "label": "Angle θ (°)",
+   "type": "number",
+   "min": 10,
+   "max": 360,
+   "step": 1,
+   "default": 50,
+   "unit": "°",
+   "role": "ang"
+  },
+  {
+   "id": "w",
+   "label": "Angular velocity ω (rad/s)",
+   "type": "number",
+   "min": 1,
+   "max": 6,
+   "step": 0.5,
+   "default": 3,
+   "unit": "rad/s",
+   "role": "vel"
+  },
+  {
+   "id": "al",
+   "label": "Angular acceleration α (rad/s²)",
+   "type": "number",
+   "min": 0,
+   "max": 4,
+   "step": 0.5,
+   "default": 2,
+   "unit": "rad/s²",
+   "role": "acc"
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "thr": "th*pi/180",
+  "S": "r*thr",
+  "v": "r*w",
+  "aT": "r*al"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c58",
+   "c": [
+    4.3,
+    9.7
+   ],
+   "r": "r",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s59",
+   "from": [
+    4.3,
+    9.7
+   ],
+   "to": [
+    7.5,
+    9.7
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s60",
+   "from": [
+    4.3,
+    9.7
+   ],
+   "to": [
+    "4.3+(r)*cos(th)",
+    "9.7+(r)*sin(th)"
+   ],
+   "role": "m1",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c61",
+   "c": [
+    "4.3+(r)*cos(th)",
+    "9.7+(r)*sin(th)"
+   ],
+   "r": 0.22,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c62",
+   "c": [
+    4.3,
+    9.7
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "arc",
+   "id": "a63",
+   "c": [
+    4.3,
+    9.7
+   ],
+   "r": "r",
+   "from": 0,
+   "to": "th",
+   "role": "dis",
+   "strokeWidth": 5,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "arc",
+   "id": "a64",
+   "c": [
+    4.3,
+    9.7
+   ],
+   "r": 0.8,
+   "from": 0,
+   "to": "th",
+   "role": "ang",
+   "strokeWidth": 2.5,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t65",
+   "at": [
+    "4.3+(1.25)*cos(th/2)",
+    "9.7+(1.25)*sin(th/2)"
+   ],
+   "text": "θ",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "vector",
+   "id": "v66",
+   "from": [
+    "4.3+(r)*cos(th)",
+    "9.7+(r)*sin(th)"
+   ],
+   "to": [
+    "4.3+(r)*cos(th)+0.2*v*cos(th+90)",
+    "9.7+(r)*sin(th)+0.2*v*sin(th+90)"
+   ],
+   "role": "vel",
+   "strokeWidth": 4.5,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "vector",
+   "id": "v67",
+   "from": [
+    "4.3+(r)*cos(th)+0.5*cos(th)",
+    "9.7+(r)*sin(th)+0.5*sin(th)"
+   ],
+   "to": [
+    "4.3+(r)*cos(th)+0.5*cos(th)+0.25*aT*cos(th+90)",
+    "9.7+(r)*sin(th)+0.5*sin(th)+0.25*aT*sin(th+90)"
+   ],
+   "role": "acc",
+   "strokeWidth": 3.5,
+   "visible": "lv>=4"
+  },
+  {
+   "type": "text",
+   "id": "t68",
+   "at": [
+    3.9,
+    9.2
+   ],
+   "text": "O",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t69",
+   "at": [
+    10.0,
+    12.6
+   ],
+   "text": "S = r θ = {{S|2}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t70",
+   "at": [
+    10.0,
+    11.4
+   ],
+   "text": "v = r ω = {{v|1}} m/s",
+   "role": "vel",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t71",
+   "at": [
+    10.0,
+    10.2
+   ],
+   "text": "a_T = r α = {{aT|1}} m/s²",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=4"
+  },
+  {
+   "type": "text",
+   "id": "t72",
+   "at": [
+    6.45,
+    3.4
+   ],
+   "text": "θ in rad, ω in rad/s, α in rad/s²",
+   "role": "tim",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A point on a wheel",
+   "text": "A point at distance \\( r \\) from the axis turns through \\( \\theta \\). Its path is an **arc**.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "r": 2,
+      "th": 50,
+      "w": 3,
+      "al": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Arc length",
+   "text": "From \\( \\theta = S/r \\): the arc is \\( S = r\\theta = {{S|2}} \\) m (with \\( \\theta = {{thr|2}} \\) rad).",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "r": 2,
+      "th": 50,
+      "w": 3,
+      "al": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Speed",
+   "text": "Divide by time: \\( v = r\\omega = {{v|1}} \\) m s⁻¹, along the **tangent**. All points have the same \\( \\omega \\), but larger \\( r \\) means larger \\( v \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "r": 2,
+      "th": 50,
+      "w": 3,
+      "al": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Tangential acceleration",
+   "text": "If \\( \\omega \\) changes, the part of the acceleration along the tangent is \\( a_T = r\\alpha = {{aT|1}} \\) m s⁻².",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "r": 2,
+      "th": 50,
+      "w": 3,
+      "al": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Same ω, bigger r",
+   "text": "Triple the radius: \\( S \\), \\( v \\) and \\( a_T \\) all triple while \\( \\theta \\), \\( \\omega \\), \\( \\alpha \\) stay the same.",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "r": 1,
+      "th": 50,
+      "w": 3,
+      "al": 2
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "r": 3
+     },
+     "at": 0,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Try it",
+   "text": "Change \\( r \\), \\( \\theta \\), \\( \\omega \\) and \\( \\alpha \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "r": 2,
+      "th": 50,
+      "w": 3,
+      "al": 2
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "S",
+   "value": "{{S|2}} m",
+   "role": "dis"
+  },
+  {
+   "label": "v",
+   "value": "{{v|1}} m/s",
+   "role": "vel"
+  },
+  {
+   "label": "a_T",
+   "value": "{{aT|1}} m/s²",
+   "role": "acc"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Linear ↔ angular",
+   "tex": "S = r\\theta,\\qquad v = r\\omega,\\qquad a_T = r\\alpha",
+   "text": "Angles in radians."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A point 0.4 m from the axis turns at ω = 5 rad/s. Find v (m/s).",
+   "answer": 2.0,
+   "hint": "v = rω.",
+   "explain": "\\( 0.4\\times5 = 2 \\) m/s.",
+   "tolerance": 0.02,
+   "unit": "m/s"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A wheel of radius 0.5 m turns through 3 rad. How far does a point on the rim travel (m)?",
+   "answer": 1.5,
+   "hint": "S = rθ.",
+   "explain": "\\( 0.5\\times3 = 1.5 \\) m.",
+   "tolerance": 0.02,
+   "unit": "m"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "Two points on one spinning disc are at r and 2r. Their speeds are in the ratio:",
+   "options": [
+    {
+     "id": "a",
+     "label": "1 : 2"
+    },
+    {
+     "id": "b",
+     "label": "1 : 1"
+    },
+    {
+     "id": "c",
+     "label": "1 : 4"
+    }
+   ],
+   "answer": "a",
+   "hint": "v = rω with the same ω.",
+   "explain": "v is proportional to r."
+  }
+ ],
+ "takeaways": [
+  "**S = rθ, v = rω, a_T = rα**."
+ ]
+}

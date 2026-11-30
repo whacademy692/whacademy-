@@ -1,0 +1,476 @@
+{
+ "id": "g11-phys-c4-th-l-body",
+ "title": "Angular momentum of a rigid body: L = I ω",
+ "summary": "Add m r² ω over every particle of the body: L = (Σ m r²) ω = I ω.",
+ "alt": "How is the angular momentum of a spinning rigid body found?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "mom": {
+   "label": "Momentum",
+   "color": "#0891b2",
+   "text": "Momentum and angular momentum.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Object 2",
+   "color": "#ea580c",
+   "text": "The second object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "M",
+   "label": "Mass M (kg)",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "default": 4,
+   "unit": "kg",
+   "role": "dis"
+  },
+  {
+   "id": "Rr",
+   "label": "Radius R (m)",
+   "type": "number",
+   "min": 0.5,
+   "max": 1.5,
+   "step": 0.25,
+   "default": 0.5,
+   "unit": "m",
+   "role": "ang"
+  },
+  {
+   "id": "w",
+   "label": "ω (rad/s)",
+   "type": "number",
+   "min": 1,
+   "max": 6,
+   "step": 0.5,
+   "default": 6,
+   "unit": "rad/s",
+   "role": "vel"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "I": "0.5*M*Rr*Rr",
+  "L": "I*w",
+  "ang": "t*w*40",
+  "rd": "3.0*Rr/1.5+0.4",
+  "hl": "min(0.5*L+0.4,4.5)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c222",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": "rd",
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.25,
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c223",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": 0.08,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s224",
+   "from": [
+    4.4,
+    10.0
+   ],
+   "to": [
+    "4.4+(rd)*cos(ang)",
+    "10.0+(rd)*sin(ang)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c225",
+   "c": [
+    "4.4+(0.5*rd)*cos(ang+130)",
+    "10.0+(0.5*rd)*sin(ang+130)"
+   ],
+   "r": 0.17,
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "circle",
+   "id": "c226",
+   "c": [
+    "4.4+(0.8*rd)*cos(ang+250)",
+    "10.0+(0.8*rd)*sin(ang+250)"
+   ],
+   "r": 0.17,
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "circle",
+   "id": "c227",
+   "c": [
+    "4.4+(0.3*rd)*cos(ang+20)",
+    "10.0+(0.3*rd)*sin(ang+20)"
+   ],
+   "r": 0.17,
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "segment",
+   "id": "s228",
+   "from": [
+    4.4,
+    10.0
+   ],
+   "to": [
+    "4.4+(0.5*rd)*cos(ang+130)",
+    "10.0+(0.5*rd)*sin(ang+130)"
+   ],
+   "role": "ang",
+   "strokeWidth": 1.2,
+   "dash": [
+    3,
+    3
+   ],
+   "visible": "lv>=1"
+  },
+  {
+   "type": "segment",
+   "id": "s229",
+   "from": [
+    4.4,
+    10.0
+   ],
+   "to": [
+    "4.4+(0.8*rd)*cos(ang+250)",
+    "10.0+(0.8*rd)*sin(ang+250)"
+   ],
+   "role": "ang",
+   "strokeWidth": 1.2,
+   "dash": [
+    3,
+    3
+   ],
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v230",
+   "from": [
+    10.4,
+    7.1
+   ],
+   "to": [
+    10.4,
+    "7.1+hl"
+   ],
+   "role": "mom",
+   "strokeWidth": 5,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t231",
+   "at": [
+    11.4,
+    "7.1+hl"
+   ],
+   "text": "L",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t232",
+   "at": [
+    10.4,
+    6.6
+   ],
+   "text": "axis",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t233",
+   "at": [
+    6.45,
+    5.3
+   ],
+   "text": "every piece: L_i = m_i r_i² ω",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1 && lv<3"
+  },
+  {
+   "type": "text",
+   "id": "t234",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "L = (Σ m_i r_i²) ω = I ω",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t235",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "disc:  I = ½ M R² = {{I|3}} kg m²,  L = {{L|2}} kg m²/s",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Many particles, one ω",
+   "text": "A rigid body turns as one piece: every particle has the **same** \\( \\omega \\) but its own distance \\( r_i \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "M": 4,
+      "Rr": 0.5,
+      "w": 6
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Add them up",
+   "text": "Each particle has \\( L_i = m_ir_i^2\\omega \\). Total: \\( L = \\left(\\sum m_ir_i^2\\right)\\omega = I\\omega \\), along the axis.",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "M": 4,
+      "Rr": 0.5,
+      "w": 6
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A solid disc",
+   "text": "For a uniform disc \\( I = \\tfrac12MR^2 \\). With \\( M = 4 \\) kg, \\( R = 0.5 \\) m, \\( \\omega = 6 \\) rad s⁻¹: \\( I = {{I|3}} \\) kg m², \\( L = {{L|2}} \\) kg m² s⁻¹.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "M": 4,
+      "Rr": 0.5,
+      "w": 6
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Spin it faster",
+   "text": "Double \\( \\omega \\) and \\( L \\) doubles: \\( L \\propto \\omega \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "M": 4,
+      "Rr": 0.5,
+      "w": 3
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "w": 6
+     },
+     "at": 0,
+     "dur": 2800
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change \\( M \\), \\( R \\) and \\( \\omega \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "M": 4,
+      "Rr": 0.5,
+      "w": 6
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "I = ½ M R²",
+   "value": "{{I|3}} kg m²",
+   "role": "mom"
+  },
+  {
+   "label": "ω",
+   "value": "{{w|1}} rad/s",
+   "role": "vel"
+  },
+  {
+   "label": "L = I ω",
+   "value": "{{L|2}} kg m²/s",
+   "role": "mom"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Rigid body",
+   "tex": "L = I\\omega,\\qquad I_{disc} = \\tfrac12 MR^2",
+   "text": "L and ω both lie along the axis."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A disc has M = 4 kg and R = 0.5 m. Find I (kg m²).",
+   "answer": 0.5,
+   "hint": "I = ½MR².",
+   "explain": "\\( 0.5\\times4\\times0.25 = 0.5 \\).",
+   "tolerance": 0.01,
+   "unit": "kg m²"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "The same disc spins at 6 rad/s. Find L (kg m²/s).",
+   "answer": 3.0,
+   "hint": "L = Iω.",
+   "explain": "\\( 0.5\\times6 = 3 \\).",
+   "tolerance": 0.05,
+   "unit": "kg m²/s"
+  }
+ ],
+ "takeaways": [
+  "**L = Iω** for a rigid body about a fixed axis."
+ ]
+}

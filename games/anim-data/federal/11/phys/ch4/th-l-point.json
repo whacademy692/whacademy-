@@ -1,0 +1,466 @@
+{
+ "id": "g11-phys-c4-th-l-point",
+ "title": "Angular momentum of a point mass: L = m v r",
+ "summary": "For a mass moving on a circle, L = r p = m v r = m r² ω, directed along the axis.",
+ "alt": "How is the angular momentum of a point mass defined?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "mom": {
+   "label": "Momentum",
+   "color": "#0891b2",
+   "text": "Momentum and angular momentum.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass m (kg)",
+   "type": "number",
+   "min": 0.5,
+   "max": 2,
+   "step": 0.5,
+   "default": 1,
+   "unit": "kg",
+   "role": "dis"
+  },
+  {
+   "id": "v",
+   "label": "Speed v (m/s)",
+   "type": "number",
+   "min": 1,
+   "max": 6,
+   "step": 0.5,
+   "default": 3,
+   "unit": "m/s",
+   "role": "vel"
+  },
+  {
+   "id": "r",
+   "label": "Radius r (m)",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5,
+   "default": 1.5,
+   "unit": "m",
+   "role": "ang"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "w": "v/r",
+  "L": "m*v*r",
+  "ang": "w*t*180/pi",
+  "R": "1.15*r",
+  "hl": "min(0.1*L+0.4,4.5)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c208",
+   "c": [
+    4.4,
+    10.2
+   ],
+   "r": "R",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c209",
+   "c": [
+    4.4,
+    10.2
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s210",
+   "from": [
+    4.4,
+    10.2
+   ],
+   "to": [
+    "4.4+(R)*cos(ang)",
+    "10.2+(R)*sin(ang)"
+   ],
+   "role": "ang",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c211",
+   "c": [
+    "4.4+(R)*cos(ang)",
+    "10.2+(R)*sin(ang)"
+   ],
+   "r": 0.25,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v212",
+   "from": [
+    "4.4+(R)*cos(ang)",
+    "10.2+(R)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(R)*cos(ang)+0.5*v*cos(ang+90)",
+    "10.2+(R)*sin(ang)+0.5*v*sin(ang+90)"
+   ],
+   "role": "vel",
+   "strokeWidth": 4.5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t213",
+   "at": [
+    "4.4+(R)*cos(ang)+0.9*cos(ang)",
+    "10.2+(R)*sin(ang)+0.9*sin(ang)"
+   ],
+   "text": "p = m v",
+   "role": "vel",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t214",
+   "at": [
+    4.4,
+    6.549999999999999
+   ],
+   "text": "top view",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=0"
+  },
+  {
+   "type": "text",
+   "id": "t215",
+   "at": [
+    10.4,
+    6.6
+   ],
+   "text": "axis",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v216",
+   "from": [
+    10.4,
+    7.1
+   ],
+   "to": [
+    10.4,
+    "7.1+hl"
+   ],
+   "role": "mom",
+   "strokeWidth": 5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t217",
+   "at": [
+    11.4,
+    "7.1+hl"
+   ],
+   "text": "L",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t218",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "L = r p = m v r",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1 && lv<3"
+  },
+  {
+   "type": "text",
+   "id": "t219",
+   "at": [
+    6.45,
+    4.2
+   ],
+   "text": "L = {{L|2}} kg m²/s",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1 && lv<3"
+  },
+  {
+   "type": "text",
+   "id": "t220",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "v = r ω  →  L = m r² ω",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t221",
+   "at": [
+    6.45,
+    4.2
+   ],
+   "text": "L = m r² ω = {{L|2}} kg m²/s",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A mass on a circle",
+   "text": "A body of mass \\( m \\) moves on a circle of radius \\( r \\) with speed \\( v \\). Its linear momentum \\( p = mv \\) is along the tangent, perpendicular to the radius.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "m": 1,
+      "v": 3,
+      "r": 1.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Definition",
+   "text": "The angular momentum about the centre is \\( L = r\\,p = mvr \\). It is a vector along the **axis** (right-hand rule)\\; here \\( L = {{L|2}} \\) kg m² s⁻¹.",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "m": 1,
+      "v": 3,
+      "r": 1.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "In terms of ω",
+   "text": "With \\( v = r\\omega \\): \\( L = mr^2\\omega = I\\omega \\) for a point mass, \\( I = mr^2 \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "m": 1,
+      "v": 3,
+      "r": 1.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Larger radius",
+   "text": "Double \\( r \\) at the same \\( v \\): \\( L \\) doubles.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "m": 1,
+      "v": 3,
+      "r": 1.5
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "r": 3
+     },
+     "at": 0,
+     "dur": 2800
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change \\( m \\), \\( v \\) and \\( r \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "m": 1,
+      "v": 3,
+      "r": 1.5
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "L",
+   "value": "{{L|2}} kg m²/s",
+   "role": "mom"
+  },
+  {
+   "label": "m",
+   "value": "{{m|1}} kg",
+   "role": "dis"
+  },
+  {
+   "label": "v",
+   "value": "{{v|1}} m/s",
+   "role": "vel"
+  },
+  {
+   "label": "r",
+   "value": "{{r|1}} m",
+   "role": "ang"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Angular momentum",
+   "tex": "L = rp\\sin\\varphi = mvr = mr^2\\omega,\\qquad \\vec L = \\vec r\\times\\vec p",
+   "text": "On a circle φ = 90°. Unit: kg m² s⁻¹."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 2 kg body moves at 3 m/s on a circle of radius 1.5 m. Find L (kg m²/s).",
+   "answer": 9.0,
+   "hint": "L = m v r.",
+   "explain": "\\( 2\\times3\\times1.5 = 9 \\).",
+   "tolerance": 0.05,
+   "unit": "kg m²/s"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 0.5 kg ball of radius 2 m turns at 3 rad/s. Find L (kg m²/s).",
+   "answer": 6.0,
+   "hint": "L = m r² ω.",
+   "explain": "\\( 0.5\\times4\\times3 = 6 \\).",
+   "tolerance": 0.05,
+   "unit": "kg m²/s"
+  }
+ ],
+ "takeaways": [
+  "**L = mvr = mr²ω**, along the axis."
+ ]
+}

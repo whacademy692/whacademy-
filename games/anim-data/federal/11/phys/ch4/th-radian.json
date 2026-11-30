@@ -1,0 +1,435 @@
+{
+ "id": "g11-phys-c4-th-radian",
+ "title": "Radian measure: θ = S / r",
+ "summary": "The angle in radians is arc ÷ radius, so it is the same for every circle: one radian when the arc equals the radius.",
+ "alt": "How is an angle measured in radians, and what is one radian?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Angle θ (°)",
+   "type": "number",
+   "min": 10,
+   "max": 360,
+   "step": 1,
+   "default": 60,
+   "unit": "°",
+   "role": "ang"
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "default": 4,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "thr": "th*pi/180",
+  "S1": "2*thr",
+  "S2": "4*thr"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c1",
+   "c": [
+    6.45,
+    9.3
+   ],
+   "r": 3.0,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c2",
+   "c": [
+    6.45,
+    9.3
+   ],
+   "r": 1.5,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s3",
+   "from": [
+    6.45,
+    9.3
+   ],
+   "to": [
+    9.45,
+    9.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s4",
+   "from": [
+    6.45,
+    9.3
+   ],
+   "to": [
+    "6.45+(3.0)*cos(th)",
+    "9.3+(3.0)*sin(th)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "arc",
+   "id": "a5",
+   "c": [
+    6.45,
+    9.3
+   ],
+   "r": 3.0,
+   "from": 0,
+   "to": "th",
+   "role": "dis",
+   "strokeWidth": 5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "arc",
+   "id": "a6",
+   "c": [
+    6.45,
+    9.3
+   ],
+   "r": 1.5,
+   "from": 0,
+   "to": "th",
+   "role": "ang",
+   "strokeWidth": 5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t7",
+   "at": [
+    "6.45+(3.55)*cos(th/2)",
+    "9.3+(3.55)*sin(th/2)"
+   ],
+   "text": "S₂",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t8",
+   "at": [
+    "6.45+(2.05)*cos(th/2)",
+    "9.3+(2.05)*sin(th/2)"
+   ],
+   "text": "S₁",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t9",
+   "at": [
+    7.2,
+    8.8
+   ],
+   "text": "r₁",
+   "role": "ang",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t10",
+   "at": [
+    8.75,
+    8.8
+   ],
+   "text": "r₂",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t11",
+   "at": [
+    5.45,
+    9.3
+   ],
+   "text": "θ",
+   "role": "tim",
+   "size": "m",
+   "bold": true,
+   "visible": "th<200"
+  },
+  {
+   "type": "text",
+   "id": "t12",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "S₁ / r₁ = {{S1|2}} / 2 = {{thr|2}} rad",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t13",
+   "at": [
+    6.45,
+    3.4
+   ],
+   "text": "S₂ / r₂ = {{S2|2}} / 4 = {{thr|2}} rad",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t14",
+   "at": [
+    6.45,
+    2.3
+   ],
+   "text": "same ratio for any radius:  θ = S / r",
+   "role": "tim",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Angle as a ratio",
+   "text": "The arc \\( S \\) on a circle of radius \\( r \\) subtends the angle \\( \\theta = S/r \\). Here \\( \\theta = {{th|0}}^\\circ \\): the small and the big circle give the **same** ratio \\( {{thr|2}} \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "th": 60
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "One radian",
+   "text": "When the arc is as long as the radius, \\( S = r \\) and \\( \\theta = 1 \\) rad. Slide to **57.3°**: both ratios read 1.",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "th": 20
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 57.3
+     },
+     "at": 0,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Half a circle",
+   "text": "A half circle has \\( S = \\pi r \\), so \\( \\theta = \\pi \\) rad \\( = 180^\\circ \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "th": 100
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 180
+     },
+     "at": 0,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Full circle",
+   "text": "The whole rim is \\( S = 2\\pi r \\), so \\( \\theta = 2\\pi \\) rad \\( = 360^\\circ \\)\\; hence \\( 1\\text{ rad} = 57.3^\\circ \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "th": 200
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 360
+     },
+     "at": 0,
+     "dur": 2800
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Drag the angle: the ratio \\( S/r \\) is always \\( \\theta \\) in radians.",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "th": 60
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "θ",
+   "value": "{{th|0}}°",
+   "role": "ang"
+  },
+  {
+   "label": "θ in rad",
+   "value": "{{thr|2}}",
+   "role": "ang"
+  },
+  {
+   "label": "S₁ (r₁ = 2 cm)",
+   "value": "{{S1|2}} cm",
+   "role": "ang"
+  },
+  {
+   "label": "S₂ (r₂ = 4 cm)",
+   "value": "{{S2|2}} cm",
+   "role": "dis"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Radian",
+   "tex": "\\theta = \\dfrac{S}{r},\\qquad 2\\pi\\text{ rad} = 360^\\circ,\\qquad 1\\text{ rad} = 57.3^\\circ",
+   "text": "θ is a ratio of two lengths, so it has no unit (the radian is a convenient name)."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Convert 90° to radians.",
+   "answer": 1.57,
+   "hint": "Multiply by π/180.",
+   "explain": "\\( 90\\times\\pi/180 = 1.57 \\) rad.",
+   "tolerance": 0.01,
+   "unit": "rad"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "An arc of 6 cm on a circle of radius 3 cm subtends what angle (rad)?",
+   "answer": 2.0,
+   "hint": "θ = S/r.",
+   "explain": "\\( 6/3 = 2 \\) rad.",
+   "tolerance": 0.01,
+   "unit": "rad"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "How many radians in a full circle?",
+   "options": [
+    {
+     "id": "a",
+     "label": "2π"
+    },
+    {
+     "id": "b",
+     "label": "π"
+    },
+    {
+     "id": "c",
+     "label": "360"
+    }
+   ],
+   "answer": "a",
+   "hint": "S = 2πr.",
+   "explain": "\\( 2\\pi r/r = 2\\pi \\)."
+  }
+ ],
+ "takeaways": [
+  "**θ = S / r**\\; 2π rad = 360°\\; 1 rad = 57.3°."
+ ]
+}

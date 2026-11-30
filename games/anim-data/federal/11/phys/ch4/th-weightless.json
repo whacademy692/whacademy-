@@ -1,0 +1,446 @@
+{
+ "id": "g11-phys-c4-th-weightless",
+ "title": "Weightlessness in a satellite",
+ "summary": "In orbit the whole satellite and astronaut fall together\\; the apparent weight N = m(g′ − v²/r) is zero at orbital speed.",
+ "alt": "Why do astronauts in orbit feel weightless although gravity still acts?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "grav": {
+   "label": "Gravity (g)",
+   "color": "#dc2626",
+   "text": "Gravity, g = 9.8 m s-2 downward.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#059669",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / zero",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or lost.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "f",
+   "label": "Speed as a fraction of orbital speed",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0,
+   "role": "vel"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "N": "1-f*f",
+  "bh": "4.0*N+0.02",
+  "ang": "90-t*20*f",
+  "rd": "3.7"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c271",
+   "c": [
+    4.4,
+    4.8
+   ],
+   "r": 1.0,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.3,
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c272",
+   "c": [
+    4.4,
+    4.8
+   ],
+   "r": "rd",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c273",
+   "c": [
+    "4.4+(rd)*cos(ang)",
+    "4.8+(rd)*sin(ang)"
+   ],
+   "r": 0.28,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v274",
+   "from": [
+    "4.4+(rd)*cos(ang)",
+    "4.8+(rd)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(rd)*cos(ang)-1.4*cos(ang)",
+    "4.8+(rd)*sin(ang)-1.4*sin(ang)"
+   ],
+   "role": "grav",
+   "strokeWidth": 4,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t275",
+   "at": [
+    "4.4+(rd)*cos(ang)+0.7",
+    "4.8+(rd)*sin(ang)+0.2"
+   ],
+   "text": "mg′",
+   "role": "grav",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v276",
+   "from": [
+    "4.4+(rd)*cos(ang)",
+    "4.8+(rd)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(rd)*cos(ang)+1.4*N*cos(ang)",
+    "4.8+(rd)*sin(ang)+1.4*N*sin(ang)"
+   ],
+   "role": "ok",
+   "strokeWidth": 4,
+   "visible": "lv>=2 && N>0.1"
+  },
+  {
+   "type": "text",
+   "id": "t277",
+   "at": [
+    4.4,
+    4.8
+   ],
+   "text": "Earth",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r278",
+   "x": 9.0,
+   "y": 7.0,
+   "w": 1.2,
+   "h": 4.0,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r279",
+   "x": 9.0,
+   "y": 7.0,
+   "w": 1.2,
+   "h": "bh",
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.5,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t280",
+   "at": [
+    9.6,
+    6.55
+   ],
+   "text": "scale",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t281",
+   "at": [
+    9.6,
+    11.4
+   ],
+   "text": "N",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t282",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "f = 0: at rest on a platform, N = m g′",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1 && f<0.1"
+  },
+  {
+   "type": "text",
+   "id": "t283",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "N = m ( g′ − v² / r )  falls as v rises",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2 && f>=0.1 && f<0.95"
+  },
+  {
+   "type": "text",
+   "id": "t284",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "v = √(g′ r):  N = 0, weightless",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3 && f>=0.95"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Gravity does not vanish",
+   "text": "At 400 km up gravity is still about 89 % of its value on the ground. The astronaut feels weightless because of how she moves, not because \\( g \\) is zero.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "f": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Apparent weight",
+   "text": "The scale reads the normal force \\( N \\): \\( mg' - N = \\dfrac{mv^2}{r} \\), so \\( N = m\\left(g' - \\dfrac{v^2}{r}\\right) \\). Raise the speed and the reading falls.",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "f": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "f": 0.7
+     },
+     "at": 0,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Orbital speed",
+   "text": "At \\( v = \\sqrt{g'r} \\) gravity supplies **all** the centripetal force: \\( N = 0 \\). Satellite and astronaut fall together around the Earth: weightlessness.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "f": 0.7
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "f": 1
+     },
+     "at": 0,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Try it",
+   "text": "Change the speed from 0 to the orbital speed.",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "f": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "v / v_orbit",
+   "value": "{{f|2}}",
+   "role": "vel"
+  },
+  {
+   "label": "N / (m g′)",
+   "value": "{{N|2}}",
+   "role": "ok"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Weightlessness",
+   "tex": "N = m\\left(g' - \\dfrac{v^2}{r}\\right) = 0\\ \\text{when}\\ v = \\sqrt{g'r}",
+   "text": "g′ is the gravitational acceleration at the orbit."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "An astronaut in a circular orbit feels weightless because:",
+   "options": [
+    {
+     "id": "a",
+     "label": "Gravity supplies exactly the centripetal force, so N = 0"
+    },
+    {
+     "id": "b",
+     "label": "There is no gravity in space"
+    },
+    {
+     "id": "c",
+     "label": "The Earth’s pull is cancelled by the Moon"
+    }
+   ],
+   "answer": "a",
+   "hint": "N = m(g′ − v²/r).",
+   "explain": "At v = √(g′r) the normal force is zero."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "At orbital speed the scale reading under the astronaut is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "Zero"
+    },
+    {
+     "id": "b",
+     "label": "mg′"
+    },
+    {
+     "id": "c",
+     "label": "Half of mg′"
+    }
+   ],
+   "answer": "a",
+   "hint": "N = m(g′ − v²/r).",
+   "explain": "v² / r = g′ so N = 0."
+  }
+ ],
+ "takeaways": [
+  "**Weightless = free fall**: N = 0 although gravity acts."
+ ]
+}

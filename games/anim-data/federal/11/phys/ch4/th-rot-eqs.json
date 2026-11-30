@@ -1,0 +1,477 @@
+{
+ "id": "g11-phys-c4-th-rot-eqs",
+ "title": "Equations of angular motion",
+ "summary": "On the ω–t graph the slope is α and the area is θ, which gives the three equations (the analogue of v_f = v_i + at, S, 2aS).",
+ "alt": "How do the equations of angular motion come from the ω–t graph?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "wi",
+   "label": "Initial ω_i (rad/s)",
+   "type": "number",
+   "min": 0,
+   "max": 6,
+   "step": 0.5,
+   "default": 2,
+   "unit": "rad/s",
+   "role": "vel"
+  },
+  {
+   "id": "al",
+   "label": "Angular acceleration α (rad/s²)",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "unit": "rad/s²",
+   "role": "acc"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "number",
+   "min": 0.5,
+   "max": 6,
+   "step": 0.1,
+   "default": 4,
+   "unit": "s",
+   "role": "tim"
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "wf": "wi+al*t",
+  "th": "wi*t+0.5*al*t*t",
+  "wm": "max(8,wi+al*6)",
+  "sx": "7.6/6",
+  "sy": "5.0/wm",
+  "chk": "wf*wf",
+  "chk2": "wi*wi+2*al*th"
+ },
+ "shapes": [
+  {
+   "type": "vector",
+   "id": "v43",
+   "from": [
+    2.4,
+    7.6
+   ],
+   "to": [
+    10.700000000000001,
+    7.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v44",
+   "from": [
+    2.4,
+    7.6
+   ],
+   "to": [
+    2.4,
+    13.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t45",
+   "at": [
+    10.3,
+    7.1
+   ],
+   "text": "t (s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t46",
+   "at": [
+    3.3,
+    13.55
+   ],
+   "text": "ω (rad/s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g47",
+   "role": "vel",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "2.4+sx*t*u",
+   "y": "7.6+sy*(wi+al*t*u)",
+   "var": "u"
+  },
+  {
+   "type": "polygon",
+   "id": "pg48",
+   "pts": [
+    [
+     2.4,
+     7.6
+    ],
+    [
+     "2.4+sx*t",
+     7.6
+    ],
+    [
+     "2.4+sx*t",
+     "7.6+sy*wi"
+    ],
+    [
+     2.4,
+     "7.6+sy*wi"
+    ]
+   ],
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1.5,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "polygon",
+   "id": "pg49",
+   "pts": [
+    [
+     2.4,
+     "7.6+sy*wi"
+    ],
+    [
+     "2.4+sx*t",
+     "7.6+sy*wi"
+    ],
+    [
+     "2.4+sx*t",
+     "7.6+sy*wf"
+    ]
+   ],
+   "role": "acc",
+   "fill": "acc",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1.5,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t50",
+   "at": [
+    "2.4+sx*t/2",
+    "7.6+sy*wi/2"
+   ],
+   "text": "ω_i t",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3 && wi>0.9"
+  },
+  {
+   "type": "text",
+   "id": "t51",
+   "at": [
+    "2.4+sx*t*0.72",
+    "7.6+sy*(wi+al*t*0.3)+0.45"
+   ],
+   "text": "½αt²",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3 && al>0.4"
+  },
+  {
+   "type": "segment",
+   "id": "s52",
+   "from": [
+    2.4,
+    "7.6+sy*wi"
+   ],
+   "to": [
+    "2.4+sx*t",
+    "7.6+sy*wi"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ],
+   "visible": "lv>=2"
+  },
+  {
+   "type": "segment",
+   "id": "s53",
+   "from": [
+    "2.4+sx*t",
+    7.6
+   ],
+   "to": [
+    "2.4+sx*t",
+    "7.6+sy*wf"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ],
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t54",
+   "at": [
+    "2.4+sx*t",
+    "7.6-0.5"
+   ],
+   "text": "t",
+   "role": "tim",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t55",
+   "at": [
+    6.45,
+    5.5
+   ],
+   "text": "ω_f = ω_i + α t = {{wf|1}} rad/s",
+   "role": "vel",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t56",
+   "at": [
+    6.45,
+    4.5
+   ],
+   "text": "θ = ω_i t + ½ α t² = {{th|1}} rad",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t57",
+   "at": [
+    6.45,
+    3.5
+   ],
+   "text": "ω_f² = ω_i² + 2αθ :  {{chk|1}} = {{chk2|1}}",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The ω–t graph",
+   "text": "The line starts at \\( \\omega_i \\) and rises with slope \\( \\alpha \\), reaching \\( \\omega_f \\) at time \\( t \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "wi": 2,
+      "al": 1,
+      "t": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Slope gives equation 1",
+   "text": "Slope \\( = \\alpha = \\dfrac{\\omega_f - \\omega_i}{t} \\), so \\( \\omega_f = \\omega_i + \\alpha t = {{wf|1}} \\) rad s⁻¹.",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "wi": 2,
+      "al": 1,
+      "t": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Area gives equation 2",
+   "text": "The area under the line is the angle turned: rectangle \\( \\omega_i t \\) plus triangle \\( \\tfrac12\\alpha t^2 \\), so \\( \\theta = \\omega_i t + \\tfrac12\\alpha t^2 = {{th|1}} \\) rad.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "wi": 2,
+      "al": 1,
+      "t": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Eliminate t: equation 3",
+   "text": "Eliminating \\( t \\): \\( \\omega_f^2 = \\omega_i^2 + 2\\alpha\\theta \\). Check: \\( {{chk|1}} = {{chk2|1}} \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "wi": 2,
+      "al": 1,
+      "t": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change the sliders\\; the three equations always agree. They are the linear equations with \\( v\\to\\omega \\), \\( a\\to\\alpha \\), \\( S\\to\\theta \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "wi": 2,
+      "al": 1,
+      "t": 4
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "ω_f",
+   "value": "{{wf|1}} rad/s",
+   "role": "vel"
+  },
+  {
+   "label": "θ",
+   "value": "{{th|1}} rad",
+   "role": "dis"
+  },
+  {
+   "label": "Slope = α",
+   "value": "{{al|1}} rad/s²",
+   "role": "acc"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Table 4.1",
+   "tex": "\\omega_f = \\omega_i + \\alpha t,\\quad \\theta = \\omega_i t + \\tfrac12\\alpha t^2,\\quad \\omega_f^2 = \\omega_i^2 + 2\\alpha\\theta",
+   "text": "Valid for constant angular acceleration."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A wheel at ω_i = 3 rad/s has α = 2 rad/s² for 5 s. Find θ (rad).",
+   "answer": 40.0,
+   "hint": "θ = ω_i t + ½αt².",
+   "explain": "\\( 15 + 25 = 40 \\) rad.",
+   "tolerance": 0.1,
+   "unit": "rad"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A wheel speeds from rest with α = 4 rad/s² through θ = 8 rad. Find ω_f (rad/s).",
+   "answer": 8.0,
+   "hint": "ω_f² = 2αθ.",
+   "explain": "\\( \\sqrt{2\\times4\\times8} = 8 \\) rad/s.",
+   "tolerance": 0.05,
+   "unit": "rad/s"
+  }
+ ],
+ "takeaways": [
+  "Slope = α\\; area = θ\\; **ω_f² = ω_i² + 2αθ**."
+ ]
+}

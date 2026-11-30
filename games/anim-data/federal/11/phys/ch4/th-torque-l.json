@@ -1,0 +1,450 @@
+{
+ "id": "g11-phys-c4-th-torque-l",
+ "title": "Torque and angular momentum: τ = ΔL/Δt = Iα",
+ "summary": "A constant torque makes L grow steadily: τ = dL/dt, which for fixed I gives τ = Iα.",
+ "alt": "How is torque related to the rate of change of angular momentum?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "mom": {
+   "label": "Momentum",
+   "color": "#0891b2",
+   "text": "Momentum and angular momentum.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "tau",
+   "label": "Torque τ (N m)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "default": 6,
+   "unit": "N m",
+   "role": "acc"
+  },
+  {
+   "id": "I",
+   "label": "Moment of inertia I (kg m²)",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "default": 2,
+   "unit": "kg m²",
+   "role": "dis"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 0.8,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "al": "tau/I",
+  "w": "al*t",
+  "L": "I*w",
+  "Lt": "tau*t",
+  "ang": "0.5*al*t*t*180/pi*0.3",
+  "hl": "min(0.12*L+0.05,4.5)",
+  "ta": "min(0.3*tau+0.5,3.2)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c236",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": 2.2,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.2,
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c237",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s238",
+   "from": [
+    4.4,
+    10.0
+   ],
+   "to": [
+    "4.4+(2.2)*cos(ang)",
+    "10.0+(2.2)*sin(ang)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c239",
+   "c": [
+    "4.4+(1.5)*cos(ang+180)",
+    "10.0+(1.5)*sin(ang+180)"
+   ],
+   "r": 0.2,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1
+  },
+  {
+   "type": "arc",
+   "id": "a240",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": 2.75,
+   "from": 20,
+   "to": "20+ta*30",
+   "role": "acc",
+   "strokeWidth": 5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t241",
+   "at": [
+    6.6000000000000005,
+    12.5
+   ],
+   "text": "τ",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v242",
+   "from": [
+    10.4,
+    7.1
+   ],
+   "to": [
+    10.4,
+    "7.1+hl"
+   ],
+   "role": "mom",
+   "strokeWidth": 5,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t243",
+   "at": [
+    11.4,
+    "7.1+hl"
+   ],
+   "text": "L",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t244",
+   "at": [
+    10.4,
+    6.6
+   ],
+   "text": "axis",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t245",
+   "at": [
+    6.45,
+    5.3
+   ],
+   "text": "L grows steadily:  L = τ t = {{Lt|1}} kg m²/s",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t246",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "τ = ΔL / Δt = I Δω / Δt = I α",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t247",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "α = τ / I = {{al|2}} rad/s²",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A constant torque",
+   "text": "A constant torque \\( \\tau \\) acts on a wheel that starts from rest. The wheel spins faster and faster.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "tau": 6,
+      "I": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Angular momentum grows",
+   "text": "Newton’s second law in rotational form: \\( \\tau = \\dfrac{\\Delta L}{\\Delta t} \\). A constant \\( \\tau \\) adds the **same** \\( L \\) every second, so \\( L = \\tau t \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "tau": 6,
+      "I": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "For a fixed I",
+   "text": "With \\( L = I\\omega \\) and constant \\( I \\): \\( \\tau = I\\dfrac{\\Delta\\omega}{\\Delta t} = I\\alpha \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "tau": 6,
+      "I": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Heavier wheel",
+   "text": "Same torque, larger \\( I \\): \\( \\alpha = \\tau/I \\) is **smaller** — it is harder to speed up.",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "tau": 6,
+      "I": 2
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "I": 4
+     },
+     "at": 0,
+     "dur": 2800
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change \\( \\tau \\) and \\( I \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "tau": 6,
+      "I": 2
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "α = τ / I",
+   "value": "{{al|2}} rad/s²",
+   "role": "ang"
+  },
+  {
+   "label": "ω",
+   "value": "{{w|2}} rad/s",
+   "role": "vel"
+  },
+  {
+   "label": "L = I ω",
+   "value": "{{L|2}} kg m²/s",
+   "role": "mom"
+  },
+  {
+   "label": "t",
+   "value": "{{t|2}} s",
+   "role": "tim"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Torque and L",
+   "tex": "\\tau = \\dfrac{dL}{dt},\\qquad \\tau = I\\alpha\\ \\ (\\text{fixed } I)",
+   "text": "The rotational form of F = ma."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A torque of 6 N m acts on a wheel of I = 2 kg m². Find α (rad/s²).",
+   "answer": 3.0,
+   "hint": "α = τ/I.",
+   "explain": "\\( 6/2 = 3 \\).",
+   "tolerance": 0.05,
+   "unit": "rad/s²"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "For how many seconds must 6 N m act on a body at rest to give L = 12 kg m²/s?",
+   "answer": 2.0,
+   "hint": "L = τ t.",
+   "explain": "\\( 12/6 = 2 \\) s.",
+   "tolerance": 0.05,
+   "unit": "s"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "The same torque acts on a wheel with twice the moment of inertia. α becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "Half"
+    },
+    {
+     "id": "b",
+     "label": "Double"
+    },
+    {
+     "id": "c",
+     "label": "Unchanged"
+    }
+   ],
+   "answer": "a",
+   "hint": "α = τ/I.",
+   "explain": "α is inversely proportional to I."
+  }
+ ],
+ "takeaways": [
+  "**τ = dL/dt = Iα**."
+ ]
+}

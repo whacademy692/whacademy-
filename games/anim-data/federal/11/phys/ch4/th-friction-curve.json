@@ -1,0 +1,529 @@
+{
+ "id": "g11-phys-c4-th-friction-curve",
+ "title": "Friction as the centripetal force: v_max = √(μ r g)",
+ "summary": "On a level curve friction supplies mv²/r\\; it can give at most μmg, so the safe speed is √(μ r g).",
+ "alt": "What limits the speed of a car on a level curve?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#059669",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / zero",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or lost.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "mu",
+   "label": "Friction coefficient μ",
+   "type": "number",
+   "min": 0.2,
+   "max": 1,
+   "step": 0.1,
+   "default": 0.6,
+   "role": "dis"
+  },
+  {
+   "id": "r",
+   "label": "Radius r (m)",
+   "type": "number",
+   "min": 20,
+   "max": 60,
+   "step": 5,
+   "default": 30,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "v",
+   "label": "Speed v (m/s)",
+   "type": "number",
+   "min": 5,
+   "max": 20,
+   "step": 1,
+   "default": 12,
+   "unit": "m/s",
+   "role": "vel"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "need": "v*v/r",
+  "avail": "mu*9.8",
+  "good": "need<=avail?1:0",
+  "vmax": "sqrt(mu*r*9.8)",
+  "w": "v/r",
+  "ang": "w*t*180/pi*0.6",
+  "fl": "0.25*min(need,avail)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c155",
+   "c": [
+    3.9,
+    9.6
+   ],
+   "r": 2.9,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c156",
+   "c": [
+    3.9,
+    9.6
+   ],
+   "r": 2.1,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c157",
+   "c": [
+    3.9,
+    9.6
+   ],
+   "r": 0.09,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "c158",
+   "c": [
+    "3.9+(2.5)*cos(ang)",
+    "9.6+(2.5)*sin(ang)"
+   ],
+   "r": 0.3,
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2,
+   "visible": "good>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c159",
+   "c": [
+    "3.9+(2.5)*cos(ang)",
+    "9.6+(2.5)*sin(ang)"
+   ],
+   "r": 0.3,
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2,
+   "visible": "good<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v160",
+   "from": [
+    "3.9+(2.5)*cos(ang)",
+    "9.6+(2.5)*sin(ang)"
+   ],
+   "to": [
+    "3.9+(2.5)*cos(ang)+fl*cos(ang+180)",
+    "9.6+(2.5)*sin(ang)+fl*sin(ang+180)"
+   ],
+   "role": "acc",
+   "strokeWidth": 4.5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t161",
+   "at": [
+    3.9,
+    6.05
+   ],
+   "text": "top view of a level curve",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=0"
+  },
+  {
+   "type": "text",
+   "id": "t162",
+   "at": [
+    9.9,
+    12.9
+   ],
+   "text": "needed  v² / r",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "rect",
+   "id": "r163",
+   "x": 7.4,
+   "y": 11.5,
+   "w": "0.25*need",
+   "h": 0.7,
+   "role": "acc",
+   "fill": "acc",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t164",
+   "at": [
+    9.9,
+    10.6
+   ],
+   "text": "available  μ g",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "rect",
+   "id": "r165",
+   "x": 7.4,
+   "y": 9.2,
+   "w": "0.25*avail",
+   "h": 0.7,
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t166",
+   "at": [
+    9.9,
+    8.3
+   ],
+   "text": "GRIPS",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "lv>=2 && good>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t167",
+   "at": [
+    9.9,
+    8.3
+   ],
+   "text": "SKIDS",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "lv>=2 && good<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t168",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "friction gives F_c = m v² / r  (up to μ m g)",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t169",
+   "at": [
+    6.45,
+    4.2
+   ],
+   "text": "safe if  v² / r ≤ μ g",
+   "role": "tim",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t170",
+   "at": [
+    6.45,
+    3.2
+   ],
+   "text": "v_max = √(μ r g) = {{vmax|1}} m/s",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Friction turns the car",
+   "text": "On a level road the only horizontal force is **friction** between the tyres and the road. It points to the centre and acts as the centripetal force.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "mu": 0.6,
+      "r": 30,
+      "v": 12
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Need versus available",
+   "text": "The car needs \\( F_c = \\dfrac{mv^2}{r} \\). Friction can give at most \\( \\mu_s mg \\). Compare per kilogram: \\( v^2/r \\) against \\( \\mu g \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "mu": 0.6,
+      "r": 30,
+      "v": 12
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The speed limit",
+   "text": "The limit is \\( \\dfrac{mv^2}{r} = \\mu mg \\), so \\( v_{max} = \\sqrt{\\mu r g} = {{vmax|1}} \\) m s⁻¹ for \\( \\mu = 0.6 \\), \\( r = 30 \\) m. The mass cancels.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "mu": 0.6,
+      "r": 30,
+      "v": 12
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Too fast",
+   "text": "Raise the speed past \\( v_{max} \\): the needed \\( v^2/r \\) beats \\( \\mu g \\) and the car **skids** outward.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "mu": 0.6,
+      "r": 30,
+      "v": 12
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "v": 18
+     },
+     "at": 0,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wet road",
+   "text": "A wet road has a smaller \\( \\mu \\): the safe speed drops.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "mu": 0.6,
+      "r": 30,
+      "v": 12
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "mu": 0.3
+     },
+     "at": 0,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Try it",
+   "text": "Change \\( \\mu \\), \\( r \\) and \\( v \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "mu": 0.6,
+      "r": 30,
+      "v": 12
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "v²/r",
+   "value": "{{need|2}} m/s²",
+   "role": "acc"
+  },
+  {
+   "label": "μ g",
+   "value": "{{avail|2}} m/s²",
+   "role": "ok"
+  },
+  {
+   "label": "v_max",
+   "value": "{{vmax|1}} m/s",
+   "role": "ang"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Level curve",
+   "tex": "\\dfrac{mv^2}{r} \\le \\mu_s mg \\;\\Rightarrow\\; v_{max} = \\sqrt{\\mu_s r g}",
+   "text": "Friction supplies the centripetal force."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Find v_max (m/s) for μ = 0.6, r = 30 m, g = 9.8.",
+   "answer": 13.3,
+   "hint": "v_max = √(μ r g).",
+   "explain": "\\( \\sqrt{0.6\\times30\\times9.8} = 13.3 \\) m/s.",
+   "tolerance": 0.1,
+   "unit": "m/s"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "The road becomes wet (μ halves). The safe speed:",
+   "options": [
+    {
+     "id": "a",
+     "label": "Falls by a factor √2"
+    },
+    {
+     "id": "b",
+     "label": "Halves"
+    },
+    {
+     "id": "c",
+     "label": "Stays the same"
+    }
+   ],
+   "answer": "a",
+   "hint": "v_max ∝ √μ.",
+   "explain": "v_max is proportional to √μ."
+  }
+ ],
+ "takeaways": [
+  "**v_max = √(μ r g)**\\; friction provides F_c."
+ ]
+}

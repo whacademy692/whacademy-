@@ -1,0 +1,395 @@
+{
+ "id": "g11-phys-c4-th-alpha-point",
+ "title": "Torque and angular acceleration of a point mass",
+ "summary": "A tangential force F on a mass m at radius r gives F = m r α, so τ = r F = m r² α = I α.",
+ "alt": "How does the torque on a point mass give the angular acceleration?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "acc": {
+   "label": "Acceleration",
+   "color": "#ea580c",
+   "text": "Acceleration.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "mom": {
+   "label": "Momentum",
+   "color": "#0891b2",
+   "text": "Momentum and angular momentum.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "F",
+   "label": "Tangential force F (N)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "default": 6,
+   "unit": "N",
+   "role": "acc"
+  },
+  {
+   "id": "m",
+   "label": "Mass m (kg)",
+   "type": "number",
+   "min": 0.5,
+   "max": 4,
+   "step": 0.5,
+   "default": 2,
+   "unit": "kg",
+   "role": "dis"
+  },
+  {
+   "id": "r",
+   "label": "Radius r (m)",
+   "type": "number",
+   "min": 0.25,
+   "max": 1,
+   "step": 0.25,
+   "default": 0.5,
+   "unit": "m",
+   "role": "ang"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 0.7,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "al": "F/(m*r)",
+  "tau": "r*F",
+  "I": "m*r*r",
+  "ang": "0.5*al*t*t*180/pi*0.25",
+  "R": "4.0*r+0.8",
+  "lf": "0.2*F+0.4"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c262",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "c263",
+   "c": [
+    4.4,
+    10.0
+   ],
+   "r": "R",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s264",
+   "from": [
+    4.4,
+    10.0
+   ],
+   "to": [
+    "4.4+(R)*cos(ang)",
+    "10.0+(R)*sin(ang)"
+   ],
+   "role": "ang",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c265",
+   "c": [
+    "4.4+(R)*cos(ang)",
+    "10.0+(R)*sin(ang)"
+   ],
+   "r": 0.26,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v266",
+   "from": [
+    "4.4+(R)*cos(ang)",
+    "10.0+(R)*sin(ang)"
+   ],
+   "to": [
+    "4.4+(R)*cos(ang)+lf*cos(ang+90)",
+    "10.0+(R)*sin(ang)+lf*sin(ang+90)"
+   ],
+   "role": "acc",
+   "strokeWidth": 5,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t267",
+   "at": [
+    "4.4+(R)*cos(ang)+(lf+0.5)*cos(ang+90)",
+    "10.0+(R)*sin(ang)+(lf+0.5)*sin(ang+90)"
+   ],
+   "text": "F",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t268",
+   "at": [
+    6.45,
+    5.4
+   ],
+   "text": "Newton:  F = m a_T = m r α",
+   "role": "acc",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t269",
+   "at": [
+    6.45,
+    4.4
+   ],
+   "text": "multiply by r:  τ = r F = m r² α = I α",
+   "role": "mom",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t270",
+   "at": [
+    6.45,
+    3.4
+   ],
+   "text": "α = τ / I = {{tau|2}} / {{I|2}} = {{al|2}} rad/s²",
+   "role": "ang",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A force on a small mass",
+   "text": "A small mass \\( m \\) on a light rod of length \\( r \\) is pushed by a force \\( F \\) **along the tangent**.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "F": 6,
+      "m": 2,
+      "r": 0.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Newton’s second law",
+   "text": "The tangential acceleration is \\( a_T = r\\alpha \\), so \\( F = ma_T = mr\\alpha \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "F": 6,
+      "m": 2,
+      "r": 0.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Multiply by r",
+   "text": "\\( rF = mr^2\\alpha \\), that is \\( \\tau = I\\alpha \\) with \\( I = mr^2 \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "F": 6,
+      "m": 2,
+      "r": 0.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Numbers",
+   "text": "\\( \\tau = 0.5\\times6 = 3 \\) N m, \\( I = 2\\times0.25 = 0.5 \\) kg m², so \\( \\alpha = {{al|2}} \\) rad s⁻².",
+   "actions": [
+    {
+     "set": {
+      "lv": 4,
+      "F": 6,
+      "m": 2,
+      "r": 0.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change \\( F \\), \\( m \\) and \\( r \\).",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "F": 6,
+      "m": 2,
+      "r": 0.5
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "τ = rF",
+   "value": "{{tau|2}} N m",
+   "role": "mom"
+  },
+  {
+   "label": "I = m r²",
+   "value": "{{I|2}} kg m²",
+   "role": "dis"
+  },
+  {
+   "label": "α",
+   "value": "{{al|2}} rad/s²",
+   "role": "ang"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Point mass",
+   "tex": "F = mr\\alpha\\;\\Rightarrow\\;\\tau = rF = mr^2\\alpha = I\\alpha",
+   "text": "The rotational form of Newton’s second law."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 6 N tangential force acts on a 2 kg mass at r = 0.5 m. Find α (rad/s²).",
+   "answer": 6.0,
+   "hint": "α = F/(m r).",
+   "explain": "\\( 6/(2\\times0.5) = 6 \\) rad/s².",
+   "tolerance": 0.05,
+   "unit": "rad/s²"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Find the torque τ (N m) in that case.",
+   "answer": 3.0,
+   "hint": "τ = r F.",
+   "explain": "\\( 0.5\\times6 = 3 \\) N m.",
+   "tolerance": 0.05,
+   "unit": "N m"
+  }
+ ],
+ "takeaways": [
+  "**τ = rF = mr²α = Iα**."
+ ]
+}

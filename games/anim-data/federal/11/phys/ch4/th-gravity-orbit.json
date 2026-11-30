@@ -1,0 +1,381 @@
+{
+ "id": "g11-phys-c4-th-gravity-orbit",
+ "title": "Gravity as the centripetal force: v = √(GM/r)",
+ "summary": "For a circular orbit gravity supplies the centripetal force, so v = √(GM/r) whatever the mass of the satellite.",
+ "alt": "How fast must a satellite move to stay in a circular orbit?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#2563eb",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#059669",
+   "text": "Displacement, arc length or height.",
+   "legend": true
+  },
+  "tim": {
+   "label": "Time",
+   "color": "#7c3aed",
+   "text": "Time.",
+   "legend": false
+  },
+  "grav": {
+   "label": "Gravity (g)",
+   "color": "#dc2626",
+   "text": "Gravity, g = 9.8 m s-2 downward.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object 1",
+   "color": "#2563eb",
+   "text": "The first object.",
+   "legend": true
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "rho",
+   "label": "Orbit radius r / R_E",
+   "type": "number",
+   "min": 1.06,
+   "max": 6.62,
+   "step": 0.01,
+   "default": 1.063,
+   "role": "dis"
+  },
+  {
+   "id": "t",
+   "label": "Time t (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s",
+   "role": "tim",
+   "speed": 1,
+   "loop": "repeat",
+   "auto": true
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.01,
+   "default": 5,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "rk": "rho*6371",
+  "v": "sqrt(398600/rk)",
+  "Tm": "2*pi*rk/v/60",
+  "Th": "Tm/60",
+  "gp": "9.8/(rho*rho)",
+  "rd": "1.5+2.8*(rho-1)/5.62",
+  "ang": "t*60/pow(rho,1.5)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c171",
+   "c": [
+    6.45,
+    10.2
+   ],
+   "r": 1.15,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.3,
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c172",
+   "c": [
+    6.45,
+    10.2
+   ],
+   "r": "rd",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t173",
+   "at": [
+    6.45,
+    10.2
+   ],
+   "text": "Earth",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c174",
+   "c": [
+    "6.45+(rd)*cos(ang)",
+    "10.2+(rd)*sin(ang)"
+   ],
+   "r": 0.22,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v175",
+   "from": [
+    "6.45+(rd)*cos(ang)",
+    "10.2+(rd)*sin(ang)"
+   ],
+   "to": [
+    "6.45+(rd)*cos(ang)+1.5*cos(ang+90)",
+    "10.2+(rd)*sin(ang)+1.5*sin(ang+90)"
+   ],
+   "role": "vel",
+   "strokeWidth": 4,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "vector",
+   "id": "v176",
+   "from": [
+    "6.45+(rd)*cos(ang)",
+    "10.2+(rd)*sin(ang)"
+   ],
+   "to": [
+    "6.45+(rd)*cos(ang)+1.4*cos(ang+180)",
+    "10.2+(rd)*sin(ang)+1.4*sin(ang+180)"
+   ],
+   "role": "grav",
+   "strokeWidth": 4,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t177",
+   "at": [
+    6.45,
+    5.4
+   ],
+   "text": "gravity = centripetal force:  GMm / r² = m v² / r",
+   "role": "grav",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t178",
+   "at": [
+    6.45,
+    4.4
+   ],
+   "text": "v = √(GM / r) :  the satellite’s mass cancels",
+   "role": "vel",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t179",
+   "at": [
+    6.45,
+    3.4
+   ],
+   "text": "r = {{rk|0}} km:  v = {{v|2}} km/s,  T = {{Th|2}} h",
+   "role": "tim",
+   "size": "s",
+   "bold": true,
+   "visible": "lv>=3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Gravity is the only force",
+   "text": "A satellite is acted on only by the Earth’s gravity. It always points to the centre, so it plays the role of the **centripetal force**.",
+   "actions": [
+    {
+     "set": {
+      "lv": 1,
+      "rho": 1.063
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Equate the two",
+   "text": "\\( \\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r} \\Rightarrow v = \\sqrt{\\dfrac{GM}{r}} \\). The satellite’s mass cancels\\; a higher orbit means a **smaller** speed.",
+   "actions": [
+    {
+     "set": {
+      "lv": 2,
+      "rho": 1.063
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Low orbit (ISS)",
+   "text": "At about 400 km (\\( r = 6771 \\) km): \\( v = {{v|2}} \\) km s⁻¹ and the period is \\( {{Th|2}} \\) h, about 92 minutes.",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "rho": 1.063
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "High orbit",
+   "text": "At \\( r \\approx 42\\,200 \\) km the speed falls to \\( {{v|2}} \\) km s⁻¹ and the period is \\( {{Th|1}} \\) h: the satellite stays above one point of the Earth (geostationary).",
+   "actions": [
+    {
+     "set": {
+      "lv": 3,
+      "rho": 1.063
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "rho": 6.62
+     },
+     "at": 0,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try it",
+   "text": "Change the orbit radius.",
+   "actions": [
+    {
+     "set": {
+      "lv": 5,
+      "rho": 1.063
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "r",
+   "value": "{{rk|0}} km",
+   "role": "dis"
+  },
+  {
+   "label": "v",
+   "value": "{{v|2}} km/s",
+   "role": "vel"
+  },
+  {
+   "label": "Period T",
+   "value": "{{Th|2}} h",
+   "role": "tim"
+  },
+  {
+   "label": "g at r",
+   "value": "{{gp|2}} m/s²",
+   "role": "grav"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Circular orbit",
+   "tex": "\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r} \\;\\Rightarrow\\; v = \\sqrt{\\dfrac{GM}{r}},\\qquad T = \\dfrac{2\\pi r}{v}",
+   "text": "GM = 3.986 × 10⁵ km³ s⁻² for the Earth."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Find the orbital speed (km/s) at r = 6771 km. Use GM = 398600 km³/s².",
+   "answer": 7.67,
+   "hint": "v = √(GM/r).",
+   "explain": "\\( \\sqrt{398600/6771} = 7.67 \\) km/s.",
+   "tolerance": 0.03,
+   "unit": "km/s"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "A satellite moves to a higher circular orbit. Its speed:",
+   "options": [
+    {
+     "id": "a",
+     "label": "Decreases"
+    },
+    {
+     "id": "b",
+     "label": "Increases"
+    },
+    {
+     "id": "c",
+     "label": "Is unchanged"
+    }
+   ],
+   "answer": "a",
+   "hint": "v = √(GM/r).",
+   "explain": "Larger r gives smaller v."
+  }
+ ],
+ "takeaways": [
+  "**v = √(GM/r)**: gravity is the centripetal force."
+ ]
+}
