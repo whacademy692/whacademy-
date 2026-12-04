@@ -13,7 +13,8 @@
 // v175: Class 11 Physics Unit 3 (Translatory Motion) game content + notes page added.
 // v178: Class 11 Physics Unit 4 (Rotational and Circular Motion) game content + notes page added.
 // v180: Class 11 Physics Unit 5 (Work and Energy) game content + notes page; Unit 4 notes page head fixed.
-const CACHE_VERSION = 'wha-v180';
+// v182: Class 11 Physics Unit 5 (Work and Energy) animations and questions; Unit 6 (Fluid Mechanics) notes page, animations, 3-D models and questions.
+const CACHE_VERSION = 'wha-v182';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -47,7 +48,7 @@ const STATIC_ASSETS = [
   'assets/css/pages/requests.css', 'assets/js/requests.js',
   'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',
   'assets/js/anim-expr.js', 'assets/js/anim-engine.js', 'assets/js/anim-shapes.js', 'assets/js/anim-ui.js',
-  'assets/js/anim-controls.js', 'assets/js/anim-scenes.js', 'assets/css/pages/anim-scenes.css',
+  'assets/js/anim-controls.js', 'assets/js/anim-scenes.js', 'assets/js/anim-fluid.js', 'assets/css/pages/anim-scenes.css',
   'assets/css/pages/boss-battle.css', 'assets/js/boss-battle.js', 'assets/js/badges.js',
   'assets/css/pages/boss-steps.css', 'assets/css/pages/boss-badges.css', 'assets/js/katex-render.js',
   'assets/css/pages/boss-kpk-exam.css', 'assets/js/boss-kpk-exam.js',

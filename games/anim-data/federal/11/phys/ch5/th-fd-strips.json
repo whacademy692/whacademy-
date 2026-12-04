@@ -1,0 +1,1315 @@
+{
+ "id": "g11-phys-c5-th-fd-strips",
+ "title": "Thin strips become the area",
+ "summary": "Cut the force–displacement graph into strips: as the strips get thinner their sum becomes the exact area.",
+ "alt": "How can we find the work when the force keeps changing?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "work": {
+   "label": "Work / useful",
+   "color": "#059669",
+   "text": "Positive work or useful energy.",
+   "legend": true
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "n",
+   "label": "Number of strips n",
+   "type": "number",
+   "min": 2,
+   "max": 60,
+   "step": 1,
+   "default": 4,
+   "role": "dis"
+  },
+  {
+   "id": "cur",
+   "label": "Force curve",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "Constant 10 N"
+    },
+    {
+     "value": 2,
+     "label": "Straight line 0 → 20 N"
+    },
+    {
+     "value": 3,
+     "label": "Curve up to 20 N"
+    }
+   ],
+   "default": 2
+  }
+ ],
+ "derived": {
+  "S1": "40",
+  "S2": "40*(n-1)/n",
+  "S3": "80*(n-1)*(2*n-1)/(6*n*n)",
+  "Sm": "S1*(cur==1)+S2*(cur==2)+S3*(cur==3)",
+  "A": "40*(cur==1)+40*(cur==2)+80/3*(cur==3)",
+  "w": "4/n"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r162",
+   "x": "1.6+2.5*0*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(0*w)*(cur==2)+1.25*sq(0*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>0"
+  },
+  {
+   "type": "rect",
+   "id": "r163",
+   "x": "1.6+2.5*1*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(1*w)*(cur==2)+1.25*sq(1*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>1"
+  },
+  {
+   "type": "rect",
+   "id": "r164",
+   "x": "1.6+2.5*2*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(2*w)*(cur==2)+1.25*sq(2*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>2"
+  },
+  {
+   "type": "rect",
+   "id": "r165",
+   "x": "1.6+2.5*3*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(3*w)*(cur==2)+1.25*sq(3*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>3"
+  },
+  {
+   "type": "rect",
+   "id": "r166",
+   "x": "1.6+2.5*4*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(4*w)*(cur==2)+1.25*sq(4*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>4"
+  },
+  {
+   "type": "rect",
+   "id": "r167",
+   "x": "1.6+2.5*5*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(5*w)*(cur==2)+1.25*sq(5*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>5"
+  },
+  {
+   "type": "rect",
+   "id": "r168",
+   "x": "1.6+2.5*6*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(6*w)*(cur==2)+1.25*sq(6*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>6"
+  },
+  {
+   "type": "rect",
+   "id": "r169",
+   "x": "1.6+2.5*7*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(7*w)*(cur==2)+1.25*sq(7*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>7"
+  },
+  {
+   "type": "rect",
+   "id": "r170",
+   "x": "1.6+2.5*8*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(8*w)*(cur==2)+1.25*sq(8*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>8"
+  },
+  {
+   "type": "rect",
+   "id": "r171",
+   "x": "1.6+2.5*9*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(9*w)*(cur==2)+1.25*sq(9*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>9"
+  },
+  {
+   "type": "rect",
+   "id": "r172",
+   "x": "1.6+2.5*10*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(10*w)*(cur==2)+1.25*sq(10*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>10"
+  },
+  {
+   "type": "rect",
+   "id": "r173",
+   "x": "1.6+2.5*11*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(11*w)*(cur==2)+1.25*sq(11*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>11"
+  },
+  {
+   "type": "rect",
+   "id": "r174",
+   "x": "1.6+2.5*12*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(12*w)*(cur==2)+1.25*sq(12*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>12"
+  },
+  {
+   "type": "rect",
+   "id": "r175",
+   "x": "1.6+2.5*13*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(13*w)*(cur==2)+1.25*sq(13*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>13"
+  },
+  {
+   "type": "rect",
+   "id": "r176",
+   "x": "1.6+2.5*14*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(14*w)*(cur==2)+1.25*sq(14*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>14"
+  },
+  {
+   "type": "rect",
+   "id": "r177",
+   "x": "1.6+2.5*15*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(15*w)*(cur==2)+1.25*sq(15*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>15"
+  },
+  {
+   "type": "rect",
+   "id": "r178",
+   "x": "1.6+2.5*16*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(16*w)*(cur==2)+1.25*sq(16*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>16"
+  },
+  {
+   "type": "rect",
+   "id": "r179",
+   "x": "1.6+2.5*17*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(17*w)*(cur==2)+1.25*sq(17*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>17"
+  },
+  {
+   "type": "rect",
+   "id": "r180",
+   "x": "1.6+2.5*18*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(18*w)*(cur==2)+1.25*sq(18*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>18"
+  },
+  {
+   "type": "rect",
+   "id": "r181",
+   "x": "1.6+2.5*19*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(19*w)*(cur==2)+1.25*sq(19*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>19"
+  },
+  {
+   "type": "rect",
+   "id": "r182",
+   "x": "1.6+2.5*20*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(20*w)*(cur==2)+1.25*sq(20*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>20"
+  },
+  {
+   "type": "rect",
+   "id": "r183",
+   "x": "1.6+2.5*21*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(21*w)*(cur==2)+1.25*sq(21*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>21"
+  },
+  {
+   "type": "rect",
+   "id": "r184",
+   "x": "1.6+2.5*22*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(22*w)*(cur==2)+1.25*sq(22*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>22"
+  },
+  {
+   "type": "rect",
+   "id": "r185",
+   "x": "1.6+2.5*23*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(23*w)*(cur==2)+1.25*sq(23*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>23"
+  },
+  {
+   "type": "rect",
+   "id": "r186",
+   "x": "1.6+2.5*24*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(24*w)*(cur==2)+1.25*sq(24*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>24"
+  },
+  {
+   "type": "rect",
+   "id": "r187",
+   "x": "1.6+2.5*25*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(25*w)*(cur==2)+1.25*sq(25*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>25"
+  },
+  {
+   "type": "rect",
+   "id": "r188",
+   "x": "1.6+2.5*26*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(26*w)*(cur==2)+1.25*sq(26*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>26"
+  },
+  {
+   "type": "rect",
+   "id": "r189",
+   "x": "1.6+2.5*27*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(27*w)*(cur==2)+1.25*sq(27*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>27"
+  },
+  {
+   "type": "rect",
+   "id": "r190",
+   "x": "1.6+2.5*28*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(28*w)*(cur==2)+1.25*sq(28*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>28"
+  },
+  {
+   "type": "rect",
+   "id": "r191",
+   "x": "1.6+2.5*29*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(29*w)*(cur==2)+1.25*sq(29*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>29"
+  },
+  {
+   "type": "rect",
+   "id": "r192",
+   "x": "1.6+2.5*30*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(30*w)*(cur==2)+1.25*sq(30*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>30"
+  },
+  {
+   "type": "rect",
+   "id": "r193",
+   "x": "1.6+2.5*31*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(31*w)*(cur==2)+1.25*sq(31*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>31"
+  },
+  {
+   "type": "rect",
+   "id": "r194",
+   "x": "1.6+2.5*32*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(32*w)*(cur==2)+1.25*sq(32*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>32"
+  },
+  {
+   "type": "rect",
+   "id": "r195",
+   "x": "1.6+2.5*33*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(33*w)*(cur==2)+1.25*sq(33*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>33"
+  },
+  {
+   "type": "rect",
+   "id": "r196",
+   "x": "1.6+2.5*34*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(34*w)*(cur==2)+1.25*sq(34*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>34"
+  },
+  {
+   "type": "rect",
+   "id": "r197",
+   "x": "1.6+2.5*35*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(35*w)*(cur==2)+1.25*sq(35*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>35"
+  },
+  {
+   "type": "rect",
+   "id": "r198",
+   "x": "1.6+2.5*36*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(36*w)*(cur==2)+1.25*sq(36*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>36"
+  },
+  {
+   "type": "rect",
+   "id": "r199",
+   "x": "1.6+2.5*37*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(37*w)*(cur==2)+1.25*sq(37*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>37"
+  },
+  {
+   "type": "rect",
+   "id": "r200",
+   "x": "1.6+2.5*38*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(38*w)*(cur==2)+1.25*sq(38*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>38"
+  },
+  {
+   "type": "rect",
+   "id": "r201",
+   "x": "1.6+2.5*39*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(39*w)*(cur==2)+1.25*sq(39*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>39"
+  },
+  {
+   "type": "rect",
+   "id": "r202",
+   "x": "1.6+2.5*40*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(40*w)*(cur==2)+1.25*sq(40*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>40"
+  },
+  {
+   "type": "rect",
+   "id": "r203",
+   "x": "1.6+2.5*41*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(41*w)*(cur==2)+1.25*sq(41*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>41"
+  },
+  {
+   "type": "rect",
+   "id": "r204",
+   "x": "1.6+2.5*42*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(42*w)*(cur==2)+1.25*sq(42*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>42"
+  },
+  {
+   "type": "rect",
+   "id": "r205",
+   "x": "1.6+2.5*43*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(43*w)*(cur==2)+1.25*sq(43*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>43"
+  },
+  {
+   "type": "rect",
+   "id": "r206",
+   "x": "1.6+2.5*44*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(44*w)*(cur==2)+1.25*sq(44*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>44"
+  },
+  {
+   "type": "rect",
+   "id": "r207",
+   "x": "1.6+2.5*45*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(45*w)*(cur==2)+1.25*sq(45*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>45"
+  },
+  {
+   "type": "rect",
+   "id": "r208",
+   "x": "1.6+2.5*46*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(46*w)*(cur==2)+1.25*sq(46*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>46"
+  },
+  {
+   "type": "rect",
+   "id": "r209",
+   "x": "1.6+2.5*47*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(47*w)*(cur==2)+1.25*sq(47*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>47"
+  },
+  {
+   "type": "rect",
+   "id": "r210",
+   "x": "1.6+2.5*48*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(48*w)*(cur==2)+1.25*sq(48*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>48"
+  },
+  {
+   "type": "rect",
+   "id": "r211",
+   "x": "1.6+2.5*49*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(49*w)*(cur==2)+1.25*sq(49*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>49"
+  },
+  {
+   "type": "rect",
+   "id": "r212",
+   "x": "1.6+2.5*50*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(50*w)*(cur==2)+1.25*sq(50*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>50"
+  },
+  {
+   "type": "rect",
+   "id": "r213",
+   "x": "1.6+2.5*51*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(51*w)*(cur==2)+1.25*sq(51*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>51"
+  },
+  {
+   "type": "rect",
+   "id": "r214",
+   "x": "1.6+2.5*52*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(52*w)*(cur==2)+1.25*sq(52*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>52"
+  },
+  {
+   "type": "rect",
+   "id": "r215",
+   "x": "1.6+2.5*53*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(53*w)*(cur==2)+1.25*sq(53*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>53"
+  },
+  {
+   "type": "rect",
+   "id": "r216",
+   "x": "1.6+2.5*54*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(54*w)*(cur==2)+1.25*sq(54*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>54"
+  },
+  {
+   "type": "rect",
+   "id": "r217",
+   "x": "1.6+2.5*55*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(55*w)*(cur==2)+1.25*sq(55*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>55"
+  },
+  {
+   "type": "rect",
+   "id": "r218",
+   "x": "1.6+2.5*56*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(56*w)*(cur==2)+1.25*sq(56*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>56"
+  },
+  {
+   "type": "rect",
+   "id": "r219",
+   "x": "1.6+2.5*57*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(57*w)*(cur==2)+1.25*sq(57*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>57"
+  },
+  {
+   "type": "rect",
+   "id": "r220",
+   "x": "1.6+2.5*58*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(58*w)*(cur==2)+1.25*sq(58*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>58"
+  },
+  {
+   "type": "rect",
+   "id": "r221",
+   "x": "1.6+2.5*59*w",
+   "y": 5.4,
+   "w": "2.5*w",
+   "h": "max(0.38*(10*(cur==1)+5*(59*w)*(cur==2)+1.25*sq(59*w)*(cur==3)),0.001)",
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "n>59"
+  },
+  {
+   "type": "vector",
+   "id": "v222",
+   "from": [
+    1.6,
+    5.4
+   ],
+   "to": [
+    12.2,
+    5.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2.2
+  },
+  {
+   "type": "vector",
+   "id": "v223",
+   "from": [
+    1.6,
+    5.4
+   ],
+   "to": [
+    1.6,
+    14.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2.2
+  },
+  {
+   "type": "text",
+   "id": "t224",
+   "at": [
+    12.4,
+    5.95
+   ],
+   "text": "x (m)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t225",
+   "at": [
+    1.8,
+    14.45
+   ],
+   "text": "F (N)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": 17
+  },
+  {
+   "type": "segment",
+   "id": "s226",
+   "from": [
+    4.1,
+    5.28
+   ],
+   "to": [
+    4.1,
+    5.5200000000000005
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t227",
+   "at": [
+    4.1,
+    4.9
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s228",
+   "from": [
+    6.6,
+    5.28
+   ],
+   "to": [
+    6.6,
+    5.5200000000000005
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t229",
+   "at": [
+    6.6,
+    4.9
+   ],
+   "text": "2",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s230",
+   "from": [
+    9.1,
+    5.28
+   ],
+   "to": [
+    9.1,
+    5.5200000000000005
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t231",
+   "at": [
+    9.1,
+    4.9
+   ],
+   "text": "3",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s232",
+   "from": [
+    11.6,
+    5.28
+   ],
+   "to": [
+    11.6,
+    5.5200000000000005
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t233",
+   "at": [
+    11.6,
+    4.9
+   ],
+   "text": "4",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s234",
+   "from": [
+    1.48,
+    9.2
+   ],
+   "to": [
+    1.7200000000000002,
+    9.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t235",
+   "at": [
+    1.3,
+    9.2
+   ],
+   "text": "10",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": -7
+  },
+  {
+   "type": "segment",
+   "id": "s236",
+   "from": [
+    1.48,
+    13.0
+   ],
+   "to": [
+    1.7200000000000002,
+    13.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t237",
+   "at": [
+    1.3,
+    13.0
+   ],
+   "text": "20",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": -7
+  },
+  {
+   "type": "plot",
+   "id": "g238",
+   "role": "force",
+   "strokeWidth": 4,
+   "domain": [
+    1.6,
+    11.6
+   ],
+   "fn": "5.4+0.38*10",
+   "visible": "cur==1"
+  },
+  {
+   "type": "plot",
+   "id": "g239",
+   "role": "force",
+   "strokeWidth": 4,
+   "domain": [
+    1.6,
+    11.6
+   ],
+   "fn": "5.4+0.38*5*(x-1.6)/2.5",
+   "visible": "cur==2"
+  },
+  {
+   "type": "plot",
+   "id": "g240",
+   "role": "force",
+   "strokeWidth": 4,
+   "domain": [
+    1.6,
+    11.6
+   ],
+   "fn": "5.4+0.38*1.25*sq((x-1.6)/2.5)",
+   "visible": "cur==3"
+  },
+  {
+   "type": "text",
+   "id": "t241",
+   "at": [
+    6.45,
+    2.85
+   ],
+   "text": "sum of {{n|0}} strips = {{Sm|2}} J",
+   "role": "work",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t242",
+   "at": [
+    6.45,
+    1.85
+   ],
+   "text": "true area = {{A|2}} J",
+   "role": "force",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t243",
+   "at": [
+    6.45,
+    0.85
+   ],
+   "text": "missing = {{A-Sm|2}} J",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t244",
+   "at": [
+    6.45,
+    3.85
+   ],
+   "text": "each strip is {{w|3}} m wide",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A changing force",
+   "text": "The red line shows the force at each position. \\(W=Fd\\) cannot be used directly, because \\(F\\) keeps changing.",
+   "actions": [
+    {
+     "set": {
+      "n": 2,
+      "cur": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Strips of nearly constant force",
+   "text": "Over a short strip the force hardly changes, so each strip does \\(\\Delta W\\approx F\\,\\Delta x\\): the area of a thin rectangle.",
+   "actions": [
+    {
+     "set": {
+      "n": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Make the strips thinner",
+   "text": "With more strips the gaps get smaller.",
+   "actions": [
+    {
+     "set": {
+      "n": 4
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "n": 20
+     },
+     "at": 0,
+     "dur": 2200
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Almost exact",
+   "text": "As \\(\\Delta x\\to0\\) the sum of the rectangles becomes the **area under the graph**.",
+   "actions": [
+    {
+     "tween": {
+      "n": 60
+     },
+     "at": 0,
+     "dur": 2400
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Any shape of curve",
+   "text": "The same idea works for any force curve.",
+   "actions": [
+    {
+     "set": {
+      "cur": 3,
+      "n": 3
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "n": 60
+     },
+     "at": 300,
+     "dur": 2600
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Sum of strips",
+   "value": "{{Sm|2}} J",
+   "role": "work"
+  },
+  {
+   "label": "True area",
+   "value": "{{A|2}} J",
+   "role": "force"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Work from a graph",
+   "tex": "W=\\lim_{\\Delta x\\to0}\\sum F\\,\\Delta x=\\text{area under the }F\\text{–}x\\text{ graph}",
+   "text": ""
+  },
+  {
+   "title": "Straight line from zero",
+   "tex": "W=\\tfrac12F_{\\max}\\,x",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "The force rises along a straight line from 0 to 20 N over 4 m. Work done?",
+   "answer": 40,
+   "hint": "Area of a triangle.",
+   "explain": "\\(W=\\tfrac12\\times4\\times20=40\\) J.",
+   "tolerance": 0.2,
+   "unit": "J"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A constant 10 N force acts over 4 m. Area under the graph?",
+   "answer": 40,
+   "hint": "Rectangle.",
+   "explain": "\\(10\\times4=40\\) J.",
+   "tolerance": 0.2,
+   "unit": "J"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "For the straight line (true area 40 J), the 4-strip sum drawn from the left edges is …",
+   "answer": 30,
+   "hint": "Heights 0, 5, 10, 15 N; each strip 1 m wide.",
+   "explain": "\\((0+5+10+15)\\times1=30\\) J.",
+   "tolerance": 0.15,
+   "unit": "J"
+  }
+ ],
+ "takeaways": [
+  "Work = area under the force–displacement graph.",
+  "Thinner strips give a better estimate."
+ ]
+}

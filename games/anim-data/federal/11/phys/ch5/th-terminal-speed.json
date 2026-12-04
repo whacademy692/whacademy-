@@ -1,0 +1,711 @@
+{
+ "id": "g11-phys-c5-th-terminal-speed",
+ "title": "Skydiver and terminal speed",
+ "summary": "Air resistance grows with speed until it equals the weight: then the speed, and the kinetic energy, stop changing.",
+ "alt": "Why does a skydiver stop speeding up?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "ke": {
+   "label": "Kinetic energy",
+   "color": "#15803d",
+   "text": "Kinetic energy.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#0891b2",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass (kg)",
+   "type": "number",
+   "min": 50,
+   "max": 120,
+   "step": 5,
+   "default": 80,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "vt",
+   "label": "Terminal speed without parachute (m/s)",
+   "type": "number",
+   "min": 35,
+   "max": 70,
+   "step": 5,
+   "default": 55,
+   "unit": "m/s",
+   "role": "vel"
+  },
+  {
+   "id": "chute",
+   "label": "Parachute open",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "Time (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 40,
+   "step": 0.05,
+   "default": 0,
+   "speed": 3,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "vT": "if(chute>0.5 && t>24,6,vt)",
+  "tau": "vt/9.8",
+  "v1": "vt*(1-exp(-min(t,24)/tau))",
+  "v24": "vt*(1-exp(-24/tau))",
+  "v": "if(chute>0.5 && t>24,6+(v24-6)*exp(-(t-24)/0.9),vt*(1-exp(-t/tau)))",
+  "W": "9.8*m",
+  "D": "if(chute>0.5 && t>24,W*sq(v/6),W*sq(v/vt))",
+  "Dd": "min(D/W,2.2)",
+  "dist": "if(chute>0.5 && t>24,vt*(24-tau*(1-exp(-24/tau)))+6*(t-24)+(v24-6)*0.9*(1-exp(-(t-24)/0.9)),vt*(t-tau*(1-exp(-t/tau))))",
+  "KE": "0.5*m*v*v",
+  "heat": "max(W*dist-KE,0)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c445",
+   "c": [
+    2.9,
+    11.2
+   ],
+   "r": 0.3,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s446",
+   "from": [
+    2.9,
+    10.9
+   ],
+   "to": [
+    2.9,
+    10.15
+   ],
+   "role": "m1",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "s447",
+   "from": [
+    2.9,
+    10.7
+   ],
+   "to": [
+    2.2,
+    11.0
+   ],
+   "role": "m1",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s448",
+   "from": [
+    2.9,
+    10.7
+   ],
+   "to": [
+    3.6,
+    11.0
+   ],
+   "role": "m1",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s449",
+   "from": [
+    2.9,
+    10.15
+   ],
+   "to": [
+    2.45,
+    9.7
+   ],
+   "role": "m1",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s450",
+   "from": [
+    2.9,
+    10.15
+   ],
+   "to": [
+    3.35,
+    9.7
+   ],
+   "role": "m1",
+   "strokeWidth": 4
+  },
+  {
+   "type": "arc",
+   "id": "a451",
+   "c": [
+    2.9,
+    13.0
+   ],
+   "r": 1.55,
+   "from": 0,
+   "to": 180,
+   "role": "dis",
+   "strokeWidth": 6,
+   "visible": "chute>0.5 && t>24"
+  },
+  {
+   "type": "segment",
+   "id": "s452",
+   "from": [
+    1.35,
+    13.0
+   ],
+   "to": [
+    2.9,
+    11.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "chute>0.5 && t>24"
+  },
+  {
+   "type": "segment",
+   "id": "s453",
+   "from": [
+    4.45,
+    13.0
+   ],
+   "to": [
+    2.9,
+    11.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "chute>0.5 && t>24"
+  },
+  {
+   "type": "vector",
+   "id": "v454",
+   "from": [
+    2.9,
+    10.0
+   ],
+   "to": [
+    2.9,
+    8.4
+   ],
+   "role": "pe",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "text",
+   "id": "t455",
+   "at": [
+    3.15,
+    8.35
+   ],
+   "text": "weight {{W|0}} N",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": 41
+  },
+  {
+   "type": "vector",
+   "id": "v456",
+   "from": [
+    1.25,
+    10.5
+   ],
+   "to": [
+    1.25,
+    "10.5+0.02+1.6*Dd"
+   ],
+   "role": "heat",
+   "strokeWidth": 4.5,
+   "visible": "D>5"
+  },
+  {
+   "type": "text",
+   "id": "t457",
+   "at": [
+    0.4,
+    7.55
+   ],
+   "text": "drag {{D|0}} N",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": 34
+  },
+  {
+   "type": "vector",
+   "id": "v458",
+   "from": [
+    6.6,
+    8.0
+   ],
+   "to": [
+    12.4,
+    8.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v459",
+   "from": [
+    6.6,
+    8.0
+   ],
+   "to": [
+    6.6,
+    13.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t460",
+   "at": [
+    12.3,
+    7.45
+   ],
+   "text": "t (s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "text",
+   "id": "t461",
+   "at": [
+    6.8,
+    14.3
+   ],
+   "text": "speed (m/s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": 37
+  },
+  {
+   "type": "segment",
+   "id": "s462",
+   "from": [
+    6.6,
+    "8+5.4*vt/72"
+   ],
+   "to": [
+    12.2,
+    "8+5.4*vt/72"
+   ],
+   "role": "vel",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "g463",
+   "role": "vel",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    "t+0.001"
+   ],
+   "x": "6.6+5.4*a/40",
+   "y": "8+5.4*if(chute>0.5 && a>24,6+(vt*(1-exp(-24/(vt/9.8)))-6)*exp(-(a-24)/0.9),vt*(1-exp(-a/(vt/9.8))))/72",
+   "var": "a"
+  },
+  {
+   "type": "circle",
+   "id": "c464",
+   "c": [
+    "6.6+5.4*t/40",
+    "8+5.4*v/72"
+   ],
+   "r": 0.2,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r465",
+   "x": 0.8,
+   "y": 5.3,
+   "w": 11.3,
+   "h": 0.55,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r466",
+   "x": 0.8,
+   "y": 5.3,
+   "w": "11.3*max(min(KE/(0.5*m*vt*vt),1),0.001)",
+   "h": 0.55,
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t467",
+   "at": [
+    0.8,
+    6.2299999999999995
+   ],
+   "text": "Kinetic energy",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "dx": 48
+  },
+  {
+   "type": "text",
+   "id": "t468",
+   "at": [
+    12.100000000000001,
+    6.2299999999999995
+   ],
+   "text": "{{KE/1000|1}} kJ",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "dx": -20
+  },
+  {
+   "type": "rect",
+   "id": "r469",
+   "x": 0.8,
+   "y": 3.4,
+   "w": 11.3,
+   "h": 0.55,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r470",
+   "x": 0.8,
+   "y": 3.4,
+   "w": "11.3*max(min(heat/(W*vt*40),1),0.001)",
+   "h": 0.55,
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t471",
+   "at": [
+    0.8,
+    4.33
+   ],
+   "text": "Heat given to the air",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": 71
+  },
+  {
+   "type": "text",
+   "id": "t472",
+   "at": [
+    12.100000000000001,
+    4.33
+   ],
+   "text": "{{heat/1000|0}} kJ",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": -20
+  },
+  {
+   "type": "text",
+   "id": "t473",
+   "at": [
+    6.45,
+    2.0
+   ],
+   "text": "speed {{v|1}} m/s",
+   "role": "vel",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t474",
+   "at": [
+    6.45,
+    0.85
+   ],
+   "text": "terminal speed: drag = weight",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "abs(D-W)<0.03*W && t>5"
+  },
+  {
+   "type": "text",
+   "id": "t475",
+   "at": [
+    9.4,
+    9.0
+   ],
+   "text": "ILLUSTRATIVE model",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Jump!",
+   "text": "At first the speed is zero, there is no air resistance, and the acceleration is \\(g\\).",
+   "actions": [
+    {
+     "set": {
+      "m": 80,
+      "vt": 55,
+      "chute": 0,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Drag grows with speed",
+   "text": "As she speeds up, the air resistance grows, so the acceleration falls.",
+   "actions": [
+    {
+     "set": {
+      "chute": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 10
+     },
+     "at": 100,
+     "dur": 3200,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Terminal speed",
+   "text": "When drag equals weight the net force is zero. Speed and K.E stay **constant**, but heat keeps rising.",
+   "actions": [
+    {
+     "set": {
+      "chute": 0,
+      "t": 10
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 24
+     },
+     "at": 100,
+     "dur": 3600,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Open the parachute",
+   "text": "Drag jumps far above the weight, so she slows to a new, small terminal speed.",
+   "actions": [
+    {
+     "set": {
+      "chute": 1,
+      "t": 22
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 34
+     },
+     "at": 200,
+     "dur": 4200,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "New balance",
+   "text": "Again drag equals weight: \\(80\\times9.8=784\\) N, now at a safe speed.",
+   "actions": [
+    {
+     "set": {
+      "chute": 1,
+      "t": 40
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Speed",
+   "value": "{{v|1}} m/s",
+   "role": "vel"
+  },
+  {
+   "label": "Drag",
+   "value": "{{D|0}} N",
+   "role": "heat"
+  },
+  {
+   "label": "Weight",
+   "value": "{{W|0}} N",
+   "role": "pe"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "At terminal speed",
+   "tex": "f=mg",
+   "text": ""
+  },
+  {
+   "title": "Energy there",
+   "tex": "mg\\,\\Delta h=f\\,\\Delta h",
+   "text": "All the potential energy lost becomes heat."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "An 80 kg skydiver falls at terminal speed. Air resistance on her?",
+   "answer": 784,
+   "hint": "Net force is zero.",
+   "explain": "\\(f=mg=80\\times9.8=784\\) N.",
+   "tolerance": 3.92,
+   "unit": "N"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "At terminal speed, what happens to the kinetic energy?",
+   "options": [
+    {
+     "id": "u",
+     "label": "it keeps rising"
+    },
+    {
+     "id": "c",
+     "label": "it stays constant"
+    },
+    {
+     "id": "z",
+     "label": "it becomes zero"
+    }
+   ],
+   "answer": "c",
+   "hint": "The speed no longer changes.",
+   "explain": "Constant speed means constant K.E; the P.E lost goes into heat."
+  }
+ ],
+ "takeaways": [
+  "Air resistance increases with speed.",
+  "At terminal speed the net force and the gain in K.E are zero.",
+  "A parachute lowers the terminal speed."
+ ]
+}

@@ -1,0 +1,607 @@
+{
+ "id": "g11-phys-c5-th-incline-work-3d",
+ "title": "The ramp: steeper is not more work",
+ "summary": "Change the ramp angle: force and distance trade places, the work mgh stays the same.",
+ "alt": "Is it less work to push a crate up a gentle ramp than up a steep one?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "scene3d": {
+  "type": "ramp3d",
+  "auto": true
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "work": {
+   "label": "Work / useful",
+   "color": "#059669",
+   "text": "Positive work or useful energy.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Ramp angle θ (°)",
+   "type": "number",
+   "min": 10,
+   "max": 90,
+   "step": 5,
+   "default": 30,
+   "unit": "°",
+   "role": "ang"
+  },
+  {
+   "id": "m",
+   "label": "Mass m (kg)",
+   "type": "number",
+   "min": 5,
+   "max": 100,
+   "step": 5,
+   "default": 40,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "h",
+   "label": "Height h (m)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "default": 8,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "t",
+   "label": "Pull up",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.005,
+   "default": 0,
+   "speed": 0.35,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "H2": "0.9+0.085*h",
+  "B": "H2*cos(th)/sin(th)",
+  "X0": "11.4-B",
+  "cx": "X0+t*B*0.86",
+  "cy": "11.4+t*H2*0.86"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s16",
+   "from": [
+    0.5,
+    11.4
+   ],
+   "to": [
+    12.5,
+    11.4
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "polygon",
+   "id": "pg17",
+   "pts": [
+    [
+     "X0",
+     11.4
+    ],
+    [
+     11.4,
+     11.4
+    ],
+    [
+     11.4,
+     "11.4+H2"
+    ]
+   ],
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.22,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "polygon",
+   "id": "pg18",
+   "pts": [
+    [
+     "cx",
+     "cy"
+    ],
+    [
+     "cx+0.7*cos(th)",
+     "cy+0.7*sin(th)"
+    ],
+    [
+     "cx+0.7*cos(th)-0.5*sin(th)",
+     "cy+0.7*sin(th)+0.5*cos(th)"
+    ],
+    [
+     "cx-0.5*sin(th)",
+     "cy+0.5*cos(th)"
+    ]
+   ],
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v19",
+   "from": [
+    "cx+0.7*cos(th)-0.25*sin(th)",
+    "cy+0.7*sin(th)+0.25*cos(th)"
+   ],
+   "to": [
+    "cx+(0.7+0.4+1.1*sin(th)*(0.35+0.65*m/100))*cos(th)-0.25*sin(th)",
+    "cy+(0.7+0.4+1.1*sin(th)*(0.35+0.65*m/100))*sin(th)+0.25*cos(th)"
+   ],
+   "role": "force",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s20",
+   "from": [
+    11.95,
+    11.4
+   ],
+   "to": [
+    11.95,
+    "11.4+H2"
+   ],
+   "role": "dis",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "t21",
+   "at": [
+    11.9,
+    10.7
+   ],
+   "text": "h = {{h|0}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "dx": -31
+  },
+  {
+   "type": "text",
+   "id": "t22",
+   "at": [
+    0.7,
+    14.3
+   ],
+   "text": "θ = {{th|0}}°   m = {{m|0}} kg",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": 71
+  },
+  {
+   "type": "rect",
+   "id": "r23",
+   "x": 0.8,
+   "y": 8.4,
+   "w": 11.3,
+   "h": 0.62,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r24",
+   "x": 0.8,
+   "y": 8.4,
+   "w": "11.3*max(min(m*sin(th)/100,1),0.001)",
+   "h": 0.62,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t25",
+   "at": [
+    0.8,
+    9.4
+   ],
+   "text": "Force  mg sin θ",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "dx": 51
+  },
+  {
+   "type": "text",
+   "id": "t26",
+   "at": [
+    12.100000000000001,
+    9.4
+   ],
+   "text": "{{m*9.8*sin(th)|0}} N",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "rect",
+   "id": "r27",
+   "x": 0.8,
+   "y": 6.5,
+   "w": 11.3,
+   "h": 0.62,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r28",
+   "x": 0.8,
+   "y": 6.5,
+   "w": "11.3*max(min((h/sin(th))/57.6,1),0.001)",
+   "h": 0.62,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t29",
+   "at": [
+    0.8,
+    7.5
+   ],
+   "text": "Distance  h / sin θ",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "dx": 65
+  },
+  {
+   "type": "text",
+   "id": "t30",
+   "at": [
+    12.100000000000001,
+    7.5
+   ],
+   "text": "{{h/sin(th)|2}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "rect",
+   "id": "r31",
+   "x": 0.8,
+   "y": 4.6,
+   "w": 11.3,
+   "h": 0.62,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r32",
+   "x": 0.8,
+   "y": 4.6,
+   "w": "11.3*max(min(m*h/1000,1),0.001)",
+   "h": 0.62,
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t33",
+   "at": [
+    0.8,
+    5.6
+   ],
+   "text": "Work  = force × distance",
+   "role": "work",
+   "size": "s",
+   "bold": true,
+   "dx": 82
+  },
+  {
+   "type": "text",
+   "id": "t34",
+   "at": [
+    12.100000000000001,
+    5.6
+   ],
+   "text": "{{m*9.8*h|0}} J",
+   "role": "work",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "text",
+   "id": "t35",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "force × distance = mgh for every angle",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t36",
+   "at": [
+    6.45,
+    1.7
+   ],
+   "text": "Frictionless ramp, crate pulled at steady speed.",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A crate and a ramp",
+   "text": "The crate must be raised to the top, a height \\(h=8\\) m. The ramp is at \\(30^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 30,
+      "m": 40,
+      "h": 8,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Pull it up",
+   "text": "The force along the ramp is \\(mg\\sin\\theta=196\\) N and the distance is \\(h/\\sin\\theta=16\\) m.",
+   "actions": [
+    {
+     "set": {
+      "th": 30,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 200,
+     "dur": 2600
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Make it steeper",
+   "text": "At \\(70^\\circ\\) the ramp is shorter, but you must pull **harder**.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 70
+     },
+     "at": 0,
+     "dur": 1500
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 1600,
+     "dur": 1800
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Make it gentle",
+   "text": "At \\(15^\\circ\\) the force is small, but you walk a **long** way.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 15
+     },
+     "at": 0,
+     "dur": 1500
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 1600,
+     "dur": 2200
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The work never changes",
+   "text": "In every case \\(W=(mg\\sin\\theta)\\left(\\frac{h}{\\sin\\theta}\\right)=mgh=3136\\) J. A ramp saves **force**, not work.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 90
+     },
+     "at": 0,
+     "dur": 1500
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 1600,
+     "dur": 1800
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Force",
+   "value": "{{m*9.8*sin(th)|1}} N",
+   "role": "force"
+  },
+  {
+   "label": "Distance",
+   "value": "{{h/sin(th)|2}} m",
+   "role": "dis"
+  },
+  {
+   "label": "Work",
+   "value": "{{m*9.8*h|0}} J",
+   "role": "work"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Force along a smooth ramp",
+   "tex": "F=mg\\sin\\theta",
+   "text": ""
+  },
+  {
+   "title": "Length of the ramp",
+   "tex": "L=\\dfrac{h}{\\sin\\theta}",
+   "text": ""
+  },
+  {
+   "title": "Work",
+   "tex": "W=FL=mgh",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "\\(m=40\\) kg, \\(h=8\\) m, \\(\\theta=30^\\circ\\). What force along the ramp is needed? (g = 9.8)",
+   "answer": 196,
+   "hint": "\\(F=mg\\sin\\theta\\).",
+   "explain": "\\(F=40\\times9.8\\times0.5=196\\) N.",
+   "tolerance": 0.98,
+   "unit": "N"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "For the same crate and height, how much work is done?",
+   "answer": 3136,
+   "hint": "\\(W=mgh\\).",
+   "explain": "\\(W=40\\times9.8\\times8=3136\\) J.",
+   "tolerance": 15.68,
+   "unit": "J"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "The angle is changed to \\(20^\\circ\\). Force needed (N, 2 d.p.)?",
+   "answer": 134.07,
+   "hint": "\\(\\sin 20^\\circ=0.3420\\).",
+   "explain": "\\(F=40\\times9.8\\times0.3420=134.07\\) N.",
+   "tolerance": 0.2,
+   "unit": "N"
+  }
+ ],
+ "takeaways": [
+  "Work against gravity depends only on the vertical height.",
+  "A gentle ramp needs less force over a longer distance.",
+  "This is true when friction can be ignored."
+ ]
+}

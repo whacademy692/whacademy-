@@ -1,0 +1,566 @@
+{
+ "id": "g11-phys-c5-th-car-energy-flow",
+ "title": "Follow 1000 J through a device",
+ "summary": "Pick a device and see how much of the input becomes useful output and how much is wasted.",
+ "alt": "Of every 1000 J that goes into a device, how much is really useful?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": true
+  },
+  "work": {
+   "label": "Work / useful",
+   "color": "#059669",
+   "text": "Positive work or useful energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "dev",
+   "label": "Device (Table 5.1)",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "Electric generator · 98%"
+    },
+    {
+     "value": 2,
+     "label": "Hydroelectric plant · 95%"
+    },
+    {
+     "value": 3,
+     "label": "Large electric motor · 95%"
+    },
+    {
+     "value": 4,
+     "label": "Home gas furnace · 85%"
+    },
+    {
+     "value": 5,
+     "label": "Wind generator · 55%"
+    },
+    {
+     "value": 6,
+     "label": "Fossil fuel power plant · 40%"
+    },
+    {
+     "value": 7,
+     "label": "Automobile engine · 25%"
+    },
+    {
+     "value": 8,
+     "label": "Fluorescent lamp · 20%"
+    },
+    {
+     "value": 9,
+     "label": "Incandescent lamp · 5%"
+    }
+   ],
+   "default": 7
+  },
+  {
+   "id": "E",
+   "label": "Input energy (J)",
+   "type": "number",
+   "min": 100,
+   "max": 10000,
+   "step": 100,
+   "default": 1000,
+   "unit": "J",
+   "role": "force"
+  }
+ ],
+ "derived": {
+  "eta": "98*(dev==1)+95*(dev==2)+95*(dev==3)+85*(dev==4)+55*(dev==5)+40*(dev==6)+25*(dev==7)+20*(dev==8)+5*(dev==9)",
+  "U": "E*eta/100",
+  "Q": "E-E*eta/100",
+  "wu": "4.4*eta/100",
+  "wq": "4.4-4.4*eta/100"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "t476",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Electric generator",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==1"
+  },
+  {
+   "type": "text",
+   "id": "t477",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Hydroelectric plant",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==2"
+  },
+  {
+   "type": "text",
+   "id": "t478",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Large electric motor",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==3"
+  },
+  {
+   "type": "text",
+   "id": "t479",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Home gas furnace",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==4"
+  },
+  {
+   "type": "text",
+   "id": "t480",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Wind generator",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==5"
+  },
+  {
+   "type": "text",
+   "id": "t481",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Fossil fuel power plant",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==6"
+  },
+  {
+   "type": "text",
+   "id": "t482",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Automobile engine",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==7"
+  },
+  {
+   "type": "text",
+   "id": "t483",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Fluorescent lamp",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==8"
+  },
+  {
+   "type": "text",
+   "id": "t484",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "Incandescent lamp",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "dev==9"
+  },
+  {
+   "type": "rect",
+   "id": "r485",
+   "x": 4.7,
+   "y": 7.9,
+   "w": 3.5,
+   "h": 4.9,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.12,
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "t486",
+   "at": [
+    6.45,
+    13.25
+   ],
+   "text": "efficiency {{eta|0}}%",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r487",
+   "x": 0.5,
+   "y": 8.1,
+   "w": 4.2,
+   "h": 4.4,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.55,
+   "strokeWidth": 0
+  },
+  {
+   "type": "polygon",
+   "id": "pg488",
+   "pts": [
+    [
+     8.2,
+     12.5
+    ],
+    [
+     12.4,
+     12.5
+    ],
+    [
+     12.4,
+     "12.5-max(wu,0.12)"
+    ],
+    [
+     8.2,
+     "12.5-max(wu,0.12)"
+    ]
+   ],
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.75,
+   "strokeWidth": 0
+  },
+  {
+   "type": "polygon",
+   "id": "pg489",
+   "pts": [
+    [
+     8.2,
+     "8.1+wq"
+    ],
+    [
+     9.2,
+     "8.1+wq"
+    ],
+    [
+     12.4,
+     "6.3+wq"
+    ],
+    [
+     12.4,
+     6.3
+    ],
+    [
+     9.2,
+     8.1
+    ],
+    [
+     8.2,
+     8.1
+    ]
+   ],
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.7,
+   "strokeWidth": 0
+  },
+  {
+   "type": "text",
+   "id": "t490",
+   "at": [
+    2.4,
+    10.3
+   ],
+   "text": "input {{E|0}} J",
+   "role": "wall",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t491",
+   "at": [
+    10.4,
+    13.1
+   ],
+   "text": "useful",
+   "role": "work",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t492",
+   "at": [
+    11.2,
+    5.75
+   ],
+   "text": "wasted",
+   "role": "heat",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t493",
+   "at": [
+    6.45,
+    10.3
+   ],
+   "text": "device",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t494",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "useful output = {{U|0}} J",
+   "role": "work",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t495",
+   "at": [
+    6.45,
+    3.4
+   ],
+   "text": "wasted = {{Q|0}} J",
+   "role": "heat",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t496",
+   "at": [
+    6.45,
+    2.2
+   ],
+   "text": "{{eta|0}} % of {{E|0}} J = {{U|0}} J",
+   "role": "wall",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t497",
+   "at": [
+    6.45,
+    1.0
+   ],
+   "text": "input = useful output + wasted",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "An automobile engine",
+   "text": "Out of \\(1000\\) J of fuel energy, only about \\(250\\) J does useful work.",
+   "actions": [
+    {
+     "set": {
+      "dev": 7,
+      "E": 1000
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "An incandescent lamp",
+   "text": "Only about \\(5\\%\\) becomes light. \\(950\\) J heats the room.",
+   "actions": [
+    {
+     "set": {
+      "dev": 9,
+      "E": 1000
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A fluorescent lamp",
+   "text": "Four times better than the incandescent lamp.",
+   "actions": [
+    {
+     "set": {
+      "dev": 8
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "An electric generator",
+   "text": "Large electrical machines can be about \\(98\\%\\) efficient.",
+   "actions": [
+    {
+     "set": {
+      "dev": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "No machine reaches 100%",
+   "text": "Some energy is always changed into forms we cannot use, mostly heat.",
+   "actions": [
+    {
+     "set": {
+      "dev": 6,
+      "E": 1000
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "E": 10000
+     },
+     "at": 300,
+     "dur": 2000
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Useful output",
+   "value": "{{U|0}} J",
+   "role": "work"
+  },
+  {
+   "label": "Wasted",
+   "value": "{{Q|0}} J",
+   "role": "heat"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Efficiency",
+   "tex": "\\eta=\\dfrac{\\text{useful output}}{\\text{total input}}\\times100\\%",
+   "text": ""
+  },
+  {
+   "title": "Waste",
+   "tex": "\\text{wasted}=\\text{input}-\\text{output}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "1000 J goes into an incandescent lamp (5%). Energy wasted?",
+   "answer": 950,
+   "hint": "Useful is 5% of 1000 J.",
+   "explain": "\\(1000-50=950\\) J.",
+   "tolerance": 4.75,
+   "unit": "J"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A large electric motor (95%) takes in 4000 J. Useful output?",
+   "answer": 3800,
+   "hint": "95% of 4000.",
+   "explain": "\\(0.95\\times4000=3800\\) J.",
+   "tolerance": 19.0,
+   "unit": "J"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A device gives 220 J of useful output from 400 J. Efficiency in percent?",
+   "answer": 55,
+   "hint": "Output divided by input.",
+   "explain": "\\(220/400\\times100=55\\%\\).",
+   "tolerance": 0.275,
+   "unit": "%"
+  }
+ ],
+ "takeaways": [
+  "Efficiency is always less than 100% for a real device.",
+  "Wasted energy is not destroyed; it is mostly heat."
+ ]
+}

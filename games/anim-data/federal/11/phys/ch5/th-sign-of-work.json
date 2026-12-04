@@ -1,0 +1,677 @@
+{
+ "id": "g11-phys-c5-th-sign-of-work",
+ "title": "Turn the force, watch the work",
+ "summary": "Rotate the force all the way round: work goes from positive through zero to negative.",
+ "alt": "When is work positive, zero or negative?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "work": {
+   "label": "Work / useful",
+   "color": "#059669",
+   "text": "Positive work or useful energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "F",
+   "label": "Force F (N)",
+   "type": "number",
+   "min": 0,
+   "max": 50,
+   "step": 5,
+   "default": 20,
+   "unit": "N",
+   "role": "force"
+  },
+  {
+   "id": "th",
+   "label": "Angle θ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "default": 60,
+   "unit": "°",
+   "role": "ang"
+  },
+  {
+   "id": "d",
+   "label": "Distance d (m)",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "default": 5,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "t",
+   "label": "Move",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.005,
+   "default": 0,
+   "speed": 0.45,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "bx": "1.6+0.55*d*t",
+  "W": "F*d*cos(th)",
+  "hx": "bx+0.75+0.075*F*cos(th)",
+  "hy": "11.4+0.06*F*sin(th)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s138",
+   "from": [
+    0.4,
+    10.6
+   ],
+   "to": [
+    12.5,
+    10.6
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "r139",
+   "x": "bx",
+   "y": 10.6,
+   "w": 1.5,
+   "h": 1.2,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "s140",
+   "from": [
+    "bx+0.75",
+    11.4
+   ],
+   "to": [
+    "hx",
+    11.4
+   ],
+   "role": "work",
+   "strokeWidth": 8,
+   "visible": "abs(F*cos(th))>0.4"
+  },
+  {
+   "type": "segment",
+   "id": "s141",
+   "from": [
+    "hx",
+    "hy"
+   ],
+   "to": [
+    "hx",
+    11.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    4
+   ],
+   "visible": "F>0.4"
+  },
+  {
+   "type": "vector",
+   "id": "v142",
+   "from": [
+    "bx+0.75",
+    11.4
+   ],
+   "to": [
+    "hx",
+    "hy"
+   ],
+   "role": "force",
+   "strokeWidth": 3.5,
+   "visible": "F>0.4"
+  },
+  {
+   "type": "arc",
+   "id": "a143",
+   "c": [
+    "bx+0.75",
+    11.4
+   ],
+   "r": 0.55,
+   "from": 0,
+   "to": "max(th,0.5)",
+   "role": "ang",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "point",
+   "id": "fh",
+   "at": [
+    "hx",
+    "hy"
+   ],
+   "role": "force",
+   "radius": 6,
+   "visible": "F>0.4"
+  },
+  {
+   "type": "vector",
+   "id": "v144",
+   "from": [
+    1.6,
+    10.1
+   ],
+   "to": [
+    "1.6+0.55*d",
+    10.1
+   ],
+   "role": "dis",
+   "strokeWidth": 3,
+   "visible": "d>0.2"
+  },
+  {
+   "type": "text",
+   "id": "t145",
+   "at": [
+    "1.6+0.28*d",
+    9.65
+   ],
+   "text": "d = {{d|1}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t146",
+   "at": [
+    6.45,
+    14.35
+   ],
+   "text": "F cos θ = {{F*cos(th)|1}} N",
+   "role": "work",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t147",
+   "at": [
+    6.45,
+    8.75
+   ],
+   "text": "W = F d cos θ = {{W*t|1}} J of {{W|1}} J",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s148",
+   "from": [
+    6.45,
+    6.6
+   ],
+   "to": [
+    6.45,
+    8.1
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "rect",
+   "id": "r149",
+   "x": "6.45+min(W*t,0)*0.0115",
+   "y": 7.0,
+   "w": "max(abs(W*t)*0.0115,0.02)",
+   "h": 0.7,
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "W>=0"
+  },
+  {
+   "type": "rect",
+   "id": "r150",
+   "x": "6.45+min(W*t,0)*0.0115",
+   "y": 7.0,
+   "w": "max(abs(W*t)*0.0115,0.02)",
+   "h": 0.7,
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.85,
+   "strokeWidth": 1,
+   "visible": "W<0"
+  },
+  {
+   "type": "text",
+   "id": "t151",
+   "at": [
+    0.9,
+    7.35
+   ],
+   "text": "−",
+   "role": "heat",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t152",
+   "at": [
+    12.1,
+    7.35
+   ],
+   "text": "+",
+   "role": "work",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s153",
+   "from": [
+    1.4,
+    3.4
+   ],
+   "to": [
+    11.9,
+    3.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s154",
+   "from": [
+    1.4,
+    1.2
+   ],
+   "to": [
+    1.4,
+    5.7
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "plot",
+   "id": "g155",
+   "role": "dis",
+   "strokeWidth": 3,
+   "domain": [
+    0,
+    180
+   ],
+   "x": "1.4+10.4*a/180",
+   "y": "3.4+2.1*cos(a)",
+   "var": "a"
+  },
+  {
+   "type": "circle",
+   "id": "c156",
+   "c": [
+    "1.4+10.4*th/180",
+    "3.4+2.1*cos(th)"
+   ],
+   "r": 0.22,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t157",
+   "at": [
+    1.2,
+    5.5
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": -3
+  },
+  {
+   "type": "text",
+   "id": "t158",
+   "at": [
+    1.2,
+    1.3
+   ],
+   "text": "−1",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": -7
+  },
+  {
+   "type": "text",
+   "id": "t159",
+   "at": [
+    6.6,
+    3.0
+   ],
+   "text": "90°",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t160",
+   "at": [
+    11.9,
+    3.9
+   ],
+   "text": "180°",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t161",
+   "at": [
+    7.9,
+    5.6
+   ],
+   "text": "cos θ",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A box and a force",
+   "text": "The box moves to the right. The force makes an angle \\(\\theta\\) with the motion.",
+   "actions": [
+    {
+     "set": {
+      "F": 20,
+      "th": 0,
+      "d": 5,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Along the motion",
+   "text": "At \\(\\theta=0^\\circ\\) the whole force helps: \\(W=Fd=100\\) J, the **maximum** positive work.",
+   "actions": [
+    {
+     "set": {
+      "th": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 100,
+     "dur": 2000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "At 60°",
+   "text": "Only the component \\(F\\cos\\theta=10\\) N does work: \\(W=50\\) J.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 60
+     },
+     "at": 0,
+     "dur": 900
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 1000,
+     "dur": 2000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "At 90°",
+   "text": "The force is perpendicular to the motion, so it does **zero** work.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 90
+     },
+     "at": 0,
+     "dur": 1200
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 1300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Past 90°: negative work",
+   "text": "At \\(120^\\circ\\) the force has a backward component: \\(W=-50\\) J.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 120
+     },
+     "at": 0,
+     "dur": 1200
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 1300,
+     "dur": 2000
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Directly against",
+   "text": "At \\(180^\\circ\\), like friction: \\(W=-Fd=-100\\) J.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 180
+     },
+     "at": 0,
+     "dur": 1200
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 1300,
+     "dur": 2000
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "F cos θ",
+   "value": "{{F*cos(th)|2}} N",
+   "role": "force"
+  },
+  {
+   "label": "Total work Fd cos θ",
+   "value": "{{W|1}} J",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Work",
+   "tex": "W=Fd\\cos\\theta",
+   "text": ""
+  },
+  {
+   "title": "Sign of the work",
+   "tex": "\\theta<90^\\circ:\\ +\\qquad\\theta=90^\\circ:\\ 0\\qquad\\theta>90^\\circ:\\ -",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "\\(F=20\\) N, \\(d=5\\) m, \\(\\theta=120^\\circ\\). Find the work.",
+   "answer": -50,
+   "hint": "\\(\\cos120^\\circ=-0.5\\).",
+   "explain": "\\(W=20\\times5\\times(-0.5)=-50\\) J.",
+   "tolerance": 0.25,
+   "unit": "J"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "\\(F=20\\) N, \\(d=5\\) m, \\(\\theta=60^\\circ\\). Find the work.",
+   "answer": 50,
+   "hint": "\\(\\cos60^\\circ=0.5\\).",
+   "explain": "\\(W=20\\times5\\times0.5=50\\) J.",
+   "tolerance": 0.25,
+   "unit": "J"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "A porter walks on level ground carrying a box on his head. Work done by his upward force on the box?",
+   "options": [
+    {
+     "id": "p",
+     "label": "positive"
+    },
+    {
+     "id": "z",
+     "label": "zero"
+    },
+    {
+     "id": "n",
+     "label": "negative"
+    }
+   ],
+   "answer": "z",
+   "hint": "Compare the directions of the force and the motion.",
+   "explain": "The force is vertical, the motion horizontal: \\(\\cos90^\\circ=0\\)."
+  }
+ ],
+ "takeaways": [
+  "Maximum work when the force is along the motion.",
+  "No work when the force is perpendicular to the motion.",
+  "Negative work removes energy from the body."
+ ]
+}

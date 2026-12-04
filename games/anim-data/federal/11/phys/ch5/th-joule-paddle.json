@@ -1,0 +1,635 @@
+{
+ "id": "g11-phys-c5-th-joule-paddle",
+ "title": "Joule’s paddle wheel",
+ "summary": "A falling weight turns a paddle in water: potential energy becomes heat.",
+ "alt": "Where does the energy of a falling weight go when it churns water?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#0891b2",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass m (kg)",
+   "type": "number",
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "default": 10,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "h",
+   "label": "Drop height h (m)",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5,
+   "default": 2,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "t",
+   "label": "Drop",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.005,
+   "default": 0,
+   "speed": 0.4,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "E": "9.8*m*h",
+  "yw": "12.2-1.6*h*t",
+  "ang": "t*720*h/2"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s107",
+   "from": [
+    0.5,
+    14.3
+   ],
+   "to": [
+    12.4,
+    14.3
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "circle",
+   "id": "c108",
+   "c": [
+    3.0,
+    13.55
+   ],
+   "r": 0.42,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c109",
+   "c": [
+    8.4,
+    13.55
+   ],
+   "r": 0.42,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "s110",
+   "from": [
+    3.0,
+    13.97
+   ],
+   "to": [
+    8.4,
+    13.97
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s111",
+   "from": [
+    2.58,
+    13.55
+   ],
+   "to": [
+    2.58,
+    "yw+0.45"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s112",
+   "from": [
+    8.82,
+    13.55
+   ],
+   "to": [
+    8.82,
+    9.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r113",
+   "x": "1.9",
+   "y": "yw-0.75",
+   "w": 1.36,
+   "h": 1.2,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t114",
+   "at": [
+    2.58,
+    "yw-0.15"
+   ],
+   "text": "{{m|0}} kg",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s115",
+   "from": [
+    0.8,
+    12.65
+   ],
+   "to": [
+    0.8,
+    "12.65-1.6*h"
+   ],
+   "role": "dis",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "t116",
+   "at": [
+    0.95,
+    "12.4-0.8*h"
+   ],
+   "text": "h = {{h|1}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "dx": 31
+  },
+  {
+   "type": "rect",
+   "id": "r117",
+   "x": 6.0,
+   "y": 7.3,
+   "w": 5.6,
+   "h": 3.5,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "r118",
+   "x": 6.1,
+   "y": 7.4,
+   "w": 5.4,
+   "h": 2.9,
+   "role": "vel",
+   "fill": "vel",
+   "fillOpacity": 0.16,
+   "strokeWidth": 0
+  },
+  {
+   "type": "rect",
+   "id": "r119",
+   "x": 6.1,
+   "y": 7.4,
+   "w": 5.4,
+   "h": 2.9,
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.3,
+   "strokeWidth": 0,
+   "opacity": "min(E*t/600,1)"
+  },
+  {
+   "type": "segment",
+   "id": "s120",
+   "from": [
+    8.82,
+    9.9
+   ],
+   "to": [
+    8.82,
+    8.2
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s121",
+   "from": [
+    8.82,
+    8.7
+   ],
+   "to": [
+    "8.82+1.5*cos(ang+0)",
+    "8.7+0.35*sin(ang+0)"
+   ],
+   "role": "m1",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "s122",
+   "from": [
+    8.82,
+    8.7
+   ],
+   "to": [
+    "8.82+1.5*cos(ang+90)",
+    "8.7+0.35*sin(ang+90)"
+   ],
+   "role": "m1",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "s123",
+   "from": [
+    8.82,
+    8.7
+   ],
+   "to": [
+    "8.82+1.5*cos(ang+180)",
+    "8.7+0.35*sin(ang+180)"
+   ],
+   "role": "m1",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "s124",
+   "from": [
+    8.82,
+    8.7
+   ],
+   "to": [
+    "8.82+1.5*cos(ang+270)",
+    "8.7+0.35*sin(ang+270)"
+   ],
+   "role": "m1",
+   "strokeWidth": 5
+  },
+  {
+   "type": "rect",
+   "id": "r125",
+   "x": 12.0,
+   "y": 7.6,
+   "w": 0.34,
+   "h": 3.4,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r126",
+   "x": 12.03,
+   "y": 7.62,
+   "w": 0.28,
+   "h": "0.6+2.6*min(E*t/600,1)",
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.9,
+   "strokeWidth": 0
+  },
+  {
+   "type": "circle",
+   "id": "c127",
+   "c": [
+    12.17,
+    7.45
+   ],
+   "r": 0.34,
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t128",
+   "at": [
+    8.8,
+    11.15
+   ],
+   "text": "insulated water tank",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r129",
+   "x": 0.8,
+   "y": 4.9,
+   "w": 11.3,
+   "h": 0.6,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r130",
+   "x": 0.8,
+   "y": 4.9,
+   "w": "11.3*max(min((1-t)*E/600,1),0.001)",
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t131",
+   "at": [
+    0.8,
+    5.88
+   ],
+   "text": "P.E still in the weight",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": 78
+  },
+  {
+   "type": "text",
+   "id": "t132",
+   "at": [
+    12.100000000000001,
+    5.88
+   ],
+   "text": "{{E*(1-t)|0}} J",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "rect",
+   "id": "r133",
+   "x": 0.8,
+   "y": 3.0,
+   "w": 11.3,
+   "h": 0.6,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r134",
+   "x": 0.8,
+   "y": 3.0,
+   "w": "11.3*max(min(t*E/600,1),0.001)",
+   "h": 0.6,
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t135",
+   "at": [
+    0.8,
+    3.98
+   ],
+   "text": "Heat given to the water",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": 78
+  },
+  {
+   "type": "text",
+   "id": "t136",
+   "at": [
+    12.100000000000001,
+    3.98
+   ],
+   "text": "{{E*t|0}} J",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "text",
+   "id": "t137",
+   "at": [
+    6.45,
+    1.6
+   ],
+   "text": "mgh = {{m|0}} × 9.8 × {{h|1}} = {{E|0}} J",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The set-up",
+   "text": "A weight hangs from a string. As it falls, the string spins a **paddle** inside a tank of water.",
+   "actions": [
+    {
+     "set": {
+      "m": 10,
+      "h": 2,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Let it fall",
+   "text": "The potential energy \\(mgh\\) of the weight empties as the paddle churns the water.",
+   "actions": [
+    {
+     "set": {
+      "m": 10,
+      "h": 2,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 200,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Energy is not lost",
+   "text": "The water becomes very slightly **warmer**. All \\(196\\) J of potential energy now appears as heat.",
+   "actions": [
+    {
+     "set": {
+      "t": 1,
+      "m": 10,
+      "h": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "More mass, more heat",
+   "text": "A heavier weight, or a higher drop, does more work on the water.",
+   "actions": [
+    {
+     "set": {
+      "m": 20,
+      "h": 3,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 3000
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "P.E at the start",
+   "value": "{{E|0}} J",
+   "role": "pe"
+  },
+  {
+   "label": "Heat so far",
+   "value": "{{E*t|0}} J",
+   "role": "heat"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Potential energy of the weight",
+   "tex": "E_p=mgh",
+   "text": ""
+  },
+  {
+   "title": "Joule’s result",
+   "tex": "\\text{work done}\\rightarrow\\text{heat}",
+   "text": "Work and heat are two ways of transferring energy."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 10 kg weight falls 2 m. How much energy goes into the paddle and water?",
+   "answer": 196,
+   "hint": "\\(mgh\\) with \\(g=9.8\\).",
+   "explain": "\\(10\\times9.8\\times2=196\\) J.",
+   "tolerance": 0.98,
+   "unit": "J"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 5 kg weight falls 3 m. Energy given to the water?",
+   "answer": 147,
+   "hint": "\\(mgh\\).",
+   "explain": "\\(5\\times9.8\\times3=147\\) J.",
+   "tolerance": 0.735,
+   "unit": "J"
+  }
+ ],
+ "takeaways": [
+  "Mechanical work can be turned completely into heat.",
+  "Energy changes form; the total is conserved."
+ ]
+}

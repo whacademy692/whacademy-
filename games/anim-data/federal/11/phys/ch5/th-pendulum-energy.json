@@ -1,0 +1,595 @@
+{
+ "id": "g11-phys-c5-th-pendulum-energy",
+ "title": "Pendulum: P.E and K.E take turns",
+ "summary": "A swinging bob trades potential energy for kinetic energy; air resistance slowly turns both into heat.",
+ "alt": "Where is a pendulum bob fastest, and why do real swings die out?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "ke": {
+   "label": "Kinetic energy",
+   "color": "#15803d",
+   "text": "Kinetic energy.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#0891b2",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ang": {
+   "label": "Angle",
+   "color": "#e11d48",
+   "text": "An angle.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "L",
+   "label": "Length L (m)",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.1,
+   "default": 2,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "A",
+   "label": "Release angle (°)",
+   "type": "number",
+   "min": 5,
+   "max": 60,
+   "step": 5,
+   "default": 60,
+   "unit": "°",
+   "role": "ang"
+  },
+  {
+   "id": "air",
+   "label": "Air resistance",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "Time (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 20,
+   "step": 0.02,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "T0": "2*pi*sqrt(L/9.8)",
+  "dec": "if(air>0.5,exp(-0.12*t),1)",
+  "ph": "A*dec*cos(360*t/T0)",
+  "r": "1.9+1.6*L",
+  "bx": "6.45+r*sin(ph)",
+  "by": "13.9-r*cos(ph)",
+  "h": "L*(1-cos(ph))",
+  "h0": "L*(1-cos(A))",
+  "hm": "L*(1-cos(A*dec))",
+  "U": "9.8*h",
+  "K": "max(9.8*(hm-h),0)",
+  "Q": "9.8*(h0-hm)",
+  "E": "9.8*h0"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s402",
+   "from": [
+    4.4,
+    13.9
+   ],
+   "to": [
+    8.5,
+    13.9
+   ],
+   "role": "wall",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "s403",
+   "from": [
+    6.45,
+    13.9
+   ],
+   "to": [
+    6.45,
+    "13.9-r"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s404",
+   "from": [
+    6.45,
+    13.9
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c405",
+   "c": [
+    "bx",
+    "by"
+   ],
+   "r": 0.38,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "arc",
+   "id": "a406",
+   "c": [
+    6.45,
+    13.9
+   ],
+   "r": "r",
+   "from": "270-A",
+   "to": "270+A",
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s407",
+   "from": [
+    0.6,
+    "13.9-r"
+   ],
+   "to": [
+    12.3,
+    "13.9-r"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s408",
+   "from": [
+    0.6,
+    "by"
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "dis",
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s409",
+   "from": [
+    0.9,
+    "13.9-r"
+   ],
+   "to": [
+    0.9,
+    "by"
+   ],
+   "role": "dis",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "t410",
+   "at": [
+    0.7,
+    "13.9-r-0.45"
+   ],
+   "text": "h = {{h|2}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "dx": 31
+  },
+  {
+   "type": "rect",
+   "id": "r411",
+   "x": 0.8,
+   "y": 5.6,
+   "w": 11.3,
+   "h": 0.5,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r412",
+   "x": 0.8,
+   "y": 5.6,
+   "w": "11.3*max(min(U/max(E,0.001),1),0.001)",
+   "h": 0.5,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t413",
+   "at": [
+    0.8,
+    6.4799999999999995
+   ],
+   "text": "P.E per kg  g h",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": 51
+  },
+  {
+   "type": "text",
+   "id": "t414",
+   "at": [
+    12.100000000000001,
+    6.4799999999999995
+   ],
+   "text": "{{U|2}} J",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "rect",
+   "id": "r415",
+   "x": 0.8,
+   "y": 3.95,
+   "w": 11.3,
+   "h": 0.5,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r416",
+   "x": 0.8,
+   "y": 3.95,
+   "w": "11.3*max(min(K/max(E,0.001),1),0.001)",
+   "h": 0.5,
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t417",
+   "at": [
+    0.8,
+    4.83
+   ],
+   "text": "K.E per kg  ½v²",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "dx": 51
+  },
+  {
+   "type": "text",
+   "id": "t418",
+   "at": [
+    12.100000000000001,
+    4.83
+   ],
+   "text": "{{K|2}} J",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "rect",
+   "id": "r419",
+   "x": 0.8,
+   "y": 2.3,
+   "w": 11.3,
+   "h": 0.5,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r420",
+   "x": 0.8,
+   "y": 2.3,
+   "w": "11.3*max(min(Q/max(E,0.001),1),0.001)",
+   "h": 0.5,
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t421",
+   "at": [
+    0.8,
+    3.1799999999999997
+   ],
+   "text": "Heat per kg (air)",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": 58
+  },
+  {
+   "type": "text",
+   "id": "t422",
+   "at": [
+    12.100000000000001,
+    3.1799999999999997
+   ],
+   "text": "{{Q|2}} J",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "text",
+   "id": "t423",
+   "at": [
+    6.45,
+    1.1
+   ],
+   "text": "speed at lowest point = √(2gh) = {{sqrt(19.6*hm)|2}} m/s",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Pull it aside",
+   "text": "Raising the bob by \\(h=L(1-\\cos\\phi)\\) gives it potential energy.",
+   "actions": [
+    {
+     "set": {
+      "L": 2,
+      "A": 60,
+      "air": 0,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Let go",
+   "text": "At the lowest point the height is zero and all the energy is kinetic. Then it climbs to the same height on the other side.",
+   "actions": [
+    {
+     "set": {
+      "L": 2,
+      "A": 60,
+      "air": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 5.68
+     },
+     "at": 100,
+     "dur": 5680,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Speed at the bottom",
+   "text": "For \\(L=2\\) m released at \\(60^\\circ\\): \\(h=1\\) m and \\(v=\\sqrt{2(9.8)(1)}=4.43\\) m s⁻¹.",
+   "actions": [
+    {
+     "set": {
+      "L": 2,
+      "A": 60,
+      "air": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 0.71
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "With air resistance",
+   "text": "Each swing is lower than the last. The missing mechanical energy has become **heat**.",
+   "actions": [
+    {
+     "set": {
+      "L": 2,
+      "A": 60,
+      "air": 1,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 14
+     },
+     "at": 100,
+     "dur": 9000,
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Height now",
+   "value": "{{h|2}} m",
+   "role": "dis"
+  },
+  {
+   "label": "Speed now",
+   "value": "{{sqrt(2*K)|2}} m/s",
+   "role": "vel"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Height of the bob",
+   "tex": "h=L(1-\\cos\\phi)",
+   "text": ""
+  },
+  {
+   "title": "Speed at the lowest point",
+   "tex": "v=\\sqrt{2gh}",
+   "text": "No air resistance."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "\\(L=2.0\\) m, released at \\(60^\\circ\\). Speed at the lowest point (2 d.p.)?",
+   "answer": 4.43,
+   "hint": "\\(h=2(1-0.5)=1\\) m.",
+   "explain": "\\(v=\\sqrt{19.6}=4.43\\) m s⁻¹.",
+   "tolerance": 0.01,
+   "unit": "m/s"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Height of release above the lowest point for \\(L=2\\) m at \\(60^\\circ\\)?",
+   "answer": 1,
+   "hint": "\\(h=L(1-\\cos\\phi)\\) with φ = 60°.",
+   "explain": "\\(2\\times0.5=1\\) m.",
+   "tolerance": 0.01,
+   "unit": "m"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "Where is the bob moving fastest?",
+   "options": [
+    {
+     "id": "e",
+     "label": "at the ends of the swing"
+    },
+    {
+     "id": "l",
+     "label": "at the lowest point"
+    },
+    {
+     "id": "s",
+     "label": "the speed is the same everywhere"
+    }
+   ],
+   "answer": "l",
+   "hint": "Where is the potential energy smallest?",
+   "explain": "At the lowest point all the energy is kinetic."
+  }
+ ],
+ "takeaways": [
+  "Top of swing: all potential. Bottom: all kinetic.",
+  "Air resistance changes mechanical energy into heat."
+ ]
+}

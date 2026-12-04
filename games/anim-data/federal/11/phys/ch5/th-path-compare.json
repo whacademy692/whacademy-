@@ -1,0 +1,716 @@
+{
+ "id": "g11-phys-c5-th-path-compare",
+ "title": "Two paths race: gravity against friction",
+ "summary": "Walk a body from A to B by different paths: gravity’s total never changes, friction’s total depends on the path.",
+ "alt": "Which force cares about the path, and which one cares only about the end points?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "path",
+   "label": "Path",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "Straight / short"
+    },
+    {
+     "value": 2,
+     "label": "Ramp / long"
+    },
+    {
+     "value": 3,
+     "label": "Zig-zag"
+    }
+   ],
+   "default": 1
+  },
+  {
+   "id": "m",
+   "label": "Mass m (kg)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "default": 2,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "h",
+   "label": "Wall height h (m)",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "default": 3,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "f",
+   "label": "Friction f (N)",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 5,
+   "default": 10,
+   "unit": "N",
+   "role": "heat"
+  },
+  {
+   "id": "t",
+   "label": "Travel (to B, then back)",
+   "type": "clock",
+   "min": 0,
+   "max": 2,
+   "step": 0.005,
+   "default": 0,
+   "speed": 0.45,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "u": "1-abs(1-t)",
+  "H": "0.9*h",
+  "Lt": "h*(path==1)+(h*2)*(path==2)+(h*3)*(path==3)",
+  "Wg": "-9.8*m*h*u",
+  "Wf": "-f*Lt*(t*(t<=1)+t*(t>1))",
+  "z": "if(u<0.3333,u*3,if(u<0.6667,2-u*3,u*3-2))",
+  "px": "1.3*(path==1)+(1.3+3.6*(1-u))*(path==2)+(1.3+3.6*z)*(path==3)",
+  "py": "8.6+u*H",
+  "qx": "7.6+3.9*u",
+  "qy": "10.9+(path==2)*1.9*sin(180*u)+(path==3)*(if(u<0.25,u*6,if(u<0.75,3-u*6,u*6-6))*0.9)"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "t287",
+   "at": [
+    3.1,
+    14.45
+   ],
+   "text": "GRAVITY (side)",
+   "role": "pe",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t288",
+   "at": [
+    9.6,
+    14.45
+   ],
+   "text": "FRICTION (top view)",
+   "role": "heat",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r289",
+   "x": 0.5,
+   "y": 8.6,
+   "w": 0.55,
+   "h": "H",
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s290",
+   "from": [
+    0.4,
+    8.6
+   ],
+   "to": [
+    5.6,
+    8.6
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s291",
+   "from": [
+    6.45,
+    0.5
+   ],
+   "to": [
+    6.45,
+    14.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1,
+   "dash": [
+    2,
+    6
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s292",
+   "from": [
+    1.3,
+    8.6
+   ],
+   "to": [
+    1.3,
+    "8.6+H"
+   ],
+   "role": "pe",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s293",
+   "from": [
+    4.9,
+    8.6
+   ],
+   "to": [
+    1.3,
+    "8.6+H"
+   ],
+   "role": "pe",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "polyline",
+   "id": "p294",
+   "pts": [
+    [
+     4.9,
+     8.6
+    ],
+    [
+     1.3,
+     "8.6+H/3"
+    ],
+    [
+     4.9,
+     "8.6+2*H/3"
+    ],
+    [
+     1.3,
+     "8.6+H"
+    ]
+   ],
+   "role": "pe",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c295",
+   "c": [
+    "px",
+    "py"
+   ],
+   "r": 0.28,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t296",
+   "at": [
+    0.85,
+    8.2
+   ],
+   "text": "A",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t297",
+   "at": [
+    1.35,
+    "8.6+H+0.45"
+   ],
+   "text": "B",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t298",
+   "at": [
+    5.4,
+    "8.6+H/2"
+   ],
+   "text": "h={{h|0}}",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r299",
+   "x": 7.1,
+   "y": 8.7,
+   "w": 5.0,
+   "h": 4.9,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s300",
+   "from": [
+    7.6,
+    10.9
+   ],
+   "to": [
+    11.5,
+    10.9
+   ],
+   "role": "heat",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "g301",
+   "role": "heat",
+   "strokeWidth": 2,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "7.6+3.9*a",
+   "y": "10.9+1.9*sin(180*a)",
+   "var": "a",
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "polyline",
+   "id": "p302",
+   "pts": [
+    [
+     7.6,
+     10.9
+    ],
+    [
+     8.575,
+     12.25
+    ],
+    [
+     10.525,
+     9.55
+    ],
+    [
+     11.5,
+     10.9
+    ]
+   ],
+   "role": "heat",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "rect",
+   "id": "r303",
+   "x": "qx-0.28",
+   "y": "qy-0.25",
+   "w": 0.56,
+   "h": 0.5,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t304",
+   "at": [
+    7.45,
+    10.35
+   ],
+   "text": "A",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t305",
+   "at": [
+    11.65,
+    10.35
+   ],
+   "text": "B",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t306",
+   "at": [
+    6.45,
+    7.35
+   ],
+   "text": "path length L = {{Lt|0}} m each way",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t307",
+   "at": [
+    3.2,
+    6.2
+   ],
+   "text": "work by gravity",
+   "role": "pe",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t308",
+   "at": [
+    3.2,
+    5.2
+   ],
+   "text": "{{Wg|1}} J",
+   "role": "pe",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t309",
+   "at": [
+    9.7,
+    6.2
+   ],
+   "text": "work by friction",
+   "role": "heat",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t310",
+   "at": [
+    9.7,
+    5.2
+   ],
+   "text": "{{Wf|1}} J",
+   "role": "heat",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t311",
+   "at": [
+    3.2,
+    3.7
+   ],
+   "text": "A → B: −mgh",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t312",
+   "at": [
+    3.2,
+    2.8
+   ],
+   "text": "= {{-9.8*m*h|1}} J",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t313",
+   "at": [
+    9.7,
+    3.7
+   ],
+   "text": "A → B: −fL",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t314",
+   "at": [
+    9.7,
+    2.8
+   ],
+   "text": "= {{-f*Lt|1}} J",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t315",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "round trip done: gravity 0 J · friction {{-2*f*Lt|0}} J",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "visible": "t>=1.999"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two experiments",
+   "text": "Left: lift a body from A to B up a wall. Right: slide a body from A to B across a rough table.",
+   "actions": [
+    {
+     "set": {
+      "path": 1,
+      "m": 2,
+      "h": 3,
+      "f": 10,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Go from A to B",
+   "text": "On the straight path, gravity does \\(-mgh=-58.8\\) J and friction does \\(-fL=-30\\) J.",
+   "actions": [
+    {
+     "set": {
+      "path": 1,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 100,
+     "dur": 2200
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Take a longer path",
+   "text": "On the zig-zag, gravity’s work is **still** \\(-58.8\\) J. Friction’s work is now three times bigger.",
+   "actions": [
+    {
+     "set": {
+      "path": 3,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 100,
+     "dur": 2800
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Return to start",
+   "text": "Round the closed path A → B → A, gravity gives everything back: total **zero**.",
+   "actions": [
+    {
+     "set": {
+      "path": 1,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 2
+     },
+     "at": 100,
+     "dur": 3400
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The difference",
+   "text": "Gravity is a **conservative** force. Friction is **non-conservative**: round the same trip it has removed \\(60\\) J.",
+   "actions": [
+    {
+     "set": {
+      "path": 1,
+      "t": 2
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Work by gravity",
+   "value": "{{Wg|1}} J",
+   "role": "pe"
+  },
+  {
+   "label": "Work by friction",
+   "value": "{{Wf|1}} J",
+   "role": "heat"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Conservative force",
+   "tex": "\\oint\\vec F\\cdot d\\vec r=0",
+   "text": "Work round any closed path is zero."
+  },
+  {
+   "title": "Gravity",
+   "tex": "W_{AB}=-mgh",
+   "text": ""
+  },
+  {
+   "title": "Friction",
+   "tex": "W=-fL",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "\\(m=2\\) kg, \\(h=3\\) m, zig-zag path. Work done by gravity from A to B?",
+   "answer": -58.8,
+   "hint": "Only the height matters; going up, it is negative.",
+   "explain": "\\(W=-mgh=-2\\times9.8\\times3=-58.8\\) J.",
+   "tolerance": 0.294,
+   "unit": "J"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "\\(f=10\\) N, round trip A → B → A on the 3 m straight path. Work done by friction?",
+   "answer": -60,
+   "hint": "Friction opposes motion both ways.",
+   "explain": "\\(W=-10\\times6=-60\\) J.",
+   "tolerance": 0.3,
+   "unit": "J"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Work done by gravity in the full round trip?",
+   "answer": 0,
+   "hint": "Up is negative, down is positive.",
+   "explain": "\\(-mgh+mgh=0\\).",
+   "tolerance": 0.01,
+   "unit": "J"
+  }
+ ],
+ "takeaways": [
+  "Conservative force: work depends only on the end points.",
+  "Zero work round any closed path.",
+  "Friction: the longer the path, the more energy is removed."
+ ]
+}

@@ -1,0 +1,751 @@
+{
+ "id": "g11-phys-c5-th-conservative-hill-3d",
+ "title": "Three roads up one hill",
+ "summary": "Gravity charges the same for every road to the summit; friction charges by the length of the road.",
+ "alt": "Three roads lead to the same summit. Which one costs the least work?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "scene3d": {
+  "type": "hill3d",
+  "auto": true
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "work": {
+   "label": "Work / useful",
+   "color": "#059669",
+   "text": "Positive work or useful energy.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#0891b2",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "road",
+   "label": "Road",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "Straight"
+    },
+    {
+     "value": 2,
+     "label": "Spiral"
+    },
+    {
+     "value": 3,
+     "label": "Zig-zag"
+    }
+   ],
+   "default": 1
+  },
+  {
+   "id": "m",
+   "label": "Car mass (kg)",
+   "type": "number",
+   "min": 500,
+   "max": 2000,
+   "step": 100,
+   "default": 1000,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "t",
+   "label": "Drive",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.002,
+   "default": 0,
+   "speed": 0.2,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "Lr": "187*(road==1)+957*(road==2)+718*(road==3)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s37",
+   "from": [
+    0.4,
+    9.0
+   ],
+   "to": [
+    12.5,
+    9.0
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "polygon",
+   "id": "pg38",
+   "pts": [
+    [
+     0.6,
+     9.0
+    ],
+    [
+     6.45,
+     14.0
+    ],
+    [
+     12.3,
+     9.0
+    ]
+   ],
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.14,
+   "strokeWidth": 2
+  },
+  {
+   "type": "polyline",
+   "id": "p39",
+   "pts": [
+    [
+     1.0,
+     9.0
+    ],
+    [
+     6.45,
+     14.0
+    ]
+   ],
+   "role": "force",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "polyline",
+   "id": "p40",
+   "pts": [
+    [
+     1.0,
+     9.0
+    ],
+    [
+     6.45,
+     14.0
+    ]
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "visible": "road==1"
+  },
+  {
+   "type": "text",
+   "id": "t41",
+   "at": [
+    2.2,
+    11.2
+   ],
+   "text": "straight",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "id": "p42",
+   "pts": [
+    [
+     11.9,
+     9.0
+    ],
+    [
+     2.4,
+     10.0
+    ],
+    [
+     10.6,
+     10.9
+    ],
+    [
+     3.9,
+     11.8
+    ],
+    [
+     9.0,
+     12.5
+    ],
+    [
+     5.3,
+     13.2
+    ],
+    [
+     7.3,
+     13.7
+    ],
+    [
+     6.45,
+     14.0
+    ]
+   ],
+   "role": "pe",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "polyline",
+   "id": "p43",
+   "pts": [
+    [
+     11.9,
+     9.0
+    ],
+    [
+     2.4,
+     10.0
+    ],
+    [
+     10.6,
+     10.9
+    ],
+    [
+     3.9,
+     11.8
+    ],
+    [
+     9.0,
+     12.5
+    ],
+    [
+     5.3,
+     13.2
+    ],
+    [
+     7.3,
+     13.7
+    ],
+    [
+     6.45,
+     14.0
+    ]
+   ],
+   "role": "pe",
+   "strokeWidth": 5,
+   "visible": "road==2"
+  },
+  {
+   "type": "text",
+   "id": "t44",
+   "at": [
+    3.0,
+    9.7
+   ],
+   "text": "spiral",
+   "role": "pe",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "id": "p45",
+   "pts": [
+    [
+     9.9,
+     9.0
+    ],
+    [
+     7.6,
+     9.9
+    ],
+    [
+     10.0,
+     10.5
+    ],
+    [
+     7.2,
+     11.4
+    ],
+    [
+     8.9,
+     12.0
+    ],
+    [
+     6.8,
+     12.9
+    ],
+    [
+     7.8,
+     13.2
+    ],
+    [
+     6.45,
+     14.0
+    ]
+   ],
+   "role": "vel",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "polyline",
+   "id": "p46",
+   "pts": [
+    [
+     9.9,
+     9.0
+    ],
+    [
+     7.6,
+     9.9
+    ],
+    [
+     10.0,
+     10.5
+    ],
+    [
+     7.2,
+     11.4
+    ],
+    [
+     8.9,
+     12.0
+    ],
+    [
+     6.8,
+     12.9
+    ],
+    [
+     7.8,
+     13.2
+    ],
+    [
+     6.45,
+     14.0
+    ]
+   ],
+   "role": "vel",
+   "strokeWidth": 5,
+   "visible": "road==3"
+  },
+  {
+   "type": "text",
+   "id": "t47",
+   "at": [
+    10.9,
+    11.4
+   ],
+   "text": "zig-zag",
+   "role": "vel",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t48",
+   "at": [
+    6.45,
+    14.55
+   ],
+   "text": "summit 100 m above the start",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r49",
+   "x": 0.8,
+   "y": 6.8,
+   "w": 11.3,
+   "h": 0.55,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r50",
+   "x": 0.8,
+   "y": 6.8,
+   "w": "11.3*max(min(Lr/957,1),0.001)",
+   "h": 0.55,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t51",
+   "at": [
+    0.8,
+    7.7299999999999995
+   ],
+   "text": "Length of this road",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "dx": 65
+  },
+  {
+   "type": "text",
+   "id": "t52",
+   "at": [
+    12.100000000000001,
+    7.7299999999999995
+   ],
+   "text": "{{Lr|0}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "rect",
+   "id": "r53",
+   "x": 0.8,
+   "y": 4.9,
+   "w": 11.3,
+   "h": 0.55,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r54",
+   "x": 0.8,
+   "y": 4.9,
+   "w": "11.3*max(min(m*9.8*100/(0.03*2000*9.8*957+2000*980)*2.2,1),0.001)",
+   "h": 0.55,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t55",
+   "at": [
+    0.8,
+    5.83
+   ],
+   "text": "Against gravity (all roads)",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": 92
+  },
+  {
+   "type": "text",
+   "id": "t56",
+   "at": [
+    12.100000000000001,
+    5.83
+   ],
+   "text": "{{m*980/1000|0}} kJ",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": -20
+  },
+  {
+   "type": "rect",
+   "id": "r57",
+   "x": 0.8,
+   "y": 3.0,
+   "w": 11.3,
+   "h": 0.55,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r58",
+   "x": 0.8,
+   "y": 3.0,
+   "w": "11.3*max(min(0.03*m*9.8*Lr/(0.03*2000*9.8*957),1),0.001)",
+   "h": 0.55,
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t59",
+   "at": [
+    0.8,
+    3.9299999999999997
+   ],
+   "text": "Against friction",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": 54
+  },
+  {
+   "type": "text",
+   "id": "t60",
+   "at": [
+    12.100000000000001,
+    3.9299999999999997
+   ],
+   "text": "{{0.03*m*9.8*Lr/1000|0}} kJ",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": -20
+  },
+  {
+   "type": "text",
+   "id": "t61",
+   "at": [
+    6.45,
+    1.5
+   ],
+   "text": "ILLUSTRATIVE: friction = 3% of the car’s weight",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "One summit, three roads",
+   "text": "All three roads start at the bottom and end at the **same summit**, 100 m higher. Drag to look around the hill.",
+   "actions": [
+    {
+     "set": {
+      "road": 1,
+      "m": 1000,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The steep straight road",
+   "text": "It is the **shortest** road (about 187 m), so friction takes the least energy.",
+   "actions": [
+    {
+     "set": {
+      "road": 1,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 200,
+     "dur": 2600
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The spiral road",
+   "text": "It is much longer (about 957 m). Work against **friction** grows with the length.",
+   "actions": [
+    {
+     "set": {
+      "road": 2,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 200,
+     "dur": 3400
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The zig-zag road",
+   "text": "About 718 m long. Again friction is different, but the car gains exactly the **same height**.",
+   "actions": [
+    {
+     "set": {
+      "road": 3,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 200,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Conservative and non-conservative",
+   "text": "Work against **gravity** is \\(mgh=980\\) kJ on every road: gravity is **conservative**. Work against **friction** depends on the path: friction is **non-conservative**.",
+   "actions": [
+    {
+     "set": {
+      "road": 1,
+      "t": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Road length",
+   "value": "{{Lr|0}} m",
+   "role": "dis"
+  },
+  {
+   "label": "Against gravity",
+   "value": "{{m*980/1000|0}} kJ",
+   "role": "pe"
+  },
+  {
+   "label": "Against friction",
+   "value": "{{0.03*m*9.8*Lr/1000|1}} kJ",
+   "role": "heat"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Against gravity",
+   "tex": "W_g=mgh",
+   "text": "Path does not matter."
+  },
+  {
+   "title": "Against friction",
+   "tex": "W_f=f\\,L",
+   "text": "L is the length of the road actually travelled."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "Which quantity is the same for all three roads?",
+   "options": [
+    {
+     "id": "l",
+     "label": "road length"
+    },
+    {
+     "id": "f",
+     "label": "work against friction"
+    },
+    {
+     "id": "g",
+     "label": "work against gravity"
+    }
+   ],
+   "answer": "g",
+   "hint": "Only the height gained is fixed.",
+   "explain": "Work against gravity is \\(mgh\\) and every road gains the same \\(h\\)."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "How much work is done against gravity to take a 1000 kg car up 100 m? Answer in kJ.",
+   "answer": 980,
+   "hint": "\\(mgh\\), then divide by 1000.",
+   "explain": "\\(1000\\times9.8\\times100=980000\\) J \\(=980\\) kJ.",
+   "tolerance": 4.9,
+   "unit": "kJ"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Friction on a car is 294 N. Work against friction on a 500 m road, in kJ?",
+   "answer": 147,
+   "hint": "\\(W=fL\\).",
+   "explain": "\\(294\\times500=147000\\) J \\(=147\\) kJ.",
+   "tolerance": 0.735,
+   "unit": "kJ"
+  }
+ ],
+ "takeaways": [
+  "Work done against gravity depends only on the change in height.",
+  "Work done against friction depends on the length of the path.",
+  "Round a closed path, gravity gives back everything; friction never does."
+ ]
+}

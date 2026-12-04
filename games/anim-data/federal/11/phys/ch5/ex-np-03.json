@@ -1,0 +1,476 @@
+{
+ "id": "g11-phys-c5-ex-np-03",
+ "title": "Numerical 5.3 · Ball falling through air",
+ "summary": "K.E = mgh − fh = 29.4 − 12 = 17.4 J.",
+ "alt": "A ball falling with its weight downwards and air resistance upwards, with energy bars.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": false
+  },
+  "ke": {
+   "label": "Kinetic energy",
+   "color": "#15803d",
+   "text": "Kinetic energy.",
+   "legend": false
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": false
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": false
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "p",
+   "label": "p",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "yb": "13.0-5.6*p*p",
+  "q": "p*p"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "t1034",
+   "at": [
+    6.45,
+    14.35
+   ],
+   "text": "m = 100 g,  h = 30 m,  f = 0.4 N",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s1035",
+   "from": [
+    0.5,
+    6.9
+   ],
+   "to": [
+    5.4,
+    6.9
+   ],
+   "role": "wall",
+   "strokeWidth": 3,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c1036",
+   "c": [
+    2.4,
+    "yb"
+   ],
+   "r": 0.38,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v1037",
+   "from": [
+    2.4,
+    "yb-0.4"
+   ],
+   "to": [
+    2.4,
+    "yb-1.5"
+   ],
+   "role": "pe",
+   "strokeWidth": 4,
+   "visible": "p<0.8",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v1038",
+   "from": [
+    2.4,
+    "yb+0.4"
+   ],
+   "to": [
+    2.4,
+    "yb+1.1"
+   ],
+   "role": "heat",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1039",
+   "at": [
+    3.9,
+    "yb+0.75"
+   ],
+   "text": "f = 0.4 N",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1040",
+   "at": [
+    3.9,
+    "yb-0.9"
+   ],
+   "text": "mg",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "visible": "p<0.8",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s1041",
+   "from": [
+    0.9,
+    6.9
+   ],
+   "to": [
+    0.9,
+    13.0
+   ],
+   "role": "dis",
+   "strokeWidth": 2.5,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1042",
+   "at": [
+    1.0,
+    13.55
+   ],
+   "text": "30 m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1043",
+   "x": 7.2,
+   "y": 7.5,
+   "w": 1.3,
+   "h": "5.4*q+0.001",
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1044",
+   "x": 9.0,
+   "y": 7.5,
+   "w": 1.3,
+   "h": "5.4*q*17.4/29.4+0.001",
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1045",
+   "x": 10.8,
+   "y": 7.5,
+   "w": 1.3,
+   "h": "5.4*q*12/29.4+0.001",
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1046",
+   "at": [
+    7.85,
+    7.05
+   ],
+   "text": "P.E lost",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1047",
+   "at": [
+    9.65,
+    7.05
+   ],
+   "text": "K.E",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1048",
+   "at": [
+    11.45,
+    7.05
+   ],
+   "text": "heat",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s1049",
+   "from": [
+    7.0,
+    12.9
+   ],
+   "to": [
+    12.4,
+    12.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ],
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1050",
+   "at": [
+    6.45,
+    5.55
+   ],
+   "text": "m g h = K.E + f h",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1051",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "mgh = 0.1 × 9.8 × 30 = 29.4 J",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1052",
+   "at": [
+    6.45,
+    3.65
+   ],
+   "text": "f h = 0.4 × 30 = 12 J",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1053",
+   "at": [
+    6.45,
+    2.7
+   ],
+   "text": "K.E = 29.4 − 12",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1054",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s4",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t1055",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "K.E = 17.4 J",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s4",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Given",
+   "text": "A \\(100\\) g ball is released from \\(30\\) m. Air resistance is \\(0.4\\) N. Find its kinetic energy just before it strikes the ground.",
+   "actions": [
+    {
+     "set": {
+      "p": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Energy equation",
+   "text": "The potential energy lost becomes kinetic energy plus work against air.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Potential energy lost",
+   "text": "Put \\(m=0.1\\) kg.",
+   "actions": [
+    {
+     "tween": {
+      "p": 1
+     },
+     "at": 150,
+     "dur": 2200
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Work against the air",
+   "text": "The air force acts over the whole 30 m.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Subtract",
+   "text": "What is left is the kinetic energy.",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Resistive medium",
+   "tex": "mgh=K.E+fh",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 200 g ball falls 20 m against an air resistance of 0.5 N. K.E just before the ground, in joules?",
+   "answer": 29.2,
+   "hint": "\\(mgh-fh\\).",
+   "explain": "\\(39.2-10=29.2\\) J.",
+   "tolerance": 0.05,
+   "unit": "J"
+  }
+ ],
+ "takeaways": [
+  "Change grams to kilograms first."
+ ]
+}

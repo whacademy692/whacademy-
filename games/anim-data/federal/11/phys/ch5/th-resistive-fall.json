@@ -1,0 +1,566 @@
+{
+ "id": "g11-phys-c5-th-resistive-fall",
+ "title": "Where does the energy go?",
+ "summary": "A ball falls through air: the potential energy it loses splits into kinetic energy and heat.",
+ "alt": "How does air resistance change the energy of a falling body?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "ke": {
+   "label": "Kinetic energy",
+   "color": "#15803d",
+   "text": "Kinetic energy.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#0891b2",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass m (kg)",
+   "type": "number",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.1,
+   "default": 0.1,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "h",
+   "label": "Height h (m)",
+   "type": "number",
+   "min": 5,
+   "max": 100,
+   "step": 5,
+   "default": 30,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "fr",
+   "label": "Resistance, % of weight",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 0.01,
+   "default": 40.82,
+   "unit": "%",
+   "role": "heat"
+  },
+  {
+   "id": "t",
+   "label": "Fall",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.004,
+   "default": 0,
+   "speed": 0.35,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "W": "9.8*m",
+  "f": "W*fr/100",
+  "s": "h*t*t",
+  "PE": "W*h",
+  "Kt": "(W-f)*s",
+  "Qt": "f*s",
+  "yb": "13.6-6.8*t*t"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s424",
+   "from": [
+    0.4,
+    6.35
+   ],
+   "to": [
+    5.6,
+    6.35
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c425",
+   "c": [
+    2.3,
+    "yb"
+   ],
+   "r": 0.42,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "vector",
+   "id": "v426",
+   "from": [
+    2.3,
+    "yb"
+   ],
+   "to": [
+    2.3,
+    "yb-1.5"
+   ],
+   "role": "pe",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "text",
+   "id": "t427",
+   "at": [
+    1.9,
+    "yb-1.2"
+   ],
+   "text": "mg = {{W|2}} N",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "visible": "t<0.9",
+   "dx": -34
+  },
+  {
+   "type": "vector",
+   "id": "v428",
+   "from": [
+    2.3,
+    "yb"
+   ],
+   "to": [
+    2.3,
+    "yb+0.02+1.5*fr/100"
+   ],
+   "role": "heat",
+   "strokeWidth": 4.5,
+   "visible": "fr>2"
+  },
+  {
+   "type": "text",
+   "id": "t429",
+   "at": [
+    2.8,
+    "yb+0.7"
+   ],
+   "text": "f = {{f|2}} N",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "visible": "fr>2",
+   "dx": 31
+  },
+  {
+   "type": "segment",
+   "id": "s430",
+   "from": [
+    5.0,
+    6.35
+   ],
+   "to": [
+    5.0,
+    13.6
+   ],
+   "role": "dis",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t431",
+   "at": [
+    5.2,
+    10.0
+   ],
+   "text": "h = {{h|0}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "dx": 31
+  },
+  {
+   "type": "rect",
+   "id": "r432",
+   "x": 8.0,
+   "y": 7.2,
+   "w": 1.2,
+   "h": "6*t*t+0.001",
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r433",
+   "x": 9.5,
+   "y": 7.2,
+   "w": 1.2,
+   "h": "6*Kt/PE+0.001",
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r434",
+   "x": 11.0,
+   "y": 7.2,
+   "w": 1.2,
+   "h": "6*Qt/PE+0.001",
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s435",
+   "from": [
+    7.8,
+    13.2
+   ],
+   "to": [
+    12.4,
+    13.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t436",
+   "at": [
+    8.6,
+    6.65
+   ],
+   "text": "lost",
+   "role": "pe",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t437",
+   "at": [
+    10.1,
+    6.65
+   ],
+   "text": "K.E",
+   "role": "ke",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t438",
+   "at": [
+    11.6,
+    6.65
+   ],
+   "text": "heat",
+   "role": "heat",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t439",
+   "at": [
+    10.1,
+    14.2
+   ],
+   "text": "P.E lost = K.E + heat",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t440",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "P.E lost  mgs = {{W*s|2}} J",
+   "role": "pe",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t441",
+   "at": [
+    6.45,
+    4.1
+   ],
+   "text": "K.E gained = {{Kt|2}} J",
+   "role": "ke",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t442",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "heat  f s = {{Qt|2}} J",
+   "role": "heat",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t443",
+   "at": [
+    6.45,
+    1.65
+   ],
+   "text": "at the ground:  K = mgh − fh = {{(W-f)*h|2}} J",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t444",
+   "at": [
+    6.45,
+    0.65
+   ],
+   "text": "speed at the ground = {{sqrt(2*(W-f)*h/m)|2}} m/s",
+   "role": "vel",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two forces",
+   "text": "Weight pulls down. Air resistance \\(f\\) pushes up, against the motion.",
+   "actions": [
+    {
+     "set": {
+      "m": 0.1,
+      "h": 30,
+      "fr": 40.82,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Fall with resistance",
+   "text": "Of every joule of potential energy lost, part becomes kinetic energy and the rest becomes **heat**.",
+   "actions": [
+    {
+     "set": {
+      "m": 0.1,
+      "h": 30,
+      "fr": 40.82,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 100,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The energy balance",
+   "text": "\\(mgh=\\tfrac12mv^2+fh\\): here \\(29.4\\) J becomes about \\(17.4\\) J of K.E and \\(12\\) J of heat.",
+   "actions": [
+    {
+     "set": {
+      "t": 1,
+      "m": 0.1,
+      "h": 30,
+      "fr": 40.82
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "No resistance",
+   "text": "With \\(f=0\\) all \\(29.4\\) J becomes kinetic energy.",
+   "actions": [
+    {
+     "set": {
+      "fr": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 100,
+     "dur": 2400
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Resistance equal to weight",
+   "text": "If \\(f=mg\\) there is no gain of speed: all the potential energy becomes heat.",
+   "actions": [
+    {
+     "set": {
+      "fr": 100,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 100,
+     "dur": 2400
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "K.E at the ground",
+   "value": "{{(W-f)*h|2}} J",
+   "role": "ke"
+  },
+  {
+   "label": "Heat in the whole fall",
+   "value": "{{f*h|2}} J",
+   "role": "heat"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Work–energy theorem in a resistive medium",
+   "tex": "mgh=\\tfrac12mv^2+fh",
+   "text": ""
+  },
+  {
+   "title": "Speed",
+   "tex": "v=\\sqrt{\\dfrac{2(mg-f)h}{m}}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "\\(m=0.1\\) kg, \\(h=30\\) m, \\(f=0.4\\) N. K.E at the ground?",
+   "answer": 17.4,
+   "hint": "\\(K=mgh-fh\\).",
+   "explain": "\\(29.4-12=17.4\\) J.",
+   "tolerance": 0.05,
+   "unit": "J"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Same ball with no air resistance. K.E at the ground?",
+   "answer": 29.4,
+   "hint": "\\(K=mgh\\).",
+   "explain": "\\(0.1\\times9.8\\times30=29.4\\) J.",
+   "tolerance": 0.05,
+   "unit": "J"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Speed at the ground when \\(f=0.4\\) N (2 d.p.)?",
+   "answer": 18.65,
+   "hint": "\\(v=\\sqrt{2K/m}\\).",
+   "explain": "\\(v=\\sqrt{348}=18.65\\) m s⁻¹.",
+   "tolerance": 0.02,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "With resistance, mechanical energy is not conserved.",
+  "The total energy, including heat, is still conserved."
+ ]
+}

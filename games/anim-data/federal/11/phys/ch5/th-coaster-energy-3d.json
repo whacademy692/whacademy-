@@ -1,0 +1,968 @@
+{
+ "id": "g11-phys-c5-th-coaster-energy-3d",
+ "title": "Roller coaster energy",
+ "summary": "Ride a 3-D track and watch kinetic energy, potential energy and heat always add to the same total.",
+ "alt": "Where is a roller coaster fastest, and what happens to the total energy when there is friction?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "scene3d": {
+  "type": "coaster3d",
+  "auto": true
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "ke": {
+   "label": "Kinetic energy",
+   "color": "#15803d",
+   "text": "Kinetic energy.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#0891b2",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / zero",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or lost.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "h0",
+   "label": "Start height (m)",
+   "type": "number",
+   "min": 5,
+   "max": 30,
+   "step": 1,
+   "default": 30,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "u",
+   "label": "Start speed (m/s)",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "default": 5,
+   "unit": "m/s",
+   "role": "vel"
+  },
+  {
+   "id": "m",
+   "label": "Mass (kg)",
+   "type": "number",
+   "min": 200,
+   "max": 1000,
+   "step": 50,
+   "default": 500,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "yp",
+   "label": "Check a point at height (m)",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "default": 10,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "fr",
+   "label": "Friction",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "Ride (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 30,
+   "step": 0.05,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "v2": "max(u*u+19.6*(h0-yp),0)",
+  "Et": "0.5*m*u*u+9.8*m*h0",
+  "fp": "min(9.8*m*yp/Et,1)",
+  "fk": "min(0.5*m*v2/Et,1)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s62",
+   "from": [
+    0.4,
+    8.6
+   ],
+   "to": [
+    12.5,
+    8.6
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "p63",
+   "pts": [
+    [
+     0.6,
+     14.0
+    ],
+    [
+     0.7857,
+     13.9769
+    ],
+    [
+     0.9714,
+     13.908
+    ],
+    [
+     1.1571,
+     13.7945
+    ],
+    [
+     1.3429,
+     13.6383
+    ],
+    [
+     1.5286,
+     13.4421
+    ],
+    [
+     1.7143,
+     13.2092
+    ],
+    [
+     1.9,
+     12.9437
+    ],
+    [
+     2.0857,
+     12.65
+    ],
+    [
+     2.2714,
+     12.3332
+    ],
+    [
+     2.4571,
+     11.9988
+    ],
+    [
+     2.6429,
+     11.6524
+    ],
+    [
+     2.8286,
+     11.3
+    ],
+    [
+     3.0143,
+     10.9476
+    ],
+    [
+     3.2,
+     10.6012
+    ],
+    [
+     3.3857,
+     10.2668
+    ],
+    [
+     3.5714,
+     9.95
+    ],
+    [
+     3.7571,
+     9.6563
+    ],
+    [
+     3.9429,
+     9.3908
+    ],
+    [
+     4.1286,
+     9.1579
+    ],
+    [
+     4.3143,
+     8.9617
+    ],
+    [
+     4.5,
+     8.8055
+    ],
+    [
+     4.6857,
+     8.692
+    ],
+    [
+     4.8714,
+     8.6231
+    ],
+    [
+     5.0571,
+     8.6
+    ]
+   ],
+   "role": "force",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "polyline",
+   "id": "p64",
+   "pts": [
+    [
+     5.0571,
+     8.6
+    ],
+    [
+     5.1732,
+     8.6115
+    ],
+    [
+     5.2893,
+     8.646
+    ],
+    [
+     5.4054,
+     8.7028
+    ],
+    [
+     5.5214,
+     8.7809
+    ],
+    [
+     5.6375,
+     8.879
+    ],
+    [
+     5.7536,
+     8.9954
+    ],
+    [
+     5.8696,
+     9.1282
+    ],
+    [
+     5.9857,
+     9.275
+    ],
+    [
+     6.1018,
+     9.4334
+    ],
+    [
+     6.2179,
+     9.6006
+    ],
+    [
+     6.3339,
+     9.7738
+    ],
+    [
+     6.45,
+     9.95
+    ],
+    [
+     6.5661,
+     10.1262
+    ],
+    [
+     6.6821,
+     10.2994
+    ],
+    [
+     6.7982,
+     10.4666
+    ],
+    [
+     6.9143,
+     10.625
+    ],
+    [
+     7.0304,
+     10.7718
+    ],
+    [
+     7.1464,
+     10.9046
+    ],
+    [
+     7.2625,
+     11.021
+    ],
+    [
+     7.3786,
+     11.1191
+    ],
+    [
+     7.4946,
+     11.1972
+    ],
+    [
+     7.6107,
+     11.254
+    ],
+    [
+     7.7268,
+     11.2885
+    ],
+    [
+     7.8429,
+     11.3
+    ]
+   ],
+   "role": "force",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "polyline",
+   "id": "p65",
+   "pts": [
+    [
+     7.8429,
+     11.3
+    ],
+    [
+     7.9435,
+     11.2904
+    ],
+    [
+     8.044,
+     11.2617
+    ],
+    [
+     8.1446,
+     11.2144
+    ],
+    [
+     8.2452,
+     11.1493
+    ],
+    [
+     8.3458,
+     11.0675
+    ],
+    [
+     8.4464,
+     10.9705
+    ],
+    [
+     8.547,
+     10.8599
+    ],
+    [
+     8.6476,
+     10.7375
+    ],
+    [
+     8.7482,
+     10.6055
+    ],
+    [
+     8.8488,
+     10.4662
+    ],
+    [
+     8.9494,
+     10.3218
+    ],
+    [
+     9.05,
+     10.175
+    ],
+    [
+     9.1506,
+     10.0282
+    ],
+    [
+     9.2512,
+     9.8838
+    ],
+    [
+     9.3518,
+     9.7445
+    ],
+    [
+     9.4524,
+     9.6125
+    ],
+    [
+     9.553,
+     9.4901
+    ],
+    [
+     9.6536,
+     9.3795
+    ],
+    [
+     9.7542,
+     9.2825
+    ],
+    [
+     9.8548,
+     9.2007
+    ],
+    [
+     9.9554,
+     9.1356
+    ],
+    [
+     10.056,
+     9.0883
+    ],
+    [
+     10.1565,
+     9.0596
+    ],
+    [
+     10.2571,
+     9.05
+    ]
+   ],
+   "role": "force",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "polyline",
+   "id": "p66",
+   "pts": [
+    [
+     10.2571,
+     9.05
+    ],
+    [
+     10.3423,
+     9.05
+    ],
+    [
+     10.4274,
+     9.05
+    ],
+    [
+     10.5125,
+     9.05
+    ],
+    [
+     10.5976,
+     9.05
+    ],
+    [
+     10.6827,
+     9.05
+    ],
+    [
+     10.7679,
+     9.05
+    ],
+    [
+     10.853,
+     9.05
+    ],
+    [
+     10.9381,
+     9.05
+    ],
+    [
+     11.0232,
+     9.05
+    ],
+    [
+     11.1083,
+     9.05
+    ],
+    [
+     11.1935,
+     9.05
+    ],
+    [
+     11.2786,
+     9.05
+    ],
+    [
+     11.3637,
+     9.05
+    ],
+    [
+     11.4488,
+     9.05
+    ],
+    [
+     11.5339,
+     9.05
+    ],
+    [
+     11.619,
+     9.05
+    ],
+    [
+     11.7042,
+     9.05
+    ],
+    [
+     11.7893,
+     9.05
+    ],
+    [
+     11.8744,
+     9.05
+    ],
+    [
+     11.9595,
+     9.05
+    ],
+    [
+     12.0446,
+     9.05
+    ],
+    [
+     12.1298,
+     9.05
+    ],
+    [
+     12.2149,
+     9.05
+    ],
+    [
+     12.3,
+     9.05
+    ]
+   ],
+   "role": "force",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s67",
+   "from": [
+    0.4,
+    "8.6+0.15*h0"
+   ],
+   "to": [
+    12.5,
+    "8.6+0.15*h0"
+   ],
+   "role": "pe",
+   "strokeWidth": 1.5,
+   "dash": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t68",
+   "at": [
+    12.4,
+    "8.6+0.15*h0+0.3"
+   ],
+   "text": "start {{h0|0}} m",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": -37
+  },
+  {
+   "type": "segment",
+   "id": "s69",
+   "from": [
+    0.4,
+    "8.6+0.15*yp"
+   ],
+   "to": [
+    12.5,
+    "8.6+0.15*yp"
+   ],
+   "role": "dis",
+   "strokeWidth": 2,
+   "dash": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t70",
+   "at": [
+    9.0,
+    7.95
+   ],
+   "text": "point checked: {{yp|0}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r71",
+   "x": 0.8,
+   "y": 6.2,
+   "w": 11.3,
+   "h": 0.55,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r72",
+   "x": 0.8,
+   "y": 6.2,
+   "w": "11.3*max(min(fk,1),0.001)",
+   "h": 0.55,
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t73",
+   "at": [
+    0.8,
+    7.13
+   ],
+   "text": "K.E at the point (no friction)",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "dx": 102
+  },
+  {
+   "type": "text",
+   "id": "t74",
+   "at": [
+    12.100000000000001,
+    7.13
+   ],
+   "text": "{{0.5*m*v2/1000|1}} kJ",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "dx": -20
+  },
+  {
+   "type": "rect",
+   "id": "r75",
+   "x": 0.8,
+   "y": 4.35,
+   "w": 11.3,
+   "h": 0.55,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r76",
+   "x": 0.8,
+   "y": 4.35,
+   "w": "11.3*max(min(fp,1),0.001)",
+   "h": 0.55,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t77",
+   "at": [
+    0.8,
+    5.279999999999999
+   ],
+   "text": "P.E at the point",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": 54
+  },
+  {
+   "type": "text",
+   "id": "t78",
+   "at": [
+    12.100000000000001,
+    5.279999999999999
+   ],
+   "text": "{{9.8*m*yp/1000|1}} kJ",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": -20
+  },
+  {
+   "type": "text",
+   "id": "t79",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "speed there = {{sqrt(v2)|1}} m/s",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "u*u+19.6*(h0-yp)>=0"
+  },
+  {
+   "type": "text",
+   "id": "t80",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "cannot reach this height",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "u*u+19.6*(h0-yp)<0"
+  },
+  {
+   "type": "text",
+   "id": "t81",
+   "at": [
+    6.45,
+    1.6
+   ],
+   "text": "v² = u² + 2g(h₀ − y)",
+   "role": "wall",
+   "size": "m",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "At the start",
+   "text": "The cart starts 30 m high at 5 m s⁻¹. It has potential energy \\(mgh\\) and a little kinetic energy.",
+   "actions": [
+    {
+     "set": {
+      "h0": 30,
+      "u": 5,
+      "m": 500,
+      "fr": 0,
+      "t": 0,
+      "yp": 30
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Down into the dip",
+   "text": "Height is lost, speed is gained: \\(U\\) changes into \\(K\\). At the bottom the speed is \\(24.8\\) m s⁻¹.",
+   "actions": [
+    {
+     "set": {
+      "h0": 30,
+      "u": 5,
+      "fr": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 3.05,
+      "yp": 0
+     },
+     "at": 100,
+     "dur": 2600
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Over the small hill",
+   "text": "Climbing 18 m turns some kinetic energy back into potential energy, so the cart slows down.",
+   "actions": [
+    {
+     "set": {
+      "h0": 30,
+      "u": 5,
+      "fr": 0,
+      "t": 3.05
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 4.8,
+      "yp": 18
+     },
+     "at": 100,
+     "dur": 2200
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Without friction",
+   "text": "The total \\(K+U\\) is the same at every point of the track. At 10 m the speed is \\(20.4\\) m s⁻¹.",
+   "actions": [
+    {
+     "set": {
+      "h0": 30,
+      "u": 5,
+      "fr": 0,
+      "t": 2.15,
+      "yp": 10
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Switch friction on",
+   "text": "Now part of the energy turns into **heat**. \\(K+U+\\text{heat}\\) is still constant, but the cart cannot get back as high.",
+   "actions": [
+    {
+     "set": {
+      "h0": 30,
+      "u": 5,
+      "fr": 1,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 9
+     },
+     "at": 200,
+     "dur": 7000
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Speed at the point",
+   "value": "{{sqrt(v2)|1}} m/s",
+   "role": "vel"
+  },
+  {
+   "label": "Total energy",
+   "value": "{{Et/1000|2}} kJ",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Frictionless track",
+   "tex": "\\tfrac12mv^2+mgy=\\tfrac12mu^2+mgh_0",
+   "text": ""
+  },
+  {
+   "title": "With friction",
+   "tex": "mgh_0+\\tfrac12mu^2=mgy+\\tfrac12mv^2+fs",
+   "text": "fs is the energy turned into heat."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Frictionless: the cart starts 30 m high at 5 m s⁻¹. Speed at a point 10 m high (1 d.p.)?",
+   "answer": 20.4,
+   "hint": "\\(v^2=u^2+2g(30-10)\\).",
+   "explain": "\\(v^2=25+392=417\\), so \\(v=20.4\\) m s⁻¹.",
+   "tolerance": 0.06,
+   "unit": "m/s"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Same ride: speed at the bottom, 0 m high (1 d.p.)?",
+   "answer": 24.8,
+   "hint": "\\(v^2=25+2(9.8)(30)\\).",
+   "explain": "\\(v^2=613\\), so \\(v=24.8\\) m s⁻¹.",
+   "tolerance": 0.06,
+   "unit": "m/s"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "The cart has mass 500 kg. Total energy at the start, in kJ?",
+   "answer": 153.25,
+   "hint": "\\(\\tfrac12mu^2+mgh\\).",
+   "explain": "\\(6250+147000=153250\\) J \\(=153.25\\) kJ.",
+   "tolerance": 0.3,
+   "unit": "kJ"
+  }
+ ],
+ "takeaways": [
+  "Lower point: more speed. Higher point: less speed.",
+  "With no friction, K + U stays constant.",
+  "Friction moves energy into heat; the grand total is still conserved."
+ ]
+}

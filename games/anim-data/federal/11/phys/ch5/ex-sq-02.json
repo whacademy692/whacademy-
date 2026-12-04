@@ -1,0 +1,556 @@
+{
+ "id": "g11-phys-c5-ex-sq-02",
+ "title": "Short 5.2 · Can non-conservative forces change mechanical energy?",
+ "summary": "Friction lowers the mechanical energy of a body; an engine raises it.",
+ "alt": "A box slides to rest on a rough floor and a car is speeded up by its engine, with energy bars.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": false
+  },
+  "work": {
+   "label": "Work / useful",
+   "color": "#059669",
+   "text": "Positive work or useful energy.",
+   "legend": false
+  },
+  "ke": {
+   "label": "Kinetic energy",
+   "color": "#15803d",
+   "text": "Kinetic energy.",
+   "legend": false
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": false
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "p",
+   "label": "p",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "q",
+   "label": "q",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "bx": "0.8+5.6*(1-sq(1-p))",
+  "E1": "sq(1-p)",
+  "cx": "0.8+5.6*q*q",
+  "E2": "0.2+0.8*q*q"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "t807",
+   "at": [
+    6.45,
+    14.35
+   ],
+   "text": "Non-conservative forces act.",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t808",
+   "at": [
+    6.45,
+    13.629999999999999
+   ],
+   "text": "Can mechanical energy change?",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s809",
+   "from": [
+    0.5,
+    11.0
+   ],
+   "to": [
+    8.0,
+    11.0
+   ],
+   "role": "wall",
+   "strokeWidth": 3,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r810",
+   "x": "bx",
+   "y": 11.0,
+   "w": 1.1,
+   "h": 0.85,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v811",
+   "from": [
+    "bx",
+    11.4
+   ],
+   "to": [
+    "bx-0.9",
+    11.4
+   ],
+   "role": "heat",
+   "strokeWidth": 4,
+   "visible": "p<0.97",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t812",
+   "at": [
+    2.5,
+    12.4
+   ],
+   "text": "friction on a sliding box",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r813",
+   "x": 9.2,
+   "y": 11.0,
+   "w": 0.9,
+   "h": 2.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r814",
+   "x": 9.2,
+   "y": 11.0,
+   "w": 0.9,
+   "h": "2.2*E1+0.001",
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r815",
+   "x": 10.8,
+   "y": 11.0,
+   "w": 0.9,
+   "h": 2.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r816",
+   "x": 10.8,
+   "y": 11.0,
+   "w": 0.9,
+   "h": "2.2*(1-E1)+0.001",
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t817",
+   "at": [
+    9.65,
+    10.55
+   ],
+   "text": "E",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t818",
+   "at": [
+    11.25,
+    10.55
+   ],
+   "text": "heat",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t819",
+   "at": [
+    6.45,
+    5.55
+   ],
+   "text": "W_nc = ΔK + ΔU = ΔE",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t820",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "friction: W < 0, so E falls",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s821",
+   "from": [
+    0.5,
+    7.2
+   ],
+   "to": [
+    8.0,
+    7.2
+   ],
+   "role": "wall",
+   "strokeWidth": 3,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r822",
+   "x": "(cx)+0",
+   "y": 7.4,
+   "w": 1.5,
+   "h": 0.55,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r823",
+   "x": "(cx)+0.33",
+   "y": 7.95,
+   "w": 0.75,
+   "h": 0.4,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c824",
+   "c": [
+    "(cx)+0.33",
+    7.4
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c825",
+   "c": [
+    "(cx)+1.17",
+    7.4
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v826",
+   "from": [
+    "cx+1.55",
+    7.85
+   ],
+   "to": [
+    "cx+2.45",
+    7.85
+   ],
+   "role": "work",
+   "strokeWidth": 4,
+   "visible": "q>0.02",
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t827",
+   "at": [
+    2.6,
+    9.3
+   ],
+   "text": "engine pushes a car",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r828",
+   "x": 9.2,
+   "y": 7.2,
+   "w": 0.9,
+   "h": 2.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r829",
+   "x": 9.2,
+   "y": 7.2,
+   "w": 0.9,
+   "h": "2.2*E2",
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t830",
+   "at": [
+    9.65,
+    6.75
+   ],
+   "text": "E",
+   "role": "ke",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t831",
+   "at": [
+    6.45,
+    3.65
+   ],
+   "text": "engine: W > 0, so E rises",
+   "role": "work",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r832",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s3",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t833",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "Yes, they can change it",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The question",
+   "text": "Non-conservative forces act on a body. Can they change its **total mechanical energy**?",
+   "actions": [
+    {
+     "set": {
+      "p": 0,
+      "q": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Friction takes energy away",
+   "text": "Friction does **negative** work: the mechanical energy falls and appears as heat.",
+   "actions": [
+    {
+     "tween": {
+      "p": 1
+     },
+     "at": 150,
+     "dur": 2200
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "An engine adds energy",
+   "text": "A push from an engine or muscle does **positive** work: the mechanical energy rises.",
+   "actions": [
+    {
+     "tween": {
+      "q": 1
+     },
+     "at": 150,
+     "dur": 2200
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Answer",
+   "text": "Yes. Only if the net work of the non-conservative forces is zero does mechanical energy stay the same. Total energy of **all** forms is always conserved.",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Work of non-conservative forces",
+   "tex": "W_{nc}=\\Delta K+\\Delta U=\\Delta E_T",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A body has 100 J of mechanical energy. Friction does −30 J of work on it. Mechanical energy now?",
+   "answer": 70,
+   "hint": "Add the work of the non-conservative force.",
+   "explain": "\\(100+(-30)=70\\) J.",
+   "tolerance": 0.35,
+   "unit": "J"
+  }
+ ],
+ "takeaways": [
+  "Non-conservative work equals the change in mechanical energy."
+ ]
+}

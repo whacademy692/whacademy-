@@ -1433,9 +1433,9 @@ window.WHA_CONTENT = {
             "n": 6,
             "unit": 6,
             "title": "Fluid Mechanics",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-11/physics/fluid-mechanics.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=11/phys/fluid_mechanics"
           },
           {
             "n": 7,

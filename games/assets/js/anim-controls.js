@@ -287,6 +287,7 @@
       function paint3() { var on = td.isOn(); sw3.classList.toggle('is-on', on); sw3.setAttribute('aria-checked', on ? 'true' : 'false'); }
       sw3.addEventListener('click', function () { td.set3D(!td.isOn()); paint3(); });
       paint3();
+      setBtn.addEventListener('click', paint3);
       el('p', 'anim-set__hint', row3, 'Tilt the drawing into 3D — then drag it to look around (double-tap to reset).');
       // real-world / application figures: nudge the student to try it
       var sec = (found && found.anim && (found.anim.section || '')) + ' ' + ((found && found.anim && found.anim.group) || '') + ' ' + ((found && found.anim && found.anim.label) || '');
@@ -512,6 +513,7 @@
     if (sc && root.WHA_AnimScenes) {
       scene = root.WHA_AnimScenes.create(sc, { eng: eng, stage: stage, box: box, view: viewApi });
       if (scene && eng.on) eng.on('values', function () { if (is3d && scene.onSourceChange) scene.onSourceChange(); });
+      if (scene && sc.auto) setTimeout(function () { if (!is3d && box.isConnected) { hintShown = true; set3D(true); hint(box, 'Drag to rotate'); } }, 60);   // model-first cards open in 3-D
     }
 
     return { set3D: set3D, isOn: function () { return is3d; }, hasScene: !!scene };

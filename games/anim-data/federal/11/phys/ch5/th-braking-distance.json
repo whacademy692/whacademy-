@@ -1,0 +1,672 @@
+{
+ "id": "g11-phys-c5-th-braking-distance",
+ "title": "Same brakes, double the speed",
+ "summary": "Two identical cars brake with the same force: the faster one needs far more road, because K.E grows with v².",
+ "alt": "If you double your speed, how much longer is the stopping distance?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#0891b2",
+   "text": "Velocity (speed and direction).",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "Speed of car B (km/h)",
+   "type": "number",
+   "min": 10,
+   "max": 120,
+   "step": 5,
+   "default": 80,
+   "unit": "km/h",
+   "role": "vel"
+  },
+  {
+   "id": "m",
+   "label": "Mass (kg)",
+   "type": "number",
+   "min": 800,
+   "max": 2000,
+   "step": 20,
+   "default": 1620,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "F",
+   "label": "Braking force (kN)",
+   "type": "number",
+   "min": 3,
+   "max": 12,
+   "step": 0.5,
+   "default": 5,
+   "unit": "kN",
+   "role": "force"
+  },
+  {
+   "id": "t",
+   "label": "Brake",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.005,
+   "default": 0,
+   "speed": 0.35,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "va": "v/2",
+  "sa": "m*sq(va/3.6)/(2000*F)",
+  "sb": "m*sq(v/3.6)/(2000*F)",
+  "sc": "9.4/max(sb,40)",
+  "xa": "sa*(1-sq(1-min(2*t,1)))",
+  "xb": "sb*(1-sq(1-t))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s349",
+   "from": [
+    0.4,
+    12.75
+   ],
+   "to": [
+    12.5,
+    12.75
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s350",
+   "from": [
+    1.9,
+    12.75
+   ],
+   "to": [
+    "1.9+sc*xa",
+    12.75
+   ],
+   "role": "dis",
+   "strokeWidth": 7,
+   "visible": "xa>0.05"
+  },
+  {
+   "type": "rect",
+   "id": "r351",
+   "x": "0.7+sc*xa",
+   "y": 13.1,
+   "w": 1.25,
+   "h": 0.5,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r352",
+   "x": "0.95+sc*xa",
+   "y": 13.6,
+   "w": 0.65,
+   "h": 0.35,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.45,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c353",
+   "c": [
+    "0.95+sc*xa",
+    13.02
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "c354",
+   "c": [
+    "1.7+sc*xa",
+    13.02
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t355",
+   "at": [
+    6.45,
+    14.299999999999999
+   ],
+   "text": "Car A: {{va|0}} km/h → {{xa|1}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s356",
+   "from": [
+    0.4,
+    10.65
+   ],
+   "to": [
+    12.5,
+    10.65
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s357",
+   "from": [
+    1.9,
+    10.65
+   ],
+   "to": [
+    "1.9+sc*xb",
+    10.65
+   ],
+   "role": "force",
+   "strokeWidth": 7,
+   "visible": "xb>0.05"
+  },
+  {
+   "type": "rect",
+   "id": "r358",
+   "x": "0.7+sc*xb",
+   "y": 11.0,
+   "w": 1.25,
+   "h": 0.5,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r359",
+   "x": "0.95+sc*xb",
+   "y": 11.5,
+   "w": 0.65,
+   "h": 0.35,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.45,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c360",
+   "c": [
+    "0.95+sc*xb",
+    10.92
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "c361",
+   "c": [
+    "1.7+sc*xb",
+    10.92
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t362",
+   "at": [
+    6.45,
+    12.2
+   ],
+   "text": "Car B: {{v|0}} km/h → {{xb|1}} m",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v363",
+   "from": [
+    1.4,
+    3.2
+   ],
+   "to": [
+    12.2,
+    3.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v364",
+   "from": [
+    1.4,
+    3.2
+   ],
+   "to": [
+    1.4,
+    9.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t365",
+   "at": [
+    12.1,
+    2.1
+   ],
+   "text": "speed (km/h)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": -41
+  },
+  {
+   "type": "text",
+   "id": "t366",
+   "at": [
+    1.6,
+    9.95
+   ],
+   "text": "stopping distance (m)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": 71
+  },
+  {
+   "type": "plot",
+   "id": "g367",
+   "role": "dis",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    120
+   ],
+   "x": "1.4+10.2*a/120",
+   "y": "3.2+6.0*min(m*sq(a/3.6)/(2000*F)/(m*sq(120/3.6)/(2000*F)),1)",
+   "var": "a"
+  },
+  {
+   "type": "circle",
+   "id": "c368",
+   "c": [
+    "1.4+10.2*va/120",
+    "3.2+6.0*sq(va/120)"
+   ],
+   "r": 0.22,
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c369",
+   "c": [
+    "1.4+10.2*v/120",
+    "3.2+6.0*sq(v/120)"
+   ],
+   "r": 0.22,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t370",
+   "at": [
+    "1.4+10.2*va/120",
+    "3.2+6.0*sq(va/120)+0.55"
+   ],
+   "text": "{{sa|1}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "v>=50"
+  },
+  {
+   "type": "text",
+   "id": "t371",
+   "at": [
+    "1.4+10.2*v/120-0.2",
+    "3.2+6.0*sq(v/120)+0.6"
+   ],
+   "text": "{{sb|1}} m",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "segment",
+   "id": "s372",
+   "from": [
+    4.8,
+    3.1
+   ],
+   "to": [
+    4.8,
+    3.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t373",
+   "at": [
+    4.8,
+    2.75
+   ],
+   "text": "40",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s374",
+   "from": [
+    8.2,
+    3.1
+   ],
+   "to": [
+    8.2,
+    3.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t375",
+   "at": [
+    8.2,
+    2.75
+   ],
+   "text": "80",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s376",
+   "from": [
+    11.6,
+    3.1
+   ],
+   "to": [
+    11.6,
+    3.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t377",
+   "at": [
+    11.6,
+    2.75
+   ],
+   "text": "120",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t378",
+   "at": [
+    6.45,
+    1.2
+   ],
+   "text": "F s = ½ m v²   →   s = m v² / 2F",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two cars",
+   "text": "Car B goes at **twice** the speed of car A. Same mass, same braking force.",
+   "actions": [
+    {
+     "set": {
+      "v": 80,
+      "m": 1620,
+      "F": 5,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Both brake",
+   "text": "The brakes do work \\(Fs\\) until all the kinetic energy is gone.",
+   "actions": [
+    {
+     "set": {
+      "v": 80,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 100,
+     "dur": 3200
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Four times the distance",
+   "text": "Car B needs about **four times** the road: \\(s\\propto v^2\\).",
+   "actions": [
+    {
+     "set": {
+      "t": 1,
+      "v": 80
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The parabola",
+   "text": "Every extra bit of speed costs more road than the bit before.",
+   "actions": [
+    {
+     "set": {
+      "t": 1,
+      "v": 20
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "v": 120
+     },
+     "at": 100,
+     "dur": 2600
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A heavier car or weaker brakes",
+   "text": "More mass means more kinetic energy; a smaller braking force needs a longer distance.",
+   "actions": [
+    {
+     "set": {
+      "t": 1,
+      "v": 80,
+      "m": 1620,
+      "F": 5
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "m": 2000
+     },
+     "at": 100,
+     "dur": 1400
+    },
+    {
+     "tween": {
+      "F": 4
+     },
+     "at": 1600,
+     "dur": 1400
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Car A stops in",
+   "value": "{{sa|1}} m",
+   "role": "dis"
+  },
+  {
+   "label": "Car B stops in",
+   "value": "{{sb|1}} m",
+   "role": "force"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Work–energy for braking",
+   "tex": "Fs=\\tfrac12mv^2",
+   "text": ""
+  },
+  {
+   "title": "Stopping distance",
+   "tex": "s=\\dfrac{mv^2}{2F}\\;\\Rightarrow\\;s\\propto v^2",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A car stops in 20 m from 40 km h⁻¹. Stopping distance from 80 km h⁻¹ with the same brakes?",
+   "answer": 80,
+   "hint": "Speed doubles, \\(s\\propto v^2\\).",
+   "explain": "\\(20\\times2^2=80\\) m.",
+   "tolerance": 0.4,
+   "unit": "m"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "The same car at 120 km h⁻¹ would need how many metres?",
+   "answer": 180,
+   "hint": "Three times 40 km h⁻¹.",
+   "explain": "\\(20\\times3^2=180\\) m.",
+   "tolerance": 0.9,
+   "unit": "m"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 1200 kg car at 20 m s⁻¹ stops in 50 m. Average braking force?",
+   "answer": 4800,
+   "hint": "\\(F=mv^2/2s\\).",
+   "explain": "\\(F=1200\\times400/100=4800\\) N.",
+   "tolerance": 24.0,
+   "unit": "N"
+  }
+ ],
+ "takeaways": [
+  "Kinetic energy grows with the square of speed.",
+  "Double the speed: four times the stopping distance."
+ ]
+}

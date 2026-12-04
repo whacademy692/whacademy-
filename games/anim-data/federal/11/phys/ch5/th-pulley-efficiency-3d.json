@@ -1,0 +1,624 @@
+{
+ "id": "g11-phys-c5-th-pulley-efficiency-3d",
+ "title": "Pulley: input, output and the missing energy",
+ "summary": "Pull the rope: you always put in more energy than the load gains; the rest warms the axle.",
+ "alt": "Why do you put more energy into a pulley than you get out?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "scene3d": {
+  "type": "pulley3d",
+  "auto": true
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": true
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "work": {
+   "label": "Work / useful",
+   "color": "#059669",
+   "text": "Positive work or useful energy.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "W",
+   "label": "Load (N)",
+   "type": "number",
+   "min": 50,
+   "max": 500,
+   "step": 10,
+   "default": 200,
+   "unit": "N",
+   "role": "pe"
+  },
+  {
+   "id": "D",
+   "label": "Lift distance D (m)",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.1,
+   "default": 2,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "eta",
+   "label": "Efficiency (%)",
+   "type": "number",
+   "min": 30,
+   "max": 100,
+   "step": 5,
+   "default": 40,
+   "unit": "%",
+   "role": "work"
+  },
+  {
+   "id": "t",
+   "label": "Pull rope",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.005,
+   "default": 0,
+   "speed": 0.35,
+   "loop": "once",
+   "auto": false
+  }
+ ],
+ "derived": {
+  "E": "W/(eta/100)",
+  "mx": "E*D"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s82",
+   "from": [
+    1.0,
+    14.5
+   ],
+   "to": [
+    12.0,
+    14.5
+   ],
+   "role": "wall",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "s83",
+   "from": [
+    6.45,
+    14.5
+   ],
+   "to": [
+    6.45,
+    13.5
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c84",
+   "c": [
+    6.45,
+    13.5
+   ],
+   "r": 0.8,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.18,
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c85",
+   "c": [
+    6.45,
+    13.5
+   ],
+   "r": 0.14,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "c86",
+   "c": [
+    6.45,
+    13.5
+   ],
+   "r": "0.2+0.5*(1-eta/100)",
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.55,
+   "strokeWidth": 0,
+   "visible": "eta<100"
+  },
+  {
+   "type": "segment",
+   "id": "s87",
+   "from": [
+    5.65,
+    13.5
+   ],
+   "to": [
+    5.65,
+    "9.1+0.8*D*t"
+   ],
+   "role": "m1",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s88",
+   "from": [
+    7.25,
+    13.5
+   ],
+   "to": [
+    7.25,
+    "11.6-0.8*D*t"
+   ],
+   "role": "m1",
+   "strokeWidth": 3
+  },
+  {
+   "type": "polygon",
+   "id": "pg89",
+   "pts": [
+    [
+     5.0,
+     "9.1+0.8*D*t"
+    ],
+    [
+     6.3,
+     "9.1+0.8*D*t"
+    ],
+    [
+     6.1,
+     "8.15+0.8*D*t"
+    ],
+    [
+     5.2,
+     "8.15+0.8*D*t"
+    ]
+   ],
+   "role": "dis",
+   "fill": "dis",
+   "fillOpacity": 0.6,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v90",
+   "from": [
+    5.65,
+    "8.15+0.8*D*t"
+   ],
+   "to": [
+    5.65,
+    "7.55+0.8*D*t-0.0012*W"
+   ],
+   "role": "pe",
+   "strokeWidth": 4
+  },
+  {
+   "type": "text",
+   "id": "t91",
+   "at": [
+    4.6,
+    "8.5+0.8*D*t"
+   ],
+   "text": "load {{W|0}} N",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "dx": -34
+  },
+  {
+   "type": "vector",
+   "id": "v92",
+   "from": [
+    7.25,
+    "11.6-0.8*D*t"
+   ],
+   "to": [
+    7.25,
+    "10.9-0.8*D*t-min(0.0011*E,1.3)"
+   ],
+   "role": "force",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "text",
+   "id": "t93",
+   "at": [
+    8.0,
+    "11.0-0.8*D*t"
+   ],
+   "text": "effort {{E|0}} N",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "dx": 41
+  },
+  {
+   "type": "rect",
+   "id": "r94",
+   "x": 0.8,
+   "y": 5.0,
+   "w": 11.3,
+   "h": 0.5,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r95",
+   "x": 0.8,
+   "y": 5.0,
+   "w": "11.3*max(min(t*E*D/mx,1),0.001)",
+   "h": 0.5,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t96",
+   "at": [
+    0.8,
+    5.88
+   ],
+   "text": "Input energy  P d",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "dx": 58
+  },
+  {
+   "type": "text",
+   "id": "t97",
+   "at": [
+    12.100000000000001,
+    5.88
+   ],
+   "text": "{{t*E*D|0}} J",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "rect",
+   "id": "r98",
+   "x": 0.8,
+   "y": 3.4,
+   "w": 11.3,
+   "h": 0.5,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r99",
+   "x": 0.8,
+   "y": 3.4,
+   "w": "11.3*max(min(t*W*D/mx,1),0.001)",
+   "h": 0.5,
+   "role": "work",
+   "fill": "work",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t100",
+   "at": [
+    0.8,
+    4.28
+   ],
+   "text": "Useful output  W D",
+   "role": "work",
+   "size": "s",
+   "bold": true,
+   "dx": 61
+  },
+  {
+   "type": "text",
+   "id": "t101",
+   "at": [
+    12.100000000000001,
+    4.28
+   ],
+   "text": "{{t*W*D|0}} J",
+   "role": "work",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "rect",
+   "id": "r102",
+   "x": 0.8,
+   "y": 1.8,
+   "w": 11.3,
+   "h": 0.5,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r103",
+   "x": 0.8,
+   "y": 1.8,
+   "w": "11.3*max(min(t*(E-W)*D/mx,1),0.001)",
+   "h": 0.5,
+   "role": "heat",
+   "fill": "heat",
+   "fillOpacity": 0.78,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t104",
+   "at": [
+    0.8,
+    2.6799999999999997
+   ],
+   "text": "Heat at the axle",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": 54
+  },
+  {
+   "type": "text",
+   "id": "t105",
+   "at": [
+    12.100000000000001,
+    2.6799999999999997
+   ],
+   "text": "{{t*(E-W)*D|0}} J",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "dx": -17
+  },
+  {
+   "type": "text",
+   "id": "t106",
+   "at": [
+    6.45,
+    0.85
+   ],
+   "text": "one fixed pulley: d = D",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A single fixed pulley",
+   "text": "The hand pulls down and the load goes up. With one fixed pulley the rope pulled \\(d\\) equals the height raised \\(D\\).",
+   "actions": [
+    {
+     "set": {
+      "W": 200,
+      "D": 2,
+      "eta": 40,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Lift the load",
+   "text": "At 40% efficiency you must pull with \\(500\\) N to lift \\(200\\) N.",
+   "actions": [
+    {
+     "set": {
+      "eta": 40,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 200,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Where did the rest go?",
+   "text": "Input \\(=500\\times2=1000\\) J, useful output \\(=200\\times2=400\\) J. The missing \\(600\\) J became **heat** at the rusty axle.",
+   "actions": [
+    {
+     "set": {
+      "t": 1,
+      "W": 200,
+      "D": 2,
+      "eta": 40
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Oil the axle",
+   "text": "At 95% efficiency the effort falls to about \\(211\\) N and very little energy is wasted.",
+   "actions": [
+    {
+     "set": {
+      "eta": 95,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 700,
+     "dur": 2800
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The ideal pulley",
+   "text": "At 100% (never reached in practice) the effort would equal the load. Output can never exceed input.",
+   "actions": [
+    {
+     "set": {
+      "eta": 100,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 400,
+     "dur": 2400
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Effort",
+   "value": "{{E|0}} N",
+   "role": "force"
+  },
+  {
+   "label": "Input",
+   "value": "{{E*D|0}} J",
+   "role": "force"
+  },
+  {
+   "label": "Output",
+   "value": "{{W*D|0}} J",
+   "role": "work"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Efficiency",
+   "tex": "\\eta=\\dfrac{\\text{useful output}}{\\text{input}}\\times100\\%",
+   "text": ""
+  },
+  {
+   "title": "Single fixed pulley",
+   "tex": "\\eta=\\dfrac{W D}{P d}=\\dfrac{W}{P}",
+   "text": "because d = D"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "A 200 N load is lifted 2.0 m with a single pulley of efficiency 40%. Input energy in joules?",
+   "answer": 1000,
+   "hint": "Output is \\(WD=400\\) J.",
+   "explain": "Input \\(=400/0.40=1000\\) J.",
+   "tolerance": 5.0,
+   "unit": "J"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "What effort is needed in that case (N)?",
+   "answer": 500,
+   "hint": "Input \\(=P\\times d\\) with \\(d=2\\) m.",
+   "explain": "\\(P=1000/2=500\\) N.",
+   "tolerance": 2.5,
+   "unit": "N"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "The axle is oiled and the efficiency becomes 80%. New effort for the 200 N load (N)?",
+   "answer": 250,
+   "hint": "\\(P=W/\\eta\\).",
+   "explain": "\\(P=200/0.80=250\\) N.",
+   "tolerance": 1.25,
+   "unit": "N"
+  }
+ ],
+ "takeaways": [
+  "Useful output is always less than input in a real machine.",
+  "The difference is mostly heat from friction.",
+  "A single fixed pulley changes the direction of the pull; it does not reduce it."
+ ]
+}

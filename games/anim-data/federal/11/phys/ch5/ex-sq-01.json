@@ -1,0 +1,516 @@
+{
+ "id": "g11-phys-c5-ex-sq-01",
+ "title": "Short 5.1 · Moving, pushed, yet zero work",
+ "summary": "A ball thrown up and caught, and a stone whirled in a circle: the net work is zero.",
+ "alt": "A ball goes up and comes down while a stone is whirled in a horizontal circle.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8896551724137931,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "force": {
+   "label": "Force",
+   "color": "#dc2626",
+   "text": "A force.",
+   "legend": false
+  },
+  "work": {
+   "label": "Work / useful",
+   "color": "#059669",
+   "text": "Positive work or useful energy.",
+   "legend": false
+  },
+  "heat": {
+   "label": "Heat / lost",
+   "color": "#ea580c",
+   "text": "Energy changed into heat, or negative work.",
+   "legend": false
+  },
+  "vel": {
+   "label": "Velocity",
+   "color": "#0891b2",
+   "text": "Velocity (speed and direction).",
+   "legend": false
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "p",
+   "label": "p",
+   "type": "number",
+   "min": 0,
+   "max": 2,
+   "step": 0.001,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "a",
+   "label": "a",
+   "type": "number",
+   "min": 0,
+   "max": 720,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "yb": "7.4+5.4*(1-sq(1-p))"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "t785",
+   "at": [
+    6.45,
+    14.35
+   ],
+   "text": "Force acts, body moves …",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t786",
+   "at": [
+    6.45,
+    13.629999999999999
+   ],
+   "text": "can the work after some time be zero?",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s787",
+   "from": [
+    0.6,
+    7.0
+   ],
+   "to": [
+    5.6,
+    7.0
+   ],
+   "role": "wall",
+   "strokeWidth": 3,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c788",
+   "c": [
+    2.0,
+    "yb"
+   ],
+   "r": 0.36,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v789",
+   "from": [
+    2.0,
+    "yb-0.4"
+   ],
+   "to": [
+    2.0,
+    "yb-1.35"
+   ],
+   "role": "force",
+   "strokeWidth": 4,
+   "visible": "p>0.15 && p<1.85",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t790",
+   "at": [
+    2.75,
+    "yb-0.95"
+   ],
+   "text": "mg",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "p>0.15 && p<1.85",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t791",
+   "at": [
+    4.4,
+    12.3
+   ],
+   "text": "gravity",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t792",
+   "at": [
+    4.4,
+    11.4
+   ],
+   "text": "up: −",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "visible": "p>0.05",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t793",
+   "at": [
+    4.4,
+    10.5
+   ],
+   "text": "down: +",
+   "role": "work",
+   "size": "s",
+   "bold": true,
+   "visible": "p>1.05",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t794",
+   "at": [
+    6.45,
+    5.55
+   ],
+   "text": "up: gravity does −mgh",
+   "role": "heat",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t795",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "down: gravity does +mgh",
+   "role": "work",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t796",
+   "at": [
+    6.45,
+    3.65
+   ],
+   "text": "round trip: total work = 0",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "arc",
+   "id": "a797",
+   "c": [
+    9.2,
+    10.2
+   ],
+   "r": 2.2,
+   "from": 0,
+   "to": 359.9,
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c798",
+   "c": [
+    9.2,
+    10.2
+   ],
+   "r": 0.13,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s799",
+   "from": [
+    9.2,
+    10.2
+   ],
+   "to": [
+    "9.2+2.2*cos(a)",
+    "10.2+2.2*sin(a)"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v800",
+   "from": [
+    "9.2+2.2*cos(a)",
+    "10.2+2.2*sin(a)"
+   ],
+   "to": [
+    "9.2+1.0*cos(a)",
+    "10.2+1.0*sin(a)"
+   ],
+   "role": "force",
+   "strokeWidth": 4,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v801",
+   "from": [
+    "9.2+2.2*cos(a)",
+    "10.2+2.2*sin(a)"
+   ],
+   "to": [
+    "9.2+2.2*cos(a)-1.2*sin(a)",
+    "10.2+2.2*sin(a)+1.2*cos(a)"
+   ],
+   "role": "vel",
+   "strokeWidth": 4,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c802",
+   "c": [
+    "9.2+2.2*cos(a)",
+    "10.2+2.2*sin(a)"
+   ],
+   "r": 0.32,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t803",
+   "at": [
+    9.2,
+    6.85
+   ],
+   "text": "tension ⟂ velocity",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t804",
+   "at": [
+    6.45,
+    2.7
+   ],
+   "text": "stone: tension ⟂ motion, W = 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r805",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s4",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t806",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "Yes, the net work can be zero",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s4",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The question",
+   "text": "Can a force act on a moving body and still do **zero** total work after some time?",
+   "actions": [
+    {
+     "set": {
+      "p": 0,
+      "a": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Ball going up",
+   "text": "Gravity is opposite to the motion, so it does **negative** work \\(-mgh\\).",
+   "actions": [
+    {
+     "tween": {
+      "p": 1
+     },
+     "at": 150,
+     "dur": 1700
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Ball coming down",
+   "text": "Now gravity is along the motion and does \\(+mgh\\). The total for the round trip is **zero**.",
+   "actions": [
+    {
+     "tween": {
+      "p": 2
+     },
+     "at": 150,
+     "dur": 1700
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Stone on a string",
+   "text": "The tension always points to the centre, at \\(90^\\circ\\) to the motion: it does no work at **any** instant.",
+   "actions": [
+    {
+     "tween": {
+      "a": 360
+     },
+     "at": 200,
+     "dur": 3000,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Answer",
+   "text": "Yes. A conservative force on a round trip, or a force always perpendicular to the motion, gives zero work.",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Zero work",
+   "tex": "W=Fd\\cos90^\\circ=0\\qquad\\oint\\vec F\\cdot d\\vec r=0",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Now you try",
+   "prompt": "A mass on a spring makes one complete oscillation. Net work done by the spring force?",
+   "options": [
+    {
+     "id": "p",
+     "label": "positive"
+    },
+    {
+     "id": "z",
+     "label": "zero"
+    },
+    {
+     "id": "n",
+     "label": "negative"
+    }
+   ],
+   "answer": "z",
+   "hint": "It returns to its starting point.",
+   "explain": "The spring force is conservative: zero over a closed path."
+  }
+ ],
+ "takeaways": [
+  "Zero work does not mean zero force or zero motion."
+ ]
+}

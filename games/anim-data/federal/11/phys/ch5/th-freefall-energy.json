@@ -1,0 +1,575 @@
+{
+ "id": "g11-phys-c5-th-freefall-energy",
+ "title": "Energy bars of a falling ball",
+ "summary": "Drop a ball from a tower: potential energy turns into kinetic energy while their sum stays fixed.",
+ "alt": "Is the total energy of a falling ball really the same at every height?",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes, grid, ground and frame lines.",
+   "legend": false
+  },
+  "dis": {
+   "label": "Displacement / distance",
+   "color": "#2563eb",
+   "text": "Displacement, distance or height.",
+   "legend": true
+  },
+  "ke": {
+   "label": "Kinetic energy",
+   "color": "#15803d",
+   "text": "Kinetic energy.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Potential energy",
+   "color": "#7c3aed",
+   "text": "Potential energy.",
+   "legend": true
+  },
+  "m1": {
+   "label": "Object",
+   "color": "#b45309",
+   "text": "The object being moved.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "h",
+   "label": "Tower height h (m)",
+   "type": "number",
+   "min": 5,
+   "max": 50,
+   "step": 5,
+   "default": 20,
+   "unit": "m",
+   "role": "dis"
+  },
+  {
+   "id": "m",
+   "label": "Mass m (kg)",
+   "type": "number",
+   "min": 0.5,
+   "max": 5,
+   "step": 0.5,
+   "default": 2,
+   "unit": "kg",
+   "role": "m1"
+  },
+  {
+   "id": "t",
+   "label": "Fall (fraction of the time)",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.002,
+   "default": 0,
+   "speed": 0.35,
+   "loop": "once",
+   "auto": false
+  },
+  {
+   "id": "lv",
+   "label": "lv",
+   "type": "number",
+   "min": 0,
+   "max": 9,
+   "step": 0.01,
+   "default": 9,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "x": "h*t*t",
+  "U": "9.8*m*(h-x)",
+  "K": "9.8*m*x",
+  "E": "9.8*m*h",
+  "yb": "13.4-6.9*t*t",
+  "v": "sqrt(19.6*x)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s379",
+   "from": [
+    0.4,
+    6.1
+   ],
+   "to": [
+    12.5,
+    6.1
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "r380",
+   "x": 0.6,
+   "y": 6.1,
+   "w": 1.2,
+   "h": 7.3,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s381",
+   "from": [
+    1.8,
+    13.4
+   ],
+   "to": [
+    3.6,
+    13.4
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c382",
+   "c": [
+    2.75,
+    "yb+0.0"
+   ],
+   "r": 0.33,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s383",
+   "from": [
+    3.5,
+    13.4
+   ],
+   "to": [
+    3.5,
+    "yb"
+   ],
+   "role": "dis",
+   "strokeWidth": 2.5,
+   "visible": "t>0.1"
+  },
+  {
+   "type": "text",
+   "id": "t384",
+   "at": [
+    3.65,
+    "(13.4+yb)/2"
+   ],
+   "text": "x = {{x|1}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true,
+   "visible": "t>0.3",
+   "dx": 31
+  },
+  {
+   "type": "text",
+   "id": "t385",
+   "at": [
+    3.9,
+    13.75
+   ],
+   "text": "A: v = 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "dx": 27
+  },
+  {
+   "type": "text",
+   "id": "t386",
+   "at": [
+    2.75,
+    5.65
+   ],
+   "text": "C: ground",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t387",
+   "at": [
+    1.2,
+    14.0
+   ],
+   "text": "{{h|0}} m",
+   "role": "dis",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r388",
+   "x": 7.3,
+   "y": 6.5,
+   "w": 1.4,
+   "h": "6.6*U/E+0.001",
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "rect",
+   "id": "r389",
+   "x": 9.0,
+   "y": 6.5,
+   "w": 1.4,
+   "h": "6.6*K/E+0.001",
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "rect",
+   "id": "r390",
+   "x": 10.7,
+   "y": 6.5,
+   "w": 1.4,
+   "h": "6.6*U/E+0.001",
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r391",
+   "x": 10.7,
+   "y": "6.5+6.6*U/E",
+   "w": 1.4,
+   "h": "6.6*K/E+0.001",
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s392",
+   "from": [
+    7.1,
+    13.1
+   ],
+   "to": [
+    12.4,
+    13.1
+   ],
+   "role": "ans",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t393",
+   "at": [
+    9.7,
+    13.55
+   ],
+   "text": "total = {{E|0}} J",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t394",
+   "at": [
+    8.0,
+    5.65
+   ],
+   "text": "P.E",
+   "role": "pe",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t395",
+   "at": [
+    9.7,
+    5.65
+   ],
+   "text": "K.E",
+   "role": "ke",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t396",
+   "at": [
+    11.4,
+    5.65
+   ],
+   "text": "sum",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t397",
+   "at": [
+    6.45,
+    4.7
+   ],
+   "text": "v = {{v|2}} m/s · K = {{K|1}} J · U = {{U|1}} J",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t398",
+   "at": [
+    6.45,
+    3.6
+   ],
+   "text": "A:  E = 0 + mgh",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "lv>=1"
+  },
+  {
+   "type": "text",
+   "id": "t399",
+   "at": [
+    6.45,
+    2.6
+   ],
+   "text": "B:  v² = 2gx, so K = mgx",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "lv>=2"
+  },
+  {
+   "type": "text",
+   "id": "t400",
+   "at": [
+    6.45,
+    1.7
+   ],
+   "text": "B:  E = mgx + mg(h − x) = mgh",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "lv>=3"
+  },
+  {
+   "type": "text",
+   "id": "t401",
+   "at": [
+    6.45,
+    0.75
+   ],
+   "text": "C:  E = ½m(2gh) + 0 = mgh",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "lv>=4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Point A: ready to fall",
+   "text": "At the top the ball is at rest: all its energy is potential, \\(mgh\\).",
+   "actions": [
+    {
+     "set": {
+      "h": 20,
+      "m": 2,
+      "t": 0,
+      "lv": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Point B: falling",
+   "text": "After falling \\(x\\), \\(v^2=2gx\\), so \\(K=mgx\\) and \\(U=mg(h-x)\\).",
+   "actions": [
+    {
+     "set": {
+      "t": 0,
+      "lv": 2
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 0.5
+     },
+     "at": 100,
+     "dur": 2000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Add them",
+   "text": "The \\(x\\) terms cancel: \\(K+U=mgh\\), whatever the value of \\(x\\).",
+   "actions": [
+    {
+     "set": {
+      "t": 0.5,
+      "lv": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Point C: just before landing",
+   "text": "All the energy is now kinetic: \\(\\tfrac12m(2gh)=mgh\\).",
+   "actions": [
+    {
+     "set": {
+      "t": 0.5,
+      "lv": 4
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 100,
+     "dur": 1800
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Try another tower",
+   "text": "Change the height or the mass: the sum bar always reaches the dashed total line.",
+   "actions": [
+    {
+     "set": {
+      "h": 45,
+      "m": 1,
+      "t": 0,
+      "lv": 4
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 3200
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "K.E",
+   "value": "{{K|1}} J",
+   "role": "ke"
+  },
+  {
+   "label": "P.E",
+   "value": "{{U|1}} J",
+   "role": "pe"
+  },
+  {
+   "label": "K + U",
+   "value": "{{K+U|1}} J",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Conservation of mechanical energy",
+   "tex": "K+U=mgh=\\text{constant}",
+   "text": "Free fall, no air resistance."
+  },
+  {
+   "title": "Speed after falling x",
+   "tex": "v=\\sqrt{2gx}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "\\(m=2\\) kg, \\(h=20\\) m. K.E after falling 5 m?",
+   "answer": 98,
+   "hint": "\\(K=mgx\\).",
+   "explain": "\\(2\\times9.8\\times5=98\\) J.",
+   "tolerance": 0.49,
+   "unit": "J"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "P.E at that same point?",
+   "answer": 294,
+   "hint": "\\(U=mg(h-x)\\).",
+   "explain": "\\(2\\times9.8\\times15=294\\) J.",
+   "tolerance": 1.47,
+   "unit": "J"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Speed just before hitting the ground from 20 m (2 d.p.)?",
+   "answer": 19.8,
+   "hint": "\\(v=\\sqrt{2gh}\\).",
+   "explain": "\\(v=\\sqrt{392}=19.80\\) m s⁻¹.",
+   "tolerance": 0.02,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "P.E lost = K.E gained when air resistance is ignored.",
+  "The total mechanical energy is the same at A, B and C."
+ ]
+}
