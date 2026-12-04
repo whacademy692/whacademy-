@@ -12,7 +12,8 @@
 // (pages then opened a few seconds later on the next try). Now: one quick retry, then cache, then a friendly self-retrying page.
 // v175: Class 11 Physics Unit 3 (Translatory Motion) game content + notes page added.
 // v178: Class 11 Physics Unit 4 (Rotational and Circular Motion) game content + notes page added.
-const CACHE_VERSION = 'wha-v179';
+// v180: Class 11 Physics Unit 5 (Work and Energy) game content + notes page; Unit 4 notes page head fixed.
+const CACHE_VERSION = 'wha-v180';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

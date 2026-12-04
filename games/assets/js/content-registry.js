@@ -1424,10 +1424,10 @@ window.WHA_CONTENT = {
           {
             "n": 5,
             "unit": 5,
-            "title": "Work and Kinetic Energy",
-            "notes": null,
+            "title": "Work and Energy",
+            "notes": "https://whacademypk.com/notes/class-11/physics/work-and-energy.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=11/phys/work_and_energy"
           },
           {
             "n": 6,
