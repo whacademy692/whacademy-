@@ -1,0 +1,961 @@
+{
+ "id": "g11-phys-c6-ship",
+ "title": "Build a ship: floating and staying upright",
+ "summary": "A ship floats because it displaces its own weight of sea water, and it stays upright only when its centre of gravity is low enough.",
+ "alt": "Front view of a box-shaped ship. Draught {{d|2}} m, metacentric height {{GM|2}} m, roll angle {{th|1}} degrees.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Total mass (t)",
+   "type": "number",
+   "min": 400,
+   "max": 2000,
+   "step": 50,
+   "default": 1000,
+   "unit": "t",
+   "role": "down"
+  },
+  {
+   "id": "KG",
+   "label": "Height of G above keel (m)",
+   "type": "number",
+   "min": 1,
+   "max": 8,
+   "step": 0.25,
+   "default": 3,
+   "unit": "m",
+   "role": "warm"
+  },
+  {
+   "id": "th0",
+   "label": "Push angle (°)",
+   "type": "number",
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "default": 10,
+   "unit": "°",
+   "role": "m1"
+  },
+  {
+   "id": "cut",
+   "label": "Cut-away",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “heavy things sink”",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "Roll time (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 30,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "hidden": true
+  },
+  {
+   "id": "w",
+   "label": "sea",
+   "type": "clock",
+   "min": 0,
+   "max": 360,
+   "step": 0.01,
+   "default": 0,
+   "speed": 40,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "d": "m*1000/(1025*500)",
+  "KB": "d/2",
+  "BM": "100/(12*d)",
+  "GM": "KB+BM-KG",
+  "st": "GM>0.0001",
+  "wn": "sqrt(9.8*abs(GM))/3.5",
+  "zt": "0.12",
+  "wd": "wn*sqrt(1-zt*zt)",
+  "th": "st ? th0*exp(-zt*wn*t)*(cos(deg(wd*t))+zt/sqrt(1-zt*zt)*sin(deg(wd*t))) : min(45,th0*(exp(wn*t)+exp(-wn*t))/2)",
+  "capz": "!st && th>=44.999",
+  "Tp": "st ? 2*pi*3.5/sqrt(9.8*GM) : 0",
+  "mom": "m*1000*9.8*GM*sin(th)/1000000",
+  "yk": "7.5-d*0.85",
+  "gl": "(KG-d)*0.85",
+  "gx": "6-gl*sin(th)",
+  "gy": "7.5+gl*cos(th)",
+  "bxl": "0-BM*tan(th)*0.85",
+  "byl": "(KB+BM*tan(th)*tan(th)/2-d)*0.85",
+  "bx": "6+bxl*cos(th)-byl*sin(th)",
+  "by": "7.5+bxl*sin(th)+byl*cos(th)",
+  "ml": "(KB+BM-d)*0.85",
+  "Mx": "6-ml*sin(th)",
+  "My": "7.5+ml*cos(th)",
+  "ncont": "floor(clamp((KG-2)/1.5,0,4))+1"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r440",
+   "x": 0.3,
+   "y": 1.5,
+   "w": 12.3,
+   "h": 6.0,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.22,
+   "strokeWidth": 0
+  },
+  {
+   "type": "group",
+   "id": "gr452",
+   "children": [
+    {
+     "type": "polygon",
+     "id": "pg441",
+     "pts": [
+      [
+       "1.75",
+       "yk"
+      ],
+      [
+       "10.25",
+       "yk"
+      ],
+      [
+       "10.25",
+       "yk+4.25"
+      ],
+      [
+       "1.75",
+       "yk+4.25"
+      ]
+     ],
+     "role": "solid",
+     "fill": "solid",
+     "fillOpacity": 0.32,
+     "strokeWidth": 3,
+     "visible": "cut"
+    },
+    {
+     "type": "polygon",
+     "id": "pg442",
+     "pts": [
+      [
+       "1.75",
+       "yk"
+      ],
+      [
+       "10.25",
+       "yk"
+      ],
+      [
+       "10.25",
+       "yk+4.25"
+      ],
+      [
+       "1.75",
+       "yk+4.25"
+      ]
+     ],
+     "role": "solid",
+     "fill": "solid",
+     "fillOpacity": 0.9,
+     "strokeWidth": 3,
+     "visible": "!cut"
+    },
+    {
+     "type": "rect",
+     "id": "r443",
+     "x": 1.78,
+     "y": "yk+d*0.85-0.08",
+     "w": 0.7,
+     "h": 0.16,
+     "role": "down",
+     "fill": "down",
+     "fillOpacity": 1,
+     "strokeWidth": 0
+    },
+    {
+     "type": "rect",
+     "id": "r444",
+     "x": 9.52,
+     "y": "yk+d*0.85-0.08",
+     "w": 0.7,
+     "h": 0.16,
+     "role": "down",
+     "fill": "down",
+     "fillOpacity": 1,
+     "strokeWidth": 0
+    },
+    {
+     "type": "repeat",
+     "id": "rp446",
+     "count": "ncont",
+     "as": "i",
+     "template": {
+      "type": "rect",
+      "id": "r445",
+      "x": 4.6,
+      "y": "yk+4.27+i*0.62",
+      "w": 2.8,
+      "h": 0.58,
+      "role": "warm",
+      "fill": "warm",
+      "fillOpacity": 0.75,
+      "strokeWidth": 1.5
+     }
+    },
+    {
+     "type": "segment",
+     "id": "s447",
+     "from": [
+      "9.2",
+      "yk+4.25"
+     ],
+     "to": [
+      "9.2",
+      "yk+6.0"
+     ],
+     "role": "wall",
+     "strokeWidth": 3
+    },
+    {
+     "type": "polygon",
+     "id": "pg448",
+     "pts": [
+      [
+       "9.2",
+       "yk+6.0"
+      ],
+      [
+       "9.2",
+       "yk+5.5"
+      ],
+      [
+       "9.9",
+       "yk+5.75"
+      ]
+     ],
+     "role": "down",
+     "fill": "down",
+     "fillOpacity": 0.9,
+     "strokeWidth": 1
+    },
+    {
+     "type": "segment",
+     "id": "s449",
+     "from": [
+      "6",
+      "yk"
+     ],
+     "to": [
+      "6",
+      "yk+4.25"
+     ],
+     "role": "wall",
+     "strokeWidth": 1.2,
+     "dash": true,
+     "visible": "cut"
+    },
+    {
+     "type": "segment",
+     "id": "s450",
+     "from": [
+      "1.75",
+      "yk+1.42"
+     ],
+     "to": [
+      "10.25",
+      "yk+1.42"
+     ],
+     "role": "wall",
+     "strokeWidth": 1,
+     "dash": true,
+     "visible": "cut"
+    },
+    {
+     "type": "segment",
+     "id": "s451",
+     "from": [
+      "1.75",
+      "yk+2.83"
+     ],
+     "to": [
+      "10.25",
+      "yk+2.83"
+     ],
+     "role": "wall",
+     "strokeWidth": 1,
+     "dash": true,
+     "visible": "cut"
+    }
+   ],
+   "rotate": "th",
+   "about": [
+    "6",
+    "7.5"
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "g453",
+   "role": "flow",
+   "strokeWidth": 3,
+   "domain": [
+    0.3,
+    12.6
+   ],
+   "fn": "7.5+0.05*sin(x*140+w*9)",
+   "samples": 120
+  },
+  {
+   "type": "segment",
+   "id": "s454",
+   "from": [
+    "bx",
+    "by"
+   ],
+   "to": [
+    "Mx",
+    "My"
+   ],
+   "role": "up",
+   "strokeWidth": 1.8,
+   "dash": true
+  },
+  {
+   "type": "circle",
+   "id": "c455",
+   "c": [
+    "Mx",
+    "My"
+   ],
+   "r": 0.17,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2.5,
+   "visible": "My<14.6"
+  },
+  {
+   "type": "text",
+   "id": "t456",
+   "at": [
+    "Mx+0.45",
+    "My+0.1"
+   ],
+   "text": "M",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "My<14.6"
+  },
+  {
+   "type": "vector",
+   "id": "v457",
+   "from": [
+    "gx",
+    "gy"
+   ],
+   "to": [
+    "gx",
+    "gy-1.7"
+   ],
+   "role": "down",
+   "strokeWidth": 5
+  },
+  {
+   "type": "vector",
+   "id": "v458",
+   "from": [
+    "bx",
+    "by-1.8"
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "up",
+   "strokeWidth": 5
+  },
+  {
+   "type": "text",
+   "id": "t459",
+   "at": [
+    "gx+0.55",
+    "gy-1.35"
+   ],
+   "text": "W",
+   "role": "down",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t460",
+   "at": [
+    "bx+0.65",
+    "by-1.4"
+   ],
+   "text": "F_b",
+   "role": "up",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c461",
+   "c": [
+    "gx",
+    "gy"
+   ],
+   "r": 0.2,
+   "role": "down",
+   "fill": "down",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c462",
+   "c": [
+    "bx",
+    "by"
+   ],
+   "r": 0.2,
+   "role": "up",
+   "fill": "up",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t463",
+   "at": [
+    "gx+0.5",
+    "gy-0.15"
+   ],
+   "text": "G",
+   "role": "down",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t464",
+   "at": [
+    "bx-0.55",
+    "by+0.1"
+   ],
+   "text": "B",
+   "role": "up",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t465",
+   "at": [
+    4.9,
+    14.4
+   ],
+   "text": "GM = {{GM|2}} m: stable",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "st"
+  },
+  {
+   "type": "text",
+   "id": "t466",
+   "at": [
+    4.9,
+    14.4
+   ],
+   "text": "GM = {{GM|2}} m: unstable",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "!st"
+  },
+  {
+   "type": "text",
+   "id": "t467",
+   "at": [
+    10.5,
+    4.3
+   ],
+   "text": "CAPSIZED",
+   "role": "no",
+   "size": "l",
+   "bold": true,
+   "visible": "capz"
+  },
+  {
+   "type": "text",
+   "id": "t468",
+   "at": [
+    6.0,
+    2.85
+   ],
+   "text": "draught {{d|2}} m    upthrust {{m*9.8/1000|2}} MN",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!wr"
+  },
+  {
+   "type": "text",
+   "id": "t469",
+   "at": [
+    6.0,
+    2.1
+   ],
+   "text": "{{if th>=0 | roll | roll}} {{th|1}}°   couple {{abs(mom)|2}} MN m {{if st | righting | overturning}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "!wr"
+  },
+  {
+   "type": "rect",
+   "id": "r470",
+   "x": 11.15,
+   "y": 0.55,
+   "w": 1.1,
+   "h": 1.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t471",
+   "at": [
+    5.4,
+    3.0
+   ],
+   "text": "solid steel (7850 kg/m³) sinks",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t472",
+   "at": [
+    5.4,
+    2.2
+   ],
+   "text": "a hollow hull displaces much more water",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "vector",
+   "id": "v473",
+   "from": [
+    11.7,
+    3.2
+   ],
+   "to": [
+    11.7,
+    1.85
+   ],
+   "role": "down",
+   "strokeWidth": 4,
+   "visible": "wr"
+  },
+  {
+   "type": "button",
+   "id": "b474",
+   "at": [
+    4.6,
+    0.95
+   ],
+   "w": 3.6,
+   "h": 0.85,
+   "text": "Give it a push",
+   "role": "m1",
+   "press": [
+    {
+     "set": "t",
+     "to": "0"
+    },
+    {
+     "play": "t"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b475",
+   "at": [
+    8.7,
+    0.95
+   ],
+   "w": 2.9,
+   "h": 0.85,
+   "text": "Pause / Go",
+   "role": "wall",
+   "press": [
+    {
+     "toggle": "t"
+    }
+   ]
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "gx",
+    "gy"
+   ],
+   "drag": {
+    "KG": "clamp((py-yk)/0.85,1,8)",
+    "t": "0"
+   },
+   "role": "down",
+   "label": "Drag G (stack or unload containers)"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Float by displacing",
+   "text": "The hull sinks until the water it pushes aside weighs as much as the ship. At 1000 t the draught is **1.95 m**.",
+   "actions": [
+    {
+     "set": {
+      "m": 1000,
+      "KG": 3,
+      "th0": 0,
+      "t": 0,
+      "cut": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Give it a push",
+   "text": "Tilted, the centre of buoyancy **B** moves to the low side. Weight at G and upthrust at B make a couple that turns the ship **back**. (Small-angle theory is an extension.)",
+   "actions": [
+    {
+     "set": {
+      "m": 1000,
+      "KG": 3,
+      "th0": 10,
+      "t": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 14
+     },
+     "at": 150,
+     "dur": 9000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict: stack the cargo",
+   "text": "All containers are stacked high, so G rises to 6.0 m. After a small push, what will the ship do?",
+   "actions": [
+    {
+     "set": {
+      "m": 1000,
+      "KG": 6,
+      "th0": 5,
+      "t": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Watch",
+   "text": "G is now **above** the point M, so GM is negative. The couple turns the ship further over.",
+   "actions": [
+    {
+     "set": {
+      "m": 1000,
+      "KG": 6,
+      "th0": 5,
+      "t": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 9
+     },
+     "at": 150,
+     "dur": 7000
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Highest safe G",
+   "text": "At 1000 t, find the highest value of KG on the slider at which the ship is still stable.",
+   "actions": [
+    {
+     "set": {
+      "m": 1000,
+      "KG": 3,
+      "th0": 5,
+      "t": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "A heavier ship",
+   "text": "At 2000 t the ship floats deeper (3.90 m). With KG = 3 m, GM is now only 1.09 m.",
+   "actions": [
+    {
+     "set": {
+      "m": 2000,
+      "KG": 3,
+      "th0": 10,
+      "t": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 10
+     },
+     "at": 150,
+     "dur": 7000
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Wrong idea",
+   "text": "“Heavy ships sink” is wrong. A **solid** block of steel sinks, but a hollow hull of the same mass displaces enough water to float.",
+   "actions": [
+    {
+     "set": {
+      "m": 1000,
+      "KG": 3,
+      "th0": 0,
+      "t": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Draught d",
+   "value": "{{d|2}} m",
+   "role": "flow"
+  },
+  {
+   "label": "Upthrust",
+   "value": "{{m*9.8/1000|2}} MN",
+   "role": "up"
+  },
+  {
+   "label": "GM",
+   "value": "{{GM|2}} m",
+   "role": "ok",
+   "when": "st"
+  },
+  {
+   "label": "GM",
+   "value": "{{GM|2}} m",
+   "role": "no",
+   "when": "!st"
+  },
+  {
+   "label": "Couple at this angle",
+   "value": "{{abs(mom)|2}} MN m",
+   "role": "warm"
+  },
+  {
+   "label": "Roll period",
+   "value": "{{Tp|1}} s",
+   "role": "m1",
+   "when": "st"
+  },
+  {
+   "label": "Roll angle",
+   "value": "{{th|1}}°",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Draught",
+   "tex": "d=\\dfrac{m}{\\rho_{sea}LB},\\quad L=50\\,\\text{m},\\;B=10\\,\\text{m}",
+   "text": "ρ_{sea} = 1025 kg/m³."
+  },
+  {
+   "title": "Metacentric height (extension)",
+   "tex": "GM=\\dfrac d2+\\dfrac{B^2}{12d}-KG",
+   "text": "Positive GM: the ship returns. Negative: it rolls further."
+  },
+  {
+   "title": "Righting moment and period (extension)",
+   "tex": "M=mg\\,GM\\sin\\theta,\\qquad T=\\dfrac{2\\pi k}{\\sqrt{g\\,GM}}",
+   "text": "k = 3.5 m is an illustrative radius of gyration."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "With the containers stacked high (KG = 6 m), after a push the ship will:",
+   "options": [
+    {
+     "id": "a",
+     "label": "return upright"
+    },
+    {
+     "id": "b",
+     "label": "capsize"
+    },
+    {
+     "id": "c",
+     "label": "stay at exactly 5°"
+    }
+   ],
+   "answer": "b",
+   "hint": "Look at the sign of GM.",
+   "explain": "GM = −0.75 m, so the couple overturns it."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "At 1000 t, find the highest KG (m) on the slider that is still stable. (Any value from 5.0 to 5.24.)",
+   "answer": 5.12,
+   "hint": "GM must stay positive.",
+   "explain": "KB + BM = 5.25 m, so KG must be just below it: 5.0 m on the slider.",
+   "tolerance": 0.125,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "A floating body displaces its own weight.",
+  "More mass: deeper draught.",
+  "Low cargo: stable. High cargo: may capsize."
+ ],
+ "notes": [
+  "Box-shaped hull; the roll motion and damping are illustrative."
+ ],
+ "scene3d": {
+  "type": "fl-ship",
+  "label": "3-D ship"
+ }
+}

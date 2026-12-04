@@ -1,0 +1,407 @@
+{
+ "id": "g11-phys-c6-ex-np-08",
+ "title": "Numerical 6.8 — water leaving a hole in a bucket",
+ "summary": "A hole is drilled at the bottom of a full bucket of water of height h. What will be the velocity of water exiting from the hole?",
+ "alt": "A full bucket with a hole at the bottom and a jet of water coming out.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": false
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": false
+  },
+  "pe": {
+   "label": "Height part",
+   "color": "#059669",
+   "text": "Potential energy per unit volume and heights.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "u",
+   "label": "u",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r1476",
+   "x": 1.0,
+   "y": 7.5,
+   "w": 4.2,
+   "h": 6.0,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.35,
+   "strokeWidth": 0,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s1477",
+   "from": [
+    1.0,
+    13.5
+   ],
+   "to": [
+    5.2,
+    13.5
+   ],
+   "role": "liq",
+   "strokeWidth": 3,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "polyline",
+   "id": "p1478",
+   "pts": [
+    [
+     1.0,
+     14.2
+    ],
+    [
+     1.0,
+     7.5
+    ],
+    [
+     5.2,
+     7.5
+    ],
+    [
+     5.2,
+     7.75
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s1479",
+   "from": [
+    5.2,
+    8.15
+   ],
+   "to": [
+    5.2,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "plot",
+   "id": "g1480",
+   "role": "flow",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    5.0
+   ],
+   "x": "5.25+t",
+   "y": "7.95-0.95*t*t/25.0",
+   "var": "t",
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "beads",
+   "id": "bd1481",
+   "from": "5.25",
+   "to": "10.25",
+   "off": "7.95-0.95*(s-5.25)*(s-5.25)/25.0",
+   "speed": "3.6",
+   "lanes": 1,
+   "per": 11,
+   "r": 3.6,
+   "role": "liq",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v1482",
+   "from": [
+    6.2,
+    13.5
+   ],
+   "to": [
+    6.2,
+    7.95
+   ],
+   "role": "pe",
+   "strokeWidth": 2.2,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v1483",
+   "from": [
+    6.2,
+    7.95
+   ],
+   "to": [
+    6.2,
+    13.5
+   ],
+   "role": "pe",
+   "strokeWidth": 2.2,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1484",
+   "at": [
+    6.8,
+    11.2
+   ],
+   "text": "h",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s1485",
+   "from": [
+    5.2,
+    13.5
+   ],
+   "to": [
+    6.6,
+    13.5
+   ],
+   "role": "pe",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1486",
+   "at": [
+    9.4,
+    8.9
+   ],
+   "text": "v = ?",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1487",
+   "at": [
+    3.1,
+    14.2
+   ],
+   "text": "full bucket",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1488",
+   "at": [
+    3.1,
+    12.7
+   ],
+   "text": "1: v ≈ 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1489",
+   "at": [
+    9.4,
+    10.0
+   ],
+   "text": "2: open to air",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1490",
+   "at": [
+    6.45,
+    5.55
+   ],
+   "text": "P + 0 + ρgh = P + ½ρv² + 0",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1491",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "ρgh = ½ρv²",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1492",
+   "at": [
+    6.45,
+    3.6499999999999995
+   ],
+   "text": "v² = 2gh",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1493",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s3",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t1494",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "v = √(2gh)",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Read the question",
+   "text": "A hole is drilled at the bottom of a full bucket of water of height h. What will be the velocity of water exiting from the hole?",
+   "actions": []
+  },
+  {
+   "id": "s1",
+   "title": "Choose the formula",
+   "text": "Bernoulli from the water surface (1) to the hole (2). Both are open to the air, and the surface hardly moves.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Substitute",
+   "text": "Measure height from the hole.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Answer",
+   "text": "This is Torricelli’s theorem.",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Torricelli’s theorem",
+   "tex": "v=\\sqrt{2gh}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The water in a bucket stands 0.40 m above a small hole. Find the exit speed (m/s).",
+   "answer": 2.8,
+   "hint": "√(2 × 9.8 × 0.4).",
+   "explain": "√7.84 = 2.8 m/s.",
+   "tolerance": 0.03,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "The speed does not depend on the density of the liquid."
+ ]
+}

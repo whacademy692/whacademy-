@@ -1,0 +1,424 @@
+{
+ "id": "g11-phys-c6-ex-np-05",
+ "title": "Numerical 6.5 — lifting the nozzle of a hose",
+ "summary": "A hose lying on the ground has water coming out of it at a speed of 5.4 m s⁻¹. You lift the nozzle of the hose to a height of 1.3 m above the ground. At what speed does the water now come out of the hose?",
+ "alt": "A hose spraying at ground level and the same hose with its nozzle lifted 1.3 metres, spraying more slowly.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": false
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": false
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "pe": {
+   "label": "Height part",
+   "color": "#059669",
+   "text": "Potential energy per unit volume and heights.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "u",
+   "label": "u",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s1431",
+   "from": [
+    0.6,
+    7.4
+   ],
+   "to": [
+    12.3,
+    7.4
+   ],
+   "role": "wall",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "polyline",
+   "id": "p1432",
+   "pts": [
+    [
+     0.8,
+     7.75
+    ],
+    [
+     2.6,
+     7.75
+    ],
+    [
+     3.2,
+     7.75
+    ]
+   ],
+   "role": "solid",
+   "strokeWidth": 9,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "plot",
+   "id": "g1433",
+   "role": "flow",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    3.3
+   ],
+   "x": "3.25+t",
+   "y": "7.75-0.3*t*t/10.889999999999999",
+   "var": "t",
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "beads",
+   "id": "bd1434",
+   "from": "3.25",
+   "to": "6.55",
+   "off": "7.75-0.3*(s-3.25)*(s-3.25)/10.889999999999999",
+   "speed": "3.6",
+   "lanes": 1,
+   "per": 11,
+   "r": 3.6,
+   "role": "liq",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "polyline",
+   "id": "p1435",
+   "pts": [
+    [
+     6.6,
+     7.75
+    ],
+    [
+     7.4,
+     7.8
+    ],
+    [
+     8.0,
+     8.6
+    ],
+    [
+     8.2,
+     11.6
+    ],
+    [
+     9.1,
+     12.0
+    ]
+   ],
+   "role": "solid",
+   "strokeWidth": 9,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "plot",
+   "id": "g1436",
+   "role": "flow",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    2.5
+   ],
+   "x": "9.15+t",
+   "y": "12.0-3.4*t*t/6.25",
+   "var": "t",
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "beads",
+   "id": "bd1437",
+   "from": "9.15",
+   "to": "11.65",
+   "off": "12.0-3.4*(s-9.15)*(s-9.15)/6.25",
+   "speed": "1.3",
+   "lanes": 1,
+   "per": 11,
+   "r": 3.6,
+   "role": "liq",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v1438",
+   "from": [
+    7.2,
+    7.4
+   ],
+   "to": [
+    7.2,
+    12.0
+   ],
+   "role": "pe",
+   "strokeWidth": 2.2,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v1439",
+   "from": [
+    7.2,
+    12.0
+   ],
+   "to": [
+    7.2,
+    7.4
+   ],
+   "role": "pe",
+   "strokeWidth": 2.2,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1440",
+   "at": [
+    6.2,
+    10.0
+   ],
+   "text": "1.3 m",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s1441",
+   "from": [
+    7.0,
+    12.0
+   ],
+   "to": [
+    8.2,
+    12.0
+   ],
+   "role": "pe",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1442",
+   "at": [
+    3.0,
+    8.8
+   ],
+   "text": "on ground: 5.4 m/s",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1443",
+   "at": [
+    9.4,
+    13.1
+   ],
+   "text": "lifted: v = ?",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1444",
+   "at": [
+    6.45,
+    5.55
+   ],
+   "text": "½v₁² = ½v₂² + gh",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1445",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "v₂² = v₁² − 2gh",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1446",
+   "at": [
+    6.45,
+    3.6499999999999995
+   ],
+   "text": "v₂² = 29.16 − 25.48",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1447",
+   "at": [
+    6.45,
+    2.6999999999999993
+   ],
+   "text": "v₂² = 3.68",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1448",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s3",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t1449",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "v₂ = 1.9 m/s",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Read the question",
+   "text": "A hose lying on the ground has water coming out of it at a speed of 5.4 m s⁻¹. You lift the nozzle of the hose to a height of 1.3 m above the ground. At what speed does the water now come out of the hose?",
+   "actions": []
+  },
+  {
+   "id": "s1",
+   "title": "Choose the formula",
+   "text": "The open nozzle is at atmospheric pressure both times, so Bernoulli keeps only speed and height.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Substitute",
+   "text": "Take the ground as zero height.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Answer",
+   "text": "Raising the nozzle costs speed.",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Bernoulli with equal pressures",
+   "tex": "v_2=\\sqrt{v_1^2-2gh}=\\sqrt{3.68}=1.9\\ \\text{m s}^{-1}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Water leaves a hose on the ground at 6.0 m/s. Find the speed when the nozzle is lifted 1.0 m (m/s).",
+   "answer": 4.05,
+   "hint": "v² = 36 − 19.6.",
+   "explain": "√16.4 = 4.05 m/s.",
+   "tolerance": 0.04,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "Same idea as a ball thrown upward: v² = u² − 2gh."
+ ]
+}

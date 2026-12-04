@@ -1,0 +1,916 @@
+{
+ "id": "g11-phys-c6-pipe-squeezer",
+ "title": "Pipe squeezer: A v stays the same",
+ "summary": "The same volume of water must pass every cross-section each second, so the water speeds up where the pipe is narrow.",
+ "alt": "Pipe with a throat. Wide speed {{v1|1}} m/s, throat speed {{v2|2}} m/s.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "A1",
+   "label": "Wide area A₁ (cm²)",
+   "type": "number",
+   "min": 2,
+   "max": 8,
+   "step": 0.5,
+   "default": 4,
+   "unit": "cm²",
+   "role": "m1"
+  },
+  {
+   "id": "A2",
+   "label": "Throat area A₂ (cm²)",
+   "type": "number",
+   "min": 0.5,
+   "max": 8,
+   "step": 0.1,
+   "default": 1,
+   "unit": "cm²",
+   "role": "m2"
+  },
+  {
+   "id": "v1",
+   "label": "Wide-part speed v₁ (m/s)",
+   "type": "number",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "unit": "m/s",
+   "role": "flow"
+  },
+  {
+   "id": "slug",
+   "label": "Show one slug (equal volumes)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "rev",
+   "label": "Reveal v₂",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "pt",
+   "label": "Pressure tubes",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “water gets stuck and slows”",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "u",
+   "label": "Time",
+   "type": "clock",
+   "min": 0,
+   "max": 30,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "Q": "A1*v1/10",
+  "v2": "v1*A1/A2",
+  "dPk": "0.5*1000*(v2*v2-v1*v1)/1000",
+  "tfill": "1/Q",
+  "fs": "max(1,tfill/10)",
+  "lit": "min(1,Q*u*fs)",
+  "d1": "2*sqrt(A1/pi)",
+  "d2": "2*sqrt(A2/pi)",
+  "lv1": "13.2",
+  "lv2": "max(7.4+0.6*2*sqrt(A2/pi),min(14.1,13.2-dPk*0.12))"
+ },
+ "shapes": [
+  {
+   "type": "plot",
+   "id": "g597",
+   "role": "liq",
+   "strokeWidth": 0,
+   "domain": [
+    0.5,
+    12.3
+   ],
+   "fn": "7.4+(0.6*2*sqrt((A1+(A2-A1)*(clamp((x-4)/1.5,0,1)*clamp((x-4)/1.5,0,1)*(3-2*clamp((x-4)/1.5,0,1))-clamp((x-7.5)/1.5,0,1)*clamp((x-7.5)/1.5,0,1)*(3-2*clamp((x-7.5)/1.5,0,1))))/pi))",
+   "fillTo": "7.4",
+   "fillOpacity": 0.22,
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "g598",
+   "role": "liq",
+   "strokeWidth": 0,
+   "domain": [
+    0.5,
+    12.3
+   ],
+   "fn": "7.4-(0.6*2*sqrt((A1+(A2-A1)*(clamp((x-4)/1.5,0,1)*clamp((x-4)/1.5,0,1)*(3-2*clamp((x-4)/1.5,0,1))-clamp((x-7.5)/1.5,0,1)*clamp((x-7.5)/1.5,0,1)*(3-2*clamp((x-7.5)/1.5,0,1))))/pi))",
+   "fillTo": "7.4",
+   "fillOpacity": 0.22,
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "g599",
+   "role": "wall",
+   "strokeWidth": 3,
+   "domain": [
+    0.5,
+    12.3
+   ],
+   "fn": "7.4+(0.6*2*sqrt((A1+(A2-A1)*(clamp((x-4)/1.5,0,1)*clamp((x-4)/1.5,0,1)*(3-2*clamp((x-4)/1.5,0,1))-clamp((x-7.5)/1.5,0,1)*clamp((x-7.5)/1.5,0,1)*(3-2*clamp((x-7.5)/1.5,0,1))))/pi))",
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "g600",
+   "role": "wall",
+   "strokeWidth": 3,
+   "domain": [
+    0.5,
+    12.3
+   ],
+   "fn": "7.4-(0.6*2*sqrt((A1+(A2-A1)*(clamp((x-4)/1.5,0,1)*clamp((x-4)/1.5,0,1)*(3-2*clamp((x-4)/1.5,0,1))-clamp((x-7.5)/1.5,0,1)*clamp((x-7.5)/1.5,0,1)*(3-2*clamp((x-7.5)/1.5,0,1))))/pi))",
+   "samples": 120
+  },
+  {
+   "type": "beads",
+   "id": "bd601",
+   "from": "0.55",
+   "to": "12.25",
+   "off": "7.4+f*0.8*(0.6*2*sqrt((A1+(A2-A1)*(clamp((s-4)/1.5,0,1)*clamp((s-4)/1.5,0,1)*(3-2*clamp((s-4)/1.5,0,1))-clamp((s-7.5)/1.5,0,1)*clamp((s-7.5)/1.5,0,1)*(3-2*clamp((s-7.5)/1.5,0,1))))/pi))",
+   "speed": "1.2*v1*A1/(A1+(A2-A1)*(clamp((s-4)/1.5,0,1)*clamp((s-4)/1.5,0,1)*(3-2*clamp((s-4)/1.5,0,1))-clamp((s-7.5)/1.5,0,1)*clamp((s-7.5)/1.5,0,1)*(3-2*clamp((s-7.5)/1.5,0,1))))",
+   "lanes": 5,
+   "per": 14,
+   "r": 3.2,
+   "role": "flow",
+   "slug": "slug",
+   "visible": "!wr"
+  },
+  {
+   "type": "beads",
+   "id": "bd602",
+   "from": "0.55",
+   "to": "5.6",
+   "off": "7.4+f*0.8*(0.6*2*sqrt((A1+(A2-A1)*(clamp((s-4)/1.5,0,1)*clamp((s-4)/1.5,0,1)*(3-2*clamp((s-4)/1.5,0,1))-clamp((s-7.5)/1.5,0,1)*clamp((s-7.5)/1.5,0,1)*(3-2*clamp((s-7.5)/1.5,0,1))))/pi))",
+   "speed": "1.2*v1*max(0.12,1-clamp((s-2.5)/3,0,1))",
+   "lanes": 5,
+   "per": 14,
+   "r": 3.2,
+   "role": "no",
+   "visible": "wr"
+  },
+  {
+   "type": "beads",
+   "id": "bd603",
+   "from": "7.4",
+   "to": "12.25",
+   "off": "7.4+f*0.8*(0.6*2*sqrt((A1+(A2-A1)*(clamp((s-4)/1.5,0,1)*clamp((s-4)/1.5,0,1)*(3-2*clamp((s-4)/1.5,0,1))-clamp((s-7.5)/1.5,0,1)*clamp((s-7.5)/1.5,0,1)*(3-2*clamp((s-7.5)/1.5,0,1))))/pi))",
+   "speed": "0.4*v1",
+   "lanes": 3,
+   "per": 6,
+   "r": 3.2,
+   "role": "no",
+   "visible": "wr"
+  },
+  {
+   "type": "rect",
+   "id": "r604",
+   "x": 2.0799999999999996,
+   "y": "7.4+0.6*2*sqrt(A1/pi)",
+   "w": 0.44,
+   "h": "lv1-(7.4+0.6*2*sqrt(A1/pi))",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.75,
+   "strokeWidth": 0,
+   "visible": "pt && !wr"
+  },
+  {
+   "type": "segment",
+   "id": "s605",
+   "from": [
+    2.0599999999999996,
+    "7.4+0.6*2*sqrt(A1/pi)"
+   ],
+   "to": [
+    2.0599999999999996,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.8,
+   "visible": "pt && !wr"
+  },
+  {
+   "type": "segment",
+   "id": "s606",
+   "from": [
+    2.54,
+    "7.4+0.6*2*sqrt(A1/pi)"
+   ],
+   "to": [
+    2.54,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.8,
+   "visible": "pt && !wr"
+  },
+  {
+   "type": "rect",
+   "id": "r607",
+   "x": 6.28,
+   "y": "7.4+0.6*2*sqrt(A2/pi)",
+   "w": 0.44,
+   "h": "lv2-(7.4+0.6*2*sqrt(A2/pi))",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.75,
+   "strokeWidth": 0,
+   "visible": "pt && !wr"
+  },
+  {
+   "type": "segment",
+   "id": "s608",
+   "from": [
+    6.26,
+    "7.4+0.6*2*sqrt(A2/pi)"
+   ],
+   "to": [
+    6.26,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.8,
+   "visible": "pt && !wr"
+  },
+  {
+   "type": "segment",
+   "id": "s609",
+   "from": [
+    6.74,
+    "7.4+0.6*2*sqrt(A2/pi)"
+   ],
+   "to": [
+    6.74,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.8,
+   "visible": "pt && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t610",
+   "at": [
+    9.0,
+    13.2
+   ],
+   "text": "ΔP = {{dPk|1}} kPa",
+   "role": "prs",
+   "size": "m",
+   "bold": true,
+   "visible": "pt && !wr && rev"
+  },
+  {
+   "type": "text",
+   "id": "t611",
+   "at": [
+    4.4,
+    14.45
+   ],
+   "text": "pressure tubes",
+   "role": "prs",
+   "size": "s",
+   "bold": false,
+   "visible": "pt && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t612",
+   "at": [
+    2.2,
+    "7.4-0.6*2*sqrt(A1/pi)-0.5"
+   ],
+   "text": "d₁ = {{d1|2}} cm",
+   "role": "m1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t613",
+   "at": [
+    6.5,
+    "7.4-0.6*2*sqrt(A2/pi)-0.95"
+   ],
+   "text": "d₂ = {{d2|2}} cm",
+   "role": "m2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t614",
+   "at": [
+    10.6,
+    10.0
+   ],
+   "text": "v₂ = {{v2|2}} m/s",
+   "role": "m2",
+   "size": "m",
+   "bold": true,
+   "visible": "rev"
+  },
+  {
+   "type": "text",
+   "id": "t615",
+   "at": [
+    10.6,
+    10.0
+   ],
+   "text": "v₂ = ?",
+   "role": "m2",
+   "size": "l",
+   "bold": true,
+   "visible": "!rev"
+  },
+  {
+   "type": "text",
+   "id": "t616",
+   "at": [
+    3.4,
+    3.9
+   ],
+   "text": "A₁v₁ = {{Q|2}} L/s",
+   "role": "m1",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t617",
+   "at": [
+    3.4,
+    3.0
+   ],
+   "text": "A₂v₂ = {{Q|2}} L/s",
+   "role": "m2",
+   "size": "m",
+   "bold": true,
+   "visible": "rev && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t618",
+   "at": [
+    3.4,
+    3.0
+   ],
+   "text": "A₂v₂ = ? ≠ A₁v₁ ✗",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t619",
+   "at": [
+    3.4,
+    2.1
+   ],
+   "text": "1 L in {{tfill|1}} s",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t620",
+   "at": [
+    3.4,
+    11.3
+   ],
+   "text": "water would pile up here ✗",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "vector",
+   "id": "v621",
+   "from": [
+    3.9,
+    10.8
+   ],
+   "to": [
+    4.7,
+    9.4
+   ],
+   "role": "no",
+   "strokeWidth": 3,
+   "visible": "wr"
+  },
+  {
+   "type": "polyline",
+   "id": "p622",
+   "pts": [
+    [
+     8.4,
+     4.9
+    ],
+    [
+     8.4,
+     1.2
+    ],
+    [
+     11.9,
+     1.2
+    ],
+    [
+     11.9,
+     4.9
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "r623",
+   "x": 8.47,
+   "y": 1.27,
+   "w": 3.36,
+   "h": "lit*3.3",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.7,
+   "strokeWidth": 0
+  },
+  {
+   "type": "segment",
+   "id": "s624",
+   "from": [
+    11.5,
+    2.0949999999999998
+   ],
+   "to": [
+    11.9,
+    2.0949999999999998
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t625",
+   "at": [
+    12.35,
+    2.0949999999999998
+   ],
+   "text": "0.25",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s626",
+   "from": [
+    11.5,
+    2.92
+   ],
+   "to": [
+    11.9,
+    2.92
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t627",
+   "at": [
+    12.35,
+    2.92
+   ],
+   "text": "0.5",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s628",
+   "from": [
+    11.5,
+    3.7449999999999997
+   ],
+   "to": [
+    11.9,
+    3.7449999999999997
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t629",
+   "at": [
+    12.35,
+    3.7449999999999997
+   ],
+   "text": "0.75",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s630",
+   "from": [
+    11.5,
+    4.57
+   ],
+   "to": [
+    11.9,
+    4.57
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t631",
+   "at": [
+    12.35,
+    4.57
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "polyline",
+   "id": "p632",
+   "pts": [
+    [
+     12.3,
+     7.4
+    ],
+    [
+     12.6,
+     6.4
+    ],
+    [
+     11.4,
+     4.9
+    ]
+   ],
+   "role": "liq",
+   "strokeWidth": 5,
+   "visible": "u>0.001 && lit<1"
+  },
+  {
+   "type": "text",
+   "id": "t633",
+   "at": [
+    10.1,
+    0.75
+   ],
+   "text": "{{lit|2}} L",
+   "role": "flow",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "button",
+   "id": "b634",
+   "at": [
+    2.2,
+    0.9
+   ],
+   "w": 3.0,
+   "h": 0.85,
+   "text": "Fill the jug",
+   "role": "ok",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b635",
+   "at": [
+    5.7,
+    0.9
+   ],
+   "w": 2.8,
+   "h": 0.85,
+   "text": "Pause / Go",
+   "role": "wall",
+   "press": [
+    {
+     "toggle": "u"
+    }
+   ]
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "6.5",
+    "7.4-0.6*2*sqrt(A2/pi)"
+   ],
+   "drag": {
+    "A2": "clamp(pi*pow((7.4-py)/1.2,2),0.5,8)"
+   },
+   "role": "m2",
+   "label": "Squeeze or open the throat"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Same water, narrower pipe",
+   "text": "Water enters at \\( v_1 = 1 \\) m/s through 4 cm². What speed must it have in the 1 cm² throat?",
+   "actions": [
+    {
+     "set": {
+      "A1": 4,
+      "A2": 1,
+      "v1": 1,
+      "rev": 0,
+      "pt": 0,
+      "slug": 0,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Reveal",
+   "text": "Continuity: \\( A_1v_1 = A_2v_2 \\). The throat area is 4 times smaller, so the speed is 4 times bigger. The beads spread out where they move fast.",
+   "actions": [
+    {
+     "set": {
+      "A1": 4,
+      "A2": 1,
+      "v1": 1,
+      "rev": 1,
+      "pt": 0,
+      "slug": 0,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 3
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "One slug of water",
+   "text": "The coloured group of water keeps the same **volume**. In the throat it becomes long and thin.",
+   "actions": [
+    {
+     "set": {
+      "slug": 1,
+      "rev": 1,
+      "pt": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Pressure falls",
+   "text": "Faster water has **lower pressure**: the level in the throat tube is lower (Bernoulli, next topic).",
+   "actions": [
+    {
+     "set": {
+      "slug": 0,
+      "rev": 1,
+      "pt": 1,
+      "wr": 0,
+      "A1": 4,
+      "A2": 1,
+      "v1": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Make 8 m/s",
+   "text": "With \\( A_1 = 4 \\) cm² and \\( v_1 = 1 \\) m/s, set the throat area so that \\( v_2 = 8 \\) m/s.",
+   "actions": [
+    {
+     "set": {
+      "A1": 4,
+      "A2": 2,
+      "v1": 1,
+      "rev": 1,
+      "pt": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "“Water gets stuck at the narrow part and slows down.” If it did, water would **pile up** before the throat. It does not: the meters on both sides must agree.",
+   "actions": [
+    {
+     "set": {
+      "A1": 4,
+      "A2": 1,
+      "v1": 1,
+      "rev": 1,
+      "wr": 1,
+      "slug": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "v₂ in the throat",
+   "value": "{{v2|2}} m/s",
+   "role": "m2",
+   "when": "rev"
+  },
+  {
+   "label": "Flow rate Q",
+   "value": "{{Q|2}} L/s",
+   "role": "flow"
+  },
+  {
+   "label": "A₁v₁ and A₂v₂",
+   "value": "{{Q|2}} and {{Q|2}} L/s",
+   "role": "wall",
+   "when": "rev"
+  },
+  {
+   "label": "Pressure drop",
+   "value": "{{dPk|1}} kPa",
+   "role": "prs",
+   "when": "rev"
+  },
+  {
+   "label": "Time to fill 1 L",
+   "value": "{{tfill|1}} s",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Equation of continuity",
+   "tex": "A_1v_1=A_2v_2=Q",
+   "text": "1 cm² × 1 m/s = 0.1 L/s."
+  },
+  {
+   "title": "Pressure drop (level pipe)",
+   "tex": "P_1-P_2=\\tfrac12\\rho\\,(v_2^2-v_1^2)",
+   "text": "Ideal water, ρ = 1000 kg/m³."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A₁ = 4 cm², v₁ = 1 m/s, A₂ = 1 cm². Predict v₂ (m/s).",
+   "answer": 4,
+   "hint": "A₁v₁ = A₂v₂.",
+   "explain": "v₂ = 4 × 1 / 1 = 4 m/s.",
+   "tolerance": 0.02,
+   "unit": "m/s"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "With A₁ = 4 cm² and v₁ = 1 m/s, what throat area (cm²) gives v₂ = 8 m/s?",
+   "answer": 0.5,
+   "hint": "A₂ = A₁v₁ / v₂.",
+   "explain": "A₂ = 4 × 1 / 8 = 0.5 cm².",
+   "tolerance": 0.02,
+   "unit": "cm²"
+  }
+ ],
+ "takeaways": [
+  "A v is the same at every cross-section.",
+  "Narrow part: faster flow.",
+  "Diameter halves, area quarters, speed becomes four times."
+ ],
+ "notes": [
+  "Long fill times are speeded up on screen."
+ ],
+ "scene3d": {
+  "type": "fl-pipe",
+  "label": "3-D glass pipe"
+ }
+}

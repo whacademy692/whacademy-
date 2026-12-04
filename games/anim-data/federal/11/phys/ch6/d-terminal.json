@@ -1,0 +1,498 @@
+{
+ "id": "g11-phys-c6-d-terminal",
+ "title": "Derive terminal velocity: v_t = 2ρgr²/9η",
+ "summary": "Drag grows with speed until it balances the weight. After that the drop falls at a steady terminal velocity.",
+ "alt": "A falling drop whose drag arrow grows until it is as long as the weight arrow, next to a speed-time graph that levels off.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": false
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": false
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "u",
+   "label": "u",
+   "type": "clock",
+   "min": 0,
+   "max": 7,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "vf": "1-exp(-u/1.2)",
+  "yd": "12.9-3.9*(u-1.2*vf)/5.8"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r853",
+   "x": 0.7,
+   "y": 7.4,
+   "w": 4.2,
+   "h": 7.0,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c854",
+   "c": [
+    2.2,
+    "yd"
+   ],
+   "r": 0.45,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.65,
+   "strokeWidth": 2.5,
+   "appear": "s0",
+   "effect": "pop"
+  },
+  {
+   "type": "vector",
+   "id": "v855",
+   "from": [
+    2.2,
+    "yd-0.5"
+   ],
+   "to": [
+    2.2,
+    "yd-1.55"
+   ],
+   "role": "down",
+   "strokeWidth": 5.5,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v856",
+   "from": [
+    2.2,
+    "yd+0.5"
+   ],
+   "to": [
+    2.2,
+    "yd+0.5+1.05*vf"
+   ],
+   "role": "up",
+   "strokeWidth": 5.5,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t857",
+   "at": [
+    3.7,
+    "yd-1.1"
+   ],
+   "text": "mg",
+   "role": "down",
+   "size": "m",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t858",
+   "at": [
+    3.75,
+    "yd+0.95"
+   ],
+   "text": "drag",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v859",
+   "from": [
+    6.3,
+    8.4
+   ],
+   "to": [
+    12.3,
+    8.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v860",
+   "from": [
+    6.3,
+    8.4
+   ],
+   "to": [
+    6.3,
+    13.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t861",
+   "at": [
+    9.4,
+    7.75
+   ],
+   "text": "time",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t862",
+   "at": [
+    6.9,
+    14.25
+   ],
+   "text": "speed v",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s863",
+   "from": [
+    6.3,
+    12.9
+   ],
+   "to": [
+    12.1,
+    12.9
+   ],
+   "role": "ans",
+   "strokeWidth": 2,
+   "dash": true,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t864",
+   "at": [
+    11.5,
+    13.35
+   ],
+   "text": "v_t",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "plot",
+   "id": "g865",
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "domain": [
+    6.3,
+    11.9
+   ],
+   "fn": "8.4+4.5*(1-exp(-((x-6.3)/0.8)/1.2))",
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "circle",
+   "id": "c866",
+   "c": [
+    "6.3+0.8*u",
+    "8.4+4.5*vf"
+   ],
+   "r": 0.17,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t867",
+   "at": [
+    6.45,
+    6.65
+   ],
+   "text": "Up: drag 6πηrv Down: weight mg",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t868",
+   "at": [
+    6.45,
+    5.75
+   ],
+   "text": "At v_t: a = 0, so 6πηrv_t = mg",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t869",
+   "at": [
+    6.45,
+    4.85
+   ],
+   "text": "v_t = mg / (6πηr)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t870",
+   "at": [
+    6.45,
+    3.9499999999999997
+   ],
+   "text": "m = ρV = ρ (4/3)πr³",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t871",
+   "at": [
+    6.45,
+    3.05
+   ],
+   "text": "v_t = ρ(4/3)πr³g / (6πηr)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t872",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "4/(3 × 6) = 2/9, r³/r = r²",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s6",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r873",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s6",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t874",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "v_t = 2ρgr² / (9η)",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s6",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A falling drop",
+   "text": "A small spherical drop of radius r and density ρ falls through air of viscosity η. The upthrust of air is neglected, as in the book.",
+   "actions": []
+  },
+  {
+   "id": "s1",
+   "title": "Two forces",
+   "text": "Weight mg acts down and stays constant. Stokes’ drag 6πηrv acts up and grows as the drop speeds up.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Terminal velocity",
+   "text": "When drag has grown equal to the weight, the net force and the acceleration are zero. The speed stops changing.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Solve for v_t",
+   "text": "Set the two forces equal and make v_t the subject.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Write the mass using the radius",
+   "text": "Mass is density × volume of a sphere.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Substitute",
+   "text": "Put this mass into the formula for v_t.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Simplify",
+   "text": "π cancels and one power of r cancels: 4/(3 × 6) = 4/18 = 2/9. So v_t is proportional to r².",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Balance",
+   "tex": "6\\pi\\eta r v_t = mg\\;\\Rightarrow\\; v_t=\\dfrac{mg}{6\\pi\\eta r}",
+   "text": "drag equals weight"
+  },
+  {
+   "title": "With the radius",
+   "tex": "v_t=\\dfrac{2\\rho g r^{2}}{9\\eta}",
+   "text": "sphere of density ρ"
+  },
+  {
+   "title": "Beyond the book: with upthrust",
+   "tex": "v_t=\\dfrac{2r^{2}g(\\rho-\\sigma)}{9\\eta}",
+   "text": "σ = density of the fluid"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The radius of a drop is doubled (same liquid, same air). By what factor does its terminal velocity increase?",
+   "answer": 4,
+   "hint": "v_t ∝ r².",
+   "explain": "2² = 4 times.",
+   "tolerance": 0.01
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At terminal velocity the acceleration of the drop is…",
+   "options": [
+    {
+     "id": "a",
+     "label": "g downward"
+    },
+    {
+     "id": "b",
+     "label": "zero"
+    },
+    {
+     "id": "c",
+     "label": "g upward"
+    }
+   ],
+   "answer": "b",
+   "hint": "Compare the two forces.",
+   "explain": "Drag equals weight, so the net force and the acceleration are zero."
+  }
+ ],
+ "takeaways": [
+  "Terminal velocity: drag has grown equal to weight, so the acceleration is zero.",
+  "v_t ∝ r² and v_t ∝ 1/η."
+ ]
+}

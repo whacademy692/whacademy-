@@ -1,0 +1,1405 @@
+{
+ "id": "g11-phys-c6-magnus",
+ "title": "Spin the ball: the Magnus effect",
+ "summary": "A spinning ball drags air with it, making a pressure difference that bends its path. The spin axis decides the direction.",
+ "alt": "Flight path of a spinning ball seen from the side and from above. Magnus force {{Fm0|2}} N.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ball",
+   "label": "Ball",
+   "type": "choice",
+   "default": 4,
+   "options": [
+    {
+     "value": 1,
+     "label": "golf"
+    },
+    {
+     "value": 2,
+     "label": "tennis"
+    },
+    {
+     "value": 3,
+     "label": "cricket"
+    },
+    {
+     "value": 4,
+     "label": "football"
+    }
+   ]
+  },
+  {
+   "id": "v",
+   "label": "Speed (m/s)",
+   "type": "number",
+   "min": 5,
+   "max": 70,
+   "step": 1,
+   "default": 25,
+   "unit": "m/s",
+   "role": "flow"
+  },
+  {
+   "id": "ang",
+   "label": "Launch angle (°)",
+   "type": "number",
+   "min": 0,
+   "max": 45,
+   "step": 1,
+   "default": 15,
+   "unit": "°",
+   "role": "wall"
+  },
+  {
+   "id": "w",
+   "label": "Spin (rad/s)",
+   "type": "number",
+   "min": -400,
+   "max": 400,
+   "step": 5,
+   "default": 0,
+   "unit": "rad/s",
+   "role": "warm"
+  },
+  {
+   "id": "ax",
+   "label": "Spin axis",
+   "type": "choice",
+   "default": 3,
+   "options": [
+    {
+     "value": 1,
+     "label": "backspin"
+    },
+    {
+     "value": 2,
+     "label": "topspin"
+    },
+    {
+     "value": 3,
+     "label": "left side"
+    },
+    {
+     "value": 4,
+     "label": "right side"
+    }
+   ]
+  },
+  {
+   "id": "drag",
+   "label": "Air resistance (Cd 0.3)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “the ball bends the same way for any spin”",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "u",
+   "label": "Flight time",
+   "type": "clock",
+   "min": 0,
+   "max": 10,
+   "step": 0.01,
+   "default": 0,
+   "speed": 0.5,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "rb": "ball<1.5 ? 0.0213 : (ball<2.5 ? 0.0335 : (ball<3.5 ? 0.036 : 0.11))",
+  "mb": "ball<1.5 ? 0.0459 : (ball<2.5 ? 0.058 : (ball<3.5 ? 0.16 : 0.43))",
+  "wz": "w*(ax<1.5 ? 1 : (ax<2.5 ? -1 : 0))",
+  "wy": "w*(ax>3.5 ? -1 : (ax>2.5 ? 1 : 0))",
+  "cl0": "min(rb*abs(w)/v,0.4)",
+  "Fm0": "0.6*pi*rb*rb*v*v*cl0",
+  "Wt": "mb*9.8",
+  "xmax": "max(25,1.06*max(rng,rng0))",
+  "ks": "10.2/xmax",
+  "kh": "2.2/max(2.6,ym,ym0)",
+  "kz": "2.4/max(4.2,zpos,zneg)",
+  "fb": "ball>3.5",
+  "gok": "fb && rng>=20 && ygo<2.44 && ygo>0 && zgo>=-4 && zgo<=-2.6",
+  "blk": "fb && zwa>=-0.45 && zwa<=1.5 && ywa<2",
+  "goal": "gok && !blk",
+  "done": "u>=tend-0.001",
+  "side": "zend-zend0",
+  "extra": "ym-ym0"
+ },
+ "shapes": [
+  {
+   "type": "ode",
+   "id": "od1",
+   "time": "u",
+   "tmax": "10",
+   "h": 0.004,
+   "keys": [
+    "ball",
+    "v",
+    "ang",
+    "w",
+    "ax",
+    "drag"
+   ],
+   "state": [
+    [
+     "vx",
+     "v*cos(ang)"
+    ],
+    [
+     "vy",
+     "v*sin(ang)"
+    ],
+    [
+     "vz",
+     "0"
+    ],
+    [
+     "px",
+     "0"
+    ],
+    [
+     "py",
+     "0"
+    ],
+    [
+     "pz",
+     "0"
+    ],
+    [
+     "zg",
+     "0"
+    ],
+    [
+     "yg",
+     "0"
+    ],
+    [
+     "zw",
+     "0"
+    ],
+    [
+     "yw",
+     "0"
+    ]
+   ],
+   "aux": [
+    [
+     "sp",
+     "sqrt(vx*vx+vy*vy+vz*vz)"
+    ],
+    [
+     "oy",
+     "1*wy"
+    ],
+    [
+     "oz",
+     "1*wz"
+    ],
+    [
+     "cx",
+     "oy*vz-oz*vy"
+    ],
+    [
+     "cy",
+     "oz*vx"
+    ],
+    [
+     "cz",
+     "0-oy*vx"
+    ],
+    [
+     "cn",
+     "sqrt(cx*cx+cy*cy+cz*cz)"
+    ],
+    [
+     "cl",
+     "min(rb*sqrt(oy*oy+oz*oz)/max(sp,0.01),0.4)"
+    ],
+    [
+     "Fmg",
+     "cn>0 ? 0.6*pi*rb*rb*sp*sp*cl/cn : 0"
+    ],
+    [
+     "kd",
+     "drag ? 0.6*0.3*pi*rb*rb*sp/mb : 0"
+    ],
+    [
+     "ax_",
+     "Fmg*cx/mb-kd*vx"
+    ],
+    [
+     "ay_",
+     "Fmg*cy/mb-9.8-kd*vy"
+    ],
+    [
+     "az_",
+     "Fmg*cz/mb-kd*vz"
+    ]
+   ],
+   "rate": [
+    [
+     "vx",
+     "ax_"
+    ],
+    [
+     "vy",
+     "ay_"
+    ],
+    [
+     "vz",
+     "az_"
+    ],
+    [
+     "zg",
+     "px<20 ? vz : 0"
+    ],
+    [
+     "yg",
+     "px<20 ? vy : 0"
+    ],
+    [
+     "zw",
+     "px<9.15 ? vz : 0"
+    ],
+    [
+     "yw",
+     "px<9.15 ? vy : 0"
+    ],
+    [
+     "px",
+     "vx"
+    ],
+    [
+     "py",
+     "vy"
+    ],
+    [
+     "pz",
+     "vz"
+    ]
+   ],
+   "stop": "py<0 && vy<0 && s>0.05",
+   "out": {
+    "bx_": "px",
+    "by_": "py",
+    "bz_": "pz",
+    "tfl": "s"
+   },
+   "end": {
+    "rng": "px",
+    "zend": "pz",
+    "tend": "s",
+    "zgo": "zg",
+    "ygo": "yg",
+    "zwa": "zw",
+    "ywa": "yw"
+   },
+   "peak": {
+    "ym": "py",
+    "zpos": "pz",
+    "zneg": "0-pz"
+   },
+   "traces": [
+    {
+     "x": "0.9+px*ks",
+     "y": "8.9+max(py,0)*kh",
+     "role": "warm",
+     "width": 4
+    },
+    {
+     "x": "0.9+px*ks",
+     "y": "3.9-pz*kz",
+     "role": "warm",
+     "width": 4
+    }
+   ]
+  },
+  {
+   "type": "ode",
+   "id": "od0",
+   "time": "u",
+   "tmax": "10",
+   "h": 0.004,
+   "keys": [
+    "ball",
+    "v",
+    "ang",
+    "w",
+    "ax",
+    "drag"
+   ],
+   "state": [
+    [
+     "vx",
+     "v*cos(ang)"
+    ],
+    [
+     "vy",
+     "v*sin(ang)"
+    ],
+    [
+     "vz",
+     "0"
+    ],
+    [
+     "px",
+     "0"
+    ],
+    [
+     "py",
+     "0"
+    ],
+    [
+     "pz",
+     "0"
+    ],
+    [
+     "zg",
+     "0"
+    ],
+    [
+     "yg",
+     "0"
+    ],
+    [
+     "zw",
+     "0"
+    ],
+    [
+     "yw",
+     "0"
+    ]
+   ],
+   "aux": [
+    [
+     "sp",
+     "sqrt(vx*vx+vy*vy+vz*vz)"
+    ],
+    [
+     "oy",
+     "0*wy"
+    ],
+    [
+     "oz",
+     "0*wz"
+    ],
+    [
+     "cx",
+     "oy*vz-oz*vy"
+    ],
+    [
+     "cy",
+     "oz*vx"
+    ],
+    [
+     "cz",
+     "0-oy*vx"
+    ],
+    [
+     "cn",
+     "sqrt(cx*cx+cy*cy+cz*cz)"
+    ],
+    [
+     "cl",
+     "min(rb*sqrt(oy*oy+oz*oz)/max(sp,0.01),0.4)"
+    ],
+    [
+     "Fmg",
+     "cn>0 ? 0.6*pi*rb*rb*sp*sp*cl/cn : 0"
+    ],
+    [
+     "kd",
+     "drag ? 0.6*0.3*pi*rb*rb*sp/mb : 0"
+    ],
+    [
+     "ax_",
+     "Fmg*cx/mb-kd*vx"
+    ],
+    [
+     "ay_",
+     "Fmg*cy/mb-9.8-kd*vy"
+    ],
+    [
+     "az_",
+     "Fmg*cz/mb-kd*vz"
+    ]
+   ],
+   "rate": [
+    [
+     "vx",
+     "ax_"
+    ],
+    [
+     "vy",
+     "ay_"
+    ],
+    [
+     "vz",
+     "az_"
+    ],
+    [
+     "zg",
+     "px<20 ? vz : 0"
+    ],
+    [
+     "yg",
+     "px<20 ? vy : 0"
+    ],
+    [
+     "zw",
+     "px<9.15 ? vz : 0"
+    ],
+    [
+     "yw",
+     "px<9.15 ? vy : 0"
+    ],
+    [
+     "px",
+     "vx"
+    ],
+    [
+     "py",
+     "vy"
+    ],
+    [
+     "pz",
+     "vz"
+    ]
+   ],
+   "stop": "py<0 && vy<0 && s>0.05",
+   "out": {
+    "nx_": "px"
+   },
+   "end": {
+    "rng0": "px",
+    "zend0": "pz",
+    "tend0": "s"
+   },
+   "peak": {
+    "ym0": "py"
+   },
+   "traces": [
+    {
+     "x": "0.9+px*ks",
+     "y": "8.9+max(py,0)*kh",
+     "role": "wall",
+     "width": 2,
+     "dash": true,
+     "all": true
+    },
+    {
+     "x": "0.9+px*ks",
+     "y": "3.9-pz*kz",
+     "role": "wall",
+     "width": 2,
+     "dash": true,
+     "all": true
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t775",
+   "at": [
+    7.4,
+    11.65
+   ],
+   "text": "side view (heights stretched)",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t776",
+   "at": [
+    4.2,
+    7.15
+   ],
+   "text": "top view (sideways stretched)",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s777",
+   "from": [
+    0.9,
+    8.9
+   ],
+   "to": [
+    11.3,
+    8.9
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s778",
+   "from": [
+    0.9,
+    3.9
+   ],
+   "to": [
+    11.3,
+    3.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "s779",
+   "from": [
+    "0.9+0*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+0*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=0 && mod(0,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t780",
+   "at": [
+    "0.9+0*ks",
+    "8.25"
+   ],
+   "text": "0",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=0 && mod(0,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s781",
+   "from": [
+    "0.9+10*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+10*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=10 && mod(10,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t782",
+   "at": [
+    "0.9+10*ks",
+    "8.25"
+   ],
+   "text": "10",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=10 && mod(10,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s783",
+   "from": [
+    "0.9+20*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+20*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=20 && mod(20,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t784",
+   "at": [
+    "0.9+20*ks",
+    "8.25"
+   ],
+   "text": "20",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=20 && mod(20,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s785",
+   "from": [
+    "0.9+30*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+30*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=30 && mod(30,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t786",
+   "at": [
+    "0.9+30*ks",
+    "8.25"
+   ],
+   "text": "30",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=30 && mod(30,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s787",
+   "from": [
+    "0.9+40*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+40*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=40 && mod(40,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t788",
+   "at": [
+    "0.9+40*ks",
+    "8.25"
+   ],
+   "text": "40",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=40 && mod(40,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s789",
+   "from": [
+    "0.9+50*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+50*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=50 && mod(50,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t790",
+   "at": [
+    "0.9+50*ks",
+    "8.25"
+   ],
+   "text": "50",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=50 && mod(50,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s791",
+   "from": [
+    "0.9+100*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+100*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=100 && mod(100,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t792",
+   "at": [
+    "0.9+100*ks",
+    "8.25"
+   ],
+   "text": "100",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=100 && mod(100,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s793",
+   "from": [
+    "0.9+150*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+150*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=150 && mod(150,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t794",
+   "at": [
+    "0.9+150*ks",
+    "8.25"
+   ],
+   "text": "150",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=150 && mod(150,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s795",
+   "from": [
+    "0.9+200*ks",
+    "8.9"
+   ],
+   "to": [
+    "0.9+200*ks",
+    "8.65"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "xmax>=200 && mod(200,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t796",
+   "at": [
+    "0.9+200*ks",
+    "8.25"
+   ],
+   "text": "200",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "xmax>=200 && mod(200,xmax>120 ? 50 : (xmax>60 ? 50 : 10))<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t797",
+   "at": [
+    11.85,
+    8.25
+   ],
+   "text": "m",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "rect",
+   "id": "r798",
+   "x": "0.9+9.15*ks-0.09",
+   "y": "8.9",
+   "w": 0.18,
+   "h": "2*kh",
+   "role": "down",
+   "fill": "down",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "fb"
+  },
+  {
+   "type": "segment",
+   "id": "s799",
+   "from": [
+    "0.9+9.15*ks",
+    "3.9+0.45*kz"
+   ],
+   "to": [
+    "0.9+9.15*ks",
+    "3.9-1.5*kz"
+   ],
+   "role": "down",
+   "strokeWidth": 6,
+   "visible": "fb"
+  },
+  {
+   "type": "rect",
+   "id": "r800",
+   "x": "0.9+20*ks-0.06",
+   "y": "8.9",
+   "w": 0.12,
+   "h": "2.44*kh",
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1,
+   "visible": "fb"
+  },
+  {
+   "type": "segment",
+   "id": "s801",
+   "from": [
+    "0.9+20*ks",
+    "3.9+4*kz"
+   ],
+   "to": [
+    "0.9+20*ks",
+    "3.9+2.6*kz"
+   ],
+   "role": "ok",
+   "strokeWidth": 7,
+   "visible": "fb"
+  },
+  {
+   "type": "text",
+   "id": "t802",
+   "at": [
+    "0.9+9.15*ks",
+    "3.9-1.5*kz-0.4"
+   ],
+   "text": "wall",
+   "role": "down",
+   "size": "s",
+   "bold": true,
+   "visible": "fb && xmax<60"
+  },
+  {
+   "type": "text",
+   "id": "t803",
+   "at": [
+    "0.9+20*ks+1.15",
+    "3.9+3.3*kz"
+   ],
+   "text": "target",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "fb && xmax<60"
+  },
+  {
+   "type": "circle",
+   "id": "c804",
+   "c": [
+    "0.9+bx_*ks",
+    "8.9+max(by_,0)*kh"
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c805",
+   "c": [
+    "0.9+bx_*ks",
+    "3.9-bz_*kz"
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c806",
+   "c": [
+    10.5,
+    13.4
+   ],
+   "r": 0.55,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "group",
+   "id": "gr809",
+   "children": [
+    {
+     "type": "arc",
+     "id": "a807",
+     "c": [
+      10.5,
+      13.4
+     ],
+     "r": 0.82,
+     "from": 20,
+     "to": 200,
+     "role": "warm",
+     "strokeWidth": 3
+    },
+    {
+     "type": "vector",
+     "id": "v808",
+     "from": [
+      9.73,
+      13.12
+     ],
+     "to": [
+      9.8,
+      12.9
+     ],
+     "role": "warm",
+     "strokeWidth": 3
+    }
+   ],
+   "rotate": "0",
+   "about": [
+    "10.5",
+    "13.4"
+   ],
+   "visible": "w!=0"
+  },
+  {
+   "type": "text",
+   "id": "t810",
+   "at": [
+    10.4,
+    12.15
+   ],
+   "text": "{{if w==0 | no spin | }}{{if w!=0 && ax==1 | backspin | }}{{if w!=0 && ax==2 | topspin | }}{{if w!=0 && ax==3 | side: left | }}{{if w!=0 && ax==4 | side: right | }}",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t811",
+   "at": [
+    5.5,
+    13.9
+   ],
+   "text": "Magnus force {{Fm0|2}} N",
+   "role": "warm",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t812",
+   "at": [
+    5.5,
+    13.1
+   ],
+   "text": "weight {{Wt|2}} N",
+   "role": "down",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t813",
+   "at": [
+    6.45,
+    1.65
+   ],
+   "text": "GOAL! Round the wall into the target",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "goal && done"
+  },
+  {
+   "type": "text",
+   "id": "t814",
+   "at": [
+    6.45,
+    1.65
+   ],
+   "text": "blocked by the wall",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "fb && blk && done && w!=0"
+  },
+  {
+   "type": "text",
+   "id": "t815",
+   "at": [
+    6.45,
+    1.65
+   ],
+   "text": "missed the target",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "fb && done && !blk && !gok && w!=0"
+  },
+  {
+   "type": "text",
+   "id": "t816",
+   "at": [
+    6.45,
+    0.7
+   ],
+   "text": "dashed: same kick with no spin",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "button",
+   "id": "b817",
+   "at": [
+    2.2,
+    12.6
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Launch",
+   "role": "ok",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b818",
+   "at": [
+    2.2,
+    11.55
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Reset",
+   "role": "wall",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "pause": "u"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A kick with no spin",
+   "text": "A football is kicked at 25 m/s and 15°. With no spin it moves in a vertical plane: the top view is a straight line.",
+   "actions": [
+    {
+     "set": {
+      "ball": 4,
+      "v": 25,
+      "ang": 15,
+      "w": 0,
+      "ax": 3,
+      "drag": 0,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 1.4
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict the bend",
+   "text": "Now the ball spins about a vertical axis, turning **anticlockwise seen from above** (called left side spin here). Which way will it bend?",
+   "actions": [
+    {
+     "set": {
+      "ball": 4,
+      "v": 25,
+      "ang": 15,
+      "w": 60,
+      "ax": 3,
+      "drag": 0,
+      "u": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Watch it curve",
+   "text": "The spin drags air round with it. Air moves faster on one side, so the pressure is lower there and the ball is pushed **toward that side**.",
+   "actions": [
+    {
+     "set": {
+      "ball": 4,
+      "v": 25,
+      "ang": 15,
+      "w": 60,
+      "ax": 3,
+      "drag": 0,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 1.4
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Backspin gives extra lift",
+   "text": "A golf ball with backspin gets a force **upward**, so it stays in the air longer and flies farther. Air resistance is switched on here.",
+   "actions": [
+    {
+     "set": {
+      "ball": 1,
+      "v": 60,
+      "ang": 15,
+      "w": 300,
+      "ax": 1,
+      "drag": 1,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 6
+     },
+     "at": 150,
+     "dur": 5000
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Free kick",
+   "text": "Bend a football round the wall into the green target. Try speed 25 m/s, angle 15° and choose the spin. Then press Launch.",
+   "actions": [
+    {
+     "set": {
+      "ball": 4,
+      "v": 25,
+      "ang": 15,
+      "w": 0,
+      "ax": 3,
+      "drag": 0,
+      "u": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "“Any spin bends the ball the same way” is wrong. Reverse the spin and the force reverses: topspin pushes **down**, backspin pushes **up**.",
+   "actions": [
+    {
+     "set": {
+      "ball": 2,
+      "v": 30,
+      "ang": 15,
+      "w": 200,
+      "ax": 2,
+      "drag": 0,
+      "wr": 1,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 3
+     },
+     "at": 150,
+     "dur": 4000
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Magnus force at launch",
+   "value": "{{Fm0|2}} N",
+   "role": "warm"
+  },
+  {
+   "label": "Weight",
+   "value": "{{Wt|2}} N",
+   "role": "down"
+  },
+  {
+   "label": "Sideways change",
+   "value": "{{abs(side)|1}} m",
+   "role": "m1",
+   "when": "ax>2.5"
+  },
+  {
+   "label": "Extra height",
+   "value": "{{extra|1}} m",
+   "role": "m1",
+   "when": "ax<2.5"
+  },
+  {
+   "label": "Flight time",
+   "value": "{{tend|2}} s",
+   "role": "wall"
+  },
+  {
+   "label": "Range",
+   "value": "{{rng|1}} m",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Magnus force (illustrative)",
+   "tex": "F_M=\\tfrac12\\rho\\,\\pi r^2v^2C_L,\\qquad C_L=\\min\\!\\left(\\dfrac{r\\omega}{v},0.4\\right)",
+   "text": "Direction: along ω × v. ρ = 1.2."
+  },
+  {
+   "title": "Air resistance (optional, illustrative)",
+   "tex": "F_D=\\tfrac12\\rho C_d\\,\\pi r^2v^2,\\quad C_d=0.3",
+   "text": "Off by default."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Seen from above the ball turns anticlockwise while flying forward. It bends:",
+   "options": [
+    {
+     "id": "a",
+     "label": "to the left"
+    },
+    {
+     "id": "b",
+     "label": "to the right"
+    },
+    {
+     "id": "c",
+     "label": "not at all"
+    }
+   ],
+   "answer": "a",
+   "hint": "The force is along ω × v. Here ω points up.",
+   "explain": "With ω up and v forward, ω × v points to the left."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Football, 25 m/s, 15°, left side spin, no air resistance. Find a spin (rad/s) that bends it round the wall into the target. (Try values near 60.)",
+   "answer": 65,
+   "hint": "Less spin hits the wall; too much goes wide.",
+   "explain": "Any spin from 55 to 75 rad/s scores. 60 rad/s works.",
+   "tolerance": 10,
+   "unit": "rad/s"
+  }
+ ],
+ "takeaways": [
+  "Spin makes the air faster on one side.",
+  "Force along ω × v.",
+  "Backspin lifts, topspin dips, side spin curves."
+ ],
+ "notes": [
+  "Lift coefficient and drag coefficient are illustrative."
+ ],
+ "scene3d": {
+  "type": "fl-magnus",
+  "label": "3-D pitch"
+ }
+}

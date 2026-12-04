@@ -1,0 +1,871 @@
+{
+ "id": "g11-phys-c6-wing",
+ "title": "Wing tunnel: lift and take-off",
+ "summary": "Faster air above the wing means lower pressure there; lift grows with the square of the air speed.",
+ "alt": "A wing in a tunnel with lift {{F|1}} kilonewtons and weight {{Wk|1}} kilonewtons.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "Air speed (m/s)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 60,
+   "unit": "m/s",
+   "role": "flow"
+  },
+  {
+   "id": "al",
+   "label": "Tilt α (°)",
+   "type": "number",
+   "min": 0,
+   "max": 12,
+   "step": 0.5,
+   "default": 5,
+   "unit": "°",
+   "role": "warm"
+  },
+  {
+   "id": "mass",
+   "label": "Plane mass (kg)",
+   "type": "number",
+   "min": 1000,
+   "max": 5000,
+   "step": 100,
+   "default": 2000,
+   "unit": "kg",
+   "role": "down"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “air above and below must meet again”",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "vt": "v*(1+0.03*al)",
+  "vb": "v*(1-0.01*al)",
+  "dP": "0.6*(vt*vt-vb*vb)",
+  "F": "dP*30/1000",
+  "Wk": "mass*9.8/1000",
+  "fly": "F>Wk",
+  "lift": "clamp((F-Wk)/Wk*3,0,1.9)",
+  "La": "clamp(F/Wk*1.7,0.001,3.1)"
+ },
+ "shapes": [
+  {
+   "type": "plot",
+   "id": "g742",
+   "role": "flow",
+   "strokeWidth": 1.4,
+   "domain": [
+    0.4,
+    11.0
+   ],
+   "x": "q",
+   "y": "10+(-1.0)*2.1+((-1.0)>0 ? 0.75 : -0.2)*exp(-pow((q-5.3)/1.5,2))*(1-abs((-1.0))*0.55)-al*0.085*clamp((q-5.2)/3,0,1.7)*(1-abs((-1.0))*0.45)+al*0.04*exp(-pow((q-3.9)/1.2,2))",
+   "var": "q",
+   "opacity": 0.45,
+   "samples": 70
+  },
+  {
+   "type": "plot",
+   "id": "g743",
+   "role": "flow",
+   "strokeWidth": 1.4,
+   "domain": [
+    0.4,
+    11.0
+   ],
+   "x": "q",
+   "y": "10+(-0.6)*2.1+((-0.6)>0 ? 0.75 : -0.2)*exp(-pow((q-5.3)/1.5,2))*(1-abs((-0.6))*0.55)-al*0.085*clamp((q-5.2)/3,0,1.7)*(1-abs((-0.6))*0.45)+al*0.04*exp(-pow((q-3.9)/1.2,2))",
+   "var": "q",
+   "opacity": 0.45,
+   "samples": 70
+  },
+  {
+   "type": "plot",
+   "id": "g744",
+   "role": "flow",
+   "strokeWidth": 1.4,
+   "domain": [
+    0.4,
+    11.0
+   ],
+   "x": "q",
+   "y": "10+(-0.2)*2.1+((-0.2)>0 ? 0.75 : -0.2)*exp(-pow((q-5.3)/1.5,2))*(1-abs((-0.2))*0.55)-al*0.085*clamp((q-5.2)/3,0,1.7)*(1-abs((-0.2))*0.45)+al*0.04*exp(-pow((q-3.9)/1.2,2))",
+   "var": "q",
+   "opacity": 0.45,
+   "samples": 70
+  },
+  {
+   "type": "plot",
+   "id": "g745",
+   "role": "flow",
+   "strokeWidth": 1.4,
+   "domain": [
+    0.4,
+    11.0
+   ],
+   "x": "q",
+   "y": "10+0.2*2.1+(0.2>0 ? 0.75 : -0.2)*exp(-pow((q-5.3)/1.5,2))*(1-abs(0.2)*0.55)-al*0.085*clamp((q-5.2)/3,0,1.7)*(1-abs(0.2)*0.45)+al*0.04*exp(-pow((q-3.9)/1.2,2))",
+   "var": "q",
+   "opacity": 0.45,
+   "samples": 70
+  },
+  {
+   "type": "plot",
+   "id": "g746",
+   "role": "flow",
+   "strokeWidth": 1.4,
+   "domain": [
+    0.4,
+    11.0
+   ],
+   "x": "q",
+   "y": "10+0.6*2.1+(0.6>0 ? 0.75 : -0.2)*exp(-pow((q-5.3)/1.5,2))*(1-abs(0.6)*0.55)-al*0.085*clamp((q-5.2)/3,0,1.7)*(1-abs(0.6)*0.45)+al*0.04*exp(-pow((q-3.9)/1.2,2))",
+   "var": "q",
+   "opacity": 0.45,
+   "samples": 70
+  },
+  {
+   "type": "plot",
+   "id": "g747",
+   "role": "flow",
+   "strokeWidth": 1.4,
+   "domain": [
+    0.4,
+    11.0
+   ],
+   "x": "q",
+   "y": "10+1.0*2.1+(1.0>0 ? 0.75 : -0.2)*exp(-pow((q-5.3)/1.5,2))*(1-abs(1.0)*0.55)-al*0.085*clamp((q-5.2)/3,0,1.7)*(1-abs(1.0)*0.45)+al*0.04*exp(-pow((q-3.9)/1.2,2))",
+   "var": "q",
+   "opacity": 0.45,
+   "samples": 70
+  },
+  {
+   "type": "beads",
+   "id": "bd748",
+   "from": "0.4",
+   "to": "11.0",
+   "off": "10+f*2.1+(f>0 ? 0.75 : -0.2)*exp(-pow((s-5.3)/1.5,2))*(1-abs(f)*0.55)-al*0.085*clamp((s-5.2)/3,0,1.7)*(1-abs(f)*0.45)+al*0.04*exp(-pow((s-3.9)/1.2,2))",
+   "speed": "(0.35+v*0.035)*(1+exp(-pow((s-5.6)/1.8,2))*(f>0 ? 0.03*al : -0.01*al))",
+   "lanes": 6,
+   "per": 9,
+   "r": 3.4,
+   "role": "flow",
+   "run": "v>0 ? 1 : 0",
+   "visible": "v>0"
+  },
+  {
+   "type": "group",
+   "id": "gr750",
+   "children": [
+    {
+     "type": "polygon",
+     "id": "pg749",
+     "pts": [
+      [
+       3.8,
+       10.0
+      ],
+      [
+       3.95,
+       10.22
+      ],
+      [
+       4.35,
+       10.4
+      ],
+      [
+       5.0,
+       10.47
+      ],
+      [
+       5.8,
+       10.38
+      ],
+      [
+       6.6,
+       10.2
+      ],
+      [
+       7.9,
+       9.9
+      ],
+      [
+       6.6,
+       9.88
+      ],
+      [
+       5.2,
+       9.84
+      ],
+      [
+       4.25,
+       9.82
+      ],
+      [
+       3.9,
+       9.9
+      ]
+     ],
+     "role": "solid",
+     "fill": "solid",
+     "fillOpacity": 1,
+     "strokeWidth": 2.5
+    }
+   ],
+   "rotate": "-al",
+   "about": [
+    "5.6",
+    "10"
+   ]
+  },
+  {
+   "type": "vector",
+   "id": "v751",
+   "from": [
+    5.5,
+    10.5
+   ],
+   "to": [
+    5.5,
+    "10.5+La"
+   ],
+   "role": "up",
+   "strokeWidth": 6,
+   "visible": "F>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t752",
+   "at": [
+    6.35,
+    "10.5+La*0.75"
+   ],
+   "text": "lift",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "visible": "F>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v753",
+   "from": [
+    5.5,
+    9.8
+   ],
+   "to": [
+    5.5,
+    "9.8-1.7"
+   ],
+   "role": "down",
+   "strokeWidth": 6
+  },
+  {
+   "type": "text",
+   "id": "t754",
+   "at": [
+    6.4,
+    8.35
+   ],
+   "text": "weight",
+   "role": "down",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t755",
+   "at": [
+    2.2,
+    13.75
+   ],
+   "text": "top v_t = {{vt|0}} m/s",
+   "role": "prs",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t756",
+   "at": [
+    2.2,
+    6.75
+   ],
+   "text": "bottom v_b = {{vb|0}} m/s",
+   "role": "prs",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v757",
+   "from": [
+    9.3,
+    "9.6-al*0.02"
+   ],
+   "to": [
+    11.2,
+    "9.6-al*0.11"
+   ],
+   "role": "warm",
+   "strokeWidth": 3,
+   "visible": "v>0 && al>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t758",
+   "at": [
+    9.3,
+    10.45
+   ],
+   "text": "air leaves downward",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "v>0 && al>3"
+  },
+  {
+   "type": "text",
+   "id": "t759",
+   "at": [
+    6.45,
+    5.75
+   ],
+   "text": "lift {{F|1}} kN     weight {{Wk|1}} kN",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r760",
+   "x": 0.5,
+   "y": 0.75,
+   "w": 11.9,
+   "h": 4.2,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s761",
+   "from": [
+    0.8,
+    1.5
+   ],
+   "to": [
+    12.1,
+    1.5
+   ],
+   "role": "wall",
+   "strokeWidth": 5
+  },
+  {
+   "type": "repeat",
+   "id": "rp763",
+   "count": "8",
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s762",
+    "from": [
+     "1.1+i*1.45",
+     "1.5"
+    ],
+    "to": [
+     "1.7+i*1.45",
+     "1.5"
+    ],
+    "role": "ans",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "group",
+   "id": "gr768",
+   "children": [
+    {
+     "type": "polygon",
+     "id": "pg764",
+     "pts": [
+      [
+       3.2,
+       2.15
+      ],
+      [
+       3.6,
+       2.45
+      ],
+      [
+       6.4,
+       2.45
+      ],
+      [
+       6.9,
+       3.15
+      ],
+      [
+       7.25,
+       3.15
+      ],
+      [
+       7.1,
+       2.45
+      ],
+      [
+       7.25,
+       2.3
+      ],
+      [
+       7.1,
+       2.1
+      ],
+      [
+       3.7,
+       1.95
+      ]
+     ],
+     "role": "solid",
+     "fill": "solid",
+     "fillOpacity": 1,
+     "strokeWidth": 2
+    },
+    {
+     "type": "polygon",
+     "id": "pg765",
+     "pts": [
+      [
+       4.7,
+       2.2
+      ],
+      [
+       5.9,
+       2.2
+      ],
+      [
+       6.35,
+       1.75
+      ],
+      [
+       5.8,
+       1.75
+      ]
+     ],
+     "role": "wall",
+     "fill": "wall",
+     "fillOpacity": 0.9,
+     "strokeWidth": 1
+    },
+    {
+     "type": "circle",
+     "id": "c766",
+     "c": [
+      4.0,
+      1.75
+     ],
+     "r": 0.16,
+     "role": "wall",
+     "fill": "wall",
+     "fillOpacity": 1,
+     "strokeWidth": 1,
+     "visible": "!fly"
+    },
+    {
+     "type": "circle",
+     "id": "c767",
+     "c": [
+      5.9,
+      1.72
+     ],
+     "r": 0.16,
+     "role": "wall",
+     "fill": "wall",
+     "fillOpacity": 1,
+     "strokeWidth": 1,
+     "visible": "!fly"
+    }
+   ],
+   "translate": [
+    "0",
+    "lift"
+   ],
+   "rotate": "fly ? -6 : 0",
+   "about": [
+    "5",
+    "2.2"
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t769",
+   "at": [
+    9.8,
+    3.9
+   ],
+   "text": "takes off",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "fly"
+  },
+  {
+   "type": "text",
+   "id": "t770",
+   "at": [
+    9.8,
+    3.9
+   ],
+   "text": "stays on ground",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "!fly"
+  },
+  {
+   "type": "text",
+   "id": "t771",
+   "at": [
+    5.4,
+    14.45
+   ],
+   "text": "ILLUSTRATIVE: real wings also lift at 0°",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!wr"
+  },
+  {
+   "type": "text",
+   "id": "t772",
+   "at": [
+    5.6,
+    14.45
+   ],
+   "text": "wrong: no rule makes them meet: top is first ✗",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "button",
+   "id": "b773",
+   "at": [
+    7.4,
+    13.3
+   ],
+   "w": 1.9,
+   "h": 0.85,
+   "text": "Slower",
+   "role": "wall",
+   "press": [
+    {
+     "add": "v",
+     "by": "-5"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b774",
+   "at": [
+    9.6,
+    13.3
+   ],
+   "w": 1.9,
+   "h": 0.85,
+   "text": "Faster",
+   "role": "flow",
+   "press": [
+    {
+     "add": "v",
+     "by": "5"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Air over a wing",
+   "text": "The wing is tilted by 5°. Air moves **faster above** than below, so the pressure above is lower. The pressure difference gives **lift**.",
+   "actions": [
+    {
+     "set": {
+      "v": 60,
+      "al": 5,
+      "mass": 2000,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict: double the speed",
+   "text": "The air speed is doubled and nothing else changes. The lift becomes:",
+   "actions": [
+    {
+     "set": {
+      "v": 30,
+      "al": 5,
+      "mass": 2000,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Speed up on the runway",
+   "text": "Lift grows with \\( v^2 \\). When it passes the weight (19.6 kN), the plane leaves the ground.",
+   "actions": [
+    {
+     "set": {
+      "v": 20,
+      "al": 5,
+      "mass": 2000,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "v": 70
+     },
+     "at": 150,
+     "dur": 6000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Lowest take-off speed",
+   "text": "With a 5° tilt and 2000 kg, find the lowest air speed at which the plane takes off.",
+   "actions": [
+    {
+     "set": {
+      "v": 30,
+      "al": 5,
+      "mass": 2000,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "More tilt",
+   "text": "At the same 60 m/s, tilting to 12° raises the lift from 27 kN to about 70 kN in this simple model.",
+   "actions": [
+    {
+     "set": {
+      "v": 60,
+      "al": 5,
+      "mass": 2000,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "al": 12
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "“Air that splits at the front must meet again at the back” is not true. The air over the top really does arrive **first**.",
+   "actions": [
+    {
+     "set": {
+      "v": 60,
+      "al": 8,
+      "mass": 2000,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Top speed",
+   "value": "{{vt|1}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "Bottom speed",
+   "value": "{{vb|1}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "Pressure difference",
+   "value": "{{dP|0}} Pa",
+   "role": "prs"
+  },
+  {
+   "label": "Lift",
+   "value": "{{F|1}} kN",
+   "role": "up"
+  },
+  {
+   "label": "Weight",
+   "value": "{{Wk|1}} kN",
+   "role": "down"
+  },
+  {
+   "label": "Runway",
+   "value": "{{if fly | takes off | stays on ground}}",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Lift from Bernoulli (illustrative speeds)",
+   "tex": "F=\\tfrac12\\rho\\,(v_t^2-v_b^2)\\,A,\\quad A=30\\,\\text{m}^2",
+   "text": "v_t = v(1 + 0.03α), v_b = v(1 − 0.01α), ρ = 1.2."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Double the air speed. The lift becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "2 times"
+    },
+    {
+     "id": "b",
+     "label": "4 times"
+    },
+    {
+     "id": "c",
+     "label": "8 times"
+    }
+   ],
+   "answer": "b",
+   "hint": "Both v_t and v_b double.",
+   "explain": "F depends on speeds squared, so 4 times."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "5° tilt, 2000 kg: lowest take-off speed (m/s)? (About 51.)",
+   "answer": 51.2,
+   "hint": "Set lift equal to 19.6 kN.",
+   "explain": "7.56 v² = 19600, v = 50.9 m/s, so about 51 m/s.",
+   "tolerance": 0.6,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "Faster above, lower pressure above.",
+  "Lift ∝ v².",
+  "Take-off when lift exceeds weight."
+ ],
+ "notes": [
+  "Speed rules above and below the wing are a simplified model."
+ ],
+ "scene3d": {
+  "type": "fl-wing",
+  "label": "3-D wing"
+ }
+}

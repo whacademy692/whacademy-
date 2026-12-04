@@ -1,0 +1,954 @@
+{
+ "id": "g11-phys-c6-ball-jet",
+ "title": "Ball on a jet: why it stays inside",
+ "summary": "The upward push of the jet balances the weight, and faster, lower-pressure air in the jet makes the still air push a drifting ball back.",
+ "alt": "A light ball hovering {{zh*100|1}} cm above a nozzle with fan speed {{v0|1}} m/s.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "v0",
+   "label": "Fan speed v₀ (m/s)",
+   "type": "number",
+   "min": 5,
+   "max": 30,
+   "step": 0.5,
+   "default": 20,
+   "unit": "m/s",
+   "role": "flow"
+  },
+  {
+   "id": "mass",
+   "label": "Ball mass (g)",
+   "type": "number",
+   "min": 2,
+   "max": 5,
+   "step": 0.1,
+   "default": 2.7,
+   "unit": "g",
+   "role": "down"
+  },
+  {
+   "id": "fz",
+   "label": "Show forces",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "x0",
+   "label": "nudge (cm)",
+   "type": "number",
+   "min": -6,
+   "max": 6,
+   "step": 0.1,
+   "default": 0,
+   "unit": "cm",
+   "hidden": true
+  },
+  {
+   "id": "u",
+   "label": "Time",
+   "type": "clock",
+   "min": 0,
+   "max": 60,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "vb": "sqrt(2*mass/1000*9.8/(1.2*0.5*pi*0.0004))",
+  "zh": "v0>=vb ? v0*0.05/vb : 0.05",
+  "ts": "u*0.5",
+  "gone": "abs(x0)>4",
+  "xb": "gone ? x0*(1+ts*2.5) : x0*exp(-1.178*ts)*(cos(deg(7.765*ts))+0.1517*sin(deg(7.765*ts)))",
+  "by": "1.7+sz*38",
+  "bx": "6.45+clamp(xb,-12,12)*0.38"
+ },
+ "shapes": [
+  {
+   "type": "ode",
+   "id": "ode343",
+   "time": "ts",
+   "tmax": "30",
+   "h": 0.002,
+   "keys": [
+    "v0",
+    "mass",
+    "x0"
+   ],
+   "state": [
+    [
+     "wz",
+     "0"
+    ],
+    [
+     "zz",
+     "v0>=vb ? min(0.45,zh*1.25) : 0.05"
+    ]
+   ],
+   "aux": [
+    [
+     "vj",
+     "zz<=0.05 ? v0 : v0*0.05/zz"
+    ],
+    [
+     "push",
+     "0.5*1.2*0.5*pi*0.0004*vj*vj"
+    ]
+   ],
+   "rate": [
+    [
+     "wz",
+     "abs(x0)>4 ? -9.8 : (push-mass/1000*9.8)/(mass/1000)-5*wz"
+    ],
+    [
+     "zz",
+     "wz"
+    ]
+   ],
+   "limit": [
+    [
+     "zz",
+     "abs(x0)>4 ? -0.02 : 0.05",
+     "0.33",
+     "wz"
+    ]
+   ],
+   "out": {
+    "sz": "zz",
+    "sp": "abs(x0)>4 ? 0 : push"
+   }
+  },
+  {
+   "type": "polygon",
+   "id": "pg344",
+   "pts": [
+    [
+     5.9,
+     0.35
+    ],
+    [
+     7.0,
+     0.35
+    ],
+    [
+     6.75,
+     1.7
+    ],
+    [
+     6.15,
+     1.7
+    ]
+   ],
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "beads",
+   "id": "bd345",
+   "from": "1.75",
+   "to": "14.2",
+   "off": "6.45+f*(0.28+(s-1.7)*0.11)",
+   "speed": "(s-1.7)/38<=0.05 ? v0*0.28 : max(0.6,v0*0.05/((s-1.7)/38)*0.28)",
+   "lanes": 7,
+   "per": 11,
+   "r": 2.8,
+   "role": "flow",
+   "axis": "y",
+   "bend": {
+    "x": "bx",
+    "y": "by",
+    "r": "0.76"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c346",
+   "c": [
+    "bx",
+    "by"
+   ],
+   "r": 0.76,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "vector",
+   "id": "v347",
+   "from": [
+    "bx",
+    "by-0.76"
+   ],
+   "to": [
+    "bx",
+    "by-0.76-1.6*mass*0.0098/(mass*0.0098)"
+   ],
+   "role": "down",
+   "strokeWidth": 4.5,
+   "visible": "fz"
+  },
+  {
+   "type": "text",
+   "id": "t348",
+   "at": [
+    "bx+0.55",
+    "by-1.75"
+   ],
+   "text": "W",
+   "role": "down",
+   "size": "s",
+   "bold": true,
+   "visible": "fz"
+  },
+  {
+   "type": "vector",
+   "id": "v349",
+   "from": [
+    "bx",
+    "by+0.76"
+   ],
+   "to": [
+    "bx",
+    "by+0.76+clamp(sp/(mass*0.0098),0,2.2)*1.6"
+   ],
+   "role": "up",
+   "strokeWidth": 4.5,
+   "visible": "fz && !gone"
+  },
+  {
+   "type": "text",
+   "id": "t350",
+   "at": [
+    "bx+1.35",
+    "by+1.65"
+   ],
+   "text": "jet push",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "visible": "fz && !gone"
+  },
+  {
+   "type": "vector",
+   "id": "v351",
+   "from": [
+    "bx-3.4",
+    "by"
+   ],
+   "to": [
+    "bx-1.25-clamp(-xb,0,4)*0.0",
+    "by"
+   ],
+   "role": "prs",
+   "strokeWidth": "3+clamp(-xb,0,4)",
+   "visible": "fz && !gone"
+  },
+  {
+   "type": "vector",
+   "id": "v352",
+   "from": [
+    "bx+3.4",
+    "by"
+   ],
+   "to": [
+    "bx+1.25",
+    "by"
+   ],
+   "role": "prs",
+   "strokeWidth": "3+clamp(xb,0,4)",
+   "visible": "fz && !gone"
+  },
+  {
+   "type": "text",
+   "id": "t353",
+   "at": [
+    "bx-2.7",
+    "by+0.55"
+   ],
+   "text": "still air",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "fz && !gone"
+  },
+  {
+   "type": "text",
+   "id": "t354",
+   "at": [
+    "bx+2.7",
+    "by+0.55"
+   ],
+   "text": "still air",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "fz && !gone"
+  },
+  {
+   "type": "text",
+   "id": "t355",
+   "at": [
+    6.45,
+    13.8
+   ],
+   "text": "pushed too far: it leaves the jet",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "gone"
+  },
+  {
+   "type": "segment",
+   "id": "s356",
+   "from": [
+    11.6,
+    1.7
+   ],
+   "to": [
+    11.6,
+    13.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s357",
+   "from": [
+    11.45,
+    1.7
+   ],
+   "to": [
+    11.75,
+    1.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t358",
+   "at": [
+    12.3,
+    1.7
+   ],
+   "text": "0",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s359",
+   "from": [
+    11.45,
+    3.5999999999999996
+   ],
+   "to": [
+    11.75,
+    3.5999999999999996
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t360",
+   "at": [
+    12.3,
+    3.5999999999999996
+   ],
+   "text": "5",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s361",
+   "from": [
+    11.45,
+    5.5
+   ],
+   "to": [
+    11.75,
+    5.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t362",
+   "at": [
+    12.3,
+    5.5
+   ],
+   "text": "10",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s363",
+   "from": [
+    11.45,
+    7.4
+   ],
+   "to": [
+    11.75,
+    7.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t364",
+   "at": [
+    12.3,
+    7.4
+   ],
+   "text": "15",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s365",
+   "from": [
+    11.45,
+    9.299999999999999
+   ],
+   "to": [
+    11.75,
+    9.299999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t366",
+   "at": [
+    12.3,
+    9.299999999999999
+   ],
+   "text": "20",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s367",
+   "from": [
+    11.45,
+    11.2
+   ],
+   "to": [
+    11.75,
+    11.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t368",
+   "at": [
+    12.3,
+    11.2
+   ],
+   "text": "25",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s369",
+   "from": [
+    11.45,
+    13.1
+   ],
+   "to": [
+    11.75,
+    13.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t370",
+   "at": [
+    12.3,
+    13.1
+   ],
+   "text": "30",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t371",
+   "at": [
+    12.1,
+    13.55
+   ],
+   "text": "cm",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s372",
+   "from": [
+    10.7,
+    "by"
+   ],
+   "to": [
+    11.45,
+    "by"
+   ],
+   "role": "warm",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "text",
+   "id": "t373",
+   "at": [
+    2.35,
+    13.9
+   ],
+   "text": "balance speed {{vb|1}} m/s",
+   "role": "flow",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t374",
+   "at": [
+    2.35,
+    13.0
+   ],
+   "text": "hover {{zh*100|1}} cm",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "v0>=vb"
+  },
+  {
+   "type": "text",
+   "id": "t375",
+   "at": [
+    2.35,
+    13.0
+   ],
+   "text": "rests on the nozzle",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "v0<vb"
+  },
+  {
+   "type": "button",
+   "id": "b376",
+   "at": [
+    1.6,
+    3.05
+   ],
+   "w": 2.8,
+   "h": 0.85,
+   "text": "Nudge left",
+   "role": "m1",
+   "press": [
+    {
+     "set": "x0",
+     "to": "-2"
+    },
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b377",
+   "at": [
+    9.35,
+    3.05
+   ],
+   "w": 2.9,
+   "h": 0.85,
+   "text": "Nudge right",
+   "role": "m1",
+   "press": [
+    {
+     "set": "x0",
+     "to": "2"
+    },
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b378",
+   "at": [
+    1.6,
+    1.85
+   ],
+   "w": 2.8,
+   "h": 0.85,
+   "text": "Hard push",
+   "role": "no",
+   "press": [
+    {
+     "set": "x0",
+     "to": "5"
+    },
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b379",
+   "at": [
+    9.35,
+    1.85
+   ],
+   "w": 2.9,
+   "h": 0.85,
+   "text": "Put it back",
+   "role": "wall",
+   "press": [
+    {
+     "set": "x0",
+     "to": "0"
+    },
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b380",
+   "at": [
+    1.6,
+    0.65
+   ],
+   "w": 2.8,
+   "h": 0.85,
+   "text": "Pause / Go",
+   "role": "ok",
+   "press": [
+    {
+     "toggle": "u"
+    }
+   ]
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "bx",
+    "by"
+   ],
+   "drag": {
+    "x0": "clamp((px-6.45)/0.38,-6,6)",
+    "u": "0"
+   },
+   "role": "warm",
+   "label": "Drag the ball sideways, then press Pause / Go"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The ball floats",
+   "text": "The jet pushes up on the ball. It settles where the **push equals the weight**.",
+   "actions": [
+    {
+     "set": {
+      "v0": 20,
+      "mass": 2.7,
+      "fz": 1,
+      "x0": 0,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 10
+     },
+     "at": 150,
+     "dur": 6000
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict: a sideways push",
+   "text": "You push the ball slightly to one side. Will it fly off or come back?",
+   "actions": [
+    {
+     "set": {
+      "v0": 20,
+      "mass": 2.7,
+      "fz": 1,
+      "x0": 0,
+      "u": 20
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "It comes back",
+   "text": "The air in the jet is fast, so its pressure is low. The still air outside is at higher pressure and **pushes the ball back** into the jet.",
+   "actions": [
+    {
+     "set": {
+      "v0": 20,
+      "mass": 2.7,
+      "fz": 1,
+      "x0": 2,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 8
+     },
+     "at": 150,
+     "dur": 6000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Weak fan",
+   "text": "Below the balance speed of 8.4 m/s the push is never enough, and the ball just rests on the nozzle.",
+   "actions": [
+    {
+     "set": {
+      "v0": 6,
+      "mass": 2.7,
+      "fz": 1,
+      "x0": 0,
+      "u": 20
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Hover at 15 cm",
+   "text": "Set the fan speed so the ball hovers close to 15 cm above the nozzle.",
+   "actions": [
+    {
+     "set": {
+      "v0": 15,
+      "mass": 2.7,
+      "fz": 1,
+      "x0": 0,
+      "u": 20
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Balance speed",
+   "value": "{{vb|1}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "Hover height",
+   "value": "{{zh*100|1}} cm",
+   "role": "warm"
+  },
+  {
+   "label": "Jet push",
+   "value": "{{sp|4}} N",
+   "role": "up"
+  },
+  {
+   "label": "Weight",
+   "value": "{{mass*0.0098|4}} N",
+   "role": "down"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Balance speed (illustrative)",
+   "tex": "v_b=\\sqrt{\\dfrac{2mg}{\\rho\\,C\\,\\pi r^2}},\\quad C=0.5,\\ r=2\\,\\text{cm}",
+   "text": "Jet speed falls as v₀z₀/z with z₀ = 5 cm."
+  },
+  {
+   "title": "Hover height",
+   "tex": "z=\\dfrac{v_0z_0}{v_b}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A ball hovering in the jet is pushed slightly sideways. It will:",
+   "options": [
+    {
+     "id": "a",
+     "label": "fly off"
+    },
+    {
+     "id": "b",
+     "label": "come back"
+    },
+    {
+     "id": "c",
+     "label": "drop straight down"
+    }
+   ],
+   "answer": "b",
+   "hint": "Compare the pressure inside and outside the jet.",
+   "explain": "Higher pressure in the still air pushes it back into the fast, low-pressure jet."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "What fan speed (m/s) makes the 2.7 g ball hover close to 15 cm?",
+   "answer": 25,
+   "hint": "z = v₀ × 5 cm / 8.4.",
+   "explain": "v₀ = 15 × 8.4 / 5 ≈ 25 m/s.",
+   "tolerance": 0.5,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "Push up balances weight at one height.",
+  "Fast air in the jet has low pressure.",
+  "Still air pushes a drifting ball back: it is stable.",
+  "Too big a push and the ball leaves the jet."
+ ],
+ "notes": [
+  "The jet speed law, drag factor and sideways spring are illustrative."
+ ]
+}

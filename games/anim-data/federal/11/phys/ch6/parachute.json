@@ -1,0 +1,1386 @@
+{
+ "id": "g11-phys-c6-parachute",
+ "title": "Open the chute: a new terminal velocity",
+ "summary": "Opening the canopy makes drag far larger than weight, so the jumper decelerates to a new, much smaller terminal velocity while still moving down.",
+ "alt": "A skydiver at height {{h0-sy|0}} m moving down at {{sv|1}} m/s, with a velocity-time graph.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Height part",
+   "color": "#059669",
+   "text": "Potential energy per unit volume and heights.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "mass",
+   "label": "Mass (kg)",
+   "type": "number",
+   "min": 50,
+   "max": 120,
+   "step": 5,
+   "default": 80,
+   "unit": "kg",
+   "role": "down"
+  },
+  {
+   "id": "CAc",
+   "label": "Canopy factor CA (m²)",
+   "type": "number",
+   "min": 5,
+   "max": 30,
+   "step": 0.05,
+   "default": 20.4,
+   "unit": "m²",
+   "role": "m2"
+  },
+  {
+   "id": "top",
+   "label": "Opening time (s)",
+   "type": "number",
+   "min": 2,
+   "max": 60,
+   "step": 1,
+   "default": 42,
+   "unit": "s",
+   "role": "warm"
+  },
+  {
+   "id": "h0",
+   "label": "Start height (m)",
+   "type": "number",
+   "min": 1000,
+   "max": 3000,
+   "step": 100,
+   "default": 2200,
+   "unit": "m",
+   "role": "pe"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “it moves up when the chute opens”",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "sk",
+   "label": "sketches",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "u",
+   "label": "Time (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 700,
+   "step": 0.01,
+   "default": 0,
+   "speed": 4,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "landed": "u>=tland-0.001",
+  "vto": "sqrt(2*mass*9.8/(1.2*CAc))",
+  "vtc": "sqrt(2*mass*9.8/(1.2*0.52))",
+  "vtn": "sqrt(2*mass*9.8/(1.2*sCA))",
+  "opened": "ss>top",
+  "grow": "clamp((ss-top)/3,0,1)",
+  "rem": "h0-sy",
+  "gy": "7.45+clamp((200-rem)/200,0,1)*1.75",
+  "tw": "max(70,1.05*tland)"
+ },
+ "shapes": [
+  {
+   "type": "ode",
+   "id": "ode87",
+   "time": "u",
+   "tmax": "700",
+   "h": 0.005,
+   "keys": [
+    "mass",
+    "CAc",
+    "top",
+    "h0"
+   ],
+   "state": [
+    [
+     "vs",
+     "0"
+    ],
+    [
+     "yf",
+     "0"
+    ]
+   ],
+   "aux": [
+    [
+     "CA",
+     "s<top ? 0.52 : 0.52+(CAc-0.52)*pow(min(1,(s-top)/3),3)"
+    ],
+    [
+     "Fdr",
+     "0.5*1.2*CA*vs*vs"
+    ],
+    [
+     "acc",
+     "9.8-Fdr/mass"
+    ]
+   ],
+   "rate": [
+    [
+     "vs",
+     "acc"
+    ],
+    [
+     "yf",
+     "vs"
+    ]
+   ],
+   "stop": "yf>=h0",
+   "out": {
+    "sv": "vs",
+    "sy": "yf",
+    "sa": "acc",
+    "sFd": "Fdr",
+    "sCA": "CA",
+    "ss": "s"
+   },
+   "end": {
+    "tland": "s",
+    "vland": "vs"
+   },
+   "peak": {
+    "dmax": "-acc"
+   },
+   "traces": [
+    {
+     "x": "1.3+s/tw*10.8",
+     "y": "2.1+vs/60*3.6",
+     "role": "flow",
+     "width": 4,
+     "visible": "sk<0.5"
+    }
+   ]
+  },
+  {
+   "type": "rect",
+   "id": "r88",
+   "x": 0.3,
+   "y": 7.3,
+   "w": 12.3,
+   "h": 6.1,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.08,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "repeat",
+   "id": "rp90",
+   "count": "6",
+   "as": "i",
+   "template": {
+    "type": "polygon",
+    "id": "pg89",
+    "pts": [
+     [
+      "0.7+mod(i*3.7,10.4)",
+      "7.5+mod(i*1.05+sy*0.03,5.4)"
+     ],
+     [
+      "1.9+mod(i*3.7,10.4)",
+      "7.5+mod(i*1.05+sy*0.03,5.4)"
+     ],
+     [
+      "1.65+mod(i*3.7,10.4)",
+      "7.8+mod(i*1.05+sy*0.03,5.4)"
+     ],
+     [
+      "1.0+mod(i*3.7,10.4)",
+      "7.8+mod(i*1.05+sy*0.03,5.4)"
+     ]
+    ],
+    "role": "wall",
+    "fill": "wall",
+    "fillOpacity": 0.12,
+    "strokeWidth": 0,
+    "visible": "sk<0.5"
+   }
+  },
+  {
+   "type": "rect",
+   "id": "r91",
+   "x": 0.3,
+   "y": 7.3,
+   "w": 12.3,
+   "h": "max(0.001,gy-7.45)",
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.35,
+   "strokeWidth": 0,
+   "visible": "rem<200 && sk<0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "pg92",
+   "pts": [
+    [
+     "4.6-1.9*grow",
+     "11.9"
+    ],
+    [
+     "4.6-1.45*grow",
+     "12.55"
+    ],
+    [
+     "4.6-0.6*grow",
+     "12.9"
+    ],
+    [
+     "4.6+0.6*grow",
+     "12.9"
+    ],
+    [
+     "4.6+1.45*grow",
+     "12.55"
+    ],
+    [
+     "4.6+1.9*grow",
+     "11.9"
+    ]
+   ],
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 0.55,
+   "strokeWidth": 2,
+   "visible": "opened && sk<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s93",
+   "from": [
+    "4.6-1.9*grow",
+    "11.9"
+   ],
+   "to": [
+    "4.5",
+    "10.7"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "opened && sk<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s94",
+   "from": [
+    "4.6+1.9*grow",
+    "11.9"
+   ],
+   "to": [
+    "4.7",
+    "10.7"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "opened && sk<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c95",
+   "c": [
+    4.6,
+    10.85
+   ],
+   "r": 0.24,
+   "role": "down",
+   "fill": "down",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s96",
+   "from": [
+    4.6,
+    10.6
+   ],
+   "to": [
+    4.6,
+    9.9
+   ],
+   "role": "down",
+   "strokeWidth": 4,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s97",
+   "from": [
+    4.6,
+    10.45
+   ],
+   "to": [
+    4.05,
+    10.75
+   ],
+   "role": "down",
+   "strokeWidth": 3,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s98",
+   "from": [
+    4.6,
+    10.45
+   ],
+   "to": [
+    5.15,
+    10.75
+   ],
+   "role": "down",
+   "strokeWidth": 3,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s99",
+   "from": [
+    4.6,
+    9.9
+   ],
+   "to": [
+    4.2,
+    9.35
+   ],
+   "role": "down",
+   "strokeWidth": 3,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s100",
+   "from": [
+    4.6,
+    9.9
+   ],
+   "to": [
+    5.0,
+    9.35
+   ],
+   "role": "down",
+   "strokeWidth": 3,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v101",
+   "from": [
+    3.4,
+    10.4
+   ],
+   "to": [
+    3.4,
+    9.15
+   ],
+   "role": "down",
+   "strokeWidth": 4.5,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t102",
+   "at": [
+    2.9,
+    9.6
+   ],
+   "text": "W",
+   "role": "down",
+   "size": "s",
+   "bold": true,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v103",
+   "from": [
+    5.9,
+    9.7
+   ],
+   "to": [
+    5.9,
+    "9.7+clamp(sFd/(mass*9.8),0,3.4)*0.95"
+   ],
+   "role": "up",
+   "strokeWidth": 4.5,
+   "visible": "sk<0.5 && sFd>mass"
+  },
+  {
+   "type": "text",
+   "id": "t104",
+   "at": [
+    6.55,
+    "10.1+clamp(sFd/(mass*9.8),0,3.4)*0.35"
+   ],
+   "text": "F_d",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "visible": "sk<0.5 && sFd>mass*3"
+  },
+  {
+   "type": "text",
+   "id": "t105",
+   "at": [
+    10.2,
+    12.5
+   ],
+   "text": "height {{rem|0}} m",
+   "role": "pe",
+   "size": "m",
+   "bold": true,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t106",
+   "at": [
+    10.2,
+    11.55
+   ],
+   "text": "v = {{sv|1}} m/s ↓",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t107",
+   "at": [
+    10.2,
+    10.65
+   ],
+   "text": "a = {{sa|1}} m/s²",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t108",
+   "at": [
+    10.2,
+    9.75
+   ],
+   "text": "{{if sa<-0.05 | a is upward | }}{{if sa>=-0.05 && sa<=0.05 | terminal velocity | }}{{if sa>0.05 | speeding up | }}",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t109",
+   "at": [
+    6.45,
+    8.2
+   ],
+   "text": "{{if vland<10 | Safe landing | Too fast to land safely}}: {{vland|1}} m/s",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "landed && vland<10"
+  },
+  {
+   "type": "text",
+   "id": "t110",
+   "at": [
+    6.45,
+    8.2
+   ],
+   "text": "Too fast to land safely: {{vland|1}} m/s",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "landed && vland>=10"
+  },
+  {
+   "type": "text",
+   "id": "t111",
+   "at": [
+    6.45,
+    7.65
+   ],
+   "text": "opened too late: not enough height",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "landed && vland>=10 && vto<10"
+  },
+  {
+   "type": "vector",
+   "id": "v112",
+   "from": [
+    1.4,
+    12.4
+   ],
+   "to": [
+    1.4,
+    10.9
+   ],
+   "role": "flow",
+   "strokeWidth": 5,
+   "visible": "wr && sk<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t113",
+   "at": [
+    2.5,
+    12.7
+   ],
+   "text": "velocity: down",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "visible": "wr && sk<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v114",
+   "from": [
+    1.4,
+    8.1
+   ],
+   "to": [
+    1.4,
+    "8.1+clamp(-sa/25,0,1)*1.8"
+   ],
+   "role": "warm",
+   "strokeWidth": 5,
+   "visible": "wr && sk<0.5 && sa<-0.05"
+  },
+  {
+   "type": "text",
+   "id": "t115",
+   "at": [
+    2.6,
+    7.75
+   ],
+   "text": "only a is up",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "wr && sk<0.5 && sa<-0.05"
+  },
+  {
+   "type": "segment",
+   "id": "s116",
+   "from": [
+    0.9,
+    8.6
+   ],
+   "to": [
+    4.0,
+    8.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s117",
+   "from": [
+    0.9,
+    8.6
+   ],
+   "to": [
+    0.9,
+    11.8
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p118",
+   "pts": [
+    [
+     0.9,
+     8.6
+    ],
+    [
+     2.25,
+     9.905
+    ],
+    [
+     3.9,
+     11.5
+    ]
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t119",
+   "at": [
+    2.4,
+    12.5
+   ],
+   "text": "A",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t120",
+   "at": [
+    1.25,
+    11.95
+   ],
+   "text": "v",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t121",
+   "at": [
+    3.85,
+    8.15
+   ],
+   "text": "t",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s122",
+   "from": [
+    4.8500000000000005,
+    8.6
+   ],
+   "to": [
+    7.950000000000001,
+    8.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s123",
+   "from": [
+    4.8500000000000005,
+    8.6
+   ],
+   "to": [
+    4.8500000000000005,
+    11.8
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p124",
+   "pts": [
+    [
+     4.85,
+     8.6
+    ],
+    [
+     5.45,
+     10.195
+    ],
+    [
+     5.9,
+     10.92
+    ],
+    [
+     6.65,
+     10.978
+    ],
+    [
+     6.83,
+     9.47
+    ],
+    [
+     7.1,
+     9.122
+    ],
+    [
+     7.85,
+     9.093
+    ]
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t125",
+   "at": [
+    6.3500000000000005,
+    12.5
+   ],
+   "text": "B",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t126",
+   "at": [
+    5.2,
+    11.95
+   ],
+   "text": "v",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t127",
+   "at": [
+    7.800000000000001,
+    8.15
+   ],
+   "text": "t",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s128",
+   "from": [
+    8.8,
+    8.6
+   ],
+   "to": [
+    11.9,
+    8.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s129",
+   "from": [
+    8.8,
+    8.6
+   ],
+   "to": [
+    8.8,
+    11.8
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p130",
+   "pts": [
+    [
+     8.8,
+     8.6
+    ],
+    [
+     9.4,
+     10.195
+    ],
+    [
+     9.85,
+     10.92
+    ],
+    [
+     10.6,
+     10.978
+    ],
+    [
+     10.9,
+     9.18
+    ],
+    [
+     11.26,
+     8.6
+    ],
+    [
+     11.8,
+     8.6
+    ]
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t131",
+   "at": [
+    10.3,
+    12.5
+   ],
+   "text": "C",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t132",
+   "at": [
+    9.15,
+    11.95
+   ],
+   "text": "v",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t133",
+   "at": [
+    11.75,
+    8.15
+   ],
+   "text": "t",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sk>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v134",
+   "from": [
+    1.3,
+    2.1
+   ],
+   "to": [
+    12.45,
+    2.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v135",
+   "from": [
+    1.3,
+    2.1
+   ],
+   "to": [
+    1.3,
+    6.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t136",
+   "at": [
+    2.45,
+    5.95
+   ],
+   "text": "v (m/s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t137",
+   "at": [
+    11.6,
+    1.65
+   ],
+   "text": "t (s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t138",
+   "at": [
+    0.75,
+    3.9
+   ],
+   "text": "30",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s139",
+   "from": [
+    1.2,
+    3.9
+   ],
+   "to": [
+    1.4,
+    3.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t140",
+   "at": [
+    0.75,
+    5.7
+   ],
+   "text": "60",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s141",
+   "from": [
+    1.2,
+    5.7
+   ],
+   "to": [
+    1.4,
+    5.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t142",
+   "at": [
+    6.7,
+    1.65
+   ],
+   "text": "{{tw/2|0}}",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s143",
+   "from": [
+    6.7,
+    2.0
+   ],
+   "to": [
+    6.7,
+    2.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s144",
+   "from": [
+    "1.3+top/tw*10.8",
+    "2.1"
+   ],
+   "to": [
+    "1.3+top/tw*10.8",
+    "5.4"
+   ],
+   "role": "m2",
+   "strokeWidth": 2,
+   "dash": true,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t145",
+   "at": [
+    "1.3+top/tw*10.8+0.1",
+    "5.7"
+   ],
+   "text": "open",
+   "role": "m2",
+   "size": "s",
+   "bold": true,
+   "visible": "sk<0.5"
+  },
+  {
+   "type": "button",
+   "id": "b146",
+   "at": [
+    1.7,
+    0.8
+   ],
+   "w": 2.3,
+   "h": 0.85,
+   "text": "Jump",
+   "role": "ok",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b147",
+   "at": [
+    6.45,
+    0.8
+   ],
+   "w": 2.9,
+   "h": 0.85,
+   "text": "Open now",
+   "role": "m2",
+   "press": [
+    {
+     "set": "top",
+     "to": "clamp(ceil(u),2,60)"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b148",
+   "at": [
+    10.9,
+    0.8
+   ],
+   "w": 2.8,
+   "h": 0.85,
+   "text": "Pause / Go",
+   "role": "wall",
+   "press": [
+    {
+     "toggle": "u"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Free fall",
+   "text": "With the canopy closed, drag grows with \\( v^2 \\). The jumper approaches a terminal velocity of about **50 m/s**. Playback here is 4 times real time.",
+   "actions": [
+    {
+     "set": {
+      "mass": 80,
+      "CAc": 20.4,
+      "top": 42,
+      "h0": 2200,
+      "sk": 0,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 42
+     },
+     "at": 150,
+     "dur": 7000
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict the graph",
+   "text": "The canopy now opens. Which sketch shows the speed against time for the whole jump?",
+   "actions": [
+    {
+     "set": {
+      "mass": 80,
+      "CAc": 20.4,
+      "top": 42,
+      "h0": 2200,
+      "sk": 1,
+      "wr": 0,
+      "u": 42
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Open the chute",
+   "text": "Drag suddenly becomes much larger than weight. The acceleration points **up**, the speed falls fast, and a new terminal velocity of **8.0 m/s** is reached.",
+   "actions": [
+    {
+     "set": {
+      "mass": 80,
+      "CAc": 20.4,
+      "top": 42,
+      "h0": 2200,
+      "sk": 0,
+      "wr": 0,
+      "u": 41
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 67
+     },
+     "at": 150,
+     "dur": 9000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Size the canopy",
+   "text": "A 100 kg jumper opens at 35 s after jumping from 2200 m and must land slower than 10 m/s. Find the smallest canopy factor.",
+   "actions": [
+    {
+     "set": {
+      "sk": 0,
+      "wr": 0,
+      "mass": 100,
+      "top": 35,
+      "CAc": 10,
+      "u": 90
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea: moving up",
+   "text": "“The parachutist moves **up** when the canopy opens” is wrong. The velocity stays downward all the time; only the **acceleration** is upward for a few seconds.",
+   "actions": [
+    {
+     "set": {
+      "mass": 80,
+      "CAc": 20.4,
+      "top": 42,
+      "h0": 2200,
+      "sk": 0,
+      "wr": 1,
+      "u": 43.6
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Height",
+   "value": "{{rem|0}} m",
+   "role": "pe"
+  },
+  {
+   "label": "Speed (downward)",
+   "value": "{{sv|1}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "Acceleration",
+   "value": "{{sa|1}} m/s² ({{sa/9.8|2}} g)",
+   "role": "warm"
+  },
+  {
+   "label": "Drag F_d",
+   "value": "{{sFd|0}} N",
+   "role": "up"
+  },
+  {
+   "label": "Weight W",
+   "value": "{{mass*9.8|0}} N",
+   "role": "down"
+  },
+  {
+   "label": "Terminal velocity now",
+   "value": "{{vtn|1}} m/s",
+   "role": "m2"
+  },
+  {
+   "label": "Landing",
+   "value": "{{tland|1}} s at {{vland|1}} m/s",
+   "role": "wall"
+  },
+  {
+   "label": "Largest deceleration",
+   "value": "{{dmax|1}} m/s²",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Drag model (illustrative)",
+   "tex": "F_d=\\tfrac12\\rho\\,CA\\,v^2,\\quad \\rho_{air}=1.2",
+   "text": "CA rises from 0.52 m² to the canopy value in 3 s."
+  },
+  {
+   "title": "Terminal velocity",
+   "tex": "v_t=\\sqrt{\\dfrac{2mg}{\\rho\\,CA}}",
+   "text": "A larger canopy factor gives a smaller terminal velocity."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which sketch shows the whole jump?",
+   "options": [
+    {
+     "id": "a",
+     "label": "A: speed keeps rising"
+    },
+    {
+     "id": "b",
+     "label": "B: levels off, drops sharply, levels off lower"
+    },
+    {
+     "id": "c",
+     "label": "C: levels off, drops to zero"
+    }
+   ],
+   "answer": "b",
+   "hint": "There are two terminal velocities.",
+   "explain": "First terminal velocity about 50 m/s, then a quick fall in speed to a new one of 8 m/s. It never stops."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "For a 100 kg jumper opening at 35 s, what is the smallest canopy factor (m²) that lands below 10 m/s? (Any value from 16.3 to 17.)",
+   "answer": 16.65,
+   "hint": "Set v_t = √(2mg/(1.2 CA)) equal to 10 m/s.",
+   "explain": "CA = 2 × 100 × 9.8 / (1.2 × 100) = 16.3 m², so 16.3 m² or a little more.",
+   "tolerance": 0.35,
+   "unit": "m²"
+  }
+ ],
+ "takeaways": [
+  "Drag grows with speed until it equals weight.",
+  "Opening the canopy makes drag much bigger than weight: deceleration.",
+  "A new, small terminal velocity follows.",
+  "The jumper keeps moving down the whole time."
+ ],
+ "notes": [
+  "The drag model and opening law are illustrative."
+ ]
+}

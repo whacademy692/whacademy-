@@ -1,0 +1,1565 @@
+{
+ "id": "g11-phys-c6-layers",
+ "title": "Layers of honey: viscosity and F = ηAv/d",
+ "summary": "The force needed to drag a plate over a liquid grows with viscosity, area and speed, and falls as the gap gets wider.",
+ "alt": "Ten liquid layers between a fixed plate and a moving plate. Force {{F|3}} N.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Height part",
+   "color": "#059669",
+   "text": "Potential energy per unit volume and heights.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "eta",
+   "label": "Liquid",
+   "type": "choice",
+   "default": 5,
+   "options": [
+    {
+     "value": 0.0010016,
+     "label": "water"
+    },
+    {
+     "value": 1.41,
+     "label": "glycerin"
+    },
+    {
+     "value": 5,
+     "label": "honey"
+    }
+   ]
+  },
+  {
+   "id": "v",
+   "label": "Top plate speed v (m/s)",
+   "type": "number",
+   "min": 0,
+   "max": 0.5,
+   "step": 0.01,
+   "default": 0.1,
+   "unit": "m/s",
+   "role": "flow"
+  },
+  {
+   "id": "gap",
+   "label": "Gap d (mm)",
+   "type": "number",
+   "min": 2,
+   "max": 20,
+   "step": 0.5,
+   "default": 5,
+   "unit": "mm",
+   "role": "warm"
+  },
+  {
+   "id": "A",
+   "label": "Plate area A (m²)",
+   "type": "number",
+   "min": 0.01,
+   "max": 0.1,
+   "step": 0.01,
+   "default": 0.05,
+   "unit": "m²",
+   "role": "m1"
+  },
+  {
+   "id": "cmp",
+   "label": "Compare all three liquids",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “every layer moves at speed v”",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "u",
+   "label": "Time",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "F": "eta*A*v/(gap/1000)",
+  "sst": "eta*v/(gap/1000)",
+  "grad": "v/(gap/1000)",
+  "Pw": "F*v",
+  "Dd": "mod(u*v*5,3.4)",
+  "lf": "clamp((log(max(F,0.0001))+4)/6.5,0,1)",
+  "Fw": "0.0010016*A*v/(gap/1000)",
+  "Fg": "1.41*A*v/(gap/1000)",
+  "Fh": "5*A*v/(gap/1000)",
+  "col": "eta<0.01 ? 1 : (eta<2 ? 2 : 3)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r476",
+   "x": 1.0,
+   "y": 3.0,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.22,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r477",
+   "x": 1.0,
+   "y": 3.0,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.38,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r478",
+   "x": 1.0,
+   "y": 3.0,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.55,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v479",
+   "from": [
+    1.15,
+    3.3
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.05)*v*11",
+    3.3
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.05)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r480",
+   "x": 1.0,
+   "y": 3.6,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.154,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r481",
+   "x": 1.0,
+   "y": 3.6,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.266,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r482",
+   "x": 1.0,
+   "y": 3.6,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.385,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v483",
+   "from": [
+    1.15,
+    3.9
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.15)*v*11",
+    3.9
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.15)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r484",
+   "x": 1.0,
+   "y": 4.2,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.22,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r485",
+   "x": 1.0,
+   "y": 4.2,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.38,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r486",
+   "x": 1.0,
+   "y": 4.2,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.55,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v487",
+   "from": [
+    1.15,
+    4.5
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.25)*v*11",
+    4.5
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.25)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r488",
+   "x": 1.0,
+   "y": 4.8,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.154,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r489",
+   "x": 1.0,
+   "y": 4.8,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.266,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r490",
+   "x": 1.0,
+   "y": 4.8,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.385,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v491",
+   "from": [
+    1.15,
+    5.1
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.35)*v*11",
+    5.1
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.35)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r492",
+   "x": 1.0,
+   "y": 5.4,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.22,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r493",
+   "x": 1.0,
+   "y": 5.4,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.38,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r494",
+   "x": 1.0,
+   "y": 5.4,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.55,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v495",
+   "from": [
+    1.15,
+    5.7
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.45)*v*11",
+    5.7
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.45)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r496",
+   "x": 1.0,
+   "y": 6.0,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.154,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r497",
+   "x": 1.0,
+   "y": 6.0,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.266,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r498",
+   "x": 1.0,
+   "y": 6.0,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.385,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v499",
+   "from": [
+    1.15,
+    6.3
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.55)*v*11",
+    6.3
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.55)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r500",
+   "x": 1.0,
+   "y": 6.6,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.22,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r501",
+   "x": 1.0,
+   "y": 6.6,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.38,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r502",
+   "x": 1.0,
+   "y": 6.6,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.55,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v503",
+   "from": [
+    1.15,
+    6.8999999999999995
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.65)*v*11",
+    6.8999999999999995
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.65)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r504",
+   "x": 1.0,
+   "y": 7.2,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.154,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r505",
+   "x": 1.0,
+   "y": 7.2,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.266,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r506",
+   "x": 1.0,
+   "y": 7.2,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.385,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v507",
+   "from": [
+    1.15,
+    7.5
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.75)*v*11",
+    7.5
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.75)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r508",
+   "x": 1.0,
+   "y": 7.8,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.22,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r509",
+   "x": 1.0,
+   "y": 7.8,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.38,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r510",
+   "x": 1.0,
+   "y": 7.8,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.55,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v511",
+   "from": [
+    1.15,
+    8.1
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.85)*v*11",
+    8.1
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.85)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r512",
+   "x": 1.0,
+   "y": 8.399999999999999,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.154,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==1"
+  },
+  {
+   "type": "rect",
+   "id": "r513",
+   "x": 1.0,
+   "y": 8.399999999999999,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.266,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==2"
+  },
+  {
+   "type": "rect",
+   "id": "r514",
+   "x": 1.0,
+   "y": 8.399999999999999,
+   "w": 8.4,
+   "h": 0.6,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.385,
+   "strokeWidth": 0.8,
+   "visible": "!cmp && col==3"
+  },
+  {
+   "type": "vector",
+   "id": "v515",
+   "from": [
+    1.15,
+    8.7
+   ],
+   "to": [
+    "1.15+(wr ? 1 : 0.95)*v*11",
+    8.7
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "!cmp && v*(wr ? 1 : 0.95)>0.015"
+  },
+  {
+   "type": "rect",
+   "id": "r516",
+   "x": 0.8,
+   "y": 2.35,
+   "w": 8.8,
+   "h": 0.65,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t517",
+   "at": [
+    5.2,
+    1.85
+   ],
+   "text": "bottom plate: fixed, v = 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r518",
+   "x": 0.8,
+   "y": 9.0,
+   "w": 8.8,
+   "h": 0.6,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "repeat",
+   "id": "rp520",
+   "count": "10",
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s519",
+    "from": [
+     "1.0+mod(i*0.88+u*v*5,8.4)",
+     "9.05"
+    ],
+    "to": [
+     "1.25+mod(i*0.88+u*v*5,8.4)",
+     "9.55"
+    ],
+    "role": "wall",
+    "strokeWidth": 2,
+    "visible": "!cmp"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t521",
+   "at": [
+    5.0,
+    10.15
+   ],
+   "text": "top plate: v = {{v|2}} m/s →",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "visible": "!cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s522",
+   "from": [
+    5.2,
+    3.0
+   ],
+   "to": [
+    "5.2+Dd",
+    "9.0"
+   ],
+   "role": "down",
+   "strokeWidth": 4,
+   "visible": "!cmp && !wr"
+  },
+  {
+   "type": "segment",
+   "id": "s523",
+   "from": [
+    "5.2+Dd",
+    3.0
+   ],
+   "to": [
+    "5.2+Dd",
+    "9.0"
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "dash": true,
+   "visible": "!cmp && wr"
+  },
+  {
+   "type": "text",
+   "id": "t524",
+   "at": [
+    4.9,
+    11.15
+   ],
+   "text": "wrong: layers never slide ✗",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "!cmp && wr"
+  },
+  {
+   "type": "vector",
+   "id": "v525",
+   "from": [
+    9.65,
+    9.3
+   ],
+   "to": [
+    "9.65+0.15+lf*0.0",
+    "9.3"
+   ],
+   "role": "ans",
+   "strokeWidth": 3,
+   "visible": "!cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r526",
+   "x": 10.5,
+   "y": 2.6,
+   "w": 0.7,
+   "h": 8.4,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r527",
+   "x": 10.5,
+   "y": 2.6,
+   "w": 0.7,
+   "h": "8.4*lf",
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.75,
+   "strokeWidth": 0,
+   "visible": "!cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s528",
+   "from": [
+    10.35,
+    3.8923076923076927
+   ],
+   "to": [
+    11.2,
+    3.8923076923076927
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t529",
+   "at": [
+    11.95,
+    3.8923076923076927
+   ],
+   "text": "1 mN",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s530",
+   "from": [
+    10.35,
+    5.184615384615385
+   ],
+   "to": [
+    11.2,
+    5.184615384615385
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t531",
+   "at": [
+    11.95,
+    5.184615384615385
+   ],
+   "text": "10 mN",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s532",
+   "from": [
+    10.35,
+    6.476923076923077
+   ],
+   "to": [
+    11.2,
+    6.476923076923077
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t533",
+   "at": [
+    11.95,
+    6.476923076923077
+   ],
+   "text": "0.1 N",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s534",
+   "from": [
+    10.35,
+    7.76923076923077
+   ],
+   "to": [
+    11.2,
+    7.76923076923077
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t535",
+   "at": [
+    11.95,
+    7.76923076923077
+   ],
+   "text": "1 N",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s536",
+   "from": [
+    10.35,
+    9.061538461538461
+   ],
+   "to": [
+    11.2,
+    9.061538461538461
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t537",
+   "at": [
+    11.95,
+    9.061538461538461
+   ],
+   "text": "10 N",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s538",
+   "from": [
+    10.35,
+    10.353846153846154
+   ],
+   "to": [
+    11.2,
+    10.353846153846154
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t539",
+   "at": [
+    11.95,
+    10.353846153846154
+   ],
+   "text": "100 N",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t540",
+   "at": [
+    10.85,
+    1.9
+   ],
+   "text": "force",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t541",
+   "at": [
+    10.85,
+    1.2
+   ],
+   "text": "(log scale)",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t542",
+   "at": [
+    4.9,
+    13.85
+   ],
+   "text": "force F = {{F|2}} N",
+   "role": "ans",
+   "size": "l",
+   "bold": true,
+   "visible": "F>=0.01"
+  },
+  {
+   "type": "text",
+   "id": "t543",
+   "at": [
+    4.9,
+    13.85
+   ],
+   "text": "force F = {{F*1000|2}} mN",
+   "role": "ans",
+   "size": "l",
+   "bold": true,
+   "visible": "F<0.01"
+  },
+  {
+   "type": "text",
+   "id": "t544",
+   "at": [
+    4.9,
+    12.75
+   ],
+   "text": "stress {{sst|1}} Pa    gradient {{grad|0}} s⁻¹",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t545",
+   "at": [
+    5.0,
+    0.85
+   ],
+   "text": "gap {{gap|1}} mm drawn as 6 units (enlarged ×{{if gap>0 | 1 | 1}}000)",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "gap<0"
+  },
+  {
+   "type": "text",
+   "id": "t546",
+   "at": [
+    5.2,
+    1.05
+   ],
+   "text": "gap {{gap|1}} mm (greatly enlarged)",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r547",
+   "x": 0.8,
+   "y": 8.0,
+   "w": 7.6,
+   "h": 1.5,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r548",
+   "x": 0.8,
+   "y": 7.75,
+   "w": 7.6,
+   "h": 0.25,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r549",
+   "x": 0.8,
+   "y": 9.5,
+   "w": 7.6,
+   "h": 0.25,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.85,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s550",
+   "from": [
+    3.0,
+    8.0
+   ],
+   "to": [
+    "3.0+mod(u*v*5,3.4)",
+    9.5
+   ],
+   "role": "down",
+   "strokeWidth": 3.5,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t551",
+   "at": [
+    2.1,
+    10.2
+   ],
+   "text": "water",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t552",
+   "at": [
+    6.0,
+    10.2
+   ],
+   "text": "F = {{Fw>=0.01 ? Fw : Fw*1000|3}} {{if Fw>=0.01 | N | mN}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r553",
+   "x": 0.8,
+   "y": 5.0,
+   "w": 7.6,
+   "h": 1.5,
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.4,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r554",
+   "x": 0.8,
+   "y": 4.75,
+   "w": 7.6,
+   "h": 0.25,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r555",
+   "x": 0.8,
+   "y": 6.5,
+   "w": 7.6,
+   "h": 0.25,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.85,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s556",
+   "from": [
+    3.0,
+    5.0
+   ],
+   "to": [
+    "3.0+mod(u*v*5,3.4)",
+    6.5
+   ],
+   "role": "down",
+   "strokeWidth": 3.5,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t557",
+   "at": [
+    2.1,
+    7.2
+   ],
+   "text": "glycerin",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t558",
+   "at": [
+    6.0,
+    7.2
+   ],
+   "text": "F = {{Fg>=0.01 ? Fg : Fg*1000|3}} {{if Fg>=0.01 | N | mN}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r559",
+   "x": 0.8,
+   "y": 2.0,
+   "w": 7.6,
+   "h": 1.5,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.55,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r560",
+   "x": 0.8,
+   "y": 1.75,
+   "w": 7.6,
+   "h": 0.25,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r561",
+   "x": 0.8,
+   "y": 3.5,
+   "w": 7.6,
+   "h": 0.25,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.85,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "segment",
+   "id": "s562",
+   "from": [
+    3.0,
+    2.0
+   ],
+   "to": [
+    "3.0+mod(u*v*5,3.4)",
+    3.5
+   ],
+   "role": "down",
+   "strokeWidth": 3.5,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t563",
+   "at": [
+    2.1,
+    4.2
+   ],
+   "text": "honey",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t564",
+   "at": [
+    6.0,
+    4.2
+   ],
+   "text": "F = {{Fh>=0.01 ? Fh : Fh*1000|3}} {{if Fh>=0.01 | N | mN}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "cmp"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A stack of layers",
+   "text": "The bottom layer sticks to the fixed plate and the top layer moves with the top plate. In between, each layer **slides over** the one below.",
+   "actions": [
+    {
+     "set": {
+      "eta": 5,
+      "v": 0.1,
+      "gap": 5,
+      "A": 0.05,
+      "cmp": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict: halve the gap",
+   "text": "You halve the gap between the plates and keep everything else the same. What happens to the force?",
+   "actions": [
+    {
+     "set": {
+      "eta": 5,
+      "v": 0.1,
+      "gap": 5,
+      "A": 0.05,
+      "cmp": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Double the speed",
+   "text": "Force is **directly proportional** to speed: from 0.10 to 0.20 m/s the force doubles from 5 N to 10 N.",
+   "actions": [
+    {
+     "set": {
+      "eta": 5,
+      "v": 0.1,
+      "gap": 5,
+      "A": 0.05,
+      "cmp": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "v": 0.2
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Three liquids",
+   "text": "Same speed, same gap, same area. Honey needs about 5000 times the force that water needs.",
+   "actions": [
+    {
+     "set": {
+      "v": 0.1,
+      "gap": 5,
+      "A": 0.05,
+      "cmp": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Make 10 N",
+   "text": "With honey and \\( v = 0.10 \\) m/s, find the gap that needs exactly 10 N.",
+   "actions": [
+    {
+     "set": {
+      "eta": 5,
+      "v": 0.1,
+      "gap": 5,
+      "A": 0.05,
+      "cmp": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "“All the liquid moves with the plate” is wrong. Then no layer would slide and there would be **no velocity gradient** and no viscous force between layers.",
+   "actions": [
+    {
+     "set": {
+      "eta": 5,
+      "v": 0.1,
+      "gap": 5,
+      "cmp": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Force F",
+   "value": "{{F>=0.01 ? F : F*1000|3}} {{if F>=0.01 | N | mN}}",
+   "role": "ans"
+  },
+  {
+   "label": "Shear stress F/A",
+   "value": "{{sst|2}} Pa",
+   "role": "prs"
+  },
+  {
+   "label": "Velocity gradient v/d",
+   "value": "{{grad|1}} s⁻¹",
+   "role": "flow"
+  },
+  {
+   "label": "Power F v",
+   "value": "{{Pw|3}} W",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Viscous force",
+   "tex": "F=\\eta A\\,\\dfrac{v}{d}",
+   "text": "v/d is the velocity gradient."
+  },
+  {
+   "title": "Viscosities used",
+   "tex": "\\eta_{water}=1.0016\\times10^{-3},\\;\\eta_{glycerin}=1.41,\\;\\eta_{honey}\\approx5\\ \\text{Pa s}",
+   "text": "The honey value is illustrative."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Halve the gap d. The force becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "half"
+    },
+    {
+     "id": "b",
+     "label": "the same"
+    },
+    {
+     "id": "c",
+     "label": "double"
+    },
+    {
+     "id": "d",
+     "label": "four times"
+    }
+   ],
+   "answer": "c",
+   "hint": "F is proportional to 1/d.",
+   "explain": "F = ηAv/d, so half the gap gives twice the force."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Honey, v = 0.10 m/s, A = 0.050 m². What gap (mm) needs exactly 10 N?",
+   "answer": 2.5,
+   "hint": "d = ηAv/F.",
+   "explain": "d = 5 × 0.05 × 0.1 / 10 = 0.0025 m = 2.5 mm.",
+   "tolerance": 0.05,
+   "unit": "mm"
+  }
+ ],
+ "takeaways": [
+  "F = ηAv/d.",
+  "Thin gap, fast plate, large area, thick liquid: big force.",
+  "Each layer moves a little faster than the one below."
+ ],
+ "scene3d": {
+  "type": "fl-layers",
+  "label": "3-D layers"
+ }
+}

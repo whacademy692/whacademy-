@@ -1,0 +1,1321 @@
+{
+ "id": "g11-phys-c6-immersion",
+ "title": "Immersion tank: where upthrust comes from",
+ "summary": "Upthrust is the push on the bottom face minus the push on the top face. It grows while the body is going in and then stays the same.",
+ "alt": "A hanging aluminium cylinder in a tank. Upthrust {{Fb|1}} N, balance reading {{bal|1}} N.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "h1",
+   "label": "Depth of top face h₁ (m)",
+   "type": "number",
+   "min": -0.1,
+   "max": 0.5,
+   "step": 0.01,
+   "default": 0.1,
+   "unit": "m",
+   "role": "flow"
+  },
+  {
+   "id": "h",
+   "label": "Cylinder height h (m)",
+   "type": "number",
+   "min": 0.05,
+   "max": 0.3,
+   "step": 0.01,
+   "default": 0.2,
+   "unit": "m",
+   "role": "warm"
+  },
+  {
+   "id": "A",
+   "label": "Face area A (m²)",
+   "type": "number",
+   "min": 0.005,
+   "max": 0.03,
+   "step": 0.001,
+   "default": 0.01,
+   "unit": "m²",
+   "role": "m1"
+  },
+  {
+   "id": "liq",
+   "label": "Liquid",
+   "type": "choice",
+   "default": 1000,
+   "options": [
+    {
+     "value": 1000,
+     "label": "water"
+    },
+    {
+     "value": 900,
+     "label": "oil"
+    },
+    {
+     "value": 13600,
+     "label": "mercury"
+    }
+   ]
+  },
+  {
+   "id": "sf",
+   "label": "Side forces",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hp",
+   "label": "highlighted pair",
+   "type": "number",
+   "min": 0,
+   "max": 4,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "pr",
+   "label": "Pressure values",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "bk",
+   "label": "Displaced liquid beaker",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “only the bottom pushes”",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "V": "A*h",
+  "W": "2700*V*9.8",
+  "sg": "clamp(h+h1,0,h)",
+  "sm": "W/(liq*9.8*A)",
+  "flt": "sm<sg-0.000001",
+  "sub": "min(sg,sm)",
+  "he": "flt ? sub-h : h1",
+  "F1": "liq*9.8*max(he,0)*A",
+  "F2": "liq*9.8*max(he+h,0)*A",
+  "Fb": "F2-F1",
+  "bal": "max(W-Fb,0)",
+  "Ffull": "liq*9.8*A*sg",
+  "yt": "9-he*8.33",
+  "yb": "yt-h*8.33",
+  "wd": "14*sqrt(A)",
+  "xl": "4.2-wd/2",
+  "xr": "4.2+wd/2",
+  "ym": "(yt+yb)/2",
+  "L1": "min(F1*0.04,2.2)",
+  "L2": "min(F2*0.04,2.2,max(0.3,yb-0.45))"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r381",
+   "x": 1.0,
+   "y": 1.5,
+   "w": 7.0,
+   "h": 7.5,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.24,
+   "strokeWidth": 0,
+   "visible": "liq<950"
+  },
+  {
+   "type": "rect",
+   "id": "r382",
+   "x": 1.0,
+   "y": 1.5,
+   "w": 7.0,
+   "h": 7.5,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.34,
+   "strokeWidth": 0,
+   "visible": "liq>950 && liq<5000"
+  },
+  {
+   "type": "rect",
+   "id": "r383",
+   "x": 1.0,
+   "y": 1.5,
+   "w": 7.0,
+   "h": 7.5,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.35,
+   "strokeWidth": 0,
+   "visible": "liq>5000"
+  },
+  {
+   "type": "polyline",
+   "id": "p384",
+   "pts": [
+    [
+     1.0,
+     10.4
+    ],
+    [
+     1.0,
+     1.5
+    ],
+    [
+     8.0,
+     1.5
+    ],
+    [
+     8.0,
+     9.0
+    ],
+    [
+     8.7,
+     9.0
+    ],
+    [
+     9.15,
+     8.5
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s385",
+   "from": [
+    8.0,
+    9.0
+   ],
+   "to": [
+    8.0,
+    10.4
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s386",
+   "from": [
+    1.0,
+    9.0
+   ],
+   "to": [
+    8.0,
+    9.0
+   ],
+   "role": "flow",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "t387",
+   "at": [
+    2.35,
+    9.35
+   ],
+   "text": "surface",
+   "role": "flow",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s388",
+   "from": [
+    4.2,
+    "yt"
+   ],
+   "to": [
+    4.2,
+    12.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "!flt"
+  },
+  {
+   "type": "polyline",
+   "id": "p389",
+   "pts": [
+    [
+     4.2,
+     12.6
+    ],
+    [
+     "4.5",
+     "yt+(12.6-yt)*0.5"
+    ],
+    [
+     "4.2",
+     "yt"
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "flt"
+  },
+  {
+   "type": "rect",
+   "id": "r390",
+   "x": 2.4,
+   "y": 12.6,
+   "w": 3.6,
+   "h": 1.2,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "s391",
+   "from": [
+    4.2,
+    13.8
+   ],
+   "to": [
+    4.2,
+    14.25
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s392",
+   "from": [
+    1.2,
+    14.25
+   ],
+   "to": [
+    6.9,
+    14.25
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "text",
+   "id": "t393",
+   "at": [
+    4.2,
+    13.2
+   ],
+   "text": "balance {{bal|1}} N",
+   "role": "wall",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r394",
+   "x": "xl",
+   "y": "yb",
+   "w": "wd",
+   "h": "h*8.33",
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "vector",
+   "id": "v395",
+   "from": [
+    "4.2",
+    "yt+L1"
+   ],
+   "to": [
+    "4.2",
+    "yt"
+   ],
+   "role": "prs",
+   "strokeWidth": 5,
+   "visible": "F1>0.5 && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t396",
+   "at": [
+    "4.75",
+    "yt+L1*0.6+0.2"
+   ],
+   "text": "F_1",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "F1>0.5 && !wr"
+  },
+  {
+   "type": "vector",
+   "id": "v397",
+   "from": [
+    "4.2",
+    "yb-L2"
+   ],
+   "to": [
+    "4.2",
+    "yb"
+   ],
+   "role": "up",
+   "strokeWidth": 5,
+   "visible": "F2>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t398",
+   "at": [
+    "4.75",
+    "yb-L2*0.6"
+   ],
+   "text": "F_2",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "visible": "F2>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v399",
+   "from": [
+    "6.85",
+    "ym"
+   ],
+   "to": [
+    "6.85",
+    "ym+min(Fb*0.04,2.4)"
+   ],
+   "role": "ans",
+   "strokeWidth": 6,
+   "visible": "Fb>0.5 && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t400",
+   "at": [
+    "7.45",
+    "ym+min(Fb*0.04,2.4)*0.5"
+   ],
+   "text": "F_b",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "visible": "Fb>0.5 && !wr"
+  },
+  {
+   "type": "vector",
+   "id": "v401",
+   "from": [
+    "2.05",
+    "ym"
+   ],
+   "to": [
+    "2.05",
+    "ym-min(W*0.03,2.2)"
+   ],
+   "role": "down",
+   "strokeWidth": 5
+  },
+  {
+   "type": "text",
+   "id": "t402",
+   "at": [
+    "1.5",
+    "ym-0.9"
+   ],
+   "text": "W",
+   "role": "down",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v403",
+   "from": [
+    "xl-clamp((9-(yt-0.15*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.15*h*8.33"
+   ],
+   "to": [
+    "xl",
+    "yt-0.15*h*8.33"
+   ],
+   "role": "wall",
+   "strokeWidth": "hp==1 ? 5 : 2.5",
+   "visible": "sf && (yt-0.15*h*8.33)<8.97"
+  },
+  {
+   "type": "vector",
+   "id": "v404",
+   "from": [
+    "xl-clamp((9-(yt-0.15*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.15*h*8.33"
+   ],
+   "to": [
+    "xl",
+    "yt-0.15*h*8.33"
+   ],
+   "role": "warm",
+   "strokeWidth": 6,
+   "visible": "sf && (yt-0.15*h*8.33)<8.97 && hp==1"
+  },
+  {
+   "type": "vector",
+   "id": "v405",
+   "from": [
+    "xr+clamp((9-(yt-0.15*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.15*h*8.33"
+   ],
+   "to": [
+    "xr",
+    "yt-0.15*h*8.33"
+   ],
+   "role": "wall",
+   "strokeWidth": "hp==1 ? 5 : 2.5",
+   "visible": "sf && (yt-0.15*h*8.33)<8.97"
+  },
+  {
+   "type": "vector",
+   "id": "v406",
+   "from": [
+    "xr+clamp((9-(yt-0.15*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.15*h*8.33"
+   ],
+   "to": [
+    "xr",
+    "yt-0.15*h*8.33"
+   ],
+   "role": "warm",
+   "strokeWidth": 6,
+   "visible": "sf && (yt-0.15*h*8.33)<8.97 && hp==1"
+  },
+  {
+   "type": "vector",
+   "id": "v407",
+   "from": [
+    "xl-clamp((9-(yt-0.38*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.38*h*8.33"
+   ],
+   "to": [
+    "xl",
+    "yt-0.38*h*8.33"
+   ],
+   "role": "wall",
+   "strokeWidth": "hp==2 ? 5 : 2.5",
+   "visible": "sf && (yt-0.38*h*8.33)<8.97"
+  },
+  {
+   "type": "vector",
+   "id": "v408",
+   "from": [
+    "xl-clamp((9-(yt-0.38*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.38*h*8.33"
+   ],
+   "to": [
+    "xl",
+    "yt-0.38*h*8.33"
+   ],
+   "role": "warm",
+   "strokeWidth": 6,
+   "visible": "sf && (yt-0.38*h*8.33)<8.97 && hp==2"
+  },
+  {
+   "type": "vector",
+   "id": "v409",
+   "from": [
+    "xr+clamp((9-(yt-0.38*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.38*h*8.33"
+   ],
+   "to": [
+    "xr",
+    "yt-0.38*h*8.33"
+   ],
+   "role": "wall",
+   "strokeWidth": "hp==2 ? 5 : 2.5",
+   "visible": "sf && (yt-0.38*h*8.33)<8.97"
+  },
+  {
+   "type": "vector",
+   "id": "v410",
+   "from": [
+    "xr+clamp((9-(yt-0.38*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.38*h*8.33"
+   ],
+   "to": [
+    "xr",
+    "yt-0.38*h*8.33"
+   ],
+   "role": "warm",
+   "strokeWidth": 6,
+   "visible": "sf && (yt-0.38*h*8.33)<8.97 && hp==2"
+  },
+  {
+   "type": "vector",
+   "id": "v411",
+   "from": [
+    "xl-clamp((9-(yt-0.62*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.62*h*8.33"
+   ],
+   "to": [
+    "xl",
+    "yt-0.62*h*8.33"
+   ],
+   "role": "wall",
+   "strokeWidth": "hp==3 ? 5 : 2.5",
+   "visible": "sf && (yt-0.62*h*8.33)<8.97"
+  },
+  {
+   "type": "vector",
+   "id": "v412",
+   "from": [
+    "xl-clamp((9-(yt-0.62*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.62*h*8.33"
+   ],
+   "to": [
+    "xl",
+    "yt-0.62*h*8.33"
+   ],
+   "role": "warm",
+   "strokeWidth": 6,
+   "visible": "sf && (yt-0.62*h*8.33)<8.97 && hp==3"
+  },
+  {
+   "type": "vector",
+   "id": "v413",
+   "from": [
+    "xr+clamp((9-(yt-0.62*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.62*h*8.33"
+   ],
+   "to": [
+    "xr",
+    "yt-0.62*h*8.33"
+   ],
+   "role": "wall",
+   "strokeWidth": "hp==3 ? 5 : 2.5",
+   "visible": "sf && (yt-0.62*h*8.33)<8.97"
+  },
+  {
+   "type": "vector",
+   "id": "v414",
+   "from": [
+    "xr+clamp((9-(yt-0.62*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.62*h*8.33"
+   ],
+   "to": [
+    "xr",
+    "yt-0.62*h*8.33"
+   ],
+   "role": "warm",
+   "strokeWidth": 6,
+   "visible": "sf && (yt-0.62*h*8.33)<8.97 && hp==3"
+  },
+  {
+   "type": "vector",
+   "id": "v415",
+   "from": [
+    "xl-clamp((9-(yt-0.85*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.85*h*8.33"
+   ],
+   "to": [
+    "xl",
+    "yt-0.85*h*8.33"
+   ],
+   "role": "wall",
+   "strokeWidth": "hp==4 ? 5 : 2.5",
+   "visible": "sf && (yt-0.85*h*8.33)<8.97"
+  },
+  {
+   "type": "vector",
+   "id": "v416",
+   "from": [
+    "xl-clamp((9-(yt-0.85*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.85*h*8.33"
+   ],
+   "to": [
+    "xl",
+    "yt-0.85*h*8.33"
+   ],
+   "role": "warm",
+   "strokeWidth": 6,
+   "visible": "sf && (yt-0.85*h*8.33)<8.97 && hp==4"
+  },
+  {
+   "type": "vector",
+   "id": "v417",
+   "from": [
+    "xr+clamp((9-(yt-0.85*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.85*h*8.33"
+   ],
+   "to": [
+    "xr",
+    "yt-0.85*h*8.33"
+   ],
+   "role": "wall",
+   "strokeWidth": "hp==4 ? 5 : 2.5",
+   "visible": "sf && (yt-0.85*h*8.33)<8.97"
+  },
+  {
+   "type": "vector",
+   "id": "v418",
+   "from": [
+    "xr+clamp((9-(yt-0.85*h*8.33))/8.33*1.5,0,1.1)",
+    "yt-0.85*h*8.33"
+   ],
+   "to": [
+    "xr",
+    "yt-0.85*h*8.33"
+   ],
+   "role": "warm",
+   "strokeWidth": 6,
+   "visible": "sf && (yt-0.85*h*8.33)<8.97 && hp==4"
+  },
+  {
+   "type": "text",
+   "id": "t419",
+   "at": [
+    4.2,
+    2.0
+   ],
+   "text": "this pair cancels",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "sf && hp>0"
+  },
+  {
+   "type": "text",
+   "id": "t420",
+   "at": [
+    10.5,
+    9.95
+   ],
+   "text": "P₁ = {{liq*9.8*max(he,0)/1000|2}} kPa",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "pr"
+  },
+  {
+   "type": "text",
+   "id": "t421",
+   "at": [
+    10.5,
+    9.15
+   ],
+   "text": "P₂ = {{liq*9.8*max(he+h,0)/1000|2}} kPa",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "pr"
+  },
+  {
+   "type": "vector",
+   "id": "v422",
+   "from": [
+    0.55,
+    9.0
+   ],
+   "to": [
+    0.55,
+    "yt"
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "he>0.03"
+  },
+  {
+   "type": "text",
+   "id": "t423",
+   "at": [
+    0.65,
+    9.75
+   ],
+   "text": "h₁",
+   "role": "flow",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t424",
+   "at": [
+    10.5,
+    7.9
+   ],
+   "text": "F₁ = {{F1|1}} N",
+   "role": "prs",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t425",
+   "at": [
+    10.5,
+    7.05
+   ],
+   "text": "F₂ = {{F2|1}} N",
+   "role": "up",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t426",
+   "at": [
+    10.5,
+    6.15
+   ],
+   "text": "F_b = F₂ − F₁",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t427",
+   "at": [
+    10.5,
+    5.35
+   ],
+   "text": "= {{Fb|1}} N",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t428",
+   "at": [
+    10.5,
+    4.5
+   ],
+   "text": "W = {{W|1}} N",
+   "role": "down",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "id": "p429",
+   "pts": [
+    [
+     9.1,
+     3.1
+    ],
+    [
+     9.1,
+     1.1
+    ],
+    [
+     11.6,
+     1.1
+    ],
+    [
+     11.6,
+     3.1
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5,
+   "visible": "bk"
+  },
+  {
+   "type": "rect",
+   "id": "r430",
+   "x": 9.15,
+   "y": 1.15,
+   "w": 2.4,
+   "h": "clamp(A*sub/0.006,0,1)*1.9",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.75,
+   "strokeWidth": 0,
+   "visible": "bk"
+  },
+  {
+   "type": "text",
+   "id": "t431",
+   "at": [
+    10.35,
+    3.6
+   ],
+   "text": "weighs {{Fb|1}} N",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "visible": "bk"
+  },
+  {
+   "type": "text",
+   "id": "t432",
+   "at": [
+    10.35,
+    0.7
+   ],
+   "text": "{{A*sub*1000|2}} L",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "bk"
+  },
+  {
+   "type": "text",
+   "id": "t433",
+   "at": [
+    4.5,
+    0.85
+   ],
+   "text": "floats: liquid is denser",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "flt"
+  },
+  {
+   "type": "text",
+   "id": "t434",
+   "at": [
+    4.5,
+    0.85
+   ],
+   "text": "fully under water",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!flt && he>=0"
+  },
+  {
+   "type": "text",
+   "id": "t435",
+   "at": [
+    4.5,
+    0.85
+   ],
+   "text": "partly above the surface",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!flt && he<0"
+  },
+  {
+   "type": "text",
+   "id": "t436",
+   "at": [
+    9.9,
+    12.9
+   ],
+   "text": "wrong: F_b = F₂",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t437",
+   "at": [
+    9.9,
+    12.1
+   ],
+   "text": "= {{F2|1}} N ✗",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t438",
+   "at": [
+    9.9,
+    11.15
+   ],
+   "text": "balance says {{Fb|1}} N",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "button",
+   "id": "b439",
+   "at": [
+    10.4,
+    12.9
+   ],
+   "w": 3.4,
+   "h": 0.85,
+   "text": "Next side pair",
+   "role": "wall",
+   "press": [
+    {
+     "set": "sf",
+     "to": "1"
+    },
+    {
+     "set": "hp",
+     "to": "mod(hp+1,5)"
+    }
+   ],
+   "visible": "sf && !wr"
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "4.2",
+    "ym"
+   ],
+   "drag": {
+    "h1": "clamp((9-py)/8.33-h/2,-0.1,0.5)"
+   },
+   "role": "warm",
+   "label": "Drag the cylinder up or down"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two faces, two forces",
+   "text": "Liquid pressure grows with depth. It pushes **down** on the top face with \\( F_1 \\) and **up** on the bottom face with \\( F_2 \\). The bottom is deeper, so \\( F_2 \\) is bigger.",
+   "actions": [
+    {
+     "set": {
+      "h1": 0.1,
+      "h": 0.2,
+      "A": 0.01,
+      "liq": 1000,
+      "sf": 0,
+      "hp": 0,
+      "pr": 1,
+      "bk": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict: push it deeper",
+   "text": "The cylinder is already fully under water. You push it **0.3 m deeper**. What will the upthrust do?",
+   "actions": [
+    {
+     "set": {
+      "h1": 0.1,
+      "h": 0.2,
+      "A": 0.01,
+      "liq": 1000,
+      "pr": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Watch it happen",
+   "text": "\\( F_1 \\) and \\( F_2 \\) both grow by the **same** amount, so their difference \\( F_b = F_2 - F_1 = \\rho g A h \\) does not change. The balance reading is steady.",
+   "actions": [
+    {
+     "set": {
+      "h1": 0.1,
+      "h": 0.2,
+      "A": 0.01,
+      "liq": 1000,
+      "pr": 1,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "h1": 0.4
+     },
+     "at": 150,
+     "dur": 5000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Sides cancel",
+   "text": "Forces on the sides come in equal and opposite pairs at each depth. Turn the model with the cube button to see the pairs all round.",
+   "actions": [
+    {
+     "set": {
+      "h1": 0.2,
+      "sf": 1,
+      "hp": 3,
+      "pr": 0,
+      "wr": 0,
+      "liq": 1000
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Going in",
+   "text": "With only half of the cylinder in the water, only half the volume is displaced. The upthrust **grows while the body is going in**.",
+   "actions": [
+    {
+     "set": {
+      "h1": 0.1,
+      "sf": 0,
+      "hp": 0,
+      "wr": 0,
+      "liq": 1000
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "h1": -0.1
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Make 29.4 N",
+   "text": "In water with \\( A = 0.010 \\) m², change the cylinder so that the upthrust is 29.4 N.",
+   "actions": [
+    {
+     "set": {
+      "h1": 0.1,
+      "h": 0.2,
+      "A": 0.01,
+      "liq": 1000,
+      "sf": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s6",
+   "title": "Change the liquid",
+   "text": "Mercury is 13.6 times denser than water. It can give more upthrust than the weight, so the aluminium **floats** and the string goes slack.",
+   "actions": [
+    {
+     "set": {
+      "h1": 0.1,
+      "h": 0.2,
+      "A": 0.01,
+      "liq": 13600,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Wrong idea",
+   "text": "“Only the bottom pushes” forgets \\( F_1 \\). Then the upthrust would be \\( F_2 \\), which disagrees with what the spring balance shows.",
+   "actions": [
+    {
+     "set": {
+      "h1": 0.2,
+      "h": 0.2,
+      "A": 0.01,
+      "liq": 1000,
+      "pr": 1,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "F₁ on top",
+   "value": "{{F1|1}} N",
+   "role": "prs"
+  },
+  {
+   "label": "F₂ on bottom",
+   "value": "{{F2|1}} N",
+   "role": "up"
+  },
+  {
+   "label": "Upthrust F_b",
+   "value": "{{Fb|1}} N",
+   "role": "ans"
+  },
+  {
+   "label": "Weight W",
+   "value": "{{W|1}} N",
+   "role": "down"
+  },
+  {
+   "label": "Balance reading",
+   "value": "{{bal|1}} N",
+   "role": "wall"
+  },
+  {
+   "label": "Weight of displaced liquid",
+   "value": "{{liq*A*sub*9.8|1}} N",
+   "role": "flow"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Upthrust from the two faces",
+   "tex": "F_b=F_2-F_1=\\rho gA(h_1+h)-\\rho gAh_1=\\rho gAh",
+   "text": "Fully immersed: it does not depend on the depth h₁."
+  },
+  {
+   "title": "Archimedes’ principle",
+   "tex": "F_b=\\rho_{liquid}\\,V_{displaced}\\,g",
+   "text": "Equal to the weight of the displaced liquid."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Already fully under water, the cylinder is pushed 0.3 m deeper. The upthrust will:",
+   "options": [
+    {
+     "id": "a",
+     "label": "increase"
+    },
+    {
+     "id": "b",
+     "label": "decrease"
+    },
+    {
+     "id": "c",
+     "label": "stay the same"
+    }
+   ],
+   "answer": "c",
+   "hint": "What happens to the difference of the two pressures?",
+   "explain": "Both forces grow equally. F_b = ρgAh has no depth in it."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "In water with A = 0.010 m², what cylinder height h (m) gives an upthrust of 29.4 N when fully immersed?",
+   "answer": 0.3,
+   "hint": "F_b = ρ g A h.",
+   "explain": "h = 29.4 / (1000 × 9.8 × 0.010) = 0.30 m.",
+   "tolerance": 0.004,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "Upthrust = F₂ − F₁.",
+  "It grows while the body goes in, then stays constant.",
+  "It equals the weight of the displaced liquid.",
+  "Side forces cancel."
+ ],
+ "notes": [
+  "Side arrows and the beaker are drawn larger than life."
+ ],
+ "scene3d": {
+  "type": "fl-immersion",
+  "label": "3-D immersion tank"
+ }
+}

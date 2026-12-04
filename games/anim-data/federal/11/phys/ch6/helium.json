@@ -1,0 +1,1166 @@
+{
+ "id": "g11-phys-c6-helium",
+ "title": "Cool the helium: superfluidity",
+ "summary": "At 1 atmosphere helium is a gas above 4.2 K, a normal liquid down to 2.17 K and a superfluid with zero viscosity below that.",
+ "alt": "Helium at {{Tk|2}} K shown on a phase diagram and in a beaker.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "Tk",
+   "label": "Temperature (K)",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 0.05,
+   "default": 4.5,
+   "unit": "K",
+   "role": "warm"
+  },
+  {
+   "id": "mode",
+   "label": "View",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "Beaker"
+    },
+    {
+     "value": 2,
+     "label": "Rotating bucket"
+    }
+   ]
+  },
+  {
+   "id": "rot",
+   "label": "Bucket rotation (low → high)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 0,
+   "role": "flow"
+  },
+  {
+   "id": "su",
+   "label": "stir time",
+   "type": "number",
+   "min": -1,
+   "max": 600,
+   "step": 0.01,
+   "default": -1,
+   "hidden": true
+  },
+  {
+   "id": "u",
+   "label": "Lab time",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "gas": "Tk>4.2",
+  "sf": "Tk<2.17",
+  "nl": "Tk>=2.17 && Tk<=4.2",
+  "dts": "su<0 ? 0 : max(0,u-su)",
+  "ang": "sf ? 140*dts : 1120*(1-exp(-dts/8))",
+  "spin": "su>=0 && !gas && (sf || dts<30)",
+  "lvl": "sf ? 1-0.3*mod(u,40)/40 : 1",
+  "ly": "8.0+3.0*lvl",
+  "px_": "0.9+(Tk-1)*1.2",
+  "nv": "(sf && rot>20) ? min(19,floor((rot-20)/4)+1) : 0",
+  "bph": "u*rot*0.9"
+ },
+ "shapes": [
+  {
+   "type": "vector",
+   "id": "v232",
+   "from": [
+    0.9,
+    7.4
+   ],
+   "to": [
+    6.35,
+    7.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "vector",
+   "id": "v233",
+   "from": [
+    0.9,
+    7.4
+   ],
+   "to": [
+    0.9,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s234",
+   "from": [
+    0.9,
+    7.3
+   ],
+   "to": [
+    0.9,
+    7.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t235",
+   "at": [
+    0.9,
+    6.95
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s236",
+   "from": [
+    2.1,
+    7.3
+   ],
+   "to": [
+    2.1,
+    7.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t237",
+   "at": [
+    2.1,
+    6.95
+   ],
+   "text": "2",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s238",
+   "from": [
+    3.3,
+    7.3
+   ],
+   "to": [
+    3.3,
+    7.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t239",
+   "at": [
+    3.3,
+    6.95
+   ],
+   "text": "3",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s240",
+   "from": [
+    4.5,
+    7.3
+   ],
+   "to": [
+    4.5,
+    7.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t241",
+   "at": [
+    4.5,
+    6.95
+   ],
+   "text": "4",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s242",
+   "from": [
+    5.7,
+    7.3
+   ],
+   "to": [
+    5.7,
+    7.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t243",
+   "at": [
+    5.7,
+    6.95
+   ],
+   "text": "5",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t244",
+   "at": [
+    3.4,
+    6.4
+   ],
+   "text": "T (K)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t245",
+   "at": [
+    1.75,
+    14.3
+   ],
+   "text": "pressure",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p246",
+   "pts": [
+    [
+     0.9,
+     7.45
+    ],
+    [
+     2.3,
+     7.7
+    ],
+    [
+     3.9,
+     9.3
+    ],
+    [
+     4.74,
+     11.4
+    ],
+    [
+     5.9,
+     12.5
+    ]
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p247",
+   "pts": [
+    [
+     2.3,
+     7.7
+    ],
+    [
+     1.86,
+     12.95
+    ]
+   ],
+   "role": "prs",
+   "strokeWidth": 3,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p248",
+   "pts": [
+    [
+     0.9,
+     12.75
+    ],
+    [
+     1.86,
+     12.95
+    ],
+    [
+     3.5,
+     13.5
+    ],
+    [
+     5.9,
+     14.0
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t249",
+   "at": [
+    1.38,
+    10.45
+   ],
+   "text": "He-II",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t250",
+   "at": [
+    3.1,
+    11.95
+   ],
+   "text": "He-I",
+   "role": "liq",
+   "size": "m",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t251",
+   "at": [
+    5.2,
+    9.1
+   ],
+   "text": "gas",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t252",
+   "at": [
+    3.3,
+    13.85
+   ],
+   "text": "solid",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s253",
+   "from": [
+    0.9,
+    11.4
+   ],
+   "to": [
+    6.2,
+    11.4
+   ],
+   "role": "warm",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t254",
+   "at": [
+    5.65,
+    11.75
+   ],
+   "text": "1 atm",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "circle",
+   "id": "c255",
+   "c": [
+    "px_",
+    "11.4"
+   ],
+   "r": 0.22,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p256",
+   "pts": [
+    [
+     7.4,
+     12.2
+    ],
+    [
+     7.4,
+     7.7
+    ],
+    [
+     11.8,
+     7.7
+    ],
+    [
+     11.8,
+     12.2
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "rect",
+   "id": "r257",
+   "x": 7.5,
+   "y": 7.8,
+   "w": 4.2,
+   "h": "ly-7.8",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.4,
+   "strokeWidth": 0,
+   "visible": "mode<1.5 && !gas"
+  },
+  {
+   "type": "segment",
+   "id": "s258",
+   "from": [
+    7.5,
+    "ly"
+   ],
+   "to": [
+    11.7,
+    "ly"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.5,
+   "visible": "mode<1.5 && !gas"
+  },
+  {
+   "type": "repeat",
+   "id": "rp260",
+   "count": "26",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c259",
+    "c": [
+     "7.75+mod(i*1.73+u*(0.25+0.07*mod(i,5)),3.75)",
+     "8.0+mod(i*0.89+u*(0.2+0.05*mod(i,7)),4.4)"
+    ],
+    "r": 0.07,
+    "role": "flow",
+    "fill": "flow",
+    "fillOpacity": 0.8,
+    "strokeWidth": 0,
+    "visible": "mode<1.5 && gas"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp262",
+   "count": "8",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c261",
+    "c": [
+     "7.85+mod(i*1.19,3.55)",
+     "7.9+mod(i*0.61+u*0.9,max(0.3,ly-8.1))"
+    ],
+    "r": 0.1,
+    "role": "wall",
+    "fill": false,
+    "fillOpacity": 0,
+    "strokeWidth": 1.5,
+    "visible": "mode<1.5 && nl"
+   }
+  },
+  {
+   "type": "polyline",
+   "id": "p263",
+   "pts": [
+    [
+     "7.55",
+     "ly"
+    ],
+    [
+     "7.55",
+     "12.35"
+    ],
+    [
+     "7.25",
+     "12.35"
+    ],
+    [
+     "7.25",
+     "9.0"
+    ]
+   ],
+   "role": "liq",
+   "strokeWidth": 3,
+   "visible": "mode<1.5 && sf"
+  },
+  {
+   "type": "polyline",
+   "id": "p264",
+   "pts": [
+    [
+     "11.65",
+     "ly"
+    ],
+    [
+     "11.65",
+     "12.35"
+    ],
+    [
+     "11.95",
+     "12.35"
+    ],
+    [
+     "11.95",
+     "9.0"
+    ]
+   ],
+   "role": "liq",
+   "strokeWidth": 3,
+   "visible": "mode<1.5 && sf"
+  },
+  {
+   "type": "repeat",
+   "id": "rp266",
+   "count": "3",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c265",
+    "c": [
+     "7.25",
+     "9.0-mod(u*1.6+i*0.7,1.7)"
+    ],
+    "r": 0.11,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 0,
+    "visible": "mode<1.5 && sf"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp268",
+   "count": "3",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c267",
+    "c": [
+     "11.95",
+     "9.0-mod(u*1.6+i*0.7+0.35,1.7)"
+    ],
+    "r": 0.11,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 0,
+    "visible": "mode<1.5 && sf"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp270",
+   "count": "3",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c269",
+    "c": [
+     "9.6+1.55*cos(ang+i*120)",
+     "ly-0.45+0.27*sin(ang+i*120)"
+    ],
+    "r": 0.15,
+    "role": "warm",
+    "fill": "warm",
+    "fillOpacity": 1,
+    "strokeWidth": 1,
+    "visible": "mode<1.5 && spin"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t271",
+   "at": [
+    9.6,
+    12.85
+   ],
+   "text": "T = {{Tk|2}} K",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "circle",
+   "id": "c272",
+   "c": [
+    6.45,
+    9.6
+   ],
+   "r": 3.9,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 4,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "circle",
+   "id": "c273",
+   "c": [
+    6.45,
+    9.6
+   ],
+   "r": 3.75,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.25,
+   "strokeWidth": 0,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s274",
+   "from": [
+    "6.45+3.55*cos(bph)",
+    "9.6+3.55*sin(bph)"
+   ],
+   "to": [
+    "6.45+4.25*cos(bph)",
+    "9.6+4.25*sin(bph)"
+   ],
+   "role": "warm",
+   "strokeWidth": 5,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp276",
+   "count": "19",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c275",
+    "c": [
+     "6.45+(i<0.5 ? 0 : (i<6.5 ? 1.35 : 2.7))*cos((i<6.5 ? 60*i : 30*i)+bph*0.25)",
+     "9.6+(i<0.5 ? 0 : (i<6.5 ? 1.35 : 2.7))*sin((i<6.5 ? 60*i : 30*i)+bph*0.25)"
+    ],
+    "r": 0.28,
+    "role": "prs",
+    "fill": false,
+    "fillOpacity": 0,
+    "strokeWidth": 3,
+    "visible": "mode>1.5 && i<nv"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp278",
+   "count": "16",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c277",
+    "c": [
+     "6.45+(0.8+mod(i,4)*0.8)*cos(i*67+bph)",
+     "9.6+(0.8+mod(i,4)*0.8)*sin(i*67+bph)"
+    ],
+    "r": 0.12,
+    "role": "flow",
+    "fill": "flow",
+    "fillOpacity": 1,
+    "strokeWidth": 0,
+    "visible": "mode>1.5 && nl"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t279",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "top view of the bucket",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "text",
+   "id": "t280",
+   "at": [
+    6.45,
+    5.05
+   ],
+   "text": "vortices: {{nv|int}}",
+   "role": "prs",
+   "size": "m",
+   "bold": true,
+   "visible": "mode>1.5 && sf"
+  },
+  {
+   "type": "text",
+   "id": "t281",
+   "at": [
+    6.45,
+    5.05
+   ],
+   "text": "normal liquid turns with the bucket",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "visible": "mode>1.5 && nl"
+  },
+  {
+   "type": "text",
+   "id": "t282",
+   "at": [
+    6.45,
+    5.05
+   ],
+   "text": "gas: no liquid in the bucket",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode>1.5 && gas"
+  },
+  {
+   "type": "text",
+   "id": "t283",
+   "at": [
+    6.45,
+    4.1
+   ],
+   "text": "gas",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "visible": "gas"
+  },
+  {
+   "type": "text",
+   "id": "t284",
+   "at": [
+    6.45,
+    4.1
+   ],
+   "text": "normal liquid He-I",
+   "role": "liq",
+   "size": "l",
+   "bold": true,
+   "visible": "nl"
+  },
+  {
+   "type": "text",
+   "id": "t285",
+   "at": [
+    6.45,
+    4.1
+   ],
+   "text": "superfluid He-II",
+   "role": "prs",
+   "size": "l",
+   "bold": true,
+   "visible": "sf"
+  },
+  {
+   "type": "text",
+   "id": "t286",
+   "at": [
+    6.45,
+    3.05
+   ],
+   "text": "viscosity: not zero",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!sf"
+  },
+  {
+   "type": "text",
+   "id": "t287",
+   "at": [
+    6.45,
+    3.05
+   ],
+   "text": "viscosity: zero",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "sf"
+  },
+  {
+   "type": "text",
+   "id": "t288",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "film creeps over the rim (greatly exaggerated)",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "sf && mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t289",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "boils gently",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "nl && mode<1.5"
+  },
+  {
+   "type": "button",
+   "id": "b290",
+   "at": [
+    2.1,
+    0.95
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Colder",
+   "role": "m1",
+   "press": [
+    {
+     "add": "Tk",
+     "by": "-0.25"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b291",
+   "at": [
+    6.45,
+    0.95
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Stir",
+   "role": "warm",
+   "press": [
+    {
+     "set": "su",
+     "to": "u"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b292",
+   "at": [
+    10.8,
+    0.95
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Warmer",
+   "role": "no",
+   "press": [
+    {
+     "add": "Tk",
+     "by": "0.25"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Above 4.2 K",
+   "text": "At 4.5 K and 1 atmosphere helium is a **gas**.",
+   "actions": [
+    {
+     "set": {
+      "Tk": 4.5,
+      "mode": 1,
+      "rot": 0,
+      "su": -1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Liquid He-I",
+   "text": "Cooled to 3.0 K it is an ordinary liquid. It boils gently and any swirl you make soon slows down.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "rot": 0,
+      "su": -1,
+      "Tk": 4.5
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "Tk": 3.0
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict: stir below 2.17 K",
+   "text": "The helium is now at 2.00 K. You stir it. After a minute, will the swirl stop or keep spinning?",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "rot": 0,
+      "Tk": 2.0,
+      "su": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Warmest superfluid",
+   "text": "Move the temperature to the warmest value at which the helium is still a superfluid.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "rot": 0,
+      "su": -1,
+      "Tk": 3.5
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Spinning the bucket",
+   "text": "A superfluid ignores slow rotation. Faster, tiny **vortices** appear one by one in a regular pattern. (Count is illustrative.)",
+   "actions": [
+    {
+     "set": {
+      "mode": 2,
+      "Tk": 1.8,
+      "rot": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "rot": 90
+     },
+     "at": 150,
+     "dur": 6000
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Temperature",
+   "value": "{{Tk|2}} K",
+   "role": "warm"
+  },
+  {
+   "label": "Phase",
+   "value": "{{if gas | gas | }}{{if nl | normal liquid He-I | }}{{if sf | superfluid He-II | }}",
+   "role": "prs"
+  },
+  {
+   "label": "Viscosity",
+   "value": "{{if sf | zero | not zero}}",
+   "role": "flow"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Boundaries at 1 atm",
+   "tex": "T>4.2\\,\\text{K: gas},\\qquad 2.17\\,\\text{K}<T<4.2\\,\\text{K: He-I},\\qquad T<2.17\\,\\text{K: He-II}",
+   "text": "The transition at 2.17 K is called the lambda point."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "You stir the helium below 2.17 K. After a minute the swirl will:",
+   "options": [
+    {
+     "id": "a",
+     "label": "stop"
+    },
+    {
+     "id": "b",
+     "label": "keep spinning"
+    },
+    {
+     "id": "c",
+     "label": "turn the other way"
+    }
+   ],
+   "answer": "b",
+   "hint": "Think about viscosity.",
+   "explain": "A superfluid has zero viscosity, so nothing inside it brakes the swirl."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Set the warmest temperature (K) on the slider at which helium is still superfluid.",
+   "answer": 2.15,
+   "hint": "The change happens at 2.17 K.",
+   "explain": "Just below 2.17 K: 2.15 K on the slider.",
+   "tolerance": 0.019,
+   "unit": "K"
+  }
+ ],
+ "takeaways": [
+  "He-I is a normal liquid, He-II is a superfluid.",
+  "A superfluid flows without viscosity and climbs over walls as a film.",
+  "Rotation appears in it as small vortices."
+ ],
+ "notes": [
+  "Film thickness, drips and time scale are greatly exaggerated. The phase diagram is a sketch."
+ ]
+}

@@ -1,0 +1,1116 @@
+{
+ "id": "g11-phys-c6-submarine",
+ "title": "Submarine pilot: rise, hover or sink",
+ "summary": "A submerged submarine keeps the same volume, so the upthrust never changes; it controls its weight with ballast water.",
+ "alt": "Cut-away submarine at depth {{sdep|0}} m with {{b|0}} t of ballast water. Upthrust {{Fbm|3}} MN, weight {{Wm|3}} MN.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "b",
+   "label": "Ballast water (t)",
+   "type": "number",
+   "min": 0,
+   "max": 200,
+   "step": 5,
+   "default": 0,
+   "unit": "t",
+   "role": "liq"
+  },
+  {
+   "id": "d0",
+   "label": "Start depth",
+   "type": "number",
+   "min": 0,
+   "max": 40,
+   "step": 40,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "rs",
+   "label": "restart",
+   "type": "number",
+   "min": 0,
+   "max": 1000,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "bl",
+   "label": "blow time",
+   "type": "number",
+   "min": -100,
+   "max": 600,
+   "step": 0.01,
+   "default": -100,
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “water pushes harder deeper”",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "u",
+   "label": "Sea time",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "surf": "sdep<=0.0005 && b<=125",
+  "Wm": "(900+b)*1000*9.8/1e6",
+  "Fbm": "surf ? Wm : 1025*1000*9.8/1e6",
+  "netk": "(Fbm-Wm)*1000",
+  "pct": "surf ? (900+b)/10.25 : 100",
+  "cy": "surf ? 12.4+(0.5-pct/100)*1.6 : 11.6-sdep*0.086",
+  "sx": "4.7"
+ },
+ "shapes": [
+  {
+   "type": "ode",
+   "id": "ode38",
+   "live": {
+    "clock": "u"
+   },
+   "keys": [
+    "d0",
+    "rs"
+   ],
+   "h": 0.02,
+   "state": [
+    [
+     "vs",
+     "0"
+    ],
+    [
+     "dp",
+     "d0"
+    ]
+   ],
+   "aux": [
+    [
+     "mkg",
+     "(900+b)*1000"
+    ],
+    [
+     "Fg",
+     "mkg*9.8"
+    ],
+    [
+     "Fdr",
+     "40000*vs*abs(vs)"
+    ],
+    [
+     "Fnet",
+     "(dp<=0.0005 && b<=125) ? 0 : 1025*1000*9.8-Fg-Fdr"
+    ]
+   ],
+   "rate": [
+    [
+     "vs",
+     "Fnet/mkg"
+    ],
+    [
+     "dp",
+     "-vs"
+    ]
+   ],
+   "limit": [
+    [
+     "dp",
+     "0",
+     "100",
+     "vs"
+    ]
+   ],
+   "out": {
+    "sdep": "dp",
+    "sv": "vs",
+    "sa": "Fnet/mkg",
+    "sFd": "40000*vs*abs(vs)"
+   }
+  },
+  {
+   "type": "rect",
+   "id": "r39",
+   "x": 0.3,
+   "y": 1.9,
+   "w": 10.0,
+   "h": 10.5,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.14,
+   "strokeWidth": 0
+  },
+  {
+   "type": "rect",
+   "id": "r40",
+   "x": 0.3,
+   "y": 1.9,
+   "w": 10.0,
+   "h": 3.4,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.12,
+   "strokeWidth": 0
+  },
+  {
+   "type": "segment",
+   "id": "s41",
+   "from": [
+    0.3,
+    12.4
+   ],
+   "to": [
+    10.3,
+    12.4
+   ],
+   "role": "flow",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "t42",
+   "at": [
+    9.0,
+    12.75
+   ],
+   "text": "sea surface",
+   "role": "flow",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s43",
+   "from": [
+    0.3,
+    1.9
+   ],
+   "to": [
+    10.3,
+    1.9
+   ],
+   "role": "wall",
+   "strokeWidth": 5
+  },
+  {
+   "type": "text",
+   "id": "t44",
+   "at": [
+    1.7,
+    2.3
+   ],
+   "text": "sea bed",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s45",
+   "from": [
+    10.9,
+    11.6
+   ],
+   "to": [
+    10.9,
+    3.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s46",
+   "from": [
+    10.75,
+    11.6
+   ],
+   "to": [
+    11.05,
+    11.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t47",
+   "at": [
+    11.75,
+    11.6
+   ],
+   "text": "0 m",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s48",
+   "from": [
+    10.75,
+    9.879999999999999
+   ],
+   "to": [
+    11.05,
+    9.879999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t49",
+   "at": [
+    11.75,
+    9.879999999999999
+   ],
+   "text": "20 m",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s50",
+   "from": [
+    10.75,
+    8.16
+   ],
+   "to": [
+    11.05,
+    8.16
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t51",
+   "at": [
+    11.75,
+    8.16
+   ],
+   "text": "40 m",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s52",
+   "from": [
+    10.75,
+    6.44
+   ],
+   "to": [
+    11.05,
+    6.44
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t53",
+   "at": [
+    11.75,
+    6.44
+   ],
+   "text": "60 m",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s54",
+   "from": [
+    10.75,
+    4.720000000000001
+   ],
+   "to": [
+    11.05,
+    4.720000000000001
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t55",
+   "at": [
+    11.75,
+    4.720000000000001
+   ],
+   "text": "80 m",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s56",
+   "from": [
+    10.75,
+    3.0
+   ],
+   "to": [
+    11.05,
+    3.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t57",
+   "at": [
+    11.75,
+    3.0
+   ],
+   "text": "100 m",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "vector",
+   "id": "v58",
+   "from": [
+    11.1,
+    "11.6-sdep*0.086"
+   ],
+   "to": [
+    10.55,
+    "11.6-sdep*0.086"
+   ],
+   "role": "warm",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "group",
+   "id": "gr68",
+   "children": [
+    {
+     "type": "polygon",
+     "id": "pg59",
+     "pts": [
+      [
+       "-3.1",
+       "0"
+      ],
+      [
+       "-2.75",
+       "0.5"
+      ],
+      [
+       "-2.0",
+       "0.78"
+      ],
+      [
+       "1.6",
+       "0.8"
+      ],
+      [
+       "2.5",
+       "0.6"
+      ],
+      [
+       "3.0",
+       "0.25"
+      ],
+      [
+       "3.15",
+       "0"
+      ],
+      [
+       "3.0",
+       "-0.25"
+      ],
+      [
+       "2.5",
+       "-0.6"
+      ],
+      [
+       "1.6",
+       "-0.8"
+      ],
+      [
+       "-2.0",
+       "-0.78"
+      ],
+      [
+       "-2.75",
+       "-0.5"
+      ]
+     ],
+     "role": "solid",
+     "fill": "solid",
+     "fillOpacity": 0.45,
+     "strokeWidth": 2.5
+    },
+    {
+     "type": "rect",
+     "id": "r60",
+     "x": -0.55,
+     "y": 0.78,
+     "w": 1.3,
+     "h": 0.45,
+     "role": "solid",
+     "fill": "solid",
+     "fillOpacity": 0.45,
+     "strokeWidth": 2
+    },
+    {
+     "type": "segment",
+     "id": "s61",
+     "from": [
+      0.2,
+      1.23
+     ],
+     "to": [
+      0.2,
+      1.6
+     ],
+     "role": "wall",
+     "strokeWidth": 2.5
+    },
+    {
+     "type": "rect",
+     "id": "r62",
+     "x": -0.55,
+     "y": -0.42,
+     "w": 1.15,
+     "h": 0.84,
+     "role": "warm",
+     "fill": "warm",
+     "fillOpacity": 0.25,
+     "strokeWidth": 1.5
+    },
+    {
+     "type": "text",
+     "id": "t63",
+     "at": [
+      0.02,
+      0
+     ],
+     "text": "air",
+     "role": "wall",
+     "size": "s",
+     "bold": false
+    },
+    {
+     "type": "rect",
+     "id": "r64",
+     "x": -2.1,
+     "y": -0.55,
+     "w": 1.25,
+     "h": "1.1*b/200",
+     "role": "liq",
+     "fill": "liq",
+     "fillOpacity": 0.85,
+     "strokeWidth": 0
+    },
+    {
+     "type": "rect",
+     "id": "r65",
+     "x": -2.1,
+     "y": -0.55,
+     "w": 1.25,
+     "h": 1.1,
+     "role": "wall",
+     "fill": false,
+     "fillOpacity": 0,
+     "strokeWidth": 1.5
+    },
+    {
+     "type": "rect",
+     "id": "r66",
+     "x": 0.8,
+     "y": -0.55,
+     "w": 1.25,
+     "h": "1.1*b/200",
+     "role": "liq",
+     "fill": "liq",
+     "fillOpacity": 0.85,
+     "strokeWidth": 0
+    },
+    {
+     "type": "rect",
+     "id": "r67",
+     "x": 0.8,
+     "y": -0.55,
+     "w": 1.25,
+     "h": 1.1,
+     "role": "wall",
+     "fill": false,
+     "fillOpacity": 0,
+     "strokeWidth": 1.5
+    }
+   ],
+   "translate": [
+    "sx",
+    "cy"
+   ]
+  },
+  {
+   "type": "repeat",
+   "id": "rp70",
+   "count": "7",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c69",
+    "c": [
+     "2.55+0.14*mod(i,3)",
+     "cy+0.7+mod((u-bl)*1.7+i*0.37,1.9)"
+    ],
+    "r": 0.09,
+    "role": "wall",
+    "fill": false,
+    "fillOpacity": 0,
+    "strokeWidth": 1.5,
+    "visible": "u-bl<3 && u>=bl"
+   }
+  },
+  {
+   "type": "vector",
+   "id": "v71",
+   "from": [
+    "4.2",
+    "cy+0.82"
+   ],
+   "to": [
+    "4.2",
+    "cy+0.82+Fbm/10.045*1.2"
+   ],
+   "role": "up",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "text",
+   "id": "t72",
+   "at": [
+    "5.2",
+    "cy+1.35"
+   ],
+   "text": "F_b",
+   "role": "up",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v73",
+   "from": [
+    "4.2",
+    "cy-0.82"
+   ],
+   "to": [
+    "4.2",
+    "cy-0.82-Wm/10.045*1.2"
+   ],
+   "role": "down",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "text",
+   "id": "t74",
+   "at": [
+    "5.1",
+    "cy-1.5"
+   ],
+   "text": "W",
+   "role": "down",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v75",
+   "from": [
+    8.55,
+    "cy"
+   ],
+   "to": [
+    8.55,
+    "cy+clamp(netk/245,-1.3,1.3)*1.4"
+   ],
+   "role": "warm",
+   "strokeWidth": 5,
+   "visible": "abs(netk)>3"
+  },
+  {
+   "type": "text",
+   "id": "t76",
+   "at": [
+    "8.75",
+    "cy+(netk>=0 ? -0.5 : 0.5)"
+   ],
+   "text": "net {{netk|0}} kN",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "!surf"
+  },
+  {
+   "type": "text",
+   "id": "t77",
+   "at": [
+    6.4,
+    2.3
+   ],
+   "text": "depth {{sdep|0}} m   speed {{abs(sv)|2}} m/s {{if sv>0.005 | up | }}{{if sv<-0.005 | down | }}",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "button",
+   "id": "b78",
+   "at": [
+    1.45,
+    14.25
+   ],
+   "w": 2.5,
+   "h": 0.85,
+   "text": "Flood +25",
+   "role": "liq",
+   "press": [
+    {
+     "add": "b",
+     "by": "25"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b79",
+   "at": [
+    4.35,
+    14.25
+   ],
+   "w": 2.5,
+   "h": 0.85,
+   "text": "Blow −25",
+   "role": "warm",
+   "press": [
+    {
+     "add": "b",
+     "by": "-25"
+    },
+    {
+     "set": "bl",
+     "to": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b80",
+   "at": [
+    1.9,
+    0.95
+   ],
+   "w": 3.1,
+   "h": 0.85,
+   "text": "Dive to 40 m",
+   "role": "m1",
+   "press": [
+    {
+     "set": "d0",
+     "to": "40"
+    },
+    {
+     "add": "rs",
+     "by": "1"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b81",
+   "at": [
+    6.45,
+    0.95
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Surface",
+   "role": "m1",
+   "press": [
+    {
+     "set": "d0",
+     "to": "0"
+    },
+    {
+     "add": "rs",
+     "by": "1"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b82",
+   "at": [
+    10.6,
+    0.95
+   ],
+   "w": 2.8,
+   "h": 0.85,
+   "text": "Pause / Go",
+   "role": "wall",
+   "press": [
+    {
+     "toggle": "u"
+    }
+   ]
+  },
+  {
+   "type": "rect",
+   "id": "r83",
+   "x": 0.7,
+   "y": 3.2,
+   "w": 8.4,
+   "h": 2.4,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.1,
+   "strokeWidth": 1.5,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t84",
+   "at": [
+    4.9,
+    5.05
+   ],
+   "text": "F_b at 10 m, 40 m and 80 m:",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t85",
+   "at": [
+    4.9,
+    4.35
+   ],
+   "text": "10.045 MN   10.045 MN   10.045 MN",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t86",
+   "at": [
+    4.9,
+    3.65
+   ],
+   "text": "it does not change with depth",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Floating at the surface",
+   "text": "With empty tanks the submarine weighs less than the water it could displace, so it floats with **87.8%** of its volume under water.",
+   "actions": [
+    {
+     "set": {
+      "b": 0,
+      "d0": 0,
+      "rs": 11,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict: 100 t of ballast",
+   "text": "The submarine is fully under water at 40 m with 100 t of ballast. Will it rise, hover or sink? Choose, then watch.",
+   "actions": [
+    {
+     "set": {
+      "b": 100,
+      "d0": 40,
+      "rs": 12,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Predict again: 150 t",
+   "text": "Now 150 t of ballast at 40 m. What will happen?",
+   "actions": [
+    {
+     "set": {
+      "b": 150,
+      "d0": 40,
+      "rs": 13,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "Hover at 40 m",
+   "text": "Find the ballast that makes weight equal to upthrust, so the submarine hovers.",
+   "actions": [
+    {
+     "set": {
+      "b": 0,
+      "d0": 40,
+      "rs": 14,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea: depth",
+   "text": "“It sinks because the water pushes harder at depth” is wrong. Pressure rises with depth on **both** the top and the bottom, so the difference, the upthrust, stays the same.",
+   "actions": [
+    {
+     "set": {
+      "b": 125,
+      "d0": 40,
+      "rs": 15,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Weight W",
+   "value": "{{Wm|3}} MN",
+   "role": "down"
+  },
+  {
+   "label": "Upthrust F_b",
+   "value": "{{Fbm|3}} MN",
+   "role": "up"
+  },
+  {
+   "label": "F_b − W",
+   "value": "{{netk|0}} kN",
+   "role": "warm"
+  },
+  {
+   "label": "Drag",
+   "value": "{{abs(sFd)/1000|0}} kN",
+   "role": "wall"
+  },
+  {
+   "label": "Acceleration",
+   "value": "{{abs(sa)|3}} m/s²",
+   "role": "wall"
+  },
+  {
+   "label": "Speed",
+   "value": "{{abs(sv)|2}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "Depth",
+   "value": "{{sdep|0}} m",
+   "role": "warm"
+  },
+  {
+   "label": "Volume under water",
+   "value": "{{pct|1}} %",
+   "role": "liq"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Upthrust when fully under",
+   "tex": "F_b=\\rho_{sea}Vg=1025\\times1000\\times9.8=10.045\\ \\text{MN}",
+   "text": "Outer volume 1000 m³ does not change."
+  },
+  {
+   "title": "Weight is adjusted",
+   "tex": "W=(900+b)\\times1000\\times9.8\\ \\text{N}",
+   "text": "b = ballast water in tonnes. Drag 40000 v|v| N is an illustrative model."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Fully under water with 100 t of ballast, the submarine will:",
+   "options": [
+    {
+     "id": "a",
+     "label": "rise"
+    },
+    {
+     "id": "b",
+     "label": "hover"
+    },
+    {
+     "id": "c",
+     "label": "sink"
+    }
+   ],
+   "answer": "a",
+   "hint": "Compare the mass 1000 t with 1025 t of displaced sea water.",
+   "explain": "W is less than F_b by 245 kN, so it starts upward with 0.245 m/s²."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "With 150 t of ballast it will:",
+   "options": [
+    {
+     "id": "a",
+     "label": "rise"
+    },
+    {
+     "id": "b",
+     "label": "hover"
+    },
+    {
+     "id": "c",
+     "label": "sink"
+    }
+   ],
+   "answer": "c",
+   "hint": "Total mass is now 1050 t.",
+   "explain": "W exceeds F_b by 245 kN, so it sinks with 0.233 m/s² at first."
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "How many tonnes of ballast make it hover at 40 m?",
+   "answer": 125,
+   "hint": "Total mass must equal the mass of 1000 m³ of sea water.",
+   "explain": "900 + b = 1025, so b = 125 t.",
+   "tolerance": 0.4,
+   "unit": "t"
+  }
+ ],
+ "takeaways": [
+  "Fully submerged: upthrust is fixed by the outer volume.",
+  "More ballast: weight bigger than upthrust, it sinks. Less ballast: it rises.",
+  "Hover: weight equals upthrust.",
+  "At the surface it displaces only its own weight of water."
+ ],
+ "notes": [
+  "The drag law and the time scale are illustrative."
+ ]
+}

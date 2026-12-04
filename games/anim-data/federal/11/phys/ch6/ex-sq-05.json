@@ -1,0 +1,379 @@
+{
+ "id": "g11-phys-c6-ex-sq-05",
+ "title": "Short Question 6.5 — units of pressure",
+ "summary": "Verify that pressure has units of energy per unit volume.",
+ "alt": "A piston pushed by pressure moves a distance and sweeps out a volume.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": false
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": false
+  },
+  "pe": {
+   "label": "Height part",
+   "color": "#059669",
+   "text": "Potential energy per unit volume and heights.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "u",
+   "label": "u",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s1641",
+   "from": [
+    1.0,
+    12.9
+   ],
+   "to": [
+    11.9,
+    12.9
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s1642",
+   "from": [
+    1.0,
+    9.0
+   ],
+   "to": [
+    11.9,
+    9.0
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "rect",
+   "id": "r1643",
+   "x": 1.0,
+   "y": 9.0,
+   "w": 3.0,
+   "h": 3.9,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.35,
+   "strokeWidth": 0,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1644",
+   "x": 1.0,
+   "y": 9.05,
+   "w": "3.2+4.2*ease(clamp(mod(u,3.2)/2.4,0,1))-1.0",
+   "h": 3.8,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.3,
+   "strokeWidth": 0,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1645",
+   "x": "3.2+4.2*ease(clamp(mod(u,3.2)/2.4,0,1))",
+   "y": 9.05,
+   "w": 0.35,
+   "h": 3.8,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v1646",
+   "from": [
+    "3.2+4.2*ease(clamp(mod(u,3.2)/2.4,0,1))-1.9",
+    10.95
+   ],
+   "to": [
+    "3.2+4.2*ease(clamp(mod(u,3.2)/2.4,0,1))-0.1",
+    10.95
+   ],
+   "role": "prs",
+   "strokeWidth": 7,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1647",
+   "at": [
+    2.4,
+    13.6
+   ],
+   "text": "force F = P A",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v1648",
+   "from": [
+    3.55,
+    8.35
+   ],
+   "to": [
+    7.75,
+    8.35
+   ],
+   "role": "pe",
+   "strokeWidth": 2.2,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v1649",
+   "from": [
+    7.75,
+    8.35
+   ],
+   "to": [
+    3.55,
+    8.35
+   ],
+   "role": "pe",
+   "strokeWidth": 2.2,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1650",
+   "at": [
+    5.65,
+    7.65
+   ],
+   "text": "moves a distance d",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1651",
+   "at": [
+    9.5,
+    13.6
+   ],
+   "text": "volume swept V = A d",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1652",
+   "at": [
+    6.4,
+    6.75
+   ],
+   "text": "work = F d = P A d = P V",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1653",
+   "at": [
+    6.45,
+    5.55
+   ],
+   "text": "P = F/A, unit N m⁻²",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1654",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "× m on top and bottom",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1655",
+   "at": [
+    6.45,
+    3.6499999999999995
+   ],
+   "text": "N m⁻² = N m / m³ = J / m³",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1656",
+   "at": [
+    6.45,
+    2.6999999999999993
+   ],
+   "text": "[ML⁻¹T⁻²] on both sides",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1657",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s2",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t1658",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "1 Pa = 1 J m⁻³",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s2",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Read the question",
+   "text": "Verify that pressure has units of energy per unit volume.",
+   "actions": []
+  },
+  {
+   "id": "s1",
+   "title": "The physics",
+   "text": "Start with the unit of pressure, then multiply the top and the bottom by one metre.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Answer",
+   "text": "N m⁻² is the same as N m per m³, and N m is a joule. So pressure is energy per unit volume.",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Units of pressure",
+   "tex": "\\dfrac{\\text{N}}{\\text{m}^2}=\\dfrac{\\text{N m}}{\\text{m}^3}=\\dfrac{\\text{J}}{\\text{m}^3}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A pressure of 2.0 × 10⁵ Pa pushes out 0.003 m³ of liquid. Find the work done (J).",
+   "answer": 600,
+   "hint": "W = P V.",
+   "explain": "2.0×10⁵ × 0.003 = 600 J.",
+   "tolerance": 1,
+   "unit": "J"
+  }
+ ],
+ "takeaways": [
+  "Every term of Bernoulli’s equation is an energy per unit volume."
+ ]
+}

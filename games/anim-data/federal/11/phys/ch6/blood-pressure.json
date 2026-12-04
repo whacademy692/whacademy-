@@ -1,0 +1,1063 @@
+{
+ "id": "g11-phys-c6-blood-pressure",
+ "title": "Take the blood pressure: first sound and last sound",
+ "summary": "Systolic pressure is read at the first sound and diastolic at the last. Release the cuff slowly. Teaching tool only, not medical advice.",
+ "alt": "Cuff pressure {{cuff|0}} torr on a gauge, with an artery under the cuff.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "rate",
+   "label": "Release rate (torr/s)",
+   "type": "number",
+   "min": 2,
+   "max": 5,
+   "step": 0.5,
+   "default": 3,
+   "unit": "torr/s",
+   "role": "warm"
+  },
+  {
+   "id": "snd",
+   "label": "Sound on",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "seed",
+   "label": "patient",
+   "type": "number",
+   "min": 0,
+   "max": 999,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "s1",
+   "label": "first",
+   "type": "number",
+   "min": -1,
+   "max": 220,
+   "step": 1,
+   "default": -1,
+   "hidden": true
+  },
+  {
+   "id": "s2",
+   "label": "last",
+   "type": "number",
+   "min": -1,
+   "max": 220,
+   "step": 1,
+   "default": -1,
+   "hidden": true
+  },
+  {
+   "id": "u",
+   "label": "Time since pumping (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 90,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "sys": "seed<0.5 ? 120 : 100+mod(seed*37,51)",
+  "dia": "seed<0.5 ? 80 : min(60+mod(seed*23,36),sys-30)",
+  "p0": "sys>150 ? sys+40 : 160",
+  "cuff": "max(0,p0-rate*u)",
+  "beat": "floor(u/0.8+0.00001)",
+  "ck": "max(0,p0-rate*beat*0.8)",
+  "aud": "u>0 && ck<sys && ck>dia",
+  "ph_": "u/0.8-beat",
+  "pul": "ph_<0.3 ? sin(ph_/0.3*180) : 0",
+  "art": "dia+(sys-dia)*pul",
+  "op": "cuff<=dia ? 1 : clamp((art-cuff)/14,0,1)",
+  "na": "225-min(cuff,200)/200*270",
+  "done": "s1>=0 && s2>=0",
+  "tm": "(p0-55)/rate",
+  "e1": "s1-sys",
+  "e2": "s2-dia"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c293",
+   "c": [
+    3.2,
+    10.4
+   ],
+   "r": 2.4,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s294",
+   "from": [
+    1.729217895131981,
+    8.929217895131982
+   ],
+   "to": [
+    1.5170858607760167,
+    8.717085860776017
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t295",
+   "at": [
+    2.0686291501015237,
+    9.268629150101525
+   ],
+   "text": "0",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s296",
+   "from": [
+    1.159966616761281,
+    9.994212130206453
+   ],
+   "to": [
+    0.865731032640312,
+    9.935685033601615
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s297",
+   "from": [
+    1.2783305723765237,
+    11.195981539319387
+   ],
+   "to": [
+    1.0011667126231378,
+    11.310786569028915
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t298",
+   "at": [
+    1.7217927479819413,
+    11.012293491784144
+   ],
+   "text": "50",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s299",
+   "from": [
+    2.044413915319227,
+    12.129456793589295
+   ],
+   "to": [
+    1.8777428454133467,
+    12.378897677280058
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s300",
+   "from": [
+    3.2,
+    12.48
+   ],
+   "to": [
+    3.2,
+    12.780000000000001
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t301",
+   "at": [
+    3.2,
+    12.0
+   ],
+   "text": "100",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s302",
+   "from": [
+    4.355586084680773,
+    12.129456793589295
+   ],
+   "to": [
+    4.5222571545866534,
+    12.378897677280058
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s303",
+   "from": [
+    5.121669427623477,
+    11.195981539319387
+   ],
+   "to": [
+    5.3988332873768625,
+    11.310786569028913
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t304",
+   "at": [
+    4.678207252018059,
+    11.012293491784144
+   ],
+   "text": "150",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s305",
+   "from": [
+    5.240033383238719,
+    9.994212130206453
+   ],
+   "to": [
+    5.534268967359688,
+    9.935685033601615
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s306",
+   "from": [
+    4.670782104868019,
+    8.929217895131982
+   ],
+   "to": [
+    4.882914139223983,
+    8.717085860776017
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t307",
+   "at": [
+    4.331370849898477,
+    9.268629150101525
+   ],
+   "text": "200",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s308",
+   "from": [
+    3.2,
+    10.4
+   ],
+   "to": [
+    "3.2+1.95*cos(na)",
+    "10.4+1.95*sin(na)"
+   ],
+   "role": "down",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "circle",
+   "id": "c309",
+   "c": [
+    3.2,
+    10.4
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t310",
+   "at": [
+    3.2,
+    7.6
+   ],
+   "text": "cuff {{cuff|0}} torr",
+   "role": "down",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c311",
+   "c": [
+    9.5,
+    10.4
+   ],
+   "r": 2.35,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.18,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r312",
+   "x": 7.0,
+   "y": 12.2,
+   "w": 5.0,
+   "h": 0.55,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.75,
+   "strokeWidth": 0,
+   "opacity": "clamp(cuff/150,0.15,1)"
+  },
+  {
+   "type": "rect",
+   "id": "r313",
+   "x": 7.0,
+   "y": 12.2,
+   "w": 5.0,
+   "h": 0.55,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "plot",
+   "id": "g314",
+   "role": "down",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    360
+   ],
+   "x": "9.5+1.35*cos(q)",
+   "y": "10.4+(0.07+0.95*op)*sin(q)",
+   "var": "q",
+   "samples": 72
+  },
+  {
+   "type": "text",
+   "id": "t315",
+   "at": [
+    9.5,
+    8.7
+   ],
+   "text": "artery shut",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "op<0.03"
+  },
+  {
+   "type": "text",
+   "id": "t316",
+   "at": [
+    9.5,
+    8.7
+   ],
+   "text": "flutters open",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "op>=0.03 && cuff>dia"
+  },
+  {
+   "type": "text",
+   "id": "t317",
+   "at": [
+    9.5,
+    8.7
+   ],
+   "text": "open, smooth flow",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "cuff<=dia"
+  },
+  {
+   "type": "circle",
+   "id": "c318",
+   "c": [
+    8.1,
+    7.45
+   ],
+   "r": 0.34,
+   "role": "prs",
+   "fill": "prs",
+   "fillOpacity": 0.08,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c319",
+   "c": [
+    8.1,
+    7.45
+   ],
+   "r": 0.34,
+   "role": "prs",
+   "fill": "prs",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2.5,
+   "visible": "aud && ph_<0.35"
+  },
+  {
+   "type": "text",
+   "id": "t320",
+   "at": [
+    10.2,
+    7.45
+   ],
+   "text": "pulse heard",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "aud && ph_<0.35"
+  },
+  {
+   "type": "text",
+   "id": "t321",
+   "at": [
+    10.2,
+    7.45
+   ],
+   "text": "quiet",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!(aud && ph_<0.35)"
+  },
+  {
+   "type": "thump",
+   "id": "th1",
+   "on": "snd",
+   "beat": "beat",
+   "when": "aud",
+   "role": "wall"
+  },
+  {
+   "type": "button",
+   "id": "b322",
+   "at": [
+    1.5,
+    14.2
+   ],
+   "w": 2.1,
+   "h": 0.85,
+   "text": "Pump",
+   "role": "ok",
+   "press": [
+    {
+     "set": "s1",
+     "to": "-1"
+    },
+    {
+     "set": "s2",
+     "to": "-1"
+    },
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b323",
+   "at": [
+    4.75,
+    14.2
+   ],
+   "w": 3.1,
+   "h": 0.85,
+   "text": "New patient",
+   "role": "m1",
+   "press": [
+    {
+     "add": "seed",
+     "by": "1"
+    },
+    {
+     "set": "s1",
+     "to": "-1"
+    },
+    {
+     "set": "s2",
+     "to": "-1"
+    },
+    {
+     "set": "u",
+     "to": "0"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b324",
+   "at": [
+    8.05,
+    14.2
+   ],
+   "w": 2.1,
+   "h": 0.85,
+   "text": "Sound",
+   "role": "prs",
+   "press": [
+    {
+     "toggle": "snd"
+    }
+   ],
+   "active": "snd"
+  },
+  {
+   "type": "button",
+   "id": "b325",
+   "at": [
+    3.2,
+    6.5
+   ],
+   "w": 3.5,
+   "h": 0.85,
+   "text": "First sound",
+   "role": "m1",
+   "press": [
+    {
+     "set": "s1",
+     "to": "round(cuff)"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b326",
+   "at": [
+    9.5,
+    6.5
+   ],
+   "w": 3.5,
+   "h": 0.85,
+   "text": "Last sound",
+   "role": "m2",
+   "press": [
+    {
+     "set": "s2",
+     "to": "round(cuff)"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t327",
+   "at": [
+    3.2,
+    5.6
+   ],
+   "text": "first: not marked",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "s1<0"
+  },
+  {
+   "type": "text",
+   "id": "t328",
+   "at": [
+    3.2,
+    5.6
+   ],
+   "text": "first: {{s1|int}} torr",
+   "role": "m1",
+   "size": "s",
+   "bold": true,
+   "visible": "s1>=0"
+  },
+  {
+   "type": "text",
+   "id": "t329",
+   "at": [
+    9.5,
+    5.6
+   ],
+   "text": "last: not marked",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "s2<0"
+  },
+  {
+   "type": "text",
+   "id": "t330",
+   "at": [
+    9.5,
+    5.6
+   ],
+   "text": "last: {{s2|int}} torr",
+   "role": "m2",
+   "size": "s",
+   "bold": true,
+   "visible": "s2>=0"
+  },
+  {
+   "type": "text",
+   "id": "t331",
+   "at": [
+    6.45,
+    4.2
+   ],
+   "text": "1. Press Pump",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!done"
+  },
+  {
+   "type": "text",
+   "id": "t332",
+   "at": [
+    6.45,
+    3.35
+   ],
+   "text": "2. Press First sound at the first thump",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!done"
+  },
+  {
+   "type": "text",
+   "id": "t333",
+   "at": [
+    6.45,
+    2.5
+   ],
+   "text": "3. Press Last sound when thumps stop",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!done"
+  },
+  {
+   "type": "vector",
+   "id": "v334",
+   "from": [
+    1.0,
+    0.85
+   ],
+   "to": [
+    12.4,
+    0.85
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "done"
+  },
+  {
+   "type": "vector",
+   "id": "v335",
+   "from": [
+    1.0,
+    0.85
+   ],
+   "to": [
+    1.0,
+    5.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "done"
+  },
+  {
+   "type": "plot",
+   "id": "g336",
+   "role": "down",
+   "strokeWidth": 3,
+   "domain": [
+    0,
+    "tm"
+   ],
+   "x": "1.0+q/tm*11",
+   "y": "0.85+(max(55,p0-rate*q)-50)/125*3.9",
+   "var": "q",
+   "visible": "done"
+  },
+  {
+   "type": "plot",
+   "id": "g337",
+   "role": "prs",
+   "strokeWidth": 1.5,
+   "domain": [
+    0,
+    "tm"
+   ],
+   "x": "1.0+q/tm*11",
+   "y": "0.85+(dia+(sys-dia)*(mod(q,0.8)/0.8<0.3 ? sin(mod(q,0.8)/0.24*180) : 0)-50)/125*3.9",
+   "var": "q",
+   "samples": 600,
+   "visible": "done"
+  },
+  {
+   "type": "segment",
+   "id": "s338",
+   "from": [
+    1.0,
+    "0.85+(sys-50)/125*3.9"
+   ],
+   "to": [
+    12.0,
+    "0.85+(sys-50)/125*3.9"
+   ],
+   "role": "m1",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "visible": "done"
+  },
+  {
+   "type": "segment",
+   "id": "s339",
+   "from": [
+    1.0,
+    "0.85+(dia-50)/125*3.9"
+   ],
+   "to": [
+    12.0,
+    "0.85+(dia-50)/125*3.9"
+   ],
+   "role": "m2",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "visible": "done"
+  },
+  {
+   "type": "text",
+   "id": "t340",
+   "at": [
+    10.3,
+    "0.85+(sys-50)/125*3.9+0.35"
+   ],
+   "text": "systolic {{sys|int}}",
+   "role": "m1",
+   "size": "s",
+   "bold": true,
+   "visible": "done"
+  },
+  {
+   "type": "text",
+   "id": "t341",
+   "at": [
+    10.3,
+    "0.85+(dia-50)/125*3.9-0.35"
+   ],
+   "text": "diastolic {{dia|int}}",
+   "role": "m2",
+   "size": "s",
+   "bold": true,
+   "visible": "done"
+  },
+  {
+   "type": "text",
+   "id": "t342",
+   "at": [
+    6.45,
+    1.4
+   ],
+   "text": "teaching model, not medical advice",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!done"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Pump the cuff",
+   "text": "The cuff is pumped to 160 torr. This is above the systolic pressure, so the artery stays **shut** and nothing is heard.",
+   "actions": [
+    {
+     "set": {
+      "seed": 0,
+      "rate": 3,
+      "u": 0,
+      "s1": -1,
+      "s2": -1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "First sound",
+   "text": "Pressure is released at 3 torr per second. Just below 120 torr the artery opens briefly at each beat: the **first sound** gives the systolic pressure.",
+   "actions": [
+    {
+     "set": {
+      "seed": 0,
+      "rate": 3,
+      "s1": -1,
+      "s2": -1,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 13.65
+     },
+     "at": 150,
+     "dur": 5000
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Last sound",
+   "text": "When the cuff falls below 80 torr the artery stays open all the time and the sounds stop. The **last sound** gives the diastolic pressure: 120 over 80.",
+   "actions": [
+    {
+     "set": {
+      "seed": 0,
+      "rate": 3,
+      "s1": 119,
+      "s2": -1,
+      "u": 13.65
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 27.2
+     },
+     "at": 150,
+     "dur": 5000
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "Why release slowly?",
+   "text": "At 5 torr per second the needle moves a long way between two beats, so a reading can be badly off. Mark both sounds to see the graph.",
+   "actions": [
+    {
+     "set": {
+      "seed": 0,
+      "rate": 5,
+      "s1": 119,
+      "s2": 81,
+      "u": 18
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s4",
+   "title": "Your turn: a new patient",
+   "text": "The values of this patient are hidden. Press Pump, then mark the first and the last sound. Within 6 torr is good.",
+   "actions": [
+    {
+     "set": {
+      "seed": 1,
+      "rate": 3,
+      "u": 0,
+      "s1": -1,
+      "s2": -1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Cuff pressure",
+   "value": "{{cuff|0}} torr",
+   "role": "down"
+  },
+  {
+   "label": "Recorded systolic",
+   "value": "{{s1|int}} torr",
+   "role": "m1",
+   "when": "s1>=0"
+  },
+  {
+   "label": "Recorded diastolic",
+   "value": "{{s2|int}} torr",
+   "role": "m2",
+   "when": "s2>=0"
+  },
+  {
+   "label": "Systolic error",
+   "value": "{{e1|+int}} torr, {{if abs(e1)<=6 | good | try a slower release}}",
+   "role": "m1",
+   "when": "done"
+  },
+  {
+   "label": "Diastolic error",
+   "value": "{{e2|+int}} torr, {{if abs(e2)<=6 | good | try a slower release}}",
+   "role": "m2",
+   "when": "done"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "When is a sound heard?",
+   "tex": "P_{diastolic}<P_{cuff}<P_{systolic}",
+   "text": "Heart rate 75 per minute: one beat every 0.8 s."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The cuff starts at 160 torr and falls at 3 torr/s. After how many seconds does it reach 120 torr?",
+   "answer": 13.33,
+   "hint": "Divide the pressure fall by the rate.",
+   "explain": "(160 − 120) / 3 = 13.3 s.",
+   "tolerance": 0.15,
+   "unit": "s"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A sound is heard only while the cuff pressure is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "above the systolic pressure"
+    },
+    {
+     "id": "b",
+     "label": "between diastolic and systolic"
+    },
+    {
+     "id": "c",
+     "label": "below the diastolic pressure"
+    }
+   ],
+   "answer": "b",
+   "hint": "The artery must open and shut.",
+   "explain": "Only then is blood pushed through in spurts, which makes the sound."
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "At 5 torr/s, how many torr does the needle move between two beats (0.8 s apart)?",
+   "answer": 4,
+   "hint": "rate × time",
+   "explain": "5 × 0.8 = 4 torr.",
+   "tolerance": 0.05,
+   "unit": "torr"
+  }
+ ],
+ "takeaways": [
+  "First sound: systolic pressure.",
+  "Last sound: diastolic pressure.",
+  "Release slowly so a beat is not missed.",
+  "This is a teaching model, not medical advice."
+ ]
+}

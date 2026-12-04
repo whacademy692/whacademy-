@@ -1,0 +1,520 @@
+{
+ "id": "g11-phys-c6-ex-cq-06",
+ "title": "Comprehensive Question 6.6 — terminal velocity",
+ "summary": "Explain terminal velocity and derive its equation by using Stoke’s law.",
+ "alt": "Three stages of a falling drop with a growing drag arrow, and a speed-time curve that levels off.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": false
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": false
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": false
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "u",
+   "label": "u",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c1818",
+   "c": [
+    1.6,
+    10.6
+   ],
+   "r": 0.5,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2.5,
+   "appear": "s1",
+   "effect": "pop"
+  },
+  {
+   "type": "vector",
+   "id": "v1819",
+   "from": [
+    1.6,
+    10.05
+   ],
+   "to": [
+    1.6,
+    8.15
+   ],
+   "role": "down",
+   "strokeWidth": 6,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1820",
+   "at": [
+    1.6,
+    7.35
+   ],
+   "text": "start",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c1821",
+   "c": [
+    4.0,
+    10.6
+   ],
+   "r": 0.5,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2.5,
+   "appear": "s2",
+   "effect": "pop"
+  },
+  {
+   "type": "vector",
+   "id": "v1822",
+   "from": [
+    4.0,
+    10.05
+   ],
+   "to": [
+    4.0,
+    8.15
+   ],
+   "role": "down",
+   "strokeWidth": 6,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v1823",
+   "from": [
+    4.0,
+    11.15
+   ],
+   "to": [
+    4.0,
+    12.15
+   ],
+   "role": "up",
+   "strokeWidth": 6,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1824",
+   "at": [
+    4.0,
+    7.35
+   ],
+   "text": "faster",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c1825",
+   "c": [
+    6.4,
+    10.6
+   ],
+   "r": 0.5,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2.5,
+   "appear": "s3",
+   "effect": "pop"
+  },
+  {
+   "type": "vector",
+   "id": "v1826",
+   "from": [
+    6.4,
+    10.05
+   ],
+   "to": [
+    6.4,
+    8.15
+   ],
+   "role": "down",
+   "strokeWidth": 6,
+   "appear": "s3",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v1827",
+   "from": [
+    6.4,
+    11.15
+   ],
+   "to": [
+    6.4,
+    13.05
+   ],
+   "role": "up",
+   "strokeWidth": 6,
+   "appear": "s3",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1828",
+   "at": [
+    6.4,
+    7.35
+   ],
+   "text": "v_t",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1829",
+   "at": [
+    1.6,
+    13.9
+   ],
+   "text": "drag = 0",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1830",
+   "at": [
+    6.4,
+    13.9
+   ],
+   "text": "drag = W",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v1831",
+   "from": [
+    8.4,
+    8.0
+   ],
+   "to": [
+    12.4,
+    8.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v1832",
+   "from": [
+    8.4,
+    8.0
+   ],
+   "to": [
+    8.4,
+    13.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t1833",
+   "at": [
+    10.4,
+    7.35
+   ],
+   "text": "time",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1834",
+   "at": [
+    9.0,
+    13.75
+   ],
+   "text": "speed",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s1835",
+   "from": [
+    8.4,
+    12.2
+   ],
+   "to": [
+    12.4,
+    12.2
+   ],
+   "role": "ans",
+   "strokeWidth": 2,
+   "dash": true,
+   "appear": "s3",
+   "effect": "draw"
+  },
+  {
+   "type": "plot",
+   "id": "g1836",
+   "role": "flow",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    4.0
+   ],
+   "x": "8.4+t",
+   "y": "8.0+4.2*(1-exp(-t/0.85))",
+   "var": "t",
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "circle",
+   "id": "c1837",
+   "c": [
+    "8.4+mod(u,4.0)",
+    "8.0+4.2*(1-exp(-mod(u,4.0)/0.85))"
+   ],
+   "r": 0.17,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.95,
+   "strokeWidth": 1.5,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1838",
+   "at": [
+    6.45,
+    5.55
+   ],
+   "text": "Start: only weight, it speeds up",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1839",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "Faster → more drag",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1840",
+   "at": [
+    6.45,
+    3.6499999999999995
+   ],
+   "text": "F_d = W: 6πηr v_t = mg",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t1841",
+   "at": [
+    6.45,
+    2.6999999999999993
+   ],
+   "text": "m = ρ(4/3)πr³",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r1842",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s4",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t1843",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "v_t = 2ρgr² / (9η)",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s4",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Read the question",
+   "text": "Explain terminal velocity and derive its equation by using Stoke’s law.",
+   "actions": []
+  },
+  {
+   "id": "s1",
+   "title": "Definition",
+   "text": "Terminal velocity is the maximum constant velocity of a body falling freely in a viscous medium. At the start the speed and the drag are zero and the body accelerates.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Drag grows",
+   "text": "The drag grows with the speed, so the net force and the acceleration become smaller.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Balance",
+   "text": "Finally F_d = W, the net force is zero and the velocity stays constant: 0 = W − F_d, so 6πηrv_t = mg and v_t = mg/6πηr.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Final formula",
+   "text": "With m = ρ(4/3)πr³ this gives v_t = 2ρgr²/(9η). So v_t ∝ r² and v_t ∝ 1/η.",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Balance",
+   "tex": "6\\pi\\eta r v_t=mg",
+   "text": ""
+  },
+  {
+   "title": "Terminal velocity",
+   "tex": "v_t=\\dfrac{2\\rho g r^2}{9\\eta}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A droplet has a terminal velocity of 4 cm/s. A droplet of the same liquid with 3 times the radius falls in the same air. Find its terminal velocity (cm/s).",
+   "answer": 36,
+   "hint": "v_t ∝ r².",
+   "explain": "3² × 4 = 36 cm/s (assuming Stokes’ law still holds).",
+   "tolerance": 0.2,
+   "unit": "cm/s"
+  }
+ ],
+ "takeaways": [
+  "At terminal velocity the drag balances the weight."
+ ]
+}

@@ -1,0 +1,819 @@
+{
+ "id": "g11-phys-c6-energy-bars",
+ "title": "Energy bars: Bernoulli’s equation",
+ "summary": "Pressure, kinetic and height parts change along the pipe, but their total stays the same.",
+ "alt": "A pipe that rises and changes width, with energy bars. Pressure here {{P|0}} kPa.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "ke": {
+   "label": "Kinetic part",
+   "color": "#ea580c",
+   "text": "Kinetic energy per unit volume.",
+   "legend": true
+  },
+  "pe": {
+   "label": "Height part",
+   "color": "#059669",
+   "text": "Potential energy per unit volume and heights.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "P1",
+   "label": "Start pressure P₁ (kPa)",
+   "type": "number",
+   "min": 150,
+   "max": 400,
+   "step": 10,
+   "default": 200,
+   "unit": "kPa",
+   "role": "prs"
+  },
+  {
+   "id": "v1",
+   "label": "Start speed v₁ (m/s)",
+   "type": "number",
+   "min": 0.5,
+   "max": 4,
+   "step": 0.1,
+   "default": 2,
+   "unit": "m/s",
+   "role": "ke"
+  },
+  {
+   "id": "ratio",
+   "label": "Area ratio A₁/A₂",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.1,
+   "default": 2,
+   "role": "m1"
+  },
+  {
+   "id": "rise",
+   "label": "Rise (m)",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "default": 5,
+   "unit": "m",
+   "role": "pe"
+  },
+  {
+   "id": "pos",
+   "label": "Parcel position (%)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 0,
+   "unit": "%",
+   "role": "warm"
+  },
+  {
+   "id": "zoom",
+   "label": "Zoom small terms",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “faster always means higher pressure”",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "xp": "0.9+pos/100*9.5",
+  "v": "v1*(1+(ratio-1)*clamp((xp-3.2)/4.8,0,1)*clamp((xp-3.2)/4.8,0,1)*(3-2*clamp((xp-3.2)/4.8,0,1)))",
+  "hh": "rise*clamp((xp-3.2)/4.8,0,1)*clamp((xp-3.2)/4.8,0,1)*(3-2*clamp((xp-3.2)/4.8,0,1))",
+  "kin": "0.5*v*v",
+  "pot": "9.8*hh",
+  "tot": "P1+0.5*v1*v1",
+  "P": "tot-kin-pot",
+  "v2": "v1*ratio",
+  "P2": "tot-0.5*v2*v2-9.8*rise",
+  "pmin": "min(P1,P2)",
+  "imp": "pmin<2.3",
+  "base": "zoom ? max(0,tot-100) : 0",
+  "sc": "zoom ? 0.046 : 0.022"
+ },
+ "shapes": [
+  {
+   "type": "plot",
+   "id": "g636",
+   "role": "wall",
+   "strokeWidth": 3,
+   "domain": [
+    0.5,
+    10.8
+   ],
+   "fn": "(8.7+rise*0.4*clamp((x-3.2)/4.8,0,1)*clamp((x-3.2)/4.8,0,1)*(3-2*clamp((x-3.2)/4.8,0,1)))+(0.7/sqrt((1+(ratio-1)*clamp((x-3.2)/4.8,0,1)*clamp((x-3.2)/4.8,0,1)*(3-2*clamp((x-3.2)/4.8,0,1)))))",
+   "samples": 100
+  },
+  {
+   "type": "plot",
+   "id": "g637",
+   "role": "wall",
+   "strokeWidth": 3,
+   "domain": [
+    0.5,
+    10.8
+   ],
+   "fn": "(8.7+rise*0.4*clamp((x-3.2)/4.8,0,1)*clamp((x-3.2)/4.8,0,1)*(3-2*clamp((x-3.2)/4.8,0,1)))-(0.7/sqrt((1+(ratio-1)*clamp((x-3.2)/4.8,0,1)*clamp((x-3.2)/4.8,0,1)*(3-2*clamp((x-3.2)/4.8,0,1)))))",
+   "samples": 100
+  },
+  {
+   "type": "plot",
+   "id": "g638",
+   "role": "liq",
+   "strokeWidth": 2,
+   "domain": [
+    0.5,
+    10.8
+   ],
+   "x": "q",
+   "y": "(8.7+rise*0.4*clamp((q-3.2)/4.8,0,1)*clamp((q-3.2)/4.8,0,1)*(3-2*clamp((q-3.2)/4.8,0,1)))+(0.7/sqrt((1+(ratio-1)*clamp((q-3.2)/4.8,0,1)*clamp((q-3.2)/4.8,0,1)*(3-2*clamp((q-3.2)/4.8,0,1)))))*0.93",
+   "var": "q",
+   "samples": 100
+  },
+  {
+   "type": "beads",
+   "id": "bd639",
+   "from": "0.55",
+   "to": "10.75",
+   "off": "(8.7+rise*0.4*clamp((s-3.2)/4.8,0,1)*clamp((s-3.2)/4.8,0,1)*(3-2*clamp((s-3.2)/4.8,0,1)))+f*0.6*(0.7/sqrt((1+(ratio-1)*clamp((s-3.2)/4.8,0,1)*clamp((s-3.2)/4.8,0,1)*(3-2*clamp((s-3.2)/4.8,0,1)))))",
+   "speed": "v1*(1+(ratio-1)*clamp((s-3.2)/4.8,0,1)*clamp((s-3.2)/4.8,0,1)*(3-2*clamp((s-3.2)/4.8,0,1)))*0.7",
+   "lanes": 3,
+   "per": 12,
+   "r": 3,
+   "role": "flow",
+   "run": "imp ? 0 : 1"
+  },
+  {
+   "type": "circle",
+   "id": "c640",
+   "c": [
+    "xp",
+    "(8.7+rise*0.4*clamp((xp-3.2)/4.8,0,1)*clamp((xp-3.2)/4.8,0,1)*(3-2*clamp((xp-3.2)/4.8,0,1)))"
+   ],
+   "r": "(0.7/sqrt((1+(ratio-1)*clamp((xp-3.2)/4.8,0,1)*clamp((xp-3.2)/4.8,0,1)*(3-2*clamp((xp-3.2)/4.8,0,1)))))*0.75",
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "s641",
+   "from": [
+    0.5,
+    8.7
+   ],
+   "to": [
+    10.8,
+    8.7
+   ],
+   "role": "pe",
+   "strokeWidth": 1.2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "s642",
+   "from": [
+    9.6,
+    8.7
+   ],
+   "to": [
+    9.6,
+    8.7
+   ],
+   "role": "pe",
+   "strokeWidth": 1
+  },
+  {
+   "type": "vector",
+   "id": "v643",
+   "from": [
+    11.05,
+    8.7
+   ],
+   "to": [
+    11.05,
+    "8.7+max(0.001,rise*0.4)"
+   ],
+   "role": "pe",
+   "strokeWidth": 3,
+   "visible": "rise>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t644",
+   "at": [
+    10.55,
+    7.95
+   ],
+   "text": "rise {{rise|1}} m",
+   "role": "pe",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t645",
+   "at": [
+    3.3,
+    14.35
+   ],
+   "text": "at the parcel: v = {{v|1}} m/s",
+   "role": "flow",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t646",
+   "at": [
+    8.5,
+    14.35
+   ],
+   "text": "height {{hh|1}} m",
+   "role": "pe",
+   "size": "s",
+   "bold": true,
+   "visible": "rise>0"
+  },
+  {
+   "type": "text",
+   "id": "t647",
+   "at": [
+    6.2,
+    7.35
+   ],
+   "text": "Impossible: vapour bubbles! Lower v or rise",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "imp"
+  },
+  {
+   "type": "segment",
+   "id": "s648",
+   "from": [
+    0.6,
+    1.35
+   ],
+   "to": [
+    11.8,
+    1.35
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "rect",
+   "id": "r649",
+   "x": 1.3,
+   "y": 1.35,
+   "w": 1.4,
+   "h": "clamp(max(0,P-base)*sc,0.001,5.3)",
+   "role": "prs",
+   "fill": "prs",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t650",
+   "at": [
+    2.0,
+    0.75
+   ],
+   "text": "P",
+   "role": "prs",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t651",
+   "at": [
+    2.0,
+    "clamp(clamp(max(0,P-base)*sc,0.001,5.3)+1.75,1.75,6.95)"
+   ],
+   "text": "{{P|0}}",
+   "role": "prs",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "id": "p652",
+   "pts": [
+    [
+     1.15,
+     1.75
+    ],
+    [
+     1.65,
+     2.05
+    ],
+    [
+     2.15,
+     1.75
+    ],
+    [
+     2.85,
+     2.05
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3,
+   "visible": "zoom && base>0"
+  },
+  {
+   "type": "rect",
+   "id": "r653",
+   "x": 4.0,
+   "y": 1.35,
+   "w": 1.4,
+   "h": "clamp(kin*sc,0.001,5.3)",
+   "role": "ke",
+   "fill": "ke",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t654",
+   "at": [
+    4.7,
+    0.75
+   ],
+   "text": "½ρv²",
+   "role": "ke",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t655",
+   "at": [
+    4.7,
+    "clamp(clamp(kin*sc,0.001,5.3)+1.75,1.75,6.95)"
+   ],
+   "text": "{{kin|0}}",
+   "role": "ke",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r656",
+   "x": 6.7,
+   "y": 1.35,
+   "w": 1.4,
+   "h": "clamp(pot*sc,0.001,5.3)",
+   "role": "pe",
+   "fill": "pe",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t657",
+   "at": [
+    7.4,
+    0.75
+   ],
+   "text": "ρgh",
+   "role": "pe",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t658",
+   "at": [
+    7.4,
+    "clamp(clamp(pot*sc,0.001,5.3)+1.75,1.75,6.95)"
+   ],
+   "text": "{{pot|0}}",
+   "role": "pe",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r659",
+   "x": 9.4,
+   "y": 1.35,
+   "w": 1.4,
+   "h": "clamp(max(0,tot-base)*sc,0.001,5.3)",
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t660",
+   "at": [
+    10.1,
+    0.75
+   ],
+   "text": "total",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t661",
+   "at": [
+    10.1,
+    "clamp(clamp(max(0,tot-base)*sc,0.001,5.3)+1.75,1.75,6.95)"
+   ],
+   "text": "{{tot|0}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "id": "p662",
+   "pts": [
+    [
+     9.25,
+     1.75
+    ],
+    [
+     9.75,
+     2.05
+    ],
+    [
+     10.25,
+     1.75
+    ],
+    [
+     10.95,
+     2.05
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3,
+   "visible": "zoom && base>0"
+  },
+  {
+   "type": "segment",
+   "id": "s663",
+   "from": [
+    0.6,
+    "clamp(1.35+max(0,tot-base)*sc,1.35,6.65)"
+   ],
+   "to": [
+    11.8,
+    "clamp(1.35+max(0,tot-base)*sc,1.35,6.65)"
+   ],
+   "role": "ans",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "id": "t664",
+   "at": [
+    6.2,
+    7.35
+   ],
+   "text": "broken axis: P and total start at {{base|0}} kPa",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "zoom && !imp"
+  },
+  {
+   "type": "text",
+   "id": "t665",
+   "at": [
+    6.2,
+    7.35
+   ],
+   "text": "energy per unit volume (kPa)",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!zoom && !imp"
+  },
+  {
+   "type": "text",
+   "id": "t666",
+   "at": [
+    6.45,
+    13.55
+   ],
+   "text": "wrong: here faster AND higher means less P",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "xp",
+    "(8.7+rise*0.4*clamp((xp-3.2)/4.8,0,1)*clamp((xp-3.2)/4.8,0,1)*(3-2*clamp((xp-3.2)/4.8,0,1)))"
+   ],
+   "drag": {
+    "pos": "clamp((px-0.9)/9.5*100,0,100)"
+   },
+   "role": "warm",
+   "label": "Drag the parcel along the pipe"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Start of the pipe",
+   "text": "At the start \\( P = 200 \\) kPa and the water moves at 2 m/s. The **total** is \\( P + \\tfrac12\\rho v^2 + \\rho g h = 202 \\) kPa.",
+   "actions": [
+    {
+     "set": {
+      "P1": 200,
+      "v1": 2,
+      "ratio": 2,
+      "rise": 5,
+      "pos": 0,
+      "zoom": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict: at the top",
+   "text": "The far end is 5 m higher and half the area. Will the pressure there be bigger, smaller or the same?",
+   "actions": [
+    {
+     "set": {
+      "P1": 200,
+      "v1": 2,
+      "ratio": 2,
+      "rise": 5,
+      "pos": 0,
+      "zoom": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Carry the parcel up",
+   "text": "Speed rises to 4 m/s and height to 5 m. The pressure bar pays for both: **145 kPa**. The total does not move.",
+   "actions": [
+    {
+     "set": {
+      "P1": 200,
+      "v1": 2,
+      "ratio": 2,
+      "rise": 5,
+      "pos": 0,
+      "zoom": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "pos": 100
+     },
+     "at": 150,
+     "dur": 5000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Zoom the small terms",
+   "text": "The kinetic part is only 8 kPa. The zoom view breaks the axis so you can see it grow.",
+   "actions": [
+    {
+     "set": {
+      "zoom": 1,
+      "pos": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "pos": 100
+     },
+     "at": 150,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Choose the rise",
+   "text": "Keep the default pipe. Which rise gives \\( P_2 = 145 \\) kPa at the far end?",
+   "actions": [
+    {
+     "set": {
+      "P1": 200,
+      "v1": 2,
+      "ratio": 2,
+      "rise": 0,
+      "pos": 100,
+      "zoom": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Too much to ask",
+   "text": "With \\( P_1 = 150 \\) kPa, 4 m/s, ratio 3 and a 10 m rise, the formula gives **negative** pressure. Real water would boil into vapour bubbles first.",
+   "actions": [
+    {
+     "set": {
+      "P1": 150,
+      "v1": 4,
+      "ratio": 3,
+      "rise": 10,
+      "pos": 100,
+      "zoom": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Wrong idea",
+   "text": "“Faster water has more pressure” is wrong. With the total fixed, more kinetic or height energy leaves **less** for pressure.",
+   "actions": [
+    {
+     "set": {
+      "P1": 200,
+      "v1": 2,
+      "ratio": 2,
+      "rise": 5,
+      "pos": 100,
+      "zoom": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Pressure P",
+   "value": "{{P|0}} kPa",
+   "role": "prs"
+  },
+  {
+   "label": "Kinetic ½ρv²",
+   "value": "{{kin|1}} kPa",
+   "role": "ke"
+  },
+  {
+   "label": "Height ρgh",
+   "value": "{{pot|1}} kPa",
+   "role": "pe"
+  },
+  {
+   "label": "Total",
+   "value": "{{tot|0}} kPa",
+   "role": "ans"
+  },
+  {
+   "label": "At the far end",
+   "value": "v₂ = {{v2|1}} m/s, P₂ = {{P2|0}} kPa",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Bernoulli’s equation",
+   "tex": "P+\\tfrac12\\rho v^2+\\rho gh=\\text{constant}",
+   "text": "Ideal, steady, incompressible flow along a streamline. ρ = 1000 kg/m³."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At the top of the pipe the pressure is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "bigger"
+    },
+    {
+     "id": "b",
+     "label": "smaller"
+    },
+    {
+     "id": "c",
+     "label": "the same"
+    }
+   ],
+   "answer": "b",
+   "hint": "Both the speed and the height increase.",
+   "explain": "The kinetic and height parts grow, so P must fall."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Default pipe (P₁ = 200 kPa, v₁ = 2 m/s, ratio 2). What rise (m) gives P₂ = 145 kPa?",
+   "answer": 5,
+   "hint": "P₂ = 200 + 2 − 8 − 9.8h.",
+   "explain": "h = (194 − 145)/9.8 = 5.0 m.",
+   "tolerance": 0.06,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "Total of the three terms is constant.",
+  "Faster or higher: lower pressure.",
+  "Negative absolute pressure is impossible for water."
+ ],
+ "scene3d": {
+  "type": "fl-bars",
+  "label": "3-D rig"
+ }
+}

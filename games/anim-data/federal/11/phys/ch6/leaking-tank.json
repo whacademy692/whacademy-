@@ -1,0 +1,1414 @@
+{
+ "id": "g11-phys-c6-leaking-tank",
+ "title": "Leaking tank: Torricelli’s law",
+ "summary": "Water leaves a hole with the speed of a body that has fallen from the surface to the hole, and the jet from a half-height hole lands farthest.",
+ "alt": "A tank of water with a jet. Speed {{vj|2}} m/s, range {{xr|2}} m.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "Mode",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "one hole"
+    },
+    {
+     "value": 3,
+     "label": "three holes"
+    },
+    {
+     "value": 2,
+     "label": "drain from bottom"
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "label": "Hole height h₂ (m)",
+   "type": "number",
+   "min": 0.05,
+   "max": 0.95,
+   "step": 0.05,
+   "default": 0.5,
+   "unit": "m",
+   "role": "warm"
+  },
+  {
+   "id": "Aa",
+   "label": "Area ratio A/a",
+   "type": "number",
+   "min": 200,
+   "max": 2000,
+   "step": 100,
+   "default": 1000,
+   "role": "m1"
+  },
+  {
+   "id": "spd",
+   "label": "Drain time speed",
+   "type": "choice",
+   "default": 10,
+   "options": [
+    {
+     "value": 10,
+     "label": "10×"
+    },
+    {
+     "value": 50,
+     "label": "50×"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “the lowest hole throws farthest”",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "u",
+   "label": "Stopwatch",
+   "type": "clock",
+   "min": 0,
+   "max": 60,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "vj": "sqrt(2*9.8*(1-h2))",
+  "tfl": "sqrt(2*h2/9.8)",
+  "xr": "2*sqrt(h2*(1-h2))",
+  "Td": "Aa*sqrt(2/9.8)",
+  "ts": "min(u*spd,Td)",
+  "Hn": "mode==2 ? pow(1-ts/Td,2) : 1",
+  "vd": "sqrt(2*9.8*Hn)",
+  "tf0": "sqrt(2*0.02/9.8)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r667",
+   "x": 0.6,
+   "y": 2.0,
+   "w": 2.2,
+   "h": "Hn*8",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.55,
+   "strokeWidth": 0
+  },
+  {
+   "type": "polyline",
+   "id": "p668",
+   "pts": [
+    [
+     0.6,
+     10.7
+    ],
+    [
+     0.6,
+     2.0
+    ],
+    [
+     2.8,
+     2.0
+    ],
+    [
+     2.8,
+     10.7
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s669",
+   "from": [
+    0.6,
+    "2+Hn*8"
+   ],
+   "to": [
+    2.8,
+    "2+Hn*8"
+   ],
+   "role": "flow",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s670",
+   "from": [
+    0.3,
+    2.0
+   ],
+   "to": [
+    12.6,
+    2.0
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s671",
+   "from": [
+    2.8,
+    2.0
+   ],
+   "to": [
+    2.8,
+    1.75
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t672",
+   "at": [
+    2.8,
+    1.35
+   ],
+   "text": "0",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s673",
+   "from": [
+    4.4,
+    2.0
+   ],
+   "to": [
+    4.4,
+    1.75
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t674",
+   "at": [
+    4.4,
+    1.35
+   ],
+   "text": "0.2",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s675",
+   "from": [
+    6.0,
+    2.0
+   ],
+   "to": [
+    6.0,
+    1.75
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t676",
+   "at": [
+    6.0,
+    1.35
+   ],
+   "text": "0.4",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s677",
+   "from": [
+    7.6000000000000005,
+    2.0
+   ],
+   "to": [
+    7.6000000000000005,
+    1.75
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t678",
+   "at": [
+    7.6000000000000005,
+    1.35
+   ],
+   "text": "0.6",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s679",
+   "from": [
+    9.2,
+    2.0
+   ],
+   "to": [
+    9.2,
+    1.75
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t680",
+   "at": [
+    9.2,
+    1.35
+   ],
+   "text": "0.8",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s681",
+   "from": [
+    10.8,
+    2.0
+   ],
+   "to": [
+    10.8,
+    1.75
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t682",
+   "at": [
+    10.8,
+    1.35
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s683",
+   "from": [
+    12.400000000000002,
+    2.0
+   ],
+   "to": [
+    12.400000000000002,
+    1.75
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t684",
+   "at": [
+    12.400000000000002,
+    1.35
+   ],
+   "text": "1.2",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t685",
+   "at": [
+    11.9,
+    0.75
+   ],
+   "text": "metres",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "plot",
+   "id": "g686",
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "2.8+(vj)*(q*sqrt(2*(h2)/9.8))*8",
+   "y": "2+((h2)-4.9*(q*sqrt(2*(h2)/9.8))*(q*sqrt(2*(h2)/9.8)))*8",
+   "var": "q",
+   "samples": 40,
+   "visible": "mode==1 && !wr"
+  },
+  {
+   "type": "repeat",
+   "id": "rp688",
+   "count": "7",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c687",
+    "c": [
+     "2.8+(vj)*(mod(u*0.9+i/7,1)*sqrt(2*(h2)/9.8))*8",
+     "2+((h2)-4.9*(mod(u*0.9+i/7,1)*sqrt(2*(h2)/9.8))*(mod(u*0.9+i/7,1)*sqrt(2*(h2)/9.8)))*8"
+    ],
+    "r": 0.13,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 1,
+    "visible": "mode==1 && !wr"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c689",
+   "c": [
+    2.8,
+    "2+(h2)*8"
+   ],
+   "r": 0.15,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "mode==1 && !wr"
+  },
+  {
+   "type": "plot",
+   "id": "g690",
+   "role": "m1",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "2.8+(sqrt(2*9.8*(1-0.2)))*(q*sqrt(2*(0.2)/9.8))*8",
+   "y": "2+((0.2)-4.9*(q*sqrt(2*(0.2)/9.8))*(q*sqrt(2*(0.2)/9.8)))*8",
+   "var": "q",
+   "samples": 40,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "repeat",
+   "id": "rp692",
+   "count": "7",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c691",
+    "c": [
+     "2.8+(sqrt(2*9.8*(1-0.2)))*(mod(u*0.9+i/7,1)*sqrt(2*(0.2)/9.8))*8",
+     "2+((0.2)-4.9*(mod(u*0.9+i/7,1)*sqrt(2*(0.2)/9.8))*(mod(u*0.9+i/7,1)*sqrt(2*(0.2)/9.8)))*8"
+    ],
+    "r": 0.13,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 1,
+    "visible": "mode==3 && !wr"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c693",
+   "c": [
+    2.8,
+    "2+(0.2)*8"
+   ],
+   "r": 0.15,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "plot",
+   "id": "g694",
+   "role": "warm",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "2.8+(sqrt(2*9.8*(1-0.5)))*(q*sqrt(2*(0.5)/9.8))*8",
+   "y": "2+((0.5)-4.9*(q*sqrt(2*(0.5)/9.8))*(q*sqrt(2*(0.5)/9.8)))*8",
+   "var": "q",
+   "samples": 40,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "repeat",
+   "id": "rp696",
+   "count": "7",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c695",
+    "c": [
+     "2.8+(sqrt(2*9.8*(1-0.5)))*(mod(u*0.9+i/7,1)*sqrt(2*(0.5)/9.8))*8",
+     "2+((0.5)-4.9*(mod(u*0.9+i/7,1)*sqrt(2*(0.5)/9.8))*(mod(u*0.9+i/7,1)*sqrt(2*(0.5)/9.8)))*8"
+    ],
+    "r": 0.13,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 1,
+    "visible": "mode==3 && !wr"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c697",
+   "c": [
+    2.8,
+    "2+(0.5)*8"
+   ],
+   "r": 0.15,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "plot",
+   "id": "g698",
+   "role": "m2",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "2.8+(sqrt(2*9.8*(1-0.8)))*(q*sqrt(2*(0.8)/9.8))*8",
+   "y": "2+((0.8)-4.9*(q*sqrt(2*(0.8)/9.8))*(q*sqrt(2*(0.8)/9.8)))*8",
+   "var": "q",
+   "samples": 40,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "repeat",
+   "id": "rp700",
+   "count": "7",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c699",
+    "c": [
+     "2.8+(sqrt(2*9.8*(1-0.8)))*(mod(u*0.9+i/7,1)*sqrt(2*(0.8)/9.8))*8",
+     "2+((0.8)-4.9*(mod(u*0.9+i/7,1)*sqrt(2*(0.8)/9.8))*(mod(u*0.9+i/7,1)*sqrt(2*(0.8)/9.8)))*8"
+    ],
+    "r": 0.13,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 1,
+    "visible": "mode==3 && !wr"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c701",
+   "c": [
+    2.8,
+    "2+(0.8)*8"
+   ],
+   "r": 0.15,
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "plot",
+   "id": "g702",
+   "role": "m1",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "2.8+(sqrt(2*9.8*0.95))*(q*sqrt(2*(0.05)/9.8))*8",
+   "y": "2+((0.05)-4.9*(q*sqrt(2*(0.05)/9.8))*(q*sqrt(2*(0.05)/9.8)))*8",
+   "var": "q",
+   "samples": 40,
+   "visible": "wr"
+  },
+  {
+   "type": "repeat",
+   "id": "rp704",
+   "count": "7",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c703",
+    "c": [
+     "2.8+(sqrt(2*9.8*0.95))*(mod(u*0.9+i/7,1)*sqrt(2*(0.05)/9.8))*8",
+     "2+((0.05)-4.9*(mod(u*0.9+i/7,1)*sqrt(2*(0.05)/9.8))*(mod(u*0.9+i/7,1)*sqrt(2*(0.05)/9.8)))*8"
+    ],
+    "r": 0.13,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 1,
+    "visible": "wr"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c705",
+   "c": [
+    2.8,
+    "2+(0.05)*8"
+   ],
+   "r": 0.15,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "wr"
+  },
+  {
+   "type": "plot",
+   "id": "g706",
+   "role": "warm",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "2.8+(sqrt(2*9.8*0.5))*(q*sqrt(2*(0.5)/9.8))*8",
+   "y": "2+((0.5)-4.9*(q*sqrt(2*(0.5)/9.8))*(q*sqrt(2*(0.5)/9.8)))*8",
+   "var": "q",
+   "samples": 40,
+   "visible": "wr"
+  },
+  {
+   "type": "repeat",
+   "id": "rp708",
+   "count": "7",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c707",
+    "c": [
+     "2.8+(sqrt(2*9.8*0.5))*(mod(u*0.9+i/7,1)*sqrt(2*(0.5)/9.8))*8",
+     "2+((0.5)-4.9*(mod(u*0.9+i/7,1)*sqrt(2*(0.5)/9.8))*(mod(u*0.9+i/7,1)*sqrt(2*(0.5)/9.8)))*8"
+    ],
+    "r": 0.13,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 1,
+    "visible": "wr"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c709",
+   "c": [
+    2.8,
+    "2+(0.5)*8"
+   ],
+   "r": 0.15,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "wr"
+  },
+  {
+   "type": "plot",
+   "id": "g710",
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "2.8+(vd)*(q*sqrt(2*(0.012)/9.8))*8",
+   "y": "2+((0.012)-4.9*(q*sqrt(2*(0.012)/9.8))*(q*sqrt(2*(0.012)/9.8)))*8",
+   "var": "q",
+   "samples": 40,
+   "visible": "mode==2 && Hn>0.015"
+  },
+  {
+   "type": "repeat",
+   "id": "rp712",
+   "count": "7",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c711",
+    "c": [
+     "2.8+(vd)*(mod(u*0.9+i/7,1)*sqrt(2*(0.012)/9.8))*8",
+     "2+((0.012)-4.9*(mod(u*0.9+i/7,1)*sqrt(2*(0.012)/9.8))*(mod(u*0.9+i/7,1)*sqrt(2*(0.012)/9.8)))*8"
+    ],
+    "r": 0.13,
+    "role": "liq",
+    "fill": "liq",
+    "fillOpacity": 1,
+    "strokeWidth": 1,
+    "visible": "mode==2 && Hn>0.015"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c713",
+   "c": [
+    2.8,
+    "2+(0.012)*8"
+   ],
+   "r": 0.15,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "mode==2 && Hn>0.015"
+  },
+  {
+   "type": "text",
+   "id": "t714",
+   "at": [
+    8.4,
+    9.8
+   ],
+   "text": "lowest hole 0.05 m: {{2*sqrt(0.05*0.95)|2}} m",
+   "role": "m1",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t715",
+   "at": [
+    8.4,
+    8.9
+   ],
+   "text": "middle hole 0.50 m: 1.00 m ✓",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "wr"
+  },
+  {
+   "type": "text",
+   "id": "t716",
+   "at": [
+    7.4,
+    8.6
+   ],
+   "text": "v = {{vj|2}} m/s",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "visible": "mode==1 && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t717",
+   "at": [
+    7.4,
+    7.7
+   ],
+   "text": "range {{xr|2}} m",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "visible": "mode==1 && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t718",
+   "at": [
+    7.4,
+    6.8
+   ],
+   "text": "flight {{tfl|2}} s",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode==1 && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t719",
+   "at": [
+    7.6,
+    9.3
+   ],
+   "text": "0.2 m: 0.80 m",
+   "role": "m1",
+   "size": "s",
+   "bold": true,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t720",
+   "at": [
+    7.6,
+    8.5
+   ],
+   "text": "0.5 m: 1.00 m",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "text",
+   "id": "t721",
+   "at": [
+    7.6,
+    7.7
+   ],
+   "text": "0.8 m: 0.80 m",
+   "role": "m2",
+   "size": "s",
+   "bold": true,
+   "visible": "mode==3 && !wr"
+  },
+  {
+   "type": "segment",
+   "id": "s722",
+   "from": [
+    "2.8+xr*8",
+    2.0
+   ],
+   "to": [
+    "2.8+xr*8",
+    2.6
+   ],
+   "role": "warm",
+   "strokeWidth": 3,
+   "visible": "mode==1 && !wr"
+  },
+  {
+   "type": "vector",
+   "id": "v723",
+   "from": [
+    4.7,
+    9.4
+   ],
+   "to": [
+    11.2,
+    9.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode==2"
+  },
+  {
+   "type": "vector",
+   "id": "v724",
+   "from": [
+    4.7,
+    9.4
+   ],
+   "to": [
+    4.7,
+    14.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "t725",
+   "at": [
+    6.4,
+    14.45
+   ],
+   "text": "level (m)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "t726",
+   "at": [
+    10.3,
+    8.9
+   ],
+   "text": "t (s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "t727",
+   "at": [
+    4.2,
+    13.4
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode==2"
+  },
+  {
+   "type": "segment",
+   "id": "s728",
+   "from": [
+    4.6,
+    13.4
+   ],
+   "to": [
+    4.8,
+    13.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "t729",
+   "at": [
+    4.1,
+    11.4
+   ],
+   "text": "0.5",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode==2"
+  },
+  {
+   "type": "segment",
+   "id": "s730",
+   "from": [
+    4.6,
+    11.4
+   ],
+   "to": [
+    4.8,
+    11.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode==2"
+  },
+  {
+   "type": "plot",
+   "id": "g731",
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "4.7+q*6",
+   "y": "9.4+4*pow(1-q,2)",
+   "var": "q",
+   "visible": "mode==2"
+  },
+  {
+   "type": "plot",
+   "id": "g732",
+   "role": "flow",
+   "strokeWidth": 4.5,
+   "domain": [
+    0,
+    "max(0.001,ts/Td)"
+   ],
+   "x": "4.7+q*6",
+   "y": "9.4+4*pow(1-q,2)",
+   "var": "q",
+   "visible": "mode==2 && ts>0"
+  },
+  {
+   "type": "circle",
+   "id": "c733",
+   "c": [
+    "4.7+ts/Td*6",
+    "9.4+4*Hn"
+   ],
+   "r": 0.18,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "t734",
+   "at": [
+    10.3,
+    9.9
+   ],
+   "text": "T = {{Td|0}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "t735",
+   "at": [
+    7.9,
+    7.6
+   ],
+   "text": "time {{ts|0}} s",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "t736",
+   "at": [
+    7.9,
+    6.65
+   ],
+   "text": "level {{Hn|2}} m",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "t737",
+   "at": [
+    7.9,
+    5.75
+   ],
+   "text": "jet speed {{vd|2}} m/s",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode==2"
+  },
+  {
+   "type": "button",
+   "id": "b738",
+   "at": [
+    2.0,
+    11.6
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Open",
+   "role": "ok",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ],
+   "visible": "!(mode==2)"
+  },
+  {
+   "type": "button",
+   "id": "b739",
+   "at": [
+    1.8,
+    13.4
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Drain",
+   "role": "ok",
+   "press": [
+    {
+     "set": "mode",
+     "to": "2"
+    },
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b740",
+   "at": [
+    1.8,
+    12.4
+   ],
+   "w": 2.7,
+   "h": 0.85,
+   "text": "Pause / Go",
+   "role": "wall",
+   "press": [
+    {
+     "toggle": "u"
+    }
+   ],
+   "visible": "mode==2"
+  },
+  {
+   "type": "button",
+   "id": "b741",
+   "at": [
+    1.8,
+    0.65
+   ],
+   "w": 2.0,
+   "h": 0.85,
+   "text": "Reset",
+   "role": "wall",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "pause": "u"
+    }
+   ]
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "2.8",
+    "2+h2*8"
+   ],
+   "drag": {
+    "h2": "clamp((py-2)/8,0.05,0.95)"
+   },
+   "role": "warm",
+   "label": "Move the plug",
+   "visible": "mode==1 && !wr"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "One hole",
+   "text": "The hole is 0.50 m above the floor, so it is 0.50 m below the surface. **Torricelli:** \\( v = \\sqrt{2g(H-h_2)} = 3.13 \\) m/s.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "h2": 0.5,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 5
+     },
+     "at": 150,
+     "dur": 5000
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict: three holes",
+   "text": "Holes at 0.2 m, 0.5 m and 0.8 m are opened together. Which jet lands **farthest**?",
+   "actions": [
+    {
+     "set": {
+      "mode": 3,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "The middle jet reaches 1.00 m. The other two both reach 0.80 m: fast but short flight, or slow but long flight.",
+   "actions": [
+    {
+     "set": {
+      "mode": 3,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 6
+     },
+     "at": 150,
+     "dur": 6000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Same range",
+   "text": "In the one-hole mode, a hole at 0.30 m throws a certain distance. Which **other** height gives the same range?",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "h2": 0.3,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Draining",
+   "text": "With the hole at the bottom and \\( A/a = 1000 \\), the level falls fast at first and slowly at the end. The graph is a **curve**.",
+   "actions": [
+    {
+     "set": {
+      "mode": 2,
+      "Aa": 1000,
+      "spd": 10,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 45.2
+     },
+     "at": 150,
+     "dur": 9000
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Half way time",
+   "text": "How long does the **top half** of the water take to drain (from 1.0 m down to 0.5 m)?",
+   "actions": [
+    {
+     "set": {
+      "mode": 2,
+      "Aa": 1000,
+      "spd": 10,
+      "wr": 0,
+      "u": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s6",
+   "title": "Wrong idea",
+   "text": "“The lowest hole always throws farthest.” Its jet is fast, but it has very little time to fly before it hits the floor.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "wr": 1,
+      "u": 3
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Efflux speed",
+   "value": "{{mode==2 ? vd : vj|2}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "Range",
+   "value": "{{xr|2}} m",
+   "role": "warm",
+   "when": "mode==1"
+  },
+  {
+   "label": "Water level",
+   "value": "{{Hn|2}} m",
+   "role": "liq",
+   "when": "mode==2"
+  },
+  {
+   "label": "Elapsed time",
+   "value": "{{ts|0}} s",
+   "role": "wall",
+   "when": "mode==2"
+  },
+  {
+   "label": "Time to empty T",
+   "value": "{{Td|0}} s",
+   "role": "m1",
+   "when": "mode==2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Torricelli",
+   "tex": "v=\\sqrt{2g(H-h_2)},\\qquad x=2\\sqrt{h_2(H-h_2)}",
+   "text": "H = 1.0 m."
+  },
+  {
+   "title": "Draining tank",
+   "tex": "T=\\dfrac Aa\\sqrt{\\dfrac{2H}{g}},\\qquad H(t)=H\\left(1-\\dfrac tT\\right)^2",
+   "text": "Ideal liquid, hole at the bottom."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which of the three jets lands farthest?",
+   "options": [
+    {
+     "id": "a",
+     "label": "top hole (0.8 m)"
+    },
+    {
+     "id": "b",
+     "label": "middle hole (0.5 m)"
+    },
+    {
+     "id": "c",
+     "label": "bottom hole (0.2 m)"
+    }
+   ],
+   "answer": "b",
+   "hint": "Range = 2√(h₂(H − h₂)).",
+   "explain": "The product h₂(H − h₂) is largest at half height."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A hole at 0.30 m has a certain range. At what other height (m) is the range the same?",
+   "answer": 0.7,
+   "hint": "Look at h₂(1 − h₂).",
+   "explain": "0.3 × 0.7 = 0.7 × 0.3, so 0.70 m.",
+   "tolerance": 0.01,
+   "unit": "m"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A/a = 1000, H = 1 m. About how many seconds does the level take to fall from 1.0 m to 0.5 m?",
+   "answer": 132,
+   "hint": "H(t) = (1 − t/T)², T ≈ 452 s.",
+   "explain": "t = T(1 − √0.5) = 452 × 0.293 = 132 s.",
+   "tolerance": 3,
+   "unit": "s"
+  }
+ ],
+ "takeaways": [
+  "v = √(2gh) with h the depth below the surface.",
+  "Range is greatest for a hole at half height.",
+  "The tank drains more and more slowly."
+ ],
+ "scene3d": {
+  "type": "fl-tank",
+  "label": "3-D tank"
+ }
+}

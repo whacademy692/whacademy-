@@ -1,0 +1,648 @@
+{
+ "id": "g11-phys-c6-d-torricelli",
+ "title": "Derive Torricelli’s theorem: v = √(2gh)",
+ "summary": "Water leaves a hole in a wide tank as fast as a body that has fallen freely from the water surface to the hole.",
+ "alt": "A wide tank with a hole in its side; the jet leaves horizontally and lands on the ground.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": false
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": false
+  },
+  "pe": {
+   "label": "Height part",
+   "color": "#059669",
+   "text": "Potential energy per unit volume and heights.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [],
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r920",
+   "x": 0.8,
+   "y": 7.5,
+   "w": 4.4,
+   "h": 6.2,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.35,
+   "strokeWidth": 0,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "polyline",
+   "id": "p921",
+   "pts": [
+    [
+     0.8,
+     14.3
+    ],
+    [
+     0.8,
+     7.5
+    ],
+    [
+     5.2,
+     7.5
+    ],
+    [
+     5.2,
+     9.15
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s922",
+   "from": [
+    5.2,
+    9.55
+   ],
+   "to": [
+    5.2,
+    14.3
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s923",
+   "from": [
+    0.8,
+    13.7
+   ],
+   "to": [
+    5.2,
+    13.7
+   ],
+   "role": "liq",
+   "strokeWidth": 3,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s924",
+   "from": [
+    5.2,
+    7.5
+   ],
+   "to": [
+    12.6,
+    7.5
+   ],
+   "role": "wall",
+   "strokeWidth": 3,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v925",
+   "from": [
+    6.1,
+    13.7
+   ],
+   "to": [
+    6.1,
+    9.35
+   ],
+   "role": "pe",
+   "strokeWidth": 2.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v926",
+   "from": [
+    6.1,
+    9.35
+   ],
+   "to": [
+    6.1,
+    13.7
+   ],
+   "role": "pe",
+   "strokeWidth": 2.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t927",
+   "at": [
+    6.55,
+    11.55
+   ],
+   "text": "h",
+   "role": "pe",
+   "size": "m",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s928",
+   "from": [
+    5.2,
+    13.7
+   ],
+   "to": [
+    6.1,
+    13.7
+   ],
+   "role": "pe",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v929",
+   "from": [
+    4.55,
+    9.35
+   ],
+   "to": [
+    4.55,
+    7.55
+   ],
+   "role": "warm",
+   "strokeWidth": 2.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t930",
+   "at": [
+    3.9,
+    8.4
+   ],
+   "text": "h₂",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "plot",
+   "id": "g931",
+   "role": "flow",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    5.674
+   ],
+   "x": "5.2+t",
+   "y": "9.35-t*t/(4*4.35)",
+   "var": "t",
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "beads",
+   "id": "bd932",
+   "from": "5.2",
+   "to": "10.874",
+   "off": "9.35-(s-5.2)*(s-5.2)/(4*4.35)",
+   "speed": "3.2",
+   "lanes": 1,
+   "per": 13,
+   "r": 3.6,
+   "role": "liq",
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c933",
+   "c": [
+    2.6,
+    13.7
+   ],
+   "r": 0.2,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "appear": "s1",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t934",
+   "at": [
+    2.6,
+    14.3
+   ],
+   "text": "point 1",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "pop"
+  },
+  {
+   "type": "circle",
+   "id": "c935",
+   "c": [
+    5.2,
+    9.35
+   ],
+   "r": 0.2,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "appear": "s1",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t936",
+   "at": [
+    7.4,
+    9.75
+   ],
+   "text": "point 2",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t937",
+   "at": [
+    2.7,
+    12.9
+   ],
+   "text": "v₁ ≈ 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "pop"
+  },
+  {
+   "type": "circle",
+   "id": "c938",
+   "c": [
+    9.4,
+    13.7
+   ],
+   "r": 0.28,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v939",
+   "from": [
+    9.4,
+    13.35
+   ],
+   "to": [
+    9.4,
+    9.35
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5,
+   "dash": "6 6",
+   "appear": "s5",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t940",
+   "at": [
+    11.0,
+    11.6
+   ],
+   "text": "free fall h",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s941",
+   "from": [
+    8.7,
+    9.35
+   ],
+   "to": [
+    10.1,
+    9.35
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "appear": "s5",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v942",
+   "from": [
+    5.2,
+    7.1
+   ],
+   "to": [
+    10.873623181001713,
+    7.1
+   ],
+   "role": "ans",
+   "strokeWidth": 2.5,
+   "appear": "s6",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t943",
+   "at": [
+    8.036811590500857,
+    7.9
+   ],
+   "text": "x = 2√(h·h₂)",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s6",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t944",
+   "at": [
+    6.45,
+    6.65
+   ],
+   "text": "P₁+½ρv₁²+ρgh₁ = P₂+½ρv₂²+ρgh₂",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t945",
+   "at": [
+    6.45,
+    5.75
+   ],
+   "text": "v₁ ≈ 0 and P₁ = P₂",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t946",
+   "at": [
+    6.45,
+    4.85
+   ],
+   "text": "½ρv² = ρg(h₁ − h₂) = ρgh",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t947",
+   "at": [
+    6.45,
+    3.9499999999999997
+   ],
+   "text": "v² = 2gh (ρ cancels)",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t948",
+   "at": [
+    6.45,
+    3.05
+   ],
+   "text": "Free fall: v² − 0 = 2gh ✓",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t949",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "x = vt = √(2gh)·√(2h₂/g)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s6",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r950",
+   "x": 0.6,
+   "y": 0.75,
+   "w": 11.7,
+   "h": 1.1,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2.5,
+   "appear": "s6",
+   "effect": "pop"
+  },
+  {
+   "type": "text",
+   "id": "t951",
+   "at": [
+    6.45,
+    1.3
+   ],
+   "text": "v = √(2gh) x = 2√(h·h₂)",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s6",
+   "effect": "pop"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A tank with a small hole",
+   "text": "A wide tank holds liquid. A small hole is a depth h below the surface and a height h₂ above the ground.",
+   "actions": []
+  },
+  {
+   "id": "s1",
+   "title": "Bernoulli between two points",
+   "text": "Take point 1 on the surface and point 2 just outside the hole.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Two good approximations",
+   "text": "The surface sinks very slowly because the tank is wide. Both points are open to the atmosphere.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Simplify",
+   "text": "Only the height terms and the speed of the jet are left. h₁ − h₂ = h.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Cancel the density",
+   "text": "The speed does not depend on which liquid is in the tank.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Same as free fall",
+   "text": "A stone dropped from the surface level has v² = 2gh when it reaches the level of the hole.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Beyond the book: where it lands",
+   "text": "The jet takes t = √(2h₂/g) to fall, and moves sideways at v the whole time.",
+   "actions": []
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Torricelli",
+   "tex": "v=\\sqrt{2gh}",
+   "text": "h = depth of the hole below the surface"
+  },
+  {
+   "title": "Beyond the book: range",
+   "tex": "x=v\\sqrt{\\dfrac{2h_2}{g}}=2\\sqrt{h\\,h_2}",
+   "text": "h₂ = height of the hole above the ground"
+  },
+  {
+   "title": "If the tank is not wide",
+   "tex": "v=\\sqrt{\\dfrac{2gh}{1-a^2/A^2}}",
+   "text": "a = hole area, A = tank area"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A hole is 0.80 m below the water surface. With what speed (m/s) does the water leave it? (g = 9.8)",
+   "answer": 3.96,
+   "hint": "v = √(2gh).",
+   "explain": "√(2 × 9.8 × 0.80) = √15.68 = 3.96 m/s.",
+   "tolerance": 0.03,
+   "unit": "m/s"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The water is replaced by a denser liquid at the same level. The speed of efflux…",
+   "options": [
+    {
+     "id": "a",
+     "label": "is greater"
+    },
+    {
+     "id": "b",
+     "label": "is smaller"
+    },
+    {
+     "id": "c",
+     "label": "is the same"
+    }
+   ],
+   "answer": "c",
+   "hint": "Look at what cancelled.",
+   "explain": "ρ cancels from both sides, so v = √(2gh) for any ideal liquid."
+  }
+ ],
+ "takeaways": [
+  "Torricelli’s theorem is Bernoulli with v₁ ≈ 0 and equal pressures.",
+  "The speed of efflux equals the free-fall speed from the same height."
+ ]
+}

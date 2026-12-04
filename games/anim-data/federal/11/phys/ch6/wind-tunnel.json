@@ -1,0 +1,874 @@
+{
+ "id": "g11-phys-c6-wind-tunnel",
+ "title": "Smoke in a wind tunnel: smooth or turbulent?",
+ "summary": "The shape and the Reynolds number decide how big and how restless the wake behind a body is.",
+ "alt": "Smoke lines flowing past an object. Reynolds number {{Re2|0}}.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "solid": {
+   "label": "Solid body",
+   "color": "#94a3b8",
+   "text": "The solid object.",
+   "legend": false
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "obj",
+   "label": "Object",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "sphere"
+    },
+    {
+     "value": 2,
+     "label": "flat plate"
+    },
+    {
+     "value": 3,
+     "label": "car"
+    },
+    {
+     "value": 4,
+     "label": "teardrop"
+    }
+   ]
+  },
+  {
+   "id": "lv",
+   "label": "Air speed (log slider)",
+   "type": "number",
+   "min": -2,
+   "max": 1.3,
+   "step": 0.01,
+   "default": 0,
+   "role": "flow"
+  },
+  {
+   "id": "D",
+   "label": "Size D (m)",
+   "type": "number",
+   "min": 0.05,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.1,
+   "unit": "m",
+   "role": "warm"
+  },
+  {
+   "id": "sm",
+   "label": "Smoke",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "cmp",
+   "label": "Compare wakes",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "crp",
+   "label": "Reference: creeping flow (Re below 1)",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "v": "pow(10,lv)",
+  "Re": "1.2*v*D/0.000018",
+  "md": "crp ? 0 : (Re<1 ? 0 : (Re<=2000 ? 1 : 2))",
+  "ep": "pow(10,floor(log(max(Re,1)))-1)",
+  "Re2": "round(Re/ep)*ep",
+  "oa": "obj<1.5 ? 0.75 : (obj<2.5 ? 0.85 : (obj<3.5 ? 0.62 : 0.45))",
+  "wb": "obj<1.5 ? 0.75 : (obj<2.5 ? 1.2 : (obj<3.5 ? 0.85 : 0.18))",
+  "gr": "clamp(0.5+0.1*log(max(Re,1)),0.4,1.1)",
+  "wk": "md==0 ? 0 : wb*gr",
+  "pace": "0.7+1.1*(lv+2)",
+  "ocx": "obj>2.5 && obj<3.5 ? 5.7 : 5.5"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s565",
+   "from": [
+    0.4,
+    5.35
+   ],
+   "to": [
+    12.4,
+    5.35
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s566",
+   "from": [
+    0.4,
+    12.65
+   ],
+   "to": [
+    11.0,
+    12.65
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "windflow",
+   "id": "wf1",
+   "x0": 0.5,
+   "x1": 12.4,
+   "y0": 9,
+   "half": 3.5,
+   "cx": "ocx",
+   "a": "oa",
+   "wake": "wk",
+   "mode": "md",
+   "pace": "pace",
+   "on": "sm",
+   "lines": 12,
+   "role": "flow",
+   "role2": "warm"
+  },
+  {
+   "type": "circle",
+   "id": "c567",
+   "c": [
+    5.5,
+    9
+   ],
+   "r": 0.75,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 1,
+   "strokeWidth": 2.5,
+   "visible": "obj<1.5"
+  },
+  {
+   "type": "rect",
+   "id": "r568",
+   "x": 5.38,
+   "y": 7.9,
+   "w": 0.24,
+   "h": 2.2,
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 1,
+   "strokeWidth": 2.5,
+   "visible": "obj>1.5 && obj<2.5"
+  },
+  {
+   "type": "polygon",
+   "id": "pg569",
+   "pts": [
+    [
+     4.6,
+     8.55
+    ],
+    [
+     6.85,
+     8.55
+    ],
+    [
+     6.85,
+     9.05
+    ],
+    [
+     6.4,
+     9.12
+    ],
+    [
+     6.05,
+     9.58
+    ],
+    [
+     5.3,
+     9.58
+    ],
+    [
+     5.0,
+     9.12
+    ],
+    [
+     4.6,
+     9.02
+    ]
+   ],
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 1,
+   "strokeWidth": 2.5,
+   "visible": "obj>2.5 && obj<3.5"
+  },
+  {
+   "type": "circle",
+   "id": "c570",
+   "c": [
+    5.1,
+    8.55
+   ],
+   "r": 0.22,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "obj>2.5 && obj<3.5"
+  },
+  {
+   "type": "circle",
+   "id": "c571",
+   "c": [
+    6.35,
+    8.55
+   ],
+   "r": 0.22,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "obj>2.5 && obj<3.5"
+  },
+  {
+   "type": "polygon",
+   "id": "pg572",
+   "pts": [
+    [
+     5.05,
+     9.0
+    ],
+    [
+     5.1,
+     9.22
+    ],
+    [
+     5.28,
+     9.4
+    ],
+    [
+     5.55,
+     9.45
+    ],
+    [
+     5.95,
+     9.36
+    ],
+    [
+     6.45,
+     9.17
+    ],
+    [
+     7.05,
+     9.0
+    ],
+    [
+     6.45,
+     8.83
+    ],
+    [
+     5.95,
+     8.64
+    ],
+    [
+     5.55,
+     8.55
+    ],
+    [
+     5.28,
+     8.6
+    ],
+    [
+     5.1,
+     8.78
+    ]
+   ],
+   "role": "solid",
+   "fill": "solid",
+   "fillOpacity": 1,
+   "strokeWidth": 2.5,
+   "visible": "obj>3.5"
+  },
+  {
+   "type": "text",
+   "id": "t573",
+   "at": [
+    1.6,
+    13.15
+   ],
+   "text": "fan sucks air →",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t574",
+   "at": [
+    4.7,
+    14.35
+   ],
+   "text": "Re = {{Re2|0}}",
+   "role": "ans",
+   "size": "l",
+   "bold": true,
+   "visible": "Re<1000000 && !crp"
+  },
+  {
+   "type": "text",
+   "id": "t575",
+   "at": [
+    4.7,
+    14.35
+   ],
+   "text": "Re = {{Re2/1000000|1}} million",
+   "role": "ans",
+   "size": "l",
+   "bold": true,
+   "visible": "Re>=1000000 && !crp"
+  },
+  {
+   "type": "text",
+   "id": "t576",
+   "at": [
+    4.7,
+    14.35
+   ],
+   "text": "reference: Re below 1",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "crp"
+  },
+  {
+   "type": "text",
+   "id": "t577",
+   "at": [
+    8.4,
+    13.4
+   ],
+   "text": "smooth all round",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "md==0"
+  },
+  {
+   "type": "text",
+   "id": "t578",
+   "at": [
+    8.4,
+    13.4
+   ],
+   "text": "steady swirls behind",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "visible": "md==1"
+  },
+  {
+   "type": "text",
+   "id": "t579",
+   "at": [
+    8.4,
+    13.4
+   ],
+   "text": "turbulent wake",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "md==2"
+  },
+  {
+   "type": "text",
+   "id": "t580",
+   "at": [
+    6.45,
+    4.7
+   ],
+   "text": "v = {{v<1 ? v : round(v,1)|2}} m/s     D = {{D|2}} m",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!crp"
+  },
+  {
+   "type": "text",
+   "id": "t581",
+   "at": [
+    6.45,
+    4.7
+   ],
+   "text": "a very small, very slow body",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "crp"
+  },
+  {
+   "type": "text",
+   "id": "t582",
+   "at": [
+    1.9,
+    3.85
+   ],
+   "text": "wake width",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "!cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r583",
+   "x": 3.85,
+   "y": 3.6,
+   "w": "max(0.03,wk*3.2)",
+   "h": 0.5,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t584",
+   "at": [
+    1.9,
+    3.85
+   ],
+   "text": "sphere",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r585",
+   "x": 3.85,
+   "y": 3.65,
+   "w": "max(0.03,(md==0 ? 0 : 0.75*gr)*5)",
+   "h": 0.4,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t586",
+   "at": [
+    1.9,
+    3.23
+   ],
+   "text": "flat plate",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r587",
+   "x": 3.85,
+   "y": 3.03,
+   "w": "max(0.03,(md==0 ? 0 : 1.2*gr)*5)",
+   "h": 0.4,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t588",
+   "at": [
+    1.9,
+    2.6100000000000003
+   ],
+   "text": "car",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r589",
+   "x": 3.85,
+   "y": 2.41,
+   "w": "max(0.03,(md==0 ? 0 : 0.85*gr)*5)",
+   "h": 0.4,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t590",
+   "at": [
+    1.9,
+    1.9900000000000002
+   ],
+   "text": "teardrop",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "rect",
+   "id": "r591",
+   "x": 3.85,
+   "y": 1.7900000000000003,
+   "w": "max(0.03,(md==0 ? 0 : 0.18*gr)*5)",
+   "h": 0.4,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t592",
+   "at": [
+    6.45,
+    2.35
+   ],
+   "text": "wake and swirls are ILLUSTRATIVE",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "text",
+   "id": "t593",
+   "at": [
+    6.45,
+    1.75
+   ],
+   "text": "screen speed is compressed, not to scale",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "!cmp"
+  },
+  {
+   "type": "button",
+   "id": "b594",
+   "at": [
+    3.6,
+    0.85
+   ],
+   "w": 2.6,
+   "h": 0.85,
+   "text": "Slower",
+   "role": "m1",
+   "press": [
+    {
+     "add": "lv",
+     "by": "-0.5"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b595",
+   "at": [
+    6.9,
+    0.85
+   ],
+   "w": 2.6,
+   "h": 0.85,
+   "text": "Faster",
+   "role": "m1",
+   "press": [
+    {
+     "add": "lv",
+     "by": "0.5"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b596",
+   "at": [
+    10.4,
+    0.85
+   ],
+   "w": 2.9,
+   "h": 0.85,
+   "text": "Next shape",
+   "role": "warm",
+   "press": [
+    {
+     "set": "obj",
+     "to": "mod(obj,4)+1"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Smoke past a sphere",
+   "text": "Air at 1 m/s flows past a 0.10 m sphere. The Reynolds number is about **6700**, and the wake behind is restless.",
+   "actions": [
+    {
+     "set": {
+      "obj": 1,
+      "lv": 0,
+      "D": 0.1,
+      "sm": 1,
+      "cmp": 0,
+      "crp": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict: best shape",
+   "text": "Four bodies of the same size face the same wind. Which shape leaves the **smallest** wake?",
+   "actions": [
+    {
+     "set": {
+      "obj": 2,
+      "lv": 0,
+      "D": 0.1,
+      "cmp": 0,
+      "crp": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Side by side",
+   "text": "The flat plate leaves the widest wake and the **teardrop** the smallest: the air can close up gently behind it.",
+   "actions": [
+    {
+     "set": {
+      "obj": 4,
+      "lv": 0,
+      "D": 0.1,
+      "cmp": 1,
+      "crp": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Creeping flow (reference)",
+   "text": "For Re below about 1, for example a tiny fog droplet, the flow closes smoothly behind with no wake. These sliders do not reach that range, so this is a reference picture.",
+   "actions": [
+    {
+     "set": {
+      "obj": 1,
+      "lv": -2,
+      "D": 0.05,
+      "cmp": 0,
+      "crp": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Steady swirls",
+   "text": "At \\( D = 0.05 \\) m, slow the air until Re is close to 33. Two steady swirls stay behind the body.",
+   "actions": [
+    {
+     "set": {
+      "obj": 1,
+      "lv": 0,
+      "D": 0.05,
+      "cmp": 0,
+      "crp": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Fast and large",
+   "text": "A 1.0 m body at 20 m/s gives Re of about **1.3 million**: fully turbulent behind.",
+   "actions": [
+    {
+     "set": {
+      "obj": 3,
+      "D": 1.0,
+      "lv": 1.3,
+      "cmp": 0,
+      "crp": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Reynolds number",
+   "value": "{{Re2|0}}",
+   "role": "ans",
+   "when": "!crp"
+  },
+  {
+   "label": "Reynolds number",
+   "value": "below 1 (reference)",
+   "role": "ans",
+   "when": "crp"
+  },
+  {
+   "label": "Regime",
+   "value": "{{if md==0 | smooth | }}{{if md==1 | steady wake | }}{{if md==2 | turbulent wake | }}",
+   "role": "warm"
+  },
+  {
+   "label": "Speed",
+   "value": "{{v<1 ? v : round(v,1)|2}} m/s",
+   "role": "flow",
+   "when": "!crp"
+  },
+  {
+   "label": "Size",
+   "value": "{{D|2}} m",
+   "role": "wall",
+   "when": "!crp"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Reynolds number",
+   "tex": "Re=\\dfrac{\\rho vD}{\\eta},\\quad\\rho_{air}=1.2,\\;\\eta=1.8\\times10^{-5}",
+   "text": "Bands used in the picture (illustrative): below 1 smooth, 1 to 2000 steady wake, above 2000 turbulent."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which shape leaves the smallest wake?",
+   "options": [
+    {
+     "id": "a",
+     "label": "sphere"
+    },
+    {
+     "id": "b",
+     "label": "flat plate"
+    },
+    {
+     "id": "c",
+     "label": "car body"
+    },
+    {
+     "id": "d",
+     "label": "teardrop"
+    }
+   ],
+   "answer": "d",
+   "hint": "Which one lets the air come together again gently?",
+   "explain": "The streamlined teardrop has the smallest wake and the least drag."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "With D = 0.05 m, what air speed (m/s) gives Re close to 33?",
+   "answer": 0.01,
+   "hint": "v = Re η / (ρ D).",
+   "explain": "v = 33 × 1.8e-5 / (1.2 × 0.05) = 0.0099 ≈ 0.01 m/s.",
+   "tolerance": 0.0008,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "Re = ρvD/η.",
+  "Higher Re and blunt shapes: bigger, turbulent wakes.",
+  "Streamlined bodies leave small wakes."
+ ],
+ "notes": [
+  "Flow ahead of the body: potential flow round a cylinder. The wake is an illustration, not a computation."
+ ],
+ "scene3d": {
+  "type": "fl-tunnel",
+  "label": "3-D wind tunnel"
+ }
+}

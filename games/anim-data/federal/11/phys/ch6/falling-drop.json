@@ -1,0 +1,839 @@
+{
+ "id": "g11-phys-c6-falling-drop",
+ "title": "Falling drop: how terminal velocity builds up",
+ "summary": "A water drop speeds up until Stokes drag equals its weight; double the radius and the terminal velocity becomes four times larger.",
+ "alt": "A falling droplet with weight and drag arrows beside a live velocity-time graph. Radius {{r|3}} mm, speed {{v|3}} m/s, terminal velocity {{vt|3}} m/s.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "up": {
+   "label": "Upward force",
+   "color": "#16a34a",
+   "text": "Upthrust, lift or the push upward.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "m1": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "Drop radius (mm)",
+   "type": "number",
+   "min": 0.01,
+   "max": 0.08,
+   "step": 0.005,
+   "default": 0.05,
+   "unit": "mm",
+   "role": "m1"
+  },
+  {
+   "id": "cmp",
+   "label": "Race a second drop",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "r2",
+   "label": "Second radius (mm)",
+   "type": "number",
+   "min": 0.01,
+   "max": 0.08,
+   "step": 0.005,
+   "default": 0.025,
+   "unit": "mm",
+   "role": "m2",
+   "enabledWhen": "cmp"
+  },
+  {
+   "id": "slow",
+   "label": "Slow motion (times)",
+   "type": "number",
+   "min": 10,
+   "max": 200,
+   "step": 10,
+   "default": 50
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “at v_t there are no forces”",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "u",
+   "label": "Time on screen",
+   "type": "clock",
+   "min": 0,
+   "max": 60,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "eta": "1.8e-5",
+  "rm": "r/1000",
+  "vt": "2*1000*9.8*rm*rm/(9*eta)",
+  "tc": "2*1000*rm*rm/(9*eta)",
+  "ts": "u/slow",
+  "v": "vt*(1-exp(-ts/tc))",
+  "yd": "vt*(ts-tc*(1-exp(-ts/tc)))",
+  "Wn": "1000*4/3*pi*pow(rm,3)*9.8*1e9",
+  "Fn": "6*pi*eta*rm*v*1e9",
+  "Re": "1.2*v*2*rm/eta",
+  "rm2": "r2/1000",
+  "vt2": "2*1000*9.8*rm2*rm2/(9*eta)",
+  "tc2": "2*1000*rm2*rm2/(9*eta)",
+  "v2": "vt2*(1-exp(-ts/tc2))",
+  "yd2": "vt2*(ts-tc2*(1-exp(-ts/tc2)))",
+  "tg": "cmp ? max(5*tc,5*tc2) : 5*tc",
+  "vg": "cmp ? 1.15*max(vt,vt2) : 1.15*vt",
+  "dx": "cmp ? 1.45 : 2.6",
+  "rd": "0.2+r*13",
+  "rd2": "0.2+r2*13"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r1",
+   "x": 0.35,
+   "y": 1.9,
+   "w": 4.6,
+   "h": 11.7,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "repeat",
+   "id": "rp3",
+   "count": "8",
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c2",
+    "c": [
+     "0.8+mod(i*1.37,3.7)",
+     "2.1+mod(i*1.53+yd*220,11.2)"
+    ],
+    "r": 0.07,
+    "role": "wall",
+    "fill": "wall",
+    "fillOpacity": 0.5,
+    "strokeWidth": 0
+   }
+  },
+  {
+   "type": "text",
+   "id": "t4",
+   "at": [
+    2.6,
+    14.2
+   ],
+   "text": "air",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c5",
+   "c": [
+    "dx",
+    "8"
+   ],
+   "r": "rd",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "vector",
+   "id": "v6",
+   "from": [
+    "dx",
+    "8-rd"
+   ],
+   "to": [
+    "dx",
+    "8-rd-2.2"
+   ],
+   "role": "down",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "text",
+   "id": "t7",
+   "at": [
+    "dx+0.5",
+    "8-rd-1.9"
+   ],
+   "text": "W",
+   "role": "down",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v8",
+   "from": [
+    "dx",
+    "8+rd"
+   ],
+   "to": [
+    "dx",
+    "8+rd+2.2*Fn/Wn"
+   ],
+   "role": "up",
+   "strokeWidth": 4.5,
+   "visible": "Fn/Wn>0.04"
+  },
+  {
+   "type": "text",
+   "id": "t9",
+   "at": [
+    "dx+0.6",
+    "8+rd+1.1"
+   ],
+   "text": "F_d",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "visible": "Fn/Wn>0.4"
+  },
+  {
+   "type": "circle",
+   "id": "c10",
+   "c": [
+    "3.8",
+    "8"
+   ],
+   "r": "rd2",
+   "role": "m2",
+   "fill": "m2",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.5,
+   "visible": "cmp"
+  },
+  {
+   "type": "vector",
+   "id": "v11",
+   "from": [
+    "3.8",
+    "8-rd2"
+   ],
+   "to": [
+    "3.8",
+    "8-rd2-2.2"
+   ],
+   "role": "down",
+   "strokeWidth": 4.5,
+   "visible": "cmp"
+  },
+  {
+   "type": "vector",
+   "id": "v12",
+   "from": [
+    "3.8",
+    "8+rd2"
+   ],
+   "to": [
+    "3.8",
+    "8+rd2+2.2*(1-exp(-ts/tc2))"
+   ],
+   "role": "up",
+   "strokeWidth": 4.5,
+   "visible": "cmp && ts>0.001"
+  },
+  {
+   "type": "text",
+   "id": "t13",
+   "at": [
+    2.6,
+    2.4
+   ],
+   "text": "drop magnified ×{{rd*7/r|int}} (about)",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t14",
+   "at": [
+    "dx",
+    "8-rd-2.7"
+   ],
+   "text": "fallen {{yd*100|1}} cm",
+   "role": "m1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v15",
+   "from": [
+    6.45,
+    7.1
+   ],
+   "to": [
+    12.6,
+    7.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v16",
+   "from": [
+    6.45,
+    7.1
+   ],
+   "to": [
+    6.45,
+    12.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t17",
+   "at": [
+    7.3500000000000005,
+    12.85
+   ],
+   "text": "v (m/s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t18",
+   "at": [
+    12.05,
+    6.1499999999999995
+   ],
+   "text": "t (s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t19",
+   "at": [
+    9.35,
+    6.6499999999999995
+   ],
+   "text": "{{tg/2|3}}",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s20",
+   "from": [
+    9.35,
+    7.0
+   ],
+   "to": [
+    9.35,
+    7.199999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "plot",
+   "id": "g21",
+   "role": "m1",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    "min(ts,tg)"
+   ],
+   "x": "6.45+q/tg*5.8",
+   "y": "7.1+vt*(1-exp(-q/tc))/vg*5.0",
+   "var": "q",
+   "visible": "ts>0.0005"
+  },
+  {
+   "type": "plot",
+   "id": "g22",
+   "role": "m2",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    "min(ts,tg)"
+   ],
+   "x": "6.45+q/tg*5.8",
+   "y": "7.1+vt2*(1-exp(-q/tc2))/vg*5.0",
+   "var": "q",
+   "visible": "cmp && ts>0.0005"
+  },
+  {
+   "type": "segment",
+   "id": "s23",
+   "from": [
+    6.45,
+    "7.1+vt/vg*5.0"
+   ],
+   "to": [
+    12.25,
+    "7.1+vt/vg*5.0"
+   ],
+   "role": "m1",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "id": "t24",
+   "at": [
+    "7.95",
+    "7.1+vt/vg*5.0+0.35"
+   ],
+   "text": "v_t = {{vt|3}}",
+   "role": "m1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s25",
+   "from": [
+    6.45,
+    "7.1+vt2/vg*5.0"
+   ],
+   "to": [
+    12.25,
+    "7.1+vt2/vg*5.0"
+   ],
+   "role": "m2",
+   "strokeWidth": 2,
+   "dash": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "text",
+   "id": "t26",
+   "at": [
+    "10.850000000000001",
+    "7.1+vt2/vg*5.0-0.35"
+   ],
+   "text": "v_t = {{vt2|3}}",
+   "role": "m2",
+   "size": "s",
+   "bold": true,
+   "visible": "cmp"
+  },
+  {
+   "type": "circle",
+   "id": "c27",
+   "c": [
+    "6.45+min(ts,tg)/tg*5.8",
+    "7.1+v/vg*5.0"
+   ],
+   "r": 0.17,
+   "role": "m1",
+   "fill": "m1",
+   "fillOpacity": 1,
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "c28",
+   "c": [
+    "6.45+tc/tg*5.8",
+    "7.1+0.6321*vt/vg*5.0"
+   ],
+   "r": 0.13,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "ts>=tc"
+  },
+  {
+   "type": "text",
+   "id": "t29",
+   "at": [
+    "6.45+tc/tg*5.8+0.9",
+    "7.1+0.6321*vt/vg*5.0-0.45"
+   ],
+   "text": "at τ: 63%",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "ts>=tc && !cmp"
+  },
+  {
+   "type": "text",
+   "id": "t30",
+   "at": [
+    9.2,
+    5.2
+   ],
+   "text": "v = {{v|3}} m/s",
+   "role": "m1",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t31",
+   "at": [
+    9.2,
+    4.4
+   ],
+   "text": "W = {{Wn|2}} nN   F_d = {{Fn|2}} nN",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t32",
+   "at": [
+    9.2,
+    3.65
+   ],
+   "text": "τ = {{tc|4}} s   Re = {{Re|1}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t33",
+   "at": [
+    9.0,
+    2.9
+   ],
+   "text": "Re > 1: Stokes law only approximate",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "Re>1"
+  },
+  {
+   "type": "text",
+   "id": "t34",
+   "at": [
+    2.6,
+    13.1
+   ],
+   "text": "balanced: net force = 0",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "wr && v>0.995*vt"
+  },
+  {
+   "type": "button",
+   "id": "b35",
+   "at": [
+    2.2,
+    1.05
+   ],
+   "w": 2.6,
+   "h": 0.85,
+   "text": "Release",
+   "role": "ok",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b36",
+   "at": [
+    6.45,
+    1.05
+   ],
+   "w": 2.6,
+   "h": 0.85,
+   "text": "Pause / Go",
+   "role": "m1",
+   "press": [
+    {
+     "toggle": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b37",
+   "at": [
+    10.7,
+    1.05
+   ],
+   "w": 2.6,
+   "h": 0.85,
+   "text": "Reset",
+   "role": "wall",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A drop is released",
+   "text": "Two forces act: weight \\( W \\) (down) and Stokes drag \\( F_d = 6\\pi\\eta r v \\) (up). Drag starts at **zero** because the speed is zero.",
+   "actions": [
+    {
+     "set": {
+      "r": 0.05,
+      "cmp": 0,
+      "wr": 0,
+      "slow": 50,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 9
+     },
+     "at": 150,
+     "dur": 8000
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict before you race",
+   "text": "The radius is doubled from 0.020 mm to 0.040 mm. What happens to the terminal velocity? Choose below, then press Next.",
+   "actions": [
+    {
+     "set": {
+      "r": 0.02,
+      "cmp": 0,
+      "wr": 0,
+      "u": 12
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Race them",
+   "text": "The 0.040 mm drop levels off **four times** higher: \\( v_t = \\dfrac{2\\rho g r^2}{9\\eta} \\propto r^2 \\).",
+   "actions": [
+    {
+     "set": {
+      "r": 0.02,
+      "r2": 0.04,
+      "cmp": 1,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 20
+     },
+     "at": 150,
+     "dur": 9000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Find the radius",
+   "text": "Change the radius until the terminal velocity is close to 0.19 m/s.",
+   "actions": [
+    {
+     "set": {
+      "cmp": 0,
+      "r": 0.05,
+      "u": 30
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea: no forces",
+   "text": "“At terminal velocity there are no forces” is wrong. Weight and drag are both still there. They are **equal and opposite**, so the net force and the acceleration are zero.",
+   "actions": [
+    {
+     "set": {
+      "cmp": 0,
+      "r": 0.05,
+      "wr": 1,
+      "u": 20
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Speed v",
+   "value": "{{v|3}} m/s",
+   "role": "m1"
+  },
+  {
+   "label": "Terminal velocity v_t",
+   "value": "{{vt|3}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "Time constant τ",
+   "value": "{{tc|4}} s",
+   "role": "warm"
+  },
+  {
+   "label": "Weight / drag",
+   "value": "{{Wn|2}} / {{Fn|2}} nN",
+   "role": "down"
+  },
+  {
+   "label": "Net force",
+   "value": "{{Wn-Fn|2}} nN",
+   "role": "wall"
+  },
+  {
+   "label": "Reynolds number",
+   "value": "{{Re|1}}",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Terminal velocity",
+   "tex": "v_t=\\dfrac{2\\rho g r^2}{9\\eta}",
+   "text": "Water drop in air, η = 1.8 × 10⁻⁵ Pa s. Upthrust of air is neglected (about 0.1%)."
+  },
+  {
+   "title": "Approach to v_t (beyond the book)",
+   "tex": "v=v_t\\left(1-e^{-t/\\tau}\\right),\\quad \\tau=\\dfrac{2\\rho r^2}{9\\eta}",
+   "text": "At t = τ the speed is 63% of v_t."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The radius is doubled from 0.020 mm to 0.040 mm. The terminal velocity becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "2 times"
+    },
+    {
+     "id": "b",
+     "label": "4 times"
+    },
+    {
+     "id": "c",
+     "label": "8 times"
+    }
+   ],
+   "answer": "b",
+   "hint": "Look at the power of r in the formula.",
+   "explain": "\\( v_t \\propto r^2 \\), so \\( 2^2 = 4 \\): 0.048 m/s becomes 0.194 m/s."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Find a radius (in mm) that gives a terminal velocity close to 0.19 m/s.",
+   "answer": 0.04,
+   "hint": "v_t grows as r². At 0.020 mm it is 0.048 m/s.",
+   "explain": "0.040 mm gives 0.194 m/s.",
+   "tolerance": 0.001,
+   "unit": "mm"
+  }
+ ],
+ "takeaways": [
+  "Drag is proportional to speed, so it grows while the drop speeds up.",
+  "Terminal velocity: drag equals weight, acceleration zero.",
+  "v_t ∝ r², so big drops fall much faster.",
+  "Stokes law is only approximate when the Reynolds number is above 1."
+ ]
+}

@@ -1,0 +1,695 @@
+{
+ "id": "g11-phys-c6-atomizer",
+ "title": "Squeeze the bulb: how an atomizer lifts liquid",
+ "summary": "Fast air across the tube mouth has lower pressure, so atmospheric pressure pushes the liquid up; it sprays only when it reaches the top.",
+ "alt": "Atomizer with air speed {{va|0}} m/s. Liquid rises {{H|1}} cm in a {{th|1}} cm tube.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward force",
+   "color": "#dc2626",
+   "text": "Weight and other downward forces.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "va",
+   "label": "Air speed (m/s)",
+   "type": "number",
+   "min": 0,
+   "max": 60,
+   "step": 0.5,
+   "default": 30,
+   "unit": "m/s",
+   "role": "flow"
+  },
+  {
+   "id": "th",
+   "label": "Tube height above liquid (cm)",
+   "type": "number",
+   "min": 2,
+   "max": 15,
+   "step": 0.5,
+   "default": 5,
+   "unit": "cm",
+   "role": "wall"
+  },
+  {
+   "id": "rho",
+   "label": "Liquid density (kg/m³)",
+   "type": "number",
+   "min": 800,
+   "max": 1000,
+   "step": 10,
+   "default": 1000,
+   "unit": "kg/m³",
+   "role": "liq"
+  },
+  {
+   "id": "vent",
+   "label": "Bottle vent open",
+   "type": "toggle",
+   "default": 1
+  }
+ ],
+ "derived": {
+  "dP": "0.5*1.29*va*va",
+  "H": "dP/(rho*9.8)*100",
+  "col": "vent ? min(H,th) : min(0.3,min(H,th))",
+  "spr": "vent && H>=th-0.00001 && va>0",
+  "tp": "3.6+th*0.55"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "pg149",
+   "pts": [
+    [
+     "2.2",
+     "0.9"
+    ],
+    [
+     "7.8",
+     "0.9"
+    ],
+    [
+     "7.8",
+     "4.4"
+    ],
+    [
+     "5.8",
+     "5.0"
+    ],
+    [
+     "4.2",
+     "5.0"
+    ],
+    [
+     "2.2",
+     "4.4"
+    ]
+   ],
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.04,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "rect",
+   "id": "r150",
+   "x": 2.3,
+   "y": 1.0,
+   "w": 5.4,
+   "h": 2.6,
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.45,
+   "strokeWidth": 0
+  },
+  {
+   "type": "segment",
+   "id": "s151",
+   "from": [
+    2.3,
+    3.6
+   ],
+   "to": [
+    7.7,
+    3.6
+   ],
+   "role": "flow",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s152",
+   "from": [
+    4.85,
+    1.25
+   ],
+   "to": [
+    4.85,
+    "tp"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s153",
+   "from": [
+    5.35,
+    1.25
+   ],
+   "to": [
+    5.35,
+    "tp"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r154",
+   "x": 4.87,
+   "y": 1.25,
+   "w": 0.46,
+   "h": "2.35+col*0.55",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.9,
+   "strokeWidth": 0
+  },
+  {
+   "type": "segment",
+   "id": "s155",
+   "from": [
+    0.9,
+    "tp+0.9"
+   ],
+   "to": [
+    6.6,
+    "tp+0.9"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s156",
+   "from": [
+    0.9,
+    "tp+0.1"
+   ],
+   "to": [
+    4.6,
+    "tp+0.1"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s157",
+   "from": [
+    5.6,
+    "tp+0.1"
+   ],
+   "to": [
+    6.6,
+    "tp+0.1"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c158",
+   "c": [
+    "0.85",
+    "tp+0.5"
+   ],
+   "r": "0.62",
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "text",
+   "id": "t159",
+   "at": [
+    "1.05",
+    "tp+1.45"
+   ],
+   "text": "bulb",
+   "role": "warm",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "beads",
+   "id": "bd160",
+   "from": "1.5",
+   "to": "8.2",
+   "off": "tp+0.5+f*0.25",
+   "speed": "0.15+va*0.1",
+   "lanes": 3,
+   "per": 9,
+   "r": 3,
+   "role": "flow",
+   "visible": "va>0",
+   "run": "va>0 ? 1 : 0"
+  },
+  {
+   "type": "beads",
+   "id": "bd161",
+   "from": "5.4",
+   "to": "10.2",
+   "off": "tp+0.5+f*(s-5.3)*0.34-(s-5.4)*(s-5.4)*0.05",
+   "speed": "0.4+va*0.09",
+   "lanes": 5,
+   "per": 7,
+   "r": 3.2,
+   "role": "liq",
+   "visible": "spr"
+  },
+  {
+   "type": "segment",
+   "id": "s162",
+   "from": [
+    "4.2",
+    "3.6+min(H,18)*0.55"
+   ],
+   "to": [
+    "6.0",
+    "3.6+min(H,18)*0.55"
+   ],
+   "role": "warm",
+   "strokeWidth": 2,
+   "dash": true,
+   "visible": "va>0 && H<th && vent"
+  },
+  {
+   "type": "vector",
+   "id": "v163",
+   "from": [
+    3.2,
+    5.0
+   ],
+   "to": [
+    3.2,
+    3.75
+   ],
+   "role": "down",
+   "strokeWidth": 3.5,
+   "visible": "vent"
+  },
+  {
+   "type": "vector",
+   "id": "v164",
+   "from": [
+    6.9,
+    5.0
+   ],
+   "to": [
+    7.45,
+    3.75
+   ],
+   "role": "down",
+   "strokeWidth": 3.5,
+   "visible": "vent"
+  },
+  {
+   "type": "text",
+   "id": "t165",
+   "at": [
+    2.1,
+    5.45
+   ],
+   "text": "air pushes",
+   "role": "down",
+   "size": "s",
+   "bold": true,
+   "visible": "vent"
+  },
+  {
+   "type": "rect",
+   "id": "r166",
+   "x": 2.9,
+   "y": 4.95,
+   "w": 0.6,
+   "h": 0.35,
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1,
+   "visible": "!vent"
+  },
+  {
+   "type": "text",
+   "id": "t167",
+   "at": [
+    2.0,
+    5.7
+   ],
+   "text": "vent closed",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "!vent"
+  },
+  {
+   "type": "text",
+   "id": "t168",
+   "at": [
+    "5.1",
+    "tp+1.5"
+   ],
+   "text": "low pressure here",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "va>8"
+  },
+  {
+   "type": "rect",
+   "id": "r169",
+   "x": 8.75,
+   "y": 0.75,
+   "w": 3.9,
+   "h": 3.75,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.07,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t170",
+   "at": [
+    10.7,
+    4.05
+   ],
+   "text": "ΔP = {{dP|0}} Pa",
+   "role": "prs",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t171",
+   "at": [
+    10.7,
+    3.3
+   ],
+   "text": "H = {{H|1}} cm",
+   "role": "liq",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t172",
+   "at": [
+    10.7,
+    2.55
+   ],
+   "text": "column {{col|1}} cm",
+   "role": "liq",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t173",
+   "at": [
+    10.7,
+    1.8
+   ],
+   "text": "tube {{th|1}} cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t174",
+   "at": [
+    10.7,
+    1.2
+   ],
+   "text": "spraying",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "spr"
+  },
+  {
+   "type": "text",
+   "id": "t175",
+   "at": [
+    10.7,
+    1.2
+   ],
+   "text": "climbing",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "!spr"
+  },
+  {
+   "type": "button",
+   "id": "b176",
+   "at": [
+    2.0,
+    13.9
+   ],
+   "w": 2.8,
+   "h": 0.85,
+   "text": "Squeeze +5",
+   "role": "flow",
+   "press": [
+    {
+     "add": "va",
+     "by": "5"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b177",
+   "at": [
+    5.4,
+    13.9
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Let go",
+   "role": "wall",
+   "press": [
+    {
+     "set": "va",
+     "to": "0"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Still air",
+   "text": "No air blows across the tube, so the liquid stands at the same level in the tube and in the bottle.",
+   "actions": [
+    {
+     "set": {
+      "va": 0,
+      "th": 5,
+      "rho": 1000,
+      "vent": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Squeeze the bulb",
+   "text": "Air rushes across the mouth of the tube. By Bernoulli, fast air means **low pressure** there. Atmospheric pressure on the liquid surface pushes the liquid up.",
+   "actions": [
+    {
+     "set": {
+      "th": 5,
+      "rho": 1000,
+      "vent": 1,
+      "va": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "va": 30
+     },
+     "at": 150,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict: lighter liquid",
+   "text": "At the same air speed, you use a liquid of **lower** density. Will the column rise more or less?",
+   "actions": [
+    {
+     "set": {
+      "va": 20,
+      "rho": 1000,
+      "th": 5,
+      "vent": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Smallest speed to spray",
+   "text": "Find the smallest air speed that makes water spray from a 5 cm tube.",
+   "actions": [
+    {
+     "set": {
+      "va": 0,
+      "rho": 1000,
+      "th": 5,
+      "vent": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea: sucking",
+   "text": "“The fast air **sucks** the liquid” is not how it works. The push comes from atmospheric pressure on the surface. Close the vent and almost nothing rises.",
+   "actions": [
+    {
+     "set": {
+      "va": 40,
+      "rho": 1000,
+      "th": 5,
+      "vent": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Pressure drop",
+   "value": "{{dP|0}} Pa",
+   "role": "prs"
+  },
+  {
+   "label": "Rise H",
+   "value": "{{H|1}} cm",
+   "role": "liq"
+  },
+  {
+   "label": "State",
+   "value": "{{if spr | spraying | liquid climbing}}",
+   "role": "ok"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Pressure drop across the mouth",
+   "tex": "\\Delta P=\\tfrac12\\rho_{air}v^2,\\quad\\rho_{air}=1.29",
+   "text": "Illustrative: air friction and surface tension ignored."
+  },
+  {
+   "title": "Height the liquid can rise",
+   "tex": "H=\\dfrac{\\rho_{air}v^2}{2\\rho_{liq}g}",
+   "text": "Spray starts when H reaches the tube height."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Use a less dense liquid at the same air speed. The column will rise:",
+   "options": [
+    {
+     "id": "a",
+     "label": "more"
+    },
+    {
+     "id": "b",
+     "label": "less"
+    },
+    {
+     "id": "c",
+     "label": "the same"
+    }
+   ],
+   "answer": "a",
+   "hint": "H has the liquid density in the denominator.",
+   "explain": "The same pressure difference holds up a taller column of a lighter liquid."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Smallest air speed (m/s) that makes water spray up a 5 cm tube? (Slider answer is fine.)",
+   "answer": 27.8,
+   "hint": "Set ρ_{air} v² / (2 ρ_{water} g) = 0.05 m.",
+   "explain": "v = √(0.05 × 2 × 1000 × 9.8 / 1.29) = 27.6 m/s, so 28 m/s on the slider.",
+   "tolerance": 0.45,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "Fast air, low pressure.",
+  "Atmospheric pressure pushes the liquid up.",
+  "H grows with v² and shrinks for denser liquids.",
+  "The bottle must let air in."
+ ]
+}

@@ -1,0 +1,1088 @@
+{
+ "id": "g11-phys-c6-venturi",
+ "title": "Venturi lab: read h, find the speed",
+ "summary": "Read the level difference of the two tubes and use it to calculate the speed in the wide pipe, like a real experimenter.",
+ "alt": "Venturi pipe with throat area {{A2|1}} cm² and level difference {{h|0}} cm.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Tanks, pipes, axes and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Flow",
+   "color": "#0891b2",
+   "text": "Moving fluid, speed and streamlines.",
+   "legend": true
+  },
+  "liq": {
+   "label": "Liquid",
+   "color": "#38bdf8",
+   "text": "The liquid.",
+   "legend": true
+  },
+  "prs": {
+   "label": "Pressure",
+   "color": "#7c3aed",
+   "text": "Pressure and pressure differences.",
+   "legend": true
+  },
+  "m2": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "A2",
+   "label": "Throat area A₂ (cm²)",
+   "type": "number",
+   "min": 2,
+   "max": 8,
+   "step": 0.5,
+   "default": 5,
+   "unit": "cm²",
+   "role": "m2"
+  },
+  {
+   "id": "h",
+   "label": "Pump dial: level difference h (cm)",
+   "type": "number",
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "default": 15,
+   "unit": "cm",
+   "role": "prs"
+  },
+  {
+   "id": "rev",
+   "label": "Reveal the working",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "mode",
+   "label": "Device",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "Venturi meter"
+    },
+    {
+     "value": 2,
+     "label": "Carburettor"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: v₂ = √(2gh)",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "v1": "sqrt(2*9.8*h/100/(pow(10/A2,2)-1))",
+  "v2": "v1*10/A2",
+  "Q": "v1",
+  "dPk": "9.8*h/100",
+  "wv": "sqrt(2*9.8*h/100)",
+  "w1": "1.17",
+  "w2": "1.17*sqrt(A2/10)",
+  "lv2": "13.1-h*0.105"
+ },
+ "shapes": [
+  {
+   "type": "plot",
+   "id": "g178",
+   "role": "liq",
+   "strokeWidth": 0,
+   "domain": [
+    0.5,
+    12.4
+   ],
+   "fn": "7.2+(w1+(w2-w1)*(clamp((x-4)/1.4,0,1)*clamp((x-4)/1.4,0,1)*(3-2*clamp((x-4)/1.4,0,1))-clamp((x-7.4)/1.4,0,1)*clamp((x-7.4)/1.4,0,1)*(3-2*clamp((x-7.4)/1.4,0,1))))",
+   "fillTo": "7.2",
+   "fillOpacity": 0.2,
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "g179",
+   "role": "liq",
+   "strokeWidth": 0,
+   "domain": [
+    0.5,
+    12.4
+   ],
+   "fn": "7.2-(w1+(w2-w1)*(clamp((x-4)/1.4,0,1)*clamp((x-4)/1.4,0,1)*(3-2*clamp((x-4)/1.4,0,1))-clamp((x-7.4)/1.4,0,1)*clamp((x-7.4)/1.4,0,1)*(3-2*clamp((x-7.4)/1.4,0,1))))",
+   "fillTo": "7.2",
+   "fillOpacity": 0.2,
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "g180",
+   "role": "wall",
+   "strokeWidth": 3,
+   "domain": [
+    0.5,
+    12.4
+   ],
+   "fn": "7.2+(w1+(w2-w1)*(clamp((x-4)/1.4,0,1)*clamp((x-4)/1.4,0,1)*(3-2*clamp((x-4)/1.4,0,1))-clamp((x-7.4)/1.4,0,1)*clamp((x-7.4)/1.4,0,1)*(3-2*clamp((x-7.4)/1.4,0,1))))",
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "g181",
+   "role": "wall",
+   "strokeWidth": 3,
+   "domain": [
+    0.5,
+    12.4
+   ],
+   "fn": "7.2-(w1+(w2-w1)*(clamp((x-4)/1.4,0,1)*clamp((x-4)/1.4,0,1)*(3-2*clamp((x-4)/1.4,0,1))-clamp((x-7.4)/1.4,0,1)*clamp((x-7.4)/1.4,0,1)*(3-2*clamp((x-7.4)/1.4,0,1))))",
+   "samples": 120
+  },
+  {
+   "type": "beads",
+   "id": "bd182",
+   "from": "0.6",
+   "to": "12.3",
+   "off": "7.2+f*0.78*(w1+(w2-w1)*(clamp((s-4)/1.4,0,1)*clamp((s-4)/1.4,0,1)*(3-2*clamp((s-4)/1.4,0,1))-clamp((s-7.4)/1.4,0,1)*clamp((s-7.4)/1.4,0,1)*(3-2*clamp((s-7.4)/1.4,0,1))))",
+   "speed": "1.15*v1*pow(w1/(w1+(w2-w1)*(clamp((s-4)/1.4,0,1)*clamp((s-4)/1.4,0,1)*(3-2*clamp((s-4)/1.4,0,1))-clamp((s-7.4)/1.4,0,1)*clamp((s-7.4)/1.4,0,1)*(3-2*clamp((s-7.4)/1.4,0,1)))),2)",
+   "lanes": 3,
+   "per": 13,
+   "r": 3.4,
+   "role": "flow"
+  },
+  {
+   "type": "text",
+   "id": "t183",
+   "at": [
+    1.55,
+    5.65
+   ],
+   "text": "A₁ v₁ →",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t184",
+   "at": [
+    11.3,
+    5.65
+   ],
+   "text": "flow →",
+   "role": "flow",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r185",
+   "x": 2.21,
+   "y": "7.2+w1",
+   "w": 0.48,
+   "h": "13.1-(7.2+w1)",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.75,
+   "strokeWidth": 0,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s186",
+   "from": [
+    2.1900000000000004,
+    "7.2+w1"
+   ],
+   "to": [
+    2.1900000000000004,
+    13.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s187",
+   "from": [
+    2.71,
+    "7.2+w1"
+   ],
+   "to": [
+    2.71,
+    13.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s188",
+   "from": [
+    2.1900000000000004,
+    "13.1"
+   ],
+   "to": [
+    2.71,
+    "13.1"
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "rect",
+   "id": "r189",
+   "x": 6.16,
+   "y": "7.2+w2",
+   "w": 0.48,
+   "h": "lv2-(7.2+w2)",
+   "role": "liq",
+   "fill": "liq",
+   "fillOpacity": 0.75,
+   "strokeWidth": 0,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s190",
+   "from": [
+    6.140000000000001,
+    "7.2+w2"
+   ],
+   "to": [
+    6.140000000000001,
+    13.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s191",
+   "from": [
+    6.66,
+    "7.2+w2"
+   ],
+   "to": [
+    6.66,
+    13.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s192",
+   "from": [
+    6.140000000000001,
+    "lv2"
+   ],
+   "to": [
+    6.66,
+    "lv2"
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s193",
+   "from": [
+    3.55,
+    13.1
+   ],
+   "to": [
+    3.9,
+    13.1
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t194",
+   "at": [
+    4.45,
+    13.1
+   ],
+   "text": "0",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s195",
+   "from": [
+    3.55,
+    12.575
+   ],
+   "to": [
+    3.75,
+    12.575
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s196",
+   "from": [
+    3.55,
+    12.049999999999999
+   ],
+   "to": [
+    3.9,
+    12.049999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t197",
+   "at": [
+    4.45,
+    12.049999999999999
+   ],
+   "text": "10",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s198",
+   "from": [
+    3.55,
+    11.525
+   ],
+   "to": [
+    3.75,
+    11.525
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s199",
+   "from": [
+    3.55,
+    11.0
+   ],
+   "to": [
+    3.9,
+    11.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t200",
+   "at": [
+    4.45,
+    11.0
+   ],
+   "text": "20",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s201",
+   "from": [
+    3.55,
+    10.475
+   ],
+   "to": [
+    3.75,
+    10.475
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s202",
+   "from": [
+    3.55,
+    9.95
+   ],
+   "to": [
+    3.9,
+    9.95
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t203",
+   "at": [
+    4.45,
+    9.95
+   ],
+   "text": "30",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s204",
+   "from": [
+    3.55,
+    9.425
+   ],
+   "to": [
+    3.75,
+    9.425
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s205",
+   "from": [
+    3.55,
+    8.899999999999999
+   ],
+   "to": [
+    3.9,
+    8.899999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t206",
+   "at": [
+    4.45,
+    8.899999999999999
+   ],
+   "text": "40",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s207",
+   "from": [
+    2.75,
+    "13.1"
+   ],
+   "to": [
+    8.0,
+    "13.1"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s208",
+   "from": [
+    6.7,
+    "lv2"
+   ],
+   "to": [
+    8.0,
+    "lv2"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "vector",
+   "id": "v209",
+   "from": [
+    7.7,
+    "(13.1+lv2)/2"
+   ],
+   "to": [
+    7.7,
+    "13.1"
+   ],
+   "role": "prs",
+   "strokeWidth": 3,
+   "visible": "mode<1.5 && h>4"
+  },
+  {
+   "type": "vector",
+   "id": "v210",
+   "from": [
+    7.7,
+    "(13.1+lv2)/2"
+   ],
+   "to": [
+    7.7,
+    "lv2"
+   ],
+   "role": "prs",
+   "strokeWidth": 3,
+   "visible": "mode<1.5 && h>4"
+  },
+  {
+   "type": "text",
+   "id": "t211",
+   "at": [
+    9.35,
+    "(13.1+lv2)/2"
+   ],
+   "text": "h = {{h|0}} cm",
+   "role": "prs",
+   "size": "m",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t212",
+   "at": [
+    4.7,
+    14.4
+   ],
+   "text": "A₁ = 10 cm²   A₂ = {{A2|1}} cm²",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t213",
+   "at": [
+    5.4,
+    5.5
+   ],
+   "text": "throat A₂",
+   "role": "m2",
+   "size": "s",
+   "bold": true,
+   "visible": "mode<1.5 && !wr"
+  },
+  {
+   "type": "rect",
+   "id": "r214",
+   "x": 3.4,
+   "y": 1.95,
+   "w": 5.6,
+   "h": 1.65,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "text",
+   "id": "t215",
+   "at": [
+    4.9,
+    2.4
+   ],
+   "text": "petrol",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s216",
+   "from": [
+    6.2,
+    2.9
+   ],
+   "to": [
+    6.2,
+    "7.2-w2"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "s217",
+   "from": [
+    6.6,
+    2.9
+   ],
+   "to": [
+    6.6,
+    "7.2-w2"
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "rect",
+   "id": "r218",
+   "x": 6.22,
+   "y": 2.9,
+   "w": 0.36,
+   "h": "min((7.2-w2-2.9),0.8+v2*v2*0.5)",
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 0,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "beads",
+   "id": "bd219",
+   "from": "6.4",
+   "to": "11.6",
+   "off": "7.2-w2*0.5+f*(s-6.3)*0.17",
+   "speed": "0.5+v2*0.8",
+   "lanes": 3,
+   "per": 6,
+   "r": 3,
+   "role": "warm",
+   "visible": "mode>1.5 && 0.8+v2*v2*0.5>=7.2-w2-2.9"
+  },
+  {
+   "type": "text",
+   "id": "t220",
+   "at": [
+    6.45,
+    10.2
+   ],
+   "text": "air in → fast in the throat → low pressure",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "text",
+   "id": "t221",
+   "at": [
+    6.45,
+    9.3
+   ],
+   "text": "petrol is pushed up and sprayed",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "text",
+   "id": "t222",
+   "at": [
+    6.45,
+    11.1
+   ],
+   "text": "Carburettor (illustrative)",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "mode>1.5"
+  },
+  {
+   "type": "text",
+   "id": "t223",
+   "at": [
+    6.45,
+    4.55
+   ],
+   "text": "ΔP = ρgh = {{dPk|2}} kPa",
+   "role": "prs",
+   "size": "s",
+   "bold": true,
+   "visible": "rev && mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t224",
+   "at": [
+    6.45,
+    3.7
+   ],
+   "text": "v₁ = √(2gh / ((A₁/A₂)² − 1)) = {{v1|3}} m/s",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "rev && mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t225",
+   "at": [
+    6.45,
+    2.85
+   ],
+   "text": "v₂ = A₁v₁/A₂ = {{v2|2}} m/s",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "visible": "rev && mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t226",
+   "at": [
+    6.45,
+    2.05
+   ],
+   "text": "Q = A₁v₁ = {{Q|2}} L/s",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "visible": "rev && mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t227",
+   "at": [
+    6.45,
+    3.6
+   ],
+   "text": "Read h, predict v₁, then reveal.",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "!rev && mode<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t228",
+   "at": [
+    6.45,
+    5.45
+   ],
+   "text": "wrong: v₂ = √(2gh) = {{wv|2}} m/s ✗",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr && mode<1.5"
+  },
+  {
+   "type": "button",
+   "id": "b229",
+   "at": [
+    2.0,
+    0.95
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Pump −5",
+   "role": "wall",
+   "press": [
+    {
+     "add": "h",
+     "by": "-5"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b230",
+   "at": [
+    6.45,
+    0.95
+   ],
+   "w": 3.4,
+   "h": 0.85,
+   "text": "Reveal / hide",
+   "role": "ans",
+   "press": [
+    {
+     "toggle": "rev"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b231",
+   "at": [
+    10.9,
+    0.95
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Pump +5",
+   "role": "flow",
+   "press": [
+    {
+     "add": "h",
+     "by": "5"
+    }
+   ]
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "6.4",
+    "7.2-w2"
+   ],
+   "drag": {
+    "A2": "10*pow((7.2-py)/1.17,2)"
+   },
+   "role": "m2",
+   "label": "Drag the throat wider or narrower"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Read the tubes",
+   "text": "Water is pumped through the pipe. The level in the throat tube is lower, so the **pressure there is lower**. Read \\( h \\) from the scale.",
+   "actions": [
+    {
+     "set": {
+      "A2": 5,
+      "h": 15,
+      "rev": 0,
+      "mode": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict v₁",
+   "text": "With \\( A_1 = 10 \\) cm², \\( A_2 = 5 \\) cm² and \\( h = 15 \\) cm, work out the speed in the wide pipe.",
+   "actions": [
+    {
+     "set": {
+      "A2": 5,
+      "h": 15,
+      "rev": 0,
+      "mode": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal the working",
+   "text": "Bernoulli gives \\( P_1 - P_2 = \\tfrac12\\rho(v_2^2 - v_1^2) \\), continuity gives \\( v_2 = A_1v_1/A_2 \\), and \\( P_1 - P_2 = \\rho g h \\).",
+   "actions": [
+    {
+     "set": {
+      "A2": 5,
+      "h": 15,
+      "rev": 1,
+      "mode": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Narrower throat",
+   "text": "Keep \\( h = 15 \\) cm and change the throat to \\( A_2 = 2 \\) cm². Will the calculated \\( v_1 \\) rise or fall?",
+   "actions": [
+    {
+     "set": {
+      "A2": 2,
+      "h": 15,
+      "rev": 0,
+      "mode": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "\\( v_2 = \\sqrt{2gh} \\) ignores the speed the water **already had** in the wide part. Use continuity together with Bernoulli.",
+   "actions": [
+    {
+     "set": {
+      "A2": 5,
+      "h": 15,
+      "rev": 1,
+      "mode": 1,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Same idea in an engine",
+   "text": "In a carburettor, air speeds up in the throat. The low pressure there lets petrol rise and spray into the air.",
+   "actions": [
+    {
+     "set": {
+      "A2": 3,
+      "h": 25,
+      "rev": 0,
+      "mode": 2,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "v₁",
+   "value": "{{v1|3}} m/s",
+   "role": "ans",
+   "when": "rev"
+  },
+  {
+   "label": "v₂",
+   "value": "{{v2|2}} m/s",
+   "role": "flow",
+   "when": "rev"
+  },
+  {
+   "label": "Q",
+   "value": "{{Q|2}} L/s",
+   "role": "flow",
+   "when": "rev"
+  },
+  {
+   "label": "P₁ − P₂",
+   "value": "{{dPk|2}} kPa",
+   "role": "prs",
+   "when": "rev"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Venturi speed",
+   "tex": "v_1=\\sqrt{\\dfrac{2gh}{(A_1/A_2)^2-1}}",
+   "text": "Horizontal pipe, ideal water."
+  },
+  {
+   "title": "Flow rate",
+   "tex": "Q=A_1v_1",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A₂ = 5 cm², h = 15 cm. Find v₁ in m/s (within 2%).",
+   "answer": 0.99,
+   "hint": "(A₁/A₂)² − 1 = 3.",
+   "explain": "v₁ = √(2 × 9.8 × 0.15 / 3) = √0.98 = 0.990 m/s.",
+   "tolerance": 0.02,
+   "unit": "m/s"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "With the same h = 15 cm and A₂ = 2 cm², v₁ will:",
+   "options": [
+    {
+     "id": "a",
+     "label": "rise"
+    },
+    {
+     "id": "b",
+     "label": "fall"
+    },
+    {
+     "id": "c",
+     "label": "stay the same"
+    }
+   ],
+   "answer": "b",
+   "hint": "(A₁/A₂)² − 1 becomes much bigger.",
+   "explain": "v₁ = √(2.94/24) = 0.350 m/s: it falls."
+  }
+ ],
+ "takeaways": [
+  "Lower level in the throat tube means lower pressure and higher speed.",
+  "v₁ comes from h and the two areas.",
+  "Do not use √(2gh) for a venturi: the water already moves in the wide part."
+ ]
+}
