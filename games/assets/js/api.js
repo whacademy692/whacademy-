@@ -9,7 +9,7 @@
  * deployed Web App URL and API key before going live (Step 15).
  */
 
-const API_BASE_URL = 'https://gbgcaonmdekumluwgwvn.supabase.co/functions/v1/api';
+const API_BASE_URL = 'https://api.whacademypk.com';
 const API_KEY = 'Jdb-iJByoQ-WA0UwlQrorQOH77buDQjepPH0y2SsDyo';
 
 const Api = (() => {

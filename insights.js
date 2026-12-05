@@ -18,7 +18,7 @@
   'use strict';
 
   // Same endpoint + public API key the rest of the site uses (games/assets/js/api.js).
-  var API_BASE_URL = 'https://gbgcaonmdekumluwgwvn.supabase.co/functions/v1/api';
+  var API_BASE_URL = 'https://api.whacademypk.com';
   var API_KEY = 'Jdb-iJByoQ-WA0UwlQrorQOH77buDQjepPH0y2SsDyo';
 
   var TEXT_MAX = 5000;

@@ -2,7 +2,7 @@
 // Same wire format as the rest of the site: POST text/plain JSON { operation, apiKey, token, ...params } -> { success, data, error }.
 // Pure ES module, no DOM needed (fetch + storages are injectable so it can be tested in Node).
 
-export const API_BASE_URL = 'https://gbgcaonmdekumluwgwvn.supabase.co/functions/v1/api';
+export const API_BASE_URL = 'https://api.whacademypk.com';
 export const API_KEY = 'Jdb-iJByoQ-WA0UwlQrorQOH77buDQjepPH0y2SsDyo';   // public client key (same one api.js ships)
 
 const b64urlDecode = (s) => {
