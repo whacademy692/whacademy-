@@ -15,7 +15,8 @@
 // v180: Class 11 Physics Unit 5 (Work and Energy) game content + notes page; Unit 4 notes page head fixed.
 // v182: Class 11 Physics Unit 5 (Work and Energy) animations and questions; Unit 6 (Fluid Mechanics) notes page, animations, 3-D models and questions.
 // v183: API requests now go through api.whacademypk.com (Cloudflare Worker).
-const CACHE_VERSION = 'wha-v183';
+// v184: Class 11 Physics Unit 7 (Physics of Solids) game content + notes page added.
+const CACHE_VERSION = 'wha-v184';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

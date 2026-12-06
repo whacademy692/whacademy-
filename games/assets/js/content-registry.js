@@ -1441,9 +1441,9 @@ window.WHA_CONTENT = {
             "n": 7,
             "unit": 7,
             "title": "Physics of Solids",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-11/physics/physics-of-solids.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=11/phys/physics_of_solids"
           },
           {
             "n": 8,
