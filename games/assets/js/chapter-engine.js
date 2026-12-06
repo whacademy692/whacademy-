@@ -2579,7 +2579,8 @@
     // straight through.
     var missedIds = wrongQuestionIds.slice();
     var pool = [];
-    practiceBanks().forEach(function (b) { pool = pool.concat(b.questions); });
+    // Split banks load on demand: skip any bank not loaded in this session.
+    practiceBanks().forEach(function (b) { pool = pool.concat(b.questions || []); });
     var missed = pool.filter(function (q) { return missedIds.indexOf(q.id) !== -1; });
 
     if (!missed.length) {
