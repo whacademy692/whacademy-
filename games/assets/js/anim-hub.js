@@ -177,8 +177,7 @@
   function chapterTabs(g, ch) {
     var sections = ch.sections;
     var open = tabState[ch.n];
-    if (!validKey(ch, open)) open = sections[0].key;
-    tabState[ch.n] = open;
+    if (!validKey(ch, open)) open = sections[0].key;   // do not store the fallback: another subject may share this chapter number
     var by = {};
     ch.rows.forEach(function (r) { var k = r.anim.section || sections[0].key; (by[k] = by[k] || []).push(r); });
 
@@ -244,7 +243,12 @@
 
   /* ------------------------------------------------------------------ chapter card (landing) */
   function isOpen(group, ch) {
-    return !!openCh && openCh.n === ch.n && (openCh.key === null || openCh.key === group.key);
+    if (!openCh || openCh.n !== ch.n) return false;
+    if (openCh.key !== null) return openCh.key === group.key;
+    // "#7-exercise" (a lesson's Back link): when two subjects have a chapter 7, open the one that has this tab
+    return !openCh.sec || validKey(ch, openCh.sec) || !allRows.some(function (r) {
+      return r.chapterN === openCh.n && (r.sections || []).some(function (s) { return s.key === openCh.sec; });
+    });
   }
   function openChapter(key, n) {
     openCh = { key: key, n: n };
@@ -410,7 +414,7 @@
   function readHash() {
     var h = window.location.hash || '';
     var m = /^#(\d+)-(.+)$/.exec(h);
-    if (m) { var n = parseInt(m[1], 10); tabState[n] = decodeURIComponent(m[2]); openCh = { key: null, n: n }; return; }
+    if (m) { var n = parseInt(m[1], 10); tabState[n] = decodeURIComponent(m[2]); openCh = { key: null, n: n, sec: tabState[n] }; return; }
     var m2 = /^#(\d+)$/.exec(h);
     if (m2) { openCh = { key: null, n: parseInt(m2[1], 10) }; return; }
     openCh = null;

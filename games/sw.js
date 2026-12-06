@@ -16,7 +16,8 @@
 // v182: Class 11 Physics Unit 5 (Work and Energy) animations and questions; Unit 6 (Fluid Mechanics) notes page, animations, 3-D models and questions.
 // v183: API requests now go through api.whacademypk.com (Cloudflare Worker).
 // v184: Class 11 Physics Unit 7 (Physics of Solids) game content + notes page added.
-const CACHE_VERSION = 'wha-v184';
+// v185: Class 11 Physics Unit 7 (Physics of Solids) animations, 3-D models and advanced-game questions added; chapter-tab Back link fixed.
+const CACHE_VERSION = 'wha-v185';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -50,7 +51,7 @@ const STATIC_ASSETS = [
   'assets/css/pages/requests.css', 'assets/js/requests.js',
   'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',
   'assets/js/anim-expr.js', 'assets/js/anim-engine.js', 'assets/js/anim-shapes.js', 'assets/js/anim-ui.js',
-  'assets/js/anim-controls.js', 'assets/js/anim-scenes.js', 'assets/js/anim-fluid.js', 'assets/css/pages/anim-scenes.css',
+  'assets/js/anim-controls.js', 'assets/js/anim-scenes.js', 'assets/js/anim-fluid.js', 'assets/js/anim-solid.js', 'assets/css/pages/anim-scenes.css',
   'assets/css/pages/boss-battle.css', 'assets/js/boss-battle.js', 'assets/js/badges.js',
   'assets/css/pages/boss-steps.css', 'assets/css/pages/boss-badges.css', 'assets/js/katex-render.js',
   'assets/css/pages/boss-kpk-exam.css', 'assets/js/boss-kpk-exam.js',
