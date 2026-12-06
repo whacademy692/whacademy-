@@ -1,0 +1,723 @@
+{
+ "id": "g11-phys-c7-unit-cell",
+ "title": "Slice the unit cell: SC, BCC and FCC",
+ "summary": "Count the atoms that really belong to one cubic cell by cutting away the parts that belong to neighbouring cells.",
+ "alt": "The front face of a cubic unit cell with its atoms, which can be sliced at the cell faces.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Original shape",
+   "color": "#94a3b8",
+   "text": "The shape before loading.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ty",
+   "label": "Cell type",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "simple cubic (SC)"
+    },
+    {
+     "value": 1,
+     "label": "body-centred (BCC)"
+    },
+    {
+     "value": 2,
+     "label": "face-centred (FCC)"
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "label": "Slice (0 = whole atoms, 1 = cut)",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0,
+   "role": "chg"
+  },
+  {
+   "id": "nb",
+   "label": "Show neighbouring cells",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: count every sphere you see",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "r": "ty==0 ? 0.5 : (ty==1 ? sqrt(3)/4 : sqrt(2)/4)",
+  "n": "ty==0 ? 1 : (ty==1 ? 2 : 4)",
+  "cn": "ty==0 ? 6 : (ty==1 ? 8 : 12)",
+  "pk": "n*4/3*pi*pow(r,3)*100",
+  "seen": "ty==0 ? 8 : (ty==1 ? 9 : 14)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s44",
+   "from": [
+    0.15,
+    6.2
+   ],
+   "to": [
+    3.95,
+    6.2
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "visible": "nb>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s45",
+   "from": [
+    8.95,
+    6.2
+   ],
+   "to": [
+    12.75,
+    6.2
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "visible": "nb>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s46",
+   "from": [
+    0.15,
+    11.2
+   ],
+   "to": [
+    3.95,
+    11.2
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "visible": "nb>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s47",
+   "from": [
+    8.95,
+    11.2
+   ],
+   "to": [
+    12.75,
+    11.2
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "visible": "nb>0.5"
+  },
+  {
+   "type": "sector",
+   "id": "out0",
+   "c": [
+    3.95,
+    6.2
+   ],
+   "r": "5*r",
+   "from": 90,
+   "to": 360,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1.5,
+   "opacity": "1-cut"
+  },
+  {
+   "type": "sector",
+   "id": "in0",
+   "c": [
+    3.95,
+    6.2
+   ],
+   "r": "5*r",
+   "from": 0,
+   "to": 90,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2
+  },
+  {
+   "type": "sector",
+   "id": "out1",
+   "c": [
+    8.95,
+    6.2
+   ],
+   "r": "5*r",
+   "from": 180,
+   "to": 450,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1.5,
+   "opacity": "1-cut"
+  },
+  {
+   "type": "sector",
+   "id": "in1",
+   "c": [
+    8.95,
+    6.2
+   ],
+   "r": "5*r",
+   "from": 90,
+   "to": 180,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2
+  },
+  {
+   "type": "sector",
+   "id": "out2",
+   "c": [
+    8.95,
+    11.2
+   ],
+   "r": "5*r",
+   "from": 270,
+   "to": 540,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1.5,
+   "opacity": "1-cut"
+  },
+  {
+   "type": "sector",
+   "id": "in2",
+   "c": [
+    8.95,
+    11.2
+   ],
+   "r": "5*r",
+   "from": 180,
+   "to": 270,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2
+  },
+  {
+   "type": "sector",
+   "id": "out3",
+   "c": [
+    3.95,
+    11.2
+   ],
+   "r": "5*r",
+   "from": 360,
+   "to": 630,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1.5,
+   "opacity": "1-cut"
+  },
+  {
+   "type": "sector",
+   "id": "in3",
+   "c": [
+    3.95,
+    11.2
+   ],
+   "r": "5*r",
+   "from": 270,
+   "to": 360,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c48",
+   "c": [
+    6.45,
+    8.7
+   ],
+   "r": "5*r",
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2,
+   "visible": "ty==1"
+  },
+  {
+   "type": "circle",
+   "id": "c49",
+   "c": [
+    6.45,
+    8.7
+   ],
+   "r": "5*r",
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2,
+   "visible": "ty==2"
+  },
+  {
+   "type": "text",
+   "id": "t50",
+   "at": [
+    6.45,
+    8.7
+   ],
+   "text": "centre atom (inside)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "ty==1"
+  },
+  {
+   "type": "text",
+   "id": "t51",
+   "at": [
+    6.45,
+    8.7
+   ],
+   "text": "face atom ½",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "ty==2"
+  },
+  {
+   "type": "rect",
+   "id": "r52",
+   "x": 3.95,
+   "y": 6.2,
+   "w": 5.0,
+   "h": 5.0,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s53",
+   "from": [
+    3.95,
+    6.2
+   ],
+   "to": [
+    8.95,
+    6.2
+   ],
+   "role": "chg",
+   "strokeWidth": 4,
+   "visible": "ty==0"
+  },
+  {
+   "type": "segment",
+   "id": "s54",
+   "from": [
+    3.95,
+    6.2
+   ],
+   "to": [
+    8.95,
+    11.2
+   ],
+   "role": "chg",
+   "strokeWidth": 3,
+   "dash": [
+    7,
+    6
+   ],
+   "visible": "ty==2"
+  },
+  {
+   "type": "text",
+   "id": "t55",
+   "at": [
+    6.45,
+    14.45
+   ],
+   "text": "front face of the cell, edge a",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t56",
+   "at": [
+    6.45,
+    2.95
+   ],
+   "text": "SC: atoms touch along the edge, a = 2r",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "ty==0"
+  },
+  {
+   "type": "text",
+   "id": "t57",
+   "at": [
+    6.45,
+    2.95
+   ],
+   "text": "BCC: touch along the body diagonal",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "ty==1"
+  },
+  {
+   "type": "text",
+   "id": "t58",
+   "at": [
+    6.45,
+    2.95
+   ],
+   "text": "FCC: touch along the face diagonal",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "ty==2"
+  },
+  {
+   "type": "text",
+   "id": "t59",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "8 corners × ⅛ = 1 atom",
+   "role": "body",
+   "size": "s",
+   "bold": true,
+   "visible": "ty==0"
+  },
+  {
+   "type": "text",
+   "id": "t60",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "8 × ⅛ + 1 centre = 2 atoms",
+   "role": "body",
+   "size": "s",
+   "bold": true,
+   "visible": "ty==1"
+  },
+  {
+   "type": "text",
+   "id": "t61",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "8 × ⅛ + 6 faces × ½ = 4 atoms",
+   "role": "body",
+   "size": "s",
+   "bold": true,
+   "visible": "ty==2"
+  },
+  {
+   "type": "text",
+   "id": "t62",
+   "at": [
+    6.45,
+    1.25
+   ],
+   "text": "✗ counting spheres seen gives {{seen|int}}",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t63",
+   "at": [
+    6.45,
+    1.25
+   ],
+   "text": "faded parts belong to neighbour cells",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "wr<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Whole spheres",
+   "text": "A simple cubic cell has an atom at each of its 8 corners. The front face shows 4 of them.",
+   "actions": [
+    {
+     "set": {
+      "ty": 0,
+      "cut": 0,
+      "nb": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Slice it",
+   "text": "Cut at the cell faces. Each corner atom is shared by **8** cells, so only **⅛** of it is inside this cell.",
+   "actions": [
+    {
+     "set": {
+      "ty": 0,
+      "cut": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "cut": 1
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Neighbours",
+   "text": "The faded pieces are not lost: they belong to the cells next door.",
+   "actions": [
+    {
+     "set": {
+      "ty": 0,
+      "cut": 0.3,
+      "nb": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Body-centred",
+   "text": "BCC adds one atom in the middle of the cube. It is not shared, so n = 1 + 1 = **2**.",
+   "actions": [
+    {
+     "set": {
+      "ty": 1,
+      "cut": 1,
+      "nb": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Predict",
+   "text": "How many **whole** atoms does an FCC cell contain?",
+   "actions": [
+    {
+     "set": {
+      "ty": 2,
+      "cut": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s5",
+   "title": "Face-centred",
+   "text": "Each face atom is shared by 2 cells. 8 × ⅛ + 6 × ½ = **4** atoms. FCC is the most tightly packed of the three: 74 %.",
+   "actions": [
+    {
+     "set": {
+      "ty": 2,
+      "cut": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "cut": 1
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Density from the cell",
+   "text": "Density = mass of n atoms ÷ volume of the cell: ρ = nM / (N_{A} a³). Try copper.",
+   "actions": [
+    {
+     "set": {
+      "ty": 2,
+      "cut": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Atoms per cell",
+   "value": "{{n|int}}",
+   "role": "body"
+  },
+  {
+   "label": "Coordination number",
+   "value": "{{cn|int}}",
+   "role": "wall"
+  },
+  {
+   "label": "r / a",
+   "value": "{{r|=3}}",
+   "role": "chg"
+  },
+  {
+   "label": "Packing fraction",
+   "value": "{{pk|=1}} %",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Atoms per cell",
+   "tex": "n = \\tfrac{1}{8}N_{corner} + \\tfrac12 N_{face} + N_{centre}",
+   "text": ""
+  },
+  {
+   "title": "Packing fraction",
+   "tex": "\\text{PF} = \\dfrac{n \\cdot \\tfrac43\\pi r^3}{a^3}",
+   "text": ""
+  },
+  {
+   "title": "Density",
+   "tex": "\\rho = \\dfrac{nM}{N_A a^3}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "How many whole atoms does an FCC unit cell contain?",
+   "options": [
+    {
+     "id": "14",
+     "label": "14"
+    },
+    {
+     "id": "6",
+     "label": "6"
+    },
+    {
+     "id": "4",
+     "label": "4"
+    },
+    {
+     "id": "2",
+     "label": "2"
+    }
+   ],
+   "answer": "4",
+   "hint": "Add the shared pieces: corners give ⅛ each, faces give ½ each.",
+   "explain": "8 × ⅛ + 6 × ½ = 1 + 3 = 4."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Copper is FCC, a = 0.3615 nm, M = 63.55 g/mol. Find its density in units of 10³ kg/m³.",
+   "answer": 8.94,
+   "hint": "ρ = 4M / (N_{A} a³) with N_{A} = 6.022×10²³.",
+   "explain": "ρ = 4 × 0.06355 / (6.022×10²³ × (3.615×10⁻¹⁰ m)³) = 8.94×10³ kg/m³.",
+   "tolerance": 0.1,
+   "unit": "×10³ kg/m³"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "More practice",
+   "prompt": "Iron is BCC, a = 0.2866 nm, M = 55.85 g/mol. Density in units of 10³ kg/m³?",
+   "answer": 7.88,
+   "hint": "BCC has n = 2.",
+   "explain": "ρ = 2 × 0.05585 / (6.022×10²³ × (2.866×10⁻¹⁰)³) = 7.88×10³ kg/m³.",
+   "tolerance": 0.1,
+   "unit": "×10³ kg/m³"
+  }
+ ],
+ "takeaways": [
+  "SC 1, BCC 2, FCC 4 atoms per cell.",
+  "Corner atoms are shared by 8 cells, face atoms by 2.",
+  "Packing: SC 52.4 %, BCC 68.0 %, FCC 74.0 %."
+ ],
+ "scene3d": {
+  "type": "so-cell",
+  "label": "3-D unit cell"
+ }
+}

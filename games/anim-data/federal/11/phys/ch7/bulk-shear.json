@@ -1,0 +1,1288 @@
+{
+ "id": "g11-phys-c7-bulk-shear",
+ "title": "Squeeze and shear: bulk and shear modulus",
+ "summary": "Pressure from all sides changes volume but not shape; a sideways force on the top face changes shape.",
+ "alt": "A cube in a pressure chamber, or a block whose top face is pushed sideways.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "a": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Original shape",
+   "color": "#94a3b8",
+   "text": "The shape before loading.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "tab",
+   "label": "Test",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "squeeze (bulk)"
+    },
+    {
+     "value": 1,
+     "label": "push sideways (shear)"
+    }
+   ]
+  },
+  {
+   "id": "P",
+   "label": "Pressure",
+   "type": "number",
+   "min": 0,
+   "max": 500,
+   "step": 10,
+   "default": 100,
+   "unit": "MPa",
+   "role": "force"
+  },
+  {
+   "id": "m",
+   "label": "Material (squeeze)",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "steel"
+    },
+    {
+     "value": 1,
+     "label": "aluminium"
+    },
+    {
+     "value": 2,
+     "label": "copper"
+    },
+    {
+     "value": 3,
+     "label": "water"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "label": "Sideways force",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 20,
+   "unit": "kN",
+   "role": "force"
+  },
+  {
+   "id": "m2",
+   "label": "Material (shear)",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "steel"
+    },
+    {
+     "value": 1,
+     "label": "aluminium"
+    },
+    {
+     "value": 2,
+     "label": "copper"
+    },
+    {
+     "value": 3,
+     "label": "water"
+    }
+   ]
+  }
+ ],
+ "derived": {
+  "B": "m==0 ? 15.8 : (m==1 ? 7 : (m==2 ? 12 : 0.22))",
+  "Sm": "m2==0 ? 8 : (m2==1 ? 2.5 : (m2==2 ? 4 : 0))",
+  "dvv": "P*1000000/(B*10000000000)",
+  "dv": "dvv*1000",
+  "th": "Sm>0 ? F*1000/(0.01*Sm*10000000000) : 0",
+  "dx": "th*0.05*1000000",
+  "side": "5.4*(1-min(0.6, 15*dvv)/3)",
+  "sh": "min(4, 0.2*dx)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r225",
+   "x": 2.2,
+   "y": 4.75,
+   "w": 8.5,
+   "h": 8.05,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 3,
+   "visible": "tab==0"
+  },
+  {
+   "type": "rect",
+   "id": "r226",
+   "x": 3.75,
+   "y": 6.2,
+   "w": 5.4,
+   "h": 5.4,
+   "role": "ghost",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 1.5,
+   "visible": "tab==0"
+  },
+  {
+   "type": "rect",
+   "id": "r227",
+   "x": "6.45-side/2",
+   "y": "8.9-side/2",
+   "w": "side",
+   "h": "side",
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2.5,
+   "visible": "tab==0"
+  },
+  {
+   "type": "vector",
+   "id": "v228",
+   "from": [
+    "2.35",
+    8.9
+   ],
+   "to": [
+    "6.45-side/2-0.08",
+    8.9
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "visible": "tab==0 && P>0"
+  },
+  {
+   "type": "vector",
+   "id": "v229",
+   "from": [
+    "10.55",
+    8.9
+   ],
+   "to": [
+    "6.45+side/2+0.08",
+    8.9
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "visible": "tab==0 && P>0"
+  },
+  {
+   "type": "vector",
+   "id": "v230",
+   "from": [
+    6.45,
+    12.65
+   ],
+   "to": [
+    6.45,
+    "8.9+side/2+0.08"
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "visible": "tab==0 && P>0"
+  },
+  {
+   "type": "vector",
+   "id": "v231",
+   "from": [
+    6.45,
+    4.9
+   ],
+   "to": [
+    6.45,
+    "8.9-side/2-0.08"
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "visible": "tab==0 && P>0"
+  },
+  {
+   "type": "text",
+   "id": "t232",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "pressure {{P|int}} MPa from every side",
+   "role": "force",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t233",
+   "at": [
+    6.45,
+    8.9
+   ],
+   "text": "10 cm cube",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t234",
+   "at": [
+    6.45,
+    4.0
+   ],
+   "text": "ΔV/V = {{dvv*10000|=2}} ×10⁻⁴",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0 && m<3"
+  },
+  {
+   "type": "text",
+   "id": "t235",
+   "at": [
+    6.45,
+    4.0
+   ],
+   "text": "ΔV/V = {{dvv*100|=2}} %",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0 && m==3"
+  },
+  {
+   "type": "text",
+   "id": "t236",
+   "at": [
+    6.45,
+    3.2
+   ],
+   "text": "volume lost ΔV = {{dv|=3}} cm³",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t237",
+   "at": [
+    6.45,
+    2.4
+   ],
+   "text": "drawing exaggerated ×15",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t238",
+   "at": [
+    6.45,
+    1.6
+   ],
+   "text": "water: linear estimate only",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "tab==0 && m==3"
+  },
+  {
+   "type": "segment",
+   "id": "s239",
+   "from": [
+    1.6,
+    6.0
+   ],
+   "to": [
+    9.2,
+    6.0
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s240",
+   "from": [
+    1.6,
+    6.0
+   ],
+   "to": [
+    1.8800000000000001,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s241",
+   "from": [
+    1.961904761904762,
+    6.0
+   ],
+   "to": [
+    2.2419047619047623,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s242",
+   "from": [
+    2.323809523809524,
+    6.0
+   ],
+   "to": [
+    2.603809523809524,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s243",
+   "from": [
+    2.685714285714286,
+    6.0
+   ],
+   "to": [
+    2.965714285714286,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s244",
+   "from": [
+    3.0476190476190474,
+    6.0
+   ],
+   "to": [
+    3.3276190476190477,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s245",
+   "from": [
+    3.40952380952381,
+    6.0
+   ],
+   "to": [
+    3.68952380952381,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s246",
+   "from": [
+    3.7714285714285714,
+    6.0
+   ],
+   "to": [
+    4.051428571428572,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s247",
+   "from": [
+    4.133333333333333,
+    6.0
+   ],
+   "to": [
+    4.413333333333333,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s248",
+   "from": [
+    4.495238095238095,
+    6.0
+   ],
+   "to": [
+    4.7752380952380955,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s249",
+   "from": [
+    4.857142857142857,
+    6.0
+   ],
+   "to": [
+    5.137142857142857,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s250",
+   "from": [
+    5.219047619047619,
+    6.0
+   ],
+   "to": [
+    5.499047619047619,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s251",
+   "from": [
+    5.580952380952381,
+    6.0
+   ],
+   "to": [
+    5.860952380952381,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s252",
+   "from": [
+    5.942857142857143,
+    6.0
+   ],
+   "to": [
+    6.222857142857143,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s253",
+   "from": [
+    6.3047619047619055,
+    6.0
+   ],
+   "to": [
+    6.584761904761906,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s254",
+   "from": [
+    6.666666666666666,
+    6.0
+   ],
+   "to": [
+    6.946666666666666,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s255",
+   "from": [
+    7.0285714285714285,
+    6.0
+   ],
+   "to": [
+    7.308571428571429,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s256",
+   "from": [
+    7.390476190476191,
+    6.0
+   ],
+   "to": [
+    7.670476190476191,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s257",
+   "from": [
+    7.7523809523809515,
+    6.0
+   ],
+   "to": [
+    8.03238095238095,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s258",
+   "from": [
+    8.114285714285714,
+    6.0
+   ],
+   "to": [
+    8.394285714285713,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s259",
+   "from": [
+    8.476190476190476,
+    6.0
+   ],
+   "to": [
+    8.756190476190476,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s260",
+   "from": [
+    8.838095238095239,
+    6.0
+   ],
+   "to": [
+    9.118095238095238,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s261",
+   "from": [
+    9.2,
+    6.0
+   ],
+   "to": [
+    9.479999999999999,
+    5.68
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "rect",
+   "id": "r262",
+   "x": 2.4,
+   "y": 6.0,
+   "w": 6.0,
+   "h": 3.0,
+   "role": "ghost",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 1.5,
+   "visible": "tab==1"
+  },
+  {
+   "type": "polygon",
+   "id": "pg263",
+   "pts": [
+    [
+     2.4,
+     6.0
+    ],
+    [
+     8.4,
+     6.0
+    ],
+    [
+     "8.4+sh",
+     9.0
+    ],
+    [
+     "2.4+sh",
+     9.0
+    ]
+   ],
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2.5,
+   "visible": "tab==1 && Sm>0"
+  },
+  {
+   "type": "polygon",
+   "id": "pg264",
+   "pts": [
+    [
+     2.4,
+     6.0
+    ],
+    [
+     8.4,
+     6.0
+    ],
+    [
+     11.8,
+     6.25
+    ],
+    [
+     2.4,
+     6.45
+    ]
+   ],
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2.5,
+   "visible": "tab==1 && Sm==0 && F>0"
+  },
+  {
+   "type": "vector",
+   "id": "v265",
+   "from": [
+    "3.4+sh",
+    9.45
+   ],
+   "to": [
+    "3.4+sh+0.8+F*0.028",
+    9.45
+   ],
+   "role": "force",
+   "strokeWidth": 6,
+   "visible": "tab==1 && F>0"
+  },
+  {
+   "type": "vector",
+   "id": "v266",
+   "from": [
+    7.4,
+    5.35
+   ],
+   "to": [
+    "7.4-0.8-F*0.028",
+    5.35
+   ],
+   "role": "force",
+   "strokeWidth": 6,
+   "visible": "tab==1 && F>0 && Sm>0"
+  },
+  {
+   "type": "vector",
+   "id": "v267",
+   "from": [
+    1.75,
+    6.0
+   ],
+   "to": [
+    1.75,
+    9.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "vector",
+   "id": "v268",
+   "from": [
+    1.75,
+    9.0
+   ],
+   "to": [
+    1.75,
+    6.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t269",
+   "at": [
+    1.0,
+    7.5
+   ],
+   "text": "5 cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t270",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "force {{F|int}} kN along the top face",
+   "role": "force",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t271",
+   "at": [
+    6.45,
+    13.3
+   ],
+   "text": "top face 10 cm × 10 cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t272",
+   "at": [
+    6.45,
+    4.35
+   ],
+   "text": "θ = F/(AS) = {{th*100000|=2}} ×10⁻⁵ rad",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1 && Sm>0"
+  },
+  {
+   "type": "text",
+   "id": "t273",
+   "at": [
+    6.45,
+    3.55
+   ],
+   "text": "top moves ΔX = {{dx|=2}} µm",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1 && Sm>0"
+  },
+  {
+   "type": "text",
+   "id": "t274",
+   "at": [
+    6.45,
+    2.75
+   ],
+   "text": "drawing magnified about 3300 times",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "tab==1 && Sm>0"
+  },
+  {
+   "type": "text",
+   "id": "t275",
+   "at": [
+    6.45,
+    11.4
+   ],
+   "text": "water flows: it has no shear modulus",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==1 && Sm==0"
+  },
+  {
+   "type": "button",
+   "id": "b276",
+   "at": [
+    3.6,
+    0.6
+   ],
+   "w": 3.2,
+   "h": 0.85,
+   "text": "Squeeze",
+   "role": "a",
+   "press": [
+    {
+     "set": "tab",
+     "to": "0"
+    }
+   ],
+   "active": "tab==0"
+  },
+  {
+   "type": "button",
+   "id": "b277",
+   "at": [
+    9.3,
+    0.6
+   ],
+   "w": 4.0,
+   "h": 0.85,
+   "text": "Push sideways",
+   "role": "b",
+   "press": [
+    {
+     "set": "tab",
+     "to": "1"
+    }
+   ],
+   "active": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t278",
+   "at": [
+    6.45,
+    13.45
+   ],
+   "text": "steel cube",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==0 && m==0"
+  },
+  {
+   "type": "text",
+   "id": "t279",
+   "at": [
+    6.45,
+    12.45
+   ],
+   "text": "steel",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==1 && m2==0"
+  },
+  {
+   "type": "text",
+   "id": "t280",
+   "at": [
+    6.45,
+    13.45
+   ],
+   "text": "aluminium cube",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==0 && m==1"
+  },
+  {
+   "type": "text",
+   "id": "t281",
+   "at": [
+    6.45,
+    12.45
+   ],
+   "text": "aluminium",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==1 && m2==1"
+  },
+  {
+   "type": "text",
+   "id": "t282",
+   "at": [
+    6.45,
+    13.45
+   ],
+   "text": "copper cube",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==0 && m==2"
+  },
+  {
+   "type": "text",
+   "id": "t283",
+   "at": [
+    6.45,
+    12.45
+   ],
+   "text": "copper",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==1 && m2==2"
+  },
+  {
+   "type": "text",
+   "id": "t284",
+   "at": [
+    6.45,
+    13.45
+   ],
+   "text": "water cube",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==0 && m==3"
+  },
+  {
+   "type": "text",
+   "id": "t285",
+   "at": [
+    6.45,
+    12.45
+   ],
+   "text": "water",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "tab==1 && m2==3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Pressure from all sides",
+   "text": "A 10 cm steel cube is squeezed equally on every face. Its **volume** falls but its **shape** stays a cube.",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "m": 0,
+      "P": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "P": 100
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Put the **same** pressure on steel and on water. Which shrinks more?",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "m": 0,
+      "P": 100
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Water",
+   "text": "Water has a much smaller bulk modulus (0.22×10¹⁰ Pa), so at 100 MPa its volume falls by 4.55 %.",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "m": 3,
+      "P": 100
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Sideways force",
+   "text": "Now hold the bottom face and push the **top** face along itself with 20 kN. The block changes **shape**.",
+   "actions": [
+    {
+     "set": {
+      "tab": 1,
+      "m2": 0,
+      "F": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "F": 20
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Softer in shear",
+   "text": "Aluminium has S = 2.5×10¹⁰ Pa, so the same force moves its top face 4.00 µm instead of 1.25 µm.",
+   "actions": [
+    {
+     "set": {
+      "tab": 1,
+      "m2": 1,
+      "F": 20
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Try a liquid",
+   "text": "Water cannot hold a shear stress: it simply flows. Liquids have a bulk modulus but **no** shear modulus.",
+   "actions": [
+    {
+     "set": {
+      "tab": 1,
+      "m2": 3,
+      "F": 20
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Hit a target",
+   "text": "Make the **steel** cube lose **1.0 cm³**.",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "m": 0,
+      "P": 100
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Bulk modulus B",
+   "value": "{{B|2}} ×10¹⁰ Pa",
+   "role": "wall",
+   "when": "tab==0"
+  },
+  {
+   "label": "ΔV/V",
+   "value": "{{dvv*10000|=2}} ×10⁻⁴",
+   "role": "chg",
+   "when": "tab==0"
+  },
+  {
+   "label": "ΔV",
+   "value": "{{dv|=3}} cm³",
+   "role": "chg",
+   "when": "tab==0"
+  },
+  {
+   "label": "Shear modulus S",
+   "value": "{{Sm|1}} ×10¹⁰ Pa",
+   "role": "wall",
+   "when": "tab==1 && Sm>0"
+  },
+  {
+   "label": "Angle of shear θ",
+   "value": "{{th*100000|=2}} ×10⁻⁵ rad",
+   "role": "chg",
+   "when": "tab==1 && Sm>0"
+  },
+  {
+   "label": "ΔX",
+   "value": "{{dx|=2}} µm",
+   "role": "chg",
+   "when": "tab==1 && Sm>0"
+  },
+  {
+   "label": "Shear modulus S",
+   "value": "none: a liquid flows",
+   "role": "no",
+   "when": "tab==1 && Sm==0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Bulk modulus",
+   "tex": "B = -\\dfrac{\\Delta P}{\\Delta V / V}",
+   "text": ""
+  },
+  {
+   "title": "Shear modulus",
+   "tex": "S = \\dfrac{F/A}{\\Delta X / y} = \\dfrac{F}{A\\theta}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Same pressure on steel and on water: which shrinks more?",
+   "options": [
+    {
+     "id": "s",
+     "label": "steel"
+    },
+    {
+     "id": "w",
+     "label": "water"
+    },
+    {
+     "id": "e",
+     "label": "both the same"
+    }
+   ],
+   "answer": "w",
+   "hint": "Which has the smaller bulk modulus?",
+   "explain": "Water has a much smaller B, so its fractional change of volume is much larger."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "What pressure (MPa) makes the 1000 cm³ steel cube lose 1.0 cm³? (B = 15.8×10¹⁰ Pa)",
+   "answer": 158,
+   "hint": "P = B ΔV/V with ΔV/V = 1/1000.",
+   "explain": "P = 15.8×10¹⁰ × 10⁻³ = 1.58×10⁸ Pa = 158 MPa (slider: 160).",
+   "tolerance": 5,
+   "unit": "MPa"
+  }
+ ],
+ "takeaways": [
+  "Bulk deformation: volume changes, shape stays.",
+  "Shear deformation: shape changes.",
+  "Liquids and gases have B but no S."
+ ],
+ "scene3d": {
+  "type": "so-bulk",
+  "label": "3-D squeeze and shear"
+ }
+}

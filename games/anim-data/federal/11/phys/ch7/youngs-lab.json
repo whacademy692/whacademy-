@@ -1,0 +1,1228 @@
+{
+ "id": "g11-phys-c7-youngs-lab",
+ "title": "Young’s modulus bench: from readings to Y",
+ "summary": "Load a wire in equal steps, plot extension against load, and get Young’s modulus from the gradient instead of a single reading.",
+ "alt": "A test wire and a reference wire with a vernier, beside a graph of extension against load.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "curve": {
+   "label": "Graph curve",
+   "color": "#2563eb",
+   "text": "The graph line.",
+   "legend": true
+  },
+  "a": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "n",
+   "label": "Masses on the hanger (0.5 kg each)",
+   "type": "number",
+   "min": 0,
+   "max": 6,
+   "step": 1,
+   "default": 0,
+   "role": "force"
+  },
+  {
+   "id": "p",
+   "label": "plotted",
+   "type": "number",
+   "min": 0,
+   "max": 6,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "ln",
+   "label": "Draw the best line through the origin",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wi",
+   "label": "Wire",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "sample (steel)"
+    },
+    {
+     "value": 1,
+     "label": "new wire: steel"
+    },
+    {
+     "value": 2,
+     "label": "new wire: copper"
+    },
+    {
+     "value": 3,
+     "label": "new wire: aluminium"
+    }
+   ]
+  },
+  {
+   "id": "kk",
+   "label": "Wrong idea: start with a kinked wire and use one reading",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "nm_": "n",
+  "d": "wi==0 ? 0.5 : 0.8",
+  "Ar": "pi*sq(d/1000)/4",
+  "F": "4.9*n",
+  "x": "n>0 ? (((n-1)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((n-1)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((n-1)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((n-1)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((n-1)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((n-1)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((n-1)==0 && kk>0.5 ? 0.4 : 0)) : 0",
+  "sfx": "(p>0 && (kk<0.5 || 0>0) ? 4.90*(((0)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((0)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((0)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((0)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((0)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((0)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((0)==0 && kk>0.5 ? 0.4 : 0)) : 0) + (p>1 && (kk<0.5 || 1>0) ? 9.80*(((1)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((1)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((1)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((1)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((1)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((1)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((1)==0 && kk>0.5 ? 0.4 : 0)) : 0) + (p>2 && (kk<0.5 || 2>0) ? 14.70*(((2)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((2)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((2)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((2)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((2)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((2)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((2)==0 && kk>0.5 ? 0.4 : 0)) : 0) + (p>3 && (kk<0.5 || 3>0) ? 19.60*(((3)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((3)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((3)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((3)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((3)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((3)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((3)==0 && kk>0.5 ? 0.4 : 0)) : 0) + (p>4 && (kk<0.5 || 4>0) ? 24.50*(((4)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((4)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((4)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((4)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((4)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((4)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((4)==0 && kk>0.5 ? 0.4 : 0)) : 0) + (p>5 && (kk<0.5 || 5>0) ? 29.40*(((5)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((5)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((5)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((5)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((5)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((5)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((5)==0 && kk>0.5 ? 0.4 : 0)) : 0)",
+  "sff": "(p>0 && (kk<0.5 || 0>0) ? 24.0100 : 0) + (p>1 && (kk<0.5 || 1>0) ? 96.0400 : 0) + (p>2 && (kk<0.5 || 2>0) ? 216.0900 : 0) + (p>3 && (kk<0.5 || 3>0) ? 384.1600 : 0) + (p>4 && (kk<0.5 || 4>0) ? 600.2500 : 0) + (p>5 && (kk<0.5 || 5>0) ? 864.3600 : 0)",
+  "m": "sff>0 ? sfx/sff : 0",
+  "Yg": "m>0 ? 2.5/(Ar*m/1000)/100000000000 : 0",
+  "xp": "p>0 ? (((p-1)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((p-1)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((p-1)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((p-1)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((p-1)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((p-1)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((p-1)==0 && kk>0.5 ? 0.4 : 0)) : 0",
+  "Y1": "p>0 ? 4.9*p*2.5/(Ar*xp/1000)/100000000000 : 0",
+  "smax": "F/Ar/1000000",
+  "kf": "m>0 ? 1000/m : 0"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s454",
+   "from": [
+    0.5,
+    13.7
+   ],
+   "to": [
+    4.6,
+    13.7
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s455",
+   "from": [
+    0.5,
+    13.7
+   ],
+   "to": [
+    0.78,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s456",
+   "from": [
+    0.8727272727272727,
+    13.7
+   ],
+   "to": [
+    1.1527272727272728,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s457",
+   "from": [
+    1.2454545454545454,
+    13.7
+   ],
+   "to": [
+    1.5254545454545454,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s458",
+   "from": [
+    1.6181818181818182,
+    13.7
+   ],
+   "to": [
+    1.8981818181818182,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s459",
+   "from": [
+    1.9909090909090907,
+    13.7
+   ],
+   "to": [
+    2.2709090909090905,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s460",
+   "from": [
+    2.3636363636363633,
+    13.7
+   ],
+   "to": [
+    2.6436363636363636,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s461",
+   "from": [
+    2.7363636363636363,
+    13.7
+   ],
+   "to": [
+    3.0163636363636366,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s462",
+   "from": [
+    3.109090909090909,
+    13.7
+   ],
+   "to": [
+    3.3890909090909087,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s463",
+   "from": [
+    3.4818181818181815,
+    13.7
+   ],
+   "to": [
+    3.7618181818181817,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s464",
+   "from": [
+    3.8545454545454545,
+    13.7
+   ],
+   "to": [
+    4.134545454545455,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s465",
+   "from": [
+    4.227272727272727,
+    13.7
+   ],
+   "to": [
+    4.507272727272727,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s466",
+   "from": [
+    4.6,
+    13.7
+   ],
+   "to": [
+    4.88,
+    14.02
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s467",
+   "from": [
+    1.4,
+    13.7
+   ],
+   "to": [
+    1.4,
+    5.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s468",
+   "from": [
+    3.3,
+    13.7
+   ],
+   "to": [
+    3.3,
+    "6.3-0.35*x"
+   ],
+   "role": "body",
+   "strokeWidth": "2+3*d"
+  },
+  {
+   "type": "text",
+   "id": "t469",
+   "at": [
+    1.2,
+    14.35
+   ],
+   "text": "reference",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t470",
+   "at": [
+    3.75,
+    14.35
+   ],
+   "text": "test",
+   "role": "body",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r471",
+   "x": 0.8,
+   "y": 4.7,
+   "w": 1.2,
+   "h": 0.9,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r472",
+   "x": 0.75,
+   "y": 7.6,
+   "w": 1.35,
+   "h": 2.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.12,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "rect",
+   "id": "r473",
+   "x": 2.65,
+   "y": "8.5-0.35*x",
+   "w": 1.35,
+   "h": 1.1,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s474",
+   "from": [
+    2.1,
+    9.0
+   ],
+   "to": [
+    2.65,
+    "9.0-0.35*x"
+   ],
+   "role": "chg",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "rect",
+   "id": "r475",
+   "x": 2.55,
+   "y": "5.95-0.35*x",
+   "w": 1.5,
+   "h": 0.35,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.5,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "repeat",
+   "id": "rp477",
+   "count": 6,
+   "as": "i",
+   "template": {
+    "type": "rect",
+    "id": "r476",
+    "x": 2.75,
+    "y": "5.58-0.35*x-0.28*i",
+    "w": 1.1,
+    "h": 0.25,
+    "role": "force",
+    "fill": "force",
+    "fillOpacity": 0.6,
+    "strokeWidth": 1.2,
+    "visible": "i<nm_"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t478",
+   "at": [
+    2.3,
+    2.85
+   ],
+   "text": "vernier: {{x|=2}} mm",
+   "role": "chg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t479",
+   "at": [
+    2.3,
+    2.2
+   ],
+   "text": "load F = {{F|=1}} N",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t480",
+   "at": [
+    2.2,
+    1.6
+   ],
+   "text": "d = {{d|=2}} mm, L = 2.5 m",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v481",
+   "from": [
+    6.3,
+    5.2
+   ],
+   "to": [
+    12.549999999999999,
+    5.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v482",
+   "from": [
+    6.3,
+    5.2
+   ],
+   "to": [
+    6.3,
+    12.950000000000001
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t483",
+   "at": [
+    8.0,
+    13.350000000000001
+   ],
+   "text": "extension (mm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t484",
+   "at": [
+    9.25,
+    4.2
+   ],
+   "text": "load F (N)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s485",
+   "from": [
+    8.14375,
+    5.1000000000000005
+   ],
+   "to": [
+    8.14375,
+    5.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t486",
+   "at": [
+    8.14375,
+    4.75
+   ],
+   "text": "10",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s487",
+   "from": [
+    9.9875,
+    5.1000000000000005
+   ],
+   "to": [
+    9.9875,
+    5.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t488",
+   "at": [
+    9.9875,
+    4.75
+   ],
+   "text": "20",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s489",
+   "from": [
+    11.83125,
+    5.1000000000000005
+   ],
+   "to": [
+    11.83125,
+    5.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t490",
+   "at": [
+    11.83125,
+    4.75
+   ],
+   "text": "30",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s491",
+   "from": [
+    6.2,
+    6.741666666666667
+   ],
+   "to": [
+    6.3999999999999995,
+    6.741666666666667
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t492",
+   "at": [
+    5.779999999999999,
+    6.741666666666667
+   ],
+   "text": "0.5",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s493",
+   "from": [
+    6.2,
+    8.283333333333333
+   ],
+   "to": [
+    6.3999999999999995,
+    8.283333333333333
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t494",
+   "at": [
+    5.779999999999999,
+    8.283333333333333
+   ],
+   "text": "1.0",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s495",
+   "from": [
+    6.2,
+    9.825000000000001
+   ],
+   "to": [
+    6.3999999999999995,
+    9.825000000000001
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t496",
+   "at": [
+    5.779999999999999,
+    9.825000000000001
+   ],
+   "text": "1.5",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s497",
+   "from": [
+    6.2,
+    11.366666666666667
+   ],
+   "to": [
+    6.3999999999999995,
+    11.366666666666667
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t498",
+   "at": [
+    5.779999999999999,
+    11.366666666666667
+   ],
+   "text": "2.0",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c499",
+   "c": [
+    7.2034375,
+    "5.2+7.4*(((0)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((0)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((0)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((0)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((0)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((0)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((0)==0 && kk>0.5 ? 0.4 : 0))/2.4"
+   ],
+   "r": 0.17,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "p>0"
+  },
+  {
+   "type": "circle",
+   "id": "c500",
+   "c": [
+    8.106875,
+    "5.2+7.4*(((1)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((1)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((1)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((1)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((1)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((1)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((1)==0 && kk>0.5 ? 0.4 : 0))/2.4"
+   ],
+   "r": 0.17,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "p>1"
+  },
+  {
+   "type": "circle",
+   "id": "c501",
+   "c": [
+    9.010312500000001,
+    "5.2+7.4*(((2)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((2)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((2)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((2)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((2)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((2)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((2)==0 && kk>0.5 ? 0.4 : 0))/2.4"
+   ],
+   "r": 0.17,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "p>2"
+  },
+  {
+   "type": "circle",
+   "id": "c502",
+   "c": [
+    9.91375,
+    "5.2+7.4*(((3)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((3)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((3)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((3)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((3)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((3)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((3)==0 && kk>0.5 ? 0.4 : 0))/2.4"
+   ],
+   "r": 0.17,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "p>3"
+  },
+  {
+   "type": "circle",
+   "id": "c503",
+   "c": [
+    10.8171875,
+    "5.2+7.4*(((4)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((4)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((4)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((4)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((4)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((4)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((4)==0 && kk>0.5 ? 0.4 : 0))/2.4"
+   ],
+   "r": 0.17,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "p>4"
+  },
+  {
+   "type": "circle",
+   "id": "c504",
+   "c": [
+    11.720625000000002,
+    "5.2+7.4*(((5)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((5)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((5)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((5)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((5)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((5)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((5)==0 && kk>0.5 ? 0.4 : 0))/2.4"
+   ],
+   "r": 0.17,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "p>5"
+  },
+  {
+   "type": "segment",
+   "id": "s505",
+   "from": [
+    6.3,
+    5.2
+   ],
+   "to": [
+    12.2,
+    "5.2+7.4*min(2.4, m*32)/2.4"
+   ],
+   "role": "curve",
+   "strokeWidth": 3,
+   "visible": "ln>0.5 && m>0 && m*32<=2.4"
+  },
+  {
+   "type": "segment",
+   "id": "s506",
+   "from": [
+    6.3,
+    5.2
+   ],
+   "to": [
+    "6.3+5.9*2.4/max(m,0.001)/32",
+    12.600000000000001
+   ],
+   "role": "curve",
+   "strokeWidth": 3,
+   "visible": "ln>0.5 && m*32>2.4"
+  },
+  {
+   "type": "text",
+   "id": "t507",
+   "at": [
+    "6.3+5.9*4.9/32+1.35",
+    "5.2+7.4*(((0)==0 ? (wi==0 ? 0.31 : (wi==1 ? 0.12 : (wi==2 ? 0.19 : 0.34))) : ((0)==1 ? (wi==0 ? 0.63 : (wi==1 ? 0.24 : (wi==2 ? 0.40 : 0.70))) : ((0)==2 ? (wi==0 ? 0.94 : (wi==1 ? 0.37 : (wi==2 ? 0.60 : 1.04))) : ((0)==3 ? (wi==0 ? 1.24 : (wi==1 ? 0.48 : (wi==2 ? 0.80 : 1.39))) : ((0)==4 ? (wi==0 ? 1.56 : (wi==1 ? 0.61 : (wi==2 ? 1.02 : 1.75))) : ((0)==5 ? (wi==0 ? 1.87 : (wi==1 ? 0.73 : (wi==2 ? 1.22 : 2.09))) : 0))))))+((0)==0 && kk>0.5 ? 0.4 : 0))/2.4+0.1"
+   ],
+   "text": "kink ✗",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "kk>0.5 && p>0"
+  },
+  {
+   "type": "text",
+   "id": "t508",
+   "at": [
+    9.25,
+    3.35
+   ],
+   "text": "gradient m = {{m|=4}} mm/N",
+   "role": "curve",
+   "size": "s",
+   "bold": true,
+   "visible": "ln>0.5 && m>0"
+  },
+  {
+   "type": "text",
+   "id": "t509",
+   "at": [
+    9.25,
+    2.55
+   ],
+   "text": "Y = {{Yg|=2}} ×10¹¹ Pa",
+   "role": "chg",
+   "size": "m",
+   "bold": true,
+   "visible": "ln>0.5 && m>0"
+  },
+  {
+   "type": "text",
+   "id": "t510",
+   "at": [
+    9.6,
+    1.75
+   ],
+   "text": "one reading Y = {{Y1|=2}} ×10¹¹",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "kk>0.5 && p>0"
+  },
+  {
+   "type": "text",
+   "id": "t511",
+   "at": [
+    9.25,
+    3.35
+   ],
+   "text": "plot points, then draw the line",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "ln<0.5 || m==0"
+  },
+  {
+   "type": "button",
+   "id": "b512",
+   "at": [
+    1.65,
+    0.8
+   ],
+   "w": 2.4,
+   "h": 0.75,
+   "text": "+ mass",
+   "role": "force",
+   "press": [
+    {
+     "set": "n",
+     "to": "min(6,n+1)"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b513",
+   "at": [
+    4.35,
+    0.8
+   ],
+   "w": 2.4,
+   "h": 0.75,
+   "text": "− mass",
+   "role": "wall",
+   "press": [
+    {
+     "set": "n",
+     "to": "max(0,n-1)"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b514",
+   "at": [
+    7.55,
+    0.8
+   ],
+   "w": 2.9,
+   "h": 0.75,
+   "text": "Plot point",
+   "role": "a",
+   "press": [
+    {
+     "set": "p",
+     "to": "max(p,n)"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b515",
+   "at": [
+    10.85,
+    0.8
+   ],
+   "w": 2.4,
+   "h": 0.75,
+   "text": "Clear",
+   "role": "wall",
+   "press": [
+    {
+     "set": "p",
+     "to": "0"
+    },
+    {
+     "set": "n",
+     "to": "0"
+    },
+    {
+     "set": "ln",
+     "to": "0"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The apparatus",
+   "text": "Two wires hang side by side. Only the test wire is loaded; the vernier measures how far it stretches **compared with the reference**.",
+   "actions": [
+    {
+     "set": {
+      "n": 0,
+      "p": 0,
+      "ln": 0,
+      "wi": 0,
+      "kk": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Add masses",
+   "text": "Masses of 0.5 kg (4.9 N) are added one at a time. The wire is 2.50 m long and 0.50 mm thick.",
+   "actions": [
+    {
+     "set": {
+      "n": 0,
+      "p": 0,
+      "ln": 0,
+      "wi": 0,
+      "kk": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "n": 3
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Will the extension–load graph pass through the **origin**?",
+   "actions": [
+    {
+     "set": {
+      "n": 3,
+      "p": 3,
+      "ln": 0,
+      "wi": 0,
+      "kk": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "All six readings",
+   "text": "Plot all six points. They lie close to a straight line.",
+   "actions": [
+    {
+     "set": {
+      "n": 6,
+      "p": 6,
+      "ln": 0,
+      "wi": 0,
+      "kk": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Use the gradient",
+   "text": "The best line through the origin has m = 0.0636 mm/N, so Y = L/(Am) = **2.00×10¹¹ Pa**.",
+   "actions": [
+    {
+     "set": {
+      "n": 6,
+      "p": 6,
+      "ln": 1,
+      "wi": 0,
+      "kk": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A kinked wire",
+   "text": "If the wire has a kink, the first reading is 0.40 mm too big. From that one reading Y looks like 0.88×10¹¹. Leave it out and the gradient is still right.",
+   "actions": [
+    {
+     "set": {
+      "n": 6,
+      "p": 6,
+      "ln": 1,
+      "wi": 0,
+      "kk": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Your own wire",
+   "text": "Choose a **new wire**, add masses, plot the points and draw the line. Then try the challenge with the sample.",
+   "actions": [
+    {
+     "set": {
+      "n": 0,
+      "p": 0,
+      "ln": 0,
+      "wi": 2,
+      "kk": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Your value of Y",
+   "text": "Go back to the sample wire and report its Young’s modulus.",
+   "actions": [
+    {
+     "set": {
+      "n": 6,
+      "p": 6,
+      "ln": 0,
+      "wi": 0,
+      "kk": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Load",
+   "value": "{{F|=1}} N",
+   "role": "force"
+  },
+  {
+   "label": "Vernier reading",
+   "value": "{{x|=2}} mm",
+   "role": "chg"
+  },
+  {
+   "label": "Gradient m",
+   "value": "{{m|=4}} mm/N",
+   "role": "curve",
+   "when": "ln>0.5 && m>0"
+  },
+  {
+   "label": "Y from gradient",
+   "value": "{{Yg|=2}} ×10¹¹ Pa",
+   "role": "body",
+   "when": "ln>0.5 && m>0"
+  },
+  {
+   "label": "Force constant k = 1/m",
+   "value": "{{kf/10000|=2}} ×10⁴ N/m",
+   "role": "wall",
+   "when": "ln>0.5 && m>0"
+  },
+  {
+   "label": "Largest stress now",
+   "value": "{{smax|int}} MPa",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Young’s modulus from the graph",
+   "tex": "Y = \\dfrac{F L}{A\\,\\Delta L} = \\dfrac{L}{A\\,m}",
+   "text": "m is the gradient of the extension against load graph."
+  },
+  {
+   "title": "Best line through the origin",
+   "tex": "m = \\dfrac{\\sum F x}{\\sum F^2}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Will the extension against load graph pass through the origin?",
+   "options": [
+    {
+     "id": "y",
+     "label": "yes, once any kinks are removed"
+    },
+    {
+     "id": "n",
+     "label": "no, it never can"
+    },
+    {
+     "id": "o",
+     "label": "only for copper"
+    }
+   ],
+   "answer": "y",
+   "hint": "No load means no extension for a straight wire.",
+   "explain": "A straight wire with no extra load has no extra extension, so the line passes through the origin."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "For the sample wire, what is Y in units of 10¹¹ Pa?",
+   "answer": 2.0,
+   "hint": "Draw the line, read the gradient m, then Y = L/(A m).",
+   "explain": "m = 0.0636 mm/N, A = 1.96×10⁻⁷ m², Y = 2.50/(A × 6.36×10⁻⁵) = 2.00×10¹¹ Pa.",
+   "tolerance": 0.06,
+   "unit": "×10¹¹ Pa"
+  }
+ ],
+ "takeaways": [
+  "Use many readings and the gradient, not one reading.",
+  "The reference wire removes the effect of temperature and a sagging support.",
+  "Measure the diameter in several places: it is squared in the area."
+ ],
+ "notes": [
+  "Readings for the new wires are made by the model with a scatter of ±0.01 mm, to feel like a real experiment."
+ ],
+ "scene3d": {
+  "type": "so-youngs",
+  "label": "3-D Young modulus bench"
+ }
+}

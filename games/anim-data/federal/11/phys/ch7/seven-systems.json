@@ -1,0 +1,1140 @@
+{
+ "id": "g11-phys-c7-seven-systems",
+ "title": "Seven shapes from six sliders",
+ "summary": "Change the three edges and three angles of a unit cell and see which of the seven crystal systems it belongs to.",
+ "alt": "A slanted box drawn from three edge lengths and three angles, with the name of its crystal system.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Edge a (red)",
+   "type": "number",
+   "min": 0.5,
+   "max": 2.0,
+   "step": 0.05,
+   "default": 1,
+   "role": "force"
+  },
+  {
+   "id": "b",
+   "label": "Edge b (green)",
+   "type": "number",
+   "min": 0.5,
+   "max": 2.0,
+   "step": 0.05,
+   "default": 1,
+   "role": "ela"
+  },
+  {
+   "id": "c",
+   "label": "Edge c (teal)",
+   "type": "number",
+   "min": 0.5,
+   "max": 2.0,
+   "step": 0.05,
+   "default": 1,
+   "role": "body"
+  },
+  {
+   "id": "al",
+   "label": "α (between b and c)",
+   "type": "number",
+   "min": 60,
+   "max": 120,
+   "step": 1,
+   "default": 90,
+   "unit": "°",
+   "role": "chg"
+  },
+  {
+   "id": "be",
+   "label": "β (between a and c)",
+   "type": "number",
+   "min": 60,
+   "max": 120,
+   "step": 1,
+   "default": 90,
+   "unit": "°",
+   "role": "chg"
+  },
+  {
+   "id": "ga",
+   "label": "γ (between a and b)",
+   "type": "number",
+   "min": 60,
+   "max": 120,
+   "step": 1,
+   "default": 90,
+   "unit": "°",
+   "role": "chg"
+  }
+ ],
+ "derived": {
+  "arg": "1-sq(cos(al))-sq(cos(be))-sq(cos(ga))+2*cos(al)*cos(be)*cos(ga)",
+  "okk": "arg>0.000001",
+  "V": "okk ? a*b*c*sqrt(max(arg,0)) : 0",
+  "bx": "b*sin(al)",
+  "by": "b*cos(al)",
+  "ax": "a*(cos(ga)-cos(al)*cos(be))/sin(al)",
+  "ay": "a*cos(be)",
+  "az": "sqrt(max(0, a*a-ax*ax-ay*ay))",
+  "eab": "abs(a-b)<0.001",
+  "ebc": "abs(b-c)<0.001",
+  "eac": "abs(a-c)<0.001",
+  "allq": "eab && ebc",
+  "nq": "!eab && !ebc && !eac",
+  "n9": "(abs(al-90)>0.5)+(abs(be-90)>0.5)+(abs(ga-90)>0.5)",
+  "sys": "!okk ? 0 : (allq && n9==0 ? 1 : ((eab||ebc||eac) && !allq && n9==0 ? 2 : (nq && n9==0 ? 3 : (eab && !ebc && abs(al-90)<0.5 && abs(be-90)<0.5 && abs(ga-120)<0.5 ? 4 : (allq && abs(al-be)<0.5 && abs(be-ga)<0.5 && n9==3 ? 5 : (nq && n9==1 ? 6 : (nq && n9==3 && abs(al-be)>0.5 && abs(be-ga)>0.5 && abs(al-ga)>0.5 ? 7 : 8)))))))",
+  "k": "3.15",
+  "Ax": "k*(ax-0.5*az)",
+  "Ay": "k*(ay-0.33*az)",
+  "Bx": "k*bx",
+  "By": "k*by",
+  "Cx": "0",
+  "Cy": "k*c",
+  "Ox": "6.45-(Ax+Bx+Cx)/2",
+  "Oy": "8.7-(Ay+By+Cy)/2"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s64",
+   "from": [
+    "Ox+0*Ax+0*Bx",
+    "Oy+0*Ay+0*By+0*Cy"
+   ],
+   "to": [
+    "Ox+1*Ax+0*Bx",
+    "Oy+1*Ay+0*By+0*Cy"
+   ],
+   "role": "force",
+   "strokeWidth": 4,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s65",
+   "from": [
+    "Ox+0*Ax+0*Bx",
+    "Oy+0*Ay+0*By+1*Cy"
+   ],
+   "to": [
+    "Ox+1*Ax+0*Bx",
+    "Oy+1*Ay+0*By+1*Cy"
+   ],
+   "role": "force",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s66",
+   "from": [
+    "Ox+0*Ax+1*Bx",
+    "Oy+0*Ay+1*By+0*Cy"
+   ],
+   "to": [
+    "Ox+1*Ax+1*Bx",
+    "Oy+1*Ay+1*By+0*Cy"
+   ],
+   "role": "force",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s67",
+   "from": [
+    "Ox+0*Ax+1*Bx",
+    "Oy+0*Ay+1*By+1*Cy"
+   ],
+   "to": [
+    "Ox+1*Ax+1*Bx",
+    "Oy+1*Ay+1*By+1*Cy"
+   ],
+   "role": "force",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s68",
+   "from": [
+    "Ox+0*Ax+0*Bx",
+    "Oy+0*Ay+0*By+0*Cy"
+   ],
+   "to": [
+    "Ox+0*Ax+1*Bx",
+    "Oy+0*Ay+1*By+0*Cy"
+   ],
+   "role": "ela",
+   "strokeWidth": 4,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s69",
+   "from": [
+    "Ox+0*Ax+0*Bx",
+    "Oy+0*Ay+0*By+1*Cy"
+   ],
+   "to": [
+    "Ox+0*Ax+1*Bx",
+    "Oy+0*Ay+1*By+1*Cy"
+   ],
+   "role": "ela",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s70",
+   "from": [
+    "Ox+1*Ax+0*Bx",
+    "Oy+1*Ay+0*By+0*Cy"
+   ],
+   "to": [
+    "Ox+1*Ax+1*Bx",
+    "Oy+1*Ay+1*By+0*Cy"
+   ],
+   "role": "ela",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s71",
+   "from": [
+    "Ox+1*Ax+0*Bx",
+    "Oy+1*Ay+0*By+1*Cy"
+   ],
+   "to": [
+    "Ox+1*Ax+1*Bx",
+    "Oy+1*Ay+1*By+1*Cy"
+   ],
+   "role": "ela",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s72",
+   "from": [
+    "Ox+0*Ax+0*Bx",
+    "Oy+0*Ay+0*By+0*Cy"
+   ],
+   "to": [
+    "Ox+0*Ax+0*Bx",
+    "Oy+0*Ay+0*By+1*Cy"
+   ],
+   "role": "body",
+   "strokeWidth": 4,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s73",
+   "from": [
+    "Ox+0*Ax+1*Bx",
+    "Oy+0*Ay+1*By+0*Cy"
+   ],
+   "to": [
+    "Ox+0*Ax+1*Bx",
+    "Oy+0*Ay+1*By+1*Cy"
+   ],
+   "role": "body",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s74",
+   "from": [
+    "Ox+1*Ax+0*Bx",
+    "Oy+1*Ay+0*By+0*Cy"
+   ],
+   "to": [
+    "Ox+1*Ax+0*Bx",
+    "Oy+1*Ay+0*By+1*Cy"
+   ],
+   "role": "body",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "segment",
+   "id": "s75",
+   "from": [
+    "Ox+1*Ax+1*Bx",
+    "Oy+1*Ay+1*By+0*Cy"
+   ],
+   "to": [
+    "Ox+1*Ax+1*Bx",
+    "Oy+1*Ay+1*By+1*Cy"
+   ],
+   "role": "body",
+   "strokeWidth": 2.2,
+   "visible": "okk"
+  },
+  {
+   "type": "circle",
+   "id": "c76",
+   "c": [
+    "Ox+0*Ax+0*Bx",
+    "Oy+0*Ay+0*By+0*Cy"
+   ],
+   "r": 0.18,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "visible": "okk"
+  },
+  {
+   "type": "text",
+   "id": "t77",
+   "at": [
+    "Ox+0.55*Ax",
+    "Oy+0.55*Ay"
+   ],
+   "text": "a",
+   "role": "force",
+   "size": "m",
+   "bold": true,
+   "dy": 14,
+   "visible": "okk"
+  },
+  {
+   "type": "text",
+   "id": "t78",
+   "at": [
+    "Ox+0.55*Bx",
+    "Oy+0.55*By"
+   ],
+   "text": "b",
+   "role": "ela",
+   "size": "m",
+   "bold": true,
+   "dy": 16,
+   "visible": "okk"
+  },
+  {
+   "type": "text",
+   "id": "t79",
+   "at": [
+    "Ox",
+    "Oy+0.55*Cy"
+   ],
+   "text": "c",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "dx": -14,
+   "visible": "okk"
+  },
+  {
+   "type": "text",
+   "id": "t80",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "CUBIC",
+   "role": "chg",
+   "size": "l",
+   "bold": true,
+   "visible": "sys==1"
+  },
+  {
+   "type": "text",
+   "id": "t81",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "a = b = c, all angles 90°",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sys==1"
+  },
+  {
+   "type": "text",
+   "id": "t82",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "TETRAGONAL",
+   "role": "chg",
+   "size": "l",
+   "bold": true,
+   "visible": "sys==2"
+  },
+  {
+   "type": "text",
+   "id": "t83",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "two edges equal, all angles 90°",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sys==2"
+  },
+  {
+   "type": "text",
+   "id": "t84",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "ORTHORHOMBIC",
+   "role": "chg",
+   "size": "l",
+   "bold": true,
+   "visible": "sys==3"
+  },
+  {
+   "type": "text",
+   "id": "t85",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "a, b, c all different, all 90°",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sys==3"
+  },
+  {
+   "type": "text",
+   "id": "t86",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "HEXAGONAL",
+   "role": "chg",
+   "size": "l",
+   "bold": true,
+   "visible": "sys==4"
+  },
+  {
+   "type": "text",
+   "id": "t87",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "a = b ≠ c, α = β = 90°, γ = 120°",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sys==4"
+  },
+  {
+   "type": "text",
+   "id": "t88",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "RHOMBOHEDRAL",
+   "role": "chg",
+   "size": "l",
+   "bold": true,
+   "visible": "sys==5"
+  },
+  {
+   "type": "text",
+   "id": "t89",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "a = b = c, α = β = γ ≠ 90°",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sys==5"
+  },
+  {
+   "type": "text",
+   "id": "t90",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "MONOCLINIC",
+   "role": "chg",
+   "size": "l",
+   "bold": true,
+   "visible": "sys==6"
+  },
+  {
+   "type": "text",
+   "id": "t91",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "a, b, c different, one angle not 90°",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sys==6"
+  },
+  {
+   "type": "text",
+   "id": "t92",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "TRICLINIC",
+   "role": "chg",
+   "size": "l",
+   "bold": true,
+   "visible": "sys==7"
+  },
+  {
+   "type": "text",
+   "id": "t93",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "a, b, c and α, β, γ all different",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sys==7"
+  },
+  {
+   "type": "text",
+   "id": "t94",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "lower-symmetry shape",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "sys==8"
+  },
+  {
+   "type": "text",
+   "id": "t95",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "not one of the seven standard descriptions",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sys==8"
+  },
+  {
+   "type": "text",
+   "id": "t96",
+   "at": [
+    6.45,
+    9.0
+   ],
+   "text": "these angles cannot form a cell",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "!okk"
+  },
+  {
+   "type": "text",
+   "id": "t97",
+   "at": [
+    6.45,
+    2.2
+   ],
+   "text": "V = {{V|=3}} (edge units³)",
+   "role": "body",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The cube",
+   "text": "Three equal edges and three right angles: the **cubic** system, V = 1.000.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Start from the cube and make **only c** longer. What is the system called?",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "One edge differs",
+   "text": "a = b ≠ c with all angles 90°: **tetragonal**.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "c": 1.5
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "All edges differ",
+   "text": "Make b different too: **orthorhombic**. The angles are still 90°.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 1.5,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "b": 1.5
+     },
+     "at": 150,
+     "dur": 2500
+    },
+    {
+     "tween": {
+      "c": 2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Tilt one angle",
+   "text": "γ = 120° with a = b gives the **hexagonal** cell, V = 1.299.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 1.5,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "ga": 120
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Tilt all angles equally",
+   "text": "Equal edges, equal angles that are not 90°: **rhombohedral** (trigonal).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "al": 70
+     },
+     "at": 150,
+     "dur": 2500
+    },
+    {
+     "tween": {
+      "be": 70
+     },
+     "at": 150,
+     "dur": 2500
+    },
+    {
+     "tween": {
+      "ga": 70
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Least symmetry",
+   "text": "All edges different and all angles different from each other and from 90°: **triclinic**.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1.2,
+      "c": 1.5,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "al": 70
+     },
+     "at": 150,
+     "dur": 2500
+    },
+    {
+     "tween": {
+      "be": 80
+     },
+     "at": 150,
+     "dur": 2500
+    },
+    {
+     "tween": {
+      "ga": 100
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Size does not matter",
+   "text": "Make a, b and c bigger **together**: the volume changes but the system stays **cubic**.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "a": 1.6
+     },
+     "at": 150,
+     "dur": 2500
+    },
+    {
+     "tween": {
+      "b": 1.6
+     },
+     "at": 150,
+     "dur": 2500
+    },
+    {
+     "tween": {
+      "c": 1.6
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Build it",
+   "text": "Use the sliders to build a **hexagonal** cell.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "al": 90,
+      "be": 90,
+      "ga": 90
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "System",
+   "value": "cubic",
+   "role": "chg",
+   "when": "sys==1"
+  },
+  {
+   "label": "Conditions",
+   "value": "a = b = c, all angles 90°",
+   "role": "wall",
+   "when": "sys==1"
+  },
+  {
+   "label": "System",
+   "value": "tetragonal",
+   "role": "chg",
+   "when": "sys==2"
+  },
+  {
+   "label": "Conditions",
+   "value": "two edges equal, all angles 90°",
+   "role": "wall",
+   "when": "sys==2"
+  },
+  {
+   "label": "System",
+   "value": "orthorhombic",
+   "role": "chg",
+   "when": "sys==3"
+  },
+  {
+   "label": "Conditions",
+   "value": "a, b, c all different, all 90°",
+   "role": "wall",
+   "when": "sys==3"
+  },
+  {
+   "label": "System",
+   "value": "hexagonal",
+   "role": "chg",
+   "when": "sys==4"
+  },
+  {
+   "label": "Conditions",
+   "value": "a = b ≠ c, α = β = 90°, γ = 120°",
+   "role": "wall",
+   "when": "sys==4"
+  },
+  {
+   "label": "System",
+   "value": "rhombohedral",
+   "role": "chg",
+   "when": "sys==5"
+  },
+  {
+   "label": "Conditions",
+   "value": "a = b = c, α = β = γ ≠ 90°",
+   "role": "wall",
+   "when": "sys==5"
+  },
+  {
+   "label": "System",
+   "value": "monoclinic",
+   "role": "chg",
+   "when": "sys==6"
+  },
+  {
+   "label": "Conditions",
+   "value": "a, b, c different, one angle not 90°",
+   "role": "wall",
+   "when": "sys==6"
+  },
+  {
+   "label": "System",
+   "value": "triclinic",
+   "role": "chg",
+   "when": "sys==7"
+  },
+  {
+   "label": "Conditions",
+   "value": "a, b, c and α, β, γ all different",
+   "role": "wall",
+   "when": "sys==7"
+  },
+  {
+   "label": "System",
+   "value": "lower symmetry (not a standard description)",
+   "role": "wall",
+   "when": "sys==8"
+  },
+  {
+   "label": "System",
+   "value": "these angles cannot form a cell",
+   "role": "no",
+   "when": "!okk"
+  },
+  {
+   "label": "Volume V",
+   "value": "{{V|=3}}",
+   "role": "body"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Volume of a unit cell",
+   "tex": "V = abc\\sqrt{1-\\cos^2\\alpha-\\cos^2\\beta-\\cos^2\\gamma+2\\cos\\alpha\\cos\\beta\\cos\\gamma}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Start from a cubic cell and make only c longer. What is the system?",
+   "options": [
+    {
+     "id": "c",
+     "label": "cubic"
+    },
+    {
+     "id": "t",
+     "label": "tetragonal"
+    },
+    {
+     "id": "o",
+     "label": "orthorhombic"
+    },
+    {
+     "id": "h",
+     "label": "hexagonal"
+    }
+   ],
+   "answer": "t",
+   "hint": "Two edges are still equal and all angles are still 90°.",
+   "explain": "One edge differs: tetragonal."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Build it",
+   "prompt": "Which set builds a **hexagonal** cell?",
+   "options": [
+    {
+     "id": "1",
+     "label": "a = b = c, all angles 120°"
+    },
+    {
+     "id": "2",
+     "label": "a = b ≠ c, α = β = 90°, γ = 120°"
+    },
+    {
+     "id": "3",
+     "label": "a ≠ b ≠ c, γ = 120°"
+    },
+    {
+     "id": "4",
+     "label": "a = b ≠ c, all angles 90°"
+    }
+   ],
+   "answer": "2",
+   "hint": "Think of two equal edges at 120° in the base.",
+   "explain": "Hexagonal: a = b ≠ c, α = β = 90°, γ = 120°."
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Compute",
+   "prompt": "For a = 1, b = 1.2, c = 1.5, α = β = 90°, γ = 110°, what is V (3 decimals)?",
+   "answer": 1.691,
+   "hint": "With two right angles, V = abc sin γ.",
+   "explain": "V = 1 × 1.2 × 1.5 × sin 110° = 1.691.",
+   "tolerance": 0.005
+  }
+ ],
+ "takeaways": [
+  "Six numbers (a, b, c, α, β, γ) describe a unit cell.",
+  "Seven crystal systems come from which of these are equal.",
+  "Changing the size of all edges together does not change the system."
+ ],
+ "presets": [
+  {
+   "name": "Cubic",
+   "values": {
+    "a": 1,
+    "b": 1,
+    "c": 1,
+    "al": 90,
+    "be": 90,
+    "ga": 90
+   }
+  },
+  {
+   "name": "Tetragonal",
+   "values": {
+    "a": 1,
+    "b": 1,
+    "c": 1.5,
+    "al": 90,
+    "be": 90,
+    "ga": 90
+   }
+  },
+  {
+   "name": "Orthorhombic",
+   "values": {
+    "a": 1,
+    "b": 1.5,
+    "c": 2,
+    "al": 90,
+    "be": 90,
+    "ga": 90
+   }
+  },
+  {
+   "name": "Hexagonal",
+   "values": {
+    "a": 1,
+    "b": 1,
+    "c": 1.5,
+    "al": 90,
+    "be": 90,
+    "ga": 120
+   }
+  },
+  {
+   "name": "Rhombohedral",
+   "values": {
+    "a": 1,
+    "b": 1,
+    "c": 1,
+    "al": 70,
+    "be": 70,
+    "ga": 70
+   }
+  },
+  {
+   "name": "Monoclinic",
+   "values": {
+    "a": 1,
+    "b": 1.2,
+    "c": 1.5,
+    "al": 90,
+    "be": 90,
+    "ga": 110
+   }
+  },
+  {
+   "name": "Triclinic",
+   "values": {
+    "a": 1,
+    "b": 1.2,
+    "c": 1.5,
+    "al": 70,
+    "be": 80,
+    "ga": 100
+   }
+  }
+ ],
+ "scene3d": {
+  "type": "so-seven",
+  "label": "3-D unit cell shape"
+ }
+}

@@ -1,0 +1,1187 @@
+{
+ "id": "g11-phys-c7-slip-twin",
+ "title": "Slip or twin: how metals deform for good",
+ "summary": "A small push only tilts the layers, which spring back. A big push makes whole layers move, and they stay moved.",
+ "alt": "Six rows of atoms on a fixed base with a shear force on the top row.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "a": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Original shape",
+   "color": "#94a3b8",
+   "text": "The shape before loading.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "Mode",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "slip"
+    },
+    {
+     "value": 1,
+     "label": "twin"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "label": "Force (arbitrary units)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 0,
+   "role": "force"
+  },
+  {
+   "id": "pk",
+   "label": "largest force released",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: all atoms just move further apart",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "thr": "mode==0 ? 60 : 70",
+  "pl": "max(F,pk)>=thr",
+  "off": "pl ? (mode==0 ? 1 : 1.5) : 0"
+ },
+ "shapes": [
+  {
+   "type": "repeat",
+   "id": "rp99",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c98",
+    "c": [
+     "1.85+1.15*i+1.15*(0.08*(F/60)*0/5 + (pl ? (mode==0 ? 0 : 0) : 0))",
+     4.6
+    ],
+    "r": 0.43,
+    "role": "body",
+    "fill": "body",
+    "fillOpacity": 0.7,
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s100",
+   "from": [
+    "1.85+1.15*(0.08*(F/60)*0/5 + (pl ? (mode==0 ? 0 : 0) : 0))",
+    4.6
+   ],
+   "to": [
+    "9.899999999999999+1.15*(0.08*(F/60)*0/5 + (pl ? (mode==0 ? 0 : 0) : 0))",
+    4.6
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "repeat",
+   "id": "rp102",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c101",
+    "c": [
+     "1.85+1.15*i+1.15*(0.08*(F/60)*1/5 + (pl ? (mode==0 ? 0 : 0) : 0))",
+     5.75
+    ],
+    "r": 0.43,
+    "role": "body",
+    "fill": "body",
+    "fillOpacity": 0.7,
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s103",
+   "from": [
+    "1.85+1.15*(0.08*(F/60)*1/5 + (pl ? (mode==0 ? 0 : 0) : 0))",
+    5.75
+   ],
+   "to": [
+    "9.899999999999999+1.15*(0.08*(F/60)*1/5 + (pl ? (mode==0 ? 0 : 0) : 0))",
+    5.75
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "repeat",
+   "id": "rp105",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c104",
+    "c": [
+     "1.85+1.15*i+1.15*(0.08*(F/60)*2/5 + (pl ? (mode==0 ? 0 : 0.5) : 0))",
+     6.8999999999999995
+    ],
+    "r": 0.43,
+    "role": "body",
+    "fill": "body",
+    "fillOpacity": 0.7,
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s106",
+   "from": [
+    "1.85+1.15*(0.08*(F/60)*2/5 + (pl ? (mode==0 ? 0 : 0.5) : 0))",
+    6.8999999999999995
+   ],
+   "to": [
+    "9.899999999999999+1.15*(0.08*(F/60)*2/5 + (pl ? (mode==0 ? 0 : 0.5) : 0))",
+    6.8999999999999995
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "repeat",
+   "id": "rp108",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c107",
+    "c": [
+     "1.85+1.15*i+1.15*(0.08*(F/60)*3/5 + (pl ? (mode==0 ? 1 : 1.0) : 0))",
+     8.049999999999999
+    ],
+    "r": 0.43,
+    "role": "body",
+    "fill": "body",
+    "fillOpacity": 0.7,
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s109",
+   "from": [
+    "1.85+1.15*(0.08*(F/60)*3/5 + (pl ? (mode==0 ? 1 : 1.0) : 0))",
+    8.049999999999999
+   ],
+   "to": [
+    "9.899999999999999+1.15*(0.08*(F/60)*3/5 + (pl ? (mode==0 ? 1 : 1.0) : 0))",
+    8.049999999999999
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "repeat",
+   "id": "rp111",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c110",
+    "c": [
+     "1.85+1.15*i+1.15*(0.08*(F/60)*4/5 + (pl ? (mode==0 ? 1 : 1.5) : 0))",
+     9.2
+    ],
+    "r": 0.43,
+    "role": "body",
+    "fill": "body",
+    "fillOpacity": 0.7,
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s112",
+   "from": [
+    "1.85+1.15*(0.08*(F/60)*4/5 + (pl ? (mode==0 ? 1 : 1.5) : 0))",
+    9.2
+   ],
+   "to": [
+    "9.899999999999999+1.15*(0.08*(F/60)*4/5 + (pl ? (mode==0 ? 1 : 1.5) : 0))",
+    9.2
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "repeat",
+   "id": "rp114",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c113",
+    "c": [
+     "1.85+1.15*i+1.15*(0.08*(F/60)*5/5 + (pl ? (mode==0 ? 1 : 1.5) : 0))",
+     10.35
+    ],
+    "r": 0.43,
+    "role": "body",
+    "fill": "body",
+    "fillOpacity": 0.7,
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s115",
+   "from": [
+    "1.85+1.15*(0.08*(F/60)*5/5 + (pl ? (mode==0 ? 1 : 1.5) : 0))",
+    10.35
+   ],
+   "to": [
+    "9.899999999999999+1.15*(0.08*(F/60)*5/5 + (pl ? (mode==0 ? 1 : 1.5) : 0))",
+    10.35
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s116",
+   "from": [
+    1.0,
+    4.05
+   ],
+   "to": [
+    11.6,
+    4.05
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s117",
+   "from": [
+    1.0,
+    4.05
+   ],
+   "to": [
+    1.28,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s118",
+   "from": [
+    1.3533333333333333,
+    4.05
+   ],
+   "to": [
+    1.6333333333333333,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s119",
+   "from": [
+    1.7066666666666666,
+    4.05
+   ],
+   "to": [
+    1.9866666666666666,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s120",
+   "from": [
+    2.0599999999999996,
+    4.05
+   ],
+   "to": [
+    2.34,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s121",
+   "from": [
+    2.413333333333333,
+    4.05
+   ],
+   "to": [
+    2.6933333333333334,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s122",
+   "from": [
+    2.7666666666666666,
+    4.05
+   ],
+   "to": [
+    3.046666666666667,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s123",
+   "from": [
+    3.1199999999999997,
+    4.05
+   ],
+   "to": [
+    3.3999999999999995,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s124",
+   "from": [
+    3.4733333333333336,
+    4.05
+   ],
+   "to": [
+    3.753333333333334,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s125",
+   "from": [
+    3.8266666666666667,
+    4.05
+   ],
+   "to": [
+    4.1066666666666665,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s126",
+   "from": [
+    4.18,
+    4.05
+   ],
+   "to": [
+    4.46,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s127",
+   "from": [
+    4.533333333333333,
+    4.05
+   ],
+   "to": [
+    4.8133333333333335,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s128",
+   "from": [
+    4.886666666666667,
+    4.05
+   ],
+   "to": [
+    5.166666666666667,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s129",
+   "from": [
+    5.239999999999999,
+    4.05
+   ],
+   "to": [
+    5.52,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s130",
+   "from": [
+    5.593333333333333,
+    4.05
+   ],
+   "to": [
+    5.873333333333333,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s131",
+   "from": [
+    5.946666666666667,
+    4.05
+   ],
+   "to": [
+    6.2266666666666675,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s132",
+   "from": [
+    6.3,
+    4.05
+   ],
+   "to": [
+    6.58,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s133",
+   "from": [
+    6.653333333333333,
+    4.05
+   ],
+   "to": [
+    6.933333333333334,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s134",
+   "from": [
+    7.006666666666666,
+    4.05
+   ],
+   "to": [
+    7.286666666666666,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s135",
+   "from": [
+    7.359999999999999,
+    4.05
+   ],
+   "to": [
+    7.64,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s136",
+   "from": [
+    7.713333333333334,
+    4.05
+   ],
+   "to": [
+    7.993333333333334,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s137",
+   "from": [
+    8.066666666666666,
+    4.05
+   ],
+   "to": [
+    8.346666666666666,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s138",
+   "from": [
+    8.42,
+    4.05
+   ],
+   "to": [
+    8.7,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s139",
+   "from": [
+    8.773333333333333,
+    4.05
+   ],
+   "to": [
+    9.053333333333333,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s140",
+   "from": [
+    9.126666666666667,
+    4.05
+   ],
+   "to": [
+    9.406666666666666,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s141",
+   "from": [
+    9.479999999999999,
+    4.05
+   ],
+   "to": [
+    9.759999999999998,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s142",
+   "from": [
+    9.833333333333334,
+    4.05
+   ],
+   "to": [
+    10.113333333333333,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s143",
+   "from": [
+    10.186666666666666,
+    4.05
+   ],
+   "to": [
+    10.466666666666665,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s144",
+   "from": [
+    10.54,
+    4.05
+   ],
+   "to": [
+    10.819999999999999,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s145",
+   "from": [
+    10.893333333333334,
+    4.05
+   ],
+   "to": [
+    11.173333333333334,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s146",
+   "from": [
+    11.246666666666666,
+    4.05
+   ],
+   "to": [
+    11.526666666666666,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s147",
+   "from": [
+    11.6,
+    4.05
+   ],
+   "to": [
+    11.879999999999999,
+    3.73
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "vector",
+   "id": "v148",
+   "from": [
+    "1.85+1.15*(0.08*(F/60)+off)",
+    11.299999999999999
+   ],
+   "to": [
+    "1.85+1.15*(0.08*(F/60)+off)+0.2+F*0.055",
+    11.299999999999999
+   ],
+   "role": "force",
+   "strokeWidth": 6,
+   "visible": "F>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t149",
+   "at": [
+    9.6,
+    11.95
+   ],
+   "text": "push {{F|int}}",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "F>0.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp151",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c150",
+    "c": [
+     "1.85+1.15*i",
+     10.35
+    ],
+    "r": 0.43,
+    "role": "ghost",
+    "fill": false,
+    "fillOpacity": 0,
+    "strokeWidth": 1.2
+   },
+   "visible": "pl"
+  },
+  {
+   "type": "text",
+   "id": "t152",
+   "at": [
+    6.45,
+    13.6
+   ],
+   "text": "ELASTIC: the layers will spring back",
+   "role": "ela",
+   "size": "m",
+   "bold": true,
+   "visible": "!pl"
+  },
+  {
+   "type": "text",
+   "id": "t153",
+   "at": [
+    6.45,
+    13.6
+   ],
+   "text": "PLASTIC: the layers have slipped",
+   "role": "force",
+   "size": "m",
+   "bold": true,
+   "visible": "pl && mode==0"
+  },
+  {
+   "type": "text",
+   "id": "t154",
+   "at": [
+    6.45,
+    13.6
+   ],
+   "text": "PLASTIC: a twinned (mirror) region",
+   "role": "force",
+   "size": "m",
+   "bold": true,
+   "visible": "pl && mode==1"
+  },
+  {
+   "type": "text",
+   "id": "t155",
+   "at": [
+    6.45,
+    3.2
+   ],
+   "text": "slip threshold 60 · twin threshold 70",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t156",
+   "at": [
+    6.45,
+    2.45
+   ],
+   "text": "✗ wrong: even spreading. Layers move whole",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t157",
+   "at": [
+    6.45,
+    2.45
+   ],
+   "text": "ILLUSTRATIVE: real slip moves dislocations",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "button",
+   "id": "b158",
+   "at": [
+    2.5,
+    1.2
+   ],
+   "w": 2.6,
+   "h": 0.85,
+   "text": "Release",
+   "role": "ela",
+   "press": [
+    {
+     "set": "pk",
+     "to": "max(pk,F)"
+    },
+    {
+     "set": "F",
+     "to": "0"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b159",
+   "at": [
+    6.45,
+    1.2
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Slip",
+   "role": "a",
+   "press": [
+    {
+     "set": "mode",
+     "to": "0"
+    },
+    {
+     "set": "pk",
+     "to": "0"
+    },
+    {
+     "set": "F",
+     "to": "0"
+    }
+   ],
+   "active": "mode==0"
+  },
+  {
+   "type": "button",
+   "id": "b160",
+   "at": [
+    10.2,
+    1.2
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Twin",
+   "role": "b",
+   "press": [
+    {
+     "set": "mode",
+     "to": "1"
+    },
+    {
+     "set": "pk",
+     "to": "0"
+    },
+    {
+     "set": "F",
+     "to": "0"
+    }
+   ],
+   "active": "mode==1"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Perfect rows",
+   "text": "The bottom row is fixed. A shear force acts on the top row.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "F": 0,
+      "pk": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Push with **40** units and let go. Where do the atoms end?",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "F": 40,
+      "pk": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Small push, released",
+   "text": "Below the threshold the bonds only stretch. On release every atom returns: **elastic**.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "F": 40,
+      "pk": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "F": 0
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Slip",
+   "text": "At 60 units the upper three layers jump by exactly **one** spacing over the layers below.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "F": 0,
+      "pk": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "F": 65
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Release after slip",
+   "text": "The elastic tilt disappears but the jump **stays**: permanent set.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "F": 0,
+      "pk": 65
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Twinning",
+   "text": "At 70 units in twin mode, rows shear progressively by 0.5, 1.0 and 1.5 spacings: a mirror-like region.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "F": 0,
+      "pk": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "F": 80
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "One spacing exactly",
+   "text": "Leave a permanent offset of exactly **one** spacing.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "F": 0,
+      "pk": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Deformation",
+   "value": "elastic",
+   "role": "ela",
+   "when": "!pl"
+  },
+  {
+   "label": "Deformation",
+   "value": "plastic",
+   "role": "force",
+   "when": "pl"
+  },
+  {
+   "label": "Permanent offset of the top row",
+   "value": "{{off|=1}} atom spacings",
+   "role": "chg"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Elastic or plastic",
+   "tex": "\\text{elastic: returns} \\qquad \\text{plastic: permanent set}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Push with 40 units (slip mode) and release. Where do the atoms end?",
+   "options": [
+    {
+     "id": "o",
+     "label": "in their original places"
+    },
+    {
+     "id": "h",
+     "label": "half a spacing along"
+    },
+    {
+     "id": "1",
+     "label": "one spacing along"
+    }
+   ],
+   "answer": "o",
+   "hint": "40 is below the threshold.",
+   "explain": "Below the threshold the bonds only stretch, so all atoms return."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Make it",
+   "prompt": "How do you leave a permanent offset of exactly one spacing?",
+   "options": [
+    {
+     "id": "a",
+     "label": "slip mode, force 40, release"
+    },
+    {
+     "id": "b",
+     "label": "slip mode, force 65, release"
+    },
+    {
+     "id": "c",
+     "label": "twin mode, force 80, release"
+    },
+    {
+     "id": "d",
+     "label": "twin mode, force 50, release"
+    }
+   ],
+   "answer": "b",
+   "hint": "Slip needs at least 60 and gives one whole spacing.",
+   "explain": "Slip mode with force 60 or more, then release: offset 1.0."
+  }
+ ],
+ "takeaways": [
+  "Elastic deformation stretches bonds; plastic deformation moves whole layers.",
+  "Slip: one part slides over another by whole spacings.",
+  "Twinning: a region shears into a mirror arrangement."
+ ]
+}

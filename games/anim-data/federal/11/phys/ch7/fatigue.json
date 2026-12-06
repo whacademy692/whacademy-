@@ -1,0 +1,931 @@
+{
+ "id": "g11-phys-c7-fatigue",
+ "title": "Bend it till it breaks: metal fatigue",
+ "summary": "A wire bent to and fro hardens, grows a crack and finally snaps although each bend needs only a small force.",
+ "alt": "A wire held in a grip and bent repeatedly, with a magnified view of the bend.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "a": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ang",
+   "label": "Bend angle",
+   "type": "number",
+   "min": 15,
+   "max": 90,
+   "step": 15,
+   "default": 45,
+   "unit": "°",
+   "role": "chg"
+  },
+  {
+   "id": "b",
+   "label": "bends",
+   "type": "number",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "au",
+   "label": "auto bending",
+   "type": "clock",
+   "min": 0,
+   "max": 70,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1.6667,
+   "loop": "once",
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: it breaks because the force gets bigger",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "N": "ceil(900/ang)",
+  "bd": "min(N, b+floor(au))",
+  "dm": "bd/N",
+  "br": "bd>=N",
+  "th": "br ? 0 : (au>0 ? ang*sin(180*au) : (bd==0 ? 0 : (bd%2==1 ? ang : -ang)))"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r669",
+   "x": 0.6,
+   "y": 9.2,
+   "w": 1.4,
+   "h": 1.6,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s670",
+   "from": [
+    2.0,
+    10.0
+   ],
+   "to": [
+    4.3,
+    10.0
+   ],
+   "role": "body",
+   "strokeWidth": 8
+  },
+  {
+   "type": "segment",
+   "id": "s671",
+   "from": [
+    4.3,
+    10.0
+   ],
+   "to": [
+    "4.3+3.0*cos(th)",
+    "10.0+3.0*sin(th)"
+   ],
+   "role": "body",
+   "strokeWidth": 8,
+   "visible": "!br"
+  },
+  {
+   "type": "segment",
+   "id": "s672",
+   "from": [
+    4.6499999999999995,
+    8.9
+   ],
+   "to": [
+    7.5,
+    7.8
+   ],
+   "role": "body",
+   "strokeWidth": 8,
+   "visible": "br"
+  },
+  {
+   "type": "circle",
+   "id": "c673",
+   "c": [
+    4.3,
+    10.0
+   ],
+   "r": 0.55,
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.3,
+   "strokeWidth": 1,
+   "opacity": "clamp(1.2*dm,0,1)"
+  },
+  {
+   "type": "rect",
+   "id": "r674",
+   "x": "4.3+3.0*cos(th)-0.4",
+   "y": "10.0+3.0*sin(th)-0.4",
+   "w": 0.8,
+   "h": 0.8,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "!br"
+  },
+  {
+   "type": "text",
+   "id": "t675",
+   "at": [
+    4.3,
+    14.35
+   ],
+   "text": "bends: {{bd|int}} of {{N|int}}",
+   "role": "chg",
+   "size": "m",
+   "bold": true,
+   "visible": "!br"
+  },
+  {
+   "type": "text",
+   "id": "t676",
+   "at": [
+    4.3,
+    14.35
+   ],
+   "text": "SNAPPED after {{N|int}} bends",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "br"
+  },
+  {
+   "type": "circle",
+   "id": "c677",
+   "c": [
+    9.8,
+    10.2
+   ],
+   "r": 2.45,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.05,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c678",
+   "c": [
+    9.8,
+    10.2
+   ],
+   "r": 2.45,
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.25,
+   "strokeWidth": 0,
+   "opacity": "clamp(dm,0,1)"
+  },
+  {
+   "type": "segment",
+   "id": "s679",
+   "from": [
+    4.85,
+    10.2
+   ],
+   "to": [
+    7.500000000000001,
+    11.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t680",
+   "at": [
+    9.8,
+    13.2
+   ],
+   "text": "magnified bend",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s681",
+   "from": [
+    7.6000000000000005,
+    11.1
+   ],
+   "to": [
+    9.0,
+    10.799999999999999
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s682",
+   "from": [
+    9.0,
+    10.799999999999999
+   ],
+   "to": [
+    8.700000000000001,
+    9.299999999999999
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s683",
+   "from": [
+    8.700000000000001,
+    9.299999999999999
+   ],
+   "to": [
+    7.9,
+    8.799999999999999
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s684",
+   "from": [
+    9.0,
+    10.799999999999999
+   ],
+   "to": [
+    10.3,
+    11.6
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s685",
+   "from": [
+    10.3,
+    11.6
+   ],
+   "to": [
+    10.0,
+    12.549999999999999
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s686",
+   "from": [
+    10.3,
+    11.6
+   ],
+   "to": [
+    11.600000000000001,
+    11.2
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s687",
+   "from": [
+    11.600000000000001,
+    11.2
+   ],
+   "to": [
+    11.950000000000001,
+    11.299999999999999
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s688",
+   "from": [
+    8.700000000000001,
+    9.299999999999999
+   ],
+   "to": [
+    10.200000000000001,
+    9.5
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s689",
+   "from": [
+    10.200000000000001,
+    9.5
+   ],
+   "to": [
+    11.600000000000001,
+    11.2
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s690",
+   "from": [
+    10.200000000000001,
+    9.5
+   ],
+   "to": [
+    10.700000000000001,
+    7.949999999999999
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s691",
+   "from": [
+    10.200000000000001,
+    9.5
+   ],
+   "to": [
+    12.100000000000001,
+    9.6
+   ],
+   "role": "body",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "polyline",
+   "id": "p692",
+   "pts": [
+    [
+     9.8,
+     12.649999999999999
+    ],
+    [
+     9.65,
+     "10.2+2.45-min(1,clamp((dm-0.5)*2,0,1)*3)*1.3"
+    ]
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "visible": "dm>0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p693",
+   "pts": [
+    [
+     9.65,
+     11.35
+    ],
+    [
+     10.05,
+     "10.2+1.15-clamp(clamp((dm-0.5)*2,0,1)*3-1,0,1)*1.5"
+    ]
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "visible": "dm>0.67"
+  },
+  {
+   "type": "polyline",
+   "id": "p694",
+   "pts": [
+    [
+     10.05,
+     9.85
+    ],
+    [
+     9.75,
+     "10.2-0.35-clamp(clamp((dm-0.5)*2,0,1)*3-2,0,1)*2.1"
+    ]
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "visible": "dm>0.84"
+  },
+  {
+   "type": "text",
+   "id": "t695",
+   "at": [
+    9.8,
+    7.35
+   ],
+   "text": "no crack yet",
+   "role": "ela",
+   "size": "s",
+   "bold": true,
+   "visible": "dm<=0.5"
+  },
+  {
+   "type": "text",
+   "id": "t696",
+   "at": [
+    9.8,
+    7.35
+   ],
+   "text": "crack growing",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "dm>0.5 && !br"
+  },
+  {
+   "type": "text",
+   "id": "t697",
+   "at": [
+    9.8,
+    7.35
+   ],
+   "text": "broken through",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "br"
+  },
+  {
+   "type": "text",
+   "id": "t698",
+   "at": [
+    1.9,
+    5.95
+   ],
+   "text": "hardness",
+   "role": "chg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r699",
+   "x": 3.3,
+   "y": 5.6,
+   "w": 8.8,
+   "h": 0.7,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r700",
+   "x": 3.38,
+   "y": 5.68,
+   "w": "8.64*min(1,0.25+0.75*dm)",
+   "h": 0.54,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.7,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t701",
+   "at": [
+    2.1,
+    4.6
+   ],
+   "text": "pull needed",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r702",
+   "x": 3.9,
+   "y": 4.25,
+   "w": 8.2,
+   "h": 0.7,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r703",
+   "x": 3.98,
+   "y": 4.33,
+   "w": 1.2,
+   "h": 0.54,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.7,
+   "strokeWidth": 1,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s704",
+   "from": [
+    11.0,
+    4.1
+   ],
+   "to": [
+    11.0,
+    5.1
+   ],
+   "role": "no",
+   "strokeWidth": 3,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t705",
+   "at": [
+    6.45,
+    3.5
+   ],
+   "text": "✗ your force stays far below breaking pull",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t706",
+   "at": [
+    6.45,
+    2.55
+   ],
+   "text": "sharper bend → more damage each time",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t707",
+   "at": [
+    6.45,
+    1.8
+   ],
+   "text": "ILLUSTRATIVE: numbers only show the trend",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "button",
+   "id": "b708",
+   "at": [
+    2.3,
+    0.75
+   ],
+   "w": 3.1,
+   "h": 0.8,
+   "text": "Bend once",
+   "role": "a",
+   "press": [
+    {
+     "set": "b",
+     "to": "min(N, bd+1)"
+    },
+    {
+     "pause": "au"
+    },
+    {
+     "set": "au",
+     "to": "0"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b709",
+   "at": [
+    6.0,
+    0.75
+   ],
+   "w": 2.6,
+   "h": 0.8,
+   "text": "Auto",
+   "role": "ela",
+   "press": [
+    {
+     "set": "b",
+     "to": "bd"
+    },
+    {
+     "set": "au",
+     "to": "0"
+    },
+    {
+     "play": "au"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b710",
+   "at": [
+    9.9,
+    0.75
+   ],
+   "w": 3.1,
+   "h": 0.8,
+   "text": "New wire",
+   "role": "wall",
+   "press": [
+    {
+     "pause": "au"
+    },
+    {
+     "set": "au",
+     "to": "0"
+    },
+    {
+     "set": "b",
+     "to": "0"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A fresh wire",
+   "text": "Bend a wire to and fro and it breaks, although you never pulled it hard.",
+   "actions": [
+    {
+     "set": {
+      "ang": 45,
+      "b": 0,
+      "au": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Hardening",
+   "text": "Each bend deforms the metal plastically. The grains at the bend get harder and more brittle.",
+   "actions": [
+    {
+     "set": {
+      "ang": 45,
+      "b": 0,
+      "au": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "b": 9
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A crack starts",
+   "text": "After about half of its life a tiny crack appears at the surface and grows with every bend.",
+   "actions": [
+    {
+     "set": {
+      "ang": 45,
+      "b": 9,
+      "au": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "b": 15
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Predict",
+   "text": "A **sharper** bend needs more or fewer bends to break the wire?",
+   "actions": [
+    {
+     "set": {
+      "ang": 45,
+      "b": 15,
+      "au": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Snap",
+   "text": "The remaining section becomes too small and the wire snaps.",
+   "actions": [
+    {
+     "set": {
+      "ang": 45,
+      "b": 15,
+      "au": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "b": 20
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Not a bigger force",
+   "text": "The pull you apply never reaches the breaking pull of a new wire. The damage **adds up**.",
+   "actions": [
+    {
+     "set": {
+      "ang": 45,
+      "b": 20,
+      "au": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Exactly twenty",
+   "text": "Choose the angle that breaks the wire in exactly **20** bends.",
+   "actions": [
+    {
+     "set": {
+      "ang": 90,
+      "b": 0,
+      "au": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Bends",
+   "value": "{{bd|int}}",
+   "role": "chg"
+  },
+  {
+   "label": "Crack",
+   "value": "no",
+   "role": "ela",
+   "when": "dm<=0.5"
+  },
+  {
+   "label": "Crack",
+   "value": "yes",
+   "role": "no",
+   "when": "dm>0.5"
+  },
+  {
+   "label": "Wire",
+   "value": "snapped",
+   "role": "no",
+   "when": "br"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Model used here (illustration only)",
+   "tex": "N = \\left\\lceil \\dfrac{900}{\\theta} \\right\\rceil, \\qquad \\text{damage} = \\dfrac{\\text{bends}}{N}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A sharper bend needs more or fewer bends to break the wire?",
+   "options": [
+    {
+     "id": "m",
+     "label": "more"
+    },
+    {
+     "id": "f",
+     "label": "fewer"
+    },
+    {
+     "id": "s",
+     "label": "the same number"
+    }
+   ],
+   "answer": "f",
+   "hint": "A sharper bend deforms the metal more each time.",
+   "explain": "More plastic strain per bend means more damage, so fewer bends."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Which bend angle (degrees) breaks the wire in exactly 20 bends?",
+   "answer": 45,
+   "hint": "Change the angle and read the total number of bends.",
+   "explain": "In this model N = 900 ÷ angle, rounded up, so 45° gives 20.",
+   "tolerance": 0.5,
+   "unit": "°"
+  }
+ ],
+ "takeaways": [
+  "Repeated plastic bending hardens the metal and starts cracks.",
+  "Fatigue breaks parts at loads far below their one-time breaking load.",
+  "The numbers here are invented to show the trend."
+ ]
+}

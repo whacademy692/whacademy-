@@ -1,0 +1,806 @@
+{
+ "id": "g11-phys-c7-melting",
+ "title": "Sharp melt or slow soften: heating curves",
+ "summary": "A crystal stays at its melting point while it melts; a glass just gets softer as its temperature keeps rising.",
+ "alt": "Two heated beakers, a crystal and a glass, with their temperature against time graphs.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "a": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "P",
+   "label": "Heater power",
+   "type": "number",
+   "min": 50,
+   "max": 500,
+   "step": 10,
+   "default": 200,
+   "unit": "W",
+   "role": "chg"
+  },
+  {
+   "id": "t",
+   "label": "Time",
+   "type": "clock",
+   "min": 0,
+   "max": 1200,
+   "step": 1,
+   "default": 0,
+   "speed": 20,
+   "loop": "once",
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: a flat part on the glass graph",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "t1": "28000/P",
+  "t2": "48000/P",
+  "tEnd": "60000/P",
+  "tt": "min(t, tEnd)",
+  "Tc": "tt<t1 ? 20+P*tt/100 : (tt<t2 ? 300 : min(400, 300+P*(tt-t2)/120))",
+  "mf": "clamp((tt-t1)*P/20000, 0, 1)",
+  "S": "1/(1+exp(-(Tg-300)/20))"
+ },
+ "shapes": [
+  {
+   "type": "ode",
+   "id": "gl",
+   "time": "tt",
+   "tmax": "1200",
+   "h": 0.25,
+   "keys": [
+    "P"
+   ],
+   "state": [
+    [
+     "Ts",
+     "20"
+    ]
+   ],
+   "rate": [
+    [
+     "Ts",
+     "P/(0.1*(1000+200/(1+exp(-(Ts-300)/20))))"
+    ]
+   ],
+   "stop": "Ts>=400",
+   "out": {
+    "Tg": "min(Ts,400)"
+   },
+   "end": {
+    "tg400": "s"
+   },
+   "traces": [
+    {
+     "x": "7.5+4.6*s/(60000/P)",
+     "y": "2.3+5.2*(min(Ts,400)-0)/400",
+     "role": "b",
+     "width": 4
+    }
+   ]
+  },
+  {
+   "type": "polyline",
+   "id": "p12",
+   "pts": [
+    [
+     1.2,
+     13.1
+    ],
+    [
+     1.2,
+     10.0
+    ],
+    [
+     5.2,
+     10.0
+    ],
+    [
+     5.2,
+     13.1
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "r13",
+   "x": 1.7,
+   "y": 9.25,
+   "w": 3,
+   "h": 0.45,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t14",
+   "at": [
+    3.2,
+    13.75
+   ],
+   "text": "crystal",
+   "role": "body",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "id": "p15",
+   "pts": [
+    [
+     7.7,
+     13.1
+    ],
+    [
+     7.7,
+     10.0
+    ],
+    [
+     11.7,
+     10.0
+    ],
+    [
+     11.7,
+     13.1
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "r16",
+   "x": 8.2,
+   "y": 9.25,
+   "w": 3,
+   "h": 0.45,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t17",
+   "at": [
+    9.7,
+    13.75
+   ],
+   "text": "glass",
+   "role": "b",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r18",
+   "x": "2.2+0.6*mf",
+   "y": 10.08,
+   "w": "2-1.2*mf",
+   "h": "2.2*(1-mf)",
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2,
+   "visible": "mf<0.999"
+  },
+  {
+   "type": "rect",
+   "id": "r19",
+   "x": 1.28,
+   "y": 10.05,
+   "w": 3.84,
+   "h": "0.75*mf",
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "mf>0.001"
+  },
+  {
+   "type": "polygon",
+   "id": "pg20",
+   "pts": [
+    [
+     "8.7-1.1*S",
+     10.05
+    ],
+    [
+     "10.7+1.1*S",
+     10.05
+    ],
+    [
+     "10.7+0.15*S",
+     "12.25-1.7*S"
+    ],
+    [
+     "8.7-0.15*S",
+     "12.25-1.7*S"
+    ]
+   ],
+   "role": "b",
+   "fill": "b",
+   "fillOpacity": 0.6,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v21",
+   "from": [
+    1.0,
+    2.3
+   ],
+   "to": [
+    5.9,
+    2.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v22",
+   "from": [
+    1.0,
+    2.3
+   ],
+   "to": [
+    1.0,
+    8.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t23",
+   "at": [
+    1.95,
+    8.35
+   ],
+   "text": "T (°C)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t24",
+   "at": [
+    3.45,
+    1.75
+   ],
+   "text": "time → {{tEnd|int}} s",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s25",
+   "from": [
+    1.0,
+    6.2
+   ],
+   "to": [
+    5.6,
+    6.2
+   ],
+   "role": "chg",
+   "strokeWidth": 1.2,
+   "dash": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t26",
+   "at": [
+    1.75,
+    6.55
+   ],
+   "text": "300",
+   "role": "chg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v27",
+   "from": [
+    7.5,
+    2.3
+   ],
+   "to": [
+    12.4,
+    2.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v28",
+   "from": [
+    7.5,
+    2.3
+   ],
+   "to": [
+    7.5,
+    8.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t29",
+   "at": [
+    8.45,
+    8.35
+   ],
+   "text": "T (°C)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t30",
+   "at": [
+    9.95,
+    1.75
+   ],
+   "text": "time → {{tEnd|int}} s",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "s31",
+   "from": [
+    7.5,
+    6.2
+   ],
+   "to": [
+    12.1,
+    6.2
+   ],
+   "role": "chg",
+   "strokeWidth": 1.2,
+   "dash": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t32",
+   "at": [
+    8.25,
+    6.55
+   ],
+   "text": "300",
+   "role": "chg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g33",
+   "role": "body",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "1+4.6*q*tt/tEnd",
+   "y": "2.3+5.2*((q*tt<t1 ? 20+P*q*tt/100 : (q*tt<t2 ? 300 : min(400,300+P*(q*tt-t2)/120))))/400",
+   "var": "q",
+   "samples": 240
+  },
+  {
+   "type": "circle",
+   "id": "c34",
+   "c": [
+    "1+4.6*tt/tEnd",
+    "2.3+5.2*Tc/400"
+   ],
+   "r": 0.17,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c35",
+   "c": [
+    "7.5+4.6*min(tt,tg400)/tEnd",
+    "2.3+5.2*Tg/400"
+   ],
+   "r": 0.17,
+   "role": "b",
+   "fill": "b",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s36",
+   "from": [
+    8.7,
+    5.55
+   ],
+   "to": [
+    11.0,
+    5.55
+   ],
+   "role": "no",
+   "strokeWidth": 3,
+   "dash": [
+    8,
+    6
+   ],
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t37",
+   "at": [
+    9.85,
+    4.8
+   ],
+   "text": "false flat part ✗",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s38",
+   "from": [
+    9.3,
+    5.15
+   ],
+   "to": [
+    10.4,
+    5.95
+   ],
+   "role": "no",
+   "strokeWidth": 3.5,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s39",
+   "from": [
+    9.3,
+    5.95
+   ],
+   "to": [
+    10.4,
+    5.15
+   ],
+   "role": "no",
+   "strokeWidth": 3.5,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t40",
+   "at": [
+    6.45,
+    14.55
+   ],
+   "text": "ILLUSTRATIVE model substance, 0.10 kg",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "button",
+   "id": "b41",
+   "at": [
+    2.6,
+    0.75
+   ],
+   "w": 2.6,
+   "h": 0.85,
+   "text": "▶ Start",
+   "role": "a",
+   "press": [
+    {
+     "play": "t"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b42",
+   "at": [
+    6.45,
+    0.75
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Pause",
+   "role": "wall",
+   "press": [
+    {
+     "pause": "t"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b43",
+   "at": [
+    10.3,
+    0.75
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Reset",
+   "role": "wall",
+   "press": [
+    {
+     "pause": "t"
+    },
+    {
+     "set": "t",
+     "to": "0"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Same heat, two solids",
+   "text": "Each sample is 0.10 kg and each gets the same heater power. Watch the two temperature–time graphs.",
+   "actions": [
+    {
+     "set": {
+      "P": 200,
+      "t": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Which graph will have a **flat part**?",
+   "actions": [
+    {
+     "set": {
+      "P": 200,
+      "t": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Warming",
+   "text": "Both warm up. The crystal reaches its melting point, 300 °C, at 140 s.",
+   "actions": [
+    {
+     "set": {
+      "P": 200,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 140
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The plateau",
+   "text": "From 140 s to 240 s the crystal stays at **300 °C**. All the heat goes into latent heat. The glass keeps getting hotter and softer.",
+   "actions": [
+    {
+     "set": {
+      "P": 200,
+      "t": 140
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 240
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "All liquid",
+   "text": "The crystal is now liquid and warms again, reaching 400 °C at 300 s. The glass got there at about 200 s, with no flat part.",
+   "actions": [
+    {
+     "set": {
+      "P": 200,
+      "t": 240
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 300
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Make it longer or shorter",
+   "text": "The plateau lasts (latent heat) ÷ (power) = 20 000 J ÷ P. Change the power and run again.",
+   "actions": [
+    {
+     "set": {
+      "P": 200,
+      "t": 300
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Time",
+   "value": "{{tt|int}} s",
+   "role": "wall"
+  },
+  {
+   "label": "Crystal temperature",
+   "value": "{{Tc|int}} °C",
+   "role": "body"
+  },
+  {
+   "label": "Glass temperature",
+   "value": "{{Tg|int}} °C",
+   "role": "b"
+  },
+  {
+   "label": "Crystal melted",
+   "value": "{{mf*100|int}} %",
+   "role": "body"
+  },
+  {
+   "label": "Glass softness",
+   "value": "{{S*100|int}} %",
+   "role": "b"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Plateau time",
+   "tex": "\\Delta t = \\dfrac{mL}{P} = \\dfrac{0.10 \\times 200\\,000}{P}",
+   "text": "m in kg, L in J per kg, P in watts."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which temperature–time graph will have a flat part?",
+   "options": [
+    {
+     "id": "c",
+     "label": "the crystal only"
+    },
+    {
+     "id": "g",
+     "label": "the glass only"
+    },
+    {
+     "id": "b",
+     "label": "both"
+    },
+    {
+     "id": "n",
+     "label": "neither"
+    }
+   ],
+   "answer": "c",
+   "hint": "A flat part means heat goes in while the temperature does not rise.",
+   "explain": "Latent heat is absorbed at one temperature, so only the crystal has a plateau."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Choose the power that makes the crystal’s flat part last **50 s**. Power = ?",
+   "answer": 400,
+   "hint": "Plateau time = 20 000 J ÷ P.",
+   "explain": "P = 20 000 / 50 = 400 W. Set the slider and check the readout.",
+   "tolerance": 10,
+   "unit": "W"
+  }
+ ],
+ "takeaways": [
+  "A crystal melts at one temperature; the graph has a flat part.",
+  "A glass has no latent heat plateau: it softens over a range.",
+  "The model numbers are invented to show the idea."
+ ]
+}

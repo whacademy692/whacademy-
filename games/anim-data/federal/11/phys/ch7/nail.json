@@ -1,0 +1,900 @@
+{
+ "id": "g11-phys-c7-nail",
+ "title": "How much can a nail hold? Shear of a short rod",
+ "summary": "A picture hung on a nail pushes its projecting end down by a tiny amount that depends on the shear modulus, the thickness and the length.",
+ "alt": "A nail sticking out of a wall with a picture hung on its end, and a magnified scale for the shift.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Original shape",
+   "color": "#94a3b8",
+   "text": "The shape before loading.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass of the picture",
+   "type": "number",
+   "min": 0,
+   "max": 15,
+   "step": 0.1,
+   "default": 5.2,
+   "unit": "kg",
+   "role": "force"
+  },
+  {
+   "id": "d",
+   "label": "Nail diameter",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 0.1,
+   "default": 1.5,
+   "unit": "mm",
+   "role": "body"
+  },
+  {
+   "id": "y",
+   "label": "Length sticking out",
+   "type": "number",
+   "min": 2,
+   "max": 20,
+   "step": 0.5,
+   "default": 5,
+   "unit": "mm",
+   "role": "body"
+  },
+  {
+   "id": "mt",
+   "label": "Material",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "steel"
+    },
+    {
+     "value": 1,
+     "label": "brass"
+    },
+    {
+     "value": 2,
+     "label": "aluminium"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: use Young’s modulus 20×10¹⁰",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "S_": "mt==0 ? 8 : (mt==1 ? 3.6 : 2.5)",
+  "F": "m*9.8",
+  "A": "pi*d*d/4",
+  "tau_": "F/A",
+  "dx": "F*y*1000/(S_*10000000000*A*0.000001)/1000000*1000000",
+  "L": "0.24*y+0.9",
+  "drop": "min(2.4, dx*0.28)",
+  "mY": "0.0000018*200000000000*A*0.000001/(y/1000)/9.8"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r711",
+   "x": 0.5,
+   "y": 5.4,
+   "w": 2.2,
+   "h": 7.6,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s712",
+   "from": [
+    0.5,
+    5.4
+   ],
+   "to": [
+    2.7,
+    5.4
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s713",
+   "from": [
+    0.5,
+    5.4
+   ],
+   "to": [
+    0.78,
+    5.08
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s714",
+   "from": [
+    0.8666666666666667,
+    5.4
+   ],
+   "to": [
+    1.1466666666666667,
+    5.08
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s715",
+   "from": [
+    1.2333333333333334,
+    5.4
+   ],
+   "to": [
+    1.5133333333333334,
+    5.08
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s716",
+   "from": [
+    1.6,
+    5.4
+   ],
+   "to": [
+    1.8800000000000001,
+    5.08
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s717",
+   "from": [
+    1.9666666666666668,
+    5.4
+   ],
+   "to": [
+    2.246666666666667,
+    5.08
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s718",
+   "from": [
+    2.333333333333333,
+    5.4
+   ],
+   "to": [
+    2.6133333333333333,
+    5.08
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s719",
+   "from": [
+    2.7,
+    5.4
+   ],
+   "to": [
+    2.9800000000000004,
+    5.08
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t720",
+   "at": [
+    1.6,
+    12.4
+   ],
+   "text": "wall",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "polygon",
+   "id": "pg721",
+   "pts": [
+    [
+     2.7,
+     "10.0+0.18+0.13*d"
+    ],
+    [
+     "2.7+L",
+     "10.0+0.18+0.13*d-drop"
+    ],
+    [
+     "2.7+L",
+     "10.0-(0.18+0.13*d)-drop"
+    ],
+    [
+     2.7,
+     "10.0-(0.18+0.13*d)"
+    ]
+   ],
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.55,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "s722",
+   "from": [
+    2.7,
+    "10.0+0.18+0.13*d"
+   ],
+   "to": [
+    "2.7+L",
+    "10.0+0.18+0.13*d"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s723",
+   "from": [
+    2.7,
+    "10.0-(0.18+0.13*d)"
+   ],
+   "to": [
+    "2.7+L",
+    "10.0-(0.18+0.13*d)"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s724",
+   "from": [
+    "2.7+L-0.15",
+    "10.0-(0.18+0.13*d)-drop"
+   ],
+   "to": [
+    "2.7+L-0.15",
+    "8.2-drop"
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r725",
+   "x": "2.7+L-1.15",
+   "y": "5.9-drop",
+   "w": 2.0,
+   "h": 2.3,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.2,
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "t726",
+   "at": [
+    "2.7+L-0.15",
+    "7.05-drop"
+   ],
+   "text": "{{m|=1}} kg",
+   "role": "force",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v727",
+   "from": [
+    "2.7+L-0.15",
+    "5.8-drop"
+   ],
+   "to": [
+    "2.7+L-0.15",
+    "5.6-drop-F*0.012"
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "visible": "F>1"
+  },
+  {
+   "type": "vector",
+   "id": "v728",
+   "from": [
+    2.95,
+    8.4
+   ],
+   "to": [
+    2.95,
+    "9.9-(0.18+0.13*d)"
+   ],
+   "role": "ela",
+   "strokeWidth": 5,
+   "visible": "F>1"
+  },
+  {
+   "type": "text",
+   "id": "t729",
+   "at": [
+    5.9,
+    14.3
+   ],
+   "text": "nail end moves down Δx = {{dx|=2}} µm",
+   "role": "chg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t730",
+   "at": [
+    5.9,
+    13.45
+   ],
+   "text": "drawing magnified about ×1000",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "dx<8.5"
+  },
+  {
+   "type": "text",
+   "id": "t731",
+   "at": [
+    5.9,
+    13.45
+   ],
+   "text": "drawing capped: shift too large to draw",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "dx>=8.5"
+  },
+  {
+   "type": "rect",
+   "id": "r732",
+   "x": 9.4,
+   "y": 4.7,
+   "w": 2.9,
+   "h": 7.7,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.06,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t733",
+   "at": [
+    10.85,
+    11.9
+   ],
+   "text": "scale (µm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s734",
+   "from": [
+    10.6,
+    5.2
+   ],
+   "to": [
+    10.6,
+    11.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "s735",
+   "from": [
+    10.6,
+    11.2
+   ],
+   "to": [
+    10.95,
+    11.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t736",
+   "at": [
+    11.45,
+    11.2
+   ],
+   "text": "0",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s737",
+   "from": [
+    10.6,
+    10.0
+   ],
+   "to": [
+    10.95,
+    10.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t738",
+   "at": [
+    11.45,
+    10.0
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s739",
+   "from": [
+    10.6,
+    8.799999999999999
+   ],
+   "to": [
+    10.95,
+    8.799999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t740",
+   "at": [
+    11.45,
+    8.799999999999999
+   ],
+   "text": "2",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s741",
+   "from": [
+    10.6,
+    7.6
+   ],
+   "to": [
+    10.95,
+    7.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t742",
+   "at": [
+    11.45,
+    7.6
+   ],
+   "text": "3",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s743",
+   "from": [
+    10.6,
+    6.3999999999999995
+   ],
+   "to": [
+    10.95,
+    6.3999999999999995
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t744",
+   "at": [
+    11.45,
+    6.3999999999999995
+   ],
+   "text": "4",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s745",
+   "from": [
+    10.6,
+    5.199999999999999
+   ],
+   "to": [
+    10.95,
+    5.199999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t746",
+   "at": [
+    11.45,
+    5.199999999999999
+   ],
+   "text": "5",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v747",
+   "from": [
+    9.65,
+    "11.2-6.0*min(dx,5)/5"
+   ],
+   "to": [
+    10.549999999999999,
+    "11.2-6.0*min(dx,5)/5"
+   ],
+   "role": "chg",
+   "strokeWidth": 5
+  },
+  {
+   "type": "text",
+   "id": "t748",
+   "at": [
+    10.85,
+    4.2
+   ],
+   "text": "off scale",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "dx>5"
+  },
+  {
+   "type": "text",
+   "id": "t749",
+   "at": [
+    6.45,
+    2.95
+   ],
+   "text": "F = {{F|=1}} N, stress F/A = {{tau_|=1}} MPa",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t750",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "✗ with Y you would need {{mY|=1}} kg",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t751",
+   "at": [
+    6.45,
+    1.35
+   ],
+   "text": "only shear is counted, as in the question",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t752",
+   "at": [
+    6.45,
+    0.65
+   ],
+   "text": "a real nail also bends, and bends more",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A picture on a nail",
+   "text": "A 5.2 kg picture hangs from the end of a steel nail, 1.5 mm thick, sticking out 5 mm. Its weight shears the nail.",
+   "actions": [
+    {
+     "set": {
+      "m": 0,
+      "d": 1.5,
+      "y": 5,
+      "mt": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "m": 5.2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Tiny shift",
+   "text": "Shear stress 28.8 MPa, and the end drops by only **1.80 µm**, far too small to see.",
+   "actions": [
+    {
+     "set": {
+      "m": 5.2,
+      "d": 1.5,
+      "y": 5,
+      "mt": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Double the **diameter**. What happens to Δx?",
+   "actions": [
+    {
+     "set": {
+      "m": 5.2,
+      "d": 1.5,
+      "y": 5,
+      "mt": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Thicker nail",
+   "text": "At d = 3.0 mm the area is four times bigger and Δx falls to 0.45 µm.",
+   "actions": [
+    {
+     "set": {
+      "m": 5.2,
+      "d": 1.5,
+      "y": 5,
+      "mt": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "d": 3.0
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong modulus",
+   "text": "The shift is a **sideways** (shear) one, so S is needed. Using Y = 20×10¹⁰ would suggest about 13 kg.",
+   "actions": [
+    {
+     "set": {
+      "m": 5.2,
+      "d": 1.5,
+      "y": 5,
+      "mt": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Find the mass",
+   "text": "Which mass gives Δx = 1.80 µm with the default nail?",
+   "actions": [
+    {
+     "set": {
+      "m": 2,
+      "d": 1.5,
+      "y": 5,
+      "mt": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Weight F",
+   "value": "{{F|=1}} N",
+   "role": "force"
+  },
+  {
+   "label": "Shear stress",
+   "value": "{{tau_|=1}} MPa",
+   "role": "chg"
+  },
+  {
+   "label": "Shift of the end Δx",
+   "value": "{{dx|=2}} µm",
+   "role": "body"
+  },
+  {
+   "label": "Shear modulus S",
+   "value": "{{S_|=1}} ×10¹⁰ Pa",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Shear displacement",
+   "tex": "\\Delta x = \\dfrac{F\\,y}{S A}, \\quad F = mg, \\quad A = \\dfrac{\\pi d^2}{4}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Double the diameter of the nail. Δx becomes…",
+   "options": [
+    {
+     "id": "h",
+     "label": "one half"
+    },
+    {
+     "id": "q",
+     "label": "one quarter"
+    },
+    {
+     "id": "d",
+     "label": "double"
+    }
+   ],
+   "answer": "q",
+   "hint": "Area depends on d².",
+   "explain": "The area is four times larger, so Δx is one quarter."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Steel nail, d = 1.5 mm, y = 5.0 mm. What mass (kg) gives Δx = 1.80 µm?",
+   "answer": 5.2,
+   "hint": "Δx = mg y / (S A).",
+   "explain": "m = Δx S A/(g y) = 5.2 kg.",
+   "tolerance": 0.1,
+   "unit": "kg"
+  }
+ ],
+ "takeaways": [
+  "A sideways force on the end of a short rod causes shear.",
+  "Δx ∝ F and y, and ∝ 1/d².",
+  "Use the shear modulus, not Young’s modulus."
+ ]
+}

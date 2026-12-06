@@ -1,0 +1,1230 @@
+{
+ "id": "g11-phys-c7-sudden-load",
+ "title": "Gentle, sudden, dropped: same mass, different stress",
+ "summary": "A load lowered gently, released suddenly or dropped from a height stretches the same wire by very different greatest amounts.",
+ "alt": "Three identical wires carrying the same mass in three different ways, with a graph of extension against time.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "a": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Original shape",
+   "color": "#94a3b8",
+   "text": "The shape before loading.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass",
+   "type": "number",
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "default": 5,
+   "unit": "kg",
+   "role": "force"
+  },
+  {
+   "id": "h",
+   "label": "Drop height",
+   "type": "number",
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "default": 5,
+   "unit": "mm",
+   "role": "chg"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: it stretches to mg/k and stops",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "u",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 8,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "xs": "m*9.8/100000*1000",
+  "xg": "2*xs",
+  "R_": "sqrt(xs*xs+2*xs*h)",
+  "xd": "xs+R_",
+  "sg": "xs*100",
+  "ss": "xg*100",
+  "sd": "xd*100",
+  "Ed": "0.5*100000*sq(xd/1000)",
+  "Es": "0.5*100000*sq(xg/1000)",
+  "thp": "acos(-xs/R_)",
+  "up_": "0.5+thp/180",
+  "ym": "xd*1.12"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s606",
+   "from": [
+    0.7,
+    13.75
+   ],
+   "to": [
+    3.3,
+    13.75
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s607",
+   "from": [
+    0.7,
+    13.75
+   ],
+   "to": [
+    0.98,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s608",
+   "from": [
+    1.0714285714285714,
+    13.75
+   ],
+   "to": [
+    1.3514285714285714,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s609",
+   "from": [
+    1.4428571428571426,
+    13.75
+   ],
+   "to": [
+    1.7228571428571426,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s610",
+   "from": [
+    1.814285714285714,
+    13.75
+   ],
+   "to": [
+    2.0942857142857143,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s611",
+   "from": [
+    2.1857142857142855,
+    13.75
+   ],
+   "to": [
+    2.4657142857142853,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s612",
+   "from": [
+    2.557142857142857,
+    13.75
+   ],
+   "to": [
+    2.837142857142857,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s613",
+   "from": [
+    2.928571428571428,
+    13.75
+   ],
+   "to": [
+    3.208571428571428,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s614",
+   "from": [
+    3.299999999999999,
+    13.75
+   ],
+   "to": [
+    3.579999999999999,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s615",
+   "from": [
+    2.0,
+    13.75
+   ],
+   "to": [
+    2.0,
+    "10.35-max(0,clamp(0.34*(xs*min(1,(u)/4)), -0.3, 2.4))"
+   ],
+   "role": "body",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s616",
+   "from": [
+    1.2,
+    "10.35-max(0,clamp(0.34*(xs*min(1,(u)/4)), -0.3, 2.4))"
+   ],
+   "to": [
+    2.8,
+    "10.35-max(0,clamp(0.34*(xs*min(1,(u)/4)), -0.3, 2.4))"
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s617",
+   "from": [
+    0.75,
+    10.35
+   ],
+   "to": [
+    3.25,
+    10.35
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t618",
+   "at": [
+    2.0,
+    7.55
+   ],
+   "text": "lowered gently",
+   "role": "ela",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r619",
+   "x": 1.4,
+   "y": "10.35-(clamp(0.34*(xs*min(1,(u)/4)), -0.3, 2.4))",
+   "w": 1.2,
+   "h": 0.9,
+   "role": "ela",
+   "fill": "ela",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v620",
+   "from": [
+    2.95,
+    "10.35-(clamp(0.34*(xs*min(1,(u)/4)), -0.3, 2.4))+0.45"
+   ],
+   "to": [
+    2.95,
+    "10.35-(clamp(0.34*(xs*min(1,(u)/4)), -0.3, 2.4))+0.45+max(0,1.2*(1-u/4))"
+   ],
+   "role": "ela",
+   "strokeWidth": 4,
+   "visible": "u<3.5"
+  },
+  {
+   "type": "segment",
+   "id": "s621",
+   "from": [
+    5.15,
+    13.75
+   ],
+   "to": [
+    7.75,
+    13.75
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s622",
+   "from": [
+    5.15,
+    13.75
+   ],
+   "to": [
+    5.430000000000001,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s623",
+   "from": [
+    5.521428571428571,
+    13.75
+   ],
+   "to": [
+    5.801428571428572,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s624",
+   "from": [
+    5.892857142857143,
+    13.75
+   ],
+   "to": [
+    6.1728571428571435,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s625",
+   "from": [
+    6.264285714285714,
+    13.75
+   ],
+   "to": [
+    6.5442857142857145,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s626",
+   "from": [
+    6.635714285714286,
+    13.75
+   ],
+   "to": [
+    6.915714285714286,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s627",
+   "from": [
+    7.007142857142857,
+    13.75
+   ],
+   "to": [
+    7.287142857142857,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s628",
+   "from": [
+    7.378571428571428,
+    13.75
+   ],
+   "to": [
+    7.658571428571428,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s629",
+   "from": [
+    7.75,
+    13.75
+   ],
+   "to": [
+    8.03,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s630",
+   "from": [
+    6.45,
+    13.75
+   ],
+   "to": [
+    6.45,
+    "10.35-max(0,clamp(0.34*(xs*(1-((u)<1 ? 1 : exp(-((u)-1)/3))*cos(180*(u)))), -0.3, 2.4))"
+   ],
+   "role": "body",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s631",
+   "from": [
+    5.65,
+    "10.35-max(0,clamp(0.34*(xs*(1-((u)<1 ? 1 : exp(-((u)-1)/3))*cos(180*(u)))), -0.3, 2.4))"
+   ],
+   "to": [
+    7.25,
+    "10.35-max(0,clamp(0.34*(xs*(1-((u)<1 ? 1 : exp(-((u)-1)/3))*cos(180*(u)))), -0.3, 2.4))"
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s632",
+   "from": [
+    5.2,
+    10.35
+   ],
+   "to": [
+    7.7,
+    10.35
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t633",
+   "at": [
+    6.45,
+    7.55
+   ],
+   "text": "released",
+   "role": "chg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r634",
+   "x": 5.8500000000000005,
+   "y": "10.35-(clamp(0.34*(xs*(1-((u)<1 ? 1 : exp(-((u)-1)/3))*cos(180*(u)))), -0.3, 2.4))",
+   "w": 1.2,
+   "h": 0.9,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s635",
+   "from": [
+    9.6,
+    13.75
+   ],
+   "to": [
+    12.200000000000001,
+    13.75
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s636",
+   "from": [
+    9.6,
+    13.75
+   ],
+   "to": [
+    9.879999999999999,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s637",
+   "from": [
+    9.971428571428572,
+    13.75
+   ],
+   "to": [
+    10.251428571428571,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s638",
+   "from": [
+    10.342857142857143,
+    13.75
+   ],
+   "to": [
+    10.622857142857143,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s639",
+   "from": [
+    10.714285714285715,
+    13.75
+   ],
+   "to": [
+    10.994285714285715,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s640",
+   "from": [
+    11.085714285714285,
+    13.75
+   ],
+   "to": [
+    11.365714285714285,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s641",
+   "from": [
+    11.457142857142857,
+    13.75
+   ],
+   "to": [
+    11.737142857142857,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s642",
+   "from": [
+    11.82857142857143,
+    13.75
+   ],
+   "to": [
+    12.108571428571429,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s643",
+   "from": [
+    12.200000000000001,
+    13.75
+   ],
+   "to": [
+    12.48,
+    14.07
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s644",
+   "from": [
+    10.9,
+    13.75
+   ],
+   "to": [
+    10.9,
+    "10.35-max(0,clamp(0.34*(((u)<0.5 ? 0 : xs+((u)<up_ ? 1 : exp(-((u)-up_)/3))*R_*cos(180*((u)-0.5)-thp))), -0.3, 2.4))"
+   ],
+   "role": "body",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s645",
+   "from": [
+    10.1,
+    "10.35-max(0,clamp(0.34*(((u)<0.5 ? 0 : xs+((u)<up_ ? 1 : exp(-((u)-up_)/3))*R_*cos(180*((u)-0.5)-thp))), -0.3, 2.4))"
+   ],
+   "to": [
+    11.700000000000001,
+    "10.35-max(0,clamp(0.34*(((u)<0.5 ? 0 : xs+((u)<up_ ? 1 : exp(-((u)-up_)/3))*R_*cos(180*((u)-0.5)-thp))), -0.3, 2.4))"
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s646",
+   "from": [
+    9.65,
+    10.35
+   ],
+   "to": [
+    12.15,
+    10.35
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t647",
+   "at": [
+    10.9,
+    7.55
+   ],
+   "text": "dropped",
+   "role": "force",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r648",
+   "x": 10.3,
+   "y": "u<0.5 ? 10.35+min(2.2, 0.34*h)*(1-sq(u/0.5)) : 10.35-(clamp(0.34*(((u)<0.5 ? 0 : xs+((u)<up_ ? 1 : exp(-((u)-up_)/3))*R_*cos(180*((u)-0.5)-thp))), -0.3, 2.4))",
+   "w": 1.2,
+   "h": 0.9,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v649",
+   "from": [
+    1.5,
+    2.7
+   ],
+   "to": [
+    12.049999999999999,
+    2.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v650",
+   "from": [
+    1.5,
+    2.7
+   ],
+   "to": [
+    1.5,
+    6.65
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t651",
+   "at": [
+    3.4,
+    6.8500000000000005
+   ],
+   "text": "extension (mm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t652",
+   "at": [
+    10.7,
+    2.25
+   ],
+   "text": "time (slowed)",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "t653",
+   "at": [
+    0.8,
+    "2.7+3.6*xs/ym"
+   ],
+   "text": "{{xs|=2}}",
+   "role": "ela",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t654",
+   "at": [
+    0.8,
+    "2.7+3.6*xd/ym"
+   ],
+   "text": "{{xd|=2}}",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s655",
+   "from": [
+    1.5,
+    "2.7+3.6*xs/ym"
+   ],
+   "to": [
+    11.7,
+    "2.7+3.6*xs/ym"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s656",
+   "from": [
+    1.5,
+    "2.7+3.6*xg/ym"
+   ],
+   "to": [
+    11.7,
+    "2.7+3.6*xg/ym"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2,
+   "dash": [
+    3,
+    6
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "g657",
+   "role": "ela",
+   "strokeWidth": 2.8,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "1.5+10.2*u*q/8",
+   "y": "2.7+3.6*clamp(xs*min(1,(u*q)/4), 0, ym)/ym",
+   "var": "q",
+   "samples": 240,
+   "visible": "u>0.01"
+  },
+  {
+   "type": "plot",
+   "id": "g658",
+   "role": "chg",
+   "strokeWidth": 2.8,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "1.5+10.2*u*q/8",
+   "y": "2.7+3.6*clamp(xs*(1-((u*q)<1 ? 1 : exp(-((u*q)-1)/3))*cos(180*(u*q))), 0, ym)/ym",
+   "var": "q",
+   "samples": 240,
+   "visible": "u>0.01"
+  },
+  {
+   "type": "plot",
+   "id": "g659",
+   "role": "force",
+   "strokeWidth": 2.8,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "1.5+10.2*u*q/8",
+   "y": "2.7+3.6*clamp(((u*q)<0.5 ? 0 : xs+((u*q)<up_ ? 1 : exp(-((u*q)-up_)/3))*R_*cos(180*((u*q)-0.5)-thp)), 0, ym)/ym",
+   "var": "q",
+   "samples": 240,
+   "visible": "u>0.01"
+  },
+  {
+   "type": "segment",
+   "id": "s660",
+   "from": [
+    1.5,
+    2.7
+   ],
+   "to": [
+    2.724,
+    "2.7+3.6*xs/ym"
+   ],
+   "role": "no",
+   "strokeWidth": 3,
+   "dash": [
+    7,
+    5
+   ],
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s661",
+   "from": [
+    2.724,
+    "2.7+3.6*xs/ym"
+   ],
+   "to": [
+    11.7,
+    "2.7+3.6*xs/ym"
+   ],
+   "role": "no",
+   "strokeWidth": 3,
+   "dash": [
+    7,
+    5
+   ],
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t662",
+   "at": [
+    9.2,
+    6.85
+   ],
+   "text": "✗ it overshoots first",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t663",
+   "at": [
+    2.0,
+    14.6
+   ],
+   "text": "{{sg|int}} MPa",
+   "role": "ela",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t664",
+   "at": [
+    6.45,
+    14.6
+   ],
+   "text": "{{ss|int}} MPa",
+   "role": "chg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t665",
+   "at": [
+    10.9,
+    14.6
+   ],
+   "text": "{{sd|int}} MPa",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t666",
+   "at": [
+    6.45,
+    1.55
+   ],
+   "text": "beyond 250 MPa: permanent stretch",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "ss>250 || sd>250"
+  },
+  {
+   "type": "button",
+   "id": "b667",
+   "at": [
+    4.6,
+    0.7
+   ],
+   "w": 3.0,
+   "h": 0.75,
+   "text": "▶ Release",
+   "role": "a",
+   "press": [
+    {
+     "set": "u",
+     "to": "0"
+    },
+    {
+     "play": "u"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b668",
+   "at": [
+    8.3,
+    0.7
+   ],
+   "w": 2.4,
+   "h": 0.75,
+   "text": "Reset",
+   "role": "wall",
+   "press": [
+    {
+     "pause": "u"
+    },
+    {
+     "set": "u",
+     "to": "0"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Three ways to load",
+   "text": "Three identical wires carry the same 5 kg mass: one lowered by hand, one let go at the natural length, one dropped from 5 mm above it.",
+   "actions": [
+    {
+     "set": {
+      "m": 5,
+      "h": 5,
+      "u": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Released suddenly, the **greatest** extension compared with gentle loading is…",
+   "actions": [
+    {
+     "set": {
+      "m": 5,
+      "h": 5,
+      "u": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Watch",
+   "text": "The released mass overshoots to **twice** 0.49 mm and then settles. The dropped mass reaches 2.76 mm.",
+   "actions": [
+    {
+     "set": {
+      "m": 5,
+      "h": 5,
+      "u": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 3
+     },
+     "at": 150,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Settling",
+   "text": "With damping all three end at the same static extension, mg/k.",
+   "actions": [
+    {
+     "set": {
+      "m": 5,
+      "h": 5,
+      "u": 3
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "u": 8
+     },
+     "at": 150,
+     "dur": 4500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The tempting picture",
+   "text": "It does **not** simply stretch to mg/k and stop: the mass arrives there still moving.",
+   "actions": [
+    {
+     "set": {
+      "m": 5,
+      "h": 5,
+      "u": 8,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Find the limit",
+   "text": "Find the largest whole mass that can be **released suddenly** without passing 250 MPa.",
+   "actions": [
+    {
+     "set": {
+      "m": 5,
+      "h": 5,
+      "u": 8,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Gentle: greatest x",
+   "value": "{{xs|=2}} mm, {{sg|int}} MPa",
+   "role": "ela"
+  },
+  {
+   "label": "Sudden: greatest x",
+   "value": "{{xg|=2}} mm, {{ss|int}} MPa",
+   "role": "chg"
+  },
+  {
+   "label": "Dropped: greatest x",
+   "value": "{{xd|=2}} mm, {{sd|int}} MPa",
+   "role": "force"
+  },
+  {
+   "label": "Energy stored at the lowest point (dropped)",
+   "value": "{{Ed|=3}} J",
+   "role": "wall"
+  },
+  {
+   "label": "Warning",
+   "value": "permanent stretch: simple formula no longer valid",
+   "role": "no",
+   "when": "ss>250 || sd>250"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Gentle",
+   "tex": "x = \\dfrac{mg}{k}",
+   "text": ""
+  },
+  {
+   "title": "Sudden",
+   "tex": "mgx = \\tfrac12 kx^2 \\Rightarrow x = \\dfrac{2mg}{k}",
+   "text": ""
+  },
+  {
+   "title": "Dropped from height h",
+   "tex": "x = \\dfrac{mg}{k}\\left(1+\\sqrt{1+\\dfrac{2kh}{mg}}\\right)",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Released suddenly, the greatest extension compared with gentle loading is…",
+   "options": [
+    {
+     "id": "1",
+     "label": "the same"
+    },
+    {
+     "id": "2",
+     "label": "double"
+    },
+    {
+     "id": "h",
+     "label": "half"
+    },
+    {
+     "id": "4",
+     "label": "four times"
+    }
+   ],
+   "answer": "2",
+   "hint": "Compare the energy: mgx = ½kx².",
+   "explain": "mg x = ½ k x² gives x = 2mg/k, twice the static value."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Largest whole mass (kg) that can be released suddenly without passing 250 MPa?",
+   "answer": 12,
+   "hint": "Read the middle stress for different masses.",
+   "explain": "12 kg gives 235 MPa; 13 kg gives 255 MPa.",
+   "tolerance": 0.1,
+   "unit": "kg"
+  }
+ ],
+ "takeaways": [
+  "Sudden loading doubles the greatest stress.",
+  "A dropped load is much worse still.",
+  "This ideal model ignores losses during the first stretch."
+ ]
+}

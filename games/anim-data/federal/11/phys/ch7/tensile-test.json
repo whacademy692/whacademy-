@@ -1,0 +1,1570 @@
+{
+ "id": "g11-phys-c7-tensile-test",
+ "title": "Tensile testing machine: pull, unload, reload",
+ "summary": "Pull a mild steel specimen, read its stress-strain curve, unload it to find the permanent set and carry on until it breaks.",
+ "alt": "A specimen held in two grips beside a live stress against strain graph.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "curve": {
+   "label": "Graph curve",
+   "color": "#2563eb",
+   "text": "The graph line.",
+   "legend": true
+  },
+  "a": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Original shape",
+   "color": "#94a3b8",
+   "text": "The shape before loading.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "st",
+   "label": "Strain",
+   "type": "number",
+   "min": 0,
+   "max": 0.28,
+   "step": 5e-05,
+   "default": 0,
+   "role": "body"
+  },
+  {
+   "id": "zm",
+   "label": "Zoom in on the first 0.003 of strain",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: unloading goes back along the curve",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "un",
+   "label": "unloaded",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "e1",
+   "label": "largest strain",
+   "type": "number",
+   "min": 0,
+   "max": 0.28,
+   "step": 5e-05,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "fr",
+   "label": "from",
+   "type": "number",
+   "min": 0,
+   "max": 0.28,
+   "step": 5e-05,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "ck",
+   "label": "machine",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 1,
+   "speed": 0.8,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "ev": "ck<1 ? fr+(st-fr)*ck : st",
+  "s1": "((e1)<=0.00115 ? 200000*(e1) : ((e1)<=0.00135 ? 230+200000*((e1)-0.00115)-500000000*sq((e1)-0.00115) : ((e1)<=0.002 ? 250-10*((e1)-0.00135)/0.00065 : ((e1)<=0.015 ? 240 : ((e1)<=0.2 ? 400-160*sq((0.2-(e1))/0.185) : 400-80*sq(((e1)-0.2)/0.08))))))",
+  "set1": "e1>0.00135 ? e1-(((e1)<=0.00115 ? 200000*(e1) : ((e1)<=0.00135 ? 230+200000*((e1)-0.00115)-500000000*sq((e1)-0.00115) : ((e1)<=0.002 ? 250-10*((e1)-0.00135)/0.00065 : ((e1)<=0.015 ? 240 : ((e1)<=0.2 ? 400-160*sq((0.2-(e1))/0.185) : 400-80*sq(((e1)-0.2)/0.08)))))))/200000 : 0",
+  "onl": "un>0.5 && ev<e1",
+  "s": "onl && e1>0.00135 ? max(0, 200000*(ev-set1)) : ((ev)<=0.00115 ? 200000*(ev) : ((ev)<=0.00135 ? 230+200000*((ev)-0.00115)-500000000*sq((ev)-0.00115) : ((ev)<=0.002 ? 250-10*((ev)-0.00135)/0.00065 : ((ev)<=0.015 ? 240 : ((ev)<=0.2 ? 400-160*sq((0.2-(ev))/0.185) : 400-80*sq(((ev)-0.2)/0.08))))))",
+  "ps": "un>0.5 ? set1 : (ev>0.00135 ? ev-(((ev)<=0.00115 ? 200000*(ev) : ((ev)<=0.00135 ? 230+200000*((ev)-0.00115)-500000000*sq((ev)-0.00115) : ((ev)<=0.002 ? 250-10*((ev)-0.00135)/0.00065 : ((ev)<=0.015 ? 240 : ((ev)<=0.2 ? 400-160*sq((0.2-(ev))/0.185) : 400-80*sq(((ev)-0.2)/0.08)))))))/200000 : 0)",
+  "emax": "un>0.5 ? max(ev,e1) : ev",
+  "xm": "zm>0.5 ? 0.003 : 0.28",
+  "brk": "ev>=0.2799 && !onl",
+  "rg": "ev<=0.00115 ? 1 : (ev<=0.00135 ? 2 : (ev<=0.002 ? 3 : (ev<=0.015 ? 4 : (ev<=0.2 ? 5 : 6))))",
+  "nk": "clamp((emax-0.2)/0.08, 0, 1)",
+  "ln": "5+8*ev",
+  "w2": "0.6*(1-0.1*min(emax,0.2)/0.2)",
+  "wn": "0.6*(1-0.1*min(emax,0.2)/0.2)*(1-0.55*nk)"
+ },
+ "shapes": [
+  {
+   "type": "hold",
+   "id": "hold",
+   "param": "e1",
+   "value": "st",
+   "when": "un>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r385",
+   "x": 1.0,
+   "y": 12.6,
+   "w": 2.6,
+   "h": 0.9,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.55,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s386",
+   "from": [
+    0.7,
+    13.5
+   ],
+   "to": [
+    3.9,
+    13.5
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s387",
+   "from": [
+    0.7,
+    13.5
+   ],
+   "to": [
+    0.98,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s388",
+   "from": [
+    1.0555555555555556,
+    13.5
+   ],
+   "to": [
+    1.3355555555555556,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s389",
+   "from": [
+    1.411111111111111,
+    13.5
+   ],
+   "to": [
+    1.691111111111111,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s390",
+   "from": [
+    1.7666666666666668,
+    13.5
+   ],
+   "to": [
+    2.046666666666667,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s391",
+   "from": [
+    2.1222222222222222,
+    13.5
+   ],
+   "to": [
+    2.402222222222222,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s392",
+   "from": [
+    2.477777777777778,
+    13.5
+   ],
+   "to": [
+    2.757777777777778,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s393",
+   "from": [
+    2.833333333333334,
+    13.5
+   ],
+   "to": [
+    3.113333333333334,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s394",
+   "from": [
+    3.188888888888889,
+    13.5
+   ],
+   "to": [
+    3.4688888888888894,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s395",
+   "from": [
+    3.5444444444444443,
+    13.5
+   ],
+   "to": [
+    3.8244444444444445,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s396",
+   "from": [
+    3.9000000000000004,
+    13.5
+   ],
+   "to": [
+    4.180000000000001,
+    13.82
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "polygon",
+   "id": "pg397",
+   "pts": [
+    [
+     "2.3-w2",
+     12.6
+    ],
+    [
+     "2.3-wn",
+     "12.6-ln/2"
+    ],
+    [
+     "2.3-w2",
+     "12.6-ln"
+    ],
+    [
+     "2.3+w2",
+     "12.6-ln"
+    ],
+    [
+     "2.3+wn",
+     "12.6-ln/2"
+    ],
+    [
+     "2.3+w2",
+     12.6
+    ]
+   ],
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.45,
+   "strokeWidth": 2.5,
+   "visible": "!brk"
+  },
+  {
+   "type": "polygon",
+   "id": "pg398",
+   "pts": [
+    [
+     "2.3-w2",
+     12.6
+    ],
+    [
+     "2.3-wn",
+     "12.6-ln/2+0.28"
+    ],
+    [
+     2.3,
+     "12.6-ln/2+0.4"
+    ],
+    [
+     "2.3+wn",
+     "12.6-ln/2+0.22"
+    ],
+    [
+     "2.3+w2",
+     12.6
+    ]
+   ],
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.45,
+   "strokeWidth": 2.5,
+   "visible": "brk"
+  },
+  {
+   "type": "polygon",
+   "id": "pg399",
+   "pts": [
+    [
+     "2.3-w2",
+     "12.6-ln-0.4"
+    ],
+    [
+     "2.3-wn",
+     "12.6-ln/2-0.62"
+    ],
+    [
+     2.3,
+     "12.6-ln/2-0.5"
+    ],
+    [
+     "2.3+wn",
+     "12.6-ln/2-0.68"
+    ],
+    [
+     "2.3+w2",
+     "12.6-ln-0.4"
+    ]
+   ],
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.45,
+   "strokeWidth": 2.5,
+   "visible": "brk"
+  },
+  {
+   "type": "rect",
+   "id": "r400",
+   "x": 1.0,
+   "y": "12.6-ln-0.9-(brk ? 0.4 : 0)",
+   "w": 2.6,
+   "h": 0.9,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.55,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v401",
+   "from": [
+    2.3,
+    "12.6-ln-0.95-(brk ? 0.4 : 0)"
+   ],
+   "to": [
+    2.3,
+    "12.6-ln-1.15-(brk ? 0.4 : 0)-s/300"
+   ],
+   "role": "force",
+   "strokeWidth": 6,
+   "visible": "s>5"
+  },
+  {
+   "type": "vector",
+   "id": "v402",
+   "from": [
+    5.9,
+    4.2
+   ],
+   "to": [
+    12.65,
+    4.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v403",
+   "from": [
+    5.9,
+    4.2
+   ],
+   "to": [
+    5.9,
+    11.549999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t404",
+   "at": [
+    7.4,
+    12.0
+   ],
+   "text": "stress (MPa)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t405",
+   "at": [
+    9.100000000000001,
+    3.2
+   ],
+   "text": "strain",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s406",
+   "from": [
+    5.800000000000001,
+    5.7555555555555555
+   ],
+   "to": [
+    6.0,
+    5.7555555555555555
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t407",
+   "at": [
+    5.380000000000001,
+    5.7555555555555555
+   ],
+   "text": "100",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s408",
+   "from": [
+    5.800000000000001,
+    7.311111111111112
+   ],
+   "to": [
+    6.0,
+    7.311111111111112
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t409",
+   "at": [
+    5.380000000000001,
+    7.311111111111112
+   ],
+   "text": "200",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s410",
+   "from": [
+    5.800000000000001,
+    8.866666666666667
+   ],
+   "to": [
+    6.0,
+    8.866666666666667
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t411",
+   "at": [
+    5.380000000000001,
+    8.866666666666667
+   ],
+   "text": "300",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s412",
+   "from": [
+    5.800000000000001,
+    10.422222222222222
+   ],
+   "to": [
+    6.0,
+    10.422222222222222
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t413",
+   "at": [
+    5.380000000000001,
+    10.422222222222222
+   ],
+   "text": "400",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s414",
+   "from": [
+    8.185714285714287,
+    4.1000000000000005
+   ],
+   "to": [
+    8.185714285714287,
+    4.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t415",
+   "at": [
+    8.185714285714287,
+    3.75
+   ],
+   "text": "0.1",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s416",
+   "from": [
+    10.471428571428572,
+    4.1000000000000005
+   ],
+   "to": [
+    10.471428571428572,
+    4.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t417",
+   "at": [
+    10.471428571428572,
+    3.75
+   ],
+   "text": "0.2",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s418",
+   "from": [
+    8.033333333333333,
+    4.1000000000000005
+   ],
+   "to": [
+    8.033333333333333,
+    4.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t419",
+   "at": [
+    8.033333333333333,
+    3.75
+   ],
+   "text": "0.001",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s420",
+   "from": [
+    10.166666666666668,
+    4.1000000000000005
+   ],
+   "to": [
+    10.166666666666668,
+    4.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t421",
+   "at": [
+    10.166666666666668,
+    3.75
+   ],
+   "text": "0.002",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g422",
+   "role": "ghost",
+   "strokeWidth": 1.8,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "5.9+6.4*min(1,(xm*q*q)/xm)",
+   "y": "4.2+7.0*(((xm*q*q)<=0.00115 ? 200000*(xm*q*q) : ((xm*q*q)<=0.00135 ? 230+200000*((xm*q*q)-0.00115)-500000000*sq((xm*q*q)-0.00115) : ((xm*q*q)<=0.002 ? 250-10*((xm*q*q)-0.00135)/0.00065 : ((xm*q*q)<=0.015 ? 240 : ((xm*q*q)<=0.2 ? 400-160*sq((0.2-(xm*q*q))/0.185) : 400-80*sq(((xm*q*q)-0.2)/0.08)))))))/450",
+   "var": "q",
+   "samples": 320
+  },
+  {
+   "type": "plot",
+   "id": "g423",
+   "role": "curve",
+   "strokeWidth": 4,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "5.9+6.4*min(1,(min(emax,xm)*q*q)/xm)",
+   "y": "4.2+7.0*(((min(emax,xm)*q*q)<=0.00115 ? 200000*(min(emax,xm)*q*q) : ((min(emax,xm)*q*q)<=0.00135 ? 230+200000*((min(emax,xm)*q*q)-0.00115)-500000000*sq((min(emax,xm)*q*q)-0.00115) : ((min(emax,xm)*q*q)<=0.002 ? 250-10*((min(emax,xm)*q*q)-0.00135)/0.00065 : ((min(emax,xm)*q*q)<=0.015 ? 240 : ((min(emax,xm)*q*q)<=0.2 ? 400-160*sq((0.2-(min(emax,xm)*q*q))/0.185) : 400-80*sq(((min(emax,xm)*q*q)-0.2)/0.08)))))))/450",
+   "var": "q",
+   "samples": 320,
+   "visible": "emax>0"
+  },
+  {
+   "type": "segment",
+   "id": "s424",
+   "from": [
+    "5.9+6.4*min(1,(set1)/xm)",
+    4.2
+   ],
+   "to": [
+    "5.9+6.4*min(1,(e1)/xm)",
+    "4.2+7.0*(s1)/450"
+   ],
+   "role": "force",
+   "strokeWidth": 3,
+   "visible": "un>0.5 && e1>0.00135 && (zm<0.5 || set1<0.003)"
+  },
+  {
+   "type": "plot",
+   "id": "g425",
+   "role": "no",
+   "strokeWidth": 2.5,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "5.9+6.4*min(1,(min(e1,xm)*q)/xm)",
+   "y": "4.2+7.0*(((min(e1,xm)*q)<=0.00115 ? 200000*(min(e1,xm)*q) : ((min(e1,xm)*q)<=0.00135 ? 230+200000*((min(e1,xm)*q)-0.00115)-500000000*sq((min(e1,xm)*q)-0.00115) : ((min(e1,xm)*q)<=0.002 ? 250-10*((min(e1,xm)*q)-0.00135)/0.00065 : ((min(e1,xm)*q)<=0.015 ? 240 : ((min(e1,xm)*q)<=0.2 ? 400-160*sq((0.2-(min(e1,xm)*q))/0.185) : 400-80*sq(((min(e1,xm)*q)-0.2)/0.08)))))))/450",
+   "var": "q",
+   "samples": 200,
+   "dash": [
+    6,
+    6
+   ],
+   "visible": "wr>0.5 && un>0.5 && e1>0.00135"
+  },
+  {
+   "type": "text",
+   "id": "t426",
+   "at": [
+    9.9,
+    5.0
+   ],
+   "text": "✗ false path back",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5 && un>0.5 && e1>0.00135"
+  },
+  {
+   "type": "circle",
+   "id": "c427",
+   "c": [
+    "5.9+6.4*min(1,(ev)/xm)",
+    "4.2+7.0*(s)/450"
+   ],
+   "r": 0.19,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "visible": "zm<0.5 || ev<=0.003"
+  },
+  {
+   "type": "circle",
+   "id": "c428",
+   "c": [
+    8.353333333333333,
+    7.777777777777779
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t429",
+   "at": [
+    7.903333333333333,
+    7.677777777777779
+   ],
+   "text": "A",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c430",
+   "c": [
+    8.780000000000001,
+    8.088888888888889
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t431",
+   "at": [
+    8.780000000000001,
+    8.588888888888889
+   ],
+   "text": "B",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c432",
+   "c": [
+    10.166666666666668,
+    7.933333333333334
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t433",
+   "at": [
+    10.566666666666668,
+    7.483333333333333
+   ],
+   "text": "C",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c434",
+   "c": [
+    10.471428571428572,
+    10.422222222222222
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t435",
+   "at": [
+    10.471428571428572,
+    10.972222222222223
+   ],
+   "text": "D",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c436",
+   "c": [
+    12.3,
+    9.177777777777777
+   ],
+   "r": 0.1,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t437",
+   "at": [
+    12.350000000000001,
+    8.627777777777776
+   ],
+   "text": "E",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t438",
+   "at": [
+    7.0,
+    8.63888888888889
+   ],
+   "text": "A B C",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "zm<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t439",
+   "at": [
+    8.1,
+    14.45
+   ],
+   "text": "{{s|int}} MPa at strain {{ev|=4}}",
+   "role": "chg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t440",
+   "at": [
+    8.1,
+    13.65
+   ],
+   "text": "permanent set {{ps|=4}}",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "ps>0.00001"
+  },
+  {
+   "type": "text",
+   "id": "t441",
+   "at": [
+    8.1,
+    13.65
+   ],
+   "text": "no permanent set",
+   "role": "ela",
+   "size": "s",
+   "bold": true,
+   "visible": "ps<=0.00001"
+  },
+  {
+   "type": "text",
+   "id": "t442",
+   "at": [
+    6.45,
+    2.35
+   ],
+   "text": "ILLUSTRATIVE: shape of mild steel, not data",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "button",
+   "id": "b443",
+   "at": [
+    2.3,
+    1.1
+   ],
+   "w": 2.9,
+   "h": 0.85,
+   "text": "Unload",
+   "role": "force",
+   "press": [
+    {
+     "set": "e1",
+     "to": "un>0.5 ? max(e1,st) : st"
+    },
+    {
+     "set": "un",
+     "to": "1"
+    },
+    {
+     "set": "fr",
+     "to": "ev"
+    },
+    {
+     "set": "st",
+     "to": "(un>0.5 ? max(e1,st) : st)>0.00135 ? (un>0.5 ? max(e1,st) : st)-((((un>0.5 ? max(e1,st) : st))<=0.00115 ? 200000*((un>0.5 ? max(e1,st) : st)) : (((un>0.5 ? max(e1,st) : st))<=0.00135 ? 230+200000*(((un>0.5 ? max(e1,st) : st))-0.00115)-500000000*sq(((un>0.5 ? max(e1,st) : st))-0.00115) : (((un>0.5 ? max(e1,st) : st))<=0.002 ? 250-10*(((un>0.5 ? max(e1,st) : st))-0.00135)/0.00065 : (((un>0.5 ? max(e1,st) : st))<=0.015 ? 240 : (((un>0.5 ? max(e1,st) : st))<=0.2 ? 400-160*sq((0.2-((un>0.5 ? max(e1,st) : st)))/0.185) : 400-80*sq((((un>0.5 ? max(e1,st) : st))-0.2)/0.08)))))))/200000 : 0"
+    },
+    {
+     "set": "ck",
+     "to": "0"
+    },
+    {
+     "play": "ck"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b444",
+   "at": [
+    6.0,
+    1.1
+   ],
+   "w": 2.9,
+   "h": 0.85,
+   "text": "Reload",
+   "role": "a",
+   "press": [
+    {
+     "set": "fr",
+     "to": "ev"
+    },
+    {
+     "set": "st",
+     "to": "un>0.5 ? e1 : st"
+    },
+    {
+     "set": "ck",
+     "to": "0"
+    },
+    {
+     "play": "ck"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b445",
+   "at": [
+    9.9,
+    1.1
+   ],
+   "w": 2.9,
+   "h": 0.85,
+   "text": "Reset",
+   "role": "wall",
+   "press": [
+    {
+     "set": "st",
+     "to": "0"
+    },
+    {
+     "set": "un",
+     "to": "0"
+    },
+    {
+     "set": "e1",
+     "to": "0"
+    },
+    {
+     "set": "ck",
+     "to": "1"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t446",
+   "at": [
+    8.1,
+    12.9
+   ],
+   "text": "elastic: stress ∝ strain",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "rg==1 && !onl && !brk"
+  },
+  {
+   "type": "text",
+   "id": "t447",
+   "at": [
+    8.1,
+    12.9
+   ],
+   "text": "elastic, no longer proportional",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "rg==2 && !onl && !brk"
+  },
+  {
+   "type": "text",
+   "id": "t448",
+   "at": [
+    8.1,
+    12.9
+   ],
+   "text": "yielding begins",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "rg==3 && !onl && !brk"
+  },
+  {
+   "type": "text",
+   "id": "t449",
+   "at": [
+    8.1,
+    12.9
+   ],
+   "text": "yield plateau",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "rg==4 && !onl && !brk"
+  },
+  {
+   "type": "text",
+   "id": "t450",
+   "at": [
+    8.1,
+    12.9
+   ],
+   "text": "work hardening",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "rg==5 && !onl && !brk"
+  },
+  {
+   "type": "text",
+   "id": "t451",
+   "at": [
+    8.1,
+    12.9
+   ],
+   "text": "necking",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "rg==6 && !onl && !brk"
+  },
+  {
+   "type": "text",
+   "id": "t452",
+   "at": [
+    8.1,
+    12.9
+   ],
+   "text": "on the unloading line",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "onl"
+  },
+  {
+   "type": "text",
+   "id": "t453",
+   "at": [
+    8.1,
+    12.9
+   ],
+   "text": "FRACTURE: specimen broke",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "brk"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The machine",
+   "text": "A mild steel specimen is gripped at both ends and pulled slowly. Zoom in to see the first part of the curve.",
+   "actions": [
+    {
+     "set": {
+      "st": 0,
+      "zm": 1,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0,
+      "ck": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Straight line",
+   "text": "Up to **A** (230 MPa) stress is proportional to strain: Hooke’s law.",
+   "actions": [
+    {
+     "set": {
+      "st": 0,
+      "zm": 1,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0,
+      "ck": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "st": 0.00115
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Unload from strain **0.0010**. What remains?",
+   "actions": [
+    {
+     "set": {
+      "st": 0.001,
+      "zm": 1,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0.001,
+      "ck": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Elastic limit and yield",
+   "text": "At **B** (250 MPa) the elastic limit is reached. The stress dips to **C**, 240 MPa, and the metal starts to flow.",
+   "actions": [
+    {
+     "set": {
+      "st": 0.00115,
+      "zm": 1,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0.00115,
+      "ck": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "st": 0.002
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Yield plateau",
+   "text": "The strain grows to 0.015 with almost no extra stress.",
+   "actions": [
+    {
+     "set": {
+      "st": 0.002,
+      "zm": 0,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0.002,
+      "ck": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "st": 0.015
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Unload from the plateau",
+   "text": "Unloading from 0.010 follows a **straight line** parallel to OA, not the curve. A permanent set of 0.0088 remains.",
+   "actions": [
+    {
+     "set": {
+      "st": 0.0088,
+      "zm": 0,
+      "un": 1,
+      "e1": 0.01,
+      "wr": 1,
+      "fr": 0.01,
+      "ck": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Work hardening and UTS",
+   "text": "The metal gets stronger up to **D**, 400 MPa at strain 0.20: the ultimate tensile strength.",
+   "actions": [
+    {
+     "set": {
+      "st": 0.015,
+      "zm": 0,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0.015,
+      "ck": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "st": 0.2
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Necking and fracture",
+   "text": "After D one region thins into a **neck**. The specimen breaks at **E**, below the highest stress.",
+   "actions": [
+    {
+     "set": {
+      "st": 0.2,
+      "zm": 0,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0.2,
+      "ck": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "st": 0.28
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "How much longer?",
+   "text": "A 100 mm specimen is pulled to strain 0.10 and released.",
+   "actions": [
+    {
+     "set": {
+      "st": 0.1,
+      "zm": 0,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0.1,
+      "ck": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s9",
+   "title": "Stop at the strongest point",
+   "text": "Reset, then pull and stop at the **ultimate tensile strength**.",
+   "actions": [
+    {
+     "set": {
+      "st": 0,
+      "zm": 0,
+      "un": 0,
+      "e1": 0,
+      "wr": 0,
+      "fr": 0,
+      "ck": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Region",
+   "value": "elastic: stress ∝ strain",
+   "role": "chg",
+   "when": "rg==1 && !onl && !brk"
+  },
+  {
+   "label": "Region",
+   "value": "elastic, no longer proportional",
+   "role": "chg",
+   "when": "rg==2 && !onl && !brk"
+  },
+  {
+   "label": "Region",
+   "value": "yielding begins",
+   "role": "chg",
+   "when": "rg==3 && !onl && !brk"
+  },
+  {
+   "label": "Region",
+   "value": "yield plateau",
+   "role": "chg",
+   "when": "rg==4 && !onl && !brk"
+  },
+  {
+   "label": "Region",
+   "value": "work hardening",
+   "role": "chg",
+   "when": "rg==5 && !onl && !brk"
+  },
+  {
+   "label": "Region",
+   "value": "necking",
+   "role": "chg",
+   "when": "rg==6 && !onl && !brk"
+  },
+  {
+   "label": "Region",
+   "value": "unloading line",
+   "role": "force",
+   "when": "onl"
+  },
+  {
+   "label": "Region",
+   "value": "broken",
+   "role": "no",
+   "when": "brk"
+  },
+  {
+   "label": "Strain",
+   "value": "{{ev|=4}}",
+   "role": "body"
+  },
+  {
+   "label": "Stress",
+   "value": "{{s|int}} MPa",
+   "role": "curve"
+  },
+  {
+   "label": "Permanent set",
+   "value": "{{ps|=4}}",
+   "role": "force"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Hooke’s law region",
+   "tex": "\\delta = Y\\varepsilon, \\quad Y = 200\\,000\\ \\text{MPa}",
+   "text": ""
+  },
+  {
+   "title": "Permanent set after unloading",
+   "tex": "\\varepsilon_{set} = \\varepsilon_1 - \\dfrac{\\delta_1}{Y}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Unload from strain 0.0010. What remains?",
+   "options": [
+    {
+     "id": "n",
+     "label": "nothing: it returns to zero length"
+    },
+    {
+     "id": "s",
+     "label": "a small permanent set"
+    },
+    {
+     "id": "a",
+     "label": "the whole strain 0.0010"
+    }
+   ],
+   "answer": "n",
+   "hint": "0.0010 is below the elastic limit.",
+   "explain": "Below the elastic limit the specimen retraces the line back to zero."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A 100 mm specimen is pulled to strain 0.10 and released. How much longer is it now (mm)?",
+   "answer": 9.82,
+   "hint": "Unload along a line of slope 200 000 MPa from 353 MPa.",
+   "explain": "Permanent strain = 0.10 − 353/200 000 = 0.0982, so 9.82 mm.",
+   "tolerance": 0.2,
+   "unit": "mm"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Stop at the top",
+   "prompt": "At what strain is the ultimate tensile strength reached?",
+   "answer": 0.2,
+   "hint": "Find the highest point of the curve.",
+   "explain": "The curve peaks at D: 400 MPa at strain 0.20.",
+   "tolerance": 0.01
+  }
+ ],
+ "takeaways": [
+  "Below the elastic limit the metal returns exactly.",
+  "Beyond it, unloading is a straight line and a permanent set remains.",
+  "The highest stress (UTS) comes before fracture."
+ ]
+}

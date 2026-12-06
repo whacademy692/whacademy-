@@ -1,0 +1,1366 @@
+{
+ "id": "g11-phys-c7-spring-energy",
+ "title": "Where the work goes: energy stored in a spring",
+ "summary": "The work done in stretching a spring or a wire is stored as elastic energy that grows with the square of the extension and can be given back.",
+ "alt": "A spring fixed to a wall pulling a small cart, a force against extension graph and an energy bar.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "curve": {
+   "label": "Graph curve",
+   "color": "#2563eb",
+   "text": "The graph line.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Original shape",
+   "color": "#94a3b8",
+   "text": "The shape before loading.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "tab",
+   "label": "Object",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "spring"
+    },
+    {
+     "value": 1,
+     "label": "steel wire"
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "label": "Spring constant k",
+   "type": "number",
+   "min": 100,
+   "max": 1000,
+   "step": 50,
+   "default": 500,
+   "unit": "N/m",
+   "role": "body"
+  },
+  {
+   "id": "x",
+   "label": "Spring extension x",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "default": 4,
+   "unit": "cm",
+   "role": "chg"
+  },
+  {
+   "id": "md",
+   "label": "Stretch",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "from zero"
+    },
+    {
+     "value": 1,
+     "label": "from x₁ to x"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "label": "Starting extension x₁ (spring)",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "default": 2,
+   "unit": "cm",
+   "role": "ghost"
+  },
+  {
+   "id": "L",
+   "label": "Wire length",
+   "type": "number",
+   "min": 0.5,
+   "max": 5,
+   "step": 0.5,
+   "default": 2,
+   "unit": "m",
+   "role": "body"
+  },
+  {
+   "id": "d",
+   "label": "Wire diameter",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "unit": "mm",
+   "role": "body"
+  },
+  {
+   "id": "xw",
+   "label": "Wire extension",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.5,
+   "unit": "mm",
+   "role": "chg"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: from x₁ to x use ½k(x − x₁)²",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "rel",
+   "label": "released",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "ck",
+   "label": "release",
+   "type": "clock",
+   "min": 0,
+   "max": 3,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once",
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "kw": "200000000000*pi*sq(d/1000)/4/L",
+  "K": "tab==0 ? k : kw",
+  "xm_": "tab==0 ? x/100 : xw/1000",
+  "x1m": "tab==0 && md==1 ? x1/100 : 0",
+  "F": "K*xm_",
+  "F1": "K*x1m",
+  "E": "0.5*K*(xm_*xm_-x1m*x1m)",
+  "Ewr": "0.5*K*sq(xm_-x1m)",
+  "Er": "0.5*K*xm_*xm_",
+  "v": "sqrt(2*Er/0.1)",
+  "gx": "tab==0 ? x/10 : xw/1",
+  "g1": "tab==0 && md==1 ? x1/10 : 0",
+  "Fm": "tab==0 ? 100 : max(100, K*0.001)",
+  "ext": "rel>0.5 ? max(0, x*(1-ck/0.12)) : x",
+  "cart": "rel>0.5 && ck>0.12 ? min(5.2, (ck-0.12)*v*1.3) : 0",
+  "tip": "4.1+0.42*ext"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s546",
+   "from": [
+    0.85,
+    10.9
+   ],
+   "to": [
+    0.85,
+    13.6
+   ],
+   "role": "wall",
+   "strokeWidth": 5,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s547",
+   "from": [
+    0.85,
+    11.1
+   ],
+   "to": [
+    12.5,
+    11.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s548",
+   "from": [
+    0.85,
+    11.2
+   ],
+   "to": [
+    0.5,
+    10.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s549",
+   "from": [
+    0.85,
+    11.53
+   ],
+   "to": [
+    0.5,
+    11.23
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s550",
+   "from": [
+    0.85,
+    11.86
+   ],
+   "to": [
+    0.5,
+    11.56
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s551",
+   "from": [
+    0.85,
+    12.19
+   ],
+   "to": [
+    0.5,
+    11.89
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s552",
+   "from": [
+    0.85,
+    12.52
+   ],
+   "to": [
+    0.5,
+    12.22
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s553",
+   "from": [
+    0.85,
+    12.85
+   ],
+   "to": [
+    0.5,
+    12.55
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s554",
+   "from": [
+    0.85,
+    13.18
+   ],
+   "to": [
+    0.5,
+    12.88
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s555",
+   "from": [
+    0.85,
+    13.51
+   ],
+   "to": [
+    0.5,
+    13.21
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "plot",
+   "id": "g556",
+   "role": "body",
+   "strokeWidth": 3,
+   "domain": [
+    0,
+    1
+   ],
+   "x": "0.85+(tip-0.85)*q",
+   "y": "12.0+0.45*(q>0.06 && q<0.94 ? sin((q-0.06)/0.88*3600) : 0)",
+   "var": "q",
+   "samples": 260,
+   "visible": "tab==0"
+  },
+  {
+   "type": "rect",
+   "id": "r557",
+   "x": "tip+cart",
+   "y": 11.35,
+   "w": 1.15,
+   "h": 1.2,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2,
+   "visible": "tab==0"
+  },
+  {
+   "type": "circle",
+   "id": "c558",
+   "c": [
+    "tip+cart+0.25",
+    11.28
+   ],
+   "r": 0.18,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5,
+   "visible": "tab==0"
+  },
+  {
+   "type": "circle",
+   "id": "c559",
+   "c": [
+    "tip+cart+0.9",
+    11.28
+   ],
+   "r": 0.18,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s560",
+   "from": [
+    4.1,
+    10.7
+   ],
+   "to": [
+    4.1,
+    13.0
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ],
+   "visible": "tab==0"
+  },
+  {
+   "type": "vector",
+   "id": "v561",
+   "from": [
+    "tip+1.25",
+    12.0
+   ],
+   "to": [
+    "tip+1.35+F*0.02",
+    12.0
+   ],
+   "role": "force",
+   "strokeWidth": 5.5,
+   "visible": "tab==0 && rel<0.5 && F>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t562",
+   "at": [
+    9.5,
+    13.6
+   ],
+   "text": "pull F = {{F|=1}} N",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0 && rel<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t563",
+   "at": [
+    8.3,
+    13.6
+   ],
+   "text": "released: cart v = {{v|=2}} m/s",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0 && rel>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t564",
+   "at": [
+    3.0,
+    14.4
+   ],
+   "text": "natural length",
+   "role": "ghost",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "segment",
+   "id": "s565",
+   "from": [
+    1.6,
+    14.45
+   ],
+   "to": [
+    4.6,
+    14.45
+   ],
+   "role": "wall",
+   "strokeWidth": 5,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s566",
+   "from": [
+    3.1,
+    14.45
+   ],
+   "to": [
+    3.1,
+    "12.2-xw*0.7"
+   ],
+   "role": "body",
+   "strokeWidth": "2+1.6*d",
+   "visible": "tab==1"
+  },
+  {
+   "type": "rect",
+   "id": "r567",
+   "x": 2.35,
+   "y": "11.1-xw*0.7",
+   "w": 1.5,
+   "h": 1.1,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s568",
+   "from": [
+    2.0,
+    12.2
+   ],
+   "to": [
+    4.4,
+    12.2
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ],
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t569",
+   "at": [
+    8.5,
+    13.6
+   ],
+   "text": "steel wire, k = YA/L",
+   "role": "body",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t570",
+   "at": [
+    8.5,
+    12.7
+   ],
+   "text": "k = {{kw/10000|=2}} ×10⁴ N/m",
+   "role": "body",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t571",
+   "at": [
+    8.5,
+    11.8
+   ],
+   "text": "stretch drawn magnified",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "tab==1"
+  },
+  {
+   "type": "vector",
+   "id": "v572",
+   "from": [
+    1.5,
+    3.2
+   ],
+   "to": [
+    9.45,
+    3.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v573",
+   "from": [
+    1.5,
+    3.2
+   ],
+   "to": [
+    1.5,
+    9.35
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t574",
+   "at": [
+    2.7,
+    9.65
+   ],
+   "text": "F (N)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t575",
+   "at": [
+    5.3,
+    2.25
+   ],
+   "text": "extension (cm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t576",
+   "at": [
+    5.3,
+    2.25
+   ],
+   "text": "extension (mm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s577",
+   "from": [
+    3.02,
+    3.1
+   ],
+   "to": [
+    3.02,
+    3.3000000000000003
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t578",
+   "at": [
+    3.02,
+    2.7800000000000002
+   ],
+   "text": "2",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t579",
+   "at": [
+    3.02,
+    2.7800000000000002
+   ],
+   "text": "0.2",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s580",
+   "from": [
+    4.54,
+    3.1
+   ],
+   "to": [
+    4.54,
+    3.3000000000000003
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t581",
+   "at": [
+    4.54,
+    2.7800000000000002
+   ],
+   "text": "4",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t582",
+   "at": [
+    4.54,
+    2.7800000000000002
+   ],
+   "text": "0.4",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s583",
+   "from": [
+    6.06,
+    3.1
+   ],
+   "to": [
+    6.06,
+    3.3000000000000003
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t584",
+   "at": [
+    6.06,
+    2.7800000000000002
+   ],
+   "text": "6",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t585",
+   "at": [
+    6.06,
+    2.7800000000000002
+   ],
+   "text": "0.6",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s586",
+   "from": [
+    7.58,
+    3.1
+   ],
+   "to": [
+    7.58,
+    3.3000000000000003
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t587",
+   "at": [
+    7.58,
+    2.7800000000000002
+   ],
+   "text": "8",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t588",
+   "at": [
+    7.58,
+    2.7800000000000002
+   ],
+   "text": "0.8",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "segment",
+   "id": "s589",
+   "from": [
+    9.1,
+    3.1
+   ],
+   "to": [
+    9.1,
+    3.3000000000000003
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t590",
+   "at": [
+    9.1,
+    2.7800000000000002
+   ],
+   "text": "10",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t591",
+   "at": [
+    9.1,
+    2.7800000000000002
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t592",
+   "at": [
+    0.85,
+    9.0
+   ],
+   "text": "{{Fm|int}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s593",
+   "from": [
+    1.4,
+    9.0
+   ],
+   "to": [
+    1.6,
+    9.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s594",
+   "from": [
+    1.5,
+    3.2
+   ],
+   "to": [
+    "1.5+7.6*((tab==0 ? min(1, 100/(k*0.1)) : 1))",
+    "3.2+5.8*((tab==0 ? min(100,k*0.1) : K*0.001))/Fm"
+   ],
+   "role": "curve",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "polygon",
+   "id": "pg595",
+   "pts": [
+    [
+     "1.5+7.6*(g1)",
+     3.2
+    ],
+    [
+     "1.5+7.6*(gx)",
+     3.2
+    ],
+    [
+     "1.5+7.6*(gx)",
+     "3.2+5.8*(F)/Fm"
+    ],
+    [
+     "1.5+7.6*(g1)",
+     "3.2+5.8*(F1)/Fm"
+    ]
+   ],
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2
+  },
+  {
+   "type": "polygon",
+   "id": "pg596",
+   "pts": [
+    [
+     "1.5+7.6*(g1)",
+     3.2
+    ],
+    [
+     "1.5+7.6*(gx)",
+     3.2
+    ],
+    [
+     "1.5+7.6*(gx)",
+     "3.2+5.8*((F-F1))/Fm"
+    ]
+   ],
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.15,
+   "strokeWidth": 2.5,
+   "visible": "wr>0.5 && g1>0 && gx>g1"
+  },
+  {
+   "type": "rect",
+   "id": "r597",
+   "x": 10.6,
+   "y": 3.2,
+   "w": 1.3,
+   "h": 5.8,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r598",
+   "x": 10.719999999999999,
+   "y": 3.2,
+   "w": 1.06,
+   "h": "5.8*clamp(abs(E)/(tab==0 ? 5 : max(0.05, 0.5*kw*0.000001)), 0, 1)",
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.65,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t599",
+   "at": [
+    11.25,
+    2.75
+   ],
+   "text": "energy",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t600",
+   "at": [
+    11.25,
+    9.7
+   ],
+   "text": "{{E|=3}} J",
+   "role": "chg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t601",
+   "at": [
+    6.45,
+    1.55
+   ],
+   "text": "stored E = {{E|=3}} J",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "md==0 || tab==1"
+  },
+  {
+   "type": "text",
+   "id": "t602",
+   "at": [
+    6.45,
+    1.55
+   ],
+   "text": "extra E = ½k(x² − x₁²) = {{E|=3}} J",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "md==1 && tab==0"
+  },
+  {
+   "type": "text",
+   "id": "t603",
+   "at": [
+    6.45,
+    0.8
+   ],
+   "text": "✗ wrong: ½k(x − x₁)² = {{Ewr|=3}} J",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5 && md==1 && tab==0"
+  },
+  {
+   "type": "button",
+   "id": "b604",
+   "at": [
+    10.2,
+    14.45
+   ],
+   "w": 2.4,
+   "h": 0.65,
+   "text": "Release",
+   "role": "ela",
+   "press": [
+    {
+     "set": "rel",
+     "to": "1"
+    },
+    {
+     "set": "ck",
+     "to": "0"
+    },
+    {
+     "play": "ck"
+    }
+   ],
+   "visible": "tab==0 && rel<0.5"
+  },
+  {
+   "type": "button",
+   "id": "b605",
+   "at": [
+    10.2,
+    14.45
+   ],
+   "w": 2.8,
+   "h": 0.65,
+   "text": "Hold again",
+   "role": "wall",
+   "press": [
+    {
+     "set": "rel",
+     "to": "0"
+    },
+    {
+     "pause": "ck"
+    },
+    {
+     "set": "ck",
+     "to": "0"
+    }
+   ],
+   "visible": "tab==0 && rel>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Stretch it",
+   "text": "Pull the spring 4 cm. The force rises from 0 to 20 N, so the work is the triangle: **0.400 J**.",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "k": 500,
+      "x": 0,
+      "md": 0,
+      "x1": 2,
+      "wr": 0,
+      "rel": 0,
+      "ck": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "x": 4
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Stretch **twice** as far. What does the stored energy become?",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "k": 500,
+      "x": 4,
+      "md": 0,
+      "x1": 2,
+      "wr": 0,
+      "rel": 0,
+      "ck": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Double stretch",
+   "text": "At 8 cm the energy is 1.600 J: **four** times as much, because E ∝ x².",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "k": 500,
+      "x": 4,
+      "md": 0,
+      "x1": 2,
+      "wr": 0,
+      "rel": 0,
+      "ck": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "x": 8
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Give it back",
+   "text": "Release the spring. All the elastic energy becomes kinetic energy of the 0.10 kg cart.",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "k": 500,
+      "x": 4,
+      "md": 0,
+      "x1": 2,
+      "wr": 0,
+      "rel": 1,
+      "ck": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "From x₁ to x",
+   "text": "Stretching further from 2 cm to 6 cm needs ½k(x² − x₁²) = **0.800 J**: the area of the trapezium.",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "k": 500,
+      "x": 6,
+      "md": 1,
+      "x1": 2,
+      "wr": 0,
+      "rel": 0,
+      "ck": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The tempting mistake",
+   "text": "½k(x − x₁)² gives only 0.400 J. It forgets that the force is already large at x₁.",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "k": 500,
+      "x": 6,
+      "md": 1,
+      "x1": 2,
+      "wr": 1,
+      "rel": 0,
+      "ck": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "A wire is a stiff spring",
+   "text": "A steel wire has k = YA/L: tens of thousands of newtons per metre, so tiny extensions store real energy.",
+   "actions": [
+    {
+     "set": {
+      "tab": 1,
+      "k": 500,
+      "x": 4,
+      "md": 0,
+      "x1": 2,
+      "wr": 0,
+      "rel": 0,
+      "ck": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "xw": 0.9
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Make one joule",
+   "text": "With k = 800 N/m, store exactly **1.00 J**.",
+   "actions": [
+    {
+     "set": {
+      "tab": 0,
+      "k": 800,
+      "x": 0,
+      "md": 0,
+      "x1": 2,
+      "wr": 0,
+      "rel": 0,
+      "ck": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Force at the end",
+   "value": "{{F|=1}} N",
+   "role": "force"
+  },
+  {
+   "label": "Energy",
+   "value": "{{E|=3}} J",
+   "role": "chg"
+  },
+  {
+   "label": "Cart speed on release",
+   "value": "{{v|=2}} m/s",
+   "role": "ela",
+   "when": "tab==0"
+  },
+  {
+   "label": "Wire force constant",
+   "value": "{{kw/10000|=2}} ×10⁴ N/m",
+   "role": "body",
+   "when": "tab==1"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Elastic potential energy",
+   "tex": "E = \\tfrac12 F x = \\tfrac12 k x^2",
+   "text": ""
+  },
+  {
+   "title": "Between two extensions",
+   "tex": "W = \\tfrac12 k\\,(x_2^2 - x_1^2)",
+   "text": ""
+  },
+  {
+   "title": "Wire",
+   "tex": "k = \\dfrac{YA}{L}, \\qquad E = \\dfrac{YA\\,(\\Delta L)^2}{2L}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Stretch twice as far. The stored energy becomes…",
+   "options": [
+    {
+     "id": "2",
+     "label": "2 times"
+    },
+    {
+     "id": "4",
+     "label": "4 times"
+    },
+    {
+     "id": "h",
+     "label": "the same"
+    },
+    {
+     "id": "8",
+     "label": "8 times"
+    }
+   ],
+   "answer": "4",
+   "hint": "Both the force and the distance double.",
+   "explain": "E = ½kx², so doubling x gives four times the energy."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "With k = 800 N/m, what extension (cm) stores exactly 1.00 J?",
+   "answer": 5.0,
+   "hint": "x = √(2E/k).",
+   "explain": "x = √(2 × 1.00/800) = 0.050 m = 5.0 cm.",
+   "tolerance": 0.25,
+   "unit": "cm"
+  }
+ ],
+ "takeaways": [
+  "The energy stored is the area under the force against extension graph.",
+  "Double the stretch, four times the energy.",
+  "An ideal spring gives all of it back."
+ ],
+ "scene3d": {
+  "type": "so-spring",
+  "label": "3-D spring and cart"
+ }
+}

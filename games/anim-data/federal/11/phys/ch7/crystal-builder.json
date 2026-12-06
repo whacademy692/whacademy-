@@ -1,0 +1,567 @@
+{
+ "id": "g11-phys-c7-crystal-builder",
+ "title": "Build a solid: crystal, polycrystal or glass",
+ "summary": "The same 64 particles can freeze into one crystal, into many tilted grains or into a glass, depending on how fast they are cooled.",
+ "alt": "A box of 64 equal particles that move about when hot and settle into an ordered or disordered solid when cooled.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "a": {
+   "label": "First case",
+   "color": "#2563eb",
+   "text": "The first object or case.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second case",
+   "color": "#c026d3",
+   "text": "The second object or case.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "cool",
+   "label": "Cooling",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "slow"
+    },
+    {
+     "value": 1,
+     "label": "medium"
+    },
+    {
+     "value": 2,
+     "label": "quench"
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "label": "Temperature (arbitrary units)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 100,
+   "role": "chg"
+  },
+  {
+   "id": "col",
+   "label": "Colour the particles to follow them (a glass uses the same ones)",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "gr": "T<=60 ? (cool==0 ? 1 : (cool==1 ? 6 : 0)) : 0",
+  "liq": "cool<2 ? (T>60) : (T>=70)",
+  "soft": "cool==2 && T>40 && T<70",
+  "solid": "cool<2 ? (T<=60) : (T<=40)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r1",
+   "x": 1.95,
+   "y": 4.2,
+   "w": 9,
+   "h": 9,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 3
+  },
+  {
+   "type": "cryst",
+   "id": "cr",
+   "box": [
+    1.95,
+    4.2,
+    9,
+    9
+   ],
+   "T": "T",
+   "cool": "cool",
+   "col": "col",
+   "role": "body",
+   "roles": [
+    "body",
+    "a",
+    "b",
+    "chg",
+    "ela",
+    "force"
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "LIQUID: particles wander",
+   "role": "chg",
+   "size": "m",
+   "bold": true,
+   "visible": "liq"
+  },
+  {
+   "type": "text",
+   "id": "t3",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "CRYSTAL: one regular pattern",
+   "role": "body",
+   "size": "m",
+   "bold": true,
+   "visible": "cool==0 && T<=60"
+  },
+  {
+   "type": "text",
+   "id": "t4",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "POLYCRYSTAL: six tilted grains",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "visible": "cool==1 && T<=60"
+  },
+  {
+   "type": "text",
+   "id": "t5",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "GLASS: no long-range pattern",
+   "role": "b",
+   "size": "m",
+   "bold": true,
+   "visible": "cool==2 && T<=40"
+  },
+  {
+   "type": "text",
+   "id": "t6",
+   "at": [
+    6.45,
+    14.2
+   ],
+   "text": "SOFTENING: part solid, part liquid",
+   "role": "chg",
+   "size": "m",
+   "bold": true,
+   "visible": "soft"
+  },
+  {
+   "type": "text",
+   "id": "t7",
+   "at": [
+    6.45,
+    3.45
+   ],
+   "text": "temperature {{T|int}} (arbitrary units)",
+   "role": "chg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t8",
+   "at": [
+    6.45,
+    2.65
+   ],
+   "text": "ILLUSTRATIVE model, not molecular dynamics",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "button",
+   "id": "b9",
+   "at": [
+    2.6,
+    1.25
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Cool",
+   "role": "a",
+   "press": [
+    {
+     "set": "T",
+     "to": "0"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b10",
+   "at": [
+    6.45,
+    1.25
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Heat",
+   "role": "force",
+   "press": [
+    {
+     "set": "T",
+     "to": "100"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b11",
+   "at": [
+    10.3,
+    1.25
+   ],
+   "w": 2.4,
+   "h": 0.85,
+   "text": "Reset",
+   "role": "wall",
+   "press": [
+    {
+     "set": "T",
+     "to": "100"
+    },
+    {
+     "set": "cool",
+     "to": "0"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Hot liquid",
+   "text": "Above 60 every particle wanders. There is no pattern that lasts.",
+   "actions": [
+    {
+     "set": {
+      "T": 100,
+      "cool": 0,
+      "col": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Cool slowly",
+   "text": "Slow cooling gives time for **one** seed to grow. All 64 particles join one regular grid: a **single crystal**.",
+   "actions": [
+    {
+     "set": {
+      "T": 100,
+      "cool": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "T": 20
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Heat the crystal",
+   "text": "Nothing changes until 60, then all the particles are released **together**. That is a sharp melting point.",
+   "actions": [
+    {
+     "set": {
+      "T": 20,
+      "cool": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "T": 90
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Many seeds",
+   "text": "With medium cooling six seeds start at once. Each grain has its own tilt: a **polycrystal** with grain boundaries.",
+   "actions": [
+    {
+     "set": {
+      "T": 100,
+      "cool": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "T": 20
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Predict",
+   "text": "Molten silica is cooled **very fast**. What forms?",
+   "actions": [
+    {
+     "set": {
+      "T": 100,
+      "cool": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s5",
+   "title": "Quench",
+   "text": "The particles freeze before they reach regular places: a **glass**. The particles are the same, only the arrangement differs.",
+   "actions": [
+    {
+     "set": {
+      "T": 100,
+      "cool": 2
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "T": 10
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Soften the glass",
+   "text": "Heated again, the glass lets particles go **gradually** between 40 and 70. It has no sharp melting point.",
+   "actions": [
+    {
+     "set": {
+      "T": 10,
+      "cool": 2
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "T": 85
+     },
+     "at": 150,
+     "dur": 5000
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "State",
+   "value": "liquid",
+   "role": "chg",
+   "when": "liq"
+  },
+  {
+   "label": "State",
+   "value": "single crystal",
+   "role": "body",
+   "when": "cool==0 && T<=60"
+  },
+  {
+   "label": "State",
+   "value": "polycrystal",
+   "role": "a",
+   "when": "cool==1 && T<=60"
+  },
+  {
+   "label": "State",
+   "value": "amorphous (glass)",
+   "role": "b",
+   "when": "cool==2 && T<=40"
+  },
+  {
+   "label": "State",
+   "value": "softening",
+   "role": "chg",
+   "when": "soft"
+  },
+  {
+   "label": "Number of grains",
+   "value": "{{gr|int}}",
+   "role": "wall"
+  },
+  {
+   "label": "Melting on heating",
+   "value": "sharp, at one temperature",
+   "role": "body",
+   "when": "cool<2"
+  },
+  {
+   "label": "Melting on heating",
+   "value": "gradual, over a range",
+   "role": "b",
+   "when": "cool==2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Order in solids",
+   "tex": "\\text{crystal: long-range order} \\quad \\text{glass: short-range order only}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Molten silica is cooled very fast. What forms?",
+   "options": [
+    {
+     "id": "x",
+     "label": "a single crystal"
+    },
+    {
+     "id": "p",
+     "label": "a polycrystal"
+    },
+    {
+     "id": "g",
+     "label": "a glass"
+    }
+   ],
+   "answer": "g",
+   "hint": "Think whether the particles have time to find regular places.",
+   "explain": "The particles had no time to reach their regular places, so the solid is amorphous: a glass."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Make it",
+   "prompt": "Which setting gives a solid with **six grains**?",
+   "options": [
+    {
+     "id": "a",
+     "label": "slow cooling, temperature 40"
+    },
+    {
+     "id": "b",
+     "label": "medium cooling, temperature 40"
+    },
+    {
+     "id": "c",
+     "label": "medium cooling, temperature 80"
+    },
+    {
+     "id": "d",
+     "label": "quench, temperature 20"
+    }
+   ],
+   "answer": "b",
+   "hint": "It must be solid (60 or below) and have six seeds.",
+   "explain": "Medium cooling grows six seeds, and the sample must be at 59 or lower to be solid."
+  }
+ ],
+ "takeaways": [
+  "A crystal, a polycrystal and a glass can be made of the **same** particles.",
+  "Slow cooling gives large ordered regions; very fast cooling gives a glass.",
+  "Crystals melt sharply; glasses soften over a range."
+ ],
+ "presets": [
+  {
+   "name": "Single crystal",
+   "values": {
+    "cool": 0,
+    "T": 20
+   }
+  },
+  {
+   "name": "Polycrystal",
+   "values": {
+    "cool": 1,
+    "T": 20
+   }
+  },
+  {
+   "name": "Glass",
+   "values": {
+    "cool": 2,
+    "T": 10
+   }
+  }
+ ],
+ "scene3d": {
+  "type": "so-crystal",
+  "label": "3-D box of particles"
+ }
+}

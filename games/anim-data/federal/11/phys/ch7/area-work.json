@@ -1,0 +1,730 @@
+{
+ "id": "g11-phys-c7-area-work",
+ "title": "Area is work: adding up thin strips",
+ "summary": "The work done in stretching is the area under the force-extension graph; thinner strips give a better sum.",
+ "alt": "A force against extension graph filled with strips, with an energy bar beside it.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "curve": {
+   "label": "Graph curve",
+   "color": "#2563eb",
+   "text": "The graph line.",
+   "legend": true
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "cv",
+   "label": "Curve",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 0,
+     "label": "constant 40 N"
+    },
+    {
+     "value": 1,
+     "label": "spring, k = 500 N/m"
+    },
+    {
+     "value": 2,
+     "label": "saturating"
+    }
+   ]
+  },
+  {
+   "id": "xe",
+   "label": "Final extension",
+   "type": "number",
+   "min": 0.02,
+   "max": 0.1,
+   "step": 0.01,
+   "default": 0.1,
+   "unit": "m",
+   "role": "chg"
+  },
+  {
+   "id": "n",
+   "label": "Number of strips",
+   "type": "number",
+   "min": 1,
+   "max": 50,
+   "step": 1,
+   "default": 5,
+   "role": "chg"
+  },
+  {
+   "id": "ru",
+   "label": "Height of each strip",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "at its left edge"
+    },
+    {
+     "value": 1,
+     "label": "at its middle"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: W = final force × extension",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "ns_": "n",
+  "dx": "xe/n",
+  "r": "exp(-(xe/n)/0.03)",
+  "q": "ru==0 ? 1 : exp(-(xe/n)/0.06)",
+  "Wex": "cv==0 ? 40*xe : (cv==1 ? 250*xe*xe : 80*(xe+0.03*(exp(-xe/0.03)-1)))",
+  "Ws": "cv==0 ? 40*xe : (cv==1 ? (ru==0 ? 500*dx*dx*n*(n-1)/2 : 500*dx*dx*n*n/2) : 80*dx*(n-q*(1-pow(r,n))/(1-r)))",
+  "er": "abs(Ws-Wex)/Wex*100",
+  "Fe": "(cv==0 ? 40 : (cv==1 ? 500*(xe) : 80*(1-exp(-(xe)/0.03))))"
+ },
+ "shapes": [
+  {
+   "type": "vector",
+   "id": "v516",
+   "from": [
+    1.5,
+    4.0
+   ],
+   "to": [
+    9.85,
+    4.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v517",
+   "from": [
+    1.5,
+    4.0
+   ],
+   "to": [
+    1.5,
+    13.15
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t518",
+   "at": [
+    5.9,
+    3.05
+   ],
+   "text": "extension x (m)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t519",
+   "at": [
+    2.7,
+    13.600000000000001
+   ],
+   "text": "force F (N)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s520",
+   "from": [
+    3.0238095238095237,
+    3.9
+   ],
+   "to": [
+    3.0238095238095237,
+    4.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t521",
+   "at": [
+    3.0238095238095237,
+    3.58
+   ],
+   "text": "0.02",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s522",
+   "from": [
+    6.071428571428571,
+    3.9
+   ],
+   "to": [
+    6.071428571428571,
+    4.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t523",
+   "at": [
+    6.071428571428571,
+    3.58
+   ],
+   "text": "0.06",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s524",
+   "from": [
+    9.11904761904762,
+    3.9
+   ],
+   "to": [
+    9.11904761904762,
+    4.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t525",
+   "at": [
+    9.11904761904762,
+    3.58
+   ],
+   "text": "0.1",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s526",
+   "from": [
+    1.4,
+    5.955555555555556
+   ],
+   "to": [
+    1.6,
+    5.955555555555556
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t527",
+   "at": [
+    0.95,
+    5.955555555555556
+   ],
+   "text": "20",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s528",
+   "from": [
+    1.4,
+    7.911111111111111
+   ],
+   "to": [
+    1.6,
+    7.911111111111111
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t529",
+   "at": [
+    0.95,
+    7.911111111111111
+   ],
+   "text": "40",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s530",
+   "from": [
+    1.4,
+    9.866666666666667
+   ],
+   "to": [
+    1.6,
+    9.866666666666667
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t531",
+   "at": [
+    0.95,
+    9.866666666666667
+   ],
+   "text": "60",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s532",
+   "from": [
+    1.4,
+    11.822222222222223
+   ],
+   "to": [
+    1.6,
+    11.822222222222223
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t533",
+   "at": [
+    0.95,
+    11.822222222222223
+   ],
+   "text": "80",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp535",
+   "count": 50,
+   "as": "i",
+   "template": {
+    "type": "rect",
+    "id": "r534",
+    "x": "1.5+8.0*(i*dx)/0.105",
+    "y": 4.0,
+    "w": "8.0*dx/0.105",
+    "h": "8.8*(cv==0 ? 40 : (cv==1 ? 500*((i+(ru==0 ? 0 : 0.5))*dx) : 80*(1-exp(-((i+(ru==0 ? 0 : 0.5))*dx)/0.03))))/90",
+    "role": "chg",
+    "fill": "chg",
+    "fillOpacity": 0.35,
+    "strokeWidth": 1,
+    "visible": "i<ns_"
+   }
+  },
+  {
+   "type": "plot",
+   "id": "g536",
+   "role": "curve",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    0.1
+   ],
+   "x": "1.5+8.0*(q_)/0.105",
+   "y": "4.0+8.8*((cv==0 ? 40 : (cv==1 ? 500*(q_) : 80*(1-exp(-(q_)/0.03)))))/90",
+   "var": "q_",
+   "samples": 120
+  },
+  {
+   "type": "segment",
+   "id": "s537",
+   "from": [
+    "1.5+8.0*(xe)/0.105",
+    4.0
+   ],
+   "to": [
+    "1.5+8.0*(xe)/0.105",
+    "4.0+8.8*(Fe)/90"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "rect",
+   "id": "r538",
+   "x": 1.5,
+   "y": 4.0,
+   "w": "8.0*xe/0.105",
+   "h": "8.8*Fe/90",
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.08,
+   "strokeWidth": 2.5,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t539",
+   "at": [
+    6.45,
+    14.3
+   ],
+   "text": "✗ whole rectangle F × x = {{Fe*xe|=3}} J",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r540",
+   "x": 10.75,
+   "y": 4.0,
+   "w": 1.2,
+   "h": "1.1*Wex",
+   "role": "curve",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "r541",
+   "x": 10.87,
+   "y": 4.0,
+   "w": 0.96,
+   "h": "1.1*Ws",
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.55,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t542",
+   "at": [
+    11.35,
+    3.55
+   ],
+   "text": "energy",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t543",
+   "at": [
+    10.95,
+    "4.0+1.1*max(Wex,Ws)+0.45"
+   ],
+   "text": "{{Ws|=3}} J",
+   "role": "chg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t544",
+   "at": [
+    6.45,
+    2.05
+   ],
+   "text": "strip sum {{Ws|=3}} J · exact area {{Wex|=3}} J",
+   "role": "chg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t545",
+   "at": [
+    6.45,
+    1.2
+   ],
+   "text": "error {{er|=1}} %",
+   "role": "wall",
+   "size": "m",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Changing force",
+   "text": "The force of a spring grows while you stretch it, so W = F × x with one value of F cannot be used.",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "xe": 0.1,
+      "n": 1,
+      "ru": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Cut into strips",
+   "text": "In each thin strip the force is nearly constant. Add the areas: with 5 strips the sum is 2.000 J.",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "xe": 0.1,
+      "n": 5,
+      "ru": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "What happens to the sum when you use **more** strips?",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "xe": 0.1,
+      "n": 5,
+      "ru": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "More strips",
+   "text": "With 50 strips the sum is 2.450 J, close to the exact area of 2.500 J.",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "xe": 0.1,
+      "n": 5,
+      "ru": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "n": 50
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Middle heights",
+   "text": "Taking each height at the middle of its strip is exact for a straight line, even with 5 strips.",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "xe": 0.1,
+      "n": 5,
+      "ru": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Any curve",
+   "text": "The same method works for any force curve. This one levels off: exact 5.686 J, five left strips 4.829 J.",
+   "actions": [
+    {
+     "set": {
+      "cv": 2,
+      "xe": 0.1,
+      "n": 5,
+      "ru": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The wrong rectangle",
+   "text": "Final force × extension is the whole rectangle: for a spring it is **twice** the real work.",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "xe": 0.1,
+      "n": 5,
+      "ru": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Aim for 2 %",
+   "text": "Spring, x = 0.10 m, left edges. Choose enough strips to get the error to **2 % or less**.",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "xe": 0.1,
+      "n": 5,
+      "ru": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Strip width Δx",
+   "value": "{{dx|=4}} m",
+   "role": "wall"
+  },
+  {
+   "label": "Sum of strips",
+   "value": "{{Ws|=3}} J",
+   "role": "chg"
+  },
+  {
+   "label": "Exact area",
+   "value": "{{Wex|=3}} J",
+   "role": "curve"
+  },
+  {
+   "label": "Error",
+   "value": "{{er|=1}} %",
+   "role": "no"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Work as area",
+   "tex": "W = \\lim_{\\Delta x \\to 0}\\sum F_i\\,\\Delta x = \\int_0^{x} F\\,dx",
+   "text": ""
+  },
+  {
+   "title": "Spring",
+   "tex": "W = \\tfrac12 F x = \\tfrac12 k x^2",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "More strips will make the sum…",
+   "options": [
+    {
+     "id": "a",
+     "label": "approach the exact area"
+    },
+    {
+     "id": "g",
+     "label": "grow without limit"
+    },
+    {
+     "id": "s",
+     "label": "stay the same"
+    },
+    {
+     "id": "z",
+     "label": "go to zero"
+    }
+   ],
+   "answer": "a",
+   "hint": "Thinner strips follow the curve better.",
+   "explain": "The strips fit the curve better and better, so the sum approaches the area."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Spring, final x = 0.10 m, left edges. Smallest number of strips with error 2 % or less?",
+   "answer": 50,
+   "hint": "For left edges the spring error is 100/n per cent.",
+   "explain": "Error = 1/n of the area, so 1/n ≤ 0.02 gives n = 50.",
+   "tolerance": 0.4
+  }
+ ],
+ "takeaways": [
+  "Work is the area under the force against extension graph.",
+  "For a spring that area is a triangle: half the rectangle.",
+  "The method works for any curve."
+ ]
+}

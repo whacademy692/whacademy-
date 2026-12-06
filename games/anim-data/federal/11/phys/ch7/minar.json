@@ -1,0 +1,1136 @@
+{
+ "id": "g11-phys-c7-minar",
+ "title": "Stress down the minar: why bases are wider",
+ "summary": "The stress in a column grows with depth because more weight sits above; a column that widens downward can keep the stress the same.",
+ "alt": "A stone column with a dome on top and a movable cut, beside a graph of stress against depth.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "ela": {
+   "label": "Elastic / support",
+   "color": "#16a34a",
+   "text": "Recoverable change, or the support pushing back.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "curve": {
+   "label": "Graph curve",
+   "color": "#2563eb",
+   "text": "The graph line.",
+   "legend": true
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "h",
+   "label": "Depth of the cut below the dome",
+   "type": "number",
+   "min": 0,
+   "max": 6,
+   "step": 0.5,
+   "default": 3,
+   "unit": "m",
+   "role": "chg"
+  },
+  {
+   "id": "W",
+   "label": "Weight of the dome",
+   "type": "number",
+   "min": 0,
+   "max": 30000,
+   "step": 1000,
+   "default": 10000,
+   "unit": "N",
+   "role": "force"
+  },
+  {
+   "id": "A",
+   "label": "Area at the top",
+   "type": "number",
+   "min": 0.1,
+   "max": 0.5,
+   "step": 0.05,
+   "default": 0.2,
+   "unit": "m²",
+   "role": "body"
+  },
+  {
+   "id": "sh",
+   "label": "Shape",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "uniform column"
+    },
+    {
+     "value": 1,
+     "label": "widening column"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: stress is the same everywhere",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "wd": "sh==1 && W>0",
+  "s0": "W/A",
+  "rg": "2700*9.8",
+  "Ah": "wd ? A*exp(rg*h/s0) : A",
+  "Fh": "wd ? s0*Ah : W+2700*A*h*9.8",
+  "sg": "Fh/Ah",
+  "dl": "(wd ? s0*h : (W/A+rg*h/2)*h)/45000000000*1000000"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "pg336",
+   "pts": [
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(0)/max(s0,1)) : A))",
+     11.6
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(1)/max(s0,1)) : A))",
+     10.35
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(2)/max(s0,1)) : A))",
+     9.1
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(3)/max(s0,1)) : A))",
+     7.85
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(4)/max(s0,1)) : A))",
+     6.6
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(5)/max(s0,1)) : A))",
+     5.35
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(6)/max(s0,1)) : A))",
+     4.1
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(6)/max(s0,1)) : A))",
+     4.1
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(5)/max(s0,1)) : A))",
+     5.35
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(4)/max(s0,1)) : A))",
+     6.6
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(3)/max(s0,1)) : A))",
+     7.85
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(2)/max(s0,1)) : A))",
+     9.1
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(1)/max(s0,1)) : A))",
+     10.35
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(0)/max(s0,1)) : A))",
+     11.6
+    ]
+   ],
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "polygon",
+   "id": "pg337",
+   "pts": [
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*0/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*0/6"
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*1/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*1/6"
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*2/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*2/6"
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*3/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*3/6"
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*4/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*4/6"
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*5/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*5/6"
+    ],
+    [
+     "2.75-min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*6/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*6/6"
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*6/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*6/6"
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*5/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*5/6"
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*4/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*4/6"
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*3/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*3/6"
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*2/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*2/6"
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*1/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*1/6"
+    ],
+    [
+     "2.75+min(2.2, 2.0*sqrt(wd ? A*exp(rg*(h*0/6)/max(s0,1)) : A))",
+     "11.6-1.25*h*0/6"
+    ]
+   ],
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 0.3,
+   "strokeWidth": 1,
+   "visible": "h>0"
+  },
+  {
+   "type": "sector",
+   "id": "dome",
+   "c": [
+    2.75,
+    11.6
+   ],
+   "r": 1.15,
+   "from": 0,
+   "to": 180,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.5,
+   "opacity": "W>0 ? 1 : 0.15"
+  },
+  {
+   "type": "text",
+   "id": "t338",
+   "at": [
+    2.75,
+    12.1
+   ],
+   "text": "dome {{W|int}} N",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s339",
+   "from": [
+    0.3,
+    "11.6-1.25*h"
+   ],
+   "to": [
+    5.3,
+    "11.6-1.25*h"
+   ],
+   "role": "force",
+   "strokeWidth": 2.5,
+   "dash": [
+    7,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s340",
+   "from": [
+    0.4,
+    4.1
+   ],
+   "to": [
+    5.1,
+    4.1
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s341",
+   "from": [
+    0.4,
+    4.1
+   ],
+   "to": [
+    0.68,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s342",
+   "from": [
+    0.7615384615384615,
+    4.1
+   ],
+   "to": [
+    1.0415384615384615,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s343",
+   "from": [
+    1.123076923076923,
+    4.1
+   ],
+   "to": [
+    1.403076923076923,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s344",
+   "from": [
+    1.4846153846153847,
+    4.1
+   ],
+   "to": [
+    1.7646153846153847,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s345",
+   "from": [
+    1.8461538461538458,
+    4.1
+   ],
+   "to": [
+    2.126153846153846,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s346",
+   "from": [
+    2.2076923076923074,
+    4.1
+   ],
+   "to": [
+    2.487692307692307,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s347",
+   "from": [
+    2.569230769230769,
+    4.1
+   ],
+   "to": [
+    2.8492307692307692,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s348",
+   "from": [
+    2.93076923076923,
+    4.1
+   ],
+   "to": [
+    3.2107692307692304,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s349",
+   "from": [
+    3.2923076923076917,
+    4.1
+   ],
+   "to": [
+    3.5723076923076915,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s350",
+   "from": [
+    3.6538461538461537,
+    4.1
+   ],
+   "to": [
+    3.9338461538461535,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s351",
+   "from": [
+    4.015384615384615,
+    4.1
+   ],
+   "to": [
+    4.295384615384616,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s352",
+   "from": [
+    4.3769230769230765,
+    4.1
+   ],
+   "to": [
+    4.656923076923077,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s353",
+   "from": [
+    4.7384615384615385,
+    4.1
+   ],
+   "to": [
+    5.018461538461539,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s354",
+   "from": [
+    5.1,
+    4.1
+   ],
+   "to": [
+    5.38,
+    3.78
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t355",
+   "at": [
+    2.75,
+    3.35
+   ],
+   "text": "cut at h = {{h|=1}} m",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v356",
+   "from": [
+    0.75,
+    "11.6-1.25*h-1.05"
+   ],
+   "to": [
+    0.75,
+    "11.6-1.25*h-0.06"
+   ],
+   "role": "ela",
+   "strokeWidth": 5,
+   "visible": "h<5"
+  },
+  {
+   "type": "vector",
+   "id": "v357",
+   "from": [
+    0.75,
+    "11.6-1.25*h+1.05"
+   ],
+   "to": [
+    0.75,
+    "11.6-1.25*h+0.06"
+   ],
+   "role": "ela",
+   "strokeWidth": 5,
+   "visible": "h>=5"
+  },
+  {
+   "type": "vector",
+   "id": "v358",
+   "from": [
+    6.5,
+    11.6
+   ],
+   "to": [
+    12.4,
+    11.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v359",
+   "from": [
+    6.5,
+    11.6
+   ],
+   "to": [
+    6.5,
+    3.7499999999999996
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s360",
+   "from": [
+    7.62,
+    11.5
+   ],
+   "to": [
+    7.62,
+    11.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s361",
+   "from": [
+    8.74,
+    11.5
+   ],
+   "to": [
+    8.74,
+    11.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t362",
+   "at": [
+    8.74,
+    12.049999999999999
+   ],
+   "text": "200",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s363",
+   "from": [
+    9.86,
+    11.5
+   ],
+   "to": [
+    9.86,
+    11.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s364",
+   "from": [
+    10.98,
+    11.5
+   ],
+   "to": [
+    10.98,
+    11.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t365",
+   "at": [
+    10.98,
+    12.049999999999999
+   ],
+   "text": "400",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s366",
+   "from": [
+    12.1,
+    11.5
+   ],
+   "to": [
+    12.1,
+    11.7
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s367",
+   "from": [
+    6.4,
+    9.1
+   ],
+   "to": [
+    6.6,
+    9.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t368",
+   "at": [
+    6.08,
+    9.1
+   ],
+   "text": "2",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s369",
+   "from": [
+    6.4,
+    6.6
+   ],
+   "to": [
+    6.6,
+    6.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t370",
+   "at": [
+    6.08,
+    6.6
+   ],
+   "text": "4",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s371",
+   "from": [
+    6.4,
+    4.1
+   ],
+   "to": [
+    6.6,
+    4.1
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t372",
+   "at": [
+    6.08,
+    4.1
+   ],
+   "text": "6",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t373",
+   "at": [
+    9.3,
+    12.85
+   ],
+   "text": "stress (kPa)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t374",
+   "at": [
+    11.1,
+    4.449999999999999
+   ],
+   "text": "depth (m) ↓",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g375",
+   "role": "curve",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    6
+   ],
+   "x": "6.5+5.6*min(500,(wd ? s0 : (W+2700*A*q*9.8)/A)/1000)/500",
+   "y": "11.6-1.25*q",
+   "var": "q",
+   "samples": 60
+  },
+  {
+   "type": "segment",
+   "id": "s376",
+   "from": [
+    6.5,
+    "11.6-1.25*h"
+   ],
+   "to": [
+    "6.5+5.6*min(500,sg/1000)/500",
+    "11.6-1.25*h"
+   ],
+   "role": "force",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c377",
+   "c": [
+    "6.5+5.6*min(500,sg/1000)/500",
+    "11.6-1.25*h"
+   ],
+   "r": 0.2,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s378",
+   "from": [
+    "6.5+5.6*min(500,W/A/1000)/500",
+    11.6
+   ],
+   "to": [
+    "6.5+5.6*min(500,W/A/1000)/500",
+    4.1
+   ],
+   "role": "no",
+   "strokeWidth": 3,
+   "dash": [
+    8,
+    6
+   ],
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t379",
+   "at": [
+    10.1,
+    5.6
+   ],
+   "text": "✗ not flat: weight adds",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5 && !wd"
+  },
+  {
+   "type": "text",
+   "id": "t380",
+   "at": [
+    6.45,
+    14.25
+   ],
+   "text": "stress at h: {{sg/1000|=1}} kPa",
+   "role": "chg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t381",
+   "at": [
+    6.45,
+    2.55
+   ],
+   "text": "force at cut F = {{Fh|int}} N, area {{Ah|=3}} m²",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t382",
+   "at": [
+    6.45,
+    1.7
+   ],
+   "text": "shortening of part above: {{dl|=2}} µm",
+   "role": "body",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t383",
+   "at": [
+    6.45,
+    0.85
+   ],
+   "text": "widening needs W > 0",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "sh==1 && W==0"
+  },
+  {
+   "type": "text",
+   "id": "t384",
+   "at": [
+    6.45,
+    0.85
+   ],
+   "text": "drawn width is capped",
+   "role": "wall",
+   "size": "s",
+   "bold": false,
+   "visible": "wd && Ah>1.2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A dome on a column",
+   "text": "A stone column carries a dome of weight 10 000 N. At the very top the stress is W/A = 50.0 kPa.",
+   "actions": [
+    {
+     "set": {
+      "h": 0,
+      "W": 10000,
+      "A": 0.2,
+      "sh": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "At which depth is the stress **largest**?",
+   "actions": [
+    {
+     "set": {
+      "h": 0,
+      "W": 10000,
+      "A": 0.2,
+      "sh": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Cut lower",
+   "text": "Every section carries the dome **and** the stone above it. At h = 3 m the force is 25 876 N and the stress 129.4 kPa.",
+   "actions": [
+    {
+     "set": {
+      "h": 0,
+      "W": 10000,
+      "A": 0.2,
+      "sh": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "h": 3
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "At the base",
+   "text": "At 6 m the stress has reached 208.8 kPa. A flat graph would be wrong.",
+   "actions": [
+    {
+     "set": {
+      "h": 3,
+      "W": 10000,
+      "A": 0.2,
+      "sh": 0,
+      "wr": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "h": 6
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Make the base wider",
+   "text": "If the area grows as A₀ × exp(ρgh/s₀), the stress stays at 50 kPa everywhere. At 3 m the area is 0.978 m².",
+   "actions": [
+    {
+     "set": {
+      "h": 3,
+      "W": 10000,
+      "A": 0.2,
+      "sh": 1,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "h": 6
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Find the depth",
+   "text": "In the uniform column, where is the stress **twice** its value at the top?",
+   "actions": [
+    {
+     "set": {
+      "h": 0,
+      "W": 10000,
+      "A": 0.2,
+      "sh": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Force at the cut",
+   "value": "{{Fh|int}} N",
+   "role": "force"
+  },
+  {
+   "label": "Stress at the cut",
+   "value": "{{sg/1000|=1}} kPa",
+   "role": "chg"
+  },
+  {
+   "label": "Area A(h)",
+   "value": "{{Ah|=3}} m²",
+   "role": "body"
+  },
+  {
+   "label": "Shortening of the part above",
+   "value": "{{dl|=2}} µm",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Stress at depth h (uniform)",
+   "tex": "\\delta = \\dfrac{W}{A} + \\rho g h",
+   "text": ""
+  },
+  {
+   "title": "Shortening of the part above h",
+   "tex": "\\Delta h = \\dfrac{(W/A + \\rho g h/2)\\,h}{Y}",
+   "text": ""
+  },
+  {
+   "title": "Constant stress shape",
+   "tex": "A(h) = A_0\\, e^{\\rho g h / s_0}, \\quad s_0 = W/A_0",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "In a uniform column carrying a dome, where is the stress largest?",
+   "options": [
+    {
+     "id": "t",
+     "label": "just under the dome"
+    },
+    {
+     "id": "m",
+     "label": "half way down"
+    },
+    {
+     "id": "b",
+     "label": "at the bottom"
+    },
+    {
+     "id": "s",
+     "label": "the same everywhere"
+    }
+   ],
+   "answer": "b",
+   "hint": "How much weight sits above each section?",
+   "explain": "The bottom section carries the most weight on the same area."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "W = 10 000 N, A = 0.20 m², ρ = 2700 kg/m³. At what depth h (m) is the stress twice the value at the top?",
+   "answer": 1.89,
+   "hint": "The extra stress ρgh must equal W/A.",
+   "explain": "h = (W/A)/(ρg) = 50 000 / 26 460 = 1.89 m.",
+   "tolerance": 0.25,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "Stress = force ÷ area, and the force grows with depth.",
+  "A wider base keeps the stress low.",
+  "The shortening of stone is only a few micrometres."
+ ]
+}

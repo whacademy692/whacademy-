@@ -1,0 +1,1064 @@
+{
+ "id": "g11-phys-c7-wire-stretch",
+ "title": "Stretch the wire: stress, strain and Young’s modulus",
+ "summary": "See how the extension of a hanging wire depends on the load, the length, the diameter and the material, while Young’s modulus belongs only to the material.",
+ "alt": "A hanging wire with a load and a pointer, with its stress-strain point on a small graph.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#47618a",
+   "text": "Rigid parts, axes and graph frames.",
+   "legend": false
+  },
+  "body": {
+   "label": "Body studied",
+   "color": "#0e7c86",
+   "text": "The rod, wire, cube or atoms being studied.",
+   "legend": true
+  },
+  "force": {
+   "label": "Applied force",
+   "color": "#dc2626",
+   "text": "Applied force, plastic change or damage.",
+   "legend": true
+  },
+  "chg": {
+   "label": "Change / energy",
+   "color": "#d97706",
+   "text": "Change of dimension and stored energy.",
+   "legend": true
+  },
+  "curve": {
+   "label": "Graph curve",
+   "color": "#2563eb",
+   "text": "The graph line.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Original shape",
+   "color": "#94a3b8",
+   "text": "The shape before loading.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "F",
+   "label": "Load",
+   "type": "number",
+   "min": 0,
+   "max": 200,
+   "step": 5,
+   "default": 50,
+   "unit": "N",
+   "role": "force"
+  },
+  {
+   "id": "L",
+   "label": "Length",
+   "type": "number",
+   "min": 0.5,
+   "max": 5.0,
+   "step": 0.1,
+   "default": 2.0,
+   "unit": "m",
+   "role": "body"
+  },
+  {
+   "id": "d",
+   "label": "Diameter",
+   "type": "number",
+   "min": 0.5,
+   "max": 3.0,
+   "step": 0.1,
+   "default": 1.0,
+   "unit": "mm",
+   "role": "body"
+  },
+  {
+   "id": "m",
+   "label": "Material",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "steel"
+    },
+    {
+     "value": 1,
+     "label": "aluminium"
+    },
+    {
+     "value": 2,
+     "label": "copper"
+    },
+    {
+     "value": 3,
+     "label": "iron"
+    },
+    {
+     "value": 4,
+     "label": "brass"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: “Y changes with length” (graph)",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "Y": "m==0 ? 20 : (m==1 ? 7 : (m==2 ? 12 : (m==3 ? 19 : 10)))",
+  "lim": "m==0 ? 250 : (m==1 ? 95 : (m==2 ? 70 : (m==3 ? 130 : 100)))",
+  "A": "pi*d*d/4",
+  "sg": "F/A",
+  "ok_": "sg<=lim",
+  "eps": "sg*1000000/(Y*10000000000)",
+  "dL": "eps*L*1000",
+  "k": "Y*10000000000*A*0.000001/L",
+  "Lw": "2.0+0.75*L",
+  "dd": "min(1.8, 0.55*dL)",
+  "yb": "13.4-Lw-dd",
+  "w": "2+2.2*d"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s286",
+   "from": [
+    1.0,
+    13.4
+   ],
+   "to": [
+    4.6,
+    13.4
+   ],
+   "role": "wall",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s287",
+   "from": [
+    1.0,
+    13.4
+   ],
+   "to": [
+    1.28,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s288",
+   "from": [
+    1.3599999999999999,
+    13.4
+   ],
+   "to": [
+    1.64,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s289",
+   "from": [
+    1.72,
+    13.4
+   ],
+   "to": [
+    2.0,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s290",
+   "from": [
+    2.08,
+    13.4
+   ],
+   "to": [
+    2.3600000000000003,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s291",
+   "from": [
+    2.44,
+    13.4
+   ],
+   "to": [
+    2.7199999999999998,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s292",
+   "from": [
+    2.8,
+    13.4
+   ],
+   "to": [
+    3.08,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s293",
+   "from": [
+    3.1599999999999997,
+    13.4
+   ],
+   "to": [
+    3.4399999999999995,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s294",
+   "from": [
+    3.5199999999999996,
+    13.4
+   ],
+   "to": [
+    3.8,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s295",
+   "from": [
+    3.88,
+    13.4
+   ],
+   "to": [
+    4.16,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s296",
+   "from": [
+    4.24,
+    13.4
+   ],
+   "to": [
+    4.5200000000000005,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s297",
+   "from": [
+    4.6,
+    13.4
+   ],
+   "to": [
+    4.88,
+    13.72
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s298",
+   "from": [
+    2.8,
+    13.4
+   ],
+   "to": [
+    2.8,
+    "yb"
+   ],
+   "role": "body",
+   "strokeWidth": "w"
+  },
+  {
+   "type": "segment",
+   "id": "s299",
+   "from": [
+    2.8,
+    "13.4-Lw"
+   ],
+   "to": [
+    4.6,
+    "13.4-Lw"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s300",
+   "from": [
+    2.8,
+    "yb"
+   ],
+   "to": [
+    4.6,
+    "yb"
+   ],
+   "role": "chg",
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r301",
+   "x": 1.95,
+   "y": "yb-1.25",
+   "w": 1.7,
+   "h": 1.25,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t302",
+   "at": [
+    2.8,
+    "yb-0.62"
+   ],
+   "text": "{{F|int}} N",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v303",
+   "from": [
+    4.45,
+    "13.4-Lw"
+   ],
+   "to": [
+    4.45,
+    "yb"
+   ],
+   "role": "chg",
+   "strokeWidth": 2.5,
+   "visible": "dd>0.18"
+  },
+  {
+   "type": "text",
+   "id": "t304",
+   "at": [
+    6.45,
+    14.5
+   ],
+   "text": "ΔL = {{dL|=3}} mm",
+   "role": "chg",
+   "size": "m",
+   "bold": true,
+   "visible": "ok_"
+  },
+  {
+   "type": "text",
+   "id": "t305",
+   "at": [
+    6.45,
+    14.5
+   ],
+   "text": "beyond elastic limit",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "!ok_"
+  },
+  {
+   "type": "text",
+   "id": "t306",
+   "at": [
+    8.9,
+    13.5
+   ],
+   "text": "formula not valid",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "!ok_"
+  },
+  {
+   "type": "vector",
+   "id": "v307",
+   "from": [
+    6.6,
+    7.2
+   ],
+   "to": [
+    12.3,
+    7.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v308",
+   "from": [
+    6.6,
+    7.2
+   ],
+   "to": [
+    6.6,
+    12.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t309",
+   "at": [
+    8.15,
+    12.75
+   ],
+   "text": "stress (MPa)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t310",
+   "at": [
+    11.3,
+    6.65
+   ],
+   "text": "strain",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s311",
+   "from": [
+    6.5,
+    8.866666666666667
+   ],
+   "to": [
+    6.699999999999999,
+    8.866666666666667
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t312",
+   "at": [
+    6.05,
+    8.866666666666667
+   ],
+   "text": "100",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s313",
+   "from": [
+    6.5,
+    10.533333333333333
+   ],
+   "to": [
+    6.699999999999999,
+    10.533333333333333
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t314",
+   "at": [
+    6.05,
+    10.533333333333333
+   ],
+   "text": "200",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s315",
+   "from": [
+    6.5,
+    12.2
+   ],
+   "to": [
+    6.699999999999999,
+    12.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t316",
+   "at": [
+    6.05,
+    12.2
+   ],
+   "text": "300",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s317",
+   "from": [
+    6.6,
+    7.2
+   ],
+   "to": [
+    "6.6+5.4*min(1,lim*1000000/(Y*10000000000)/0.0025)",
+    "7.2+5*lim/300"
+   ],
+   "role": "curve",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "s318",
+   "from": [
+    6.6,
+    "7.2+5*lim/300"
+   ],
+   "to": [
+    12.0,
+    "7.2+5*lim/300"
+   ],
+   "role": "no",
+   "strokeWidth": 1.5,
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t319",
+   "at": [
+    10.7,
+    "7.2+5*lim/300+0.4"
+   ],
+   "text": "limit {{lim|int}}",
+   "role": "no",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c320",
+   "c": [
+    "6.6+5.4*min(1,eps/0.0025)",
+    "7.2+5*min(sg,300)/300"
+   ],
+   "r": 0.2,
+   "role": "chg",
+   "fill": "chg",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "visible": "ok_"
+  },
+  {
+   "type": "circle",
+   "id": "c321",
+   "c": [
+    "6.6+5.4*min(1,lim*1000000/(Y*10000000000)/0.0025)",
+    "7.2+5*min(sg,300)/300"
+   ],
+   "r": 0.2,
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "visible": "!ok_"
+  },
+  {
+   "type": "text",
+   "id": "t322",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "stress F/A = {{sg|=1}} MPa",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t323",
+   "at": [
+    6.45,
+    2.3
+   ],
+   "text": "strain = {{eps*10000|=2}} ×10⁻⁴",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "ok_"
+  },
+  {
+   "type": "text",
+   "id": "t324",
+   "at": [
+    6.45,
+    1.5
+   ],
+   "text": "Y = {{Y|int}} ×10¹⁰ Pa (material only)",
+   "role": "body",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t325",
+   "at": [
+    6.45,
+    0.75
+   ],
+   "text": "stretch magnified · limits illustrative",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "rect",
+   "id": "r326",
+   "x": 5.55,
+   "y": 4.5,
+   "w": 6.9,
+   "h": 1.8,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.06,
+   "strokeWidth": 1,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s327",
+   "from": [
+    5.9,
+    4.75
+   ],
+   "to": [
+    11.9,
+    5.95
+   ],
+   "role": "chg",
+   "strokeWidth": 3,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s328",
+   "from": [
+    5.9,
+    5.45
+   ],
+   "to": [
+    11.9,
+    5.45
+   ],
+   "role": "body",
+   "strokeWidth": 3,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t329",
+   "at": [
+    7.0,
+    5.9
+   ],
+   "text": "Y: flat",
+   "role": "body",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t330",
+   "at": [
+    10.6,
+    4.75
+   ],
+   "text": "ΔL rises with L",
+   "role": "chg",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t331",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "L = {{L|=1}} m, d = {{d|=1}} mm · steel",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "m==0"
+  },
+  {
+   "type": "text",
+   "id": "t332",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "L = {{L|=1}} m, d = {{d|=1}} mm · aluminium",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "m==1"
+  },
+  {
+   "type": "text",
+   "id": "t333",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "L = {{L|=1}} m, d = {{d|=1}} mm · copper",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "m==2"
+  },
+  {
+   "type": "text",
+   "id": "t334",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "L = {{L|=1}} m, d = {{d|=1}} mm · iron",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "m==3"
+  },
+  {
+   "type": "text",
+   "id": "t335",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "L = {{L|=1}} m, d = {{d|=1}} mm · brass",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "m==4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A loaded wire",
+   "text": "A 2.0 m steel wire, 1.0 mm thick, carries 50 N. Stress = F/A = 63.7 MPa and ΔL = 0.637 mm.",
+   "actions": [
+    {
+     "set": {
+      "F": 50,
+      "L": 2,
+      "d": 1,
+      "m": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Change the material",
+   "text": "Aluminium has a smaller Y, so the same load stretches it more: ΔL = 1.819 mm.",
+   "actions": [
+    {
+     "set": {
+      "F": 50,
+      "L": 2,
+      "d": 1,
+      "m": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Double the **diameter** of the steel wire. What happens to ΔL?",
+   "actions": [
+    {
+     "set": {
+      "F": 50,
+      "L": 2,
+      "d": 1,
+      "m": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Thicker wire",
+   "text": "The area is **4** times larger, so the stress and the extension are a quarter: ΔL = 0.159 mm.",
+   "actions": [
+    {
+     "set": {
+      "F": 50,
+      "L": 2,
+      "d": 1,
+      "m": 0,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "d": 2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Longer wire",
+   "text": "A longer wire stretches more, but Y does **not** change: it belongs to the material.",
+   "actions": [
+    {
+     "set": {
+      "F": 50,
+      "L": 1,
+      "d": 1,
+      "m": 0,
+      "wr": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "L": 5
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Too much load",
+   "text": "Past the elastic limit Hooke’s law fails and ΔL = FL/(AY) can no longer be used.",
+   "actions": [
+    {
+     "set": {
+      "F": 50,
+      "L": 2,
+      "d": 0.6,
+      "m": 2,
+      "wr": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "F": 100
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Design a wire",
+   "text": "Copper, L = 2.0 m, F = 100 N: find the **smallest** diameter on the slider that keeps ΔL under 1.0 mm.",
+   "actions": [
+    {
+     "set": {
+      "F": 100,
+      "L": 2,
+      "d": 1,
+      "m": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Area A",
+   "value": "{{A|=3}} mm²",
+   "role": "body"
+  },
+  {
+   "label": "Stress",
+   "value": "{{sg|=1}} MPa",
+   "role": "force"
+  },
+  {
+   "label": "Strain",
+   "value": "{{eps*10000|=2}} ×10⁻⁴",
+   "role": "wall",
+   "when": "ok_"
+  },
+  {
+   "label": "Extension ΔL",
+   "value": "{{dL|=3}} mm",
+   "role": "chg",
+   "when": "ok_"
+  },
+  {
+   "label": "Extension ΔL",
+   "value": "beyond elastic limit",
+   "role": "no",
+   "when": "!ok_"
+  },
+  {
+   "label": "Force constant k",
+   "value": "{{k/10000|=2}} ×10⁴ N/m",
+   "role": "wall"
+  },
+  {
+   "label": "Young’s modulus Y",
+   "value": "{{Y|int}} ×10¹⁰ Pa",
+   "role": "body"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Extension",
+   "tex": "\\Delta L = \\dfrac{FL}{AY}, \\qquad A = \\dfrac{\\pi d^2}{4}",
+   "text": ""
+  },
+  {
+   "title": "Force constant",
+   "tex": "k = \\dfrac{YA}{L}",
+   "text": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "You double the diameter. The extension becomes…",
+   "options": [
+    {
+     "id": "h",
+     "label": "½ of before"
+    },
+    {
+     "id": "q",
+     "label": "¼ of before"
+    },
+    {
+     "id": "d",
+     "label": "twice as large"
+    }
+   ],
+   "answer": "q",
+   "hint": "ΔL depends on 1/area.",
+   "explain": "Area ∝ d², so ×4 area gives ¼ the extension."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Copper, 2.0 m, 100 N: smallest diameter (mm, to 0.1) with ΔL < 1.0 mm?",
+   "answer": 1.5,
+   "hint": "Try 1.4 mm and 1.5 mm and read ΔL.",
+   "explain": "At 1.5 mm: stress 56.6 MPa, ΔL = 0.943 mm. At 1.4 mm ΔL is more than 1 mm.",
+   "tolerance": 0.01,
+   "unit": "mm"
+  }
+ ],
+ "takeaways": [
+  "ΔL ∝ F, ∝ L and ∝ 1/d².",
+  "Y = stress/strain depends only on the material.",
+  "The formulas hold only up to the elastic limit."
+ ],
+ "scene3d": {
+  "type": "so-wire",
+  "label": "3-D hanging wire"
+ }
+}
