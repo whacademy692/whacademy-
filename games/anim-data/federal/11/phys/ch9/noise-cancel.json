@@ -1,0 +1,503 @@
+{
+ "id": "g11-phys-c9-noise-cancel",
+ "title": "Noise-cancelling tuner",
+ "summary": "Noise cancelling headphones add a wave of the same size and opposite phase. A small timing error ruins the cancelling, especially at high frequency.",
+ "alt": "Three traces: the noise, the anti-noise and their sum, with a residual loudness meter.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "fn",
+   "label": "Noise frequency (Hz)",
+   "type": "number",
+   "min": 100,
+   "max": 2000,
+   "step": 50,
+   "default": 200,
+   "role": "w1"
+  },
+  {
+   "id": "g",
+   "label": "Anti-noise size g",
+   "type": "number",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 0,
+   "role": "w2"
+  },
+  {
+   "id": "ph",
+   "label": "Phase setting φ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "step": 5,
+   "default": 0,
+   "role": "w2"
+  },
+  {
+   "id": "td",
+   "label": "Electronics delay τ (µs)",
+   "type": "number",
+   "min": 0,
+   "max": 500,
+   "step": 10,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "ck",
+   "label": "scroll",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "speed": 0.35,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "ang": "ph-360*fn*td/1000000",
+  "R": "sqrt(max(0,1+sq(g)+2*g*cos(ang)))",
+  "dB": "20*log(max(R,0.001))",
+  "bw": "4.0*R/2.5"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s265",
+   "from": [
+    1.6,
+    13.4
+   ],
+   "to": [
+    12.2,
+    13.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t266",
+   "at": [
+    1.7000000000000002,
+    14.450000000000001
+   ],
+   "text": "noise",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s267",
+   "from": [
+    1.6,
+    10.9
+   ],
+   "to": [
+    12.2,
+    10.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t268",
+   "at": [
+    1.7000000000000002,
+    11.950000000000001
+   ],
+   "text": "anti-noise",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s269",
+   "from": [
+    1.6,
+    7.9
+   ],
+   "to": [
+    12.2,
+    7.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t270",
+   "at": [
+    2.265,
+    9.9
+   ],
+   "text": "sum: what you hear",
+   "role": "sum",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g271",
+   "role": "w1",
+   "strokeWidth": 3.2,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "13.4+0.7*sin(1080*(x-1.6)/10.6-360*ck)",
+   "samples": 300
+  },
+  {
+   "type": "plot",
+   "id": "g272",
+   "role": "w2",
+   "strokeWidth": 3.2,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "10.9+0.7*g*sin(1080*(x-1.6)/10.6-360*ck+ang)",
+   "samples": 300
+  },
+  {
+   "type": "plot",
+   "id": "g273",
+   "role": "sum",
+   "strokeWidth": 3.6,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "7.9+0.7*(sin(1080*(x-1.6)/10.6-360*ck)+g*sin(1080*(x-1.6)/10.6-360*ck+ang))",
+   "samples": 300
+  },
+  {
+   "type": "rect",
+   "id": "r274",
+   "x": 2.4,
+   "y": 4.2,
+   "w": 8.1,
+   "h": 0.6,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r275",
+   "x": 2.4,
+   "y": 4.2,
+   "w": "bw*2.025",
+   "h": 0.6,
+   "role": "sum",
+   "fill": "sum",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t276",
+   "at": [
+    6.45,
+    5.1
+   ],
+   "text": "residual loudness (noise alone = 1.00)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t277",
+   "at": [
+    6.45,
+    3.65
+   ],
+   "text": "residual R = {{R|2}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t278",
+   "at": [
+    6.45,
+    2.9
+   ],
+   "text": "level change = {{dB|1}} dB",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t279",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "QUIETER",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "R<0.99"
+  },
+  {
+   "type": "text",
+   "id": "t280",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "LOUDER",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "R>1.01"
+  },
+  {
+   "type": "text",
+   "id": "t281",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "no change",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "R>=0.99 && R<=1.01"
+  },
+  {
+   "type": "text",
+   "id": "t282",
+   "at": [
+    6.45,
+    1.4
+   ],
+   "text": "effective phase error = φ − 360 f τ",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t283",
+   "at": [
+    6.45,
+    0.8
+   ],
+   "text": "= {{ang|0}}° (from 180° = perfect)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Noise only",
+   "text": "With g = 0 there is no anti-noise. The residual is the noise itself: **R = 1.00**.",
+   "actions": [
+    {
+     "set": {
+      "fn": 200,
+      "g": 0,
+      "ph": 0,
+      "td": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Same wave: wrong",
+   "text": "Add a copy with the **same** phase (g = 1, φ = 0). The waves are in step and the noise **doubles**: R = 2.00 (+6 dB).",
+   "actions": [
+    {
+     "set": {
+      "g": 1,
+      "ph": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Opposite phase",
+   "text": "Turn the phase to **180°**. Crest meets trough everywhere and the sum is **zero**: R = 0.00.",
+   "actions": [
+    {
+     "set": {
+      "ph": 180
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "A delay of 100 µs",
+   "text": "Now add a 100 µs delay. At **200 Hz** the error is only 7.2° and R = 0.13. At **2000 Hz** the error is 72° and R = **1.18**, which is louder than the noise!",
+   "actions": [
+    {
+     "set": {
+      "td": 100
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Smaller anti-noise",
+   "text": "With g = 0.5 and φ = 180°, the cancelling is only partial: R = **0.50**.",
+   "actions": [
+    {
+     "set": {
+      "td": 0,
+      "g": 0.5,
+      "ph": 180
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Residual R",
+   "value": "R",
+   "role": "sum"
+  },
+  {
+   "label": "Level change (dB)",
+   "value": "dB",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Residual amplitude",
+   "tex": "R = \\sqrt{1 + g^2 + 2 g \\cos(\\varphi - 360^\\circ f \\tau)}",
+   "text": "Perfect cancelling needs g = 1 and an effective phase of 180°."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A 100 µs delay hurts more at:",
+   "options": [
+    {
+     "id": "a",
+     "label": "200 Hz"
+    },
+    {
+     "id": "b",
+     "label": "2000 Hz"
+    }
+   ],
+   "answer": "b",
+   "hint": "The phase error is 360° f τ.",
+   "explain": "The error is ten times larger at 2000 Hz (72° against 7.2°)."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "f = 500 Hz, g = 1, φ = 180°. What is the largest delay τ (µs) that keeps R ≤ 0.20?",
+   "answer": 60,
+   "hint": "R = 2|sin(error/2)|, error = 360° f τ.",
+   "explain": "R ≤ 0.20 needs error ≤ 11.5°, so τ ≤ 63.8 µs. On the slider, 60 µs works.",
+   "tolerance": 4,
+   "unit": "µs"
+  }
+ ],
+ "takeaways": [
+  "Cancelling needs equal size and opposite phase (180°).",
+  "Same phase doubles the noise.",
+  "A fixed delay is a bigger phase error at high frequency."
+ ],
+ "notes": [
+  "Illustrative single-tone model."
+ ]
+}

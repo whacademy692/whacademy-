@@ -1,0 +1,654 @@
+{
+ "id": "g11-phys-c9-two-source",
+ "title": "Two-source interference tank",
+ "summary": "Two sources make loud and quiet places that stay fixed. What decides which one you hear is the path difference, not the distance.",
+ "alt": "Top view of two point sources with circular crests, a probe point and lines to both sources.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "up": {
+   "label": "Upward / constructive",
+   "color": "#16a34a",
+   "text": "Crests, constructive interference, loud.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward / destructive",
+   "color": "#e11d48",
+   "text": "Troughs, destructive interference, quiet.",
+   "legend": true
+  },
+  "node": {
+   "label": "Node",
+   "color": "#475569",
+   "text": "A point that never moves.",
+   "legend": true
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "s",
+   "label": "Source separation (λ)",
+   "type": "number",
+   "min": 0.5,
+   "max": 6,
+   "step": 0.5,
+   "default": 3,
+   "role": "wall"
+  },
+  {
+   "id": "px",
+   "label": "Probe x (λ)",
+   "type": "number",
+   "min": -5,
+   "max": 5,
+   "step": 0.1,
+   "default": 0,
+   "role": "sum"
+  },
+  {
+   "id": "py",
+   "label": "Probe y (λ)",
+   "type": "number",
+   "min": 0.5,
+   "max": 6,
+   "step": 0.1,
+   "default": 4,
+   "role": "sum"
+  },
+  {
+   "id": "ph",
+   "label": "Sources in antiphase",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "nod",
+   "label": "Show nodal lines",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "pth",
+   "label": "Show path lengths",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: farther means quieter",
+   "type": "toggle",
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "r1": "hypot(px+s/2,py)",
+  "r2": "hypot(px-s/2,py)",
+  "d": "r1-r2",
+  "fac": "if(ph>0.5, 2*abs(sin(180*d)), 2*abs(cos(180*d)))",
+  "sx1": "6.45-s*0.5",
+  "sx2": "6.45+s*0.5",
+  "ppx": "6.45+px",
+  "ppy": "6.3+py",
+  "lab": "if(fac>1.8,1,if(fac<0.2,2,0))"
+ },
+ "shapes": [
+  {
+   "type": "repeat",
+   "id": "rp19",
+   "count": 6,
+   "as": "i",
+   "template": {
+    "type": "arc",
+    "id": "a18",
+    "c": [
+     "sx1",
+     6.3
+    ],
+    "r": "(i+1)",
+    "from": 0,
+    "to": 180,
+    "role": "w1",
+    "strokeWidth": 1.5,
+    "opacity": 0.55
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp21",
+   "count": 6,
+   "as": "i",
+   "template": {
+    "type": "arc",
+    "id": "a20",
+    "c": [
+     "sx2",
+     6.3
+    ],
+    "r": "(i+1-0.5*ph)",
+    "from": 0,
+    "to": 180,
+    "role": "w2",
+    "strokeWidth": 1.5,
+    "opacity": 0.55
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp23",
+   "count": 12,
+   "as": "i",
+   "template": {
+    "type": "plot",
+    "id": "g22",
+    "role": "node",
+    "strokeWidth": 2,
+    "domain": [
+     0,
+     2.0
+    ],
+    "x": "6.45+(mod(i,2)*2-1)*if(ph>0.5,floor(i/2),floor(i/2)+0.5)/2*(exp(t)+exp(-t))/2",
+    "y": "6.3+sqrt(max(0,sq(s/2)-sq(if(ph>0.5,floor(i/2),floor(i/2)+0.5)/2)))*(exp(t)-exp(-t))/2",
+    "var": "t",
+    "dash": [
+     6,
+     5
+    ],
+    "visible": "nod>0.5 && if(ph>0.5,floor(i/2),floor(i/2)+0.5)<s-0.001"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c24",
+   "c": [
+    "sx1",
+    6.3
+   ],
+   "r": 0.16,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c25",
+   "c": [
+    "sx2",
+    6.3
+   ],
+   "r": 0.16,
+   "role": "w2",
+   "fill": "w2",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t26",
+   "at": [
+    "sx1",
+    5.75
+   ],
+   "text": "S₁",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t27",
+   "at": [
+    "sx2",
+    5.75
+   ],
+   "text": "S₂",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s28",
+   "from": [
+    "sx1",
+    6.3
+   ],
+   "to": [
+    "ppx",
+    "ppy"
+   ],
+   "role": "w1",
+   "strokeWidth": 2,
+   "visible": "pth>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s29",
+   "from": [
+    "sx2",
+    6.3
+   ],
+   "to": [
+    "ppx",
+    "ppy"
+   ],
+   "role": "w2",
+   "strokeWidth": 2,
+   "visible": "pth>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c30",
+   "c": [
+    "ppx",
+    "ppy"
+   ],
+   "r": 0.24,
+   "role": "sum",
+   "fill": "sum",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t31",
+   "at": [
+    "ppx+0.6",
+    "ppy+0.5"
+   ],
+   "text": "P",
+   "role": "sum",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t32",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "r₁ = {{r1|2}} λ  ·  r₂ = {{r2|2}} λ  ·  d = {{d|2}} λ",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t33",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "amplitude factor = {{fac|2}}  (0 quiet, 2 loud)",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t34",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "LOUD place",
+   "role": "up",
+   "size": "m",
+   "bold": true,
+   "visible": "lab==1"
+  },
+  {
+   "type": "text",
+   "id": "t35",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "QUIET place",
+   "role": "down",
+   "size": "m",
+   "bold": true,
+   "visible": "lab==2"
+  },
+  {
+   "type": "text",
+   "id": "t36",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "in between",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "lab==0"
+  },
+  {
+   "type": "text",
+   "id": "t37",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "same rule everywhere: d = 0, 1, 2 … loud (in phase)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "ph<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t38",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "same rule everywhere: d = 0.5, 1.5 … loud (antiphase)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "ph>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t39",
+   "at": [
+    6.45,
+    1.55
+   ],
+   "text": "ILLUSTRATIVE: fall of amplitude",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t39b",
+   "at": [
+    6.45,
+    0.95
+   ],
+   "text": "with distance is ignored",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c40",
+   "c": [
+    11.2,
+    12.2
+   ],
+   "r": 0.2,
+   "role": "up",
+   "fill": "up",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t41",
+   "at": [
+    9.943,
+    11.55
+   ],
+   "text": "far, LOUD",
+   "role": "up",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c42",
+   "c": [
+    2.6,
+    8.0
+   ],
+   "r": 0.2,
+   "role": "down",
+   "fill": "down",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t43",
+   "at": [
+    2.6,
+    7.35
+   ],
+   "text": "near, QUIET",
+   "role": "down",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Centre line",
+   "text": "On the centre line both paths are equal, so **d = 0**. The crests arrive together and the place is **loud**: factor 2.00.",
+   "actions": [
+    {
+     "set": {
+      "s": 3,
+      "px": 0,
+      "py": 4,
+      "ph": 0,
+      "nod": 0,
+      "pth": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Move sideways",
+   "text": "Move the probe to x = 2. Now r₁ = 5.32 λ and r₂ = 4.03 λ, so **d = 1.28 λ**. That is not a whole number, so the factor is only **1.26**.",
+   "actions": [
+    {
+     "tween": {
+      "px": 2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Nodal lines",
+   "text": "Join all the places where d is half a wavelength, one and a half wavelengths … The quiet places lie on curves called **nodal lines**. They do not move.",
+   "actions": [
+    {
+     "set": {
+      "nod": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Antiphase",
+   "text": "Make the sources **antiphase**. Now the centre line is quiet and d = 0.5 λ is loud. At P(2, 4) the factor is **1.56**.",
+   "actions": [
+    {
+     "set": {
+      "ph": 1,
+      "px": 2,
+      "py": 4,
+      "nod": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "A loud place can be **far** and a quiet place **near**. Path difference decides, not distance from the sources.",
+   "actions": [
+    {
+     "set": {
+      "ph": 0,
+      "nod": 0,
+      "wr": 1,
+      "px": 0,
+      "py": 4
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Path r₁ (λ)",
+   "value": "r1",
+   "role": "w1"
+  },
+  {
+   "label": "Path r₂ (λ)",
+   "value": "r2",
+   "role": "w2"
+  },
+  {
+   "label": "Path difference d (λ)",
+   "value": "d",
+   "role": "sum"
+  },
+  {
+   "label": "Amplitude factor",
+   "value": "fac",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Path difference",
+   "tex": "d = r_1 - r_2",
+   "text": "Measured in wavelengths."
+  },
+  {
+   "title": "In phase",
+   "tex": "d = n\\lambda \\Rightarrow \\text{loud},\\quad d = (n+\\tfrac12)\\lambda \\Rightarrow \\text{quiet}",
+   "text": "n = 0, 1, 2, …"
+  },
+  {
+   "title": "Amplitude factor",
+   "tex": "A = 2\\left|\\cos(180^\\circ d)\\right|",
+   "text": "Equal amplitudes, in phase; use sine for antiphase."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Sources in phase. At a point on the centre line (x = 0) the sound is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "loud"
+    },
+    {
+     "id": "b",
+     "label": "quiet"
+    },
+    {
+     "id": "c",
+     "label": "half as loud"
+    }
+   ],
+   "answer": "a",
+   "hint": "What is the path difference on the centre line?",
+   "explain": "Both paths are equal, so d = 0 and the waves add: loud."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Switch to antiphase and put the probe at x = 2, y = 4 (s = 3 λ). What is the amplitude factor?",
+   "answer": 1.56,
+   "hint": "Use A = 2|sin(180° d)| with d = 1.28.",
+   "explain": "d = 1.284, so A = 2|sin(231.2°)| = 1.56.",
+   "tolerance": 0.03
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Antiphase, s = 3 λ, probe at x = 0, y = 4. What is the amplitude factor?",
+   "answer": 0,
+   "hint": "Antiphase: A = 2|sin(180° d)|.",
+   "explain": "d = 0, so sin 0 = 0. The centre line is quiet.",
+   "tolerance": 0.05
+  }
+ ],
+ "takeaways": [
+  "Loud and quiet places are fixed lines decided by the path difference d.",
+  "In phase: d = nλ is loud, d = (n + ½)λ is quiet.",
+  "Antiphase swaps loud and quiet."
+ ],
+ "notes": [
+  "Illustrative: the fall of amplitude with distance is ignored."
+ ],
+ "scene3d": {
+  "type": "wv-two-source",
+  "label": "3-D ripple tank"
+ }
+}

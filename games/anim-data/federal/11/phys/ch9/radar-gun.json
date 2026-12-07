@@ -1,0 +1,687 @@
+{
+ "id": "g11-phys-c9-radar-gun",
+ "title": "Radar speed gun",
+ "summary": "A wave reflected from a moving target is shifted twice, so the beat frequency is twice the one-way shift. The shift gives the speed.",
+ "alt": "A roadside radar and a car; sent and echo waves with different spacing; a mixer trace; a second picture shows an ultrasound probe over a blood vessel.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "u",
+   "label": "Car speed u (m/s)",
+   "type": "number",
+   "min": 0,
+   "max": 60,
+   "step": 0.5,
+   "default": 25,
+   "role": "w1"
+  },
+  {
+   "id": "fr",
+   "label": "Radar frequency",
+   "type": "choice",
+   "default": 24,
+   "options": [
+    {
+     "value": 10.5,
+     "label": "10.5 GHz"
+    },
+    {
+     "value": 24,
+     "label": "24.0 GHz"
+    }
+   ],
+   "role": "wall"
+  },
+  {
+   "id": "md",
+   "label": "Show",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Radar gun"
+    },
+    {
+     "value": 1,
+     "label": "Ultrasound probe"
+    }
+   ]
+  },
+  {
+   "id": "vb",
+   "label": "Blood speed (m/s)",
+   "type": "number",
+   "min": 0.1,
+   "max": 1.5,
+   "step": 0.05,
+   "default": 0.5,
+   "role": "no"
+  },
+  {
+   "id": "th",
+   "label": "Probe angle θ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 80,
+   "step": 5,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "rec",
+   "label": "Car receding",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: only one shift",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "Df": "2*u*fr*1000000000/300000000",
+  "spd": "u*3.6",
+  "over": "if(u>16.7,1,0)",
+  "Dfk": "Df/1000",
+  "Du": "2*vb*5e6*cos(th)/1540",
+  "Duk": "Du/1000",
+  "uw": "Df*300000000/(fr*1000000000)",
+  "spe": "0.9*(1-0.6*u/60)",
+  "bc": "1.6+0.12*Df/1000"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s182",
+   "from": [
+    0.4,
+    9.299999999999999
+   ],
+   "to": [
+    12.5,
+    9.299999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 2,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r183",
+   "x": 0.6,
+   "y": 9.75,
+   "w": 0.8,
+   "h": 1.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t184",
+   "at": [
+    1.0,
+    11.5
+   ],
+   "text": "radar",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r185",
+   "x": 8.4,
+   "y": 9.5,
+   "w": 1.9,
+   "h": 0.9,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c186",
+   "c": [
+    8.8,
+    9.35
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c187",
+   "c": [
+    9.9,
+    9.35
+   ],
+   "r": 0.2,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp189",
+   "count": 7,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s188",
+    "from": [
+     "2.0+mod(i*0.9+t*2.4,6.3)",
+     10.1
+    ],
+    "to": [
+     "2.0+mod(i*0.9+t*2.4,6.3)",
+     11.1
+    ],
+    "role": "w1",
+    "strokeWidth": 3
+   },
+   "visible": "md<0.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp191",
+   "count": 7,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s190",
+    "from": [
+     "8.2-mod(i*spe+t*2.4,6.3)",
+     9.7
+    ],
+    "to": [
+     "8.2-mod(i*spe+t*2.4,6.3)",
+     10.6
+    ],
+    "role": "sum",
+    "strokeWidth": 3
+   },
+   "visible": "md<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t192",
+   "at": [
+    4.0,
+    11.7
+   ],
+   "text": "sent",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t193",
+   "at": [
+    5.202,
+    8.6
+   ],
+   "text": "echo: crests closer together (not to scale)",
+   "role": "sum",
+   "size": "s",
+   "bold": true,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g194",
+   "role": "ans",
+   "strokeWidth": 2.5,
+   "domain": [
+    9.0,
+    12.4
+   ],
+   "fn": "13.1+0.5*sin(150*Df/1000/4*(x-9.0)*0.2*5)",
+   "samples": 300,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t195",
+   "at": [
+    8.885,
+    13.899999999999999
+   ],
+   "text": "mixer: beats at Δf",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r196",
+   "x": 1.0,
+   "y": 9.7,
+   "w": 11.0,
+   "h": 1.0,
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.15,
+   "strokeWidth": 2,
+   "visible": "md>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t197",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "blood vessel, flow →",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "md>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s198",
+   "from": [
+    "6.5-3.2*cos(th)",
+    "10.2+3.2*sin(th)"
+   ],
+   "to": [
+    6.5,
+    10.2
+   ],
+   "role": "warm",
+   "strokeWidth": 5,
+   "visible": "md>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t199",
+   "at": [
+    "6.5-3.2*cos(th)",
+    "10.2+3.2*sin(th)+0.6"
+   ],
+   "text": "probe 5.0 MHz",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "md>0.5"
+  },
+  {
+   "type": "arc",
+   "id": "a200",
+   "c": [
+    6.5,
+    10.2
+   ],
+   "r": 1.4,
+   "from": 100,
+   "to": 180,
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "visible": "md>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t201",
+   "at": [
+    6.5,
+    4.9
+   ],
+   "text": "speed u = {{u|1}} m/s = {{spd|0}} km/h",
+   "role": "w1",
+   "size": "m",
+   "bold": true,
+   "visible": "md<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t202",
+   "at": [
+    6.5,
+    3.95
+   ],
+   "text": "Δf = 2 u f / c = {{Dfk|3}} kHz",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "md<0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t203",
+   "at": [
+    6.5,
+    4.25
+   ],
+   "text": "✗ one shift only: Δf = {{Dfk|3}}",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "md<0.5 && wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t203b",
+   "at": [
+    6.5,
+    3.65
+   ],
+   "text": "kHz, would give {{uw|1}} m/s",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "md<0.5 && wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t204",
+   "at": [
+    6.5,
+    3.0
+   ],
+   "text": "OVER THE LIMIT (60 km/h = 16.7 m/s)",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "md<0.5 && over>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t205",
+   "at": [
+    6.5,
+    3.0
+   ],
+   "text": "under the limit",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "md<0.5 && over<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t206",
+   "at": [
+    6.5,
+    5.2
+   ],
+   "text": "blood speed {{vb|2}} m/s at θ = {{th|0}}°",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "md>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t207",
+   "at": [
+    6.5,
+    4.2
+   ],
+   "text": "Δf = 2 u f cos θ / v = {{Duk|3}} kHz",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "md>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t208",
+   "at": [
+    6.5,
+    2.0
+   ],
+   "text": "small-speed approximation · not to scale",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Car at 25 m/s",
+   "text": "A car at 25 m/s (90 km/h) and a 24.0 GHz radar. The mixer finds **Δf = 4.00 kHz**. That is **twice** the one-way shift.",
+   "actions": [
+    {
+     "set": {
+      "u": 25,
+      "fr": 24,
+      "md": 0,
+      "wr": 0,
+      "rec": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Double the speed",
+   "text": "Δf is proportional to u. At 50 m/s the beat is **8.00 kHz**, so doubling the speed **doubles** Δf.",
+   "actions": [
+    {
+     "set": {
+      "u": 50
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Other frequency",
+   "text": "A 10.5 GHz radar at 25 m/s gives **1.75 kHz**. A lower radar frequency gives a smaller shift.",
+   "actions": [
+    {
+     "set": {
+      "u": 25,
+      "fr": 10.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wrong idea",
+   "text": "Using only **one** shift, Δf = u f / c, gives **double** the true speed from a measured Δf. The reflection shifts the wave twice.",
+   "actions": [
+    {
+     "set": {
+      "fr": 24,
+      "u": 25,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Ultrasound",
+   "text": "Blood moving at 0.50 m/s past a 5.0 MHz probe aimed along the vessel gives **3.25 kHz**. At θ = 60° the shift is only **1.62 kHz** because of cos θ.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "md": 1,
+      "vb": 0.5,
+      "th": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Δf (kHz)",
+   "value": "Dfk",
+   "role": "ans",
+   "when": "md<0.5"
+  },
+  {
+   "label": "Speed (km/h)",
+   "value": "spd",
+   "role": "w1",
+   "when": "md<0.5"
+  },
+  {
+   "label": "Ultrasound Δf (kHz)",
+   "value": "Duk",
+   "role": "no",
+   "when": "md>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Radar",
+   "tex": "\\\\Delta f = \\\\dfrac{2 u f}{c}",
+   "text": "Reflection from a moving target: two Doppler shifts."
+  },
+  {
+   "title": "Ultrasound",
+   "tex": "\\\\Delta f = \\\\dfrac{2 u f \\\\cos\\\\theta}{v}",
+   "text": "v ≈ 1540 m/s in soft tissue."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The car speed is doubled. The beat frequency Δf:",
+   "options": [
+    {
+     "id": "a",
+     "label": "doubles"
+    },
+    {
+     "id": "b",
+     "label": "quadruples"
+    },
+    {
+     "id": "c",
+     "label": "stays the same"
+    }
+   ],
+   "answer": "a",
+   "hint": "Δf = 2 u f / c.",
+   "explain": "Δf is proportional to u, so doubling u doubles Δf."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A 24.0 GHz radar shows Δf = 3.20 kHz. What is the car speed (m/s)?",
+   "answer": 20.0,
+   "hint": "u = Δf c / (2 f).",
+   "explain": "u = 3200 × 3.00×10⁸ / (2 × 24.0×10⁹) = 20.0 m/s = 72 km/h.",
+   "tolerance": 0.3,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "A reflection from a moving target is shifted twice: Δf = 2 u f / c.",
+  "Measure the beat Δf to find the speed.",
+  "Ultrasound adds a cos θ for the angle of the probe."
+ ],
+ "notes": [
+  "Small-speed approximation. Real instruments process many reflections."
+ ]
+}

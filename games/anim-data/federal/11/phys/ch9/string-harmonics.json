@@ -1,0 +1,550 @@
+{
+ "id": "g11-phys-c9-string-harmonics",
+ "title": "String harmonics lab",
+ "summary": "A string fixed at both ends only keeps a steady pattern at certain frequencies. Change length, tension and mass per length and watch the harmonics move.",
+ "alt": "A vibrating string between a vibrator and a pulley with hanging masses, with node dots when the string is at resonance.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "wave": {
+   "label": "Wave",
+   "color": "#0e7c86",
+   "text": "The wave, its crests and its motion.",
+   "legend": true
+  },
+  "med": {
+   "label": "Medium",
+   "color": "#94a3b8",
+   "text": "The string, air or water the wave travels in.",
+   "legend": false
+  },
+  "node": {
+   "label": "Node",
+   "color": "#475569",
+   "text": "A point that never moves.",
+   "legend": true
+  },
+  "anti": {
+   "label": "Antinode",
+   "color": "#d97706",
+   "text": "A point of maximum motion.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "f",
+   "label": "Driver frequency (Hz)",
+   "type": "number",
+   "min": 1,
+   "max": 800,
+   "step": 0.5,
+   "default": 50,
+   "role": "anti"
+  },
+  {
+   "id": "T",
+   "label": "Tension (N)",
+   "type": "number",
+   "min": 10,
+   "max": 900,
+   "step": 1,
+   "default": 80,
+   "role": "warm"
+  },
+  {
+   "id": "L",
+   "label": "Length (m)",
+   "type": "number",
+   "min": 0.4,
+   "max": 1.2,
+   "step": 0.05,
+   "default": 0.8,
+   "role": "wave"
+  },
+  {
+   "id": "mu",
+   "label": "Mass per unit length (g/m)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 0.5,
+   "default": 5,
+   "role": "wall"
+  },
+  {
+   "id": "rope",
+   "label": "Rope preset (6 m, v = 18 m/s)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "ck",
+   "label": "oscillation",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "speed": 2,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "Le": "if(rope>0.5,6,L)",
+  "ve": "if(rope>0.5,18,sqrt(T/(mu/1000)))",
+  "f1": "ve/(2*Le)",
+  "nn": "clamp(round(f/f1),1,12)",
+  "fn": "nn*f1",
+  "res": "1/(1+sq((f-fn)/(0.02*f1)))",
+  "n": "nn",
+  "lam": "ve/f",
+  "osc": "res*cos(360*ck)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r44",
+   "x": 0.9999999999999999,
+   "y": 10.2,
+   "w": 0.9,
+   "h": 0.8,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t45",
+   "at": [
+    1.45,
+    9.65
+   ],
+   "text": "vibrator",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s46",
+   "from": [
+    1.9,
+    10.6
+   ],
+   "to": [
+    11.0,
+    10.6
+   ],
+   "role": "med",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "g47",
+   "role": "anti",
+   "strokeWidth": 1.5,
+   "domain": [
+    1.9,
+    11.0
+   ],
+   "fn": "10.6+2.2*res*sin(nn*180*(x-1.9)/9.1)*0.5",
+   "dash": [
+    5,
+    5
+   ],
+   "opacity": 0.5
+  },
+  {
+   "type": "plot",
+   "id": "g48",
+   "role": "anti",
+   "strokeWidth": 1.5,
+   "domain": [
+    1.9,
+    11.0
+   ],
+   "fn": "10.6-2.2*res*sin(nn*180*(x-1.9)/9.1)*0.5",
+   "dash": [
+    5,
+    5
+   ],
+   "opacity": 0.5
+  },
+  {
+   "type": "plot",
+   "id": "g49",
+   "role": "wave",
+   "strokeWidth": 4.5,
+   "domain": [
+    1.9,
+    11.0
+   ],
+   "fn": "10.6+2.2*osc*sin(nn*180*(x-1.9)/9.1)*0.5+0.12*(1-res)*sin(nn*180*(x-1.9)/9.1+360*ck)",
+   "samples": 240
+  },
+  {
+   "type": "repeat",
+   "id": "rp51",
+   "count": 13,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c50",
+    "c": [
+     "1.9+9.1*i/nn",
+     10.6
+    ],
+    "r": 0.16,
+    "role": "node",
+    "fill": "node",
+    "fillOpacity": 0.9,
+    "strokeWidth": 2,
+    "visible": "i<=nn && res>0.5"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c52",
+   "c": [
+    11.35,
+    10.25
+   ],
+   "r": 0.35,
+   "role": "med",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s53",
+   "from": [
+    11.7,
+    10.25
+   ],
+   "to": [
+    11.7,
+    8.399999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "rect",
+   "id": "r54",
+   "x": 11.35,
+   "y": 7.3999999999999995,
+   "w": 0.7,
+   "h": 1.0,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t55",
+   "at": [
+    10.178,
+    7.05
+   ],
+   "text": "{{T|0}} N",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t56",
+   "at": [
+    6.45,
+    6.4
+   ],
+   "text": "harmonic number n = {{n|0}}  (nearest to the driver)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "res>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t57",
+   "at": [
+    6.45,
+    6.4
+   ],
+   "text": "between harmonics: no steady loops",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "res<=0.5"
+  },
+  {
+   "type": "text",
+   "id": "t58",
+   "at": [
+    6.45,
+    5.3
+   ],
+   "text": "v = {{ve|1}} m/s      f₁ = v / 2L = {{f1|1}} Hz",
+   "role": "wave",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t59",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "f = {{f|1}} Hz      λ = v / f = {{lam|3}} m",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t60",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "resonance when f = n f₁ = {{fn|1}} Hz",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t61",
+   "at": [
+    6.45,
+    2.3
+   ],
+   "text": "ILLUSTRATIVE: the width of each resonance",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Sweep to the first resonance",
+   "text": "Slowly raise the driver frequency. At **79 Hz** the string suddenly forms **one big loop**. This is the first harmonic, f₁ = v / 2L.",
+   "actions": [
+    {
+     "set": {
+      "rope": 0,
+      "T": 80,
+      "L": 0.8,
+      "mu": 5,
+      "f": 50
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "f": 79
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Higher harmonics",
+   "text": "At 3 × 79.1 = **237 Hz** the string shows **three loops** with four nodes. The frequencies are quantized: f = n f₁.",
+   "actions": [
+    {
+     "set": {
+      "f": 237
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Quadruple the tension",
+   "text": "T four times bigger gives v **twice** as big, so every harmonic is **twice** as high. Try T = 320 N.",
+   "actions": [
+    {
+     "set": {
+      "f": 50,
+      "T": 320
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Between harmonics",
+   "text": "Any other frequency gives only a small irregular tremble. There is **no steady standing wave** between the harmonics.",
+   "actions": [
+    {
+     "set": {
+      "T": 80,
+      "f": 100
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Rope preset",
+   "text": "A 6 m rope with v = 18 m/s: at **4.5 Hz** it shows 3 loops with λ = 4.0 m. Check v = fλ = 4.5 × 4.0 = 18 m/s.",
+   "actions": [
+    {
+     "set": {
+      "rope": 1,
+      "f": 4.5
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Wave speed v (m/s)",
+   "value": "ve",
+   "role": "wave"
+  },
+  {
+   "label": "Fundamental f₁ (Hz)",
+   "value": "f1",
+   "role": "warm"
+  },
+  {
+   "label": "Nearest harmonic n",
+   "value": "n",
+   "role": "node"
+  },
+  {
+   "label": "Wavelength λ (m)",
+   "value": "lam",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Wave speed on a string",
+   "tex": "v = \\\\sqrt{\\\\dfrac{T}{\\\\mu}}",
+   "text": "T in N, mass per unit length μ in kg/m."
+  },
+  {
+   "title": "Harmonics",
+   "tex": "f_n = \\\\dfrac{n v}{2L} = n f_1",
+   "text": "n = 1, 2, 3 …  Wavelength λ_n = 2L/n."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Make the tension four times bigger. The fundamental frequency becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "2 times"
+    },
+    {
+     "id": "b",
+     "label": "4 times"
+    },
+    {
+     "id": "c",
+     "label": "half"
+    }
+   ],
+   "answer": "a",
+   "hint": "v depends on √T.",
+   "explain": "v ∝ √T, so f₁ ∝ √T. Four times T gives two times f₁."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "L = 0.80 m and μ = 5.0 g/m. What tension T (in N) gives f₁ = 100 Hz?",
+   "answer": 128,
+   "hint": "v = 2 L f₁, then T = μ v².",
+   "explain": "v = 2 × 0.80 × 100 = 160 m/s. T = 0.005 × 160² = 128 N.",
+   "tolerance": 1.0,
+   "unit": "N"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Book Example 9.4: T = 800 N, L = 0.80 m, μ = 5.0 g/m. What is the fundamental frequency f₁ (Hz)?",
+   "answer": 250,
+   "hint": "v = √(T/μ), f₁ = v / 2L.",
+   "explain": "v = √(800/0.005) = 400 m/s. f₁ = 400 / 1.6 = 250 Hz.",
+   "tolerance": 2.5,
+   "unit": "Hz"
+  }
+ ],
+ "takeaways": [
+  "Only certain frequencies make a steady standing wave on a string: f = n v / 2L.",
+  "v = √(T/μ): more tension, faster wave, higher harmonics.",
+  "Between the harmonics there is no steady loop pattern."
+ ],
+ "notes": [
+  "The width of each resonance is illustrative."
+ ],
+ "scene3d": {
+  "type": "wv-string",
+  "label": "3-D string bench"
+ }
+}

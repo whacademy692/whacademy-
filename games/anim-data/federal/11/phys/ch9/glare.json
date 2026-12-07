@@ -1,0 +1,829 @@
+{
+ "id": "g11-phys-c9-glare",
+ "title": "Glare and sunglasses",
+ "summary": "Light reflected from water is partly polarised, mostly in the horizontal direction. A vertical lens removes it, best at the polarising angle.",
+ "alt": "A lake side view with a sun, an observer and a fish, plus two small views: the eye without and with the lens.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "ray": {
+   "label": "Ray / direction",
+   "color": "#0891b2",
+   "text": "Direction of travel.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, observer or source.",
+   "legend": false
+  },
+  "sea": {
+   "label": "Water",
+   "color": "#1f3a5f",
+   "text": "Water or a dark background.",
+   "legend": false
+  },
+  "wh": {
+   "label": "Glare",
+   "color": "#ffffff",
+   "text": "Glare or a white veil.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "i",
+   "label": "Angle of incidence i (°)",
+   "type": "number",
+   "min": 5,
+   "max": 85,
+   "step": 1,
+   "default": 53,
+   "role": "warm"
+  },
+  {
+   "id": "al",
+   "label": "Lens axis from vertical α (°)",
+   "type": "number",
+   "min": 0,
+   "max": 90,
+   "step": 5,
+   "default": 0,
+   "role": "w1"
+  },
+  {
+   "id": "sf",
+   "label": "Surface",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Water n = 1.33"
+    },
+    {
+     "value": 1,
+     "label": "Glass n = 1.50"
+    },
+    {
+     "value": 2,
+     "label": "Metal"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: metal glare disappears too",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "n": "if(sf<1.5,if(sf<0.5,1.33,1.5),1)",
+  "r": "asin(min(0.999,sin(i)/n))",
+  "Rs": "if(sf>1.5,0.6,sq(sin(i-r))/sq(sin(i+r)))",
+  "Rp": "if(sf>1.5,0.6,sq(tan(i-r))/sq(tan(i+r)))",
+  "refl": "50*(Rs+Rp)",
+  "thr": "50*(Rp*sq(cos(al))+Rs*sq(sin(al)))",
+  "dop": "100*(Rs-Rp)/(Rs+Rp)",
+  "tp": "atan(n)",
+  "gN": "min(1,8*refl/100)",
+  "gL": "min(1,8*thr/100)",
+  "sx": "6.4-3.6*sin(i)",
+  "sy": "10.6+3.6*cos(i)",
+  "ex": "6.4+3.6*sin(i)",
+  "ey": "10.6+3.6*cos(i)",
+  "fx": "6.4+2.2*sin(r)",
+  "fy": "10.6-2.2*cos(r)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r429",
+   "x": 0.8,
+   "y": 7.9,
+   "w": 11.6,
+   "h": 2.7,
+   "role": "sea",
+   "fill": "sea",
+   "fillOpacity": 0.55,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s430",
+   "from": [
+    0.8,
+    10.6
+   ],
+   "to": [
+    12.4,
+    10.6
+   ],
+   "role": "w1",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s431",
+   "from": [
+    6.4,
+    10.6
+   ],
+   "to": [
+    6.4,
+    13.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t432",
+   "at": [
+    6.4,
+    14.0
+   ],
+   "text": "normal",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v433",
+   "from": [
+    "sx",
+    "sy"
+   ],
+   "to": [
+    6.4,
+    10.6
+   ],
+   "role": "warm",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c434",
+   "c": [
+    "sx-0.2",
+    "sy+0.1"
+   ],
+   "r": 0.3,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t435",
+   "at": [
+    "sx-0.2",
+    "sy+0.7"
+   ],
+   "text": "sun",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v436",
+   "from": [
+    6.4,
+    10.6
+   ],
+   "to": [
+    "ex",
+    "ey"
+   ],
+   "role": "sum",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c437",
+   "c": [
+    "ex+0.1",
+    "ey+0.1"
+   ],
+   "r": 0.3,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t438",
+   "at": [
+    "ex+0.1",
+    "ey+0.7"
+   ],
+   "text": "eye",
+   "role": "body",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s439",
+   "from": [
+    "ex-0.9*sin(al)+0.1",
+    "ey+0.1+0.9*cos(al)"
+   ],
+   "to": [
+    "ex+0.9*sin(al)+0.1",
+    "ey+0.1-0.9*cos(al)"
+   ],
+   "role": "w2",
+   "strokeWidth": 5
+  },
+  {
+   "type": "text",
+   "id": "t440",
+   "at": [
+    "ex+1.1",
+    "ey-0.8"
+   ],
+   "text": "lens axis",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v441",
+   "from": [
+    6.4,
+    10.6
+   ],
+   "to": [
+    "fx",
+    "fy"
+   ],
+   "role": "ray",
+   "strokeWidth": 2.5,
+   "visible": "sf<1.5"
+  },
+  {
+   "type": "polygon",
+   "id": "pg442",
+   "pts": [
+    [
+     9.2,
+     8.7
+    ],
+    [
+     9.9,
+     9.1
+    ],
+    [
+     10.6,
+     8.7
+    ],
+    [
+     9.9,
+     8.3
+    ]
+   ],
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2
+  },
+  {
+   "type": "polygon",
+   "id": "pg443",
+   "pts": [
+    [
+     10.6,
+     8.7
+    ],
+    [
+     11.0,
+     9.0
+    ],
+    [
+     11.0,
+     8.4
+    ]
+   ],
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t444",
+   "at": [
+    9.9,
+    9.6
+   ],
+   "text": "fish",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r445",
+   "x": 1.2,
+   "y": 2.9,
+   "w": 4.2,
+   "h": 3.5,
+   "role": "sea",
+   "fill": "sea",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r446",
+   "x": 7.5,
+   "y": 2.9,
+   "w": 4.2,
+   "h": 3.5,
+   "role": "sea",
+   "fill": "sea",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "polygon",
+   "id": "pg447",
+   "pts": [
+    [
+     2.4,
+     4.3
+    ],
+    [
+     3.3,
+     4.8
+    ],
+    [
+     4.2,
+     4.3
+    ],
+    [
+     3.3,
+     3.8
+    ]
+   ],
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "polygon",
+   "id": "pg448",
+   "pts": [
+    [
+     8.7,
+     4.3
+    ],
+    [
+     9.6,
+     4.8
+    ],
+    [
+     10.5,
+     4.3
+    ],
+    [
+     9.6,
+     3.8
+    ]
+   ],
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "repeat",
+   "id": "rp450",
+   "count": 10,
+   "as": "i",
+   "template": {
+    "type": "rect",
+    "id": "r449",
+    "x": 1.2,
+    "y": 2.9,
+    "w": 4.2,
+    "h": 3.5,
+    "role": "wh",
+    "fill": "wh",
+    "fillOpacity": 0.1,
+    "strokeWidth": 0,
+    "visible": "i<gN*10"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp452",
+   "count": 10,
+   "as": "i",
+   "template": {
+    "type": "rect",
+    "id": "r451",
+    "x": 7.5,
+    "y": 2.9,
+    "w": 4.2,
+    "h": 3.5,
+    "role": "wh",
+    "fill": "wh",
+    "fillOpacity": 0.1,
+    "strokeWidth": 0,
+    "visible": "i<gL*10"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t453",
+   "at": [
+    3.3,
+    6.7
+   ],
+   "text": "eye, no lens",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t454",
+   "at": [
+    9.6,
+    6.7
+   ],
+   "text": "eye, with lens",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t455",
+   "at": [
+    6.5,
+    7.95
+   ],
+   "text": "reflected {{refl|1}} %   polarised {{dop|0}} %",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t456",
+   "at": [
+    6.5,
+    7.35
+   ],
+   "text": "through the lens {{thr|2}} %",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t457",
+   "at": [
+    6.5,
+    2.3
+   ],
+   "text": "Rs = {{Rs|3}} (horizontal part)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t457b",
+   "at": [
+    6.5,
+    1.7
+   ],
+   "text": "Rp = {{Rp|3}} (vertical part)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t458",
+   "at": [
+    6.5,
+    2.3
+   ],
+   "text": "✗ metal glare is NOT removed:",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t458b",
+   "at": [
+    6.5,
+    1.7
+   ],
+   "text": "same 60 % at every lens angle",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t459",
+   "at": [
+    6.5,
+    1.1
+   ],
+   "text": "polarising angle for this surface: tan θ = n → {{tp|1}}°",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sf<1.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Partly polarised",
+   "text": "At i = 30° on water the horizontal part is **Rs = 3.05 %** and the vertical part **Rp = 1.17 %**. The reflected light is **44 %** polarised.",
+   "actions": [
+    {
+     "set": {
+      "i": 30,
+      "al": 0,
+      "sf": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Polarising angle",
+   "text": "At **i = 53°** (the polarising angle for water) the vertical part falls to **0**. The reflected light is almost fully horizontal.",
+   "actions": [
+    {
+     "set": {
+      "i": 53
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Rotate the lens",
+   "text": "A **vertical** lens (α = 0) lets through **0.00 %**. Rotate it to **horizontal** (α = 90°) and **3.84 %** gets through.",
+   "actions": [
+    {
+     "tween": {
+      "al": 90
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Find the angle",
+   "text": "Set the lens vertical and move the sun until the glare through the lens is zero.",
+   "actions": [
+    {
+     "set": {
+      "al": 0,
+      "i": 40
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Glass",
+   "text": "For glass (n = 1.50) the polarising angle is **56.3°**, because tan θ = n.",
+   "actions": [
+    {
+     "set": {
+      "sf": 1,
+      "i": 56,
+      "al": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Metal",
+   "text": "Metal reflects **60 %** of both parts. No lens angle removes it.",
+   "actions": [
+    {
+     "set": {
+      "sf": 2,
+      "wr": 1,
+      "al": 0,
+      "i": 53
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Sunglasses",
+   "text": "In the book question, pair **A** (vertical axes in both lenses) removes lake glare.",
+   "actions": [
+    {
+     "set": {
+      "sf": 0,
+      "wr": 0,
+      "i": 53,
+      "al": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Reflected (%)",
+   "value": "refl",
+   "role": "sum"
+  },
+  {
+   "label": "Through lens (%)",
+   "value": "thr",
+   "role": "w1"
+  },
+  {
+   "label": "Polarised (%)",
+   "value": "dop",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Reflected parts",
+   "tex": "R_s = \\dfrac{\\sin^2(i-r)}{\\sin^2(i+r)},\\quad R_p = \\dfrac{\\tan^2(i-r)}{\\tan^2(i+r)}",
+   "text": "sin r = sin i / n"
+  },
+  {
+   "title": "Through the lens",
+   "tex": "I = \\tfrac12\\left(R_p\\cos^2\\alpha + R_s\\sin^2\\alpha\\right)",
+   "text": "α from vertical."
+  },
+  {
+   "title": "Polarising angle",
+   "tex": "\\tan\\theta_p = n",
+   "text": "Rp = 0 there."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which lens axis removes lake glare best?",
+   "options": [
+    {
+     "id": "a",
+     "label": "vertical"
+    },
+    {
+     "id": "b",
+     "label": "horizontal"
+    }
+   ],
+   "answer": "a",
+   "hint": "Reflected light is mostly horizontal.",
+   "explain": "The glare is horizontal, so a vertical lens blocks it."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Water, vertical lens: at what angle of incidence (°) does the glare vanish?",
+   "answer": 53,
+   "hint": "Use tan θ = n with n = 1.33.",
+   "explain": "tan θ = 1.33 gives 53.1°. The slider angle 53° is accepted.",
+   "tolerance": 1,
+   "unit": "°"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Short question 9.10",
+   "prompt": "Pair A has vertical axes, pair B horizontal axes, pair C vertical left and horizontal right. Which removes lake glare?",
+   "options": [
+    {
+     "id": "a",
+     "label": "A"
+    },
+    {
+     "id": "b",
+     "label": "B"
+    },
+    {
+     "id": "c",
+     "label": "C"
+    }
+   ],
+   "answer": "a",
+   "hint": "Choose the vertical axes.",
+   "explain": "Only pair A has vertical axes in both lenses."
+  }
+ ],
+ "takeaways": [
+  "Reflected glare is mostly horizontally polarised.",
+  "A vertical lens blocks it, best at tan θ = n.",
+  "Metal does not polarise the reflected light."
+ ],
+ "notes": [
+  "ILLUSTRATIVE: smooth flat surface; refracted light and the sky are ignored."
+ ]
+}

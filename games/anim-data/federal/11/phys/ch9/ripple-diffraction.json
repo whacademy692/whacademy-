@@ -1,0 +1,587 @@
+{
+ "id": "g11-phys-c9-ripple-diffraction",
+ "title": "Ripple tank gap",
+ "summary": "Waves spread out strongly when the gap is about as wide as the wavelength. A wide gap lets them pass almost straight.",
+ "alt": "A top view of a ripple tank with a barrier and an adjustable gap, with a graph of the intensity around an arc.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "sea": {
+   "label": "Water",
+   "color": "#1f3a5f",
+   "text": "Water or a dark background.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "lam",
+   "label": "Wavelength λ (cm)",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 0.5,
+   "default": 2,
+   "role": "w1"
+  },
+  {
+   "id": "a",
+   "label": "Gap a (cm)",
+   "type": "number",
+   "min": 1,
+   "max": 16,
+   "step": 0.5,
+   "default": 2,
+   "role": "w2"
+  },
+  {
+   "id": "view",
+   "label": "View",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Snapshot crests"
+    },
+    {
+     "value": 1,
+     "label": "Time average"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: the gap changes λ",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "ar": "a/lam",
+  "th1": "if(a>=lam,asin(lam/a),0)",
+  "sp": "if(ar<=1.5,2,if(ar<=4,1,0))",
+  "lw": "6.5-0.47500000000000003*a/2",
+  "rw": "6.5+0.47500000000000003*a/2",
+  "cs": "0.47500000000000003*lam",
+  "tx": "6.5+5.5*sin(th1)",
+  "ty": "5.5+5.5*cos(th1)"
+ },
+ "shapes": [
+  {
+   "type": "wfield",
+   "id": "wf2",
+   "kind": "gap",
+   "box": [
+    0.8,
+    5.5,
+    11.4,
+    6.84
+   ],
+   "lam": "lam",
+   "gap": "a",
+   "t": "t",
+   "mode": "view",
+   "span": [
+    -12,
+    12,
+    0,
+    14.4
+   ],
+   "arc": true,
+   "arcRole": "warm",
+   "nx": 60,
+   "ny": 36
+  },
+  {
+   "type": "rect",
+   "id": "r482",
+   "x": 0.8,
+   "y": 5.2,
+   "w": "lw-0.8",
+   "h": 0.3,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "rect",
+   "id": "r483",
+   "x": "rw",
+   "y": 5.2,
+   "w": "12.2-rw",
+   "h": 0.3,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1
+  },
+  {
+   "type": "repeat",
+   "id": "rp485",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s484",
+    "from": [
+     0.9,
+     "5.2-cs*(i+1-t)"
+    ],
+    "to": [
+     12.1,
+     "5.2-cs*(i+1-t)"
+    ],
+    "role": "w1",
+    "strokeWidth": 2.5,
+    "visible": "5.2-cs*(i+1-t)>2.2"
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s486",
+   "from": [
+    0.9,
+    1.9
+   ],
+   "to": [
+    12.1,
+    1.9
+   ],
+   "role": "wall",
+   "strokeWidth": 5
+  },
+  {
+   "type": "text",
+   "id": "t487",
+   "at": [
+    6.5,
+    1.3
+   ],
+   "text": "wave maker",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s488",
+   "from": [
+    6.5,
+    5.5
+   ],
+   "to": [
+    "tx",
+    "ty"
+   ],
+   "role": "ans",
+   "strokeWidth": 1.8,
+   "dash": [
+    5,
+    5
+   ],
+   "visible": "a>=lam && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t489",
+   "at": [
+    6.5,
+    14.7
+   ],
+   "text": "a = {{a|1}} cm   λ = {{lam|1}} cm",
+   "role": "wall",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t490",
+   "at": [
+    6.5,
+    13.7
+   ],
+   "text": "a / λ = {{ar|2}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s491",
+   "from": [
+    1.4,
+    3.0
+   ],
+   "to": [
+    1.4,
+    "3.0+cs"
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s492",
+   "from": [
+    1.4,
+    6.3
+   ],
+   "to": [
+    1.4,
+    "6.3+cs"
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t493",
+   "at": [
+    2.9,
+    3.2
+   ],
+   "text": "λ before",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t494",
+   "at": [
+    2.9,
+    6.5
+   ],
+   "text": "λ after: the same",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t495",
+   "at": [
+    6.5,
+    12.8
+   ],
+   "text": "spreading: STRONG",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "sp>1.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t496",
+   "at": [
+    6.5,
+    12.8
+   ],
+   "text": "spreading: MEDIUM",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "visible": "sp>0.5 && sp<1.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t497",
+   "at": [
+    6.5,
+    12.8
+   ],
+   "text": "spreading: WEAK",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "sp<0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t498",
+   "at": [
+    6.5,
+    12.0
+   ],
+   "text": "first minimum at {{th1|1}}°",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "a>=lam && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t499",
+   "at": [
+    6.5,
+    12.0
+   ],
+   "text": "first minimum: none (a < λ)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "a<lam && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t500",
+   "at": [
+    6.5,
+    13.6
+   ],
+   "text": "✗ the crests are equally spaced",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t501",
+   "at": [
+    6.5,
+    13.0
+   ],
+   "text": "before and after the gap",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Plane waves and a gap",
+   "text": "Plane waves hit a barrier with a gap. With **a = 2 cm and λ = 2 cm** the gap is as wide as the wavelength and the waves spread out in **semicircles**.",
+   "actions": [
+    {
+     "set": {
+      "lam": 2,
+      "a": 2,
+      "view": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "A wide gap",
+   "text": "With **a = 8 cm** the gap is four wavelengths. Most of the wave goes straight on, with only a little spreading.",
+   "actions": [
+    {
+     "set": {
+      "a": 8
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Narrow it",
+   "text": "Halve the gap to **4 cm**: the spreading is **more**. Narrow it to 2 cm: more still.",
+   "actions": [
+    {
+     "tween": {
+      "a": 4
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "First minimum",
+   "text": "For a > λ the first minimum is at sin θ = λ/a. With **λ = 2 and a = 4**: θ = **30.0°**. With a = 10: 11.5°.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "lam": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Time average",
+   "text": "Switch to the **time average**. Bright and dark regions beyond the gap show the diffraction pattern.",
+   "actions": [
+    {
+     "set": {
+      "view": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "The gap does **not** change the wavelength: the crest spacing is the same before and after the gap.",
+   "actions": [
+    {
+     "set": {
+      "view": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "a / λ",
+   "value": "ar",
+   "role": "ans"
+  },
+  {
+   "label": "First minimum (°)",
+   "value": "th1",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Spreading",
+   "tex": "\\text{strong if } a \\lesssim \\lambda",
+   "text": "Weak when a is much bigger than λ."
+  },
+  {
+   "title": "First minimum",
+   "tex": "\\sin\\theta = \\dfrac{\\lambda}{a}",
+   "text": "Valid for a ≥ λ."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Halving the gap makes the spreading:",
+   "options": [
+    {
+     "id": "a",
+     "label": "more"
+    },
+    {
+     "id": "b",
+     "label": "less"
+    },
+    {
+     "id": "c",
+     "label": "the same"
+    }
+   ],
+   "answer": "a",
+   "hint": "Think of a/λ getting smaller.",
+   "explain": "A smaller a/λ means stronger diffraction."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "λ = 2 cm. What gap a (cm) puts the first minimum at 30°?",
+   "answer": 4,
+   "hint": "sin 30° = λ/a.",
+   "explain": "a = λ / sin 30° = 2 / 0.5 = 4.0 cm.",
+   "tolerance": 0.1,
+   "unit": "cm"
+  }
+ ],
+ "takeaways": [
+  "Diffraction is strong when the gap is about λ.",
+  "A narrower gap spreads the waves more.",
+  "First minimum: sin θ = λ / a."
+ ],
+ "notes": [
+  "ILLUSTRATIVE two-dimensional wave model (Huygens sum of point sources)."
+ ]
+}

@@ -1,0 +1,630 @@
+{
+ "id": "g11-phys-c9-d-intensity",
+ "title": "Why I ∝ y₀² and the inverse square law",
+ "summary": "Step by step: the energy of the vibrating particles gives I proportional to the amplitude squared; spreading power over a sphere gives I proportional to 1 over r squared.",
+ "alt": "A parabola of intensity against amplitude, a column of medium of length v t, and two squares at distance r and 2r from a source.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "ray": {
+   "label": "Ray / direction",
+   "color": "#0891b2",
+   "text": "Direction of travel.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "y0",
+   "label": "Amplitude y₀ / y₁",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "role": "w1"
+  },
+  {
+   "id": "r",
+   "label": "Distance r / r₁",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "role": "w2"
+  }
+ ],
+ "derived": {
+  "Ir": "sq(y0)",
+  "Ar": "sq(r)",
+  "Ia": "1/sq(r)",
+  "am": "1/r",
+  "gx": "1.4+1.6*y0",
+  "gy": "8.4+0.6222*sq(y0)",
+  "x2": "1.2+2.0*r",
+  "s2": "0.9*r"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s538",
+   "from": [
+    1.4,
+    8.4
+   ],
+   "to": [
+    6.4,
+    8.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s539",
+   "from": [
+    1.4,
+    8.4
+   ],
+   "to": [
+    1.4,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t540",
+   "at": [
+    3.9,
+    7.800000000000001
+   ],
+   "text": "amplitude y₀ / y₁",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t541",
+   "at": [
+    1.7999999999999998,
+    14.5
+   ],
+   "text": "I / I₁",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "plot",
+   "id": "g542",
+   "role": "w1",
+   "strokeWidth": 3.5,
+   "domain": [
+    1.4,
+    6.199999999999999
+   ],
+   "fn": "8.4+0.6222*sq((x-1.4)/1.6)",
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s543",
+   "from": [
+    "gx",
+    8.4
+   ],
+   "to": [
+    "gx",
+    "gy"
+   ],
+   "role": "warm",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ],
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s544",
+   "from": [
+    1.4,
+    "gy"
+   ],
+   "to": [
+    "gx",
+    "gy"
+   ],
+   "role": "warm",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ],
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "circle",
+   "id": "c545",
+   "c": [
+    "gx",
+    "gy"
+   ],
+   "r": 0.18,
+   "role": "sum",
+   "fill": "sum",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t546",
+   "at": [
+    4.9,
+    13.9
+   ],
+   "text": "I / I₁ = {{Ir|2}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r547",
+   "x": 7.2,
+   "y": 11.4,
+   "w": 4.6,
+   "h": 1.8,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 0.2,
+   "strokeWidth": 2,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t548",
+   "at": [
+    9.5,
+    13.55
+   ],
+   "text": "area A",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t549",
+   "at": [
+    9.5,
+    11.0
+   ],
+   "text": "length v t",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v550",
+   "from": [
+    7.2,
+    12.3
+   ],
+   "to": [
+    8.2,
+    12.3
+   ],
+   "role": "ray",
+   "strokeWidth": 4,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t551",
+   "at": [
+    9.355,
+    12.3
+   ],
+   "text": "energy flows →",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t552",
+   "at": [
+    8.72,
+    10.2
+   ],
+   "text": "I = ½ ρ v ω² y₀²",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t553",
+   "at": [
+    8.578,
+    9.4
+   ],
+   "text": "= 2 π² ρ v f² y₀²",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c554",
+   "c": [
+    1.2,
+    3.8
+   ],
+   "r": 0.3,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t555",
+   "at": [
+    1.2,
+    2.7
+   ],
+   "text": "source P",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r556",
+   "x": 2.75,
+   "y": 3.3499999999999996,
+   "w": 0.9,
+   "h": 0.9,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t557",
+   "at": [
+    3.2,
+    2.4
+   ],
+   "text": "A",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r558",
+   "x": "x2-s2/2",
+   "y": "3.8-s2/2",
+   "w": "s2",
+   "h": "s2",
+   "role": "w2",
+   "fill": "w2",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t559",
+   "at": [
+    "x2",
+    1.6
+   ],
+   "text": "area = {{Ar|2}} A",
+   "role": "w2",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s560",
+   "from": [
+    1.2,
+    3.8
+   ],
+   "to": [
+    "x2-s2/2",
+    "3.8+s2/2"
+   ],
+   "role": "warm",
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    3
+   ],
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s561",
+   "from": [
+    1.2,
+    3.8
+   ],
+   "to": [
+    "x2-s2/2",
+    "3.8-s2/2"
+   ],
+   "role": "warm",
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    3
+   ],
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t562",
+   "at": [
+    8.953,
+    6.0
+   ],
+   "text": "I = P / (4 π r²) = {{Ia|3}} I₁",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t563",
+   "at": [
+    9.7,
+    5.1
+   ],
+   "text": "amplitude = {{am|2}} y₁",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Energy of one particle",
+   "text": "Each particle of the medium moves in SHM. Its energy is ΔE = ½ Δm ω² y₀². Drag y₀: the marker shows I / I₁ = (y₀/y₁)².",
+   "actions": [
+    {
+     "set": {
+      "y0": 1,
+      "r": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "A column of medium",
+   "text": "In a time t the wave fills a column of length v t and area A. Its mass is Δm = ρ A v t.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Draw the curve",
+   "text": "Energy per second per unit area is the **intensity**. Doubling y₀ gives four times the intensity.",
+   "actions": [
+    {
+     "tween": {
+      "y0": 2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Result",
+   "text": "I = E / (A t) = ½ ρ v ω² y₀² = **2 π² ρ v f² y₀²**. So for the same medium and frequency, **I ∝ y₀²**.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Spreading power",
+   "text": "A small source sends the same power P through a sphere. At r the area is 4πr². At 2r the area is **4 times bigger**.",
+   "actions": [
+    {
+     "set": {
+      "r": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "r": 2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Inverse square law",
+   "text": "I = P / 4πr², so I₂/I₁ = r₁²/r₂². And since I ∝ y₀², the amplitude falls as **1/r**: at 2r it is half.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "I / I₁ (amplitude)",
+   "value": "Ir",
+   "role": "sum"
+  },
+  {
+   "label": "I / I₁ (distance)",
+   "value": "Ia",
+   "role": "w2"
+  },
+  {
+   "label": "Amplitude / y₁",
+   "value": "am",
+   "role": "ok"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Intensity",
+   "tex": "I = \\tfrac12\\rho v\\omega^2 y_0^2 = 2\\pi^2\\rho v f^2 y_0^2",
+   "text": "ρ is the density of the medium."
+  },
+  {
+   "title": "Inverse square law",
+   "tex": "I = \\dfrac{P}{4\\pi r^2},\\quad \\dfrac{I_2}{I_1} = \\dfrac{r_1^2}{r_2^2}",
+   "text": "Neglect absorption."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The amplitude becomes 3 times larger. By what factor does the intensity increase?",
+   "answer": 9,
+   "hint": "I is proportional to y₀².",
+   "explain": "3² = 9.",
+   "tolerance": 0.1
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The distance becomes 3 times larger. The intensity becomes what fraction of before? (give a decimal)",
+   "answer": 0.111,
+   "hint": "I is proportional to 1/r².",
+   "explain": "1/3² = 1/9 = 0.111.",
+   "tolerance": 0.005
+  }
+ ],
+ "takeaways": [
+  "I ∝ y₀² for a given medium and frequency.",
+  "I = P / 4πr² for a small source.",
+  "Amplitude falls as 1/r."
+ ]
+}

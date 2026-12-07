@@ -1,0 +1,686 @@
+{
+ "id": "g11-phys-c9-polaroid-bench",
+ "title": "Polaroid bench",
+ "summary": "Light loses half its intensity at the first polaroid. After that, each polaroid passes cos² of the angle between neighbouring axes (Malus law).",
+ "alt": "An optical bench with a lamp, up to three polaroid discs with axis lines, field arrows between them and a screen spot.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "anti": {
+   "label": "Antinode",
+   "color": "#d97706",
+   "text": "A point of maximum motion.",
+   "legend": true
+  },
+  "ray": {
+   "label": "Ray / direction",
+   "color": "#0891b2",
+   "text": "Direction of travel.",
+   "legend": true
+  },
+  "e": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "The electric part of a light wave.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "I0",
+   "label": "Source intensity I₀ (W/m²)",
+   "type": "number",
+   "min": 4,
+   "max": 100,
+   "step": 1,
+   "default": 16,
+   "role": "warm"
+  },
+  {
+   "id": "t1",
+   "label": "Filter 1 axis θ₁ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 180,
+   "step": 0.5,
+   "default": 50,
+   "role": "e"
+  },
+  {
+   "id": "t2",
+   "label": "Filter 2 axis θ₂ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "default": 20,
+   "role": "e"
+  },
+  {
+   "id": "t3",
+   "label": "Filter 3 axis θ₃ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "default": 90,
+   "role": "e"
+  },
+  {
+   "id": "src",
+   "label": "Source is polarized at 0°",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "f3",
+   "label": "Add filter 3",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: every angle from vertical",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "I1": "if(src>0.5,I0*sq(cos(t1)),I0/2)",
+  "I2": "I1*sq(cos(t2-t1))",
+  "I3": "I2*sq(cos(t3-t2))",
+  "If": "if(f3>0.5,I3,I2)",
+  "wrong": "if(f3>0.5,I1*sq(cos(t2))*sq(cos(t3)),I1*sq(cos(t2)))",
+  "xf2": "if(f3>0.5,6.1,7.3)",
+  "xf3": "8.5",
+  "xsc": "11.7",
+  "l1": "0.9*sqrt(I1/I0)",
+  "l2": "0.9*sqrt(I2/I0)",
+  "l3": "0.9*sqrt(I3/I0)",
+  "lf": "0.9*sqrt(If/I0)",
+  "sp": "0.18+0.8*sqrt(If/I0)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s86",
+   "from": [
+    0.9,
+    9.5
+   ],
+   "to": [
+    12.3,
+    9.5
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c87",
+   "c": [
+    0.9,
+    11.3
+   ],
+   "r": 0.35,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t88",
+   "at": [
+    0.9,
+    10.450000000000001
+   ],
+   "text": "lamp",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp90",
+   "count": 4,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s89",
+    "from": [
+     2.0,
+     11.3
+    ],
+    "to": [
+     "2.0+0.7*sin(i*45)",
+     "11.3+0.7*cos(i*45)"
+    ],
+    "role": "e",
+    "strokeWidth": 1.5
+   },
+   "visible": "src<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v91",
+   "from": [
+    2.0,
+    11.3
+   ],
+   "to": [
+    2.0,
+    12.200000000000001
+   ],
+   "role": "e",
+   "strokeWidth": 3.5,
+   "visible": "src>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c92",
+   "c": [
+    3.7,
+    11.3
+   ],
+   "r": 0.95,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s93",
+   "from": [
+    "3.7-0.9*sin(t1)",
+    "11.3-0.9*cos(t1)"
+   ],
+   "to": [
+    "3.7+0.9*sin(t1)",
+    "11.3+0.9*cos(t1)"
+   ],
+   "role": "anti",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c94",
+   "c": [
+    "xf2",
+    11.3
+   ],
+   "r": 0.95,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s95",
+   "from": [
+    "xf2-0.9*sin(t2)",
+    "11.3-0.9*cos(t2)"
+   ],
+   "to": [
+    "xf2+0.9*sin(t2)",
+    "11.3+0.9*cos(t2)"
+   ],
+   "role": "anti",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c96",
+   "c": [
+    "xf3",
+    11.3
+   ],
+   "r": 0.95,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2,
+   "visible": "f3>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s97",
+   "from": [
+    "xf3-0.9*sin(t3)",
+    "11.3-0.9*cos(t3)"
+   ],
+   "to": [
+    "xf3+0.9*sin(t3)",
+    "11.3+0.9*cos(t3)"
+   ],
+   "role": "anti",
+   "strokeWidth": 3,
+   "visible": "f3>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t98",
+   "at": [
+    3.7,
+    12.700000000000001
+   ],
+   "text": "F1",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t99",
+   "at": [
+    "xf2",
+    12.700000000000001
+   ],
+   "text": "F2",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t100",
+   "at": [
+    "xf3",
+    12.700000000000001
+   ],
+   "text": "F3",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "f3>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v101",
+   "from": [
+    "(3.7+xf2)/2",
+    11.3
+   ],
+   "to": [
+    "(3.7+xf2)/2+l1*sin(t1)",
+    "11.3+l1*cos(t1)"
+   ],
+   "role": "e",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "vector",
+   "id": "v102",
+   "from": [
+    "(xf2+if(f3>0.5,xf3,xsc))/2",
+    11.3
+   ],
+   "to": [
+    "(xf2+if(f3>0.5,xf3,xsc))/2+if(f3>0.5,l2*sin(t2),lf*sin(t2))",
+    "11.3+if(f3>0.5,l2*cos(t2),lf*cos(t2))"
+   ],
+   "role": "e",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "vector",
+   "id": "v103",
+   "from": [
+    "(xf3+xsc)/2",
+    11.3
+   ],
+   "to": [
+    "(xf3+xsc)/2+l3*sin(t3)",
+    "11.3+l3*cos(t3)"
+   ],
+   "role": "e",
+   "strokeWidth": 3.5,
+   "visible": "f3>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c104",
+   "c": [
+    "xsc",
+    11.3
+   ],
+   "r": "sp",
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.6,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t105",
+   "at": [
+    "xsc",
+    9.8
+   ],
+   "text": "screen",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t106",
+   "at": [
+    6.45,
+    8.0
+   ],
+   "text": "after F1: {{I1|2}} W/m²",
+   "role": "e",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t107",
+   "at": [
+    6.45,
+    7.1
+   ],
+   "text": "after F2: {{I2|2}} W/m²",
+   "role": "e",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t108",
+   "at": [
+    6.45,
+    6.2
+   ],
+   "text": "after F3: {{I3|2}} W/m²",
+   "role": "e",
+   "size": "m",
+   "bold": true,
+   "visible": "f3>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t109",
+   "at": [
+    6.45,
+    5.1
+   ],
+   "text": "meter on the screen: {{If|2}} W/m²",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t110",
+   "at": [
+    6.45,
+    4.4
+   ],
+   "text": "I = I(before) × cos² (angle",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t110b",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "between neighbouring axes)",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t111",
+   "at": [
+    6.45,
+    4.1
+   ],
+   "text": "✗ wrong rule gives {{wrong|2}} W/m², the meter says {{If|2}}",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t112",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "angle F1→F2 = {{abs(t2-t1)|1}}°",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Book Example 9.5",
+   "text": "Unpolarized light I₀ = 16 W/m². The first filter halves it: **8.00**. The second axis is 30° from the first, so I₂ = 8 cos² 30° = **6.00** W/m².",
+   "actions": [
+    {
+     "set": {
+      "I0": 16,
+      "t1": 50,
+      "t2": 20,
+      "t3": 90,
+      "src": 0,
+      "f3": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Crossed filters",
+   "text": "Axes at 0° and 90° are **crossed**: cos² 90° = 0, so the screen is dark.",
+   "actions": [
+    {
+     "set": {
+      "t1": 0,
+      "t2": 90,
+      "f3": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s2",
+   "title": "Add a 45° filter",
+   "text": "Put a filter at 45° between the crossed ones (here F2 = 45°, F3 = 90°). Light **appears**: 16 → 8 → 4 → **2.00** W/m².",
+   "actions": [
+    {
+     "set": {
+      "t1": 0,
+      "t2": 45,
+      "t3": 90,
+      "f3": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wrong rule",
+   "text": "A common mistake is to measure every angle from the vertical. At F2 that uses cos² 20° instead of cos² 30°, and the meter **disagrees**.",
+   "actions": [
+    {
+     "set": {
+      "t1": 50,
+      "t2": 20,
+      "f3": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Remove 90 per cent",
+   "text": "Switch to a **polarized** source and use filter 1 only. I₁ = I₀ cos² θ₁. For I₁ = 0.10 I₀ you need cos² θ₁ = 0.10.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "src": 1,
+      "f3": 0,
+      "t2": 70
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "After filter 1 (W/m²)",
+   "value": "I1",
+   "role": "e"
+  },
+  {
+   "label": "After filter 2 (W/m²)",
+   "value": "I2",
+   "role": "e"
+  },
+  {
+   "label": "After filter 3 (W/m²)",
+   "value": "I3",
+   "role": "warm",
+   "when": "f3>0.5"
+  },
+  {
+   "label": "Meter (W/m²)",
+   "value": "If",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "First filter, unpolarized",
+   "tex": "I_1 = \\\\tfrac12 I_0",
+   "text": "Half of the light is lost."
+  },
+  {
+   "title": "Malus law",
+   "tex": "I_2 = I_1\\\\cos^2\\\\theta",
+   "text": "θ is the angle between the two axes."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Example 9.5 preset (I₀ = 16 W/m², θ₁ = 50°, θ₂ = 20°). What intensity (W/m²) reaches the screen?",
+   "answer": 6,
+   "hint": "Halve first, then use cos² of the angle between the axes (30°).",
+   "explain": "I₁ = 8.00. I₂ = 8 cos² 30° = 8 × 0.75 = 6.00 W/m².",
+   "tolerance": 0.05,
+   "unit": "W/m²"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Two crossed filters give a dark screen. Add a third filter at 45° between them. The screen becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "still dark"
+    },
+    {
+     "id": "b",
+     "label": "lit again"
+    }
+   ],
+   "answer": "b",
+   "hint": "Each pair of neighbouring axes is now 45° apart, not 90°.",
+   "explain": "cos² 45° = ½ at each step, so some light passes."
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Polarized source, filter 1 only. Find θ₁ (degrees) that removes 90 per cent of the intensity.",
+   "answer": 71.6,
+   "hint": "cos² θ₁ = 0.10.",
+   "explain": "cos θ₁ = 0.316, so θ₁ = 71.6°.",
+   "tolerance": 3.45,
+   "unit": "°"
+  }
+ ],
+ "takeaways": [
+  "Unpolarized light: the first ideal polaroid passes half.",
+  "After that: I = I(before) × cos² of the angle between neighbouring axes.",
+  "Crossed polaroids block all light; a third one between them lets some through."
+ ],
+ "notes": [
+  "Ideal polaroids are assumed."
+ ],
+ "scene3d": {
+  "type": "wv-polaroid",
+  "label": "3-D polaroid bench"
+ }
+}

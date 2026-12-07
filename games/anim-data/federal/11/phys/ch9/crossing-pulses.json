@@ -1,0 +1,442 @@
+{
+ "id": "g11-phys-c9-crossing-pulses",
+ "title": "Crossing pulses",
+ "summary": "Two pulses pass through each other and come out unchanged. For a short time they add, and then each carries on as if the other was never there.",
+ "alt": "A long string with a triangular pulse coming from the left and a rounded pulse from the right, with dashed ghost pulses.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "node": {
+   "label": "Node",
+   "color": "#475569",
+   "text": "A point that never moves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "h1",
+   "label": "Height of pulse 1 (cm)",
+   "type": "number",
+   "min": -2,
+   "max": 2,
+   "step": 0.5,
+   "default": 2,
+   "role": "w1"
+  },
+  {
+   "id": "h2",
+   "label": "Height of pulse 2 (cm)",
+   "type": "number",
+   "min": -2,
+   "max": 2,
+   "step": 0.5,
+   "default": 1,
+   "role": "w2"
+  },
+  {
+   "id": "t",
+   "label": "Time (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 6.8,
+   "step": 0.05,
+   "default": 0,
+   "speed": 1,
+   "loop": "once"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: pulses bounce",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "x1": "2+1.3*if(wr>0.5,min(t,3.42*2-t),t)",
+  "x2": "10.9-1.3*if(wr>0.5,min(t,3.42*2-t),t)",
+  "dm": "h1*max(0,1-abs(6.45-x1)/0.95)+h2*exp(-sq((6.45-x2)/0.57))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s232",
+   "from": [
+    0.5,
+    9.6
+   ],
+   "to": [
+    12.4,
+    9.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s233",
+   "from": [
+    0.5,
+    12.2
+   ],
+   "to": [
+    0.5,
+    7.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "plot",
+   "id": "g234",
+   "role": "w1",
+   "strokeWidth": 2,
+   "domain": [
+    0.5,
+    12.4
+   ],
+   "fn": "9.6+0.6*h1*max(0,1-abs(x-x1)/0.95)",
+   "dash": [
+    6,
+    5
+   ],
+   "samples": 400,
+   "opacity": 0.7
+  },
+  {
+   "type": "plot",
+   "id": "g235",
+   "role": "w2",
+   "strokeWidth": 2,
+   "domain": [
+    0.5,
+    12.4
+   ],
+   "fn": "9.6+0.6*h2*exp(-sq((x-x2)/0.57))",
+   "dash": [
+    6,
+    5
+   ],
+   "samples": 400,
+   "opacity": 0.7
+  },
+  {
+   "type": "plot",
+   "id": "g236",
+   "role": "sum",
+   "strokeWidth": 4,
+   "domain": [
+    0.5,
+    12.4
+   ],
+   "fn": "9.6+0.6*(h1*max(0,1-abs(x-x1)/0.95)+h2*exp(-sq((x-x2)/0.57)))",
+   "samples": 500
+  },
+  {
+   "type": "segment",
+   "id": "s237",
+   "from": [
+    6.45,
+    7.0
+   ],
+   "to": [
+    6.45,
+    12.2
+   ],
+   "role": "node",
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t238",
+   "at": [
+    2.147,
+    7.199999999999999
+   ],
+   "text": "pulse 1: triangle",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t239",
+   "at": [
+    9.355,
+    7.199999999999999
+   ],
+   "text": "pulse 2: round",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t240",
+   "at": [
+    6.45,
+    6.0
+   ],
+   "text": "displacement at the meeting point = {{dm|1}} cm",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t241",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "time t = {{t|2}} s    (full overlap at t = 3.42 s)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t242",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "after meeting, pulse 1 is on",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "t>3.6 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t242b",
+   "at": [
+    6.45,
+    3.7
+   ],
+   "text": "the RIGHT: it passed through",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "t>3.6 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t243",
+   "at": [
+    6.45,
+    4.0
+   ],
+   "text": "✗ bounce: the shapes end up on the wrong sides",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "t>3.6 && wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t244",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "each pulse keeps its own shape and speed",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Pulses approach",
+   "text": "A **triangular** pulse (2 cm) comes from the left and a **round** pulse (1 cm) from the right. Press play or drag the time.",
+   "actions": [
+    {
+     "set": {
+      "h1": 2,
+      "h2": 1,
+      "t": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Full overlap",
+   "text": "At t = 3.42 s the two peaks are at the same place. The heights **add**: 2 + 1 = **3.0 cm**.",
+   "actions": [
+    {
+     "tween": {
+      "t": 3.42
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Passed through",
+   "text": "Later the **triangle** is on the **right** and the round pulse on the left. Each pulse came out **unchanged**.",
+   "actions": [
+    {
+     "tween": {
+      "t": 6.4
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Opposite heights",
+   "text": "Set h₁ = 2 and h₂ = −2 with the same size. At full overlap the string is **flat (0.0 cm)** for an instant, but the pulses are **not gone**. They come out again.",
+   "actions": [
+    {
+     "set": {
+      "h1": 2,
+      "h2": -2,
+      "t": 3.42
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "If the pulses bounced off each other, the triangle would return on the **left**. Real waves pass through each other.",
+   "actions": [
+    {
+     "set": {
+      "h1": 2,
+      "h2": 1,
+      "wr": 1,
+      "t": 5.5
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Displacement at the meeting point (cm)",
+   "value": "dm",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Superposition of pulses",
+   "tex": "y(x,t) = p_1(x - ct) + p_2(x + ct)",
+   "text": "Each pulse keeps its own shape; the displacements add."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "After the pulses meet, the triangular pulse is found on:",
+   "options": [
+    {
+     "id": "a",
+     "label": "the left"
+    },
+    {
+     "id": "b",
+     "label": "the right"
+    }
+   ],
+   "answer": "b",
+   "hint": "Do waves bounce off each other?",
+   "explain": "They pass through, so pulse 1 ends up on the right."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Keep h₁ = 1 cm. What height h₂ (cm) of pulse 2 makes the meeting point show −1.0 cm?",
+   "answer": -2,
+   "hint": "At full overlap the displacements add: h₁ + h₂.",
+   "explain": "1 + h₂ = −1, so h₂ = −2.0 cm.",
+   "tolerance": 0.05,
+   "unit": "cm"
+  }
+ ],
+ "takeaways": [
+  "Waves pass through each other unchanged.",
+  "At the meeting point the displacements add, with signs.",
+  "Cancelled does not mean gone: the pulses reappear."
+ ]
+}

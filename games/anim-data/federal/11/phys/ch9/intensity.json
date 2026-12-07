@@ -1,0 +1,499 @@
+{
+ "id": "g11-phys-c9-intensity",
+ "title": "Intensity: power spread over a sphere",
+ "summary": "A source sends out power P in every direction. At distance r the power is spread over 4πr², so intensity falls as 1/r², not 1/r.",
+ "alt": "A glowing source inside a sphere of adjustable radius with a small detector patch on it.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "wave": {
+   "label": "Wave",
+   "color": "#0e7c86",
+   "text": "The wave, its crests and its motion.",
+   "legend": true
+  },
+  "up": {
+   "label": "Upward / constructive",
+   "color": "#16a34a",
+   "text": "Crests, constructive interference, loud.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "P",
+   "label": "Source power (W)",
+   "type": "number",
+   "min": 1,
+   "max": 100,
+   "step": 1,
+   "default": 10,
+   "role": "warm"
+  },
+  {
+   "id": "r",
+   "label": "Distance r (m)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 0.1,
+   "default": 2,
+   "role": "wave"
+  },
+  {
+   "id": "Ad",
+   "label": "Detector area (m²)",
+   "type": "number",
+   "min": 0.1,
+   "max": 1,
+   "step": 0.1,
+   "default": 0.5,
+   "role": "warm"
+  },
+  {
+   "id": "gh",
+   "label": "Show the 1 m comparison sphere",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "amp",
+   "label": "Show the amplitude bar",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "pat",
+   "label": "Show equal patches (r and r/2)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "w1r",
+   "label": "Wrong idea: intensity ∝ 1/r",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "S": "4*pi*sq(r)",
+  "I": "P/S",
+  "Pd": "I*Ad",
+  "ar": "1/r",
+  "rr": "0.6+0.4*r",
+  "rh": "0.6+0.4*r/2",
+  "sd": "0.35*sqrt(Ad)",
+  "Tw": "P*r"
+ },
+ "shapes": [
+  {
+   "type": "repeat",
+   "id": "rp2",
+   "count": 14,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s1",
+    "from": [
+     5.2,
+     9.9
+    ],
+    "to": [
+     "5.2+(rr)*cos(i*360/14+10)",
+     "9.9+(rr)*sin(i*360/14+10)"
+    ],
+    "role": "warm",
+    "strokeWidth": 1.6
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c3",
+   "c": [
+    5.2,
+    9.9
+   ],
+   "r": "rr",
+   "role": "wave",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "c4",
+   "c": [
+    5.2,
+    9.9
+   ],
+   "r": 1.0,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2,
+   "visible": "gh>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c5",
+   "c": [
+    5.2,
+    9.9
+   ],
+   "r": "rh",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2,
+   "dash": [
+    6,
+    5
+   ],
+   "visible": "pat>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c6",
+   "c": [
+    5.2,
+    9.9
+   ],
+   "r": 0.28,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r7",
+   "x": "5.2+rr-0.12",
+   "y": "9.9-sd/2",
+   "w": 0.24,
+   "h": "sd",
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2,
+   "visible": "pat<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r8",
+   "x": "5.2+rh-0.12",
+   "y": "9.9-sd/2",
+   "w": 0.24,
+   "h": "sd",
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2,
+   "visible": "pat>0.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp10",
+   "count": 2,
+   "as": "i",
+   "template": {
+    "type": "rect",
+    "id": "r9",
+    "x": "5.2+rr-0.12",
+    "y": "9.9+(i-0.5)*sd-sd/2",
+    "w": 0.24,
+    "h": "sd",
+    "role": "no",
+    "fill": "no",
+    "fillOpacity": 0.5,
+    "strokeWidth": 1.5
+   },
+   "visible": "pat>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t11",
+   "at": [
+    8.1,
+    6.6
+   ],
+   "text": "1 patch at r/2 = 4 patches (2 × 2) at r",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "pat>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t12",
+   "at": [
+    5.2,
+    5.0
+   ],
+   "text": "sphere area S = 4πr²",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t13",
+   "at": [
+    6.45,
+    4.0
+   ],
+   "text": "I = P / S = {{I|3}} W/m²",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t14",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "S = {{S|1}} m²    P detector = {{Pd|3}} W",
+   "role": "wave",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t15",
+   "at": [
+    6.45,
+    2.1
+   ],
+   "text": "amplitude ratio y(r)/y(1 m) = 1/r = {{ar|2}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t16",
+   "at": [
+    6.45,
+    1.2
+   ],
+   "text": "wrong 1/r law: total P×r = {{Tw|0}} W (P = {{P|0}} W)",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "w1r>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t17",
+   "at": [
+    6.45,
+    1.2
+   ],
+   "text": "equal in all directions, nothing absorbed",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "w1r<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Start at 2 m",
+   "text": "A 10 W source. At **2 m** the sphere has area S = 4π(2)² = 50.3 m² and the intensity is I = P/S = **0.199 W/m²**.",
+   "actions": [
+    {
+     "set": {
+      "P": 10,
+      "r": 2,
+      "Ad": 0.5,
+      "pat": 0,
+      "w1r": 0,
+      "gh": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Move to 4 m",
+   "text": "Double the distance. The same power now covers a sphere with **four times** the area, so the intensity is **a quarter**: 0.0497 W/m².",
+   "actions": [
+    {
+     "tween": {
+      "r": 4
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Four equal patches",
+   "text": "The patch that caught all the energy at r/2 is now **four patches** wide on the bigger sphere. Each patch gets a quarter. Intensity ∝ 1/r², amplitude ∝ 1/r.",
+   "actions": [
+    {
+     "set": {
+      "r": 4,
+      "pat": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wrong idea: 1/r",
+   "text": "If I ∝ 1/r, the total power through a sphere would be P × r and **grow** as you move out. Energy cannot appear from nowhere, so the law must be 1/r².",
+   "actions": [
+    {
+     "set": {
+      "pat": 0,
+      "w1r": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "Switch the wrong idea off and try your own distance and power.",
+   "actions": [
+    {
+     "set": {
+      "w1r": 0,
+      "pat": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Area S (m²)",
+   "value": "S",
+   "role": "wave"
+  },
+  {
+   "label": "Intensity I (W/m²)",
+   "value": "I",
+   "role": "warm"
+  },
+  {
+   "label": "Power on detector (W)",
+   "value": "Pd",
+   "role": "no"
+  },
+  {
+   "label": "Amplitude ratio",
+   "value": "ar",
+   "role": "up"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Intensity",
+   "tex": "I = \\dfrac{P}{A} = \\dfrac{P}{4\\pi r^2}",
+   "text": "Power per unit area on a sphere of radius r."
+  },
+  {
+   "title": "Inverse-square law",
+   "tex": "\\dfrac{I_2}{I_1} = \\left(\\dfrac{r_1}{r_2}\\right)^2",
+   "text": "Double the distance: a quarter of the intensity."
+  },
+  {
+   "title": "Amplitude",
+   "tex": "I \\propto y_0^2 \\;\\Rightarrow\\; y_0 \\propto \\dfrac{1}{r}",
+   "text": "Amplitude falls as 1/r."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At 4 m the intensity compared with 2 m is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "half"
+    },
+    {
+     "id": "b",
+     "label": "a quarter"
+    },
+    {
+     "id": "c",
+     "label": "the same"
+    }
+   ],
+   "answer": "b",
+   "hint": "Area of a sphere is 4πr².",
+   "explain": "Double r gives 4× the area, so I falls to a quarter."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "With P = 10 W, at what distance r (in m) is I = 0.050 W/m²?",
+   "answer": 3.99,
+   "hint": "Solve r = √(P/(4π I)).",
+   "explain": "r = √(10 / (4π × 0.050)) = √15.9 = 3.99 m.",
+   "tolerance": 0.1,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "Intensity is power per unit area: I = P/A.",
+  "On a sphere A = 4πr², so I ∝ 1/r².",
+  "Amplitude is proportional to 1/r, intensity to 1/r²."
+ ],
+ "notes": [
+  "Equal emission in all directions and no absorption are assumed."
+ ],
+ "scene3d": {
+  "type": "wv-intensity",
+  "label": "3-D intensity sphere"
+ }
+}

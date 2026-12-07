@@ -1,0 +1,562 @@
+{
+ "id": "g11-phys-c9-em-wave",
+ "title": "Light wave in 3D",
+ "summary": "Light is a transverse wave: an electric field and a magnetic field vibrate at right angles to each other and to the direction of travel.",
+ "alt": "A light wave travelling to the right with electric field arrows in teal and magnetic field arrows in amber, and an end-on view.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "ray": {
+   "label": "Ray / direction",
+   "color": "#0891b2",
+   "text": "Direction of travel.",
+   "legend": true
+  },
+  "e": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "The electric part of a light wave.",
+   "legend": true
+  },
+  "b": {
+   "label": "Magnetic field",
+   "color": "#d97706",
+   "text": "The magnetic part of a light wave.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Angle of the E plane θ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "default": 0,
+   "role": "e"
+  },
+  {
+   "id": "wl",
+   "label": "Wavelength (visual)",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 0.5,
+   "default": 2,
+   "role": "wall"
+  },
+  {
+   "id": "unp",
+   "label": "Unpolarized light",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: B lags E by a quarter wave",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "ck",
+   "label": "travel",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "speed": 0.4,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "ev": "cos(th)",
+  "eh": "sin(th)",
+  "lu": "wl*1.6"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s62",
+   "from": [
+    0.7,
+    11.4
+   ],
+   "to": [
+    12.700000000000001,
+    11.4
+   ],
+   "role": "ray",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t63",
+   "at": [
+    10.295,
+    11.9
+   ],
+   "text": "travel",
+   "role": "ray",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp65",
+   "count": 30,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v64",
+    "from": [
+     "1.0+i*0.38",
+     11.4
+    ],
+    "to": [
+     "1.0+i*0.38",
+     "11.4+2.0*cos(if(unp>0.5,180*fract(0.618*floor(i*0.38/lu-ck)+0.13),th))*sin(360*(i*0.38/lu-ck))"
+    ],
+    "role": "e",
+    "strokeWidth": 3.2
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp67",
+   "count": 30,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v66",
+    "from": [
+     "1.0+i*0.38",
+     11.4
+    ],
+    "to": [
+     "1.0+i*0.38-0.9*sin(if(unp>0.5,180*fract(0.618*floor(i*0.38/lu-ck)+0.13),th))*sin(360*(i*0.38/lu-ck))*0.65",
+     "11.4-0.9*sin(if(unp>0.5,180*fract(0.618*floor(i*0.38/lu-ck)+0.13),th))*sin(360*(i*0.38/lu-ck))*0.65+0*i"
+    ],
+    "role": "e",
+    "strokeWidth": 2.0,
+    "opacity": 0.5
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp69",
+   "count": 30,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v68",
+    "from": [
+     "1.0+i*0.38",
+     11.4
+    ],
+    "to": [
+     "1.0+i*0.38+0.9*cos(if(unp>0.5,180*fract(0.618*floor(i*0.38/lu-ck)+0.13),th))*sin(360*(i*0.38/lu-ck))*0.65",
+     "11.4+0.9*cos(if(unp>0.5,180*fract(0.618*floor(i*0.38/lu-ck)+0.13),th))*sin(360*(i*0.38/lu-ck))*0.65-0*i"
+    ],
+    "role": "b",
+    "strokeWidth": 3.2,
+    "visible": "wr<0.5"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp71",
+   "count": 30,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v70",
+    "from": [
+     "1.0+i*0.38",
+     11.4
+    ],
+    "to": [
+     "1.0+i*0.38+0.9*cos(if(unp>0.5,180*fract(0.618*floor(i*0.38/lu-ck)+0.13),th))*sin(360*(i*0.38/lu-ck+0.25))*0.65",
+     "11.4+0.9*cos(if(unp>0.5,180*fract(0.618*floor(i*0.38/lu-ck)+0.13),th))*sin(360*(i*0.38/lu-ck+0.25))*0.65"
+    ],
+    "role": "b",
+    "strokeWidth": 3.2,
+    "opacity": 0.5,
+    "visible": "wr>0.5"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t72",
+   "at": [
+    3.0,
+    14.1
+   ],
+   "text": "E (electric)",
+   "role": "e",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t73",
+   "at": [
+    6.2,
+    14.1
+   ],
+   "text": "B (magnetic)",
+   "role": "b",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t74",
+   "at": [
+    6.45,
+    9.2
+   ],
+   "text": "✗ B does NOT lag E: they",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t74b",
+   "at": [
+    6.45,
+    8.6
+   ],
+   "text": "rise and fall together",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t75",
+   "at": [
+    6.3,
+    8.9
+   ],
+   "text": "E and B are in phase and at right angles",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c76",
+   "c": [
+    2.9,
+    5.5
+   ],
+   "r": 1.6,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s77",
+   "from": [
+    1.0999999999999999,
+    5.5
+   ],
+   "to": [
+    4.7,
+    5.5
+   ],
+   "role": "wall",
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s78",
+   "from": [
+    2.9,
+    3.7
+   ],
+   "to": [
+    2.9,
+    7.3
+   ],
+   "role": "wall",
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "vector",
+   "id": "v79",
+   "from": [
+    2.9,
+    5.5
+   ],
+   "to": [
+    "2.9+1.5*eh*sin(360*(0-ck))*0.99*(1-unp)",
+    "5.5+1.5*ev*sin(360*(0-ck))*(1-unp)"
+   ],
+   "role": "e",
+   "strokeWidth": 4
+  },
+  {
+   "type": "circle",
+   "id": "c80",
+   "c": [
+    2.9,
+    5.5
+   ],
+   "r": 0.14,
+   "role": "e",
+   "fill": "e",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t81",
+   "at": [
+    2.9,
+    3.3
+   ],
+   "text": "end-on view: one line",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "unp<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t82",
+   "at": [
+    2.9,
+    3.3
+   ],
+   "text": "end-on: many lines",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "unp>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t83",
+   "at": [
+    9.1,
+    6.6
+   ],
+   "text": "θ = {{th|0}}°",
+   "role": "e",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t84",
+   "at": [
+    9.04,
+    5.5
+   ],
+   "text": "E vertical part  = cos θ = {{ev|2}}",
+   "role": "e",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t85",
+   "at": [
+    8.923,
+    4.6
+   ],
+   "text": "E horizontal part = sin θ = {{eh|2}}",
+   "role": "e",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A polarized wave",
+   "text": "The electric field (teal) vibrates in **one plane** (here vertical, θ = 0°). The magnetic field (amber) is at **right angles** to it. Both are at right angles to the travel direction.",
+   "actions": [
+    {
+     "set": {
+      "th": 0,
+      "unp": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Tilt the plane",
+   "text": "Tilt the plane to **θ = 30°**. The vertical part of E is cos 30° = **0.87** and the horizontal part is sin 30° = **0.50**.",
+   "actions": [
+    {
+     "tween": {
+      "th": 30
+     },
+     "at": 150,
+     "dur": 2000
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s2",
+   "title": "Unpolarized light",
+   "text": "Ordinary light has **many planes**. Every wave train has its own plane that changes in a very short time. End-on there is no single line.",
+   "actions": [
+    {
+     "set": {
+      "unp": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wrong idea",
+   "text": "B does **not** lag E by a quarter wave. In light they rise and fall **together**, in phase.",
+   "actions": [
+    {
+     "set": {
+      "unp": 0,
+      "wr": 1,
+      "th": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Angle θ (°)",
+   "value": "th",
+   "role": "e"
+  },
+  {
+   "label": "E vertical part",
+   "value": "ev",
+   "role": "e"
+  },
+  {
+   "label": "E horizontal part",
+   "value": "eh",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Components of E",
+   "tex": "E_v = E_0\\\\cos\\\\theta,\\\\qquad E_h = E_0\\\\sin\\\\theta",
+   "text": "θ is the angle of the E plane from vertical."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "End-on, polarized light looks like:",
+   "options": [
+    {
+     "id": "a",
+     "label": "a line"
+    },
+    {
+     "id": "b",
+     "label": "a circle"
+    },
+    {
+     "id": "c",
+     "label": "a dot"
+    }
+   ],
+   "answer": "a",
+   "hint": "E vibrates in one plane.",
+   "explain": "E moves back and forth along one line."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Set θ so that the horizontal part of E is 0.50. What is θ (degrees)?",
+   "answer": 30,
+   "hint": "sin θ = 0.50.",
+   "explain": "θ = sin⁻¹(0.50) = 30°.",
+   "tolerance": 1,
+   "unit": "°"
+  }
+ ],
+ "takeaways": [
+  "Light is a transverse EM wave: E and B at right angles to each other and to the travel direction.",
+  "E and B are in phase.",
+  "Polarized light has one plane of vibration; ordinary light has many."
+ ],
+ "scene3d": {
+  "type": "wv-em",
+  "label": "3-D light wave"
+ }
+}

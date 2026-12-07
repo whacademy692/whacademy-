@@ -1,0 +1,462 @@
+{
+ "id": "g11-phys-c9-doppler-listener",
+ "title": "Moving listener counter",
+ "summary": "A moving listener meets the crests faster or slower. The wavelength is the same, but the relative speed changes.",
+ "alt": "A stationary siren at the left sends equally spaced wavefronts to the right; a cyclist and a resting ghost listener count the crests.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "wave": {
+   "label": "Wave",
+   "color": "#0e7c86",
+   "text": "The wave, its crests and its motion.",
+   "legend": true
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, observer or source.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "vL",
+   "label": "Listener velocity vL (m/s, + towards the siren)",
+   "type": "number",
+   "min": -34,
+   "max": 34,
+   "step": 0.2,
+   "default": 17,
+   "role": "w1"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: wavelength shrinks for the cyclist",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 8,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "lam": "340/500",
+  "vrel": "340+vL",
+  "fp": "vrel/lam",
+  "uc": "vL/340*2.0",
+  "xc": "9.2-uc*t",
+  "tm": "t/200",
+  "nr": "floor(500*tm)",
+  "nc": "floor(fp*tm)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s166",
+   "from": [
+    0.4,
+    9.2
+   ],
+   "to": [
+    12.5,
+    9.2
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c167",
+   "c": [
+    0.9,
+    10.0
+   ],
+   "r": 0.4,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t168",
+   "at": [
+    0.9,
+    10.85
+   ],
+   "text": "siren",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp170",
+   "count": 14,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s169",
+    "from": [
+     "1.5+mod(2.0*t+i*0.8,11)",
+     9.3
+    ],
+    "to": [
+     "1.5+mod(2.0*t+i*0.8,11)",
+     10.7
+    ],
+    "role": "wave",
+    "strokeWidth": 2.5
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c171",
+   "c": [
+    9.2,
+    9.8
+   ],
+   "r": 0.16,
+   "role": "w2",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2,
+   "dash": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t172",
+   "at": [
+    9.2,
+    8.6
+   ],
+   "text": "ghost (at rest)",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c173",
+   "c": [
+    "xc",
+    9.8
+   ],
+   "r": 0.22,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t174",
+   "at": [
+    "xc",
+    10.7
+   ],
+   "text": "cyclist",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t175",
+   "at": [
+    6.298,
+    7.8
+   ],
+   "text": "wavelength unchanged: λ = {{lam|3}} m",
+   "role": "wave",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t176",
+   "at": [
+    6.3,
+    7.8
+   ],
+   "text": "✗ ground ruler: spacing is still {{lam|3}} m",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t177",
+   "at": [
+    6.45,
+    6.8
+   ],
+   "text": "relative speed v + vL = {{vrel|1}} m/s",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t178",
+   "at": [
+    6.45,
+    5.7
+   ],
+   "text": "f′ = (v + vL) / λ = {{fp|1}} Hz",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t179",
+   "at": [
+    3.3,
+    4.3
+   ],
+   "text": "cyclist counted: {{nc|0}}",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t180",
+   "at": [
+    9.51,
+    4.3
+   ],
+   "text": "ghost at rest counted: {{nr|0}}",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t181",
+   "at": [
+    6.45,
+    3.6
+   ],
+   "text": "rest listener hears 500.0 Hz",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t181b",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "(200 times slower animation)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "At rest",
+   "text": "With vL = 0 the cyclist meets the crests at the same rate as the ghost: **500.0 Hz**.",
+   "actions": [
+    {
+     "set": {
+      "vL": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Towards the siren",
+   "text": "Moving **towards** the siren at 17 m/s the cyclist meets crests faster: **525.0 Hz**. Watch the two counters.",
+   "actions": [
+    {
+     "set": {
+      "vL": 17
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Away from the siren",
+   "text": "Moving **away** at 17 m/s, the crests catch up more slowly: **475.0 Hz**.",
+   "actions": [
+    {
+     "set": {
+      "vL": -17
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Fastest",
+   "text": "At ±34 m/s (a tenth of v) the frequency is **550 Hz** towards and **450 Hz** away.",
+   "actions": [
+    {
+     "set": {
+      "vL": 34
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "The wavelength does **not** shrink. A ground ruler still shows 0.680 m between crests; only the relative speed changed.",
+   "actions": [
+    {
+     "set": {
+      "vL": 17,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "λ (m)",
+   "value": "lam",
+   "role": "wave"
+  },
+  {
+   "label": "Relative speed (m/s)",
+   "value": "vrel",
+   "role": "wall"
+  },
+  {
+   "label": "f′ (Hz)",
+   "value": "fp",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Listener moving",
+   "tex": "f' = \\\\dfrac{v + v_L}{\\\\lambda} = f\\\\left(1 + \\\\dfrac{v_L}{v}\\\\right)",
+   "text": "vL positive when moving towards the source."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A cyclist moves towards a 500 Hz siren at 17 m/s. What does the cyclist hear?",
+   "options": [
+    {
+     "id": "a",
+     "label": "525 Hz"
+    },
+    {
+     "id": "b",
+     "label": "475 Hz"
+    },
+    {
+     "id": "c",
+     "label": "500 Hz"
+    }
+   ],
+   "answer": "a",
+   "hint": "Towards: crests are met more often.",
+   "explain": "f′ = 500 × (340 + 17)/340 = 525 Hz."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "What listener speed vL (m/s, towards) makes the cyclist hear 540 Hz?",
+   "answer": 27.2,
+   "hint": "540 = 500 (340 + vL)/340.",
+   "explain": "(340 + vL) = 340 × 540/500 = 367.2, so vL = 27.2 m/s.",
+   "tolerance": 0.2,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "For a moving listener the wavelength in air is unchanged.",
+  "The relative speed is v + vL, so f′ = (v + vL)/λ.",
+  "Towards the source: higher. Away: lower."
+ ],
+ "notes": [
+  "The animation is 200 times slower than reality. The counters use model time."
+ ]
+}

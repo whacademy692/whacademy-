@@ -1,0 +1,630 @@
+{
+ "id": "g11-phys-c9-beats",
+ "title": "Beats tuner",
+ "summary": "Two nearly equal frequencies make a loudness that rises and falls f₁ − f₂ times per second. When the beats stop, the notes are in tune.",
+ "alt": "Two traces and their sum with a beat envelope, a beat lamp and readouts of the beat frequency and period.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "Mode",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Two forks"
+    },
+    {
+     "value": 1,
+     "label": "Tune the string"
+    },
+    {
+     "value": 2,
+     "label": "Mystery fork"
+    }
+   ]
+  },
+  {
+   "id": "f1",
+   "label": "Fork 1 frequency f₁ (Hz)",
+   "type": "number",
+   "min": 200,
+   "max": 800,
+   "step": 1,
+   "default": 256,
+   "role": "w1"
+  },
+  {
+   "id": "f2",
+   "label": "Fork 2 frequency f₂ (Hz)",
+   "type": "number",
+   "min": 200,
+   "max": 800,
+   "step": 1,
+   "default": 260,
+   "role": "w2"
+  },
+  {
+   "id": "ts",
+   "label": "String tension ratio T/T₀",
+   "type": "number",
+   "min": 0.95,
+   "max": 1.1,
+   "step": 0.001,
+   "default": 1.0,
+   "role": "warm"
+  },
+  {
+   "id": "wax",
+   "label": "Add wax to the mystery fork (−3 Hz)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: beat frequency is the average",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "ck",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "fa": "if(mode<0.5,f1,if(mode<1.5,256,512))",
+  "fb": "if(mode<0.5,f2,if(mode<1.5,252*sqrt(ts),517-3*wax))",
+  "fbt": "abs(fa-fb)",
+  "per": "if(fbt>0.001,1/fbt,0)",
+  "pitch": "(fa+fb)/2",
+  "av": "(fa+fb)/2",
+  "lamp": "0.15+0.3*abs(cos(180*fbt*ck))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s284",
+   "from": [
+    1.6,
+    13.2
+   ],
+   "to": [
+    12.2,
+    13.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s285",
+   "from": [
+    1.6,
+    10.9
+   ],
+   "to": [
+    12.2,
+    10.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s286",
+   "from": [
+    1.6,
+    8.0
+   ],
+   "to": [
+    12.2,
+    8.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t287",
+   "at": [
+    1.7000000000000002,
+    14.0
+   ],
+   "text": "fork A",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t288",
+   "at": [
+    1.7000000000000002,
+    11.7
+   ],
+   "text": "fork B",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t289",
+   "at": [
+    3.557,
+    9.6
+   ],
+   "text": "sum: loudness rises and falls",
+   "role": "sum",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g290",
+   "role": "w1",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "13.2+0.5*sin(10800*(x-1.6)/10.6)",
+   "samples": 500
+  },
+  {
+   "type": "plot",
+   "id": "g291",
+   "role": "w2",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "10.9+0.5*sin(10800*(x-1.6)/10.6*(fb/fa))",
+   "samples": 500
+  },
+  {
+   "type": "plot",
+   "id": "g292",
+   "role": "sum",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "8.0+0.5*(sin(10800*(x-1.6)/10.6)+sin(10800*(x-1.6)/10.6+360*fbt*(x-1.6)/10.6))",
+   "samples": 600
+  },
+  {
+   "type": "plot",
+   "id": "g293",
+   "role": "warm",
+   "strokeWidth": 1.8,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "8.0+2*0.5*abs(cos(180*fbt*(x-1.6)/10.6))",
+   "dash": [
+    5,
+    5
+   ],
+   "samples": 300
+  },
+  {
+   "type": "plot",
+   "id": "g294",
+   "role": "warm",
+   "strokeWidth": 1.8,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "8.0-2*0.5*abs(cos(180*fbt*(x-1.6)/10.6))",
+   "dash": [
+    5,
+    5
+   ],
+   "samples": 300
+  },
+  {
+   "type": "text",
+   "id": "t295",
+   "at": [
+    6.45,
+    6.1
+   ],
+   "text": "graph = 1 second · carrier slowed so you can see it",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c296",
+   "c": [
+    1.5,
+    2.6
+   ],
+   "r": "lamp",
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t297",
+   "at": [
+    1.5,
+    1.4
+   ],
+   "text": "beat lamp",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t298",
+   "at": [
+    7.7,
+    4.9
+   ],
+   "text": "f₁ = {{fa|1}} Hz   f₂ = {{fb|1}} Hz",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t299",
+   "at": [
+    7.7,
+    4.3
+   ],
+   "text": "beat frequency = |f₁ − f₂|",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t300",
+   "at": [
+    7.7,
+    3.55
+   ],
+   "text": "= {{fbt|1}} per second",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t301",
+   "at": [
+    7.7,
+    4.3
+   ],
+   "text": "✗ average = {{av|0}}  but you",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t302",
+   "at": [
+    7.7,
+    3.7
+   ],
+   "text": "COUNT {{fbt|0}} beats per second",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t303",
+   "at": [
+    7.16,
+    2.9
+   ],
+   "text": "beat period = {{per|2}} s     pitch heard = {{pitch|1}} Hz",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t304",
+   "at": [
+    7.7,
+    2.3
+   ],
+   "text": "faster than 10 per second:",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "fbt>10"
+  },
+  {
+   "type": "text",
+   "id": "t305",
+   "at": [
+    7.7,
+    1.7
+   ],
+   "text": "not heard as separate beats",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "fbt>10"
+  },
+  {
+   "type": "text",
+   "id": "t306",
+   "at": [
+    7.7,
+    2.3
+   ],
+   "text": "in tune: no beats",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "fbt<0.05"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two forks",
+   "text": "256 Hz and 260 Hz: you count **4 beats every second**. The beat period is 0.25 s and the pitch you hear is the average, 258 Hz.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "f1": 256,
+      "f2": 260,
+      "wr": 0,
+      "wax": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Raise f₂",
+   "text": "Raise f₂ to 262 Hz. The difference is bigger, so the beats are **faster**: 6 per second.",
+   "actions": [
+    {
+     "set": {
+      "f2": 262
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Same frequency",
+   "text": "Make the two frequencies equal and the beats **stop**. That is how a tuner knows the notes match.",
+   "actions": [
+    {
+     "set": {
+      "f2": 256
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Tune the string",
+   "text": "A string starts at 252 Hz against a 256 Hz fork (4 beats). Increase the tension ratio to **1.032** and the frequency becomes 252√1.032 = 256.0 Hz.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "ts": 1.0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Mystery fork",
+   "text": "A fork of 512 Hz beats **5** times a second with the unknown fork. Waxing the unknown fork lowers it and gives **2** beats. If the unknown was below 512 Hz, waxing would give **more** beats. So it is above: **517 Hz**.",
+   "actions": [
+    {
+     "set": {
+      "mode": 2,
+      "wax": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "The beat frequency is **not** the average of the two frequencies. For 256 and 260 Hz the average is 258 Hz but you only count 4 beats per second.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "f1": 256,
+      "f2": 260,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Beat frequency (Hz)",
+   "value": "fbt",
+   "role": "ans"
+  },
+  {
+   "label": "Beat period (s)",
+   "value": "per",
+   "role": "wall"
+  },
+  {
+   "label": "Average pitch (Hz)",
+   "value": "pitch",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Beat frequency",
+   "tex": "f_b = |f_1 - f_2|",
+   "text": "Number of loud-quiet cycles per second."
+  },
+  {
+   "title": "Heard pitch",
+   "tex": "f_{av} = \\dfrac{f_1 + f_2}{2}",
+   "text": "The pitch of the sound you actually hear."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "f₂ moves from 260 Hz to 262 Hz (f₁ = 256 Hz). The beats become:",
+   "options": [
+    {
+     "id": "a",
+     "label": "faster"
+    },
+    {
+     "id": "b",
+     "label": "slower"
+    },
+    {
+     "id": "c",
+     "label": "the same"
+    }
+   ],
+   "answer": "a",
+   "hint": "f_b = |f₁ − f₂|.",
+   "explain": "The difference grows from 4 to 6 per second."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The string starts at 252 Hz and f = 252 √(T/T₀). What T/T₀ tunes it to the 256 Hz fork?",
+   "answer": 1.032,
+   "hint": "Square both sides: T/T₀ = (256/252)².",
+   "explain": "(256/252)² = 1.0318, which is 1.032.",
+   "tolerance": 0.0016
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Mystery fork: the fork is 512 Hz, the unknown gives 5 beats, and with wax 2 beats. What is the unknown frequency (Hz)?",
+   "answer": 517,
+   "hint": "Waxing lowers the unknown by 3 Hz. Fewer beats means it moved closer to 512.",
+   "explain": "517 − 3 = 514, which is 2 Hz from 512, so the unknown is 517 Hz.",
+   "tolerance": 0.4,
+   "unit": "Hz"
+  }
+ ],
+ "takeaways": [
+  "Beat frequency = |f₁ − f₂|.",
+  "No beats means the frequencies are equal.",
+  "The pitch you hear is the average (f₁ + f₂)/2."
+ ],
+ "notes": [
+  "The carrier is drawn slower than reality so you can see it. Above 10 beats per second the ear does not hear separate beats."
+ ]
+}

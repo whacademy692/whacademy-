@@ -1,0 +1,689 @@
+{
+ "id": "g11-phys-c9-stress-polariscope",
+ "title": "Stress viewer",
+ "summary": "Plastic under load rotates the polarisation differently for each colour. Crowded colour bands show where the stress is highest.",
+ "alt": "A plastic hook or notched bar between two polaroids, with a probe and a colour graph.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "load",
+   "label": "Load (%)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 40,
+   "role": "warm"
+  },
+  {
+   "id": "ana",
+   "label": "Analyser",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Crossed"
+    },
+    {
+     "value": 1,
+     "label": "Parallel"
+    }
+   ]
+  },
+  {
+   "id": "shp",
+   "label": "Shape",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Hook"
+    },
+    {
+     "value": 1,
+     "label": "Notched bar"
+    }
+   ]
+  },
+  {
+   "id": "px",
+   "label": "Probe u",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.5,
+   "hidden": true
+  },
+  {
+   "id": "py",
+   "label": "Probe v",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.37,
+   "hidden": true
+  },
+  {
+   "id": "Dn",
+   "label": "Retardation at the probe (nm)",
+   "type": "number",
+   "min": 0,
+   "max": 2000,
+   "step": 1,
+   "default": 800,
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: the colours are paint",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "hx": "1.2+5.8*px",
+  "hy": "7.4+6.4*py",
+  "ar": "1.0*load/100",
+  "dens": "if(Dn<250,0,if(Dn<900,1,2))",
+  "cr": "sq(sin(180*Dn/650))",
+  "cg": "sq(sin(180*Dn/550))",
+  "cb": "sq(sin(180*Dn/450))"
+ },
+ "shapes": [
+  {
+   "type": "wfield",
+   "id": "wf1",
+   "kind": "stress",
+   "box": [
+    1.2,
+    7.4,
+    5.8,
+    6.4
+   ],
+   "shp": "shp",
+   "load": "if(wr>0.5,0,load)",
+   "ana": "if(wr>0.5,1,ana)",
+   "px": "px",
+   "py": "py",
+   "out": "Dn",
+   "nx": 40,
+   "ny": 36
+  },
+  {
+   "type": "vector",
+   "id": "v460",
+   "from": [
+    2.8,
+    13.9
+   ],
+   "to": [
+    2.8,
+    "13.9+0.8*load/100"
+   ],
+   "role": "sum",
+   "strokeWidth": 5,
+   "visible": "load>1"
+  },
+  {
+   "type": "text",
+   "id": "t461",
+   "at": [
+    4.0,
+    14.5
+   ],
+   "text": "load",
+   "role": "sum",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t462",
+   "at": [
+    8.65,
+    13.4
+   ],
+   "text": "retardation at probe",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t463",
+   "at": [
+    9.29,
+    12.6
+   ],
+   "text": "D = {{Dn|0}} nm",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t464",
+   "at": [
+    8.578,
+    11.6
+   ],
+   "text": "band density: LOW",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "dens<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t465",
+   "at": [
+    8.15,
+    11.6
+   ],
+   "text": "band density: MEDIUM",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "visible": "dens>0.5 && dens<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t466",
+   "at": [
+    8.435,
+    11.6
+   ],
+   "text": "band density: HIGH",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "dens>1.5"
+  },
+  {
+   "type": "text",
+   "id": "t467",
+   "at": [
+    9.002,
+    10.5
+   ],
+   "text": "crossed polaroids",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "ana<0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t468",
+   "at": [
+    8.885,
+    10.5
+   ],
+   "text": "parallel polaroids",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "ana>0.5 || wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t469",
+   "at": [
+    7.005,
+    9.7
+   ],
+   "text": "✗ one polaroid removed: no colours",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t470",
+   "at": [
+    8.062,
+    8.6
+   ],
+   "text": "ILLUSTRATIVE stress field",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s471",
+   "from": [
+    1.4,
+    1.0
+   ],
+   "to": [
+    12.200000000000001,
+    1.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s472",
+   "from": [
+    1.4,
+    1.0
+   ],
+   "to": [
+    1.4,
+    4.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "plot",
+   "id": "g473",
+   "role": "no",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "1.0+3.2*sq(sin(180*(x-1.4)/10.8*2000/650))",
+   "samples": 400,
+   "visible": "ana<0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g474",
+   "role": "ok",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "1.0+3.2*sq(sin(180*(x-1.4)/10.8*2000/550))",
+   "samples": 400,
+   "visible": "ana<0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g475",
+   "role": "w1",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "1.0+3.2*sq(sin(180*(x-1.4)/10.8*2000/450))",
+   "samples": 400,
+   "visible": "ana<0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g476",
+   "role": "no",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "1.0+3.2*(1-sq(sin(180*(x-1.4)/10.8*2000/650)))",
+   "samples": 400,
+   "visible": "ana>0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g477",
+   "role": "ok",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "1.0+3.2*(1-sq(sin(180*(x-1.4)/10.8*2000/550)))",
+   "samples": 400,
+   "visible": "ana>0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g478",
+   "role": "w1",
+   "strokeWidth": 2.5,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "1.0+3.2*(1-sq(sin(180*(x-1.4)/10.8*2000/450)))",
+   "samples": 400,
+   "visible": "ana>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s479",
+   "from": [
+    "1.4+10.8*Dn/2000",
+    1.0
+   ],
+   "to": [
+    "1.4+10.8*Dn/2000",
+    4.4
+   ],
+   "role": "warm",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t480",
+   "at": [
+    6.8,
+    5.2
+   ],
+   "text": "brightness of red, green,",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t480b",
+   "at": [
+    6.8,
+    4.6
+   ],
+   "text": "blue against D (0 to 2000 nm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t481",
+   "at": [
+    6.8,
+    0.5
+   ],
+   "text": "retardation D",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "hx",
+    "hy"
+   ],
+   "drag": {
+    "px": "(px-1.2)/5.8",
+    "py": "(py-7.4)/6.4"
+   },
+   "role": "warm",
+   "label": "drag the probe"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Plastic between polaroids",
+   "text": "A plastic hook sits between two **crossed** polaroids. With a load of 40 % you see coloured bands.",
+   "actions": [
+    {
+     "set": {
+      "load": 40,
+      "ana": 0,
+      "shp": 0,
+      "px": 0.5,
+      "py": 0.37,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "No load",
+   "text": "With **no load** the hook is dark: no stress, no colours.",
+   "actions": [
+    {
+     "set": {
+      "load": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Raise the load",
+   "text": "As the load rises the bands **crowd together at the inner bend**. That is where the stress is highest.",
+   "actions": [
+    {
+     "tween": {
+      "load": 100
+     },
+     "at": 150,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Read the probe",
+   "text": "At **load 30 %** the probe at the bend reads D = **600 nm**. The three colours: red 0.06, green 0.08, blue 0.75. It looks **blue**.",
+   "actions": [
+    {
+     "set": {
+      "load": 30
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Parallel polaroids",
+   "text": "Switch to **parallel**. Every colour becomes its **complement**: 1 minus the crossed value. Blue becomes yellow.",
+   "actions": [
+    {
+     "set": {
+      "ana": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Notched bar",
+   "text": "Now a notched bar. The bands crowd at the **tip of the notch**, the place where a crack would start.",
+   "actions": [
+    {
+     "set": {
+      "shp": 1,
+      "ana": 0,
+      "load": 60,
+      "px": 0.5,
+      "py": 0.52
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Wrong idea",
+   "text": "Colours are **not paint**. Remove a polaroid and they vanish: they come from polarised light passing through stressed plastic.",
+   "actions": [
+    {
+     "set": {
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Retardation D (nm)",
+   "value": "Dn",
+   "role": "ans"
+  },
+  {
+   "label": "Red",
+   "value": "cr",
+   "role": "no"
+  },
+  {
+   "label": "Green",
+   "value": "cg",
+   "role": "ok"
+  },
+  {
+   "label": "Blue",
+   "value": "cb",
+   "role": "w1"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Retardation",
+   "tex": "D = \\text{load} \\times s \\times 2000\\ \\text{nm}",
+   "text": "s is the relative stress (illustrative)."
+  },
+  {
+   "title": "Crossed polaroids",
+   "tex": "I/I_0 = \\sin^2\\left(\\dfrac{180^\\circ D}{\\lambda}\\right)",
+   "text": "Parallel: 1 minus this."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Where will the hook break first?",
+   "options": [
+    {
+     "id": "a",
+     "label": "inner bend"
+    },
+    {
+     "id": "b",
+     "label": "straight shank"
+    },
+    {
+     "id": "c",
+     "label": "tip of the hook"
+    }
+   ],
+   "answer": "a",
+   "hint": "Where are the bands most crowded?",
+   "explain": "The stress is highest at the inner bend."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Complementary colours",
+   "prompt": "A spot is pure blue with crossed polaroids. With parallel polaroids it looks:",
+   "options": [
+    {
+     "id": "a",
+     "label": "blue"
+    },
+    {
+     "id": "b",
+     "label": "yellow"
+    },
+    {
+     "id": "c",
+     "label": "black"
+    }
+   ],
+   "answer": "b",
+   "hint": "Parallel = 1 minus crossed, for each colour.",
+   "explain": "Blue (0, 0, 1) becomes (1, 1, 0), which is yellow."
+  }
+ ],
+ "takeaways": [
+  "Crowded colour bands mean high stress.",
+  "Crossed and parallel polaroids give complementary colours.",
+  "No polaroid, no colours."
+ ],
+ "notes": [
+  "ILLUSTRATIVE stress field: a prescribed smooth function, not a stress calculation."
+ ]
+}

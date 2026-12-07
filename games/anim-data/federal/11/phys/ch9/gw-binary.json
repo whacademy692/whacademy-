@@ -1,0 +1,511 @@
+{
+ "id": "g11-phys-c9-gw-binary",
+ "title": "Binary source of gravitational waves",
+ "summary": "Two masses orbiting each other make ripples in space-time. As they close in, the orbit gets faster, so the wave frequency rises: a chirp.",
+ "alt": "Two masses orbiting a centre with expanding rings, a distant detector and a strain trace that gets faster as the masses come closer.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "wave": {
+   "label": "Wave",
+   "color": "#0e7c86",
+   "text": "The wave, its crests and its motion.",
+   "legend": true
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "ray": {
+   "label": "Ray / direction",
+   "color": "#0891b2",
+   "text": "Direction of travel.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "s",
+   "label": "Separation (relative)",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 0.1,
+   "default": 4,
+   "role": "wave"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: one still mass sends waves",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 8,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "fo": "pow(4/s,1.5)",
+  "fg": "2*fo",
+  "am": "4/s",
+  "fv": "min(2,0.25*fo)",
+  "rs": "0.75*s",
+  "ang": "360*fv*t"
+ },
+ "shapes": [
+  {
+   "type": "repeat",
+   "id": "rp114",
+   "count": 4,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c113",
+    "c": [
+     3.7,
+     10.9
+    ],
+    "r": "0.6+mod(i*1.0+t*0.9,4)*0.65",
+    "role": "wave",
+    "fill": false,
+    "fillOpacity": 0.0,
+    "strokeWidth": 1.6
+   },
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c115",
+   "c": [
+    3.7,
+    10.9
+   ],
+   "r": 0.12,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.9,
+   "strokeWidth": 1.5,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c116",
+   "c": [
+    3.7,
+    10.9
+   ],
+   "r": 1.0,
+   "role": "no",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ],
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c117",
+   "c": [
+    "3.7+rs*cos(ang)",
+    "10.9+rs*sin(ang)"
+   ],
+   "r": 0.3,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c118",
+   "c": [
+    "3.7-rs*cos(ang)",
+    "10.9-rs*sin(ang)"
+   ],
+   "r": 0.3,
+   "role": "w2",
+   "fill": "w2",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c119",
+   "c": [
+    3.7,
+    10.9
+   ],
+   "r": 0.35,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t120",
+   "at": [
+    3.7,
+    7.2
+   ],
+   "text": "two masses orbiting",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t121",
+   "at": [
+    3.91,
+    7.2
+   ],
+   "text": "one mass, not moving: no ripples",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s122",
+   "from": [
+    7.1,
+    10.9
+   ],
+   "to": [
+    10.9,
+    10.9
+   ],
+   "role": "ray",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c123",
+   "c": [
+    11.3,
+    10.9
+   ],
+   "r": 0.25,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t124",
+   "at": [
+    10.06,
+    10.200000000000001
+   ],
+   "text": "detector",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s125",
+   "from": [
+    6.9,
+    7.3
+   ],
+   "to": [
+    12.3,
+    7.3
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t126",
+   "at": [
+    6.888,
+    8.9
+   ],
+   "text": "strain at the detector (4 s window)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g127",
+   "role": "wave",
+   "strokeWidth": 3,
+   "domain": [
+    6.9,
+    12.3
+   ],
+   "fn": "7.3+0.3*am*sin(533*fv*(x-6.9))",
+   "samples": 400,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s128",
+   "from": [
+    6.9,
+    7.3
+   ],
+   "to": [
+    12.3,
+    7.3
+   ],
+   "role": "no",
+   "strokeWidth": 3,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t129",
+   "at": [
+    6.45,
+    5.5
+   ],
+   "text": "orbital frequency = {{fo|2}} × (s = 4 is 1.00)",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t130",
+   "at": [
+    6.45,
+    4.55
+   ],
+   "text": "wave frequency = 2 × orbital = {{fg|2}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t131",
+   "at": [
+    6.45,
+    3.6
+   ],
+   "text": "amplitude at the detector = {{am|2}} ×",
+   "role": "wave",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t132",
+   "at": [
+    6.45,
+    2.6
+   ],
+   "text": "ILLUSTRATIVE: Newtonian orbit law, huge exaggeration",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Wide orbit",
+   "text": "At separation 4 the orbital frequency is the reference **1.00** and the wave frequency is **2.00** (twice the orbital frequency).",
+   "actions": [
+    {
+     "set": {
+      "s": 4,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Closer",
+   "text": "Halve the separation to 2. Kepler: f ∝ s^(−3/2), so the orbit is **2.83 times** faster. The wave frequency is **5.66** and the amplitude **doubles**.",
+   "actions": [
+    {
+     "tween": {
+      "s": 2
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s2",
+   "title": "Merger",
+   "text": "At separation 1 the orbital frequency is **8.00**. The ripples get faster and stronger: a **chirp** just before the masses merge.",
+   "actions": [
+    {
+     "tween": {
+      "s": 1
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wrong idea",
+   "text": "One mass that does not move makes a static dent in space-time, **not ripples**. Waves need **accelerating** masses.",
+   "actions": [
+    {
+     "set": {
+      "wr": 1,
+      "s": 4
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Orbital frequency (×)",
+   "value": "fo",
+   "role": "w1"
+  },
+  {
+   "label": "Wave frequency (×)",
+   "value": "fg",
+   "role": "ans"
+  },
+  {
+   "label": "Relative amplitude",
+   "value": "am",
+   "role": "wave"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Orbital frequency",
+   "tex": "f_{orb} \\\\propto s^{-3/2}",
+   "text": "Kepler: closer orbits are faster."
+  },
+  {
+   "title": "Wave frequency",
+   "tex": "f_{gw} = 2 f_{orb}",
+   "text": "Two crests per orbit."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "As the two masses get closer, the frequency of the waves:",
+   "options": [
+    {
+     "id": "a",
+     "label": "rises"
+    },
+    {
+     "id": "b",
+     "label": "falls"
+    },
+    {
+     "id": "c",
+     "label": "stays the same"
+    }
+   ],
+   "answer": "a",
+   "hint": "Closer orbits are faster.",
+   "explain": "f ∝ s^(−3/2): smaller s gives a larger frequency."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The separation is halved. By what factor does the orbital (and wave) frequency increase?",
+   "answer": 2.83,
+   "hint": "f ∝ s^(−3/2), so factor = 2^(3/2).",
+   "explain": "2^(3/2) = 2.83.",
+   "tolerance": 0.07
+  }
+ ],
+ "takeaways": [
+  "Gravitational waves come from accelerating masses, such as an orbiting pair.",
+  "f_gw = 2 f_orb and f_orb ∝ s^(−3/2): the frequency rises as the masses close in.",
+  "A single still mass sends no waves."
+ ],
+ "notes": [
+  "Illustrative: Newtonian orbit law and a hugely exaggerated amplitude."
+ ],
+ "scene3d": {
+  "type": "wv-gw-binary",
+  "label": "3-D binary and ripples"
+ }
+}

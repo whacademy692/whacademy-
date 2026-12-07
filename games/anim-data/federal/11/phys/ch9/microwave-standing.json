@@ -1,0 +1,788 @@
+{
+ "id": "g11-phys-c9-microwave-standing",
+ "title": "Microwave probe",
+ "summary": "Microwaves reflected from a metal plate make a standing wave. A probe finds the minima, and their spacing is half a wavelength.",
+ "alt": "A transmitter, a metal plate, a draggable probe with a meter needle, and a graph of the reading against distance from the plate.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "f",
+   "label": "Frequency f (GHz)",
+   "type": "number",
+   "min": 8,
+   "max": 12,
+   "step": 0.1,
+   "default": 10,
+   "role": "warm"
+  },
+  {
+   "id": "x",
+   "label": "Probe distance x from the plate (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 0.1,
+   "default": 5,
+   "role": "w1"
+  },
+  {
+   "id": "R",
+   "label": "Reflection strength R",
+   "type": "number",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.9,
+   "role": "w2"
+  },
+  {
+   "id": "mys",
+   "label": "Mystery source (hide f)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: minimum spacing = λ",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "rA",
+   "label": "Mark A (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 0.1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "rB",
+   "label": "Mark B (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 0.1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "ni",
+   "label": "Intervals between A and B",
+   "type": "number",
+   "min": 1,
+   "max": 8,
+   "step": 1,
+   "default": 5,
+   "role": "ans"
+  }
+ ],
+ "derived": {
+  "fe": "if(mys>0.5,9,f)",
+  "lam": "30/fe",
+  "sp": "lam/2",
+  "pct": "100*(1+sq(R)-2*R*cos(720*x/lam))/sq(1+R)",
+  "th": "180-1.8*pct",
+  "xw": "2.2+0.3*x",
+  "dd": "rB-rA",
+  "fest": "if(dd>0.05,15*ni/dd,0)",
+  "fwr": "if(dd>0.05,30*ni/dd,0)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s397",
+   "from": [
+    2.2,
+    9.9
+   ],
+   "to": [
+    2.2,
+    14.0
+   ],
+   "role": "wall",
+   "strokeWidth": 8
+  },
+  {
+   "type": "text",
+   "id": "t398",
+   "at": [
+    2.2,
+    14.5
+   ],
+   "text": "metal plate",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r399",
+   "x": 11.5,
+   "y": 11.1,
+   "w": 1.0,
+   "h": 1.8,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t400",
+   "at": [
+    10.295,
+    10.7
+   ],
+   "text": "source",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s401",
+   "from": [
+    2.2,
+    10.4
+   ],
+   "to": [
+    11.2,
+    10.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "repeat",
+   "id": "rp403",
+   "count": 7,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s402",
+    "from": [
+     "2.2+1.5*i",
+     10.2
+    ],
+    "to": [
+     "2.2+1.5*i",
+     10.6
+    ],
+    "role": "wall",
+    "strokeWidth": 1.5
+   }
+  },
+  {
+   "type": "text",
+   "id": "t404",
+   "at": [
+    2.2,
+    9.9
+   ],
+   "text": "0 cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t405",
+   "at": [
+    5.2,
+    9.9
+   ],
+   "text": "10 cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t406",
+   "at": [
+    8.2,
+    9.9
+   ],
+   "text": "20 cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t407",
+   "at": [
+    10.412,
+    9.9
+   ],
+   "text": "30 cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s408",
+   "from": [
+    11.8,
+    12.0
+   ],
+   "to": [
+    "xw+0.15",
+    12.0
+   ],
+   "role": "warm",
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s409",
+   "from": [
+    "xw",
+    10.4
+   ],
+   "to": [
+    "xw",
+    12.4
+   ],
+   "role": "w1",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "text",
+   "id": "t410",
+   "at": [
+    "xw+0.9",
+    12.9
+   ],
+   "text": "probe",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t411",
+   "at": [
+    7.71,
+    14.5
+   ],
+   "text": "f = {{fe|1}} GHz   λ = {{lam|2}} cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mys<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t412",
+   "at": [
+    7.8,
+    14.5
+   ],
+   "text": "f = ?  (use the minima)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "mys>0.5"
+  },
+  {
+   "type": "arc",
+   "id": "a413",
+   "c": [
+    3.0,
+    7.0
+   ],
+   "r": 1.6,
+   "from": 0,
+   "to": 180,
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s414",
+   "from": [
+    3.0,
+    7.0
+   ],
+   "to": [
+    "3.0+1.5*cos(th)",
+    "7.0+1.5*sin(th)"
+   ],
+   "role": "sum",
+   "strokeWidth": 4
+  },
+  {
+   "type": "circle",
+   "id": "c415",
+   "c": [
+    3.0,
+    7.0
+   ],
+   "r": 0.12,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "t416",
+   "at": [
+    2.4,
+    5.9
+   ],
+   "text": "meter {{pct|1}} %",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t417",
+   "at": [
+    8.7,
+    8.7
+   ],
+   "text": "x = {{x|1}} cm",
+   "role": "w1",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "button",
+   "id": "b418",
+   "at": [
+    7.2,
+    7.5
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Mark A",
+   "role": "w1",
+   "press": [
+    {
+     "set": "rA",
+     "to": "x"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b419",
+   "at": [
+    9.9,
+    7.5
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Mark B",
+   "role": "w1",
+   "press": [
+    {
+     "set": "rB",
+     "to": "x"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t420",
+   "at": [
+    8.7,
+    6.5
+   ],
+   "text": "A = {{rA|1}} cm    B = {{rB|1}} cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t421",
+   "at": [
+    8.3,
+    5.7
+   ],
+   "text": "f (marks) = {{fest|1}} GHz",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t422",
+   "at": [
+    8.3,
+    5.85
+   ],
+   "text": "✗ if spacing = λ:",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t423",
+   "at": [
+    8.3,
+    5.25
+   ],
+   "text": "f = {{fwr|1}} GHz (double!)",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s424",
+   "from": [
+    1.6,
+    1.0
+   ],
+   "to": [
+    12.2,
+    1.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s425",
+   "from": [
+    1.6,
+    1.0
+   ],
+   "to": [
+    1.6,
+    4.5
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t426",
+   "at": [
+    6.9,
+    4.6
+   ],
+   "text": "reading against distance (0 to 30 cm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g427",
+   "role": "sum",
+   "strokeWidth": 3,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "1.0+3.3*(1+sq(R)-2*R*cos(720*30*(x-1.6)/10.6/lam))/sq(1+R)",
+   "samples": 500
+  },
+  {
+   "type": "circle",
+   "id": "c428",
+   "c": [
+    "1.6+10.6*x/30",
+    "1.0+3.3*pct/100"
+   ],
+   "r": 0.16,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "xw",
+    12.0
+   ],
+   "drag": {
+    "x": "(px-2.2)/0.3"
+   },
+   "role": "w1",
+   "label": "drag the probe"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Standing wave",
+   "text": "The plate reflects the microwaves. At 10.0 GHz λ = c/f = **3.00 cm**. Waves going and returning make fixed minima and maxima in front of the plate.",
+   "actions": [
+    {
+     "set": {
+      "f": 10,
+      "x": 5,
+      "R": 0.9,
+      "mys": 0,
+      "wr": 0,
+      "rA": 0,
+      "rB": 0,
+      "ni": 5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "At the plate",
+   "text": "At **x = 0** the reading is **0.3 %**: a minimum, because the reflected wave cancels the incident wave.",
+   "actions": [
+    {
+     "set": {
+      "x": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "First maximum",
+   "text": "At **x = 0.75 cm** (λ/4) the reading is **100 %**.",
+   "actions": [
+    {
+     "tween": {
+      "x": 0.75
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Next minimum",
+   "text": "Move out to **x = 1.50 cm**. The reading is a minimum again, so the minima are **λ/2** apart.",
+   "actions": [
+    {
+     "tween": {
+      "x": 1.5
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Measure f",
+   "text": "Five intervals from the plate to the sixth minimum span **7.5 cm**. So λ/2 = 7.5 / 5 = 1.50 cm, λ = 3.00 cm and f = c/λ = **10.0 GHz**.",
+   "actions": [
+    {
+     "set": {
+      "x": 7.5,
+      "rA": 0,
+      "rB": 7.5,
+      "ni": 5
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Mystery source",
+   "text": "The frequency is now hidden. Move the probe, press **Mark A** at a minimum, then **Mark B** at a minimum five intervals later, and read f.",
+   "actions": [
+    {
+     "set": {
+      "mys": 1,
+      "rA": 0,
+      "rB": 0,
+      "x": 3,
+      "ni": 5
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s6",
+   "title": "Wrong idea",
+   "text": "If you wrongly use **spacing = λ**, you get **twice** the true frequency (20.0 GHz). The true spacing is λ/2.",
+   "actions": [
+    {
+     "set": {
+      "mys": 0,
+      "wr": 1,
+      "rA": 0,
+      "rB": 7.5,
+      "ni": 5
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Reading (%)",
+   "value": "pct",
+   "role": "sum"
+  },
+  {
+   "label": "Minimum spacing λ/2 (cm)",
+   "value": "sp",
+   "role": "wall"
+  },
+  {
+   "label": "f from marks (GHz)",
+   "value": "fest",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Wavelength",
+   "tex": "\\lambda = \\dfrac{c}{f}",
+   "text": "c = 3.00 × 10⁸ m/s."
+  },
+  {
+   "title": "Reading",
+   "tex": "I \\propto 1 + R^2 - 2R\\cos\\left(\\dfrac{4\\pi x}{\\lambda}\\right)",
+   "text": "x is the distance from the plate."
+  },
+  {
+   "title": "Minima",
+   "tex": "x_{min} = \\dfrac{n\\lambda}{2}",
+   "text": "Spacing λ/2."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The spacing between two neighbouring minima is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "λ"
+    },
+    {
+     "id": "b",
+     "label": "λ/2"
+    }
+   ],
+   "answer": "b",
+   "hint": "The reading repeats when 720 x / λ goes round 360°.",
+   "explain": "The cosine repeats every x = λ/2."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Marks A = 0 and B = 7.5 cm with 5 intervals. What is f (GHz)?",
+   "answer": 10,
+   "hint": "λ/2 = 7.5/5, then f = c/λ.",
+   "explain": "λ/2 = 1.50 cm, λ = 3.00 cm, f = 30/3.00 = 10.0 GHz.",
+   "tolerance": 0.2,
+   "unit": "GHz"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Mystery source: find its frequency (GHz) from the minima.",
+   "answer": 9.0,
+   "hint": "Mark two minima, count the intervals, then f = 15 × intervals / (B − A).",
+   "explain": "λ/2 = 1.667 cm, λ = 3.33 cm, f = 30/3.33 = 9.0 GHz.",
+   "tolerance": 0.2,
+   "unit": "GHz"
+  }
+ ],
+ "takeaways": [
+  "A plate makes a standing wave with minima λ/2 apart.",
+  "Measure several intervals, divide, then use f = c/λ.",
+  "The reading at the plate is a minimum."
+ ],
+ "notes": [
+  "Idealised plane waves. The needle is not damped."
+ ]
+}

@@ -1,0 +1,586 @@
+{
+ "id": "g11-phys-c9-air-column",
+ "title": "Open and closed pipes",
+ "summary": "The ends of a pipe decide which wavelengths fit. An open pipe has all harmonics; a closed pipe has only the odd ones and a fundamental half as high.",
+ "alt": "A pipe with oscillating air dots, a displacement graph, and a strip showing which frequencies are allowed.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "node": {
+   "label": "Node",
+   "color": "#475569",
+   "text": "A point that never moves.",
+   "legend": true
+  },
+  "anti": {
+   "label": "Antinode",
+   "color": "#d97706",
+   "text": "A point of maximum motion.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "cl",
+   "label": "Closed at the left end",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "L",
+   "label": "Length L (m)",
+   "type": "number",
+   "min": 0.2,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 0.5,
+   "role": "wall"
+  },
+  {
+   "id": "n",
+   "label": "Mode number n",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "default": 1,
+   "role": "warm"
+  },
+  {
+   "id": "v",
+   "label": "Speed of sound v (m/s)",
+   "type": "number",
+   "min": 330,
+   "max": 350,
+   "step": 1,
+   "default": 340,
+   "role": "wall"
+  },
+  {
+   "id": "pr",
+   "label": "Show the pressure graph instead",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: a closed pipe has 2f₁",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "ck",
+   "label": "oscillation",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "speed": 0.6,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "fn": "if(cl>0.5,(2*n-1)*v/(4*L),n*v/(2*L))",
+  "lamn": "if(cl>0.5,4*L/(2*n-1),2*L/n)",
+  "hn": "if(cl>0.5,2*n-1,n)",
+  "f1": "if(cl>0.5,v/(4*L),v/(2*L))",
+  "nn": "if(cl>0.5,n,n)",
+  "an": "if(cl>0.5,n,n+1)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r335",
+   "x": 2.0,
+   "y": 10.9,
+   "w": 9.0,
+   "h": 2.2,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s336",
+   "from": [
+    2.0,
+    10.9
+   ],
+   "to": [
+    2.0,
+    13.1
+   ],
+   "role": "wall",
+   "strokeWidth": 7,
+   "visible": "cl>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t337",
+   "at": [
+    1.8,
+    13.5
+   ],
+   "text": "closed end",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "cl>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t338",
+   "at": [
+    10.06,
+    13.5
+   ],
+   "text": "open end",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp340",
+   "count": 45,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c339",
+    "c": [
+     "2.0+9.0*(mod(i,15)+0.5)/15+0.35*if(cl>0.5,sin(90*(2*n-1)*((mod(i,15)+0.5)/15)),cos(180*n*((mod(i,15)+0.5)/15)))*cos(360*ck)",
+     "12.0-0.6+0.6*floor(i/15)"
+    ],
+    "r": 0.1,
+    "role": "w1",
+    "fill": "w1",
+    "fillOpacity": 0.9,
+    "strokeWidth": 1
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s341",
+   "from": [
+    2.0,
+    8.9
+   ],
+   "to": [
+    11.0,
+    8.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "plot",
+   "id": "g342",
+   "role": "sum",
+   "strokeWidth": 3.5,
+   "domain": [
+    2.0,
+    11.0
+   ],
+   "fn": "8.9+1.1*if(cl>0.5,sin(90*(2*n-1)*((x-2.0)/9.0)),cos(180*n*((x-2.0)/9.0)))",
+   "samples": 300,
+   "visible": "pr<0.5 && wr<0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g343",
+   "role": "w2",
+   "strokeWidth": 3.5,
+   "domain": [
+    2.0,
+    11.0
+   ],
+   "fn": "8.9+1.1*if(cl>0.5,cos(90*(2*n-1)*((x-2.0)/9.0)),sin(180*n*((x-2.0)/9.0)))",
+   "samples": 300,
+   "visible": "pr>0.5 && wr<0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g344",
+   "role": "no",
+   "strokeWidth": 3.5,
+   "domain": [
+    2.0,
+    11.0
+   ],
+   "fn": "8.9+1.1*sin(180*n*((x-2.0)/9.0))",
+   "dash": [
+    6,
+    5
+   ],
+   "samples": 300,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t345",
+   "at": [
+    6.45,
+    8.1
+   ],
+   "text": "displacement of the air (teal)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t346",
+   "at": [
+    6.45,
+    7.5
+   ],
+   "text": "· pressure (magenta, toggle)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t347",
+   "at": [
+    6.45,
+    8.1
+   ],
+   "text": "✗ a node forced at the open mouth:",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t348",
+   "at": [
+    6.418,
+    7.5
+   ],
+   "text": "impossible, the open end is an antinode",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t349",
+   "at": [
+    6.45,
+    6.65
+   ],
+   "text": "harmonic number {{hn|0}}:  λ",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t350",
+   "at": [
+    6.45,
+    5.9
+   ],
+   "text": "= {{lamn|3}} m   f = {{fn|1}} Hz",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t351",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "fundamental f₁ = {{f1|1}} Hz",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s352",
+   "from": [
+    1.2,
+    4.2
+   ],
+   "to": [
+    12.0,
+    4.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t353",
+   "at": [
+    6.45,
+    3.4
+   ],
+   "text": "allowed frequencies (0 to 3000 Hz)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp355",
+   "count": 5,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s354",
+    "from": [
+     "1.2+10.8*min(if(cl>0.5,(2*(i+1)-1)*v/(4*L),(i+1)*v/(2*L)),3000)/3000",
+     3.9
+    ],
+    "to": [
+     "1.2+10.8*min(if(cl>0.5,(2*(i+1)-1)*v/(4*L),(i+1)*v/(2*L)),3000)/3000",
+     4.9
+    ],
+    "role": "anti",
+    "strokeWidth": 4,
+    "visible": "if(cl>0.5,(2*(i+1)-1)*v/(4*L),(i+1)*v/(2*L))<3000"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c356",
+   "c": [
+    "1.2+10.8*min(fn,3000)/3000",
+    4.4
+   ],
+   "r": 0.2,
+   "role": "sum",
+   "fill": "sum",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "fn<3000"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Open pipe, n = 1",
+   "text": "An open pipe of 0.50 m with v = 340 m/s: the air moves freely at **both** ends (antinodes), so λ = 2L = 1.00 m and f₁ = **340 Hz**.",
+   "actions": [
+    {
+     "set": {
+      "cl": 0,
+      "L": 0.5,
+      "n": 1,
+      "v": 340,
+      "wr": 0,
+      "pr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "More modes",
+   "text": "n = 2 and 3 give **680 Hz** and **1020 Hz**: f = n v / 2L, all harmonics.",
+   "actions": [
+    {
+     "set": {
+      "n": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Close one end",
+   "text": "Close the left end. The closed end must be a **node**, so the longest wave is λ = 4L. The fundamental falls to **170 Hz**, half of the open pipe.",
+   "actions": [
+    {
+     "set": {
+      "cl": 1,
+      "n": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Only odd harmonics",
+   "text": "Closed pipe: 170, 510, 850 Hz … The frequencies are f₁, 3f₁, 5f₁. **Only odd harmonics** fit between a node and an antinode.",
+   "actions": [
+    {
+     "set": {
+      "n": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "A closed pipe does **not** have 2f₁. That pattern needs a node at the open mouth, and an open mouth is an **antinode**.",
+   "actions": [
+    {
+     "set": {
+      "n": 1,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Design a pipe",
+   "text": "A closed pipe for a 256 Hz fundamental needs L = v/4f = 340/1024 = **0.332 m**.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "cl": 1,
+      "n": 1,
+      "L": 0.33
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Wavelength (m)",
+   "value": "lamn",
+   "role": "ans"
+  },
+  {
+   "label": "Frequency (Hz)",
+   "value": "fn",
+   "role": "sum"
+  },
+  {
+   "label": "Harmonic number",
+   "value": "hn",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Open pipe",
+   "tex": "f_n = \\dfrac{n v}{2L},\\quad \\lambda_n = \\dfrac{2L}{n}",
+   "text": "n = 1, 2, 3 …"
+  },
+  {
+   "title": "Closed pipe",
+   "tex": "f_n = \\dfrac{(2n-1) v}{4L},\\quad \\lambda_n = \\dfrac{4L}{2n-1}",
+   "text": "Odd harmonics only."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Closing one end of an open pipe makes the fundamental:",
+   "options": [
+    {
+     "id": "a",
+     "label": "higher"
+    },
+    {
+     "id": "b",
+     "label": "lower"
+    }
+   ],
+   "answer": "b",
+   "hint": "Closed pipe: λ = 4L.",
+   "explain": "λ doubles (4L instead of 2L), so the fundamental frequency halves."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A closed pipe has a fundamental of 256 Hz (v = 340 m/s). What length L (m)?",
+   "answer": 0.33,
+   "hint": "f₁ = v / 4L.",
+   "explain": "L = 340 / (4 × 256) = 0.332 m.",
+   "tolerance": 0.01,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "Open end: antinode of displacement. Closed end: node.",
+  "Open pipe: f = n v / 2L. Closed pipe: f = (2n − 1) v / 4L.",
+  "A closed pipe is half as high as an open one of the same length."
+ ],
+ "notes": [
+  "End corrections are neglected."
+ ]
+}

@@ -1,0 +1,474 @@
+{
+ "id": "g11-phys-c9-d-malus",
+ "title": "Malus's law",
+ "summary": "Step by step: split the electric field into a part along the analyser axis and a part across it. Only the part along the axis passes, so I = I₀ cos²θ.",
+ "alt": "A field arrow at angle θ to the analyser axis, its two components, and an intensity bar.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "e": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "The electric part of a light wave.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Angle θ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "default": 30,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "c": "cos(th)",
+  "Ir": "sq(cos(th))",
+  "ex": "3.2*cos(th)",
+  "ey": "3.2*sin(th)",
+  "bw": "4.6*sq(cos(th))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s643",
+   "from": [
+    0.3999999999999999,
+    10.0
+   ],
+   "to": [
+    7.8,
+    10.0
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t644",
+   "at": [
+    7.9,
+    9.5
+   ],
+   "text": "axis",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v645",
+   "from": [
+    4.0,
+    10.0
+   ],
+   "to": [
+    "4.0+ex",
+    "10.0+ey"
+   ],
+   "role": "e",
+   "strokeWidth": 5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t646",
+   "at": [
+    "4.0+ex*0.5-0.5",
+    "10.0+ey*0.5+0.4"
+   ],
+   "text": "E₀",
+   "role": "e",
+   "size": "m",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "arc",
+   "id": "a647",
+   "c": [
+    4.0,
+    10.0
+   ],
+   "r": 1.0,
+   "from": 0,
+   "to": "th",
+   "role": "warm",
+   "strokeWidth": 3,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t648",
+   "at": [
+    5.5,
+    10.4
+   ],
+   "text": "θ",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v649",
+   "from": [
+    4.0,
+    10.0
+   ],
+   "to": [
+    "4.0+ex",
+    10.0
+   ],
+   "role": "ok",
+   "strokeWidth": 5,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t650",
+   "at": [
+    "4.0+ex*0.5",
+    9.4
+   ],
+   "text": "E₀ cos θ",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v651",
+   "from": [
+    "4.0+ex",
+    10.0
+   ],
+   "to": [
+    "4.0+ex",
+    "10.0+ey"
+   ],
+   "role": "no",
+   "strokeWidth": 5,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t652",
+   "at": [
+    "4.0+ex+0.9",
+    "10.0+ey*0.5"
+   ],
+   "text": "E₀ sin θ",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t653",
+   "at": [
+    6.45,
+    6.6
+   ],
+   "text": "only E₀ cos θ passes",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t654",
+   "at": [
+    6.45,
+    5.6
+   ],
+   "text": "intensity ∝ (amplitude)²",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t655",
+   "at": [
+    6.45,
+    4.7
+   ],
+   "text": "I / I₀ = cos²θ = {{Ir|3}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r656",
+   "x": 2.0,
+   "y": 2.7,
+   "w": 4.6,
+   "h": 0.6,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "rect",
+   "id": "r657",
+   "x": 2.0,
+   "y": 2.7,
+   "w": "bw",
+   "h": 0.6,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.6,
+   "strokeWidth": 2,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t658",
+   "at": [
+    4.3,
+    2.0
+   ],
+   "text": "transmitted intensity",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t659",
+   "at": [
+    9.5,
+    2.9
+   ],
+   "text": "θ = 60°: 0.25 I₀",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t660",
+   "at": [
+    9.5,
+    2.1
+   ],
+   "text": "θ = 90°: 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Field and axis",
+   "text": "Plane-polarised light has its electric field E₀ at an angle θ to the analyser axis. Here θ = 30°.",
+   "actions": [
+    {
+     "set": {
+      "th": 30
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Resolve the field",
+   "text": "Split E₀ into **E₀ cos θ** along the axis and **E₀ sin θ** across it.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "What passes",
+   "text": "Only the part along the axis gets through: E = E₀ cos θ.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Intensity",
+   "text": "Intensity is proportional to amplitude squared: I / I₀ = E₀² cos²θ / E₀².",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Malus’s law",
+   "text": "**I = I₀ cos²θ.** At θ = 30° the intensity is 0.75 I₀. Drag θ through 0°, 60°, 90°.",
+   "actions": [
+    {
+     "tween": {
+      "th": 60
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Check",
+   "text": "θ = 60° gives **0.25 I₀**; θ = 90° gives **0** (crossed polaroids).",
+   "actions": [
+    {
+     "set": {
+      "th": 90
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "I / I₀",
+   "value": "Ir",
+   "role": "ans"
+  },
+  {
+   "label": "cos θ",
+   "value": "c",
+   "role": "ok"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Malus's law",
+   "tex": "I = I_0\\cos^2\\theta",
+   "text": "θ is the angle between the field and the analyser axis."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "θ = 60°. What fraction of I₀ passes the analyser? (decimal)",
+   "answer": 0.25,
+   "hint": "I = I₀ cos²θ.",
+   "explain": "cos 60° = 0.5, squared 0.25.",
+   "tolerance": 0.01
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Check",
+   "prompt": "At θ = 90° the transmitted intensity is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "I₀"
+    },
+    {
+     "id": "b",
+     "label": "0.5 I₀"
+    },
+    {
+     "id": "c",
+     "label": "0"
+    }
+   ],
+   "answer": "c",
+   "hint": "cos 90° = 0.",
+   "explain": "The whole field is across the axis, so nothing passes."
+  }
+ ],
+ "takeaways": [
+  "Only E₀ cos θ passes.",
+  "Intensity ∝ E², so I = I₀ cos²θ.",
+  "Crossed polaroids (90°) block all light."
+ ]
+}

@@ -1,0 +1,605 @@
+{
+ "id": "g11-phys-c9-doppler-source",
+ "title": "Moving source Doppler lab",
+ "summary": "A moving source squeezes the waves in front of it and stretches them behind. The wavelength in air changes, but the speed of sound does not.",
+ "alt": "A road seen from above with a moving horn, circular wavefronts that stay where they were made, listener A ahead and listener B behind.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "wave": {
+   "label": "Wave",
+   "color": "#0e7c86",
+   "text": "The wave, its crests and its motion.",
+   "legend": true
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, observer or source.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "f",
+   "label": "Source frequency f (Hz)",
+   "type": "number",
+   "min": 100,
+   "max": 1000,
+   "step": 1,
+   "default": 500,
+   "role": "warm"
+  },
+  {
+   "id": "vS",
+   "label": "Source speed vS (m/s)",
+   "type": "number",
+   "min": 0,
+   "max": 170,
+   "step": 1,
+   "default": 20,
+   "role": "w1"
+  },
+  {
+   "id": "v",
+   "label": "Speed of sound v (m/s)",
+   "type": "number",
+   "min": 320,
+   "max": 350,
+   "step": 1,
+   "default": 340,
+   "role": "wall"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: circles move with the source",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 6,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "lam": "v/f",
+  "lamA": "(v-vS)/f",
+  "lamB": "(v+vS)/f",
+  "fA": "v*f/(v-vS)",
+  "fB": "v*f/(v+vS)",
+  "u": "vS/v*1.4",
+  "xs": "3.4+u*t",
+  "nA": "max(0,floor((t-8.299999999999999/1.4)/(0.6*(1-u/1.4)))+1)",
+  "nB": "max(0,floor((t-2.2/1.4)/(0.6*(1+u/1.4)))+1)",
+  "nW": "max(0,floor((t-8.299999999999999/1.4)/0.6)+1)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s144",
+   "from": [
+    0.4,
+    9.85
+   ],
+   "to": [
+    12.5,
+    9.85
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "repeat",
+   "id": "rp146",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c145",
+    "c": [
+     "if(wr>0.5,xs,3.4+u*(t-mod(t-i*0.6,4.8)))",
+     10.4
+    ],
+    "r": "1.4*mod(t-i*0.6,4.8)",
+    "role": "wave",
+    "fill": false,
+    "fillOpacity": 0.0,
+    "strokeWidth": 1.8,
+    "visible": "t-mod(t-i*0.6,4.8)>=0 && mod(t-i*0.6,4.8)<4.6"
+   }
+  },
+  {
+   "type": "rect",
+   "id": "r147",
+   "x": "xs-0.38",
+   "y": 10.02,
+   "w": 0.76,
+   "h": 0.5,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c148",
+   "c": [
+    "xs-0.2",
+    9.950000000000001
+   ],
+   "r": 0.13,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "circle",
+   "id": "c149",
+   "c": [
+    "xs+0.2",
+    9.950000000000001
+   ],
+   "r": 0.13,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 1,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "circle",
+   "id": "c150",
+   "c": [
+    11.7,
+    10.4
+   ],
+   "r": 0.2,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t151",
+   "at": [
+    10.857,
+    11.05
+   ],
+   "text": "A",
+   "role": "w1",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t152",
+   "at": [
+    10.412,
+    9.25
+   ],
+   "text": "ahead",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c153",
+   "c": [
+    1.2,
+    10.4
+   ],
+   "r": 0.2,
+   "role": "w2",
+   "fill": "w2",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t154",
+   "at": [
+    1.2,
+    11.05
+   ],
+   "text": "B",
+   "role": "w2",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t155",
+   "at": [
+    1.2,
+    9.25
+   ],
+   "text": "behind",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t156",
+   "at": [
+    9.473,
+    11.8
+   ],
+   "text": "crests: {{nA|0}}",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t157",
+   "at": [
+    1.677,
+    11.8
+   ],
+   "text": "crests: {{nB|0}}",
+   "role": "w2",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t158",
+   "at": [
+    9.473,
+    11.8
+   ],
+   "text": "crests: {{nW|0}}",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t159",
+   "at": [
+    1.677,
+    11.8
+   ],
+   "text": "crests: {{nW|0}}",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t160",
+   "at": [
+    6.45,
+    7.7
+   ],
+   "text": "λ = {{lam|3}} m · front λ′A =",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t160b",
+   "at": [
+    6.45,
+    7.1
+   ],
+   "text": "{{lamA|3}} m · back λ′B = {{lamB|3}} m",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t161",
+   "at": [
+    6.45,
+    7.7
+   ],
+   "text": "✗ concentric circles: A and",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t161b",
+   "at": [
+    6.45,
+    7.1
+   ],
+   "text": "B would both hear {{f|0}} Hz",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t162",
+   "at": [
+    6.45,
+    6.35
+   ],
+   "text": "f′A = v f / (v − vS) = {{fA|1}} Hz",
+   "role": "w1",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t163",
+   "at": [
+    6.45,
+    5.3
+   ],
+   "text": "f′B = v f / (v + vS) = {{fB|1}} Hz",
+   "role": "w2",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t164",
+   "at": [
+    6.45,
+    4.25
+   ],
+   "text": "speed of sound: unchanged, still v = {{v|0}} m/s",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t165",
+   "at": [
+    6.45,
+    3.55
+   ],
+   "text": "circles stay where they were",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t165b",
+   "at": [
+    6.45,
+    2.95
+   ],
+   "text": "born; time is slowed down",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Source at rest",
+   "text": "With vS = 0 the circles are **concentric** and A and B both hear **500 Hz**. The wavelength is λ = v / f = 0.680 m.",
+   "actions": [
+    {
+     "set": {
+      "vS": 0,
+      "f": 500,
+      "v": 340,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Source at 20 m/s",
+   "text": "Now the circles are **bunched up in front** and **stretched behind**: λ′A = 0.640 m and λ′B = 0.720 m. A hears **531.25 Hz** (about 531), B hears **472.2 Hz**.",
+   "actions": [
+    {
+     "set": {
+      "vS": 20
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Speed of the waves",
+   "text": "The waves still move out at **v = 340 m/s** in air. Only the spacing changed, because each crest starts from a new place.",
+   "actions": [
+    {
+     "set": {
+      "vS": 20
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Very fast source",
+   "text": "At vS = 170 m/s (half of v) A hears **1000 Hz** and B hears **333.3 Hz**.",
+   "actions": [
+    {
+     "set": {
+      "vS": 170
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "If the circles moved with the source they would be concentric, and nobody would hear any change. They do not: every crest stays where it was made.",
+   "actions": [
+    {
+     "set": {
+      "vS": 20,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "λ (m)",
+   "value": "lam",
+   "role": "wall"
+  },
+  {
+   "label": "λ′ front (m)",
+   "value": "lamA",
+   "role": "w1"
+  },
+  {
+   "label": "λ′ back (m)",
+   "value": "lamB",
+   "role": "w2"
+  },
+  {
+   "label": "f′ at A (Hz)",
+   "value": "fA",
+   "role": "w1"
+  },
+  {
+   "label": "f′ at B (Hz)",
+   "value": "fB",
+   "role": "w2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Wavelength in front",
+   "tex": "\\\\lambda'_A = \\\\dfrac{v - v_S}{f}",
+   "text": "Shorter in front of the source."
+  },
+  {
+   "title": "Frequency heard in front",
+   "tex": "f'_A = \\\\dfrac{v\\\\, f}{v - v_S}",
+   "text": "Higher."
+  },
+  {
+   "title": "Frequency heard behind",
+   "tex": "f'_B = \\\\dfrac{v\\\\, f}{v + v_S}",
+   "text": "Lower."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At 20 m/s listener A hears a higher frequency. The speed of A’s waves in air is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "bigger"
+    },
+    {
+     "id": "b",
+     "label": "the same"
+    },
+    {
+     "id": "c",
+     "label": "smaller"
+    }
+   ],
+   "answer": "b",
+   "hint": "Does the source change the air?",
+   "explain": "The speed of sound depends on the air, not on the source. Only the wavelength changes."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "f = 500 Hz and v = 340 m/s. What source speed vS (m/s) makes A hear 550 Hz?",
+   "answer": 30.9,
+   "hint": "Use f′ = v f / (v − vS) and solve for vS.",
+   "explain": "550 = 340 × 500 / (340 − vS), so 340 − vS = 309.1 and vS = 30.9 m/s.",
+   "tolerance": 0.6,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "A moving source changes the wavelength in air, not the speed of sound.",
+  "Towards the listener: f′ = v f / (v − vS). Away: f′ = v f / (v + vS).",
+  "Each crest keeps going from where it was made."
+ ],
+ "notes": [
+  "The motion is in slow motion. The source speed must be less than the speed of sound."
+ ]
+}

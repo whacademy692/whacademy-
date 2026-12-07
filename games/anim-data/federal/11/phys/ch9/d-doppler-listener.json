@@ -1,0 +1,510 @@
+{
+ "id": "g11-phys-c9-d-doppler-listener",
+ "title": "Listener moves: f′ = (v ± v_L) / v × f",
+ "summary": "Step by step: the wavelength stays the same, the listener meets the waves faster (or slower), so more (or fewer) waves arrive each second.",
+ "alt": "A source, a moving listener, arrows for the sound speed and the listener speed, and a built-up equation.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "ray": {
+   "label": "Ray / direction",
+   "color": "#0891b2",
+   "text": "Direction of travel.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "vl",
+   "label": "Listener speed v_L (m/s)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 20,
+   "role": "w2"
+  },
+  {
+   "id": "dir",
+   "label": "Listener moves",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "towards the source"
+    },
+    {
+     "value": -1,
+     "label": "away from the source"
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "label": "Source frequency f (Hz)",
+   "type": "number",
+   "min": 200,
+   "max": 1000,
+   "step": 10,
+   "default": 500,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "lam": "340/f",
+  "vrel": "340+dir*vl",
+  "fp": "vrel/lam",
+  "ra": "vrel/340",
+  "lw": "4.0*vl/340*3",
+  "wl": "5.0*0.3"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c564",
+   "c": [
+    1.4,
+    11.6
+   ],
+   "r": 0.4,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t565",
+   "at": [
+    1.677,
+    10.6
+   ],
+   "text": "source (rest)",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp567",
+   "count": 6,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s566",
+    "from": [
+     "2.4+1.3*i",
+     10.4
+    ],
+    "to": [
+     "2.4+1.3*i",
+     12.8
+    ],
+    "role": "w1",
+    "strokeWidth": 2.5
+   }
+  },
+  {
+   "type": "segment",
+   "id": "s568",
+   "from": [
+    2.4,
+    13.4
+   ],
+   "to": [
+    3.7,
+    13.4
+   ],
+   "role": "w1",
+   "strokeWidth": 2,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t569",
+   "at": [
+    3.05,
+    13.9
+   ],
+   "text": "λ",
+   "role": "w1",
+   "size": "m",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t570",
+   "at": [
+    5.948,
+    14.5
+   ],
+   "text": "the wavelength in the air stays λ = {{lam|3}} m",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c571",
+   "c": [
+    "9.5-dir*0.0",
+    11.6
+   ],
+   "r": 0.4,
+   "role": "w2",
+   "fill": "w2",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t572",
+   "at": [
+    9.5,
+    10.6
+   ],
+   "text": "listener",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v573",
+   "from": [
+    9.5,
+    12.4
+   ],
+   "to": [
+    "9.5-dir*lw",
+    12.4
+   ],
+   "role": "w2",
+   "strokeWidth": 5,
+   "visible": "vl>0"
+  },
+  {
+   "type": "text",
+   "id": "t574",
+   "at": [
+    9.238,
+    12.9
+   ],
+   "text": "v_L = {{vl|0}} m/s",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v575",
+   "from": [
+    5.0,
+    9.0
+   ],
+   "to": [
+    8.0,
+    9.0
+   ],
+   "role": "ray",
+   "strokeWidth": 5,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t576",
+   "at": [
+    6.5,
+    9.5
+   ],
+   "text": "sound v = 340 m/s",
+   "role": "ray",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v577",
+   "from": [
+    5.0,
+    8.0
+   ],
+   "to": [
+    "5.0+3*vrel/340",
+    8.0
+   ],
+   "role": "sum",
+   "strokeWidth": 5,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t578",
+   "at": [
+    6.5,
+    8.5
+   ],
+   "text": "relative to listener: {{vrel|0}} m/s",
+   "role": "sum",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t579",
+   "at": [
+    6.45,
+    6.6
+   ],
+   "text": "waves received per second",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t580",
+   "at": [
+    6.45,
+    5.7
+   ],
+   "text": "f′ = v_rel / λ = {{fp|1}} Hz",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t581",
+   "at": [
+    6.45,
+    4.5
+   ],
+   "text": "put λ = v / f:  f′ = {{ra|3}} × f",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t582",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "higher pitch",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "dir>0",
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t583",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "lower pitch",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "dir<0",
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The listener moves",
+   "text": "The source is at rest. The listener walks towards it at v_L = 20 m/s. The sound travels at v = 340 m/s.",
+   "actions": [
+    {
+     "set": {
+      "vl": 20,
+      "dir": 1,
+      "f": 500
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Relative speed",
+   "text": "Relative to the **listener**, the waves arrive at v + v_L = **360 m/s**.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "λ does not change",
+   "text": "The source is at rest, so the wavelength in the air is still λ = v / f = **0.680 m**.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Waves per second",
+   "text": "Waves received per second: f′ = (v + v_L) / λ = 360 / 0.680 = **529.4 Hz**.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Use λ = v / f",
+   "text": "f′ = (v + v_L) / v × f = **1.059 f**. The ratio is more than 1, so the pitch rises.",
+   "actions": [],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Moving away",
+   "text": "If the listener moves **away**, the relative speed is v − v_L = 320 m/s. Then f′ = (v − v_L)/v × f = **470.6 Hz**: lower.",
+   "actions": [
+    {
+     "set": {
+      "dir": -1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Apparent frequency f′ (Hz)",
+   "value": "fp",
+   "role": "ans"
+  },
+  {
+   "label": "Ratio f′ / f",
+   "value": "ra",
+   "role": "warm"
+  },
+  {
+   "label": "Relative speed (m/s)",
+   "value": "vrel",
+   "role": "sum"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Listener towards",
+   "tex": "f' = \\dfrac{v+v_L}{v}\\,f",
+   "text": "Eq. 9.2"
+  },
+  {
+   "title": "Listener away",
+   "tex": "f' = \\dfrac{v-v_L}{v}\\,f",
+   "text": "Eq. 9.3"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "v = 340 m/s and v_L = 20 m/s towards the source. What is the relative speed (m/s)?",
+   "answer": 360,
+   "hint": "Add the speeds.",
+   "explain": "v + v_L = 340 + 20 = 360 m/s.",
+   "tolerance": 1,
+   "unit": "m/s"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "f = 500 Hz. What is f′ (Hz) for the listener moving towards the source at 20 m/s?",
+   "answer": 529.4,
+   "hint": "f′ = (v + v_L) / v × f.",
+   "explain": "f′ = 360/340 × 500 = 529.4 Hz.",
+   "tolerance": 1.5,
+   "unit": "Hz"
+  }
+ ],
+ "takeaways": [
+  "The wavelength in the air is unchanged.",
+  "Relative speed is v + v_L (towards) or v − v_L (away).",
+  "f′ = (v ± v_L) / v × f."
+ ]
+}

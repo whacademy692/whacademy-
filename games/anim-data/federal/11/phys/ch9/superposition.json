@@ -1,0 +1,599 @@
+{
+ "id": "g11-phys-c9-superposition",
+ "title": "Superposition adder",
+ "summary": "The resultant displacement is the signed sum of the two displacements at the same point and the same instant.",
+ "alt": "Three graphs one above the other: wave 1, wave 2 and their sum, with a cursor and arrows added tip to tail.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "A1",
+   "label": "Amplitude A₁",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.5,
+   "default": 3,
+   "role": "w1"
+  },
+  {
+   "id": "A2",
+   "label": "Amplitude A₂",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.5,
+   "default": 2,
+   "role": "w2"
+  },
+  {
+   "id": "T1",
+   "label": "Period T₁ (s)",
+   "type": "number",
+   "min": 2,
+   "max": 8,
+   "step": 1,
+   "default": 8,
+   "role": "w1"
+  },
+  {
+   "id": "T2",
+   "label": "Period T₂ (s)",
+   "type": "number",
+   "min": 2,
+   "max": 8,
+   "step": 1,
+   "default": 4,
+   "role": "w2"
+  },
+  {
+   "id": "ph",
+   "label": "Phase of wave 2 φ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "step": 15,
+   "default": 0,
+   "role": "w2"
+  },
+  {
+   "id": "tc",
+   "label": "Cursor time t (s)",
+   "type": "number",
+   "min": 0,
+   "max": 8,
+   "step": 0.1,
+   "default": 1,
+   "role": "warm"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: add sizes only",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "y1": "A1*sin(360*tc/T1)",
+  "y2": "A2*sin(360*tc/T2+ph)",
+  "y": "y1+y2",
+  "xc": "1.6+1.2*tc",
+  "ya": "abs(y1)+abs(y2)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s209",
+   "from": [
+    1.6,
+    13.2
+   ],
+   "to": [
+    11.2,
+    13.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s210",
+   "from": [
+    1.6,
+    11.7
+   ],
+   "to": [
+    1.6,
+    14.7
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t211",
+   "at": [
+    1.8,
+    14.799999999999999
+   ],
+   "text": "y₁",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s212",
+   "from": [
+    1.6,
+    10.3
+   ],
+   "to": [
+    11.2,
+    10.3
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s213",
+   "from": [
+    1.6,
+    8.8
+   ],
+   "to": [
+    1.6,
+    11.8
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t214",
+   "at": [
+    1.8,
+    11.9
+   ],
+   "text": "y₂",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s215",
+   "from": [
+    1.6,
+    6.6
+   ],
+   "to": [
+    11.2,
+    6.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s216",
+   "from": [
+    1.6,
+    3.8
+   ],
+   "to": [
+    1.6,
+    9.399999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t217",
+   "at": [
+    1.8,
+    9.5
+   ],
+   "text": "y = y₁ + y₂",
+   "role": "sum",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g218",
+   "role": "w1",
+   "strokeWidth": 3.2,
+   "domain": [
+    1.6,
+    11.2
+   ],
+   "fn": "13.2+0.26*A1*sin(360*(x-1.6)/1.2/T1)",
+   "samples": 300
+  },
+  {
+   "type": "plot",
+   "id": "g219",
+   "role": "w2",
+   "strokeWidth": 3.2,
+   "domain": [
+    1.6,
+    11.2
+   ],
+   "fn": "10.3+0.26*A2*sin(360*(x-1.6)/1.2/T2+ph)",
+   "samples": 300
+  },
+  {
+   "type": "plot",
+   "id": "g220",
+   "role": "sum",
+   "strokeWidth": 3.5,
+   "domain": [
+    1.6,
+    11.2
+   ],
+   "fn": "6.6+0.26*(A1*sin(360*(x-1.6)/1.2/T1)+A2*sin(360*(x-1.6)/1.2/T2+ph))",
+   "samples": 300
+  },
+  {
+   "type": "plot",
+   "id": "g221",
+   "role": "no",
+   "strokeWidth": 2,
+   "domain": [
+    1.6,
+    11.2
+   ],
+   "fn": "6.6+0.26*(abs(A1*sin(360*(x-1.6)/1.2/T1))+abs(A2*sin(360*(x-1.6)/1.2/T2+ph)))",
+   "dash": [
+    6,
+    5
+   ],
+   "samples": 300,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s222",
+   "from": [
+    "xc",
+    3.6999999999999997
+   ],
+   "to": [
+    "xc",
+    14.7
+   ],
+   "role": "warm",
+   "strokeWidth": 2,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c223",
+   "c": [
+    "xc",
+    "13.2+0.26*y1"
+   ],
+   "r": 0.15,
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c224",
+   "c": [
+    "xc",
+    "10.3+0.26*y2"
+   ],
+   "r": 0.15,
+   "role": "w2",
+   "fill": "w2",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c225",
+   "c": [
+    "xc",
+    "6.6+0.26*y"
+   ],
+   "r": 0.15,
+   "role": "sum",
+   "fill": "sum",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v226",
+   "from": [
+    12.4,
+    6.6
+   ],
+   "to": [
+    12.4,
+    "6.6+0.26*y1"
+   ],
+   "role": "w1",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "vector",
+   "id": "v227",
+   "from": [
+    12.4,
+    "6.6+0.26*y1"
+   ],
+   "to": [
+    12.4,
+    "6.6+0.26*y"
+   ],
+   "role": "w2",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "text",
+   "id": "t228",
+   "at": [
+    6.45,
+    3.4
+   ],
+   "text": "at t = {{tc|1}} s:   y₁ = {{y1|2}}    y₂ = {{y2|2}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t229",
+   "at": [
+    6.45,
+    2.5
+   ],
+   "text": "y = y₁ + y₂ = {{y|2}}",
+   "role": "sum",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t230",
+   "at": [
+    6.45,
+    2.5
+   ],
+   "text": "✗ sizes only gives {{ya|2}}, but the true sum is {{y|2}}",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t231",
+   "at": [
+    6.45,
+    1.6
+   ],
+   "text": "signed sum: crest + trough partly cancel",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Add at one instant",
+   "text": "At t = 1 s: y₁ = **+2.12** and y₂ = **+2.00**, so y = **+4.12**. Add the signed values at the same time.",
+   "actions": [
+    {
+     "set": {
+      "A1": 3,
+      "A2": 2,
+      "T1": 8,
+      "T2": 4,
+      "ph": 0,
+      "tc": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "A later instant",
+   "text": "At t = 3 s: y₁ = +2.12 but y₂ = **−2.00**. The sum is only **+0.12**. A crest and a trough partly cancel.",
+   "actions": [
+    {
+     "tween": {
+      "tc": 3
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Two equal waves",
+   "text": "Set A₁ = A₂ = 3 and T₁ = T₂ = 4. In phase (φ = 0) the sum has **twice** the amplitude.",
+   "actions": [
+    {
+     "set": {
+      "A1": 3,
+      "A2": 3,
+      "T1": 4,
+      "T2": 4,
+      "ph": 0,
+      "tc": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Opposite phase",
+   "text": "Make φ = **180°**. Every crest meets a trough, so y = **0 at all times**.",
+   "actions": [
+    {
+     "set": {
+      "ph": 180
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "Adding only the sizes |y₁| + |y₂| (dashed) is wrong. The signs matter, so the true sum is smaller wherever one wave is negative.",
+   "actions": [
+    {
+     "set": {
+      "ph": 0,
+      "A1": 3,
+      "A2": 2,
+      "T1": 8,
+      "T2": 4,
+      "wr": 1,
+      "tc": 3
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "y₁ at cursor",
+   "value": "y1",
+   "role": "w1"
+  },
+  {
+   "label": "y₂ at cursor",
+   "value": "y2",
+   "role": "w2"
+  },
+  {
+   "label": "Resultant y",
+   "value": "y",
+   "role": "sum"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Superposition",
+   "tex": "y = y_1 + y_2",
+   "text": "Add the displacements at the same point and the same instant, with signs."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "y₁ = +4.0 and y₂ = −1.5 at the same instant. The resultant is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "+2.5"
+    },
+    {
+     "id": "b",
+     "label": "+5.5"
+    },
+    {
+     "id": "c",
+     "label": "−2.5"
+    }
+   ],
+   "answer": "a",
+   "hint": "Add with signs.",
+   "explain": "4.0 + (−1.5) = +2.5."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A₁ = A₂ = 3 and T₁ = T₂ = 4 s. What phase φ (degrees) makes y = 0 at all times?",
+   "answer": 180,
+   "hint": "The waves must be exactly opposite.",
+   "explain": "φ = 180° makes y₂ = −y₁ always.",
+   "tolerance": 8,
+   "unit": "°"
+  }
+ ],
+ "takeaways": [
+  "Resultant displacement = signed sum of the individual displacements.",
+  "Equal waves in phase double the amplitude; in opposite phase they cancel completely."
+ ]
+}

@@ -1,0 +1,791 @@
+{
+ "id": "g11-phys-c9-interferometer",
+ "title": "Interferometer detector",
+ "summary": "A tiny change in one arm turns a dark spot bright. Two detectors seeing the same chirp a few milliseconds apart show a real wave.",
+ "alt": "An L-shaped interferometer, three returning-wave traces and a chirp seen by two detectors.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "ray": {
+   "label": "Ray / direction",
+   "color": "#0891b2",
+   "text": "Direction of travel.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "dl",
+   "label": "Display arm change δ (wavelengths)",
+   "type": "number",
+   "min": -0.5,
+   "max": 0.5,
+   "step": 0.01,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "wv",
+   "label": "Play wave",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 0,
+     "label": "Sinusoid"
+    },
+    {
+     "value": 1,
+     "label": "Chirp"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: both arms stretch equally",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "nz",
+   "label": "Local noise",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "tc",
+   "label": "Time (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 0.4,
+   "step": 0.005,
+   "default": 0,
+   "speed": 0.08,
+   "loop": "repeat"
+  }
+ ],
+ "derived": {
+  "de": "if(wr>0.5,0,dl)",
+  "I": "100*sq(sin(180*de))",
+  "mx": "6.0+0.4*dl",
+  "my": "14.3-0.4*dl*(1-2*wr)",
+  "rI": "0.15+0.5*I/100",
+  "dB": "180-360*de"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c502",
+   "c": [
+    0.9,
+    12.2
+   ],
+   "r": 0.28,
+   "role": "ray",
+   "fill": "ray",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t503",
+   "at": [
+    0.9,
+    11.4
+   ],
+   "text": "laser",
+   "role": "ray",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s504",
+   "from": [
+    1.2,
+    12.2
+   ],
+   "to": [
+    2.8,
+    12.2
+   ],
+   "role": "ray",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s505",
+   "from": [
+    2.8,
+    12.2
+   ],
+   "to": [
+    "mx",
+    12.2
+   ],
+   "role": "ray",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s506",
+   "from": [
+    2.8,
+    12.2
+   ],
+   "to": [
+    2.8,
+    "my"
+   ],
+   "role": "ray",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s507",
+   "from": [
+    2.8,
+    12.2
+   ],
+   "to": [
+    2.8,
+    10.2
+   ],
+   "role": "sum",
+   "strokeWidth": 3
+  },
+  {
+   "type": "polygon",
+   "id": "pg508",
+   "pts": [
+    [
+     2.4,
+     11.8
+    ],
+    [
+     3.2,
+     12.6
+    ],
+    [
+     3.4,
+     12.4
+    ],
+    [
+     2.6,
+     11.6
+    ]
+   ],
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.5,
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s509",
+   "from": [
+    "mx",
+    11.6
+   ],
+   "to": [
+    "mx",
+    12.8
+   ],
+   "role": "wall",
+   "strokeWidth": 6
+  },
+  {
+   "type": "segment",
+   "id": "s510",
+   "from": [
+    2.2,
+    "my"
+   ],
+   "to": [
+    3.4,
+    "my"
+   ],
+   "role": "wall",
+   "strokeWidth": 6
+  },
+  {
+   "type": "text",
+   "id": "t511",
+   "at": [
+    "mx-0.6",
+    13.5
+   ],
+   "text": "mirror X",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t512",
+   "at": [
+    4.0,
+    "my"
+   ],
+   "text": "mirror Y",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c513",
+   "c": [
+    2.8,
+    9.8
+   ],
+   "r": "rI",
+   "role": "sum",
+   "fill": "sum",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t514",
+   "at": [
+    2.8,
+    8.9
+   ],
+   "text": "sensor",
+   "role": "sum",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t515",
+   "at": [
+    9.12,
+    14.3
+   ],
+   "text": "returning wave 1",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t516",
+   "at": [
+    9.12,
+    12.9
+   ],
+   "text": "returning wave 2",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t517",
+   "at": [
+    9.002,
+    11.5
+   ],
+   "text": "sum at the sensor",
+   "role": "sum",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g518",
+   "role": "w1",
+   "strokeWidth": 2.5,
+   "domain": [
+    7.2,
+    12.4
+   ],
+   "fn": "13.6+0.45*sin(1440*(x-7.2)/5.2)",
+   "samples": 240
+  },
+  {
+   "type": "plot",
+   "id": "g519",
+   "role": "w2",
+   "strokeWidth": 2.5,
+   "domain": [
+    7.2,
+    12.4
+   ],
+   "fn": "12.2+0.45*sin(1440*(x-7.2)/5.2+dB)",
+   "samples": 240
+  },
+  {
+   "type": "plot",
+   "id": "g520",
+   "role": "sum",
+   "strokeWidth": 3,
+   "domain": [
+    7.2,
+    12.4
+   ],
+   "fn": "10.8+0.45*(sin(1440*(x-7.2)/5.2)+sin(1440*(x-7.2)/5.2+dB))",
+   "samples": 240
+  },
+  {
+   "type": "text",
+   "id": "t521",
+   "at": [
+    5.4,
+    8.1
+   ],
+   "text": "δ = {{de|2}}  sensor = {{I|1}} %",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t522",
+   "at": [
+    7.0,
+    7.45
+   ],
+   "text": "✗ both arms longer by the",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t523",
+   "at": [
+    7.0,
+    6.85
+   ],
+   "text": "same amount: δ = 0, no signal",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t524",
+   "at": [
+    6.183,
+    7.45
+   ],
+   "text": "the same wave at two sites (not to scale)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s525",
+   "from": [
+    1.6,
+    5.7
+   ],
+   "to": [
+    12.2,
+    5.7
+   ],
+   "role": "wall",
+   "strokeWidth": 1
+  },
+  {
+   "type": "plot",
+   "id": "g526",
+   "role": "w1",
+   "strokeWidth": 2.3,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "5.7+0.7*if(wv>0.5,if(((x-1.6)/10.6*0.4-0)<0,0,if(((x-1.6)/10.6*0.4-0)<=0.2,((x-1.6)/10.6*0.4-0)/0.2*sin(360*(35*((x-1.6)/10.6*0.4-0)+287.5*((x-1.6)/10.6*0.4-0)*((x-1.6)/10.6*0.4-0))),exp(-(((x-1.6)/10.6*0.4-0)-0.2)/0.03)*sin(360*(18.5+150*(((x-1.6)/10.6*0.4-0)-0.2))))),sin(360*50*((x-1.6)/10.6*0.4-0)))",
+   "samples": 700
+  },
+  {
+   "type": "text",
+   "id": "t527",
+   "at": [
+    1.7000000000000002,
+    6.65
+   ],
+   "text": "site H",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s528",
+   "from": [
+    1.6,
+    3.9
+   ],
+   "to": [
+    12.2,
+    3.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1
+  },
+  {
+   "type": "plot",
+   "id": "g529",
+   "role": "w2",
+   "strokeWidth": 2.3,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "3.9+0.7*if(wv>0.5,if(((x-1.6)/10.6*0.4-0.007)<0,0,if(((x-1.6)/10.6*0.4-0.007)<=0.2,((x-1.6)/10.6*0.4-0.007)/0.2*sin(360*(35*((x-1.6)/10.6*0.4-0.007)+287.5*((x-1.6)/10.6*0.4-0.007)*((x-1.6)/10.6*0.4-0.007))),exp(-(((x-1.6)/10.6*0.4-0.007)-0.2)/0.03)*sin(360*(18.5+150*(((x-1.6)/10.6*0.4-0.007)-0.2))))),sin(360*50*((x-1.6)/10.6*0.4-0.007)))",
+   "samples": 700
+  },
+  {
+   "type": "text",
+   "id": "t530",
+   "at": [
+    2.382,
+    4.85
+   ],
+   "text": "site L (7 ms later)",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g531",
+   "role": "no",
+   "strokeWidth": 1.6,
+   "domain": [
+    1.6,
+    12.2
+   ],
+   "fn": "5.7+0.5*sin(5400*(x-1.6))*sin(1300*(x-1.6))*if(nz>0.5,1,0)",
+   "samples": 700
+  },
+  {
+   "type": "segment",
+   "id": "s532",
+   "from": [
+    "1.6+10.6*tc/0.4",
+    3.2
+   ],
+   "to": [
+    "1.6+10.6*tc/0.4",
+    6.9
+   ],
+   "role": "warm",
+   "strokeWidth": 1.8,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b533",
+   "at": [
+    9.9,
+    8.2
+   ],
+   "w": 2.0,
+   "h": 0.85,
+   "text": "Shake H",
+   "role": "no",
+   "press": [
+    {
+     "set": "nz",
+     "to": "1-nz"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t534",
+   "at": [
+    6.5,
+    2.8
+   ],
+   "text": "true numbers: h = 1×10⁻²¹, L = 4000 m, ΔL = 4×10⁻¹⁸ m",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t535",
+   "at": [
+    6.5,
+    2.2
+   ],
+   "text": "laser 1064 nm (infrared):",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t536",
+   "at": [
+    6.5,
+    1.6
+   ],
+   "text": "path difference / λ = 7.5×10⁻¹²",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t537",
+   "at": [
+    6.5,
+    1.0
+   ],
+   "text": "the display δ is exaggerated",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Dark port",
+   "text": "With **δ = 0** the two returning waves are opposite. They cancel and the sensor is **dark (0.0 %)**.",
+   "actions": [
+    {
+     "set": {
+      "dl": 0,
+      "wr": 0,
+      "wv": 1,
+      "nz": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Brightest",
+   "text": "Change the arm length until δ = **0.50** wavelength. The waves now add and the sensor is **brightest (100 %)**.",
+   "actions": [
+    {
+     "tween": {
+      "dl": 0.5
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Small changes",
+   "text": "**δ = 0.25** gives **50.0 %**. **δ = 0.10** gives **9.5 %**. The brightness follows sin²(180° × δ).",
+   "actions": [
+    {
+     "set": {
+      "dl": 0.1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "The real numbers",
+   "text": "A gravitational wave with h = 10⁻²¹ changes a 4000 m arm by only **4 × 10⁻¹⁸ m**. With 1064 nm light the path difference is **7.5 × 10⁻¹²** wavelengths: far smaller than the display δ.",
+   "actions": [
+    {
+     "set": {
+      "dl": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A chirp at two sites",
+   "text": "The wave is a **chirp**: the frequency rises from 35 to 150 Hz. The second detector sees the same chirp **7 ms later**. Press **Shake H** to add local noise to one detector only.",
+   "actions": [
+    {
+     "set": {
+      "wv": 1,
+      "nz": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "If both arms stretch by the **same** amount, the path difference stays zero and the sensor stays dark. A gravitational wave stretches one arm and squeezes the other.",
+   "actions": [
+    {
+     "set": {
+      "wr": 1,
+      "dl": 0.4
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "δ",
+   "value": "de",
+   "role": "warm"
+  },
+  {
+   "label": "Sensor (%)",
+   "value": "I",
+   "role": "sum"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Sensor output",
+   "tex": "I / I_{in} = \\sin^2(180^\\circ\\,\\delta)",
+   "text": "δ = path difference / λ."
+  },
+  {
+   "title": "Path difference",
+   "tex": "\\delta = \\dfrac{2\\,\\Delta L}{\\lambda}",
+   "text": "Light goes out and back."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At δ = 0.5 the sensor is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "dark"
+    },
+    {
+     "id": "b",
+     "label": "brightest"
+    }
+   ],
+   "answer": "b",
+   "hint": "I = sin²(180° × 0.5).",
+   "explain": "sin 90° = 1, so the sensor is brightest."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "What is the sensor brightness (%) at δ = 0.10?",
+   "answer": 9.5,
+   "hint": "I = 100 × sin²(18°).",
+   "explain": "sin 18° = 0.309, squared 0.0955: 9.5 %.",
+   "tolerance": 0.3,
+   "unit": "%"
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Real or noise?",
+   "prompt": "Which signal is a real gravitational wave?",
+   "options": [
+    {
+     "id": "a",
+     "label": "one detector only"
+    },
+    {
+     "id": "b",
+     "label": "both detectors with a small delay"
+    }
+   ],
+   "answer": "b",
+   "hint": "Local noise does not appear at both sites.",
+   "explain": "A real wave passes both sites a few milliseconds apart."
+  }
+ ],
+ "takeaways": [
+  "The sensor brightness follows sin²(180° δ).",
+  "A real wave shows in both detectors, a few ms apart.",
+  "The real changes are far tinier than the display δ."
+ ],
+ "notes": [
+  "ILLUSTRATIVE: the real detector has extra mirrors and signal processing; the chirp shape is simplified."
+ ]
+}

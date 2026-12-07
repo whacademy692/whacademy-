@@ -1,0 +1,473 @@
+{
+ "id": "g11-phys-c9-d-standing",
+ "title": "Equation of a stationary wave",
+ "summary": "Step by step: two equal waves in opposite directions add to 2 y₀ sin kx cos ωt, with nodes at multiples of λ/2.",
+ "alt": "A wave to the right, a wave to the left and their sum on one axis, with nodes and antinodes marked.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "node": {
+   "label": "Node",
+   "color": "#475569",
+   "text": "A point that never moves.",
+   "legend": true
+  },
+  "anti": {
+   "label": "Antinode",
+   "color": "#d97706",
+   "text": "A point of maximum motion.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "lam",
+   "label": "Wavelength λ (m)",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 0.5,
+   "default": 2,
+   "role": "wall"
+  },
+  {
+   "id": "t",
+   "label": "Time t / T",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "speed": 0.25,
+   "loop": "repeat",
+   "auto": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s624",
+   "from": [
+    1.4,
+    11.0
+   ],
+   "to": [
+    12.200000000000001,
+    11.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "plot",
+   "id": "g625",
+   "role": "w1",
+   "strokeWidth": 3,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "11.0+0.95*sin(360*((x-1.4)/2.7/lam-t))",
+   "samples": 400,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t626",
+   "at": [
+    6.45,
+    14.4
+   ],
+   "text": "y₁ = y₀ sin(kx − ωt)  → moves to +x",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "plot",
+   "id": "g627",
+   "role": "w2",
+   "strokeWidth": 3,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "11.0+0.95*sin(360*((x-1.4)/2.7/lam+t))",
+   "samples": 400,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t628",
+   "at": [
+    6.45,
+    13.6
+   ],
+   "text": "y₂ = y₀ sin(kx + ωt)  → moves to −x",
+   "role": "w2",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "plot",
+   "id": "g629",
+   "role": "sum",
+   "strokeWidth": 4.5,
+   "domain": [
+    1.4,
+    12.200000000000001
+   ],
+   "fn": "11.0+0.95*(sin(360*((x-1.4)/2.7/lam-t))+sin(360*((x-1.4)/2.7/lam+t)))",
+   "samples": 500,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t630",
+   "at": [
+    6.45,
+    6.7
+   ],
+   "text": "y = 2 y₀ sin kx · cos ωt",
+   "role": "sum",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t631",
+   "at": [
+    6.45,
+    5.8
+   ],
+   "text": "amplitude 2 y₀ sin kx depends on x",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t632",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "cos ωt: all points move together",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "repeat",
+   "id": "rp634",
+   "count": 9,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c633",
+    "c": [
+     "1.4+2.7*i*lam/2",
+     11.0
+    ],
+    "r": 0.17,
+    "role": "node",
+    "fill": "node",
+    "fillOpacity": 0.95,
+    "strokeWidth": 2,
+    "visible": "i*lam/2<=4.001"
+   },
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "repeat",
+   "id": "rp636",
+   "count": 9,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c635",
+    "c": [
+     "1.4+2.7*(i+0.5)*lam/2",
+     11.0
+    ],
+    "r": 0.17,
+    "role": "anti",
+    "fill": "anti",
+    "fillOpacity": 0.95,
+    "strokeWidth": 2,
+    "visible": "(i+0.5)*lam/2<=4.001"
+   },
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t637",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "nodes: x = 0, λ/2, λ …  (sin kx = 0)",
+   "role": "node",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t638",
+   "at": [
+    6.45,
+    2.9
+   ],
+   "text": "antinodes: x = λ/4, 3λ/4 …  (sin kx = ±1)",
+   "role": "anti",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v639",
+   "from": [
+    1.5999999999999999,
+    8.9
+   ],
+   "to": [
+    "1.4+2.7*lam/2-0.2",
+    8.9
+   ],
+   "role": "node",
+   "strokeWidth": 3,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t640",
+   "at": [
+    "1.4+2.7*lam/4",
+    8.3
+   ],
+   "text": "λ/2",
+   "role": "node",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v641",
+   "from": [
+    "1.4+2.7*lam/2+0.2",
+    8.9
+   ],
+   "to": [
+    "1.4+2.7*lam*0.75-0.2",
+    8.9
+   ],
+   "role": "anti",
+   "strokeWidth": 3,
+   "appear": "s5",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t642",
+   "at": [
+    "1.4+2.7*lam*0.625",
+    8.3
+   ],
+   "text": "λ/4",
+   "role": "anti",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Wave to the right",
+   "text": "A wave travelling towards +x: y₁ = y₀ sin(kx − ωt), with k = 2π/λ and ω = 2πf.",
+   "actions": [
+    {
+     "set": {
+      "lam": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Wave to the left",
+   "text": "An equal wave travelling towards −x: y₂ = y₀ sin(kx + ωt).",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Add them",
+   "text": "The thick red line is y = y₁ + y₂. It does **not** travel: it stays in place and only swells and shrinks.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Use the identity",
+   "text": "sin(α − β) + sin(α + β) = 2 sin α cos β gives **y = 2 y₀ sin kx cos ωt**.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Nodes",
+   "text": "Amplitude zero when sin kx = 0: x = 0, λ/2, λ, … **Nodes are λ/2 apart.**",
+   "actions": [],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Antinodes",
+   "text": "Amplitude largest when sin kx = ±1: x = λ/4, 3λ/4, … Node to nearest antinode: **λ/4**.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Wavelength λ (m)",
+   "value": "lam",
+   "role": "node"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Stationary wave",
+   "tex": "y = 2y_0\\sin kx\\,\\cos\\omega t",
+   "text": "k = 2π/λ."
+  },
+  {
+   "title": "Nodes",
+   "tex": "x = \\dfrac{n\\lambda}{2}",
+   "text": "n = 0, 1, 2 …"
+  },
+  {
+   "title": "Antinodes",
+   "tex": "x = \\left(n+\\tfrac12\\right)\\dfrac{\\lambda}{2}",
+   "text": "Halfway between nodes."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The sum of two equal opposite waves:",
+   "options": [
+    {
+     "id": "a",
+     "label": "travels to the right"
+    },
+    {
+     "id": "b",
+     "label": "stays in place and pulses"
+    }
+   ],
+   "answer": "b",
+   "hint": "Look at the thick line.",
+   "explain": "It is 2 y₀ sin kx cos ωt: the shape does not move."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "λ = 2 m. What is the distance (m) between neighbouring nodes?",
+   "answer": 1,
+   "hint": "Nodes are λ/2 apart.",
+   "explain": "λ/2 = 1.0 m.",
+   "tolerance": 0.05,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "y = 2 y₀ sin kx cos ωt.",
+  "Nodes are λ/2 apart.",
+  "Node to antinode is λ/4."
+ ]
+}

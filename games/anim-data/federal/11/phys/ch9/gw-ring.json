@@ -1,0 +1,415 @@
+{
+ "id": "g11-phys-c9-gw-ring",
+ "title": "Stretch and squeeze",
+ "summary": "A gravitational wave stretches space in one direction and squeezes it in the perpendicular one. The change is tiny; here it is hugely exaggerated.",
+ "alt": "A ring of 24 particles that becomes wide and short, then tall and narrow, as the wave passes.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "wave": {
+   "label": "Wave",
+   "color": "#0e7c86",
+   "text": "The wave, its crests and its motion.",
+   "legend": true
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "hd",
+   "label": "Displayed strain h (exaggerated)",
+   "type": "number",
+   "min": 0,
+   "max": 0.4,
+   "step": 0.02,
+   "default": 0.2,
+   "role": "warm"
+  },
+  {
+   "id": "per",
+   "label": "Wave period (s)",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 0.5,
+   "default": 2,
+   "role": "wall"
+  },
+  {
+   "id": "ph",
+   "label": "Phase of the wave (°)",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "step": 15,
+   "default": 0,
+   "role": "wave"
+  },
+  {
+   "id": "pat",
+   "label": "Cross pattern (extension)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "run",
+   "label": "Play",
+   "type": "toggle",
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: everything swells equally",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "c": "cos(ph)",
+  "ax": "1+hd/2*c",
+  "ay": "1-hd/2*c",
+  "df": "hd*c",
+  "dtrue": "4*c"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c133",
+   "c": [
+    6.45,
+    10.2
+   ],
+   "r": 2.7,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "repeat",
+   "id": "rp135",
+   "count": 24,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c134",
+    "c": [
+     "6.45+2.7*if(pat>0.5,cos(15*i)+hd/2*c*sin(15*i),cos(15*i)*(1+hd/2*c))",
+     "10.2+2.7*if(pat>0.5,sin(15*i)+hd/2*c*cos(15*i),sin(15*i)*(1-hd/2*c))"
+    ],
+    "r": 0.17,
+    "role": "wave",
+    "fill": "wave",
+    "fillOpacity": 0.9,
+    "strokeWidth": 1.5
+   },
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c136",
+   "c": [
+    6.45,
+    10.2
+   ],
+   "r": "2.7*(1+hd/2*c)",
+   "role": "no",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 3,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t137",
+   "at": [
+    6.45,
+    10.2
+   ],
+   "text": "✗",
+   "role": "no",
+   "size": "l",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t138",
+   "at": [
+    6.45,
+    14.0
+   ],
+   "text": "ring of free particles ·",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t138b",
+   "at": [
+    6.45,
+    13.4
+   ],
+   "text": "wave travels towards you",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t139",
+   "at": [
+    6.45,
+    6.0
+   ],
+   "text": "x arm = {{ax|3}}        y arm = {{ay|3}}",
+   "role": "wave",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t140",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "(ΔLx − ΔLy) / L = {{df|3}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t141",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "true h = 10⁻²¹, L = 4000 m:  ΔL = {{dtrue|2}} × 10⁻¹⁸ m",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t142",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "when the ring is widest it is shortest",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "c>0.95"
+  },
+  {
+   "type": "text",
+   "id": "t143",
+   "at": [
+    6.45,
+    2.1
+   ],
+   "text": "ILLUSTRATIVE: exaggerated about 10²⁰ times",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The ring at rest",
+   "text": "Phase 0° with h = 0.40: the x arm is **1.200** and the y arm **0.800**. The ring is **wide and short**.",
+   "actions": [
+    {
+     "set": {
+      "hd": 0.4,
+      "ph": 0,
+      "pat": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "A quarter period",
+   "text": "At **90°** the stretch passes through zero: x = 1.000 and y = 1.000. The ring is a perfect circle for an instant.",
+   "actions": [
+    {
+     "tween": {
+      "ph": 90
+     },
+     "at": 150,
+     "dur": 2000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The other half",
+   "text": "At **180°** the ring is **tall and narrow**: x = 0.800, y = 1.200. The waves stretch one direction and squeeze the other **at the same time**.",
+   "actions": [
+    {
+     "tween": {
+      "ph": 180
+     },
+     "at": 150,
+     "dur": 2000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wrong idea",
+   "text": "The ring does **not** swell equally in all directions. Along the travel direction nothing changes at all.",
+   "actions": [
+    {
+     "set": {
+      "wr": 1,
+      "ph": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "True size",
+   "text": "A real wave has h ≈ 10⁻²¹. On a 4 km arm that is a difference of only **4 × 10⁻¹⁸ m**, far smaller than a proton.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "hd": 0.04,
+      "ph": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "x arm (relative)",
+   "value": "ax",
+   "role": "wave"
+  },
+  {
+   "label": "y arm (relative)",
+   "value": "ay",
+   "role": "warm"
+  },
+  {
+   "label": "Difference ÷ L",
+   "value": "df",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Strain",
+   "tex": "h = \\\\dfrac{\\\\Delta L}{L}",
+   "text": "Change in length divided by length."
+  },
+  {
+   "title": "Plus pattern",
+   "tex": "x = x_0\\\\left(1 + \\\\tfrac h2\\\\cos\\\\omega t\\\\right),\\\\quad y = y_0\\\\left(1 - \\\\tfrac h2\\\\cos\\\\omega t\\\\right)",
+   "text": "No change along the travel direction."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "When the ring is widest (stretched along x) it is also:",
+   "options": [
+    {
+     "id": "a",
+     "label": "tallest"
+    },
+    {
+     "id": "b",
+     "label": "shortest"
+    }
+   ],
+   "answer": "b",
+   "hint": "The wave stretches one direction and squeezes the other.",
+   "explain": "x grows while y shrinks: widest means shortest."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "True strain h = 2 × 10⁻²¹ on a 4 km arm. What is ΔL, in units of 10⁻¹⁸ m?",
+   "answer": 8,
+   "hint": "ΔL = h × L.",
+   "explain": "ΔL = 2 × 10⁻²¹ × 4000 = 8 × 10⁻¹⁸ m.",
+   "tolerance": 0.1
+  }
+ ],
+ "takeaways": [
+  "A gravitational wave stretches in one direction and squeezes in the perpendicular one, then swaps.",
+  "Nothing changes along the direction of travel.",
+  "The real strain is about 10⁻²¹, so the displays are exaggerated."
+ ],
+ "notes": [
+  "Exaggerated about 10²⁰ times for display."
+ ],
+ "scene3d": {
+  "type": "wv-gw-ring",
+  "label": "3-D stretch and squeeze"
+ }
+}

@@ -1,0 +1,865 @@
+{
+ "id": "g11-phys-c9-resonance-tube",
+ "title": "Resonance tube experiment",
+ "summary": "Lower the water until the tube rings. Two resonances give the wavelength without knowing the end correction, and then v = f λ.",
+ "alt": "A vertical tube with a tuning fork at the top, a water level and a scale, a loudness bar and a notebook for two readings.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "fk",
+   "label": "Tuning fork (Hz)",
+   "type": "choice",
+   "default": 512,
+   "options": [
+    {
+     "value": 256,
+     "label": "256"
+    },
+    {
+     "value": 384,
+     "label": "384"
+    },
+    {
+     "value": 440,
+     "label": "440"
+    },
+    {
+     "value": 512,
+     "label": "512"
+    },
+    {
+     "value": 1024,
+     "label": "1024"
+    }
+   ]
+  },
+  {
+   "id": "tc",
+   "label": "Air temperature (°C)",
+   "type": "number",
+   "min": 0,
+   "max": 40,
+   "step": 0.2,
+   "default": 20,
+   "role": "warm"
+  },
+  {
+   "id": "Lc",
+   "label": "Air column length L (m)",
+   "type": "number",
+   "min": 0.02,
+   "max": 1.0,
+   "step": 0.001,
+   "default": 0.05,
+   "role": "w1"
+  },
+  {
+   "id": "r1",
+   "label": "recorded L1",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "r2",
+   "label": "recorded L2",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "chk",
+   "label": "Checked",
+   "type": "toggle",
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: v = f (L₂ − L₁)",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "vv": "332+0.61*tc",
+  "lt": "vv/fk",
+  "loud": "max(max(max(max(1/(1+sq((Lc-1*lt/4)/0.006)),1/(1+sq((Lc-3*lt/4)/0.006))),1/(1+sq((Lc-5*lt/4)/0.006))),1/(1+sq((Lc-7*lt/4)/0.006))),1/(1+sq((Lc-9*lt/4)/0.006)))",
+  "lm": "2*(r2-r1)",
+  "vm": "fk*lm",
+  "vw": "fk*(r2-r1)",
+  "ty": "14.2-10*Lc",
+  "bw": "5.0*loud"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c357",
+   "c": [
+    4.7,
+    14.6
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t358",
+   "at": [
+    7.4,
+    14.6
+   ],
+   "text": "fork {{fk|0}} Hz",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r359",
+   "x": 2.6,
+   "y": 4.2,
+   "w": 1.2,
+   "h": 10.0,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "r360",
+   "x": 2.6,
+   "y": 4.2,
+   "w": 1.2,
+   "h": "ty-4.2",
+   "role": "w1",
+   "fill": "w1",
+   "fillOpacity": 0.35,
+   "strokeWidth": 0
+  },
+  {
+   "type": "segment",
+   "id": "s361",
+   "from": [
+    2.6,
+    "ty"
+   ],
+   "to": [
+    3.8,
+    "ty"
+   ],
+   "role": "w1",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "s362",
+   "from": [
+    3.9,
+    14.2
+   ],
+   "to": [
+    4.15,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s363",
+   "from": [
+    3.9,
+    13.2
+   ],
+   "to": [
+    4.15,
+    13.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s364",
+   "from": [
+    3.9,
+    12.2
+   ],
+   "to": [
+    4.15,
+    12.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s365",
+   "from": [
+    3.9,
+    11.2
+   ],
+   "to": [
+    4.15,
+    11.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s366",
+   "from": [
+    3.9,
+    10.2
+   ],
+   "to": [
+    4.15,
+    10.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s367",
+   "from": [
+    3.9,
+    9.2
+   ],
+   "to": [
+    4.15,
+    9.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s368",
+   "from": [
+    3.9,
+    8.2
+   ],
+   "to": [
+    4.15,
+    8.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s369",
+   "from": [
+    3.9,
+    7.199999999999999
+   ],
+   "to": [
+    4.15,
+    7.199999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s370",
+   "from": [
+    3.9,
+    6.199999999999999
+   ],
+   "to": [
+    4.15,
+    6.199999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s371",
+   "from": [
+    3.9,
+    5.199999999999999
+   ],
+   "to": [
+    4.15,
+    5.199999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s372",
+   "from": [
+    3.9,
+    4.199999999999999
+   ],
+   "to": [
+    4.15,
+    4.199999999999999
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t373",
+   "at": [
+    5.2,
+    14.2
+   ],
+   "text": "0.0",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t374",
+   "at": [
+    5.2,
+    12.2
+   ],
+   "text": "0.2",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t375",
+   "at": [
+    5.2,
+    10.2
+   ],
+   "text": "0.4",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t376",
+   "at": [
+    5.2,
+    8.2
+   ],
+   "text": "0.6",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t377",
+   "at": [
+    5.2,
+    6.199999999999999
+   ],
+   "text": "0.8",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t378",
+   "at": [
+    5.2,
+    4.199999999999999
+   ],
+   "text": "1.0",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t379",
+   "at": [
+    2.6,
+    3.5
+   ],
+   "text": "L = {{Lc|3}} m",
+   "role": "w1",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r380",
+   "x": 6.2,
+   "y": 11.8,
+   "w": 5.2,
+   "h": 0.6,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r381",
+   "x": 6.2,
+   "y": 11.8,
+   "w": "bw",
+   "h": 0.6,
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.6,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t382",
+   "at": [
+    8.8,
+    12.7
+   ],
+   "text": "loudness {{loud|2}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r383",
+   "x": 6.0,
+   "y": 6.0,
+   "w": 6.2,
+   "h": 4.8,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t384",
+   "at": [
+    9.1,
+    10.3
+   ],
+   "text": "notebook",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t385",
+   "at": [
+    9.1,
+    9.3
+   ],
+   "text": "L₁ = {{r1|3}} m",
+   "role": "w1",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t386",
+   "at": [
+    9.1,
+    8.4
+   ],
+   "text": "L₂ = {{r2|3}} m",
+   "role": "w1",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t387",
+   "at": [
+    8.062,
+    7.4
+   ],
+   "text": "λ = 2 (L₂ − L₁) = {{lm|3}} m",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "visible": "chk>0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t388",
+   "at": [
+    9.1,
+    6.6
+   ],
+   "text": "v = f λ = {{vm|0}} m/s",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "chk>0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t389",
+   "at": [
+    9.0,
+    7.7
+   ],
+   "text": "✗ v = f (L₂ − L₁)",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "chk>0.5 && wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t390",
+   "at": [
+    7.71,
+    7.1
+   ],
+   "text": "= {{vw|0}} m/s (half the truth)",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "chk>0.5 && wr>0.5"
+  },
+  {
+   "type": "button",
+   "id": "b391",
+   "at": [
+    7.0,
+    5.0
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Record L₁",
+   "role": "w1",
+   "press": [
+    {
+     "set": "r1",
+     "to": "Lc"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b392",
+   "at": [
+    9.4,
+    5.0
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Record L₂",
+   "role": "w1",
+   "press": [
+    {
+     "set": "r2",
+     "to": "Lc"
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "b393",
+   "at": [
+    8.2,
+    3.9
+   ],
+   "w": 2.2,
+   "h": 0.85,
+   "text": "Check",
+   "role": "ok",
+   "press": [
+    {
+     "set": "chk",
+     "to": "1"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t394",
+   "at": [
+    8.4,
+    3.1
+   ],
+   "text": "v = 332 + 0.61 t",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t395",
+   "at": [
+    8.2,
+    2.5
+   ],
+   "text": "= {{vv|1}} m/s (true value)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t396",
+   "at": [
+    8.453,
+    1.9
+   ],
+   "text": "ILLUSTRATIVE: width of each resonance",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Fork and tube",
+   "text": "A 512 Hz fork at 20.0 °C: v = 332 + 0.61 × 20 = **344.2 m/s**, so λ = 0.672 m. Lower the water level (increase L) and listen for the loudness to peak.",
+   "actions": [
+    {
+     "set": {
+      "fk": 512,
+      "tc": 20,
+      "Lc": 0.05,
+      "r1": 0,
+      "r2": 0,
+      "chk": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "First resonance",
+   "text": "The first resonance is at L₁ = λ/4 = **0.168 m**. Press Record L₁.",
+   "actions": [
+    {
+     "tween": {
+      "Lc": 0.168
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Second resonance",
+   "text": "The next is at L₂ = 3λ/4 = **0.504 m**, about **3 ×** L₁. Press Record L₂, then Check.",
+   "actions": [
+    {
+     "tween": {
+      "Lc": 0.504
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Why two readings?",
+   "text": "The antinode sits a little **outside** the open end, so L₁ is not exactly λ/4. But the difference L₂ − L₁ = λ/2 does not depend on that end correction.",
+   "actions": [
+    {
+     "set": {
+      "r1": 0.168,
+      "r2": 0.504,
+      "chk": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "v = f (L₂ − L₁) gives **half** the true speed, because L₂ − L₁ is only λ/2.",
+   "actions": [
+    {
+     "set": {
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Your own readings",
+   "text": "Try a different fork. For 440 Hz the readings L₁ = 0.188 m and L₂ = 0.574 m give v = 2 × 440 × 0.386 = **340 m/s**.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "fk": 440,
+      "r1": 0.188,
+      "r2": 0.574,
+      "chk": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Air column L (m)",
+   "value": "Lc",
+   "role": "w1"
+  },
+  {
+   "label": "Loudness (0 to 1)",
+   "value": "loud",
+   "role": "ok"
+  },
+  {
+   "label": "Speed v = 332 + 0.61 t (m/s)",
+   "value": "vv",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Resonances",
+   "tex": "L = \\dfrac{(2n-1)\\lambda}{4}",
+   "text": "Closed at the water, open at the top."
+  },
+  {
+   "title": "Wavelength from two readings",
+   "tex": "\\lambda = 2\\,(L_2 - L_1)",
+   "text": "The end correction cancels."
+  },
+  {
+   "title": "Speed",
+   "tex": "v = f\\lambda,\\qquad v \\approx 332 + 0.61\\,t",
+   "text": "t in °C."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The first resonance is at L₁. The second resonance is at about:",
+   "options": [
+    {
+     "id": "a",
+     "label": "2 × L₁"
+    },
+    {
+     "id": "b",
+     "label": "3 × L₁"
+    },
+    {
+     "id": "c",
+     "label": "4 × L₁"
+    }
+   ],
+   "answer": "b",
+   "hint": "L = λ/4, then 3λ/4.",
+   "explain": "L₂ = 3λ/4 = 3 × (λ/4) = 3 L₁."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A 440 Hz fork gives L₁ = 0.188 m and L₂ = 0.574 m. What is the speed of sound (m/s)?",
+   "answer": 340,
+   "hint": "λ = 2(L₂ − L₁), then v = f λ.",
+   "explain": "λ = 2 × 0.386 = 0.772 m. v = 440 × 0.772 = 339.7 ≈ 340 m/s.",
+   "tolerance": 3,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "Closed tube resonances: L = λ/4, 3λ/4, 5λ/4 …",
+  "L₂ − L₁ = λ/2, so the end correction cancels.",
+  "v = f λ, and v rises with temperature (about 0.61 m/s per °C)."
+ ],
+ "notes": [
+  "End correction is ignored in the animation. Resonance width is illustrative."
+ ]
+}

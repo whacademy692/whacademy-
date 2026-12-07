@@ -1,0 +1,614 @@
+{
+ "id": "g11-phys-c9-two-path",
+ "title": "Sliding U-tube",
+ "summary": "Sound reaches the receiver along two paths. Pulling the slider out makes one path longer, and the sound fades to silence when the paths differ by half a wavelength.",
+ "alt": "A source on the left, a receiver on the right, a fixed top path and a lower path with a sliding U-shaped section, with a loudness bar.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "up": {
+   "label": "Upward / constructive",
+   "color": "#16a34a",
+   "text": "Crests, constructive interference, loud.",
+   "legend": true
+  },
+  "down": {
+   "label": "Downward / destructive",
+   "color": "#e11d48",
+   "text": "Troughs, destructive interference, quiet.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "f",
+   "label": "Source frequency f (Hz)",
+   "type": "number",
+   "min": 500,
+   "max": 2000,
+   "step": 50,
+   "default": 850,
+   "role": "warm"
+  },
+  {
+   "id": "x",
+   "label": "Slider pull x (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 0.1,
+   "default": 0,
+   "role": "w2"
+  },
+  {
+   "id": "pq",
+   "label": "Pinch the tube at Q (block the top path)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: d = x",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "lam": "340/f",
+  "d": "2*x",
+  "amp": "if(pq>0.5,1,2*abs(cos(180*d/(lam*100))))",
+  "ampw": "2*abs(cos(180*x/(lam*100)))",
+  "g": "0.1*x",
+  "xs1": "0.4+0*x",
+  "bw": "5.5*amp/2"
+ },
+ "shapes": [
+  {
+   "type": "polyline",
+   "id": "p245",
+   "pts": [
+    [
+     2.0,
+     11.0
+    ],
+    [
+     2.0,
+     13.4
+    ],
+    [
+     11.0,
+     13.4
+    ],
+    [
+     11.0,
+     11.0
+    ]
+   ],
+   "role": "w1",
+   "strokeWidth": 5,
+   "visible": "pq<0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p246",
+   "pts": [
+    [
+     2.0,
+     11.0
+    ],
+    [
+     2.0,
+     13.4
+    ],
+    [
+     4.5,
+     13.4
+    ]
+   ],
+   "role": "w1",
+   "strokeWidth": 5,
+   "visible": "pq>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t247",
+   "at": [
+    5.0,
+    14.0
+   ],
+   "text": "Q (pinched)",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "pq>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s248",
+   "from": [
+    4.2,
+    13.1
+   ],
+   "to": [
+    4.8,
+    13.7
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "visible": "pq>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s249",
+   "from": [
+    4.2,
+    13.7
+   ],
+   "to": [
+    4.8,
+    13.1
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "visible": "pq>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t250",
+   "at": [
+    6.5,
+    14.0
+   ],
+   "text": "fixed path",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "visible": "pq<0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "p251",
+   "pts": [
+    [
+     2.0,
+     11.0
+    ],
+    [
+     2.0,
+     8.6
+    ],
+    [
+     5.0,
+     8.6
+    ],
+    [
+     5.0,
+     "8.6-g"
+    ],
+    [
+     7.5,
+     "8.6-g"
+    ],
+    [
+     7.5,
+     8.6
+    ],
+    [
+     11.0,
+     8.6
+    ],
+    [
+     11.0,
+     11.0
+    ]
+   ],
+   "role": "w2",
+   "strokeWidth": 5
+  },
+  {
+   "type": "text",
+   "id": "t252",
+   "at": [
+    6.25,
+    "8.6-g-0.6"
+   ],
+   "text": "sliding U-tube",
+   "role": "w2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c253",
+   "c": [
+    2.0,
+    11.0
+   ],
+   "r": 0.35,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t254",
+   "at": [
+    2.0,
+    10.2
+   ],
+   "text": "source",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c255",
+   "c": [
+    11.0,
+    11.0
+   ],
+   "r": 0.35,
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t256",
+   "at": [
+    10.06,
+    10.2
+   ],
+   "text": "receiver",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r257",
+   "x": 2.4,
+   "y": 3.4,
+   "w": 8.1,
+   "h": 0.55,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r258",
+   "x": 2.4,
+   "y": 3.4,
+   "w": "bw*1.47",
+   "h": 0.55,
+   "role": "up",
+   "fill": "up",
+   "fillOpacity": 0.6,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t259",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "loudness",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t260",
+   "at": [
+    6.45,
+    6.0
+   ],
+   "text": "x = {{x|1}} cm     d = 2x = {{d|1}} cm",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t261",
+   "at": [
+    6.45,
+    6.3
+   ],
+   "text": "✗ d = x would give loudness",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t261b",
+   "at": [
+    6.45,
+    5.7
+   ],
+   "text": "{{ampw|2}}; the true value is {{amp|2}}",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t262",
+   "at": [
+    6.45,
+    5.1
+   ],
+   "text": "λ = v / f = {{lam|3}} m    amplitude = {{amp|2}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t263",
+   "at": [
+    6.45,
+    2.5
+   ],
+   "text": "silence when d = λ / 2, 3λ / 2 …",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t264",
+   "at": [
+    6.45,
+    1.6
+   ],
+   "text": "both arms of the U get longer, so d = 2x",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Loud at the start",
+   "text": "With x = 0 the two paths are equal, d = 0, and the waves add: loudness **2.00**.",
+   "actions": [
+    {
+     "set": {
+      "f": 850,
+      "x": 0,
+      "pq": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "First silence",
+   "text": "At 850 Hz λ = 0.400 m. Pull the slider out to **x = 10.0 cm**. Both arms are longer by 10 cm, so d = 20 cm = λ/2 and the sound **disappears**.",
+   "actions": [
+    {
+     "tween": {
+      "x": 10
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Pinch Q",
+   "text": "Pinch the tube at Q while it is silent. Only one path is left, so the sound **comes back** (loudness 1.00). The silence was cancellation, not a lack of sound.",
+   "actions": [
+    {
+     "set": {
+      "x": 10,
+      "pq": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Next loud place",
+   "text": "Un-pinch and pull on to **x = 20.0 cm**. d = λ and the waves add again.",
+   "actions": [
+    {
+     "set": {
+      "pq": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "x": 20
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "It is a common mistake to say d = x. Only one arm does **not** lengthen: both do, so d = **2x**. Using d = x puts the silence at the wrong place.",
+   "actions": [
+    {
+     "set": {
+      "x": 10,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Measure v",
+   "text": "At 1000 Hz the first silence is at x = 8.5 cm, so λ/2 = 17 cm and λ = 0.34 m. Then v = f λ = **340 m/s**.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "f": 1000,
+      "x": 8.5
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Wavelength λ (m)",
+   "value": "lam",
+   "role": "wall"
+  },
+  {
+   "label": "Path difference d (cm)",
+   "value": "d",
+   "role": "w2"
+  },
+  {
+   "label": "Loudness (0 to 2)",
+   "value": "amp",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Path difference",
+   "tex": "d = 2x",
+   "text": "Both arms of the U lengthen."
+  },
+  {
+   "title": "Silence",
+   "tex": "d = \\left(n + \\tfrac12\\right)\\lambda",
+   "text": "Destructive interference."
+  },
+  {
+   "title": "Speed from λ",
+   "tex": "v = f\\lambda",
+   "text": "Measure λ from the silences."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The sound is silent. You pinch the tube at Q. The sound:",
+   "options": [
+    {
+     "id": "a",
+     "label": "stays silent"
+    },
+    {
+     "id": "b",
+     "label": "returns"
+    }
+   ],
+   "answer": "b",
+   "hint": "Pinching Q blocks one path.",
+   "explain": "One path alone cannot cancel, so the sound returns."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "At 1000 Hz, at what slider position x (cm) is the first silence?",
+   "answer": 8.5,
+   "hint": "d = 2x = λ/2 with λ = v/f.",
+   "explain": "λ = 0.34 m, so d = 17 cm and x = 8.5 cm.",
+   "tolerance": 0.3,
+   "unit": "cm"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Using that result, what is the speed of sound (m/s)?",
+   "answer": 340,
+   "hint": "λ = 4x, then v = f λ.",
+   "explain": "λ = 4 × 8.5 cm = 0.340 m. v = 1000 × 0.340 = 340 m/s.",
+   "tolerance": 12,
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "Destructive interference when the path difference is half a wavelength.",
+  "Pulling the slider by x lengthens the path by 2x.",
+  "First silence at x = λ/4 gives λ and v."
+ ]
+}

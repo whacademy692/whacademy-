@@ -1,0 +1,558 @@
+{
+ "id": "g11-phys-c9-d-phasor-sum",
+ "title": "Two waves with phase difference φ",
+ "summary": "Step by step: add two equal arrows (phasors) with an angle φ between them. The resultant amplitude is 2 y₀ |cos(φ/2)|.",
+ "alt": "Two phasor arrows from the origin, their sum, and the three wave traces.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ph",
+   "label": "Phase difference φ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "step": 15,
+   "default": 90,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "yr": "2*abs(cos(ph/2))",
+  "ax": "1.9*cos(ph)",
+  "ay": "1.9*sin(ph)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s600",
+   "from": [
+    0.40000000000000036,
+    10.0
+   ],
+   "to": [
+    6.4,
+    10.0
+   ],
+   "role": "wall",
+   "strokeWidth": 1
+  },
+  {
+   "type": "segment",
+   "id": "s601",
+   "from": [
+    3.2,
+    7.2
+   ],
+   "to": [
+    3.2,
+    13.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1
+  },
+  {
+   "type": "vector",
+   "id": "v602",
+   "from": [
+    3.2,
+    10.0
+   ],
+   "to": [
+    5.1,
+    10.0
+   ],
+   "role": "w1",
+   "strokeWidth": 5,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t603",
+   "at": [
+    4.15,
+    9.45
+   ],
+   "text": "y₁ = y₀",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v604",
+   "from": [
+    3.2,
+    10.0
+   ],
+   "to": [
+    "3.2+ax",
+    "10.0+ay"
+   ],
+   "role": "w2",
+   "strokeWidth": 5,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t605",
+   "at": [
+    "3.2+ax*1.2",
+    "10.0+ay*1.2+0.35"
+   ],
+   "text": "y₂",
+   "role": "w2",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s606",
+   "from": [
+    "3.2+1.9",
+    10.0
+   ],
+   "to": [
+    "3.2+1.9+ax",
+    "10.0+ay"
+   ],
+   "role": "w2",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ],
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s607",
+   "from": [
+    "3.2+ax",
+    "10.0+ay"
+   ],
+   "to": [
+    "3.2+1.9+ax",
+    "10.0+ay"
+   ],
+   "role": "w1",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ],
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v608",
+   "from": [
+    3.2,
+    10.0
+   ],
+   "to": [
+    "3.2+1.9+ax",
+    "10.0+ay"
+   ],
+   "role": "sum",
+   "strokeWidth": 6,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t609",
+   "at": [
+    "3.2+(1.9+ax)*0.5+0.2",
+    "10.0+ay*0.5-0.6"
+   ],
+   "text": "y_R",
+   "role": "sum",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "arc",
+   "id": "a610",
+   "c": [
+    3.2,
+    10.0
+   ],
+   "r": 0.8,
+   "from": 0,
+   "to": "ph",
+   "role": "warm",
+   "strokeWidth": 3,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t611",
+   "at": [
+    "3.2+1.5*cos(ph/2)",
+    "10.0+1.5*sin(ph/2)"
+   ],
+   "text": "φ",
+   "role": "warm",
+   "size": "m",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t612",
+   "at": [
+    4.71,
+    6.3
+   ],
+   "text": "y_R = 2 y₀ |cos(φ/2)| = {{yr|2}} y₀",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s613",
+   "from": [
+    7.4,
+    12.3
+   ],
+   "to": [
+    12.2,
+    12.3
+   ],
+   "role": "wall",
+   "strokeWidth": 1,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s614",
+   "from": [
+    7.4,
+    10.4
+   ],
+   "to": [
+    12.2,
+    10.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s615",
+   "from": [
+    7.4,
+    7.6
+   ],
+   "to": [
+    12.2,
+    7.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "plot",
+   "id": "g616",
+   "role": "w1",
+   "strokeWidth": 2.5,
+   "domain": [
+    7.4,
+    12.2
+   ],
+   "fn": "12.3+0.55*sin(720*(x-7.4)/4.8)",
+   "samples": 200,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "plot",
+   "id": "g617",
+   "role": "w2",
+   "strokeWidth": 2.5,
+   "domain": [
+    7.4,
+    12.2
+   ],
+   "fn": "10.4+0.55*sin(720*(x-7.4)/4.8+ph)",
+   "samples": 200,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "plot",
+   "id": "g618",
+   "role": "sum",
+   "strokeWidth": 3,
+   "domain": [
+    7.4,
+    12.2
+   ],
+   "fn": "7.6+0.55*(sin(720*(x-7.4)/4.8)+sin(720*(x-7.4)/4.8+ph))",
+   "samples": 200,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t619",
+   "at": [
+    9.8,
+    13.2
+   ],
+   "text": "y₁",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t620",
+   "at": [
+    9.8,
+    11.3
+   ],
+   "text": "y₂",
+   "role": "w2",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t621",
+   "at": [
+    9.707,
+    9.0
+   ],
+   "text": "y = y₁ + y₂",
+   "role": "sum",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t622",
+   "at": [
+    6.45,
+    4.8
+   ],
+   "text": "φ = 0: 2 y₀   φ = 90°: 1.41 y₀",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t623",
+   "at": [
+    6.45,
+    3.9
+   ],
+   "text": "φ = 120°: y₀   φ = 180°: 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Phasor 1",
+   "text": "Draw the first wave y₁ = y₀ sin ωt as an arrow of length y₀ along the x axis.",
+   "actions": [
+    {
+     "set": {
+      "ph": 90
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Phasor 2",
+   "text": "The second wave y₂ = y₀ sin(ωt + φ) is an arrow of the same length at the angle φ.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Add the arrows",
+   "text": "The resultant y_R is the diagonal of the rhombus. Its length is **2 y₀ cos(φ/2)**. At φ = 90° this is **1.41 y₀**.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Use the identity",
+   "text": "sin α + sin β = 2 sin((α+β)/2) cos((α−β)/2) gives y = 2 y₀ cos(φ/2) sin(ωt + φ/2). The amplitude is **2 y₀ |cos(φ/2)|**.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Waves in time",
+   "text": "Watch the three traces. Drag φ to **0** (double), **180°** (zero) and **120°** (equal to y₀).",
+   "actions": [
+    {
+     "tween": {
+      "ph": 180
+     },
+     "at": 150,
+     "dur": 3500
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Check",
+   "text": "φ = 0: 2 y₀ · φ = 90°: 1.41 y₀ · φ = 120°: y₀ · φ = 180°: 0.",
+   "actions": [
+    {
+     "set": {
+      "ph": 120
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Resultant y_R / y₀",
+   "value": "yr",
+   "role": "sum"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Resultant amplitude",
+   "tex": "y_R = 2y_0\\left|\\cos\\dfrac{\\phi}{2}\\right|",
+   "text": "Two equal waves."
+  },
+  {
+   "title": "Sum of sines",
+   "tex": "\\sin\\alpha + \\sin\\beta = 2\\sin\\dfrac{\\alpha+\\beta}{2}\\cos\\dfrac{\\alpha-\\beta}{2}",
+   "text": "Used in the proof."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "φ = 90°. What is the resultant amplitude in units of y₀?",
+   "answer": 1.41,
+   "hint": "y_R = 2 |cos 45°|.",
+   "explain": "2 × 0.7071 = 1.41.",
+   "tolerance": 0.02
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "At what φ (°) does the resultant equal y₀? (0 to 180)",
+   "answer": 120,
+   "hint": "2 cos(φ/2) = 1.",
+   "explain": "cos(φ/2) = 0.5, so φ/2 = 60° and φ = 120°.",
+   "tolerance": 1,
+   "unit": "°"
+  }
+ ],
+ "takeaways": [
+  "Add the two phasors as arrows.",
+  "y_R = 2 y₀ |cos(φ/2)|.",
+  "φ = 0 doubles, φ = 180° cancels."
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "id": "g11-phys-c9-d-doppler-source",
+ "title": "Source moves: f′ = v / (v ∓ v_S) × f",
+ "summary": "Step by step: the source moves during one period, so the next crest is emitted closer (or farther) than the last one.",
+ "alt": "Two crests drawn one wavelength apart, the source displacement in one period, and the new spacing.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "w1": {
+   "label": "Wave 1",
+   "color": "#2563eb",
+   "text": "The first wave or source.",
+   "legend": true
+  },
+  "w2": {
+   "label": "Wave 2",
+   "color": "#c026d3",
+   "text": "The second wave or source.",
+   "legend": true
+  },
+  "sum": {
+   "label": "Resultant",
+   "color": "#dc2626",
+   "text": "The sum of the waves.",
+   "legend": true
+  },
+  "ray": {
+   "label": "Ray / direction",
+   "color": "#0891b2",
+   "text": "Direction of travel.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "vs",
+   "label": "Source speed v_S (m/s)",
+   "type": "number",
+   "min": 0,
+   "max": 200,
+   "step": 5,
+   "default": 85,
+   "role": "w2"
+  },
+  {
+   "id": "dir",
+   "label": "Source moves",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "towards the listener"
+    },
+    {
+     "value": -1,
+     "label": "away from the listener"
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "label": "Source frequency f (Hz)",
+   "type": "number",
+   "min": 200,
+   "max": 1000,
+   "step": 10,
+   "default": 500,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "lam": "340/f",
+  "dl": "vs/f",
+  "lp": "lam-dir*dl",
+  "fp": "340/lp",
+  "ra": "340/(340-dir*vs)",
+  "sc": "8.0/lam"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c584",
+   "c": [
+    2.6,
+    11.0
+   ],
+   "r": 0.3,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.6,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t585",
+   "at": [
+    2.6,
+    9.9
+   ],
+   "text": "source at t = 0",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s586",
+   "from": [
+    2.6,
+    12.6
+   ],
+   "to": [
+    "2.6+lam*sc",
+    12.6
+   ],
+   "role": "w1",
+   "strokeWidth": 3,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t587",
+   "at": [
+    "2.6+lam*sc/2",
+    13.2
+   ],
+   "text": "one period T: the crest moves λ",
+   "role": "w1",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c588",
+   "c": [
+    "2.6+lam*sc",
+    11.0
+   ],
+   "r": 0.3,
+   "role": "w1",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 3,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c589",
+   "c": [
+    "2.6+dir*dl*sc",
+    11.0
+   ],
+   "r": 0.3,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s590",
+   "from": [
+    2.6,
+    9.0
+   ],
+   "to": [
+    "2.6+dir*dl*sc",
+    9.0
+   ],
+   "role": "w2",
+   "strokeWidth": 4,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t591",
+   "at": [
+    "2.6+dir*dl*sc/2",
+    8.4
+   ],
+   "text": "source moves Δλ = v_S / f = {{dl|3}} m",
+   "role": "w2",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s592",
+   "from": [
+    "2.6+dir*dl*sc",
+    10.0
+   ],
+   "to": [
+    "2.6+lam*sc",
+    10.0
+   ],
+   "role": "ans",
+   "strokeWidth": 4,
+   "appear": "s3",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t593",
+   "at": [
+    6.298,
+    7.4
+   ],
+   "text": "new spacing λ′ = λ ∓ Δλ = {{lp|3}} m",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t594",
+   "at": [
+    6.45,
+    6.2
+   ],
+   "text": "f′ = v / λ′ = {{fp|1}} Hz",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t595",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "f′ = v / (v ∓ v_S) × f = {{ra|3}} f",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t596",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "higher pitch",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "dir>0",
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t597",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "lower pitch",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "dir<0",
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t598",
+   "at": [
+    6.45,
+    2.6
+   ],
+   "text": "valid only for v_S < v",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t599",
+   "at": [
+    6.45,
+    14.5
+   ],
+   "text": "λ = v / f = {{lam|3}} m",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "One vibration",
+   "text": "The source emits a crest and keeps moving towards listener A. One vibration takes T = 1/f. Here f = 500 Hz and v = 340 m/s, so λ = **0.680 m**.",
+   "actions": [
+    {
+     "set": {
+      "vs": 85,
+      "dir": 1,
+      "f": 500
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The wave moves on",
+   "text": "In time T the crest travels a distance v T = λ.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "The source moves too",
+   "text": "In the same time the source moves forward Δλ = v_S T = v_S / f = 85 / 500 = **0.170 m**.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "New spacing",
+   "text": "The next crest is emitted only λ′ = λ − Δλ = **0.510 m** behind the first.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Frequency heard",
+   "text": "The waves still travel at v, so f′ = v / λ′ = 340 / 0.510 = **666.7 Hz**. That is f′ = v / (v − v_S) × f.",
+   "actions": [],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Moving away",
+   "text": "For a listener **behind** the source λ′ = λ + Δλ = 0.850 m and f′ = v / (v + v_S) × f = **400 Hz**: lower.",
+   "actions": [
+    {
+     "set": {
+      "dir": -1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Apparent frequency f′ (Hz)",
+   "value": "fp",
+   "role": "ans"
+  },
+  {
+   "label": "New spacing λ′ (m)",
+   "value": "lp",
+   "role": "w2"
+  },
+  {
+   "label": "Ratio f′ / f",
+   "value": "ra",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Source towards",
+   "tex": "f' = \\dfrac{v}{v - v_S}\\,f",
+   "text": "Eq. 9.6"
+  },
+  {
+   "title": "Source away",
+   "tex": "f' = \\dfrac{v}{v + v_S}\\,f",
+   "text": "Eq. 9.9"
+  },
+  {
+   "title": "New wavelength",
+   "tex": "\\lambda' = \\lambda \\mp \\dfrac{v_S}{f}",
+   "text": "Eq. 9.4 and 9.7"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "f = 500 Hz, v_S = 85 m/s, v = 340 m/s. How far (m) does the source move in one period?",
+   "answer": 0.17,
+   "hint": "Δλ = v_S / f.",
+   "explain": "85 / 500 = 0.170 m.",
+   "tolerance": 0.005,
+   "unit": "m"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "What frequency (Hz) does a listener in front hear?",
+   "answer": 666.7,
+   "hint": "f′ = v / (v − v_S) × f.",
+   "explain": "340 / 255 × 500 = 666.7 Hz.",
+   "tolerance": 2,
+   "unit": "Hz"
+  }
+ ],
+ "takeaways": [
+  "The moving source squeezes (or stretches) the wavelength.",
+  "λ′ = λ ∓ v_S / f.",
+  "f′ = v / (v ∓ v_S) × f, valid for v_S < v."
+ ]
+}
