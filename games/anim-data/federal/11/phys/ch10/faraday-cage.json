@@ -1,0 +1,696 @@
+{
+ "id": "g11-phys-c10-faraday-cage",
+ "title": "Faraday cage",
+ "summary": "Free charges in a metal cage move until the field they make cancels the outside field inside. A closed metal cage has no field inside, even if it is not solid.",
+ "alt": "A metal box with an outside field arrow on both sides, charges gathered on the two faces, and a probe arrow inside that shrinks to zero.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "E0",
+   "label": "Outside field E₀ (%)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 10,
+   "default": 0,
+   "role": "field"
+  },
+  {
+   "id": "pp",
+   "label": "Probe place (0 = outside)",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "role": "warm"
+  },
+  {
+   "id": "cg",
+   "label": "Cage is closed",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: it also blocks a compass",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "e0": "E0/100",
+  "ind": "cg*E0/100",
+  "tin": "E0/100*(1-cg)",
+  "px": "if(pp<0.5, 1.9, if(pp<1.5, 4.5, if(pp<2.5, 6.0, 7.5)))",
+  "py": "if(pp<0.5, 13.6, if(pp<1.5, 9.3, if(pp<2.5, 10.4, 11.6)))",
+  "val": "if(pp<0.5, e0, tin)",
+  "la": "2.2*e0",
+  "lt": "3.0*tin"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r320",
+   "x": 3.4,
+   "y": 8.2,
+   "w": 5.2,
+   "h": 4.4,
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.06,
+   "strokeWidth": 4,
+   "visible": "cg>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r321",
+   "x": 3.4,
+   "y": 8.2,
+   "w": 5.2,
+   "h": 4.4,
+   "role": "ghost",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 1.5,
+   "visible": "cg<0.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp323",
+   "count": 4,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s322",
+    "from": [
+     "3.4+i*1.733",
+     8.2
+    ],
+    "to": [
+     "3.4+i*1.733",
+     12.6
+    ],
+    "role": "wall",
+    "strokeWidth": 1.5,
+    "visible": "cg>0.5"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t324",
+   "at": [
+    6.0,
+    8.5
+   ],
+   "text": "metal cage",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "cg>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t325",
+   "at": [
+    6.0,
+    8.5
+   ],
+   "text": "cage removed",
+   "role": "ghost",
+   "size": "s",
+   "bold": true,
+   "visible": "cg<0.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp327",
+   "count": 3,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v326",
+    "from": [
+     0.6,
+     "9.2+i*1.2"
+    ],
+    "to": [
+     "0.6+la",
+     "9.2+i*1.2"
+    ],
+    "role": "field",
+    "strokeWidth": 4.5,
+    "visible": "e0>0.02"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp329",
+   "count": 3,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v328",
+    "from": [
+     8.9,
+     "9.2+i*1.2"
+    ],
+    "to": [
+     "8.9+la",
+     "9.2+i*1.2"
+    ],
+    "role": "field",
+    "strokeWidth": 4.5,
+    "visible": "e0>0.02"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t330",
+   "at": [
+    1.8,
+    8.55
+   ],
+   "text": "E₀",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "visible": "e0>0.02"
+  },
+  {
+   "type": "repeat",
+   "id": "rp332",
+   "count": 4,
+   "as": "i",
+   "template": {
+    "type": "text",
+    "id": "t331",
+    "at": [
+     3.75,
+     "9.0+i*0.9"
+    ],
+    "text": "−",
+    "role": "neg",
+    "size": "m",
+    "bold": true,
+    "visible": "ind>0.15"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp334",
+   "count": 4,
+   "as": "i",
+   "template": {
+    "type": "text",
+    "id": "t333",
+    "at": [
+     8.25,
+     "9.0+i*0.9"
+    ],
+    "text": "+",
+    "role": "pos",
+    "size": "m",
+    "bold": true,
+    "visible": "ind>0.15"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp336",
+   "count": 3,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v335",
+    "from": [
+     4.3,
+     "9.7+i*1.1"
+    ],
+    "to": [
+     "4.3+lt",
+     "9.7+i*1.1"
+    ],
+    "role": "net",
+    "strokeWidth": 4,
+    "visible": "tin>0.03"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t337",
+   "at": [
+    6.0,
+    12.0
+   ],
+   "text": "inside: total 0",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "visible": "cg>0.5 && e0>0.05"
+  },
+  {
+   "type": "circle",
+   "id": "c338",
+   "c": [
+    "px",
+    "py"
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v339",
+   "from": [
+    "px",
+    "py"
+   ],
+   "to": [
+    "px+2.4*val",
+    "py"
+   ],
+   "role": "ans",
+   "strokeWidth": 4,
+   "visible": "val>0.03"
+  },
+  {
+   "type": "text",
+   "id": "t340",
+   "at": [
+    "px",
+    "py+0.7"
+   ],
+   "text": "probe {{val*100|0}} %",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c341",
+   "c": [
+    6.0,
+    10.5
+   ],
+   "r": 0.55,
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0.0,
+   "strokeWidth": 2,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v342",
+   "from": [
+    6.0,
+    10.5
+   ],
+   "to": [
+    6.95,
+    10.5
+   ],
+   "role": "no",
+   "strokeWidth": 4,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r343",
+   "x": 10.0,
+   "y": 10.1,
+   "w": 2.0,
+   "h": 0.8,
+   "role": "pot",
+   "fill": "pot",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t344",
+   "at": [
+    10.35,
+    10.5
+   ],
+   "text": "N",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t345",
+   "at": [
+    10.883,
+    10.5
+   ],
+   "text": "S",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t346",
+   "at": [
+    6.45,
+    7.1
+   ],
+   "text": "steady magnetic fields are NOT blocked",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t347",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "E outside = {{E0|0}} %",
+   "role": "field",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t348",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "E induced inside = −{{ind*100|0}} %",
+   "role": "neg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t349",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "E total inside = {{tin*100|0}} %",
+   "role": "net",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t350",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "cage closed: induced field cancels E₀",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "cg>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t351",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "no cage: the field passes straight through",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "cg<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t352",
+   "at": [
+    6.45,
+    1.25
+   ],
+   "text": "ILLUSTRATIVE: field bending near the cage not shown",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "No field yet",
+   "text": "A closed metal cage with **no outside field**. The free charges are spread evenly.",
+   "actions": [
+    {
+     "set": {
+      "E0": 0,
+      "cg": 1,
+      "pp": 2,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Switch the field on",
+   "text": "Raise E₀ to 80 %. Free electrons move to the **entry face (−)** and leave **+** on the far face. The induced field is −80 %, so the total inside is **0**.",
+   "actions": [
+    {
+     "tween": {
+      "E0": 80
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Probe outside",
+   "text": "Outside the cage the probe still reads **80 %**.",
+   "actions": [
+    {
+     "set": {
+      "pp": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Remove the cage",
+   "text": "Open the cage: nothing cancels the field, so the probe inside reads **80 %**.",
+   "actions": [
+    {
+     "set": {
+      "pp": 2,
+      "cg": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Not for magnets",
+   "text": "The cage stops **electric** fields. A steady **magnetic** field gets through, so a compass inside still turns.",
+   "actions": [
+    {
+     "set": {
+      "cg": 1,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Your turn",
+   "text": "Take the cage away and make the inside probe read 60 %.",
+   "actions": [
+    {
+     "set": {
+      "cg": 0,
+      "wr": 0,
+      "E0": 0,
+      "pp": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "E outside (%)",
+   "value": "{{E0|2}}",
+   "role": "field"
+  },
+  {
+   "label": "E induced inside (%)",
+   "value": "{{-ind*100|2}}",
+   "role": "neg"
+  },
+  {
+   "label": "E total inside (%)",
+   "value": "{{tin*100|2}}",
+   "role": "net"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Inside a conductor",
+   "tex": "E_{\\text{total}} = E_0 + E_{\\text{induced}} = 0",
+   "text": "The charges move until the sum is zero."
+  },
+  {
+   "title": "Without a cage",
+   "tex": "E_{\\text{total}} = E_0",
+   "text": "Nothing cancels the field."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The field outside a closed metal cage is switched on to 80 %. The field inside is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "80 %"
+    },
+    {
+     "id": "b",
+     "label": "40 %"
+    },
+    {
+     "id": "c",
+     "label": "0"
+    }
+   ],
+   "answer": "c",
+   "hint": "The charges move until the inside field is cancelled.",
+   "explain": "Induced charges make −80 %, so 80 − 80 = 0 inside."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "With the cage removed, find E₀ (in %) so that the probe inside reads 60 %.",
+   "answer": 60,
+   "hint": "With no cage the field inside is E₀.",
+   "explain": "Without the cage E_{total} = E₀, so E₀ = 60 %.",
+   "tolerance": 5,
+   "unit": "%"
+  }
+ ],
+ "takeaways": [
+  "A closed metal cage has zero electric field inside.",
+  "The cage does not need to be solid, and it does not need to be earthed.",
+  "Steady magnetic fields are not shielded."
+ ],
+ "notes": [
+  "Real charges move almost at once. The slow motion is only for teaching."
+ ],
+ "scene3d": {
+  "type": "el-cage",
+  "label": "3-D Faraday cage"
+ }
+}

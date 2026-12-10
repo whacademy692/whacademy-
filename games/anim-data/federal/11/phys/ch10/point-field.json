@@ -1,0 +1,589 @@
+{
+ "id": "g11-phys-c10-point-field",
+ "title": "Field of a point charge",
+ "summary": "The field E = kQ/r² depends only on the source charge Q and the distance r. It does not depend on the test charge, which only decides the force F = qE.",
+ "alt": "A point charge with radial field lines, two spheres at r and 2r, and a test charge on the axis with a force arrow.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "Q",
+   "label": "Source charge Q (nC)",
+   "type": "number",
+   "min": -10,
+   "max": 10,
+   "step": 1,
+   "default": 5,
+   "role": "pos"
+  },
+  {
+   "id": "qt",
+   "label": "Test charge q (nC)",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "default": 1,
+   "role": "force"
+  },
+  {
+   "id": "r",
+   "label": "Distance r (m)",
+   "type": "number",
+   "min": 0.1,
+   "max": 0.5,
+   "step": 0.05,
+   "default": 0.2,
+   "role": "warm"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: E depends on the test charge",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "E": "9*abs(Q)/sq(r)",
+  "Fu": "qt*E/1000",
+  "sg": "if(Q>0,1,if(Q<0,-1,0))",
+  "rd": "3.5*r",
+  "xt": "6.45+3.5*r",
+  "al": "0.4+1.4*sqrt(clamp(E/9000,0,1))",
+  "nl": "12"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c121",
+   "c": [
+    6.45,
+    11.0
+   ],
+   "r": "2*rd",
+   "role": "ghost",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c122",
+   "c": [
+    6.45,
+    11.0
+   ],
+   "r": "rd",
+   "role": "wall",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 1.5,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "repeat",
+   "id": "rp124",
+   "count": 12,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s123",
+    "from": [
+     6.45,
+     11.0
+    ],
+    "to": [
+     "6.45+2*rd*cos(i*30+15)",
+     "11.0+2*rd*sin(i*30+15)"
+    ],
+    "role": "field",
+    "strokeWidth": 1.6
+   },
+   "visible": "Q!=0"
+  },
+  {
+   "type": "circle",
+   "id": "c125",
+   "c": [
+    6.45,
+    11.0
+   ],
+   "r": 0.38,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(Q)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c126",
+   "c": [
+    6.45,
+    11.0
+   ],
+   "r": 0.38,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(Q)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c127",
+   "c": [
+    6.45,
+    11.0
+   ],
+   "r": 0.38,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(Q)==0"
+  },
+  {
+   "type": "text",
+   "id": "t128",
+   "at": [
+    6.45,
+    11.0
+   ],
+   "text": "+",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "Q>0"
+  },
+  {
+   "type": "text",
+   "id": "t129",
+   "at": [
+    6.45,
+    11.0
+   ],
+   "text": "−",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "Q<0"
+  },
+  {
+   "type": "text",
+   "id": "t130",
+   "at": [
+    7.05,
+    11.6
+   ],
+   "text": "Q",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "Q!=0"
+  },
+  {
+   "type": "circle",
+   "id": "c131",
+   "c": [
+    "xt",
+    11.0
+   ],
+   "r": 0.22,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v132",
+   "from": [
+    "xt",
+    11.0
+   ],
+   "to": [
+    "xt+sg*al",
+    11.0
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "visible": "Q!=0"
+  },
+  {
+   "type": "text",
+   "id": "t133",
+   "at": [
+    "xt",
+    10.35
+   ],
+   "text": "q",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t134",
+   "at": [
+    6.45,
+    7.15
+   ],
+   "text": "dashed spheres: r and 2r,",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t134b",
+   "at": [
+    6.45,
+    6.55
+   ],
+   "text": "same 12 lines cross both",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t135",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "E = kQ/r² = {{E|0}} N/C",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t136",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "F = qE = {{Fu|=2}} µN on the test charge",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t137",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "double q → F doubles, E stays {{E|0}} N/C",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t138",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "WRONG: E = F/q is the same for every q",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t139",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "lines per area ∝ 1/r² (area of sphere = 4πr²)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t140",
+   "at": [
+    6.45,
+    1.55
+   ],
+   "text": "ILLUSTRATIVE: line number",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t140b",
+   "at": [
+    6.45,
+    0.95
+   ],
+   "text": "scales with |Q| only in steps",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Start",
+   "text": "Q = +5 nC. At r = 0.20 m the field is E = 9×10⁹ × 5×10⁻⁹ / 0.20² = **1125 N/C**, pointing away from Q.",
+   "actions": [
+    {
+     "set": {
+      "Q": 5,
+      "qt": 1,
+      "r": 0.2,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Force on the test charge",
+   "text": "A test charge of 1 nC feels F = qE = 1×10⁻⁹ × 1125 = **1.13 µN**.",
+   "actions": [
+    {
+     "set": {
+      "qt": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Double the test charge",
+   "text": "Put q = 2 nC. The force doubles to **2.25 µN**, but the **field is still 1125 N/C**.",
+   "actions": [
+    {
+     "tween": {
+      "qt": 2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Move out",
+   "text": "At r = 0.40 m the field is **281 N/C**, a quarter. The same lines now cross a sphere with 4× the area.",
+   "actions": [
+    {
+     "set": {
+      "qt": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "r": 0.4
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Negative source",
+   "text": "Make Q negative. The field now points **towards** Q. The size does not change.",
+   "actions": [
+    {
+     "set": {
+      "r": 0.2,
+      "Q": -5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Your turn",
+   "text": "Find r where E = 500 N/C for Q = 5 nC.",
+   "actions": [
+    {
+     "set": {
+      "Q": 5,
+      "r": 0.2,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Field E (N/C)",
+   "value": "{{E|2}}",
+   "role": "ans"
+  },
+  {
+   "label": "Force on q (µN)",
+   "value": "{{Fu|2}}",
+   "role": "force"
+  },
+  {
+   "label": "Distance r (m)",
+   "value": "{{r|2}}",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Field of a point charge",
+   "tex": "E = \\dfrac{F}{q} = \\dfrac{kQ}{r^2}",
+   "text": "Outward from +Q, inward to −Q."
+  },
+  {
+   "title": "Force on a charge",
+   "tex": "F = qE",
+   "text": "Same E for any test charge."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The test charge is doubled. What happens to F and to E?",
+   "options": [
+    {
+     "id": "a",
+     "label": "F doubles, E same"
+    },
+    {
+     "id": "b",
+     "label": "both double"
+    },
+    {
+     "id": "c",
+     "label": "E doubles, F same"
+    }
+   ],
+   "answer": "a",
+   "hint": "E = F/q.",
+   "explain": "F = qE doubles but E = F/q is the same, because q cancels."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Q = 5 nC. At what distance r (in m) is E = 500 N/C?",
+   "answer": 0.3,
+   "hint": "r = √(kQ/E).",
+   "explain": "r = √(45/500) = √0.09 = 0.30 m.",
+   "tolerance": 0.01,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "E = kQ/r² depends on Q and r only.",
+  "F = qE: the test charge only changes the force.",
+  "Lines per area fall as 1/r²."
+ ],
+ "notes": [
+  "The drawing shows 12 lines; the 3-D model shows more. The line number changes with |Q| only in steps."
+ ],
+ "scene3d": {
+  "type": "el-point",
+  "label": "3-D field of a point charge"
+ }
+}

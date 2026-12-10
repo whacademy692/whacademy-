@@ -1,0 +1,723 @@
+{
+ "id": "g11-phys-c10-release-charge",
+ "title": "Release a charge between plates",
+ "summary": "A charge released from rest between plates speeds up steadily. Its kinetic energy gained equals the potential energy lost, qV. The light electron arrives much sooner than a proton.",
+ "alt": "Plates with three lanes: a positive particle, an electron and a neutron, with strobe dots and energy bars.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "V",
+   "label": "Voltage V (volt)",
+   "type": "number",
+   "min": 50,
+   "max": 500,
+   "step": 50,
+   "default": 200,
+   "role": "warm"
+  },
+  {
+   "id": "dcm",
+   "label": "Gap d (cm)",
+   "type": "number",
+   "min": 2,
+   "max": 10,
+   "step": 1,
+   "default": 5,
+   "role": "wall"
+  },
+  {
+   "id": "pp",
+   "label": "Positive particle",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Proton"
+    },
+    {
+     "value": 1,
+     "label": "Alpha particle"
+    }
+   ]
+  },
+  {
+   "id": "tt",
+   "label": "Playback time",
+   "type": "clock",
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "once"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: constant speed",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "zq": "if(pp==0,1,2)",
+  "mp": "if(pp==0,1.67,6.64)",
+  "me": "0.000911",
+  "vp": "0.01*sqrt(3.2*zq*V/mp)",
+  "ve": "0.01*sqrt(3.2*V/me)",
+  "tp": "dcm*1000*sqrt(1.25*mp/(zq*V))",
+  "te": "dcm*1000*sqrt(1.25*me/V)",
+  "KEp": "zq*V",
+  "KEe": "V",
+  "pr": "sq(tt/2)",
+  "x0": "2.2",
+  "x1": "10.4",
+  "dxw": "8.2"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r215",
+   "x": 1.7000000000000002,
+   "y": 7.4,
+   "w": 0.5,
+   "h": 6.0,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r216",
+   "x": 10.4,
+   "y": 7.4,
+   "w": 0.5,
+   "h": 6.0,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t217",
+   "at": [
+    1.9500000000000002,
+    13.75
+   ],
+   "text": "+",
+   "role": "pos",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t218",
+   "at": [
+    10.65,
+    13.75
+   ],
+   "text": "−",
+   "role": "neg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t219",
+   "at": [
+    6.45,
+    13.95
+   ],
+   "text": "V = {{V|0}} V, d = {{dcm|0}} cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s220",
+   "from": [
+    2.2,
+    12.4
+   ],
+   "to": [
+    10.4,
+    12.4
+   ],
+   "role": "ghost",
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s221",
+   "from": [
+    2.2,
+    10.5
+   ],
+   "to": [
+    10.4,
+    10.5
+   ],
+   "role": "ghost",
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s222",
+   "from": [
+    2.2,
+    8.6
+   ],
+   "to": [
+    10.4,
+    8.6
+   ],
+   "role": "ghost",
+   "strokeWidth": 1,
+   "dash": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "repeat",
+   "id": "rp224",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c223",
+    "c": [
+     "2.2+8.2*sq(i*0.25/2)",
+     12.4
+    ],
+    "r": 0.12,
+    "role": "pos",
+    "fill": "pos",
+    "fillOpacity": 0.6,
+    "strokeWidth": 1,
+    "visible": "i*0.25<=tt && wr<0.5"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp226",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c225",
+    "c": [
+     "10.4-8.2*sq(i*0.25/2)",
+     10.5
+    ],
+    "r": 0.12,
+    "role": "neg",
+    "fill": "neg",
+    "fillOpacity": 0.6,
+    "strokeWidth": 1,
+    "visible": "i*0.25<=tt && wr<0.5"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp228",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c227",
+    "c": [
+     "2.2+8.2*i*0.25/2",
+     12.85
+    ],
+    "r": 0.1,
+    "role": "no",
+    "fill": "no",
+    "fillOpacity": 0.7,
+    "strokeWidth": 1,
+    "visible": "i*0.25<=tt && wr>0.5"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c229",
+   "c": [
+    "x0+dxw*pr",
+    12.4
+   ],
+   "r": 0.34,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c230",
+   "c": [
+    "x1-dxw*pr",
+    10.5
+   ],
+   "r": 0.22,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c231",
+   "c": [
+    6.3,
+    8.6
+   ],
+   "r": 0.3,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t232",
+   "at": [
+    6.3,
+    7.949999999999999
+   ],
+   "text": "neutron: no force",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v233",
+   "from": [
+    "x0+dxw*pr",
+    11.8
+   ],
+   "to": [
+    "x0+dxw*pr+1.1",
+    11.8
+   ],
+   "role": "force",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "vector",
+   "id": "v234",
+   "from": [
+    "x1-dxw*pr",
+    9.9
+   ],
+   "to": [
+    "x1-dxw*pr-1.1",
+    9.9
+   ],
+   "role": "force",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "text",
+   "id": "t235",
+   "at": [
+    7.6,
+    6.75
+   ],
+   "text": "slowed to a 2 s show",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r236",
+   "x": 0.6,
+   "y": 5.0,
+   "w": 0.5,
+   "h": "1.2*(1-pr)+0.02",
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r237",
+   "x": 1.4,
+   "y": 5.0,
+   "w": 0.5,
+   "h": "1.2*pr+0.02",
+   "role": "path",
+   "fill": "path",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t238",
+   "at": [
+    0.85,
+    6.4
+   ],
+   "text": "PE",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t239",
+   "at": [
+    1.65,
+    6.4
+   ],
+   "text": "KE",
+   "role": "path",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t240",
+   "at": [
+    7.2,
+    5.55
+   ],
+   "text": "proton speed at the plate = {{vp|=2}}×10⁶ m/s",
+   "role": "path",
+   "size": "s",
+   "bold": true,
+   "visible": "pp==0"
+  },
+  {
+   "type": "text",
+   "id": "t241",
+   "at": [
+    7.2,
+    5.55
+   ],
+   "text": "alpha speed at the plate = {{vp|=2}}×10⁶ m/s",
+   "role": "path",
+   "size": "s",
+   "bold": true,
+   "visible": "pp==1"
+  },
+  {
+   "type": "text",
+   "id": "t242",
+   "at": [
+    7.2,
+    4.65
+   ],
+   "text": "electron speed = {{ve|=2}}×10⁶ m/s",
+   "role": "neg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t243",
+   "at": [
+    7.2,
+    3.75
+   ],
+   "text": "times: electron {{te|=1}} ns, positive {{tp|=0}} ns",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t244",
+   "at": [
+    6.45,
+    2.8
+   ],
+   "text": "KE gained = qV: positive {{KEp|0}} eV, electron {{KEe|0}} eV",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t245",
+   "at": [
+    6.45,
+    1.9
+   ],
+   "text": "speed is NOT constant: strobe dots spread out",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t246",
+   "at": [
+    6.45,
+    1.9
+   ],
+   "text": "WRONG: equal spacing means constant speed",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Ready",
+   "text": "A proton starts at the + plate and an electron at the − plate, 5 cm apart, with 200 V across. A neutron feels no force.",
+   "actions": [
+    {
+     "set": {
+      "V": 200,
+      "dcm": 5,
+      "pp": 0,
+      "wr": 0,
+      "tt": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Release both",
+   "text": "Both speed up in a straight line. Energy gained = qV = **200 eV** each. The electron is lighter, so it is much faster: **8.38×10⁶ m/s** against **1.96×10⁵ m/s**.",
+   "actions": [
+    {
+     "tween": {
+      "tt": 2
+     },
+     "at": 150,
+     "dur": 2200
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Real flight times",
+   "text": "The electron takes **11.9 ns**; the proton **511 ns**, about 43 times longer. (The playback shows both in 2 s.)",
+   "actions": [
+    {
+     "set": {
+      "tt": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Not constant speed",
+   "text": "The strobe dots are further apart each time. The charge speeds up all the way (a = qV/(md)).",
+   "actions": [
+    {
+     "set": {
+      "tt": 2,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "An alpha particle has charge 2e, so it gains 400 eV at 200 V. Try other voltages for the electron.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "tt": 2
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Positive speed (×10⁶ m/s)",
+   "value": "{{vp|2}}",
+   "role": "path"
+  },
+  {
+   "label": "Electron speed (×10⁶ m/s)",
+   "value": "{{ve|2}}",
+   "role": "neg"
+  },
+  {
+   "label": "Electron time (ns)",
+   "value": "{{te|2}}",
+   "role": "ans"
+  },
+  {
+   "label": "Positive time (ns)",
+   "value": "{{tp|2}}",
+   "role": "ans"
+  },
+  {
+   "label": "KE gained (eV)",
+   "value": "{{KEe|2}}",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Acceleration",
+   "tex": "a = \\dfrac{qE}{m} = \\dfrac{qV}{md}",
+   "text": "Constant between the plates."
+  },
+  {
+   "title": "Speed gained",
+   "tex": "v = \\sqrt{\\dfrac{2qV}{m}}\\quad\\text{(from rest)}",
+   "text": "KE gained = qV."
+  },
+  {
+   "title": "Time",
+   "tex": "t = d\\sqrt{\\dfrac{2m}{qV}}",
+   "text": "Heavier particle, longer time."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which reaches the other plate faster, the proton or the electron?",
+   "options": [
+    {
+     "id": "a",
+     "label": "the proton"
+    },
+    {
+     "id": "b",
+     "label": "the electron"
+    },
+    {
+     "id": "c",
+     "label": "both together"
+    }
+   ],
+   "answer": "b",
+   "hint": "Same force size, very different mass.",
+   "explain": "a = qE/m is much bigger for the electron, so it arrives much sooner."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Choose V (in volt) so that the electron arrives with 300 eV.",
+   "answer": 300,
+   "hint": "KE gained = eV in electron-volts.",
+   "explain": "KE = qV, so 300 eV needs V = 300 V.",
+   "tolerance": 10,
+   "unit": "V"
+  }
+ ],
+ "takeaways": [
+  "A charge released from rest accelerates uniformly: a = qE/m.",
+  "KE gained = qV (the PE lost).",
+  "The light electron is far faster than the proton."
+ ],
+ "notes": [
+  "Gravity is ignored. Playback is slowed; the real times are in ns."
+ ]
+}

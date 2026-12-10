@@ -1,0 +1,633 @@
+{
+ "id": "g11-phys-c10-deflection",
+ "title": "Electron beam crossing a field",
+ "summary": "A charge entering at right angles to a uniform field follows a parabola inside the plates and a straight line after leaving. A faster particle is bent less.",
+ "alt": "Two horizontal plates, a beam entering from the left, the parabolic path and the straight path to a screen.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "E",
+   "label": "Field E (V/m)",
+   "type": "number",
+   "min": 0,
+   "max": 5000,
+   "step": 250,
+   "default": 2000,
+   "role": "field"
+  },
+  {
+   "id": "v7",
+   "label": "Speed v₀ (×10⁷ m/s)",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 0.1,
+   "default": 2,
+   "role": "path"
+  },
+  {
+   "id": "pc",
+   "label": "Particle",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Electron"
+    },
+    {
+     "value": 1,
+     "label": "Proton"
+    },
+    {
+     "value": 2,
+     "label": "Neutron"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: the curve continues outside",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "tt",
+   "label": "Playback",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "speed": 0.4,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "sg": "if(pc==0,1,if(pc==1,-1,0))",
+  "ae": "if(pc==0,0.0017563,if(pc==1,0.00000095808,0))*E",
+  "yL": "1.25*ae/sq(v7)",
+  "tn": "0.05*ae/sq(v7)",
+  "th": "atan(tn)",
+  "ys": "yL+tn*100",
+  "tin": "5/v7",
+  "hit": "if(yL>15,1,0)",
+  "xh": "if(hit>0.5, sqrt(15*sq(v7)/(0.05*max(ae,0.0001))), 5)",
+  "yc": "10.8",
+  "ky": "0.075",
+  "xc": "15*tt",
+  "yd": "if(xc<=5, 0.05*ae*sq(min(xc,xh))/sq(v7), yL+tn*10*(xc-5))"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r247",
+   "x": 1.4,
+   "y": 12.0,
+   "w": 2.6,
+   "h": 0.3,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r248",
+   "x": 1.4,
+   "y": 9.3,
+   "w": 2.6,
+   "h": 0.3,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t249",
+   "at": [
+    0.7,
+    12.15
+   ],
+   "text": "+",
+   "role": "pos",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t250",
+   "at": [
+    0.7,
+    9.75
+   ],
+   "text": "−",
+   "role": "neg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp252",
+   "count": 4,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v251",
+    "from": [
+     "2.0+i*0.7",
+     11.7
+    ],
+    "to": [
+     "2.0+i*0.7",
+     10.1
+    ],
+    "role": "field",
+    "strokeWidth": 2,
+    "visible": "E>0"
+   }
+  },
+  {
+   "type": "text",
+   "id": "t253",
+   "at": [
+    3.6,
+    10.85
+   ],
+   "text": "E",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "visible": "E>0"
+  },
+  {
+   "type": "segment",
+   "id": "s254",
+   "from": [
+    8.6,
+    7.8
+   ],
+   "to": [
+    8.6,
+    13.8
+   ],
+   "role": "wall",
+   "strokeWidth": 5
+  },
+  {
+   "type": "text",
+   "id": "t255",
+   "at": [
+    9.9,
+    13.3
+   ],
+   "text": "screen",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s256",
+   "from": [
+    0.4,
+    10.8
+   ],
+   "to": [
+    1.4,
+    10.8
+   ],
+   "role": "path",
+   "strokeWidth": 3
+  },
+  {
+   "type": "plot",
+   "id": "g257",
+   "role": "path",
+   "strokeWidth": 3.5,
+   "domain": [
+    0,
+    5
+   ],
+   "fn": "10.8+sg*0.075*0.05*ae*sq(min(t,xh))/sq(v7)",
+   "x": "1.4+0.52*min(t,xh)",
+   "y": "10.8+sg*0.075*0.05*ae*sq(min(t,xh))/sq(v7)",
+   "var": "t",
+   "samples": 80
+  },
+  {
+   "type": "segment",
+   "id": "s258",
+   "from": [
+    "1.4+0.52*5",
+    "10.8+sg*0.075*yL"
+   ],
+   "to": [
+    "1.4+0.52*15",
+    "10.8+sg*0.075*ys"
+   ],
+   "role": "path",
+   "strokeWidth": 3.5,
+   "visible": "hit<0.5"
+  },
+  {
+   "type": "plot",
+   "id": "g259",
+   "role": "no",
+   "strokeWidth": 2.5,
+   "domain": [
+    5,
+    15
+   ],
+   "fn": "t",
+   "x": "1.4+0.52*t",
+   "y": "10.8+sg*0.075*0.05*ae*sq(t)/sq(v7)",
+   "var": "t",
+   "samples": 60,
+   "dash": [
+    6,
+    5
+   ],
+   "visible": "wr>0.5 && hit<0.5 && sg!=0"
+  },
+  {
+   "type": "circle",
+   "id": "c260",
+   "c": [
+    "1.4+0.52*min(xc,if(hit>0.5,xh,15))",
+    "10.8+sg*0.075*yd"
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c261",
+   "c": [
+    8.6,
+    "10.8+sg*0.075*ys"
+   ],
+   "r": 0.17,
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "hit<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t262",
+   "at": [
+    6.065,
+    7.35
+   ],
+   "text": "plate length L = 5 cm      screen at 15 cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t263",
+   "at": [
+    6.3,
+    14.55
+   ],
+   "text": "ILLUSTRATIVE: vertical scale exaggerated",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t264",
+   "at": [
+    6.45,
+    5.5
+   ],
+   "text": "exit: y = {{yL|=2}} mm   angle θ = {{th|=1}}°",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "visible": "hit<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t265",
+   "at": [
+    6.45,
+    5.5
+   ],
+   "text": "HITS THE PLATE (y > 15 mm)",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "hit>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t266",
+   "at": [
+    6.45,
+    4.55
+   ],
+   "text": "on the screen: y = {{ys|=1}} mm",
+   "role": "path",
+   "size": "s",
+   "bold": true,
+   "visible": "hit<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t267",
+   "at": [
+    6.45,
+    3.6
+   ],
+   "text": "time inside = {{tin|=1}} ns   a = {{ae|=2}}×10¹⁴ m/s²",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t268",
+   "at": [
+    6.45,
+    2.65
+   ],
+   "text": "inside: parabola;  outside: straight line",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t269",
+   "at": [
+    6.45,
+    2.65
+   ],
+   "text": "WRONG: red dashes = curve continued",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t270",
+   "at": [
+    6.45,
+    1.75
+   ],
+   "text": "neutron: no force, no bending",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "pc==2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The beam",
+   "text": "An electron enters at 2.0×10⁷ m/s. E = 2000 V/m between plates 5 cm long. a = eE/m = **3.51×10¹⁴ m/s²**. It is inside for **2.5 ns**.",
+   "actions": [
+    {
+     "set": {
+      "E": 2000,
+      "v7": 2,
+      "pc": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Exit deflection",
+   "text": "y = a x² / (2v₀²) = **1.10 mm** at the exit. The angle is tanθ = aL/v₀², so θ = **2.5°**.",
+   "actions": [
+    {
+     "set": {
+      "E": 2000,
+      "v7": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Faster beam",
+   "text": "Double v₀ to 4.0×10⁷ m/s. The deflection becomes **0.27 mm**, a quarter. Faster particles bend **less**.",
+   "actions": [
+    {
+     "tween": {
+      "v7": 4
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Stronger field",
+   "text": "With v₀ = 2.0×10⁷ m/s and E = 4000 V/m the deflection is **2.20 mm**.",
+   "actions": [
+    {
+     "set": {
+      "v7": 2
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "E": 4000
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "The curve does **not** continue outside the plates. After leaving, the force is zero and the path is straight.",
+   "actions": [
+    {
+     "set": {
+      "E": 2000,
+      "v7": 2,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Exit deflection y (mm)",
+   "value": "{{yL|2}}",
+   "role": "ans"
+  },
+  {
+   "label": "Angle θ (°)",
+   "value": "{{th|2}}",
+   "role": "path"
+  },
+  {
+   "label": "y on screen (mm)",
+   "value": "{{ys|2}}",
+   "role": "path"
+  },
+  {
+   "label": "Time inside (ns)",
+   "value": "{{tin|2}}",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Path inside",
+   "tex": "y = \\dfrac{qE}{2mv_0^2}\\,x^2",
+   "text": "A parabola."
+  },
+  {
+   "title": "Exit angle",
+   "tex": "\\tan\\theta = \\dfrac{qEL}{m v_0^2}",
+   "text": "Faster or heavier: smaller angle."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Double v₀. The exit deflection becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "½"
+    },
+    {
+     "id": "b",
+     "label": "¼"
+    },
+    {
+     "id": "c",
+     "label": "2×"
+    }
+   ],
+   "answer": "b",
+   "hint": "y ∝ 1/v₀².",
+   "explain": "y = qEL²/(2mv₀²) goes as 1/v₀², so doubling v₀ gives a quarter."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "v₀ = 2.0×10⁷ m/s. Find E (in V/m) that gives an exit deflection of 2.2 mm.",
+   "answer": 4000,
+   "hint": "y is proportional to E. 2000 V/m gives 1.10 mm.",
+   "explain": "y doubles when E doubles: E = 4000 V/m.",
+   "tolerance": 250,
+   "unit": "V/m"
+  }
+ ],
+ "takeaways": [
+  "Inside the field the path is a parabola.",
+  "After leaving, the path is a straight line.",
+  "Faster particles are deflected less: y ∝ 1/v₀²."
+ ],
+ "notes": [
+  "The vertical scale is exaggerated. Gravity is ignored."
+ ]
+}

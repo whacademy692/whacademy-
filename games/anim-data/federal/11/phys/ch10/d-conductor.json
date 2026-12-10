@@ -1,0 +1,519 @@
+{
+ "id": "g11-phys-c10-d-conductor",
+ "title": "Why the field inside a conductor is zero",
+ "summary": "Step by step: a leftover field would keep moving the free electrons, so they stop only when the induced charges cancel the outside field.",
+ "alt": "A metal box in an outside field with induced charges on its faces and arrows for the outside, induced and total fields inside.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "E0",
+   "label": "Outside field E₀",
+   "type": "number",
+   "min": 20,
+   "max": 100,
+   "step": 10,
+   "default": 80,
+   "role": "field"
+  },
+  {
+   "id": "ind",
+   "label": "Charge moved (0 to 1)",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.1,
+   "default": 0,
+   "role": "pos"
+  }
+ ],
+ "derived": {
+  "Ei": "E0*ind",
+  "Et": "E0-Ei",
+  "la": "0.02*E0",
+  "li": "0.02*Ei",
+  "lt": "0.02*Et",
+  "ne": "round(6*ind)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r640",
+   "x": 3.6,
+   "y": 8.4,
+   "w": 5.6,
+   "h": 4.4,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.12,
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "repeat",
+   "id": "rp642",
+   "count": 3,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v641",
+    "from": [
+     0.5,
+     "9.4+i*1.4"
+    ],
+    "to": [
+     "0.5+la",
+     "9.4+i*1.4"
+    ],
+    "role": "field",
+    "strokeWidth": 3.5
+   }
+  },
+  {
+   "type": "text",
+   "id": "t643",
+   "at": [
+    1.325,
+    13.4
+   ],
+   "text": "outside E₀",
+   "role": "field",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp645",
+   "count": 6,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c644",
+    "c": [
+     3.9,
+     "8.8+i*0.7"
+    ],
+    "r": 0.14,
+    "role": "neg",
+    "fill": "neg",
+    "fillOpacity": 0.9,
+    "strokeWidth": 2,
+    "visible": "i<ne"
+   },
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "repeat",
+   "id": "rp647",
+   "count": 6,
+   "as": "i",
+   "template": {
+    "type": "circle",
+    "id": "c646",
+    "c": [
+     8.9,
+     "8.8+i*0.7"
+    ],
+    "r": 0.14,
+    "role": "pos",
+    "fill": "pos",
+    "fillOpacity": 0.9,
+    "strokeWidth": 2,
+    "visible": "i<ne"
+   },
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "repeat",
+   "id": "rp649",
+   "count": 3,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v648",
+    "from": [
+     5.2,
+     "9.1+i*1.4"
+    ],
+    "to": [
+     "5.2+la",
+     "9.1+i*1.4"
+    ],
+    "role": "field",
+    "strokeWidth": 3.5,
+    "opacity": 0.55
+   },
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "repeat",
+   "id": "rp651",
+   "count": 3,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v650",
+    "from": [
+     7.8,
+     "9.8+i*1.4"
+    ],
+    "to": [
+     "7.8-li",
+     "9.8+i*1.4"
+    ],
+    "role": "force",
+    "strokeWidth": 3.5,
+    "visible": "ind>0.05"
+   },
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t652",
+   "at": [
+    6.4,
+    13.4
+   ],
+   "text": "induced Ei (opposite)",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "ind>0.05",
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t653",
+   "at": [
+    6.4,
+    7.7
+   ],
+   "text": "metal box",
+   "role": "body",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t654",
+   "at": [
+    6.45,
+    6.7
+   ],
+   "text": "free electrons feel the force  F = e E",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t655",
+   "at": [
+    6.45,
+    5.8
+   ],
+   "text": "they move: left face −, right face +",
+   "role": "neg",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t656",
+   "at": [
+    6.45,
+    4.9
+   ],
+   "text": "induced field Ei opposes E₀",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t657",
+   "at": [
+    6.45,
+    4.0
+   ],
+   "text": "motion stops only when  E₀ + Ei = 0",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t658",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "inside:  E = {{Et|0}}   (cavity too)",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A metal box",
+   "text": "A metal box stands in an outside field E₀. A metal has free electrons.",
+   "actions": [
+    {
+     "set": {
+      "E0": 80,
+      "ind": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Suppose a field stays",
+   "text": "Suppose some field E stays inside the metal. Each free electron feels a force **F = eE**.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "The electrons move",
+   "text": "The electrons drift to one face. That face becomes negative and the other positive: these are **induced charges**.",
+   "actions": [
+    {
+     "tween": {
+      "ind": 0.5
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Induced field",
+   "text": "The induced charges make their own field Ei **opposite** to E₀ inside the box. As more charge moves, Ei grows.",
+   "actions": [
+    {
+     "tween": {
+      "ind": 0.9
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Motion stops",
+   "text": "The motion stops only when there is **no force** left: E₀ + Ei = 0. This takes a tiny fraction of a second.",
+   "actions": [
+    {
+     "tween": {
+      "ind": 1
+     },
+     "at": 150,
+     "dur": 1500
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Result",
+   "text": "In electrostatic equilibrium **E = 0 inside the conducting material**, and also in an empty cavity. A steady magnetic field is not blocked.",
+   "actions": [],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Outside field E₀",
+   "value": "{{E0|0}}",
+   "role": "field"
+  },
+  {
+   "label": "Induced field Ei",
+   "value": "{{Ei|0}}",
+   "role": "force"
+  },
+  {
+   "label": "Total inside",
+   "value": "{{Et|0}}",
+   "role": "net"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Cancelling",
+   "tex": "\\mathbf E_{inside}=\\mathbf E_0+\\mathbf E_i=0",
+   "text": "The induced charges are just enough."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "What stops the free electrons from moving?",
+   "options": [
+    {
+     "id": "a",
+     "label": "a strong outside field"
+    },
+    {
+     "id": "b",
+     "label": "zero total field inside"
+    },
+    {
+     "id": "c",
+     "label": "the battery runs down"
+    }
+   ],
+   "answer": "b",
+   "hint": "Charges move while a force acts.",
+   "explain": "They stop when the total field, and so the force, is zero."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A compass inside a closed metal box still points north because:",
+   "options": [
+    {
+     "id": "a",
+     "label": "a Faraday cage blocks only electric fields"
+    },
+    {
+     "id": "b",
+     "label": "the box is too small"
+    },
+    {
+     "id": "c",
+     "label": "the compass is metal"
+    }
+   ],
+   "answer": "a",
+   "hint": "Think about which field the free electrons respond to.",
+   "explain": "The cage cancels electric fields only; a steady magnetic field passes through."
+  }
+ ],
+ "takeaways": [
+  "Free charges move until the force is zero.",
+  "Induced charges cancel the outside field inside.",
+  "E = 0 inside a conductor in equilibrium."
+ ]
+}

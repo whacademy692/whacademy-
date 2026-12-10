@@ -1,0 +1,399 @@
+{
+ "id": "g11-phys-c10-d-medium",
+ "title": "Force in a medium: F = Fvac / εr",
+ "summary": "Step by step: write the permittivity as ε₀εr and compare Coulomb’s law in the medium with the vacuum value.",
+ "alt": "Two charges with a force arrow that gets shorter as the relative permittivity grows.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "er",
+   "label": "Medium (εr)",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "vacuum or air (1)"
+    },
+    {
+     "value": 2,
+     "label": "paper (2)"
+    },
+    {
+     "value": 4,
+     "label": "oil (4)"
+    },
+    {
+     "value": 80,
+     "label": "water (80)"
+    }
+   ]
+  }
+ ],
+ "derived": {
+  "Fm": "0.8/er",
+  "fl": "clamp(2.4/er,0.18,2.4)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c678",
+   "c": [
+    3.2,
+    11.4
+   ],
+   "r": 0.4,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c679",
+   "c": [
+    9.4,
+    11.4
+   ],
+   "r": 0.4,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t680",
+   "at": [
+    3.2,
+    12.4
+   ],
+   "text": "+q₁",
+   "role": "pos",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t681",
+   "at": [
+    9.4,
+    12.4
+   ],
+   "text": "−q₂",
+   "role": "neg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v682",
+   "from": [
+    3.2,
+    11.4
+   ],
+   "to": [
+    "3.2+fl",
+    11.4
+   ],
+   "role": "force",
+   "strokeWidth": 5
+  },
+  {
+   "type": "vector",
+   "id": "v683",
+   "from": [
+    9.4,
+    11.4
+   ],
+   "to": [
+    "9.4-fl",
+    11.4
+   ],
+   "role": "force",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "s684",
+   "from": [
+    3.2,
+    10.3
+   ],
+   "to": [
+    9.4,
+    10.3
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t685",
+   "at": [
+    6.3,
+    9.7
+   ],
+   "text": "same distance r",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t686",
+   "at": [
+    6.3,
+    8.6
+   ],
+   "text": "ε = ε₀ εr   (εr = relative permittivity)",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t687",
+   "at": [
+    6.45,
+    7.7
+   ],
+   "text": "F = q₁q₂ / (4π ε₀ εr r²)",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t688",
+   "at": [
+    6.45,
+    6.8
+   ],
+   "text": "F in medium = F in vacuum / εr",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t689",
+   "at": [
+    6.45,
+    5.9
+   ],
+   "text": "now: F = {{Fm|=2}} N  (0.80 N in air)",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Vacuum",
+   "text": "In vacuum (and almost in air) two charges attract with 0.80 N.",
+   "actions": [
+    {
+     "set": {
+      "er": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "A medium",
+   "text": "In a medium of permittivity ε, write ε = ε₀εr, where εr is the **relative permittivity** (dielectric constant).",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Coulomb in the medium",
+   "text": "Coulomb’s law becomes F = q₁q₂ / (4πε₀εr r²).",
+   "actions": [
+    {
+     "set": {
+      "er": 4
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Compare",
+   "text": "Compare with the vacuum force: **F = Fvac / εr**. The medium makes the force weaker.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Check",
+   "text": "Oil, εr = 4: 0.80 / 4 = 0.20 N. Water, εr ≈ 80: about 80 times weaker, one reason salt dissolves in water.",
+   "actions": [
+    {
+     "set": {
+      "er": 80
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Force in the medium (N)",
+   "value": "{{Fm|=2}}",
+   "role": "force"
+  },
+  {
+   "label": "εr",
+   "value": "{{er|0}}",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Force in a medium",
+   "tex": "F_{med}=\\dfrac{q_1q_2}{4\\pi\\varepsilon_0\\varepsilon_r r^2}=\\dfrac{F_{vac}}{\\varepsilon_r}",
+   "text": "εr for air is about 1.0006."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Two charges attract with 0.80 N in air. In an oil of relative permittivity 4 at the same distance the force is (in N):",
+   "answer": 0.2,
+   "hint": "F = Fvac / εr.",
+   "explain": "0.80 / 4 = 0.20 N.",
+   "tolerance": 0.005,
+   "unit": "N"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "In water (εr about 80) the force is about how many times weaker than in vacuum?",
+   "answer": 80,
+   "hint": "Divide by εr.",
+   "explain": "F = Fvac / 80, so about 80 times weaker.",
+   "tolerance": 1
+  }
+ ],
+ "takeaways": [
+  "ε = ε₀εr.",
+  "F in a medium = F in vacuum / εr.",
+  "Water weakens the force about 80 times."
+ ]
+}

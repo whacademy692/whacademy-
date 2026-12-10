@@ -1,0 +1,604 @@
+{
+ "id": "g11-phys-c10-induction",
+ "title": "Charged comb and a neutral piece of paper",
+ "summary": "A neutral paper is attracted by a charged comb because its own charges separate. The near face is pulled a little more than the far face is pushed.",
+ "alt": "A negatively charged comb above a paper scrap with six plus and six minus signs, and force arrows on the paper.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "g",
+   "label": "Comb height g (cm)",
+   "type": "number",
+   "min": 2,
+   "max": 12,
+   "step": 0.5,
+   "default": 8,
+   "role": "warm"
+  },
+  {
+   "id": "cc",
+   "label": "Comb charge (%)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 10,
+   "default": 60,
+   "role": "neg"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: the paper became positively charged",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "t": "1",
+  "sp": "clamp(cc/100*12/sq(g), 0, 1)",
+  "A": "60*sp/sq(g)",
+  "R": "60*sp/sq(g+t)",
+  "net": "A-R",
+  "lift": "if(net>0.5, 1, 0)",
+  "ratio": "sq(g+t)/sq(g)",
+  "yp": "7.6+lift*(g*0.35-0.1)",
+  "yc": "8.8+g*0.35+0.7",
+  "sh": "sp*0.42",
+  "la": "sp*2.0",
+  "lr": "sp*2.0/ratio",
+  "ln": "sp*2.0*(1-1/ratio)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s1",
+   "from": [
+    0.6,
+    7.6
+   ],
+   "to": [
+    12.3,
+    7.6
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    1.5,
+    7.0
+   ],
+   "text": "table",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r3",
+   "x": 3.3,
+   "y": "yp",
+   "w": 6.6,
+   "h": 1.2,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2
+  },
+  {
+   "type": "repeat",
+   "id": "rp5",
+   "count": 6,
+   "as": "i",
+   "template": {
+    "type": "text",
+    "id": "t4",
+    "at": [
+     "3.8+i*1.1",
+     "yp+0.6+sh"
+    ],
+    "text": "+",
+    "role": "pos",
+    "size": "m",
+    "bold": true
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp7",
+   "count": 6,
+   "as": "i",
+   "template": {
+    "type": "text",
+    "id": "t6",
+    "at": [
+     "4.35+i*1.1",
+     "yp+0.5-sh"
+    ],
+    "text": "−",
+    "role": "neg",
+    "size": "m",
+    "bold": true
+   }
+  },
+  {
+   "type": "rect",
+   "id": "r8",
+   "x": 2.6,
+   "y": "yc-0.7",
+   "w": 8.0,
+   "h": 0.7,
+   "role": "body",
+   "fill": "body",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "repeat",
+   "id": "rp10",
+   "count": 7,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s9",
+    "from": [
+     "3.0+i*1.15",
+     "yc-0.7"
+    ],
+    "to": [
+     "3.0+i*1.15",
+     "yc-1.1"
+    ],
+    "role": "body",
+    "strokeWidth": 3
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp12",
+   "count": 5,
+   "as": "i",
+   "template": {
+    "type": "text",
+    "id": "t11",
+    "at": [
+     "3.9+i*1.5",
+     "yc-0.35"
+    ],
+    "text": "−",
+    "role": "neg",
+    "size": "m",
+    "bold": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "t13",
+   "at": [
+    6.6,
+    "yc+0.55"
+   ],
+   "text": "charged comb",
+   "role": "neg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v14",
+   "from": [
+    12.0,
+    "yp+1.2"
+   ],
+   "to": [
+    "12.0",
+    "yp+1.2+la"
+   ],
+   "role": "force",
+   "strokeWidth": 4.5,
+   "visible": "sp>0.02"
+  },
+  {
+   "type": "vector",
+   "id": "v15",
+   "from": [
+    12.0,
+    "yp"
+   ],
+   "to": [
+    "12.0",
+    "yp-lr"
+   ],
+   "role": "no",
+   "strokeWidth": 4.5,
+   "visible": "sp>0.02"
+  },
+  {
+   "type": "vector",
+   "id": "v16",
+   "from": [
+    1.0,
+    "yp+0.5"
+   ],
+   "to": [
+    "1.0",
+    "yp+0.5+ln"
+   ],
+   "role": "net",
+   "strokeWidth": 5.5,
+   "visible": "sp>0.02 && ln>0.05"
+  },
+  {
+   "type": "text",
+   "id": "t17",
+   "at": [
+    11.6,
+    "yp+1.2+la+0.45"
+   ],
+   "text": "pull",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "sp>0.02"
+  },
+  {
+   "type": "text",
+   "id": "t18",
+   "at": [
+    11.6,
+    "yp-lr-0.45"
+   ],
+   "text": "push",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "sp>0.02"
+  },
+  {
+   "type": "text",
+   "id": "t19",
+   "at": [
+    1.1,
+    "yp+0.5+ln+0.45"
+   ],
+   "text": "net",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "visible": "sp>0.02 && ln>0.05"
+  },
+  {
+   "type": "text",
+   "id": "t20",
+   "at": [
+    6.45,
+    7.05
+   ],
+   "text": "PAPER STICKS",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "lift>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t21",
+   "at": [
+    6.45,
+    14.35
+   ],
+   "text": "ILLUSTRATIVE two-layer model",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t22",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "paper: 6 plus and 6 minus, net charge 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t23",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "pull : push = (g+1)² / g² = {{ratio|=2}}",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t24",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "net force = pull − push = {{net|=2}} units",
+   "role": "net",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t25",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "the near face is closer, so the pull is bigger",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t26",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "WRONG: total + = 6 and total − = 6, never more",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t27",
+   "at": [
+    6.45,
+    1.25
+   ],
+   "text": "comb charge 0 → no separation → no force",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "cc<5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Start",
+   "text": "A comb with a **negative** charge is 8 cm above a neutral paper. The paper has 6 plus and 6 minus charges, mixed evenly.",
+   "actions": [
+    {
+     "set": {
+      "g": 8,
+      "cc": 60,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Bring it closer",
+   "text": "As the comb comes down to 4 cm the minus charges in the paper are pushed to the **far** face and the plus charges stay on the **near** face.",
+   "actions": [
+    {
+     "tween": {
+      "g": 4
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Pull beats push",
+   "text": "The near face is closer, so the **pull** is bigger than the **push** on the far face. Their ratio is (g + t)² / g² = 25/16 = **1.56** at g = 4 cm.",
+   "actions": [
+    {
+     "set": {
+      "g": 4
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "The paper jumps up",
+   "text": "At 2.5 cm the net force is bigger than the weight of the paper and it jumps up and sticks to the comb.",
+   "actions": [
+    {
+     "tween": {
+      "g": 2.5
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "The paper did **not** become positive. It still has 6 plus and 6 minus charges. Only their places changed.",
+   "actions": [
+    {
+     "set": {
+      "g": 4,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Total + on paper",
+   "value": "{{6|2}}",
+   "role": "pos"
+  },
+  {
+   "label": "Total − on paper",
+   "value": "{{6|2}}",
+   "role": "neg"
+  },
+  {
+   "label": "Net charge of paper",
+   "value": "{{0|2}}",
+   "role": "wall"
+  },
+  {
+   "label": "Pull : push",
+   "value": "{{ratio|2}}",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Pull and push",
+   "tex": "F_{near} > F_{far} \\quad\\text{because}\\quad \\dfrac{1}{g^2} > \\dfrac{1}{(g+t)^2}",
+   "text": "Near face is nearer to the comb."
+  },
+  {
+   "title": "Ratio",
+   "tex": "\\dfrac{F_{near}}{F_{far}} = \\dfrac{(g+t)^2}{g^2}",
+   "text": "Bigger when the comb is closer."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The paper is neutral. The charged comb comes close. The paper will:",
+   "options": [
+    {
+     "id": "a",
+     "label": "be attracted"
+    },
+    {
+     "id": "b",
+     "label": "be repelled"
+    },
+    {
+     "id": "c",
+     "label": "do nothing"
+    }
+   ],
+   "answer": "a",
+   "hint": "Think about where the plus and minus charges of the paper go.",
+   "explain": "The charges separate, the near face is pulled more than the far face is pushed, so the paper is attracted."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Set the comb height so that pull : push = 1.56. What is g (in cm)?",
+   "answer": 4,
+   "hint": "Use (g + 1) squared / g squared = 1.56.",
+   "explain": "(g + 1) / g = 1.25, so g = 4 cm.",
+   "tolerance": 0.5,
+   "unit": "cm"
+  }
+ ],
+ "takeaways": [
+  "A neutral object is attracted because its charges separate (induction).",
+  "The near charge is pulled more than the far charge is pushed.",
+  "Total charge of the paper stays zero."
+ ],
+ "notes": [
+  "Illustrative two-layer model: the sizes of the forces are not measurements."
+ ]
+}

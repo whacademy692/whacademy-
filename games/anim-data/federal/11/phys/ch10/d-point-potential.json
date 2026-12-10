@@ -1,0 +1,465 @@
+{
+ "id": "g11-phys-c10-d-point-potential",
+ "title": "Potential of a point charge: V = kQ/r",
+ "summary": "Step by step: add the work per unit charge in tiny steps from r to infinity, using E = kQ/r².",
+ "alt": "Two falling curves, the field E against r and the potential V against r, with a marker at r.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "Distance r (×r₀)",
+   "type": "number",
+   "min": 1,
+   "max": 6,
+   "step": 0.5,
+   "default": 2,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "E": "1/sq(r)",
+  "V": "1/r",
+  "Vr": "E*r",
+  "mx": "1.8+1.2*(r-1)",
+  "my": "6.6+4.4/r",
+  "ey": "6.6+4.4/sq(r)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s595",
+   "from": [
+    1.8,
+    6.6
+   ],
+   "to": [
+    9.6,
+    6.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s596",
+   "from": [
+    1.8,
+    6.6
+   ],
+   "to": [
+    1.8,
+    12.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t597",
+   "at": [
+    10.2,
+    6.6
+   ],
+   "text": "r",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g598",
+   "role": "field",
+   "strokeWidth": 3,
+   "domain": [
+    1.8,
+    9.0
+   ],
+   "fn": "6.6+4.4/sq(1+(x-1.8)/1.2)",
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t599",
+   "at": [
+    4.6,
+    12.2
+   ],
+   "text": "E ∝ 1/r²",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "plot",
+   "id": "g600",
+   "role": "pot",
+   "strokeWidth": 3.5,
+   "domain": [
+    1.8,
+    9.0
+   ],
+   "fn": "6.6+4.4/(1+(x-1.8)/1.2)",
+   "appear": "s3",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t601",
+   "at": [
+    8.6,
+    9.2
+   ],
+   "text": "V ∝ 1/r",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s602",
+   "from": [
+    "mx",
+    6.6
+   ],
+   "to": [
+    "mx",
+    "my"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    3
+   ],
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "circle",
+   "id": "c603",
+   "c": [
+    "mx",
+    "my"
+   ],
+   "r": 0.15,
+   "role": "pot",
+   "fill": "pot",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c604",
+   "c": [
+    "mx",
+    "ey"
+   ],
+   "r": 0.15,
+   "role": "field",
+   "fill": "field",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t605",
+   "at": [
+    6.45,
+    5.7
+   ],
+   "text": "V = work per unit charge, r to infinity",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t606",
+   "at": [
+    6.45,
+    4.9
+   ],
+   "text": "step dr: work per unit charge = E dr",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t607",
+   "at": [
+    6.45,
+    4.1
+   ],
+   "text": "V = ∫ kQ/r² dr = kQ [−1/r]",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t608",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "V = kQ / r = {{V|2}} V₀",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t609",
+   "at": [
+    6.45,
+    2.5
+   ],
+   "text": "also V = E r = {{Vr|2}}   (check)",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Definition",
+   "text": "The potential at a point is the work done by the field per unit positive charge when it moves from that point to infinity, where V = 0.",
+   "actions": [
+    {
+     "set": {
+      "r": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The field changes",
+   "text": "The field is not uniform: E = kQ/r² falls with distance, so we add many tiny steps dr.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Add the steps",
+   "text": "Add all the work per unit charge E dr from r to infinity: V = ∫ kQ/r² dr = kQ [−1/r] from r to ∞.",
+   "actions": [
+    {
+     "tween": {
+      "r": 4
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Result",
+   "text": "At infinity 1/r = 0, so **V = kQ / r**. V is a scalar: positive near +Q, negative near −Q.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "V = E r",
+   "text": "For a point charge kQ/r = (kQ/r²) × r, so V = E r in size. Check: the grey marker always gives E × r = V.",
+   "actions": [
+    {
+     "set": {
+      "r": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "E (×E₀)",
+   "value": "{{E|2}}",
+   "role": "field"
+  },
+  {
+   "label": "V (×V₀)",
+   "value": "{{V|2}}",
+   "role": "pot"
+  },
+  {
+   "label": "E × r",
+   "value": "{{Vr|2}}",
+   "role": "net"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Potential of a point charge",
+   "tex": "V=\\int_r^{\\infty}\\dfrac{kQ}{r^2}\\,dr=\\dfrac{kQ}{r}",
+   "text": "Zero at infinity."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "At a point near a point charge E = 24 N/C and V = 6 V. Find r (in m).",
+   "answer": 0.25,
+   "hint": "V = E r.",
+   "explain": "r = V/E = 6/24 = 0.25 m.",
+   "tolerance": 0.005,
+   "unit": "m"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "What is the sign of the potential near a negative point charge?",
+   "options": [
+    {
+     "id": "a",
+     "label": "positive"
+    },
+    {
+     "id": "b",
+     "label": "negative"
+    },
+    {
+     "id": "c",
+     "label": "zero"
+    }
+   ],
+   "answer": "b",
+   "hint": "V = kQ/r with Q negative.",
+   "explain": "Q < 0 gives V < 0."
+  }
+ ],
+ "takeaways": [
+  "V = kQ/r, zero at infinity.",
+  "V is a scalar with a sign.",
+  "For a point charge V = E r."
+ ],
+ "notes": [
+  "The two curves use different vertical scales, so only their shape is meant to be compared. ILLUSTRATIVE."
+ ]
+}

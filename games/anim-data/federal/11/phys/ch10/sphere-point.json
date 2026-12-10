@@ -1,0 +1,666 @@
+{
+ "id": "g11-phys-c10-sphere-point",
+ "title": "Charged sphere and point charge",
+ "summary": "Outside a charged metal sphere the field is the same as that of a point charge at its centre. Distance is measured from the centre. Inside the metal the field is zero.",
+ "alt": "A charged sphere with radial lines, a probe point with a field arrow, and a graph of field against distance.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "Q",
+   "label": "Charge Q (nC)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "default": 5,
+   "role": "pos"
+  },
+  {
+   "id": "R",
+   "label": "Sphere radius R (cm)",
+   "type": "number",
+   "min": 5,
+   "max": 15,
+   "step": 1,
+   "default": 10,
+   "role": "wall"
+  },
+  {
+   "id": "pr",
+   "label": "Probe distance r from centre (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "default": 20,
+   "role": "warm"
+  },
+  {
+   "id": "md",
+   "label": "Model",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Sphere"
+    },
+    {
+     "value": 1,
+     "label": "Point charge"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: measure r from the surface",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "pt": "md",
+  "re": "if(pt>0.5, max(pr,2), pr)",
+  "E": "if(pt>0.5, 90000*Q/sq(re), if(pr<R, 0, 90000*Q/sq(pr)))",
+  "Em": "90000*Q/sq(R)",
+  "Ew": "90000*Q/sq(max(pr-R,1))",
+  "rs": "0.1*R",
+  "xp": "3.2+0.1*pr",
+  "al": "0.3+1.5*sqrt(clamp(E/Em,0,1))",
+  "gx": "1.5+pr/50*9.6",
+  "gy": "6.9+2.4*clamp(E/Em,0,1)",
+  "sd": "pr-R"
+ },
+ "shapes": [
+  {
+   "type": "repeat",
+   "id": "rp67",
+   "count": 12,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s66",
+    "from": [
+     "3.2+rs*cos(i*30)",
+     "12.2+rs*sin(i*30)"
+    ],
+    "to": [
+     "3.2+(rs+1.5)*cos(i*30)",
+     "12.2+(rs+1.5)*sin(i*30)"
+    ],
+    "role": "field",
+    "strokeWidth": 1.5,
+    "dash": [
+     5,
+     4
+    ]
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c68",
+   "c": [
+    3.2,
+    12.2
+   ],
+   "r": "rs",
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.3,
+   "strokeWidth": 3,
+   "visible": "pt<0.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp70",
+   "count": 8,
+   "as": "i",
+   "template": {
+    "type": "text",
+    "id": "t69",
+    "at": [
+     "3.2+rs*cos(i*45)",
+     "12.2+rs*sin(i*45)"
+    ],
+    "text": "+",
+    "role": "pos",
+    "size": "s",
+    "bold": true
+   },
+   "visible": "pt<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c71",
+   "c": [
+    3.2,
+    12.2
+   ],
+   "r": 0.2,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2,
+   "visible": "pt>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t72",
+   "at": [
+    3.2,
+    12.2
+   ],
+   "text": "+",
+   "role": "pos",
+   "size": "s",
+   "bold": true,
+   "visible": "pt>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "s73",
+   "from": [
+    3.2,
+    12.2
+   ],
+   "to": [
+    "3.2+rs",
+    12.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    3
+   ],
+   "visible": "pt<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t74",
+   "at": [
+    3.2,
+    10.899999999999999
+   ],
+   "text": "",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s75",
+   "from": [
+    3.2,
+    10.0
+   ],
+   "to": [
+    "xp",
+    10.0
+   ],
+   "role": "warm",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s76",
+   "from": [
+    3.2,
+    12.2
+   ],
+   "to": [
+    "xp",
+    10.0
+   ],
+   "role": "ghost",
+   "strokeWidth": 1,
+   "dash": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c77",
+   "c": [
+    "xp",
+    10.0
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v78",
+   "from": [
+    "xp",
+    10.0
+   ],
+   "to": [
+    "xp+al",
+    10.0
+   ],
+   "role": "net",
+   "strokeWidth": 5,
+   "visible": "E>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t79",
+   "at": [
+    "xp",
+    9.35
+   ],
+   "text": "P",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t80",
+   "at": [
+    8.66,
+    13.8
+   ],
+   "text": "E = {{E|0}} N/C",
+   "role": "ans",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t81",
+   "at": [
+    8.18,
+    12.7
+   ],
+   "text": "r from centre = {{pr|0}} cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t82",
+   "at": [
+    8.062,
+    12.0
+   ],
+   "text": "r from surface = {{max(pr-R,0)|0}} cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "pt<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t83",
+   "at": [
+    8.297,
+    11.3
+   ],
+   "text": "INSIDE the metal: E = 0",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "pt<0.5 && pr<R"
+  },
+  {
+   "type": "text",
+   "id": "t84",
+   "at": [
+    7.828,
+    11.3
+   ],
+   "text": "point charge: capped near 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "pt>0.5 && pr<2"
+  },
+  {
+   "type": "text",
+   "id": "t85",
+   "at": [
+    8.415,
+    10.6
+   ],
+   "text": "WRONG value: {{Ew|0}} N/C",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v86",
+   "from": [
+    1.5,
+    6.9
+   ],
+   "to": [
+    11.4,
+    6.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v87",
+   "from": [
+    1.5,
+    6.9
+   ],
+   "to": [
+    1.5,
+    9.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "plot",
+   "id": "g88",
+   "role": "pot",
+   "strokeWidth": 3,
+   "domain": [
+    1.5,
+    11.1
+   ],
+   "fn": "6.9+2.4*clamp(if(pt>0.5, 90000*Q/sq(max((x-1.5)/9.6*50,2)), if((x-1.5)/9.6*50<R, 0, 90000*Q/sq((x-1.5)/9.6*50)))/Em,0,1)",
+   "samples": 200
+  },
+  {
+   "type": "circle",
+   "id": "c89",
+   "c": [
+    "gx",
+    "gy"
+   ],
+   "r": 0.18,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t90",
+   "at": [
+    6.45,
+    6.4
+   ],
+   "text": "distance r from the centre (0 to 50 cm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t91",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "E = kQ/r² for r ≥ R   (k = 9×10⁹)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t92",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "sphere and point charge: same E outside",
+   "role": "net",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t93",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "inside the conducting sphere E = 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Outside the sphere",
+   "text": "A 10 cm sphere carries 5 nC. At **20 cm from the centre** E = 9×10⁹ × 5×10⁻⁹ / 0.20² = **1125 N/C**.",
+   "actions": [
+    {
+     "set": {
+      "Q": 5,
+      "R": 10,
+      "pr": 20,
+      "md": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Swap to a point charge",
+   "text": "Replace the sphere by a point charge of 5 nC at its centre. The field at 20 cm is the **same**: 1125 N/C.",
+   "actions": [
+    {
+     "set": {
+      "md": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "At the surface and inside",
+   "text": "On the sphere r = 10 cm: **4500 N/C**. Inside the metal at 5 cm the field is **zero**.",
+   "actions": [
+    {
+     "set": {
+      "md": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "pr": 10
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Inside",
+   "text": "At r = 5 cm the probe is inside the metal and E = **0**.",
+   "actions": [
+    {
+     "tween": {
+      "pr": 5
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "Do **not** measure r from the surface. At 20 cm from the centre the wrong distance (10 cm) would give 4500 N/C.",
+   "actions": [
+    {
+     "set": {
+      "pr": 20,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Field E (N/C)",
+   "value": "{{E|2}}",
+   "role": "ans"
+  },
+  {
+   "label": "r from centre (cm)",
+   "value": "{{pr|2}}",
+   "role": "warm"
+  },
+  {
+   "label": "r from surface (cm)",
+   "value": "{{max(pr-R,0)|2}}",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Outside",
+   "tex": "E = \\dfrac{kQ}{r^2}\\quad (r \\ge R)",
+   "text": "r from the centre."
+  },
+  {
+   "title": "Inside",
+   "tex": "E = 0 \\quad (r < R)",
+   "text": "Conductor in equilibrium."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At 20 cm from the centre, the field of the charged sphere compared with the point charge of the same Q is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "larger"
+    },
+    {
+     "id": "b",
+     "label": "smaller"
+    },
+    {
+     "id": "c",
+     "label": "the same"
+    }
+   ],
+   "answer": "c",
+   "hint": "Outside the sphere it acts as if the charge is at the centre.",
+   "explain": "Outside a uniformly charged sphere E = kQ/r², the same as a point charge."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Q = 5 nC. At what distance r from the centre (in cm) is E = 1125 N/C?",
+   "answer": 20,
+   "hint": "E = 9×10⁹ Q / r squared.",
+   "explain": "r = √(kQ/E) = √(45/1125) = 0.20 m = 20 cm.",
+   "tolerance": 1,
+   "unit": "cm"
+  }
+ ],
+ "takeaways": [
+  "Outside a charged sphere E = kQ/r² with r from the centre.",
+  "Inside the conducting material E = 0.",
+  "It behaves as a point charge only for outside points."
+ ],
+ "notes": [
+  "At r = R the outside formula is used. The point-charge arrow is capped below 2 cm."
+ ]
+}

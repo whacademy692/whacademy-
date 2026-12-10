@@ -1,0 +1,594 @@
+{
+ "id": "g11-phys-c10-parallel-plates",
+ "title": "Parallel plates: field and potential",
+ "summary": "Between large parallel plates the field is the same everywhere, E = V/d. The potential falls in equal steps across the gap.",
+ "alt": "Two plates with a column of equal field arrows, dashed equipotential lines at a quarter, half and three quarters, and a probe.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "V",
+   "label": "Voltage V (volt)",
+   "type": "number",
+   "min": 0,
+   "max": 500,
+   "step": 10,
+   "default": 200,
+   "role": "pot"
+  },
+  {
+   "id": "dcm",
+   "label": "Gap d (cm)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 0.5,
+   "default": 4,
+   "role": "wall"
+  },
+  {
+   "id": "xp",
+   "label": "Probe position (fraction of the gap from the + plate)",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.5,
+   "role": "warm"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: E is stronger near the + plate",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "E": "V/(dcm/100)",
+  "Vp": "V*(1-xp)",
+  "Fm": "E/1000",
+  "gw": "2.0+0.5*dcm",
+  "xl": "6.45-gw/2",
+  "xr": "6.45+gw/2",
+  "ln": "gw*(0.2+0.65*clamp(E/50000,0,1))",
+  "xpw": "xl+xp*gw"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r165",
+   "x": "xl-0.3",
+   "y": 8.0,
+   "w": 0.3,
+   "h": 5.6,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r166",
+   "x": "xr",
+   "y": 8.0,
+   "w": 0.3,
+   "h": 5.6,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t167",
+   "at": [
+    "xl-0.8",
+    13.299999999999999
+   ],
+   "text": "+",
+   "role": "pos",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t168",
+   "at": [
+    "xr+1.1",
+    13.299999999999999
+   ],
+   "text": "−",
+   "role": "neg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "rp170",
+   "count": 5,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v169",
+    "from": [
+     "xl+0.1",
+     "12.9-i*1.1"
+    ],
+    "to": [
+     "xl+0.1+ln",
+     "12.9-i*1.1"
+    ],
+    "role": "field",
+    "strokeWidth": 3.5,
+    "visible": "wr<0.5 && V>0"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp172",
+   "count": 5,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v171",
+    "from": [
+     "xl+0.1",
+     "12.9-i*1.1"
+    ],
+    "to": [
+     "xl+0.1+ln*(1-0.17*i)",
+     "12.9-i*1.1"
+    ],
+    "role": "no",
+    "strokeWidth": 3.5,
+    "visible": "wr>0.5 && V>0"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp174",
+   "count": 3,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s173",
+    "from": [
+     "xl+gw*(i+1)/4",
+     8.0
+    ],
+    "to": [
+     "xl+gw*(i+1)/4",
+     13.6
+    ],
+    "role": "pot",
+    "strokeWidth": 1.8,
+    "dash": [
+     6,
+     5
+    ]
+   }
+  },
+  {
+   "type": "text",
+   "id": "t175",
+   "at": [
+    "xl+gw/4",
+    7.5
+   ],
+   "text": "{{V*0.75|0}}",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "visible": "dcm>=3"
+  },
+  {
+   "type": "text",
+   "id": "t176",
+   "at": [
+    "xl+gw/2",
+    7.5
+   ],
+   "text": "{{V*0.5|0}}",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "visible": "dcm>=3"
+  },
+  {
+   "type": "text",
+   "id": "t177",
+   "at": [
+    "xl+gw*0.75",
+    7.5
+   ],
+   "text": "{{V*0.25|0}}",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "visible": "dcm>=3"
+  },
+  {
+   "type": "segment",
+   "id": "s178",
+   "from": [
+    "xpw",
+    8.0
+   ],
+   "to": [
+    "xpw",
+    13.6
+   ],
+   "role": "warm",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c179",
+   "c": [
+    "xpw",
+    10.8
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v180",
+   "from": [
+    "xl-0.3",
+    6.9
+   ],
+   "to": [
+    "xr+0.3",
+    6.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v181",
+   "from": [
+    "xr+0.3",
+    6.9
+   ],
+   "to": [
+    "xl-0.3",
+    6.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t182",
+   "at": [
+    6.45,
+    6.3
+   ],
+   "text": "d = {{dcm|=1}} cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t183",
+   "at": [
+    6.45,
+    14.5
+   ],
+   "text": "ILLUSTRATIVE: edge effects not shown",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t184",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "E = V/d = {{E|0}} V/m",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t185",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "V at probe = {{Vp|0}} V",
+   "role": "pot",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t186",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "force on +1 µC at the probe = {{Fm|=2}} mN",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t187",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "the same E everywhere between the plates",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t188",
+   "at": [
+    6.45,
+    1.25
+   ],
+   "text": "V across the gap: {{V|0}}, {{V*0.75|0}}, {{V*0.5|0}}, {{V*0.25|0}}, 0 volt",
+   "role": "pot",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t189",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "WRONG: E does not change across the gap",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Start",
+   "text": "200 V across a 4 cm gap gives E = 200 / 0.040 = **5000 V/m**, the same everywhere between the plates.",
+   "actions": [
+    {
+     "set": {
+      "V": 200,
+      "dcm": 4,
+      "xp": 0.5,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Move the probe",
+   "text": "Slide the probe from the + plate to the − plate. The **potential** falls from 200 V to 0 V, but E stays **5000 V/m**.",
+   "actions": [
+    {
+     "set": {
+      "xp": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "xp": 1
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Halfway",
+   "text": "At 2 cm (half way) the potential is **100 V**. A +1 µC charge there feels 1×10⁻⁶ × 5000 = **5.00 mN**.",
+   "actions": [
+    {
+     "set": {
+      "xp": 0.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wider gap",
+   "text": "Keep 200 V but make d = 8 cm. The field is **halved** to 2500 V/m.",
+   "actions": [
+    {
+     "tween": {
+      "dcm": 8
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "The field is **not** stronger near the + plate. Fringing at the edges is ignored.",
+   "actions": [
+    {
+     "set": {
+      "dcm": 4,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Field E (V/m)",
+   "value": "{{E|2}}",
+   "role": "ans"
+  },
+  {
+   "label": "Potential at probe (V)",
+   "value": "{{Vp|2}}",
+   "role": "pot"
+  },
+  {
+   "label": "Force on +1 µC (mN)",
+   "value": "{{Fm|2}}",
+   "role": "force"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Uniform field",
+   "tex": "E = \\dfrac{V}{d}",
+   "text": "d in metre."
+  },
+  {
+   "title": "Potential inside",
+   "tex": "V(x) = V\\left(1 - \\dfrac{x}{d}\\right)",
+   "text": "x from the + plate."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The probe moves from near the + plate to near the − plate. E:",
+   "options": [
+    {
+     "id": "a",
+     "label": "rises"
+    },
+    {
+     "id": "b",
+     "label": "falls"
+    },
+    {
+     "id": "c",
+     "label": "stays the same"
+    }
+   ],
+   "answer": "c",
+   "hint": "E = V/d does not mention position.",
+   "explain": "The field is uniform between the plates, so E is the same everywhere."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "d = 6 cm. Find V (in volt) that gives E = 5000 V/m.",
+   "answer": 300,
+   "hint": "V = E d.",
+   "explain": "V = 5000 × 0.06 = 300 V.",
+   "tolerance": 10,
+   "unit": "V"
+  }
+ ],
+ "takeaways": [
+  "E = V/d is the same everywhere between large parallel plates.",
+  "The potential falls evenly from V to 0 across the gap.",
+  "Doubling the gap halves E."
+ ],
+ "notes": [
+  "Edge effects (fringing) are ignored."
+ ],
+ "scene3d": {
+  "type": "el-plates",
+  "label": "3-D parallel plates"
+ }
+}

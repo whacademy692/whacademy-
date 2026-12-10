@@ -1,0 +1,549 @@
+{
+ "id": "g11-phys-c10-d-pendulum",
+ "title": "The charged pendulum: tanθ = qE/mg and T = √((mg)² + (qE)²)",
+ "summary": "Step by step: balance the horizontal and the vertical forces on the bob, then divide and square.",
+ "alt": "A tilted pendulum with the tension and its horizontal and vertical parts, the weight and the electric force.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass m (g)",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 0.5,
+   "default": 2,
+   "role": "warm"
+  },
+  {
+   "id": "E",
+   "label": "Field E (N/C)",
+   "type": "number",
+   "min": 500,
+   "max": 5000,
+   "step": 250,
+   "default": 3000,
+   "role": "field"
+  }
+ ],
+ "derived": {
+  "mg": "m*9.8",
+  "qE": "5*E/1000",
+  "th": "atan2(qE,mg)",
+  "T": "hypot(mg,qE)",
+  "bx": "3.6+4.0*sin(th)",
+  "by": "14.2-4.0*cos(th)",
+  "sc": "0.07",
+  "tn": "qE/mg"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s659",
+   "from": [
+    1.8,
+    14.2
+   ],
+   "to": [
+    5.8,
+    14.2
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "s660",
+   "from": [
+    3.6,
+    14.2
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c661",
+   "c": [
+    "bx",
+    "by"
+   ],
+   "r": 0.3,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "s662",
+   "from": [
+    3.6,
+    14.2
+   ],
+   "to": [
+    3.6,
+    9.6
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "arc",
+   "id": "a663",
+   "c": [
+    3.6,
+    14.2
+   ],
+   "r": 1.4,
+   "from": "-90",
+   "to": "-90+th",
+   "role": "warm",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "text",
+   "id": "t664",
+   "at": [
+    3.0,
+    12.6
+   ],
+   "text": "θ",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v665",
+   "from": [
+    "bx",
+    "by"
+   ],
+   "to": [
+    "bx",
+    "by-sc*mg"
+   ],
+   "role": "warm",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t666",
+   "at": [
+    "bx-0.9",
+    "by-sc*mg*0.5"
+   ],
+   "text": "mg",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v667",
+   "from": [
+    "bx",
+    "by"
+   ],
+   "to": [
+    "bx+sc*qE",
+    "by"
+   ],
+   "role": "force",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t668",
+   "at": [
+    "bx+sc*qE*0.5",
+    "by+0.55"
+   ],
+   "text": "qE",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v669",
+   "from": [
+    "bx",
+    "by"
+   ],
+   "to": [
+    "bx-sc*T*sin(th)",
+    "by+sc*T*cos(th)"
+   ],
+   "role": "net",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t670",
+   "at": [
+    "bx-sc*T*sin(th)*0.5-1.2",
+    "by+sc*T*cos(th)*0.5+0.2"
+   ],
+   "text": "T",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s671",
+   "from": [
+    "bx-sc*T*sin(th)",
+    "by+sc*T*cos(th)"
+   ],
+   "to": [
+    "bx-sc*T*sin(th)",
+    "by"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    3
+   ],
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s672",
+   "from": [
+    "bx-sc*T*sin(th)",
+    "by"
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    3
+   ],
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t673",
+   "at": [
+    6.45,
+    6.4
+   ],
+   "text": "horizontal: T sinθ = qE",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t674",
+   "at": [
+    6.45,
+    5.6
+   ],
+   "text": "vertical: T cosθ = mg",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t675",
+   "at": [
+    6.45,
+    4.8
+   ],
+   "text": "divide:  tanθ = qE / mg = {{tn|2}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t676",
+   "at": [
+    6.45,
+    4.0
+   ],
+   "text": "square and add:  T = √(mg² + qE²)",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t677",
+   "at": [
+    6.45,
+    3.2
+   ],
+   "text": "θ = {{th|1}}°,  T = {{T|=1}} mN",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Three forces",
+   "text": "Three forces act on the bob: tension T along the string, weight mg downwards and the electric force qE sideways. Here q = 5 µC.",
+   "actions": [
+    {
+     "set": {
+      "m": 2,
+      "E": 3000
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Resolve T",
+   "text": "Split T into a horizontal part T sinθ and a vertical part T cosθ.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Balance sideways",
+   "text": "The bob is at rest, so horizontally **T sinθ = qE**. Vertically **T cosθ = mg**.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Divide",
+   "text": "Divide the first by the second: **tanθ = qE / mg**. With m = 2 g: mg = 19.6 mN and qE = 15.0 mN, so θ = 37.4°.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Square and add",
+   "text": "Square both and add, with sin²θ + cos²θ = 1: **T = √((mg)² + (qE)²) = 24.7 mN**.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "The string length",
+   "text": "The length l of the string appears nowhere, so it does not change θ or T.",
+   "actions": [
+    {
+     "tween": {
+      "E": 5000
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Angle θ (°)",
+   "value": "{{th|=1}}",
+   "role": "ans"
+  },
+  {
+   "label": "Tension T (mN)",
+   "value": "{{T|=1}}",
+   "role": "net"
+  },
+  {
+   "label": "qE (mN)",
+   "value": "{{qE|=1}}",
+   "role": "force"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Angle",
+   "tex": "\\tan\\theta=\\dfrac{qE}{mg}",
+   "text": "From the two balance equations."
+  },
+  {
+   "title": "Tension",
+   "tex": "T=\\sqrt{(mg)^2+(qE)^2}",
+   "text": "Not mg + qE."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "m = 2 g, q = 5 µC and E = 3000 N/C. Find θ (in degrees).",
+   "answer": 37.4,
+   "hint": "tanθ = qE / mg, with g = 9.8.",
+   "explain": "qE = 15.0 mN, mg = 19.6 mN, θ = tan⁻¹(0.765) = 37.4°.",
+   "tolerance": 0.3,
+   "unit": "°"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The string is replaced by a longer one. What happens to θ?",
+   "options": [
+    {
+     "id": "a",
+     "label": "bigger"
+    },
+    {
+     "id": "b",
+     "label": "smaller"
+    },
+    {
+     "id": "c",
+     "label": "unchanged"
+    }
+   ],
+   "answer": "c",
+   "hint": "Look at the formula for tanθ.",
+   "explain": "tanθ = qE/mg has no length in it."
+  }
+ ],
+ "takeaways": [
+  "T sinθ = qE and T cosθ = mg.",
+  "tanθ = qE/mg; T = √((mg)² + (qE)²).",
+  "The string length does not matter."
+ ]
+}

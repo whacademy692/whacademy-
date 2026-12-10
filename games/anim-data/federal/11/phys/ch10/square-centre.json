@@ -1,0 +1,873 @@
+{
+ "id": "g11-phys-c10-square-centre",
+ "title": "Force at the centre of a square (MCQ 3)",
+ "summary": "Four charges at the corners of a square, a positive charge at the centre. Each corner gives a force; the vector sum is not zero even though the charges add to zero.",
+ "alt": "A square ABCD with charges at the corners, a force arrow from each corner on a positive charge at the centre, and a green resultant.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "nA",
+   "label": "Corner A (×q)",
+   "type": "number",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": -2,
+   "role": "pos"
+  },
+  {
+   "id": "nB",
+   "label": "Corner B (×q)",
+   "type": "number",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": 1,
+   "role": "pos"
+  },
+  {
+   "id": "nC",
+   "label": "Corner C (×q)",
+   "type": "number",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": -1,
+   "role": "pos"
+  },
+  {
+   "id": "nD",
+   "label": "Corner D (×q)",
+   "type": "number",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "role": "pos"
+  },
+  {
+   "id": "iA",
+   "label": "Include corner A",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "iB",
+   "label": "Include corner B",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "iC",
+   "label": "Include corner C",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "iD",
+   "label": "Include corner D",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: sum of charges is 0, so F = 0",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "ns": "iA*nA+iB*nB+iC*nC+iD*nD",
+  "Fx": "0.707107*(iA*nA+iB*nB-iC*nC-iD*nD)",
+  "Fy": "0.707107*(iA*nA-iB*nB-iC*nC+iD*nD)",
+  "R": "hypot(Fx,Fy)",
+  "ang": "if(R<0.01, 0, mod(atan2(Fy,Fx)+360, 360))",
+  "dsel": "if(R<0.01,8,if(abs(ang-180)<22.5,0,if(abs(ang-90)<22.5,1,if(ang<22.5||ang>337.5,2,if(abs(ang-270)<22.5,3,if(abs(ang-45)<22.5,4,if(abs(ang-135)<22.5,5,if(abs(ang-225)<22.5,6,7))))))))"
+ },
+ "shapes": [
+  {
+   "type": "polyline",
+   "id": "p353",
+   "pts": [
+    [
+     2.2,
+     8.6
+    ],
+    [
+     2.2,
+     13.0
+    ],
+    [
+     6.6,
+     13.0
+    ],
+    [
+     6.6,
+     8.6
+    ],
+    [
+     2.2,
+     8.6
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c354",
+   "c": [
+    4.4,
+    10.8
+   ],
+   "r": 0.3,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c355",
+   "c": [
+    2.2,
+    8.6
+   ],
+   "r": 0.42,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(iA*nA)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c356",
+   "c": [
+    2.2,
+    8.6
+   ],
+   "r": 0.42,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(iA*nA)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c357",
+   "c": [
+    2.2,
+    8.6
+   ],
+   "r": 0.42,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(iA*nA)==0"
+  },
+  {
+   "type": "text",
+   "id": "t358",
+   "at": [
+    2.2,
+    7.75
+   ],
+   "text": "A: {{nA|+}}q",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "iA>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v359",
+   "from": [
+    4.4,
+    10.8
+   ],
+   "to": [
+    "4.40+0.707107*0.9*nA*iA*1",
+    "10.80+0.707107*0.9*nA*iA*1"
+   ],
+   "role": "force",
+   "strokeWidth": 3,
+   "visible": "iA*nA!=0"
+  },
+  {
+   "type": "circle",
+   "id": "c360",
+   "c": [
+    2.2,
+    13.0
+   ],
+   "r": 0.42,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(iB*nB)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c361",
+   "c": [
+    2.2,
+    13.0
+   ],
+   "r": 0.42,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(iB*nB)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c362",
+   "c": [
+    2.2,
+    13.0
+   ],
+   "r": 0.42,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(iB*nB)==0"
+  },
+  {
+   "type": "text",
+   "id": "t363",
+   "at": [
+    2.2,
+    13.85
+   ],
+   "text": "B: {{nB|+}}q",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "iB>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v364",
+   "from": [
+    4.4,
+    10.8
+   ],
+   "to": [
+    "4.40+0.707107*0.9*nB*iB*1",
+    "10.80+0.707107*0.9*nB*iB*-1"
+   ],
+   "role": "force",
+   "strokeWidth": 3,
+   "visible": "iB*nB!=0"
+  },
+  {
+   "type": "circle",
+   "id": "c365",
+   "c": [
+    6.6,
+    13.0
+   ],
+   "r": 0.42,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(iC*nC)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c366",
+   "c": [
+    6.6,
+    13.0
+   ],
+   "r": 0.42,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(iC*nC)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c367",
+   "c": [
+    6.6,
+    13.0
+   ],
+   "r": 0.42,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(iC*nC)==0"
+  },
+  {
+   "type": "text",
+   "id": "t368",
+   "at": [
+    6.6,
+    13.85
+   ],
+   "text": "C: {{nC|+}}q",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "iC>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v369",
+   "from": [
+    4.4,
+    10.8
+   ],
+   "to": [
+    "4.40+0.707107*0.9*nC*iC*-1",
+    "10.80+0.707107*0.9*nC*iC*-1"
+   ],
+   "role": "force",
+   "strokeWidth": 3,
+   "visible": "iC*nC!=0"
+  },
+  {
+   "type": "circle",
+   "id": "c370",
+   "c": [
+    6.6,
+    8.6
+   ],
+   "r": 0.42,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(iD*nD)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c371",
+   "c": [
+    6.6,
+    8.6
+   ],
+   "r": 0.42,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(iD*nD)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c372",
+   "c": [
+    6.6,
+    8.6
+   ],
+   "r": 0.42,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(iD*nD)==0"
+  },
+  {
+   "type": "text",
+   "id": "t373",
+   "at": [
+    6.6,
+    7.75
+   ],
+   "text": "D: {{nD|+}}q",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "iD>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v374",
+   "from": [
+    4.4,
+    10.8
+   ],
+   "to": [
+    "4.40+0.707107*0.9*nD*iD*-1",
+    "10.80+0.707107*0.9*nD*iD*1"
+   ],
+   "role": "force",
+   "strokeWidth": 3,
+   "visible": "iD*nD!=0"
+  },
+  {
+   "type": "vector",
+   "id": "v375",
+   "from": [
+    4.4,
+    10.8
+   ],
+   "to": [
+    "4.40+1.1*Fx",
+    "10.80+1.1*Fy"
+   ],
+   "role": "net",
+   "strokeWidth": 6,
+   "visible": "R>0.02"
+  },
+  {
+   "type": "text",
+   "id": "t376",
+   "at": [
+    6.45,
+    7.0
+   ],
+   "text": "thin: one corner · thick: resultant",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t377",
+   "at": [
+    6.45,
+    6.1
+   ],
+   "text": "Q = +1 at the centre",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t378",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = {{R|=2}} u, towards side AB",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==0"
+  },
+  {
+   "type": "text",
+   "id": "t379",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = {{R|=2}} u, towards side BC",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==1"
+  },
+  {
+   "type": "text",
+   "id": "t380",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = {{R|=2}} u, towards side CD",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==2"
+  },
+  {
+   "type": "text",
+   "id": "t381",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = {{R|=2}} u, towards side DA",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==3"
+  },
+  {
+   "type": "text",
+   "id": "t382",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = {{R|=2}} u, towards corner C",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==4"
+  },
+  {
+   "type": "text",
+   "id": "t383",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = {{R|=2}} u, towards corner B",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==5"
+  },
+  {
+   "type": "text",
+   "id": "t384",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = {{R|=2}} u, towards corner A",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==6"
+  },
+  {
+   "type": "text",
+   "id": "t385",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = {{R|=2}} u, towards corner D",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==7"
+  },
+  {
+   "type": "text",
+   "id": "t386",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F = 0",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "dsel==8"
+  },
+  {
+   "type": "text",
+   "id": "t387",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "sum of charges = {{ns|+}} q",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t388",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "each corner pushes (+) or pulls (−) with |n| u",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t389",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "WRONG: sum 0 does not mean F = 0",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5 && ns==0 && R>0.02"
+  },
+  {
+   "type": "text",
+   "id": "t390",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "all corners are the same distance away",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Four corners",
+   "text": "A = −2q, B = +q, C = −q, D = +2q. All are the same distance from the centre. The charges add to **zero**, but that does not mean the force is zero.",
+   "actions": [
+    {
+     "set": {
+      "nA": -2,
+      "nB": 1,
+      "nC": -1,
+      "nD": 2,
+      "iA": 1,
+      "iB": 1,
+      "iC": 1,
+      "iD": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Diagonal AC",
+   "text": "Use only A and C. A pulls with 2 units and C pulls with 1 unit, in opposite ways: **1 unit towards A**.",
+   "actions": [
+    {
+     "set": {
+      "iB": 0,
+      "iD": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Diagonal BD",
+   "text": "Use only B and D. D pushes with 2 units and B pushes with 1 unit: **1 unit towards B**.",
+   "actions": [
+    {
+     "set": {
+      "iA": 0,
+      "iC": 0,
+      "iB": 1,
+      "iD": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Add them",
+   "text": "Use all four. Two equal forces, towards A and towards B, add to **1.41 u** pointing at side AB, at right angles to it.",
+   "actions": [
+    {
+     "set": {
+      "iA": 1,
+      "iB": 1,
+      "iC": 1,
+      "iD": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "Zero total charge, but a clear force: charges do **not** cancel like numbers. Forces are vectors.",
+   "actions": [
+    {
+     "set": {
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Your turn",
+   "text": "Change the corner charges so that the net force is zero and no corner is empty.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Resultant (u)",
+   "value": "{{R|2}}",
+   "role": "net"
+  },
+  {
+   "label": "Direction angle (°)",
+   "value": "{{ang|0}}",
+   "role": "warm"
+  },
+  {
+   "label": "Sum of charges (q)",
+   "value": "{{ns|0}}",
+   "role": "wall"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Force from one corner",
+   "tex": "F_i = n_i\\,u,\\quad u = \\dfrac{kqQ}{a^2/2}",
+   "text": "Away from the corner if n > 0, towards it if n < 0."
+  },
+  {
+   "title": "Resultant",
+   "tex": "\\mathbf{F} = \\sum_i n_i u\\,\\hat{\\mathbf{r}}_i",
+   "text": "Add as vectors."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The force on a positive charge at the centre is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "0"
+    },
+    {
+     "id": "b",
+     "label": "along diagonal AC"
+    },
+    {
+     "id": "c",
+     "label": "along diagonal BD"
+    },
+    {
+     "id": "d",
+     "label": "perpendicular to side AB"
+    }
+   ],
+   "answer": "d",
+   "hint": "Add the two diagonal results as vectors.",
+   "explain": "Diagonal AC gives 1 unit towards A and BD gives 1 unit towards B. Their sum points at the middle of side AB."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Challenge",
+   "prompt": "Which corner set gives zero net force (no corner empty)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "A = C = 1, B = D = 2"
+    },
+    {
+     "id": "b",
+     "label": "A = B = 1, C = D = 2"
+    },
+    {
+     "id": "c",
+     "label": "A = D = 1, B = C = 2"
+    }
+   ],
+   "answer": "a",
+   "hint": "Try each set in the lab.",
+   "explain": "Equal charges on opposite corners (A = C and B = D) cancel on each diagonal."
+  }
+ ],
+ "takeaways": [
+  "Forces add as vectors, not as numbers.",
+  "Total charge zero does not mean force zero.",
+  "Equal charges on opposite corners cancel."
+ ]
+}

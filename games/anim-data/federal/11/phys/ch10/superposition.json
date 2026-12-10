@@ -1,0 +1,671 @@
+{
+ "id": "g11-phys-c10-superposition",
+ "title": "Superposition on a right triangle (Example 10.1)",
+ "summary": "The net force on q₃ is the vector sum of the force from q₁ and the force from q₂. Adding the sizes gives 20.25 N, which is wrong.",
+ "alt": "Charges q1, q2 and q3 at three corners of a right triangle with the forces on q3 added head to tail.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "q2",
+   "label": "Charge q₂ (µC)",
+   "type": "number",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": -2,
+   "role": "neg"
+  },
+  {
+   "id": "a",
+   "label": "Side a (m)",
+   "type": "number",
+   "min": 0.05,
+   "max": 0.2,
+   "step": 0.01,
+   "default": 0.1,
+   "role": "warm"
+  },
+  {
+   "id": "s31",
+   "label": "Show F₃₁",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "s32",
+   "label": "Show F₃₂",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "add",
+   "label": "Add them",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: add the numbers",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "F32": "0.009*abs(q2)*5/sq(a)",
+  "F31": "0.009*25/(2*sq(a))",
+  "sg": "if(q2>0,1,-1)",
+  "Fx": "F31*cos(45)+sg*F32",
+  "Fy": "F31*sin(45)",
+  "Ft": "hypot(Fx,Fy)",
+  "ang": "atan2(Fy,Fx)",
+  "sc": "2.6/max(F31,F32,0.5)",
+  "d31": "F31*sc",
+  "d32": "F32*sc"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "pg94",
+   "pts": [
+    [
+     2.4,
+     7.3
+    ],
+    [
+     2.4,
+     11.7
+    ],
+    [
+     6.800000000000001,
+     11.7
+    ]
+   ],
+   "role": "wall",
+   "fill": "wall",
+   "fillOpacity": 0.05,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "circle",
+   "id": "c95",
+   "c": [
+    2.4,
+    7.3
+   ],
+   "r": 0.3,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(1)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c96",
+   "c": [
+    2.4,
+    7.3
+   ],
+   "r": 0.3,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(1)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c97",
+   "c": [
+    2.4,
+    7.3
+   ],
+   "r": 0.3,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(1)==0"
+  },
+  {
+   "type": "circle",
+   "id": "c98",
+   "c": [
+    2.4,
+    11.7
+   ],
+   "r": 0.3,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(q2)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c99",
+   "c": [
+    2.4,
+    11.7
+   ],
+   "r": 0.3,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(q2)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c100",
+   "c": [
+    2.4,
+    11.7
+   ],
+   "r": 0.3,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(q2)==0"
+  },
+  {
+   "type": "circle",
+   "id": "c101",
+   "c": [
+    6.800000000000001,
+    11.7
+   ],
+   "r": 0.3,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(1)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c102",
+   "c": [
+    6.800000000000001,
+    11.7
+   ],
+   "r": 0.3,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(1)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c103",
+   "c": [
+    6.800000000000001,
+    11.7
+   ],
+   "r": 0.3,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(1)==0"
+  },
+  {
+   "type": "text",
+   "id": "t104",
+   "at": [
+    1.45,
+    7.3
+   ],
+   "text": "q₁ +5",
+   "role": "pos",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t105",
+   "at": [
+    1.45,
+    11.7
+   ],
+   "text": "q₂ {{q2|+}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t106",
+   "at": [
+    7.700000000000001,
+    12.1
+   ],
+   "text": "q₃ +5",
+   "role": "pos",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t107",
+   "at": [
+    3.9999999999999996,
+    12.299999999999999
+   ],
+   "text": "a",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t108",
+   "at": [
+    1.95,
+    9.5
+   ],
+   "text": "a",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v109",
+   "from": [
+    6.800000000000001,
+    11.7
+   ],
+   "to": [
+    "6.800000000000001+d31*cos(45)",
+    "11.7+d31*sin(45)"
+   ],
+   "role": "force",
+   "strokeWidth": 4.5,
+   "visible": "s31>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v110",
+   "from": [
+    6.800000000000001,
+    11.7
+   ],
+   "to": [
+    "6.800000000000001+sg*d32",
+    11.7
+   ],
+   "role": "force",
+   "strokeWidth": 4.5,
+   "visible": "s32>0.5 && add<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t111",
+   "at": [
+    "6.800000000000001+d31*cos(45)+0.5",
+    "11.7+d31*sin(45)+0.4"
+   ],
+   "text": "F₃₁",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "s31>0.5 && 6.800000000000001+d31*cos(45)<11"
+  },
+  {
+   "type": "vector",
+   "id": "v112",
+   "from": [
+    "6.800000000000001+d31*cos(45)",
+    "11.7+d31*sin(45)"
+   ],
+   "to": [
+    "6.800000000000001+d31*cos(45)+sg*d32",
+    "11.7+d31*sin(45)"
+   ],
+   "role": "force",
+   "strokeWidth": 4.5,
+   "visible": "add>0.5 && s32>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v113",
+   "from": [
+    6.800000000000001,
+    11.7
+   ],
+   "to": [
+    "6.800000000000001+Fx*sc",
+    "11.7+Fy*sc"
+   ],
+   "role": "net",
+   "strokeWidth": 6,
+   "visible": "add>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t114",
+   "at": [
+    "6.800000000000001+Fx*sc-0.1",
+    "11.7+Fy*sc+0.5"
+   ],
+   "text": "F net",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "visible": "add>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t115",
+   "at": [
+    6.45,
+    6.55
+   ],
+   "text": "ILLUSTRATIVE: arrows scaled to fit",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t116",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "F₃₁ = {{F31|=2}} N      F₃₂ = {{F32|=2}} N",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t117",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "Fx = {{Fx|=2}} N      Fy = {{Fy|=2}} N",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t118",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "F = {{Ft|=2}} N at {{ang|=1}}° from +x",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t119",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "WRONG: {{F31+F32|=2}} N   RIGHT: {{Ft|=2}} N",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t120",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "forces add as vectors, not as numbers",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The setup",
+   "text": "q₁ = q₃ = +5 µC, q₂ = −2 µC, a = 0.100 m. Find the net force on q₃.",
+   "actions": [
+    {
+     "set": {
+      "q2": -2,
+      "a": 0.1,
+      "s31": 0,
+      "s32": 0,
+      "add": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Force from q₁",
+   "text": "q₁ repels q₃, along the diagonal at 45°. Distance √2 a, so F₃₁ = k q₁ q₃ / (2a²) = **11.25 N**.",
+   "actions": [
+    {
+     "set": {
+      "s31": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Force from q₂",
+   "text": "q₂ attracts q₃, so it points to the left: F₃₂ = k |q₂| q₃ / a² = **9.00 N**.",
+   "actions": [
+    {
+     "set": {
+      "s31": 1,
+      "s32": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Add head to tail",
+   "text": "Slide F₃₂ to the head of F₃₁. Fx = 7.95 − 9.00 = **−1.05 N**, Fy = **7.95 N**. |F| = **8.02 N** at **97.5°**.",
+   "actions": [
+    {
+     "set": {
+      "add": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "Adding the numbers gives 20.25 N. That ignores direction and is far too big.",
+   "actions": [
+    {
+     "set": {
+      "add": 1,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "F₃₁ (N)",
+   "value": "{{F31|2}}",
+   "role": "force"
+  },
+  {
+   "label": "F₃₂ (N)",
+   "value": "{{F32|2}}",
+   "role": "force"
+  },
+  {
+   "label": "Fx (N)",
+   "value": "{{Fx|2}}",
+   "role": "wall"
+  },
+  {
+   "label": "Fy (N)",
+   "value": "{{Fy|2}}",
+   "role": "wall"
+  },
+  {
+   "label": "|F| (N)",
+   "value": "{{Ft|2}}",
+   "role": "ans"
+  },
+  {
+   "label": "Angle (°)",
+   "value": "{{ang|2}}",
+   "role": "net"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Each force",
+   "tex": "F = k\\dfrac{|q_a q_b|}{r^2}",
+   "text": "Direction from like/unlike signs."
+  },
+  {
+   "title": "Components",
+   "tex": "F_x = \\sum F_{ix},\\ F_y = \\sum F_{iy}",
+   "text": "Resolve first, then add."
+  },
+  {
+   "title": "Resultant",
+   "tex": "F = \\sqrt{F_x^2 + F_y^2},\\ \\tan\\phi = F_y/F_x",
+   "text": "Check the quadrant from the signs."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Will the net force lean left or right of vertical?",
+   "options": [
+    {
+     "id": "a",
+     "label": "left"
+    },
+    {
+     "id": "b",
+     "label": "right"
+    },
+    {
+     "id": "c",
+     "label": "straight up"
+    }
+   ],
+   "answer": "a",
+   "hint": "Compare the leftward 9.00 N with the rightward 7.95 N.",
+   "explain": "Fx = 7.95 − 9.00 < 0, so it leans left of vertical."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Choose q₂ (in µC, negative) so that the net force points straight up (Fx = 0). What is q₂?",
+   "answer": -1.77,
+   "hint": "Make F₃₂ equal to F₃₁ cos 45° = 7.95 N.",
+   "explain": "|q₂| = 7.95 × a² / (k q₃) = 1.77 µC, so q₂ = −1.77 µC.",
+   "tolerance": 0.05,
+   "unit": "µC"
+  }
+ ],
+ "takeaways": [
+  "Add forces as vectors with components.",
+  "Fx = 7.95 − 9.00 = −1.05 N and Fy = 7.95 N.",
+  "|F| = 8.02 N, about 97.5° from +x."
+ ],
+ "notes": [
+  "k = 9×10⁹ is used. The book value 8.99×10⁹ gives (−1.04, 7.94) N."
+ ]
+}

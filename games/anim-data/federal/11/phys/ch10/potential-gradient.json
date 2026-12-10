@@ -1,0 +1,637 @@
+{
+ "id": "g11-phys-c10-potential-gradient",
+ "title": "Potential gradient as a slope",
+ "summary": "The field is the slope of the potential graph with a minus sign. A high potential does not mean a strong field: a flat graph means E = 0.",
+ "alt": "A graph of potential V against distance x with two draggable points A and B, a slope triangle and a field arrow.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "sh",
+   "label": "Graph",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Uniform field"
+    },
+    {
+     "value": 1,
+     "label": "Flat 200 V"
+    },
+    {
+     "value": 2,
+     "label": "Two regions"
+    },
+    {
+     "value": 3,
+     "label": "Point charge"
+    }
+   ]
+  },
+  {
+   "id": "xA",
+   "label": "Point A (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 4,
+   "step": 0.1,
+   "default": 1,
+   "role": "warm"
+  },
+  {
+   "id": "xB",
+   "label": "Point B (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 4,
+   "step": 0.1,
+   "default": 3,
+   "role": "warm"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: E = V / x",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "VA": "if(sh==0, 200-50*xA, if(sh==1, 200, if(sh==2, if(xA<2, 200-60*xA, 80-20*(xA-2)), 100/max(xA,0.5))))",
+  "VB": "if(sh==0, 200-50*xB, if(sh==1, 200, if(sh==2, if(xB<2, 200-60*xB, 80-20*(xB-2)), 100/max(xB,0.5))))",
+  "dx": "xB-xA",
+  "E": "if(abs(dx)<0.05, 0, -(VB-VA)/(dx/100))",
+  "ax": "1.6+xA*2.45",
+  "bx": "1.6+xB*2.45",
+  "ay": "7.3+VA*0.028",
+  "by": "7.3+VB*0.028",
+  "la": "2.6*clamp(abs(E)/6000,0,1)",
+  "sgn": "if(E>0,1,-1)",
+  "Ew": "if(xB>0.05, VB/(xB/100), 0)"
+ },
+ "shapes": [
+  {
+   "type": "vector",
+   "id": "v190",
+   "from": [
+    1.6,
+    7.3
+   ],
+   "to": [
+    11.7,
+    7.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v191",
+   "from": [
+    1.6,
+    7.3
+   ],
+   "to": [
+    1.6,
+    13.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "repeat",
+   "id": "rp193",
+   "count": 5,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s192",
+    "from": [
+     "1.6+i*2.45",
+     7.2
+    ],
+    "to": [
+     "1.6+i*2.45",
+     7.4
+    ],
+    "role": "wall",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "rp195",
+   "count": 5,
+   "as": "i",
+   "template": {
+    "type": "text",
+    "id": "t194",
+    "at": [
+     "1.6+i*2.45",
+     6.85
+    ],
+    "text": "{{i|0}}",
+    "role": "wall",
+    "size": "s",
+    "bold": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "t196",
+   "at": [
+    10.295,
+    6.85
+   ],
+   "text": "x (cm)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t197",
+   "at": [
+    2.7,
+    13.55
+   ],
+   "text": "V (volt)",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "g198",
+   "role": "pot",
+   "strokeWidth": 3.5,
+   "domain": [
+    1.6,
+    11.4
+   ],
+   "fn": "7.3+0.028*(if(sh==0, 200-50*((x-1.6)/2.45), if(sh==1, 200, if(sh==2, if(((x-1.6)/2.45)<2, 200-60*((x-1.6)/2.45), 80-20*(((x-1.6)/2.45)-2)), 100/max(((x-1.6)/2.45),0.5)))))",
+   "samples": 160
+  },
+  {
+   "type": "segment",
+   "id": "s199",
+   "from": [
+    "ax",
+    7.3
+   ],
+   "to": [
+    "ax",
+    "ay"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s200",
+   "from": [
+    "bx",
+    7.3
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "s201",
+   "from": [
+    "ax",
+    "ay"
+   ],
+   "to": [
+    "bx",
+    "ay"
+   ],
+   "role": "warm",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "s202",
+   "from": [
+    "bx",
+    "ay"
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "warm",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "circle",
+   "id": "c203",
+   "c": [
+    "ax",
+    "ay"
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c204",
+   "c": [
+    "bx",
+    "by"
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t205",
+   "at": [
+    "ax",
+    "ay+0.55"
+   ],
+   "text": "A",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t206",
+   "at": [
+    "bx",
+    "by+0.55"
+   ],
+   "text": "B",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v207",
+   "from": [
+    6.45,
+    5.7
+   ],
+   "to": [
+    "6.45+sgn*la",
+    5.7
+   ],
+   "role": "net",
+   "strokeWidth": 5,
+   "visible": "abs(E)>1"
+  },
+  {
+   "type": "text",
+   "id": "t208",
+   "at": [
+    9.5,
+    5.7
+   ],
+   "text": "E arrow",
+   "role": "net",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t209",
+   "at": [
+    6.45,
+    4.7
+   ],
+   "text": "Vₐ = {{VA|=0}} V   Vᵢ = {{VB|=0}} V   Δx = {{dx|=1}} cm",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t210",
+   "at": [
+    6.45,
+    3.75
+   ],
+   "text": "E = −ΔV/Δx = {{E|0}} V/m",
+   "role": "ans",
+   "size": "m",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t211",
+   "at": [
+    6.45,
+    3.75
+   ],
+   "text": "WRONG: V/x = {{Ew|0}} V/m   RIGHT: {{E|0}}",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t212",
+   "at": [
+    6.45,
+    2.8
+   ],
+   "text": "flat graph (no slope) means E = 0",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sh==1"
+  },
+  {
+   "type": "text",
+   "id": "t213",
+   "at": [
+    6.45,
+    2.8
+   ],
+   "text": "steeper slope means stronger field",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sh!=1"
+  },
+  {
+   "type": "text",
+   "id": "t214",
+   "at": [
+    6.45,
+    1.9
+   ],
+   "text": "point charge: E is an average between A and B",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sh==3"
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "ax",
+    "ay"
+   ],
+   "drag": {
+    "xA": "(px-1.6)/2.45"
+   },
+   "role": "warm",
+   "label": "drag A"
+  },
+  {
+   "at": [
+    "bx",
+    "by"
+   ],
+   "drag": {
+    "xB": "(px-1.6)/2.45"
+   },
+   "role": "warm",
+   "label": "drag B"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Uniform field",
+   "text": "V falls from 200 V to 0 V over 4 cm. Between A (1 cm, 150 V) and B (3 cm, 50 V): E = 100 V / 0.02 m = **5000 V/m**.",
+   "actions": [
+    {
+     "set": {
+      "sh": 0,
+      "xA": 1,
+      "xB": 3,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Flat graph",
+   "text": "The potential is 200 V everywhere. It is high, but the graph is **flat**, so E = **0**.",
+   "actions": [
+    {
+     "set": {
+      "sh": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Two regions",
+   "text": "In the first 2 cm V falls 200 → 80 V: **6000 V/m**. In the next 2 cm it falls 80 → 40 V: **2000 V/m**.",
+   "actions": [
+    {
+     "set": {
+      "sh": 2,
+      "xA": 0,
+      "xB": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Second part",
+   "text": "Move A and B to 2 cm and 4 cm. The slope is smaller, so E = **2000 V/m**.",
+   "actions": [
+    {
+     "set": {
+      "sh": 2,
+      "xA": 2,
+      "xB": 4
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "E is **not** V divided by x. With the uniform graph at B that gives a wrong number.",
+   "actions": [
+    {
+     "set": {
+      "sh": 0,
+      "xA": 1,
+      "xB": 3,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "V at A (V)",
+   "value": "{{VA|2}}",
+   "role": "pot"
+  },
+  {
+   "label": "V at B (V)",
+   "value": "{{VB|2}}",
+   "role": "pot"
+  },
+  {
+   "label": "Δx (cm)",
+   "value": "{{dx|2}}",
+   "role": "wall"
+  },
+  {
+   "label": "Field E (V/m)",
+   "value": "{{E|2}}",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Potential gradient",
+   "tex": "E = -\\dfrac{\\Delta V}{\\Delta r}",
+   "text": "The slope, with a minus sign."
+  },
+  {
+   "title": "Direction",
+   "tex": "\\text{E points towards lower potential}",
+   "text": "Downhill on the V graph."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "In the flat region V is 200 V. How big is E there?",
+   "options": [
+    {
+     "id": "a",
+     "label": "200 V/m"
+    },
+    {
+     "id": "b",
+     "label": "zero"
+    },
+    {
+     "id": "c",
+     "label": "very large"
+    }
+   ],
+   "answer": "b",
+   "hint": "E depends on the slope, not on the value of V.",
+   "explain": "The potential does not change, so ΔV = 0 and E = 0."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "In the two-region graph find the field in the SECOND part (2 to 4 cm), in V/m.",
+   "answer": 2000,
+   "hint": "E = −ΔV / Δx, with Δx in metre.",
+   "explain": "E = (80 − 40) / 0.02 = 2000 V/m.",
+   "tolerance": 50,
+   "unit": "V/m"
+  }
+ ],
+ "takeaways": [
+  "E is the slope of the V graph with a minus sign.",
+  "A flat V graph means E = 0, whatever the value of V.",
+  "E points towards lower potential."
+ ],
+ "notes": [
+  "For the point-charge graph the value is an average between A and B."
+ ]
+}

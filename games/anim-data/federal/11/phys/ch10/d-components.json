@@ -1,0 +1,587 @@
+{
+ "id": "g11-phys-c10-d-components",
+ "title": "Adding forces with components",
+ "summary": "Step by step: resolve each force into x and y parts, add the parts, then rebuild the magnitude and the direction of the resultant.",
+ "alt": "Two force arrows from a point with their x and y components as dashed lines and the green resultant.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "f1",
+   "label": "Force F₁ (units)",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 0.5,
+   "default": 3,
+   "role": "force"
+  },
+  {
+   "id": "t1",
+   "label": "Angle of F₁ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 345,
+   "step": 15,
+   "default": 0,
+   "role": "force"
+  },
+  {
+   "id": "f2",
+   "label": "Force F₂ (units)",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 0.5,
+   "default": 4,
+   "role": "force"
+  },
+  {
+   "id": "t2",
+   "label": "Angle of F₂ (°)",
+   "type": "number",
+   "min": 0,
+   "max": 345,
+   "step": 15,
+   "default": 90,
+   "role": "force"
+  }
+ ],
+ "derived": {
+  "x1": "f1*cos(t1)",
+  "y1": "f1*sin(t1)",
+  "x2": "f2*cos(t2)",
+  "y2": "f2*sin(t2)",
+  "Fx": "x1+x2",
+  "Fy": "y1+y2",
+  "F": "hypot(Fx,Fy)",
+  "ph": "atan2(abs(Fy),abs(Fx))",
+  "ang": "mod(atan2(Fy,Fx)+360,360)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s528",
+   "from": [
+    0.7000000000000002,
+    8.9
+   ],
+   "to": [
+    7.6,
+    8.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "segment",
+   "id": "s529",
+   "from": [
+    4.0,
+    5.7
+   ],
+   "to": [
+    4.0,
+    12.3
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t530",
+   "at": [
+    7.9,
+    8.9
+   ],
+   "text": "x",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t531",
+   "at": [
+    4.0,
+    12.600000000000001
+   ],
+   "text": "y",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v532",
+   "from": [
+    4.0,
+    8.9
+   ],
+   "to": [
+    "4.0+0.62*x1",
+    "8.9+0.62*y1"
+   ],
+   "role": "force",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t533",
+   "at": [
+    "4.0+0.62*x1+0.55",
+    "8.9+0.62*y1+0.15"
+   ],
+   "text": "F₁",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v534",
+   "from": [
+    4.0,
+    8.9
+   ],
+   "to": [
+    "4.0+0.62*x2",
+    "8.9+0.62*y2"
+   ],
+   "role": "force",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t535",
+   "at": [
+    "4.0+0.62*x2+0.55",
+    "8.9+0.62*y2+0.15"
+   ],
+   "text": "F₂",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s536",
+   "from": [
+    "4.0+0.62*x1",
+    8.9
+   ],
+   "to": [
+    "4.0+0.62*x1",
+    "8.9+0.62*y1"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    3
+   ],
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s537",
+   "from": [
+    4.0,
+    "8.9+0.62*y1"
+   ],
+   "to": [
+    "4.0+0.62*x1",
+    "8.9+0.62*y1"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    3
+   ],
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s538",
+   "from": [
+    "4.0+0.62*x2",
+    8.9
+   ],
+   "to": [
+    "4.0+0.62*x2",
+    "8.9+0.62*y2"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    3
+   ],
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s539",
+   "from": [
+    4.0,
+    "8.9+0.62*y2"
+   ],
+   "to": [
+    "4.0+0.62*x2",
+    "8.9+0.62*y2"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    3
+   ],
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "vector",
+   "id": "v540",
+   "from": [
+    4.0,
+    8.9
+   ],
+   "to": [
+    "4.0+0.62*Fx",
+    "8.9+0.62*Fy"
+   ],
+   "role": "net",
+   "strokeWidth": 6,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t541",
+   "at": [
+    "4.0+0.62*Fx+0.55",
+    "8.9+0.62*Fy+0.15"
+   ],
+   "text": "F",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t542",
+   "at": [
+    6.45,
+    4.9
+   ],
+   "text": "F₁ = {{f1|1}} at {{t1|0}}°,  F₂ = {{f2|1}} at {{t2|0}}°",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t543",
+   "at": [
+    6.45,
+    4.1
+   ],
+   "text": "Fix = Fi cosθi,   Fiy = Fi sinθi",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t544",
+   "at": [
+    6.45,
+    3.3
+   ],
+   "text": "Fx = {{Fx|=2}},   Fy = {{Fy|=2}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t545",
+   "at": [
+    6.45,
+    2.5
+   ],
+   "text": "F = √(Fx² + Fy²) = {{F|=2}}",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t546",
+   "at": [
+    6.45,
+    1.7
+   ],
+   "text": "φ = {{ph|=1}}° from the x axis;  angle = {{ang|=0}}°",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two forces",
+   "text": "Two forces act on a charge. The lab starts with F₁ = 3 units along +x and F₂ = 4 units along +y.",
+   "actions": [
+    {
+     "set": {
+      "f1": 3,
+      "t1": 0,
+      "f2": 4,
+      "t2": 90
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Magnitude and angle",
+   "text": "For each force find the magnitude Fi = k|q qi|/ri² and its angle θi with the +x axis.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Resolve",
+   "text": "Split each force: Fix = Fi cosθi and Fiy = Fi sinθi. Try F₁ at 60° and see the dashed parts.",
+   "actions": [
+    {
+     "set": {
+      "t1": 60
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Add the parts",
+   "text": "Add the x parts and add the y parts: Fx = ΣFix and Fy = ΣFiy. Back to 0° and 90°: Fx = 3 and Fy = 4.",
+   "actions": [
+    {
+     "set": {
+      "t1": 0,
+      "t2": 90
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "The resultant",
+   "text": "F = √(Fx² + Fy²) = √(9 + 16) = **5**. The angle is φ = tan⁻¹|Fy/Fx|.",
+   "actions": [],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Quadrant",
+   "text": "φ is always between 0° and 90°. Use the signs of Fx and Fy to put it in the right quadrant. Try F₂ at 135°.",
+   "actions": [
+    {
+     "set": {
+      "t2": 135
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Fx",
+   "value": "{{Fx|=2}}",
+   "role": "ans"
+  },
+  {
+   "label": "Fy",
+   "value": "{{Fy|=2}}",
+   "role": "ans"
+  },
+  {
+   "label": "Resultant F",
+   "value": "{{F|=2}}",
+   "role": "net"
+  },
+  {
+   "label": "Angle (°)",
+   "value": "{{ang|0}}",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Components",
+   "tex": "F_x=\\sum F_i\\cos\\theta_i,\\quad F_y=\\sum F_i\\sin\\theta_i",
+   "text": "Add the parts, not the lengths."
+  },
+  {
+   "title": "Resultant",
+   "tex": "F=\\sqrt{F_x^2+F_y^2},\\quad \\phi=\\tan^{-1}\\left|\\dfrac{F_y}{F_x}\\right|",
+   "text": "Quadrant from the signs of Fx and Fy."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "F₁ = 3 units along +x and F₂ = 4 units along +y. Find the resultant F.",
+   "answer": 5,
+   "hint": "F = √(Fx squared + Fy squared).",
+   "explain": "√(3² + 4²) = √25 = 5 units.",
+   "tolerance": 0.05,
+   "unit": "units"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "For the same forces, find φ (in degrees) from the x axis.",
+   "answer": 53.1,
+   "hint": "φ = tan per(Fy / Fx).",
+   "explain": "φ = tan⁻¹(4/3) = 53.1°.",
+   "tolerance": 0.5,
+   "unit": "°"
+  }
+ ],
+ "takeaways": [
+  "Resolve, add the parts, rebuild.",
+  "F = √(Fx² + Fy²).",
+  "The signs of Fx and Fy give the quadrant."
+ ]
+}

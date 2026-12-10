@@ -1,0 +1,703 @@
+{
+ "id": "g11-phys-c10-field-lines",
+ "title": "Field-line explorer",
+ "summary": "Field lines never cross. The field at a point is the single resultant of all the charges, and the line through that point shows its direction, not the path of a particle.",
+ "alt": "Two draggable charges with traced field lines and a probe with the resultant field arrow.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "q1",
+   "label": "Charge q₁ (units)",
+   "type": "number",
+   "min": -4,
+   "max": 4,
+   "step": 1,
+   "default": 1,
+   "role": "pos"
+  },
+  {
+   "id": "q2",
+   "label": "Charge q₂ (units)",
+   "type": "number",
+   "min": -4,
+   "max": 4,
+   "step": 1,
+   "default": -1,
+   "role": "neg"
+  },
+  {
+   "id": "d",
+   "label": "Separation d (grid units)",
+   "type": "number",
+   "min": 4,
+   "max": 12,
+   "step": 1,
+   "default": 8,
+   "role": "wall"
+  },
+  {
+   "id": "hx",
+   "label": "hx",
+   "type": "number",
+   "min": 0.7,
+   "max": 12.2,
+   "step": 0.01,
+   "default": 6.45,
+   "hidden": true
+  },
+  {
+   "id": "hy",
+   "label": "hy",
+   "type": "number",
+   "min": 6.5,
+   "max": 14.2,
+   "step": 0.01,
+   "default": 12.9,
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: let the lines cross",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "x1": "6.45-0.4*d",
+  "x2": "6.45+0.4*d",
+  "r1": "max(hypot(hx-x1,hy-10.3),0.3)",
+  "r2": "max(hypot(hx-x2,hy-10.3),0.3)",
+  "e1": "q1/sq(r1/0.8)",
+  "e2": "q2/sq(r2/0.8)",
+  "e1x": "e1*(hx-x1)/r1",
+  "e1y": "e1*(hy-10.3)/r1",
+  "e2x": "e2*(hx-x2)/r2",
+  "e2y": "e2*(hy-10.3)/r2",
+  "Ex": "e1x+e2x",
+  "Ey": "e1y+e2y",
+  "Et": "hypot(Ex,Ey)",
+  "ang": "atan2(Ey,Ex)",
+  "E1m": "hypot(e1x,e1y)",
+  "E2m": "hypot(e2x,e2y)",
+  "lt": "if(Et<0.001,0,0.45+1.0*clamp(ln(1+6*Et)/ln(7),0,1))",
+  "l1": "if(E1m<0.001,0,0.35+0.8*clamp(ln(1+6*E1m)/ln(7),0,1))",
+  "l2": "if(E2m<0.001,0,0.35+0.8*clamp(ln(1+6*E2m)/ln(7),0,1))",
+  "ss": "sqrt(abs(q2/if(q1==0,0.0001,q1)))",
+  "has": "if(q1==0||q2==0,0,if(q1*q2>0,1,if(abs(ss-1)<0.001,0,1)))",
+  "xn": "if(q1*q2>0, d/(1+ss), d/(1-ss))",
+  "xnw": "x1+0.8*xn"
+ },
+ "shapes": [
+  {
+   "type": "efield",
+   "id": "ef",
+   "q1": "q1",
+   "q2": "q2",
+   "x1": "x1",
+   "x2": "x2",
+   "y": 10.3,
+   "sep": "wr",
+   "box": [
+    0.5,
+    6.4,
+    11.9,
+    8.0
+   ],
+   "role": "field"
+  },
+  {
+   "type": "circle",
+   "id": "c141",
+   "c": [
+    "x1",
+    10.3
+   ],
+   "r": 0.32,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(q1)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c142",
+   "c": [
+    "x1",
+    10.3
+   ],
+   "r": 0.32,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(q1)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c143",
+   "c": [
+    "x1",
+    10.3
+   ],
+   "r": 0.32,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(q1)==0"
+  },
+  {
+   "type": "circle",
+   "id": "c144",
+   "c": [
+    "x2",
+    10.3
+   ],
+   "r": 0.32,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(q2)>0"
+  },
+  {
+   "type": "circle",
+   "id": "c145",
+   "c": [
+    "x2",
+    10.3
+   ],
+   "r": 0.32,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "(q2)<0"
+  },
+  {
+   "type": "circle",
+   "id": "c146",
+   "c": [
+    "x2",
+    10.3
+   ],
+   "r": 0.32,
+   "role": "ghost",
+   "fill": "ghost",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "(q2)==0"
+  },
+  {
+   "type": "text",
+   "id": "t147",
+   "at": [
+    "x1",
+    9.55
+   ],
+   "text": "{{q1|+}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "q1!=0"
+  },
+  {
+   "type": "text",
+   "id": "t148",
+   "at": [
+    "x2",
+    9.55
+   ],
+   "text": "{{q2|+}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "q2!=0"
+  },
+  {
+   "type": "circle",
+   "id": "c149",
+   "c": [
+    "xnw",
+    10.3
+   ],
+   "r": 0.17,
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "has>0.5 && xnw>0.7 && xnw<12.2"
+  },
+  {
+   "type": "text",
+   "id": "t150",
+   "at": [
+    "xnw",
+    11.0
+   ],
+   "text": "E = 0",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "has>0.5 && xnw>1.3 && xnw<11.5"
+  },
+  {
+   "type": "vector",
+   "id": "v151",
+   "from": [
+    "hx",
+    "hy"
+   ],
+   "to": [
+    "hx+l1*e1x/max(E1m,0.0001)",
+    "hy+l1*e1y/max(E1m,0.0001)"
+   ],
+   "role": "ghost",
+   "strokeWidth": 2.5,
+   "visible": "l1>0"
+  },
+  {
+   "type": "vector",
+   "id": "v152",
+   "from": [
+    "hx",
+    "hy"
+   ],
+   "to": [
+    "hx+l2*e2x/max(E2m,0.0001)",
+    "hy+l2*e2y/max(E2m,0.0001)"
+   ],
+   "role": "ghost",
+   "strokeWidth": 2.5,
+   "visible": "l2>0"
+  },
+  {
+   "type": "vector",
+   "id": "v153",
+   "from": [
+    "hx",
+    "hy"
+   ],
+   "to": [
+    "hx+lt*Ex/max(Et,0.0001)",
+    "hy+lt*Ey/max(Et,0.0001)"
+   ],
+   "role": "net",
+   "strokeWidth": 5,
+   "visible": "lt>0"
+  },
+  {
+   "type": "circle",
+   "id": "c154",
+   "c": [
+    "hx",
+    "hy"
+   ],
+   "r": 0.17,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.95,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t155",
+   "at": [
+    6.418,
+    14.55
+   ],
+   "text": "ILLUSTRATIVE: lines show direction only",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t156",
+   "at": [
+    6.45,
+    5.45
+   ],
+   "text": "single charge",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "(q1==0 || q2==0) && (q1!=0 || q2!=0)"
+  },
+  {
+   "type": "text",
+   "id": "t157",
+   "at": [
+    6.45,
+    5.45
+   ],
+   "text": "dipole",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "q1*q2<0 && abs(q1)==abs(q2)"
+  },
+  {
+   "type": "text",
+   "id": "t158",
+   "at": [
+    6.45,
+    5.45
+   ],
+   "text": "unequal opposite charges",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "q1*q2<0 && abs(q1)!=abs(q2)"
+  },
+  {
+   "type": "text",
+   "id": "t159",
+   "at": [
+    6.45,
+    5.45
+   ],
+   "text": "two like charges",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "visible": "q1*q2>0"
+  },
+  {
+   "type": "text",
+   "id": "t160",
+   "at": [
+    6.45,
+    4.5
+   ],
+   "text": "E = 0 at {{xn|=1}} grid units from q₁",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "has>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t161",
+   "at": [
+    6.45,
+    4.5
+   ],
+   "text": "no neutral point on the line",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "has<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t162",
+   "at": [
+    6.45,
+    3.55
+   ],
+   "text": "probe: E points at {{ang|=0}}°, size {{Et|=2}}",
+   "role": "net",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t163",
+   "at": [
+    6.45,
+    2.6
+   ],
+   "text": "lines never cross: E has one direction at a point",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t164",
+   "at": [
+    6.45,
+    2.6
+   ],
+   "text": "WRONG: crossing lines would give 2 directions",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "hx",
+    "hy"
+   ],
+   "drag": {
+    "hx": "px",
+    "hy": "py"
+   },
+   "role": "warm",
+   "label": "drag the probe"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A dipole",
+   "text": "Equal and opposite charges. Lines leave +1 and arrive at −1. They **never cross**.",
+   "actions": [
+    {
+     "set": {
+      "q1": 1,
+      "q2": -1,
+      "d": 8,
+      "wr": 0,
+      "hx": 6.45,
+      "hy": 12.9
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Two like charges",
+   "text": "Two +1 charges: the lines bend away from each other and there is a neutral point in the middle, at 4.0 units from each.",
+   "actions": [
+    {
+     "set": {
+      "q1": 1,
+      "q2": 1,
+      "d": 8
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Unequal like charges",
+   "text": "Make q₂ = +4 and d = 9. The neutral point moves **towards the smaller charge**: 3.0 units from q₁.",
+   "actions": [
+    {
+     "set": {
+      "q1": 1,
+      "q2": 4,
+      "d": 9
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "Unequal opposite charges",
+   "text": "q₁ = +1, q₂ = −4, d = 6. The neutral point is **outside**, beyond the smaller charge: 6.0 units on the far side of q₁.",
+   "actions": [
+    {
+     "set": {
+      "q1": 1,
+      "q2": -4,
+      "d": 6
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "If the lines could cross, the field at the crossing would have two directions. It cannot: the true pattern is one set of lines.",
+   "actions": [
+    {
+     "set": {
+      "q1": 1,
+      "q2": -1,
+      "d": 8,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Neutral point from q₁ (units)",
+   "value": "{{xn|2}}",
+   "role": "ok",
+   "when": "has>0.5"
+  },
+  {
+   "label": "Direction at probe (°)",
+   "value": "{{ang|2}}",
+   "role": "net"
+  },
+  {
+   "label": "Field at probe",
+   "value": "{{Et|2}}",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Field of several charges",
+   "tex": "\\mathbf{E} = \\sum_i \\dfrac{kq_i}{r_i^2}\\hat{\\mathbf{r}}_i",
+   "text": "Add the fields as vectors."
+  },
+  {
+   "title": "Neutral point (like charges)",
+   "tex": "x = \\dfrac{d}{1+\\sqrt{q_2/q_1}}",
+   "text": "Measured from q₁."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "For charges +1 and +4, is the neutral point nearer the small or the big charge?",
+   "options": [
+    {
+     "id": "a",
+     "label": "the small charge"
+    },
+    {
+     "id": "b",
+     "label": "the big charge"
+    },
+    {
+     "id": "c",
+     "label": "exactly in the middle"
+    }
+   ],
+   "answer": "a",
+   "hint": "The bigger charge has the stronger field at equal distance.",
+   "explain": "The bigger charge pushes harder, so the fields cancel closer to the smaller charge."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "q₁ = +1, q₂ = +4, d = 9. How far from q₁ (in grid units) is the neutral point?",
+   "answer": 3.0,
+   "hint": "x = d / (1 + √(q₂/q₁)).",
+   "explain": "x = 9 / (1 + 2) = 3.0 units.",
+   "tolerance": 0.3,
+   "unit": "units"
+  }
+ ],
+ "takeaways": [
+  "Field lines never cross.",
+  "The probe arrow is the resultant of all the charges.",
+  "A line shows direction, not the path of a particle."
+ ],
+ "presets": [
+  {
+   "name": "Dipole",
+   "values": {
+    "q1": 1,
+    "q2": -1,
+    "d": 8
+   }
+  },
+  {
+   "name": "Two like",
+   "values": {
+    "q1": 1,
+    "q2": 1,
+    "d": 8
+   }
+  },
+  {
+   "name": "Single charge",
+   "values": {
+    "q1": 2,
+    "q2": 0,
+    "d": 8
+   }
+  }
+ ],
+ "notes": [
+  "The probe arrow is drawn on a log scale. k = 1 is used for the drawing."
+ ]
+}

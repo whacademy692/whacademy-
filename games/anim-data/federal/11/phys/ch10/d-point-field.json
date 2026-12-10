@@ -1,0 +1,480 @@
+{
+ "id": "g11-phys-c10-d-point-field",
+ "title": "Field of a point charge: why q cancels, and V/m = N/C",
+ "summary": "Step by step: divide Coulomb’s force by the test charge, and the test charge disappears. Then show that volt per metre equals newton per coulomb.",
+ "alt": "A source charge, a test charge with a force arrow and a field arrow at the same point.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "Qs",
+   "label": "Source charge Q (×q₀)",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 3,
+   "role": "pos"
+  },
+  {
+   "id": "qt",
+   "label": "Test charge q (×q₀)",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 1,
+   "role": "warm"
+  },
+  {
+   "id": "r",
+   "label": "Distance r (×r₀)",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 0.5,
+   "default": 1.5,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "F": "Qs*qt/sq(r)",
+  "E": "Qs/sq(r)",
+  "xt": "2.6+1.8*r",
+  "fl": "clamp(0.8*F,0.4,2.6)",
+  "el": "clamp(1.2*E,0.4,2.6)",
+  "rq": "0.2+0.1*Qs",
+  "rt": "0.2+0.1*qt"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c547",
+   "c": [
+    2.6,
+    11.4
+   ],
+   "r": "rq",
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t548",
+   "at": [
+    2.6,
+    12.4
+   ],
+   "text": "Q",
+   "role": "pos",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c549",
+   "c": [
+    "xt",
+    11.4
+   ],
+   "r": "rt",
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 0.7,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t550",
+   "at": [
+    "xt",
+    12.2
+   ],
+   "text": "test q",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s551",
+   "from": [
+    2.6,
+    10.1
+   ],
+   "to": [
+    "xt",
+    10.1
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t552",
+   "at": [
+    "(2.6+xt)/2",
+    9.5
+   ],
+   "text": "r",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v553",
+   "from": [
+    "xt",
+    11.4
+   ],
+   "to": [
+    "xt+fl",
+    11.4
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "appear": "s1",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t554",
+   "at": [
+    "xt+fl/2",
+    10.8
+   ],
+   "text": "F",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v555",
+   "from": [
+    "xt",
+    13.2
+   ],
+   "to": [
+    "xt+el",
+    13.2
+   ],
+   "role": "field",
+   "strokeWidth": 5,
+   "appear": "s2",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t556",
+   "at": [
+    "xt+el/2",
+    13.8
+   ],
+   "text": "E = F / q",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t557",
+   "at": [
+    6.45,
+    8.6
+   ],
+   "text": "F = k Q q / r² = {{F|2}} F₀",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t558",
+   "at": [
+    6.45,
+    7.7
+   ],
+   "text": "E = F / q = {{E|2}} E₀",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t559",
+   "at": [
+    6.45,
+    6.8
+   ],
+   "text": "E = k Q / r²,   q has cancelled",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t560",
+   "at": [
+    6.45,
+    5.9
+   ],
+   "text": "1 V = 1 J/C,   1 J = 1 N m",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t561",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "V/m = N m C⁻¹ / m = N/C",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Source and test charge",
+   "text": "Put a small **positive test charge** q at distance r from the source Q.",
+   "actions": [
+    {
+     "set": {
+      "Qs": 3,
+      "qt": 1,
+      "r": 1.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Coulomb’s force",
+   "text": "The force on the test charge is F = k Q q / r².",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Divide by q",
+   "text": "The field is the force per unit test charge: **E = F / q**.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "q cancels",
+   "text": "Make q three times bigger: F triples, but E = kQ/r² does **not** change. The field belongs to the source and the distance only.",
+   "actions": [
+    {
+     "tween": {
+      "qt": 3
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Units",
+   "text": "1 V = 1 J C⁻¹ and 1 J = 1 N m, so V = N m C⁻¹. Divide by metre: **V/m = N/C**.",
+   "actions": [
+    {
+     "set": {
+      "qt": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "F on the test charge",
+   "value": "{{F|2}}",
+   "role": "force"
+  },
+  {
+   "label": "E at the point",
+   "value": "{{E|2}}",
+   "role": "field"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Field of a point charge",
+   "tex": "E = \\dfrac{F}{q} = k\\dfrac{Q}{r^2} = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{Q}{r^2}",
+   "text": "Away from +Q, towards −Q."
+  },
+  {
+   "title": "Units",
+   "tex": "\\dfrac{\\text{V}}{\\text{m}} = \\dfrac{\\text{N m C}^{-1}}{\\text{m}} = \\dfrac{\\text{N}}{\\text{C}}",
+   "text": "Assignment 10.3"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The test charge is doubled. What happens to the field E at that point?",
+   "options": [
+    {
+     "id": "a",
+     "label": "doubles"
+    },
+    {
+     "id": "b",
+     "label": "halves"
+    },
+    {
+     "id": "c",
+     "label": "unchanged"
+    }
+   ],
+   "answer": "c",
+   "hint": "E = F/q, and F also doubles.",
+   "explain": "F doubles, q doubles, so E = F/q is unchanged."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The distance from a point charge doubles. E becomes what fraction of before? (decimal)",
+   "answer": 0.25,
+   "hint": "E is proportional to 1/r squared.",
+   "explain": "1/2² = 0.25.",
+   "tolerance": 0.005
+  }
+ ],
+ "takeaways": [
+  "E = F/q = kQ/r²; the test charge cancels.",
+  "E points away from +Q and towards −Q.",
+  "V/m = N/C."
+ ]
+}

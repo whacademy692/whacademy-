@@ -1,0 +1,614 @@
+{
+ "id": "g11-phys-c10-floating-charge",
+ "title": "Make the charged object float (Numerical 10.4)",
+ "summary": "A charged ball floats when the upward electric force qE equals its weight mg. Both forces are still acting: the net force is zero.",
+ "alt": "Two horizontal plates, a charged ball between them with an upward qE arrow and a downward mg arrow.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "E",
+   "label": "Field E (N/C)",
+   "type": "number",
+   "min": 0,
+   "max": 1000,
+   "step": 10,
+   "default": 300,
+   "role": "field"
+  },
+  {
+   "id": "mm",
+   "label": "Mass (g)",
+   "type": "number",
+   "min": 0.5,
+   "max": 3.0,
+   "step": 0.1,
+   "default": 1.5,
+   "role": "warm"
+  },
+  {
+   "id": "fl",
+   "label": "Flip the field (down)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: no forces when floating",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "tt",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 2.5,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "sg": "if(fl>0.5,-1,1)",
+  "qe": "0.024*E",
+  "mg": "mm*9.8",
+  "net": "sg*qe-mg",
+  "fz": "if(abs(net)<0.35,1,0)",
+  "acc": "if(fz>0.5,0,net/mm)",
+  "by": "clamp(10.7+0.15*0.5*acc*sq(tt), 8.5, 12.9)",
+  "lq": "0.12*qe",
+  "lm": "0.12*mg"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r441",
+   "x": 2.0,
+   "y": 13.6,
+   "w": 8.0,
+   "h": 0.3,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "fl<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r442",
+   "x": 2.0,
+   "y": 7.9,
+   "w": 8.0,
+   "h": 0.3,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "fl<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r443",
+   "x": 2.0,
+   "y": 13.6,
+   "w": 8.0,
+   "h": 0.3,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "fl>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "r444",
+   "x": 2.0,
+   "y": 7.9,
+   "w": 8.0,
+   "h": 0.3,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2,
+   "visible": "fl>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t445",
+   "at": [
+    1.3,
+    13.75
+   ],
+   "text": "−",
+   "role": "neg",
+   "size": "m",
+   "bold": true,
+   "visible": "fl<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t446",
+   "at": [
+    1.3,
+    8.05
+   ],
+   "text": "+",
+   "role": "pos",
+   "size": "m",
+   "bold": true,
+   "visible": "fl<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t447",
+   "at": [
+    1.3,
+    13.75
+   ],
+   "text": "+",
+   "role": "pos",
+   "size": "m",
+   "bold": true,
+   "visible": "fl>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t448",
+   "at": [
+    1.3,
+    8.05
+   ],
+   "text": "−",
+   "role": "neg",
+   "size": "m",
+   "bold": true,
+   "visible": "fl>0.5"
+  },
+  {
+   "type": "repeat",
+   "id": "rp450",
+   "count": 4,
+   "as": "i",
+   "template": {
+    "type": "vector",
+    "id": "v449",
+    "from": [
+     "3.0+i*2.2",
+     "8.6"
+    ],
+    "to": [
+     "3.0+i*2.2",
+     "8.6+sg*1.2"
+    ],
+    "role": "field",
+    "strokeWidth": 2.5,
+    "opacity": 0.5,
+    "visible": "E>10"
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c451",
+   "c": [
+    6.0,
+    "by"
+   ],
+   "r": 0.45,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t452",
+   "at": [
+    6.0,
+    "by"
+   ],
+   "text": "+",
+   "role": "wall",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v453",
+   "from": [
+    5.75,
+    "by"
+   ],
+   "to": [
+    5.75,
+    "by+sg*lq"
+   ],
+   "role": "force",
+   "strokeWidth": 5,
+   "visible": "wr<0.5 && qe>0.3"
+  },
+  {
+   "type": "vector",
+   "id": "v454",
+   "from": [
+    6.25,
+    "by"
+   ],
+   "to": [
+    6.25,
+    "by-lm"
+   ],
+   "role": "warm",
+   "strokeWidth": 5,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t455",
+   "at": [
+    4.9,
+    "by+sg*lq*0.5"
+   ],
+   "text": "qE",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5 && qe>0.3"
+  },
+  {
+   "type": "text",
+   "id": "t456",
+   "at": [
+    7.1,
+    "by-lm*0.5"
+   ],
+   "text": "mg",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t457",
+   "at": [
+    9.4,
+    12.3
+   ],
+   "text": "floating",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "fz>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t458",
+   "at": [
+    9.4,
+    12.3
+   ],
+   "text": "rises",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "fz<0.5 && net*sg>0 && sg>0"
+  },
+  {
+   "type": "text",
+   "id": "t459",
+   "at": [
+    9.4,
+    12.3
+   ],
+   "text": "falls",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "fz<0.5 && net<0"
+  },
+  {
+   "type": "text",
+   "id": "t460",
+   "at": [
+    9.4,
+    12.3
+   ],
+   "text": "rises",
+   "role": "net",
+   "size": "m",
+   "bold": true,
+   "visible": "fz<0.5 && net>0 && sg<0"
+  },
+  {
+   "type": "text",
+   "id": "t461",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "qE = {{qe|=2}} mN,  mg = {{mg|=2}} mN",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t462",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "net force = {{net|=2}} mN",
+   "role": "net",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t463",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "float when qE = mg:  E = mg / q",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t464",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "WRONG: two forces act, and they cancel",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t465",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "q = +24 µC, g = 9.8 m/s²",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Too weak",
+   "text": "m = 1.5 g, so mg = 14.70 mN. With E = 300 N/C, qE = 7.20 mN: the ball **falls**.",
+   "actions": [
+    {
+     "set": {
+      "E": 300,
+      "mm": 1.5,
+      "fl": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Which way?",
+   "text": "To hold a **positive** ball up, the field must point **up**. Flip the field to see the ball pushed down.",
+   "actions": [
+    {
+     "set": {
+      "fl": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "E": 600
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Float",
+   "text": "Field up again, E = 610 N/C: qE = 14.64 mN, almost exactly mg. The ball **floats**.",
+   "actions": [
+    {
+     "set": {
+      "fl": 0,
+      "E": 610
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Both forces act",
+   "text": "The ball is not free of forces: qE up and mg down are **equal and opposite**.",
+   "actions": [
+    {
+     "set": {
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "For m = 1.5 g find E so the ball floats.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "E": 300
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Electric force qE (mN)",
+   "value": "{{qe|=2}}",
+   "role": "force"
+  },
+  {
+   "label": "Weight mg (mN)",
+   "value": "{{mg|=2}}",
+   "role": "warm"
+  },
+  {
+   "label": "Net force (mN)",
+   "value": "{{net|=2}}",
+   "role": "net"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Floating",
+   "tex": "qE = mg \\Rightarrow E = \\dfrac{mg}{q}",
+   "text": "Field up for a positive ball."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which way must E point to hold a positive ball in the air?",
+   "options": [
+    {
+     "id": "a",
+     "label": "up"
+    },
+    {
+     "id": "b",
+     "label": "down"
+    },
+    {
+     "id": "c",
+     "label": "sideways"
+    }
+   ],
+   "answer": "a",
+   "hint": "The force on a positive charge is along E.",
+   "explain": "qE must point up to balance the weight, so E points up."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "m = 1.5 g and q = 24 µC. Find E (in N/C) so the ball floats.",
+   "answer": 610,
+   "hint": "qE = mg.",
+   "explain": "E = mg/q = 14.7 mN / 24 µC = 612 N/C, about 610 N/C.",
+   "tolerance": 10,
+   "unit": "N/C"
+  }
+ ],
+ "takeaways": [
+  "Floating means qE = mg, not no force.",
+  "For a positive ball E points up.",
+  "E = mg/q."
+ ]
+}

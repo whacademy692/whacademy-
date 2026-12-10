@@ -1,0 +1,477 @@
+{
+ "id": "g11-phys-c10-d-gradient",
+ "title": "E = −ΔV/Δr, and E = V/d between plates",
+ "summary": "Step by step: the work done on a charge moving a small distance in a field equals the fall in its potential energy; for parallel plates this gives E = V/d.",
+ "alt": "A straight falling graph of potential against distance with a small slope triangle and the plate gap.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "V",
+   "label": "Plate voltage V (volt)",
+   "type": "number",
+   "min": 50,
+   "max": 400,
+   "step": 50,
+   "default": 200,
+   "role": "pot"
+  },
+  {
+   "id": "d",
+   "label": "Gap d (cm)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "default": 4,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "E": "V/(d/100)",
+  "gx": "1.8+0.7*d",
+  "gy": "6.4+0.015*V",
+  "mx": "1.8+0.35*d",
+  "my": "6.4+0.0075*V"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s579",
+   "from": [
+    1.8,
+    6.4
+   ],
+   "to": [
+    8.9,
+    6.4
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "s580",
+   "from": [
+    1.8,
+    6.4
+   ],
+   "to": [
+    1.8,
+    12.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t581",
+   "at": [
+    9.5,
+    6.4
+   ],
+   "text": "r",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t582",
+   "at": [
+    1.8,
+    13.4
+   ],
+   "text": "V",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s583",
+   "from": [
+    1.8,
+    "gy"
+   ],
+   "to": [
+    "gx",
+    6.4
+   ],
+   "role": "pot",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t584",
+   "at": [
+    0.9,
+    "gy"
+   ],
+   "text": "{{V|0}}",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "segment",
+   "id": "s585",
+   "from": [
+    1.8,
+    "gy"
+   ],
+   "to": [
+    "gx",
+    "gy"
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    3
+   ],
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s586",
+   "from": [
+    "gx",
+    "gy"
+   ],
+   "to": [
+    "gx",
+    6.4
+   ],
+   "role": "ghost",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    3
+   ],
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t587",
+   "at": [
+    "mx",
+    "gy+0.5"
+   ],
+   "text": "Δr = d = {{d|0}} cm",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t588",
+   "at": [
+    "gx+1.6",
+    "(gy+6.4)/2"
+   ],
+   "text": "ΔV = −V",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c589",
+   "c": [
+    "mx",
+    "my"
+   ],
+   "r": 0.14,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 1,
+   "strokeWidth": 2,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t590",
+   "at": [
+    "mx+1.0",
+    "my+0.5"
+   ],
+   "text": "slope",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t591",
+   "at": [
+    6.45,
+    5.4
+   ],
+   "text": "W = F Δr = q E Δr",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t592",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "W = − q ΔV  (fall in energy)",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t593",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "q E Δr = − q ΔV  →  E = − ΔV / Δr",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t594",
+   "at": [
+    6.45,
+    3.0
+   ],
+   "text": "E = V / d = {{E|0}} V/m",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A small step",
+   "text": "A test charge q moves a small distance Δr along the field. In a **uniform** field the graph of V against r is a straight falling line.",
+   "actions": [
+    {
+     "set": {
+      "V": 200,
+      "d": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Work done",
+   "text": "Work = force × distance: W = F Δr. The force is qE, so **W = q E Δr**.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Energy lost",
+   "text": "This work equals the **decrease** in electric potential energy: W = −q ΔV.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Cancel q",
+   "text": "q E Δr = −q ΔV, so **E = −ΔV / Δr**. The minus sign says that potential falls along the field. The unit of E is V m⁻¹.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Between plates",
+   "text": "Go from the positive plate to the negative plate: Δr = d and ΔV = −V.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s5",
+   "title": "E = V / d",
+   "text": "So **E = V/d**. With 200 V across 4.0 cm: E = 200 / 0.040 = 5000 V/m. Try changing the gap.",
+   "actions": [],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "E (V/m)",
+   "value": "{{E|0}}",
+   "role": "net"
+  },
+  {
+   "label": "Plate voltage (V)",
+   "value": "{{V|0}}",
+   "role": "pot"
+  },
+  {
+   "label": "Gap (cm)",
+   "value": "{{d|0}}",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Potential gradient",
+   "tex": "E=-\\dfrac{\\Delta V}{\\Delta r}",
+   "text": "Eq. 10.8 to 10.11"
+  },
+  {
+   "title": "Parallel plates",
+   "tex": "E=\\dfrac{V}{d}",
+   "text": "Uniform field; V = potential difference between the plates."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "200 V is applied across plates 4.0 cm apart. Find E (in V/m).",
+   "answer": 5000,
+   "hint": "Change the gap to metres first.",
+   "explain": "E = 200 / 0.040 = 5000 V/m.",
+   "tolerance": 20,
+   "unit": "V/m"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The voltage stays 200 V and the gap doubles to 8.0 cm. Find E (in V/m).",
+   "answer": 2500,
+   "hint": "E = V/d.",
+   "explain": "E = 200 / 0.080 = 2500 V/m: half as strong.",
+   "tolerance": 20,
+   "unit": "V/m"
+  }
+ ],
+ "takeaways": [
+  "E = −ΔV/Δr: the field is the potential gradient.",
+  "Potential falls along the field.",
+  "Plates: E = V/d."
+ ]
+}

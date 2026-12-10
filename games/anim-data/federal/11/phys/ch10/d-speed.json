@@ -1,0 +1,428 @@
+{
+ "id": "g11-phys-c10-d-speed",
+ "title": "Speed gained by a charge released from rest",
+ "summary": "Step by step: a = qE/m, then v squared = 2ad, then use E d = V to get v = √(2qV/m) and the gain in kinetic energy qV.",
+ "alt": "An electron crossing the gap between two plates, speeding up.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "V",
+   "label": "Plate voltage V (volt)",
+   "type": "number",
+   "min": 50,
+   "max": 400,
+   "step": 50,
+   "default": 100,
+   "role": "pot"
+  },
+  {
+   "id": "tt",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 2.5,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "loop",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {
+  "v6": "sqrt(0.35126*V)",
+  "px": "2.9+6.2*sq(tt/2.5)",
+  "vl": "0.35*v6*tt/2.5"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r610",
+   "x": 2.0,
+   "y": 9.4,
+   "w": 0.3,
+   "h": 3.8,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r611",
+   "x": 9.2,
+   "y": 9.4,
+   "w": 0.3,
+   "h": 3.8,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t612",
+   "at": [
+    2.15,
+    13.7
+   ],
+   "text": "−",
+   "role": "neg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t613",
+   "at": [
+    9.35,
+    13.7
+   ],
+   "text": "+",
+   "role": "pos",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c614",
+   "c": [
+    "px",
+    11.3
+   ],
+   "r": 0.25,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v615",
+   "from": [
+    "px",
+    12.2
+   ],
+   "to": [
+    "px+vl",
+    12.2
+   ],
+   "role": "path",
+   "strokeWidth": 4,
+   "visible": "vl>0.1"
+  },
+  {
+   "type": "text",
+   "id": "t616",
+   "at": [
+    "px",
+    12.9
+   ],
+   "text": "electron",
+   "role": "neg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s617",
+   "from": [
+    2.2,
+    8.9
+   ],
+   "to": [
+    9.3,
+    8.9
+   ],
+   "role": "wall",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "t618",
+   "at": [
+    5.75,
+    8.3
+   ],
+   "text": "d",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t619",
+   "at": [
+    6.45,
+    7.5
+   ],
+   "text": "F = qE,   a = qE / m",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t620",
+   "at": [
+    6.45,
+    6.6
+   ],
+   "text": "from rest: v² = 2 a d = 2 q E d / m",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t621",
+   "at": [
+    6.45,
+    5.7
+   ],
+   "text": "E d = V:   v = √(2 q V / m)",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t622",
+   "at": [
+    6.45,
+    4.8
+   ],
+   "text": "½ m v² = q V   (energy gained)",
+   "role": "pot",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t623",
+   "at": [
+    6.45,
+    3.9
+   ],
+   "text": "V = {{V|0}} V:  v = {{v6|=2}} × 10⁶ m/s",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Release from rest",
+   "text": "An electron is released at the negative plate. The field pushes it across the gap d.",
+   "actions": [
+    {
+     "set": {
+      "V": 100
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Acceleration",
+   "text": "The force is F = qE, so by Newton’s second law **a = qE/m**.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Speed from distance",
+   "text": "Starting from rest and moving a distance d: v² = 2ad = 2qEd/m.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Use E d = V",
+   "text": "Between plates E d = V, so **v = √(2qV/m)**.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Energy",
+   "text": "Square it: ½ m v² = qV. The kinetic energy gained equals the potential energy lost. For q = e and V = 1 volt this is **1 electron-volt = 1.6×10⁻¹⁹ J**.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Numbers",
+   "text": "V = 100 volt gives v = √(2 × 1.6×10⁻¹⁹ × 100 / 9.11×10⁻³¹) = **5.93×10⁶ m/s**. Raise V to 400 volt to see the speed double.",
+   "actions": [
+    {
+     "tween": {
+      "V": 400
+     },
+     "at": 150,
+     "dur": 3000
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Speed (10⁶ m/s)",
+   "value": "{{v6|=2}}",
+   "role": "ans"
+  },
+  {
+   "label": "Energy gained (eV)",
+   "value": "{{V|0}}",
+   "role": "pot"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Speed",
+   "tex": "v=\\sqrt{\\dfrac{2qEd}{m}}=\\sqrt{\\dfrac{2qV}{m}}",
+   "text": "Starts from rest."
+  },
+  {
+   "title": "Energy",
+   "tex": "\\tfrac12 m v^2 = qV,\\quad 1\\ \\text{eV}=1.6\\times10^{-19}\\ \\text{J}",
+   "text": "Kinetic energy gained = potential energy lost."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "An electron is accelerated through 100 V. How much kinetic energy does it gain (in eV)?",
+   "answer": 100,
+   "hint": "KE gained = qV, and q = e.",
+   "explain": "qV = e × 100 V = 100 eV.",
+   "tolerance": 1,
+   "unit": "eV"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The voltage is made 4 times larger. By what factor does the speed increase?",
+   "answer": 2,
+   "hint": "v is proportional to √V.",
+   "explain": "√4 = 2.",
+   "tolerance": 0.05
+  }
+ ],
+ "takeaways": [
+  "a = qE/m and v² = 2ad.",
+  "v = √(2qV/m); ½ m v² = qV.",
+  "Speed grows as √V."
+ ]
+}

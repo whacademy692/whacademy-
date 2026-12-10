@@ -1,0 +1,695 @@
+{
+ "id": "g11-phys-c10-zero-potential",
+ "title": "Where is the potential zero? (Numerical 10.3)",
+ "summary": "Potential adds as a number with sign, so V = 0 where the positive and negative parts are equal. V = 0 does not mean E = 0.",
+ "alt": "A line with +q at 0 and a negative charge at 9 m, a probe, bars for V1, V2 and V, and the field arrow at the probe.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Probe x (m)",
+   "type": "number",
+   "min": -12,
+   "max": 12,
+   "step": 0.1,
+   "default": 4.5,
+   "role": "warm"
+  },
+  {
+   "id": "n",
+   "label": "Second charge",
+   "type": "choice",
+   "default": 2,
+   "options": [
+    {
+     "value": 1,
+     "label": "−1q"
+    },
+    {
+     "value": 2,
+     "label": "−2q"
+    },
+    {
+     "value": 3,
+     "label": "−3q"
+    }
+   ]
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: V = 0 means E = 0",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "d1": "max(abs(x),0.3)",
+  "d2": "max(abs(9-x),0.3)",
+  "V1": "1/d1",
+  "V2": "-n/d2",
+  "V": "V1+V2",
+  "E": "if(x>0,1,-1)/sq(d1)+n*if(x<9,1,-1)/sq(d2)",
+  "X": "6.45+0.5*x",
+  "xz": "9/(1+n)",
+  "xo": "9/(n-1+0.0001)",
+  "Xz": "6.45+0.5*xz",
+  "Xo": "6.45-0.5*xo",
+  "la": "clamp(abs(E)*6, 0.25, 2.0)*if(E>0,1,-1)"
+ },
+ "shapes": [
+  {
+   "type": "vector",
+   "id": "v411",
+   "from": [
+    0.45,
+    11.6
+   ],
+   "to": [
+    12.45,
+    11.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v412",
+   "from": [
+    12.45,
+    11.6
+   ],
+   "to": [
+    0.45,
+    11.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c413",
+   "c": [
+    6.45,
+    11.6
+   ],
+   "r": 0.35,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t414",
+   "at": [
+    6.45,
+    9.9
+   ],
+   "text": "+q at 0",
+   "role": "pos",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "c415",
+   "c": [
+    10.95,
+    11.6
+   ],
+   "r": 0.35,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t416",
+   "at": [
+    9.355,
+    9.9
+   ],
+   "text": "−{{n|0}}q at 9 m",
+   "role": "neg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s417",
+   "from": [
+    "Xz",
+    12.5
+   ],
+   "to": [
+    "Xz",
+    10.7
+   ],
+   "role": "ok",
+   "strokeWidth": 2.5,
+   "dash": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t418",
+   "at": [
+    "Xz",
+    13.0
+   ],
+   "text": "V = 0",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s419",
+   "from": [
+    "Xo",
+    12.5
+   ],
+   "to": [
+    "Xo",
+    10.7
+   ],
+   "role": "ok",
+   "strokeWidth": 2.5,
+   "dash": [
+    4,
+    3
+   ],
+   "visible": "n>1"
+  },
+  {
+   "type": "text",
+   "id": "t420",
+   "at": [
+    "Xo",
+    13.0
+   ],
+   "text": "V = 0",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "visible": "n>1 && Xo>0.8"
+  },
+  {
+   "type": "circle",
+   "id": "c421",
+   "c": [
+    "X",
+    11.6
+   ],
+   "r": 0.2,
+   "role": "warm",
+   "fill": "warm",
+   "fillOpacity": 1,
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "v422",
+   "from": [
+    "X",
+    12.049999999999999
+   ],
+   "to": [
+    "X+la",
+    12.049999999999999
+   ],
+   "role": "field",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "text",
+   "id": "t423",
+   "at": [
+    "X",
+    10.85
+   ],
+   "text": "probe",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "s424",
+   "from": [
+    1.0,
+    8.6
+   ],
+   "to": [
+    7.4,
+    8.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "rect",
+   "id": "r425",
+   "x": 1.8,
+   "y": 8.6,
+   "w": 1.2,
+   "h": "clamp(V1*5,0,1.8)",
+   "role": "pot",
+   "fill": "pot",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "visible": "V1>0"
+  },
+  {
+   "type": "rect",
+   "id": "r426",
+   "x": 1.8,
+   "y": "8.6+clamp(V1*5,-1.8,0)",
+   "w": 1.2,
+   "h": "-clamp(V1*5,-1.8,0)",
+   "role": "pot",
+   "fill": "pot",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "visible": "V1<0"
+  },
+  {
+   "type": "text",
+   "id": "t427",
+   "at": [
+    2.4,
+    6.2
+   ],
+   "text": "V1",
+   "role": "pot",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r428",
+   "x": 4.0,
+   "y": 8.6,
+   "w": 1.2,
+   "h": "clamp(V2*5,0,1.8)",
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "visible": "V2>0"
+  },
+  {
+   "type": "rect",
+   "id": "r429",
+   "x": 4.0,
+   "y": "8.6+clamp(V2*5,-1.8,0)",
+   "w": 1.2,
+   "h": "-clamp(V2*5,-1.8,0)",
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "visible": "V2<0"
+  },
+  {
+   "type": "text",
+   "id": "t430",
+   "at": [
+    4.6,
+    6.2
+   ],
+   "text": "V2",
+   "role": "neg",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r431",
+   "x": 6.2,
+   "y": 8.6,
+   "w": 1.2,
+   "h": "clamp(V*5,0,1.8)",
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "visible": "V>0"
+  },
+  {
+   "type": "rect",
+   "id": "r432",
+   "x": 6.2,
+   "y": "8.6+clamp(V*5,-1.8,0)",
+   "w": 1.2,
+   "h": "-clamp(V*5,-1.8,0)",
+   "role": "ans",
+   "fill": "ans",
+   "fillOpacity": 0.4,
+   "strokeWidth": 2,
+   "visible": "V<0"
+  },
+  {
+   "type": "text",
+   "id": "t433",
+   "at": [
+    6.8,
+    6.2
+   ],
+   "text": "V",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t434",
+   "at": [
+    9.355,
+    8.9
+   ],
+   "text": "E at the probe",
+   "role": "field",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t435",
+   "at": [
+    10.0,
+    8.0
+   ],
+   "text": "{{E|=3}}",
+   "role": "field",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t436",
+   "at": [
+    6.45,
+    5.0
+   ],
+   "text": "x = {{x|=1}} m:  V = {{V|=3}}  (kq/m)",
+   "role": "ans",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t437",
+   "at": [
+    6.45,
+    4.05
+   ],
+   "text": "V1 = {{V1|=3}},  V2 = {{V2|=3}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t438",
+   "at": [
+    6.45,
+    3.1
+   ],
+   "text": "zero between the charges at x = {{xz|=2}} m",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t439",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "V = 0 but E = {{E|=3}} is not zero",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t440",
+   "at": [
+    6.45,
+    2.15
+   ],
+   "text": "V adds as numbers, E adds as vectors",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "wr<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Set up",
+   "text": "+q is at 0 and −2q is at 9 m. Move the probe: V1 is positive, V2 is negative.",
+   "actions": [
+    {
+     "set": {
+      "x": 4.5,
+      "n": 2,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Between the charges",
+   "text": "V = kq/x − 2kq/(9 − x). At x = 4.5 m the negative part is bigger: **V < 0**.",
+   "actions": [
+    {
+     "set": {
+      "x": 4.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Find the zero",
+   "text": "At **x = 3 m**: V₁ = 1/3 and V₂ = −2/6 = −1/3. They cancel: **V = 0**.",
+   "actions": [
+    {
+     "set": {
+      "x": 3
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "But E is not zero",
+   "text": "At x = 3 m the field is 0.167 kq/m². V = 0 does **not** mean E = 0.",
+   "actions": [
+    {
+     "set": {
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A second zero",
+   "text": "Outside the charges there is another zero, at **x = −9 m**, on the side of the smaller charge.",
+   "actions": [
+    {
+     "set": {
+      "wr": 0,
+      "x": -9
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Your turn",
+   "text": "With −2q find the zero between the charges.",
+   "actions": [
+    {
+     "set": {
+      "x": 6,
+      "n": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "V1 (kq/m)",
+   "value": "{{V1|=3}}",
+   "role": "pot"
+  },
+  {
+   "label": "V2 (kq/m)",
+   "value": "{{V2|=3}}",
+   "role": "neg"
+  },
+  {
+   "label": "V (kq/m)",
+   "value": "{{V|=3}}",
+   "role": "ans"
+  },
+  {
+   "label": "E (kq/m²)",
+   "value": "{{E|=3}}",
+   "role": "field"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Potential of a point charge",
+   "tex": "V = \\dfrac{kQ}{r}",
+   "text": "V adds as numbers with their signs."
+  },
+  {
+   "title": "Zero between",
+   "tex": "\\dfrac{kq}{x} = \\dfrac{k(2q)}{9-x} \\Rightarrow x = 3\\ \\text{m}",
+   "text": "Nearer the smaller charge."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Is the point where V = 0 nearer +q or −2q?",
+   "options": [
+    {
+     "id": "a",
+     "label": "nearer +q"
+    },
+    {
+     "id": "b",
+     "label": "nearer −2q"
+    },
+    {
+     "id": "c",
+     "label": "the middle"
+    }
+   ],
+   "answer": "a",
+   "hint": "The bigger charge has to be farther away to have the same potential.",
+   "explain": "The −2q charge is bigger, so the zero is farther from it: nearer +q."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Find x (in m) between the charges where V = 0.",
+   "answer": 3.0,
+   "hint": "kq/x = 2kq/(9 − x).",
+   "explain": "9 − x = 2x, so x = 3 m.",
+   "tolerance": 0.1,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "V adds as numbers: V = kq₁/r₁ + kq₂/r₂.",
+  "Zero potential is nearer the smaller charge.",
+  "V = 0 does not mean E = 0."
+ ]
+}

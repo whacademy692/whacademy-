@@ -1,0 +1,474 @@
+{
+ "id": "g11-phys-c10-d-coulomb",
+ "title": "Building Coulomb’s law, and the value of k",
+ "summary": "Step by step: the force grows with the product of the charges and falls with the square of the distance; a constant k turns the proportion into an equation.",
+ "alt": "Two charges with force arrows that change with each charge and with the distance, and the lines of the derivation under them.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Charge q₁ (×q)",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 1,
+   "role": "pos"
+  },
+  {
+   "id": "b",
+   "label": "Charge q₂ (×q)",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 1,
+   "role": "pos"
+  },
+  {
+   "id": "r",
+   "label": "Distance r (×r₀)",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "pr": "a*b",
+  "ir": "1/sq(r)",
+  "F": "a*b/sq(r)",
+  "xr": "3.0+2.0*r",
+  "fl": "clamp(0.5*F,0.3,2.4)",
+  "ra": "0.2+0.12*a",
+  "rb": "0.2+0.12*b"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c466",
+   "c": [
+    3.0,
+    11.6
+   ],
+   "r": "ra",
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "c467",
+   "c": [
+    "xr",
+    11.6
+   ],
+   "r": "rb",
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t468",
+   "at": [
+    3.0,
+    12.7
+   ],
+   "text": "q₁ = {{a|0}}q",
+   "role": "pos",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t469",
+   "at": [
+    "xr",
+    12.7
+   ],
+   "text": "q₂ = {{b|0}}q",
+   "role": "pos",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v470",
+   "from": [
+    3.0,
+    11.6
+   ],
+   "to": [
+    "3.0-fl",
+    11.6
+   ],
+   "role": "force",
+   "strokeWidth": 5
+  },
+  {
+   "type": "vector",
+   "id": "v471",
+   "from": [
+    "xr",
+    11.6
+   ],
+   "to": [
+    "xr+fl",
+    11.6
+   ],
+   "role": "force",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "s472",
+   "from": [
+    3.0,
+    10.4
+   ],
+   "to": [
+    "xr",
+    10.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t473",
+   "at": [
+    "(3.0+xr)/2",
+    9.8
+   ],
+   "text": "r = {{r|1}} r₀",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t474",
+   "at": [
+    6.45,
+    8.8
+   ],
+   "text": "F ∝ q₁q₂,  product = {{pr|0}}",
+   "role": "pos",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t475",
+   "at": [
+    6.45,
+    7.9
+   ],
+   "text": "F ∝ 1/r²,  1/r² = {{ir|2}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t476",
+   "at": [
+    6.45,
+    7.0
+   ],
+   "text": "F ∝ q₁q₂ / r²  =  {{F|2}} F₀",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t477",
+   "at": [
+    6.45,
+    6.1
+   ],
+   "text": "F = k q₁q₂ / r²,   k = 1 / (4πε₀)",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t478",
+   "at": [
+    6.45,
+    5.2
+   ],
+   "text": "k = 1/(4π × 8.85×10⁻¹²) ≈ 9×10⁹",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t479",
+   "at": [
+    6.45,
+    4.3
+   ],
+   "text": "k: N m² C⁻²    ε₀: C² N⁻¹ m⁻²",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two charges",
+   "text": "Two like charges push each other away. F₀ is the force when q₁ = q₂ = q and r = r₀.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "r": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Charge product",
+   "text": "Fix the distance. Double q₁ and the force doubles. So **F ∝ q₁q₂**.",
+   "actions": [
+    {
+     "tween": {
+      "a": 2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Distance",
+   "text": "Fix the charges. Double the distance and the force falls to a quarter. So **F ∝ 1/r²**.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "r": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "r": 2
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "Combine",
+   "text": "Put the two together: **F ∝ q₁q₂ / r²**.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 2,
+      "r": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Constant k",
+   "text": "A constant of proportionality turns the ∝ sign into =. **F = k q₁q₂ / r²**. In free space k = 1/(4πε₀).",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Value and units",
+   "text": "k = 1 / (4 × 3.1416 × 8.85×10⁻¹²) = 8.99×10⁹ ≈ **9×10⁹ N m² C⁻²**. From k = Fr²/q₁q₂ the unit is N m²/C².",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Product q₁q₂ (q²)",
+   "value": "{{pr|0}}",
+   "role": "pos"
+  },
+  {
+   "label": "1/r²",
+   "value": "{{ir|2}}",
+   "role": "warm"
+  },
+  {
+   "label": "F / F₀",
+   "value": "{{F|2}}",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Coulomb’s law",
+   "tex": "F = k\\dfrac{q_1q_2}{r^2},\\quad k = \\dfrac{1}{4\\pi\\varepsilon_0}",
+   "text": "Eq. 10.1 and 10.2"
+  },
+  {
+   "title": "Constants",
+   "tex": "\\varepsilon_0 = 8.85\\times10^{-12}\\ \\text{C}^2\\text{N}^{-1}\\text{m}^{-2},\\quad k = 9\\times10^{9}\\ \\text{N m}^2\\text{C}^{-2}",
+   "text": "Two charges of 1 C each, 1 m apart, would push with 9×10⁹ N."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "q₁ is doubled and q₂ is tripled. By what factor does the force change?",
+   "answer": 6,
+   "hint": "F is proportional to q₁q₂.",
+   "explain": "2 × 3 = 6 times bigger.",
+   "tolerance": 0.05
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The distance becomes 3 times bigger. The force becomes what fraction of before? (decimal)",
+   "answer": 0.111,
+   "hint": "F is proportional to 1/r squared.",
+   "explain": "1/3² = 1/9 = 0.111.",
+   "tolerance": 0.005
+  }
+ ],
+ "takeaways": [
+  "F ∝ q₁q₂ and F ∝ 1/r².",
+  "F = k q₁q₂/r² with k = 1/(4πε₀) ≈ 9×10⁹ N m² C⁻².",
+  "One coulomb is a huge charge; µC and nC are used."
+ ]
+}

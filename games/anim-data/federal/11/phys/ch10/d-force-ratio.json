@@ -1,0 +1,381 @@
+{
+ "id": "g11-phys-c10-d-force-ratio",
+ "title": "How much stronger is the electric force than gravity?",
+ "summary": "Step by step for an electron and a proton: the distance cancels in the ratio F_e / Fg, which comes to about 2.27 × 10³⁹.",
+ "alt": "Two bars on a power-of-ten scale, one for the electric force and one for the gravitational force, with a fixed gap.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "Distance r (×10⁻¹⁰ m)",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 0.5,
+   "default": 1,
+   "role": "warm"
+  }
+ ],
+ "derived": {
+  "LE": "-7.638-2*log(r)",
+  "LG": "-46.996-2*log(r)",
+  "wE": "0.27*(LE+47.2)",
+  "wG": "0.27*(LG+47.2)+0.05",
+  "gap": "LE-LG"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "s517",
+   "from": [
+    1.0,
+    11.2
+   ],
+   "to": [
+    1.0,
+    8.2
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "t518",
+   "at": [
+    4.2,
+    12.2
+   ],
+   "text": "electric force Fe",
+   "role": "force",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r519",
+   "x": 1.0,
+   "y": 10.6,
+   "w": "wE+0.05",
+   "h": 0.9,
+   "role": "force",
+   "fill": "force",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t520",
+   "at": [
+    4.2,
+    9.7
+   ],
+   "text": "gravity Fg",
+   "role": "path",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "r521",
+   "x": 1.0,
+   "y": 8.2,
+   "w": "wG",
+   "h": 0.9,
+   "role": "path",
+   "fill": "path",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t522",
+   "at": [
+    6.45,
+    7.2
+   ],
+   "text": "log Fe = {{LE|1}},   log Fg = {{LG|1}}",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t523",
+   "at": [
+    6.45,
+    6.3
+   ],
+   "text": "Fe/Fg = k e² / (G me m_p)   (r² cancels)",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t524",
+   "at": [
+    6.45,
+    5.4
+   ],
+   "text": "top: k e² = 2.30×10⁻²⁸",
+   "role": "force",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t525",
+   "at": [
+    6.45,
+    4.5
+   ],
+   "text": "bottom: G me mp = 1.01×10⁻⁶⁷",
+   "role": "path",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t526",
+   "at": [
+    6.45,
+    3.6
+   ],
+   "text": "Fe / Fg ≈ 2.27 × 10³⁹",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t527",
+   "at": [
+    6.45,
+    2.7
+   ],
+   "text": "gravity can be ignored for charged particles",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Electron and proton",
+   "text": "Compare the electric and gravitational forces between an electron (9.11×10⁻³¹ kg) and a proton (1.67×10⁻²⁷ kg).",
+   "actions": [
+    {
+     "set": {
+      "r": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The ratio",
+   "text": "Fe/Fg = k e² / (G me m_p). The distance **cancels**, because both forces fall as 1/r².",
+   "actions": [
+    {
+     "tween": {
+      "r": 3
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Top",
+   "text": "k e² = 9×10⁹ × (1.6×10⁻¹⁹)² = 2.30×10⁻²⁸.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Bottom",
+   "text": "G me m_p = 6.67×10⁻¹¹ × 9.11×10⁻³¹ × 1.67×10⁻²⁷ = 1.01×10⁻⁶⁷.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Result",
+   "text": "**Fe/Fg ≈ 2.27×10³⁹**. The electric force is about 10³⁹ times bigger.",
+   "actions": [],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Meaning",
+   "text": "For charged elementary particles gravity can be ignored completely. The bars use a power-of-ten scale: the gap stays the same at every distance. ILLUSTRATIVE scale.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "log₁₀ of Fe / Fg",
+   "value": "{{gap|2}}",
+   "role": "net"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Ratio",
+   "tex": "\\dfrac{F_e}{Fg} = \\dfrac{k e^2}{G m_e m_p}\\approx 2.27\\times10^{39}",
+   "text": "The distance cancels."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The distance between the electron and proton is doubled. The ratio Fe/Fg:",
+   "options": [
+    {
+     "id": "a",
+     "label": "becomes 4 times bigger"
+    },
+    {
+     "id": "b",
+     "label": "becomes 4 times smaller"
+    },
+    {
+     "id": "c",
+     "label": "stays the same"
+    }
+   ],
+   "answer": "c",
+   "hint": "Both forces change by the same factor.",
+   "explain": "Both fall as 1/r², so r cancels in the ratio."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The ratio is about 10 to the power n. What is n?",
+   "answer": 39,
+   "hint": "Look at the result: 2.27 × 10 to the power 39.",
+   "explain": "Fe/Fg ≈ 2.27×10³⁹, so n = 39.",
+   "tolerance": 0.5
+  }
+ ],
+ "takeaways": [
+  "Fe/Fg = k e²/(G me m_p).",
+  "The distance cancels.",
+  "About 2.27×10³⁹: ignore gravity for charged particles."
+ ]
+}

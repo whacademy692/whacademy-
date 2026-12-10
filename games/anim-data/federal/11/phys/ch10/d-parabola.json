@@ -1,0 +1,498 @@
+{
+ "id": "g11-phys-c10-d-parabola",
+ "title": "The path in a field is a parabola; the deflection angle",
+ "summary": "Step by step: uniform motion along x and uniform acceleration along y give y proportional to x squared; the exit angle follows from the time spent inside.",
+ "alt": "A particle entering between plates, a parabola inside and a straight line after leaving.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Field strength (qE/m)",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 0.5,
+   "default": 2,
+   "role": "field"
+  },
+  {
+   "id": "v0",
+   "label": "Entry speed v₀",
+   "type": "number",
+   "min": 1.5,
+   "max": 4,
+   "step": 0.5,
+   "default": 2,
+   "role": "path"
+  }
+ ],
+ "derived": {
+  "Ar": "0.2*a",
+  "tn": "Ar*6/sq(v0)",
+  "th": "atan(tn)",
+  "ye": "11.6-0.5*Ar*36/sq(v0)",
+  "xe": "8.2"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "r624",
+   "x": 2.2,
+   "y": 13.1,
+   "w": 6.0,
+   "h": 0.25,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "id": "r625",
+   "x": 2.2,
+   "y": 8.6,
+   "w": 6.0,
+   "h": 0.25,
+   "role": "neg",
+   "fill": "neg",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t626",
+   "at": [
+    1.4,
+    13.2
+   ],
+   "text": "+",
+   "role": "pos",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "t627",
+   "at": [
+    1.4,
+    8.7
+   ],
+   "text": "−",
+   "role": "neg",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v628",
+   "from": [
+    0.4,
+    11.6
+   ],
+   "to": [
+    2.2,
+    11.6
+   ],
+   "role": "path",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t629",
+   "at": [
+    1.0,
+    12.2
+   ],
+   "text": "v₀",
+   "role": "path",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "vector",
+   "id": "v630",
+   "from": [
+    5.0,
+    13.0
+   ],
+   "to": [
+    5.0,
+    12.2
+   ],
+   "role": "field",
+   "strokeWidth": 4,
+   "appear": "s0",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t631",
+   "at": [
+    6.0,
+    12.7
+   ],
+   "text": "F = qE",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "appear": "s0",
+   "effect": "fade"
+  },
+  {
+   "type": "plot",
+   "id": "g632",
+   "role": "path",
+   "strokeWidth": 3.5,
+   "domain": [
+    2.2,
+    8.2
+   ],
+   "fn": "11.6-0.5*Ar*sq(x-2.2)/sq(v0)",
+   "appear": "s3",
+   "effect": "draw"
+  },
+  {
+   "type": "segment",
+   "id": "s633",
+   "from": [
+    8.2,
+    "ye"
+   ],
+   "to": [
+    "8.2+3.6",
+    "ye-3.6*tn"
+   ],
+   "role": "path",
+   "strokeWidth": 3,
+   "dash": [
+    6,
+    4
+   ],
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "arc",
+   "id": "a634",
+   "c": [
+    8.2,
+    "ye"
+   ],
+   "r": 1.0,
+   "from": "-th",
+   "to": 0,
+   "role": "warm",
+   "strokeWidth": 2.5,
+   "appear": "s4",
+   "effect": "draw"
+  },
+  {
+   "type": "text",
+   "id": "t635",
+   "at": [
+    6.45,
+    7.4
+   ],
+   "text": "x = v₀ t   (no force along x)",
+   "role": "path",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t636",
+   "at": [
+    6.45,
+    6.5
+   ],
+   "text": "y = ½ a t²,  a = qE / m",
+   "role": "field",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t637",
+   "at": [
+    6.45,
+    5.6
+   ],
+   "text": "y = (qE / 2 m v₀²) x²   a parabola",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t638",
+   "at": [
+    6.45,
+    4.7
+   ],
+   "text": "tanθ = qEL / (m v₀²) = {{tn|2}},  θ = {{th|1}}°",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s4",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t639",
+   "at": [
+    6.45,
+    3.8
+   ],
+   "text": "faster or heavier: bent less",
+   "role": "ok",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Enter at right angles",
+   "text": "A charged particle enters the field along x with speed v₀. The force is along y. Gravity is neglected.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "v0": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Along x",
+   "text": "No force along x, so the speed stays v₀: **x = v₀ t** and t = x / v₀.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Along y",
+   "text": "Starts with no vertical speed and accelerates at a = qE/m: **y = ½ a t²**.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Substitute",
+   "text": "Put t = x/v₀: **y = qE x² / (2 m v₀²)**. y ∝ x², so the path inside is a **parabola**.",
+   "actions": [],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Leaving the plates",
+   "text": "Time inside t = L/v₀. Vertical speed vy = a t = qEL/(m v₀). The horizontal speed is still v₀, so **tanθ = vy/v₀ = qEL/(m v₀²)**. After leaving, the path is a straight line.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Faster is straighter",
+   "text": "Make the entry speed bigger and the bend gets smaller.",
+   "actions": [
+    {
+     "tween": {
+      "v0": 3.5
+     },
+     "at": 150,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "tan θ",
+   "value": "{{tn|=2}}",
+   "role": "net"
+  },
+  {
+   "label": "Angle θ (°)",
+   "value": "{{th|=1}}",
+   "role": "warm"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Path",
+   "tex": "y=\\dfrac{qE}{2mv_0^2}\\,x^2",
+   "text": "Parabola; gravity neglected."
+  },
+  {
+   "title": "Exit angle",
+   "tex": "\\tan\\theta=\\dfrac{v_y}{v_0}=\\dfrac{qEL}{mv_0^2}",
+   "text": "L is the length of the plates."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A charged particle enters a uniform field at right angles to it. The path inside is:",
+   "options": [
+    {
+     "id": "a",
+     "label": "a circle"
+    },
+    {
+     "id": "b",
+     "label": "a parabola"
+    },
+    {
+     "id": "c",
+     "label": "a straight line"
+    }
+   ],
+   "answer": "b",
+   "hint": "y is proportional to x².",
+   "explain": "Uniform motion along x and uniform acceleration along y give a parabola."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The entry speed is doubled. tan θ becomes:",
+   "options": [
+    {
+     "id": "a",
+     "label": "half"
+    },
+    {
+     "id": "b",
+     "label": "a quarter"
+    },
+    {
+     "id": "c",
+     "label": "double"
+    }
+   ],
+   "answer": "b",
+   "hint": "tanθ is proportional to 1/v₀².",
+   "explain": "1/2² = 1/4 of before."
+  }
+ ],
+ "takeaways": [
+  "x = v₀t and y = ½ at² give a parabola.",
+  "tanθ = qEL/(mv₀²).",
+  "Faster or heavier particles bend less."
+ ],
+ "notes": [
+  "The plate length and field are drawn in illustrative units; only the shape and the trends are exact."
+ ]
+}

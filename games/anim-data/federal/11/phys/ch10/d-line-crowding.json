@@ -1,0 +1,471 @@
+{
+ "id": "g11-phys-c10-d-line-crowding",
+ "title": "Field lines spread out: why E ∝ 1/r², and the sphere",
+ "summary": "Step by step: N lines cross a sphere of area 4πr², so the lines per unit area fall as 1/r²; a charged metal sphere gives the same picture outside as a point charge.",
+ "alt": "Twelve radial field lines from a charge and two circles of radius r and 2r.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12.9
+  ],
+  "y": [
+   0.3,
+   14.8
+  ],
+  "ratio": 0.8897,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "pos": {
+   "label": "Positive charge",
+   "color": "#dc2626",
+   "text": "A positive charge, or the positive plate.",
+   "legend": true
+  },
+  "neg": {
+   "label": "Negative charge",
+   "color": "#2563eb",
+   "text": "A negative charge, or the negative plate.",
+   "legend": true
+  },
+  "field": {
+   "label": "Electric field",
+   "color": "#0e7c86",
+   "text": "Field lines and field arrows.",
+   "legend": true
+  },
+  "force": {
+   "label": "Force",
+   "color": "#d97706",
+   "text": "A force arrow.",
+   "legend": true
+  },
+  "net": {
+   "label": "Resultant",
+   "color": "#16a34a",
+   "text": "The resultant (net) force, field or total.",
+   "legend": true
+  },
+  "pot": {
+   "label": "Potential",
+   "color": "#7c3aed",
+   "text": "Potential, voltage and equipotentials.",
+   "legend": true
+  },
+  "path": {
+   "label": "Path / motion",
+   "color": "#0891b2",
+   "text": "The path or velocity of a particle.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Allowed or correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong, impossible or a warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The answer to the question.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "The object, plate or ball.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A ghost or comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "Radius r (×r₀)",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "role": "warm"
+  },
+  {
+   "id": "sp",
+   "label": "Charged metal sphere",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {
+  "Ar": "sq(r)",
+  "dn": "1/sq(r)",
+  "rr": "1.0*r"
+ },
+ "shapes": [
+  {
+   "type": "repeat",
+   "id": "rp481",
+   "count": 12,
+   "as": "i",
+   "template": {
+    "type": "segment",
+    "id": "s480",
+    "from": [
+     4.2,
+     10.5
+    ],
+    "to": [
+     "4.20+3.6*cos(30*i)",
+     "10.50+3.6*sin(30*i)"
+    ],
+    "role": "field",
+    "strokeWidth": 1.8
+   }
+  },
+  {
+   "type": "circle",
+   "id": "c482",
+   "c": [
+    4.2,
+    10.5
+   ],
+   "r": 0.25,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.9,
+   "strokeWidth": 2,
+   "visible": "sp<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c483",
+   "c": [
+    4.2,
+    10.5
+   ],
+   "r": 0.8,
+   "role": "pos",
+   "fill": "pos",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2.5,
+   "visible": "sp>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t484",
+   "at": [
+    4.2,
+    10.55
+   ],
+   "text": "+Q",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "visible": "sp>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "c485",
+   "c": [
+    4.2,
+    10.5
+   ],
+   "r": "rr",
+   "role": "warm",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 2.5,
+   "dash": [
+    5,
+    4
+   ],
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t486",
+   "at": [
+    8.6,
+    12.6
+   ],
+   "text": "sphere of radius r",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "circle",
+   "id": "c487",
+   "c": [
+    4.2,
+    10.5
+   ],
+   "r": 1.0,
+   "role": "ghost",
+   "fill": false,
+   "fillOpacity": 0,
+   "strokeWidth": 1.5,
+   "dash": [
+    3,
+    4
+   ],
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t488",
+   "at": [
+    8.6,
+    11.7
+   ],
+   "text": "dashed: r₀",
+   "role": "ghost",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t489",
+   "at": [
+    6.45,
+    6.4
+   ],
+   "text": "area = 4πr² = {{Ar|2}} × area at r₀",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s1",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t490",
+   "at": [
+    6.45,
+    5.5
+   ],
+   "text": "same 12 lines, area ×{{Ar|2}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true,
+   "appear": "s2",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t491",
+   "at": [
+    6.45,
+    4.6
+   ],
+   "text": "lines per area ∝ 1/r² = {{dn|3}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t492",
+   "at": [
+    6.45,
+    3.6999999999999997
+   ],
+   "text": "so  E ∝ 1/r²",
+   "role": "ans",
+   "size": "s",
+   "bold": true,
+   "appear": "s3",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t493",
+   "at": [
+    6.45,
+    2.8
+   ],
+   "text": "same Q, same lines, same area",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  },
+  {
+   "type": "text",
+   "id": "t494",
+   "at": [
+    6.45,
+    1.9
+   ],
+   "text": "outside: E = kQ/r²;  inside metal: E = 0",
+   "role": "net",
+   "size": "s",
+   "bold": true,
+   "appear": "s5",
+   "effect": "fade"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "N lines from a charge",
+   "text": "A point charge sends N field lines equally in all directions. Here N = 12.",
+   "actions": [
+    {
+     "set": {
+      "r": 1,
+      "sp": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "An imaginary sphere",
+   "text": "At distance r the lines cross a sphere of area 4πr².",
+   "actions": [
+    {
+     "set": {
+      "r": 1.5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Double the distance",
+   "text": "At 2r the same lines cross **4 times** the area, so each patch of area gets only a quarter of the lines.",
+   "actions": [
+    {
+     "tween": {
+      "r": 2
+     },
+     "at": 150,
+     "dur": 2200
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Inverse square",
+   "text": "N is fixed, so lines per unit area = N / 4πr² ∝ 1/r². This is the same rule as **E = kQ/r²**.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "A charged sphere",
+   "text": "The charge of an isolated metal sphere spreads evenly. By symmetry the lines outside are radial and equally spaced.",
+   "actions": [
+    {
+     "set": {
+      "sp": 1,
+      "r": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Same as a point",
+   "text": "The same Q gives the same number of lines through the same area at any r > R. So outside, E = kQ/r², just like a point charge. Inside the metal E = 0.",
+   "actions": [],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Area (× area at r₀)",
+   "value": "{{Ar|2}}",
+   "role": "warm"
+  },
+  {
+   "label": "Lines per area (×)",
+   "value": "{{dn|3}}",
+   "role": "field"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Line crowding",
+   "tex": "\\dfrac{N}{4\\pi r^2}\\ \\propto\\ \\dfrac{1}{r^2}",
+   "text": "Lines per unit area, which is the field strength."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The distance becomes 3 times bigger. The lines per unit area become what fraction? (decimal)",
+   "answer": 0.111,
+   "hint": "Area grows as r squared.",
+   "explain": "Area is 9 times bigger, so 1/9 = 0.111.",
+   "tolerance": 0.005
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "What is the field inside the metal of a charged sphere?",
+   "options": [
+    {
+     "id": "a",
+     "label": "kQ/R²"
+    },
+    {
+     "id": "b",
+     "label": "zero"
+    },
+    {
+     "id": "c",
+     "label": "kQ/r²"
+    }
+   ],
+   "answer": "b",
+   "hint": "Free charges inside a conductor stop moving only when the field is zero.",
+   "explain": "Inside the conducting material E = 0."
+  }
+ ],
+ "takeaways": [
+  "Lines per unit area ∝ 1/r², the same as E.",
+  "A charged sphere looks like a point charge from outside.",
+  "Inside the metal E = 0."
+ ]
+}
