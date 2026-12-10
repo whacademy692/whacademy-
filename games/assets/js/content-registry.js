@@ -1457,17 +1457,17 @@ window.WHA_CONTENT = {
             "n": 9,
             "unit": 9,
             "title": "Waves",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-11/physics/waves.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=11/phys/waves"
           },
           {
             "n": 10,
             "unit": 10,
             "title": "Electrostatics",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-11/physics/electrostatics.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=11/phys/electrostatics"
           },
           {
             "n": 11,
