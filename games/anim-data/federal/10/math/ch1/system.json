@@ -1,0 +1,935 @@
+{
+ "id": "g10-math-c1-system",
+ "title": "Two equations, two unknowns",
+ "summary": "Solve a system of linear equations in complex numbers by elimination and plot the answers.",
+ "alt": "Two complex equations solved step by step; the solutions z and w are plotted.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   0,
+   15.96
+  ],
+  "y": [
+   0.2,
+   16.0
+  ],
+  "ratio": 0.99,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "qs",
+   "label": "Question",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Set 1"
+    },
+    {
+     "value": 1,
+     "label": "Set 2"
+    },
+    {
+     "value": 2,
+     "label": "Set 3"
+    },
+    {
+     "value": 3,
+     "label": "Set 4"
+    }
+   ],
+   "default": 0,
+   "group": "Question"
+  },
+  {
+   "id": "shown",
+   "label": "Steps shown",
+   "min": 0,
+   "max": 8,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "wrong",
+   "label": "Subtract one sign only (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  },
+  {
+   "id": "showAns",
+   "label": "Show answer",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 1,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "zr": "qs==0 ? -2.0 : (qs==1 ? 2.5 : (qs==2 ? 4.0 : (1.0)))",
+  "zi": "qs==0 ? 9.0 : (qs==1 ? 1.5 : (qs==2 ? -1.0 : (0.0)))",
+  "wr": "qs==0 ? 2.0 : (qs==1 ? 2.5 : (qs==2 ? 1.0 : (3.0)))",
+  "wi": "qs==0 ? -6.0 : (qs==1 ? -1.5 : (qs==2 ? -1.0 : (-2.0)))"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "l0_0",
+   "at": [
+    7.0,
+    15.4
+   ],
+   "text": "(1)  z + w = 3i",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==0 && shown>=0 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l0_1",
+   "at": [
+    7.0,
+    14.2
+   ],
+   "text": "(2)  2z + 3w = 2",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==0 && shown>=0 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l0_2",
+   "at": [
+    7.0,
+    13.0
+   ],
+   "text": "Make the w-terms match:",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==0 && shown>=2 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l0_3",
+   "at": [
+    7.0,
+    11.8
+   ],
+   "text": "(1)×b₂:  3z + 3w = 9i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==0 && shown>=3 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l0_4",
+   "at": [
+    7.0,
+    10.6
+   ],
+   "text": "(2)×b₁:  2z + 3w = 2",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==0 && shown>=4 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l0_5",
+   "at": [
+    7.0,
+    9.4
+   ],
+   "text": "Subtract:  (1) z = −2 + 9i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==0 && shown>=5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l0_6",
+   "at": [
+    7.0,
+    8.2
+   ],
+   "text": "So  z = −2 + 9i",
+   "role": "res",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==0 && shown>=6 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l0_7",
+   "at": [
+    7.0,
+    7.0
+   ],
+   "text": "Put z in (1):  w = 2 − 6i",
+   "role": "res",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==0 && shown>=7 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l0_8",
+   "at": [
+    7.0,
+    5.8
+   ],
+   "text": "Check (1): 3i   Check (2): 2",
+   "role": "res",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==0 && shown>=8 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_0",
+   "at": [
+    7.0,
+    15.4
+   ],
+   "text": "(1)  z + w = 5",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==1 && shown>=0 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_1",
+   "at": [
+    7.0,
+    14.2
+   ],
+   "text": "(2)  z + −w = 3i",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==1 && shown>=0 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_2",
+   "at": [
+    7.0,
+    13.0
+   ],
+   "text": "Make the w-terms match:",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==1 && shown>=2 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_3",
+   "at": [
+    7.0,
+    11.8
+   ],
+   "text": "(1)×b₂:  −z + −w = −5",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==1 && shown>=3 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_4",
+   "at": [
+    7.0,
+    10.6
+   ],
+   "text": "(2)×b₁:  z + −w = 3i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==1 && shown>=4 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_5",
+   "at": [
+    7.0,
+    9.4
+   ],
+   "text": "Subtract:  (−2) z = −5 − 3i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==1 && shown>=5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_6",
+   "at": [
+    7.0,
+    8.2
+   ],
+   "text": "So  z = 5/2 + 3/2i",
+   "role": "res",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==1 && shown>=6 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_7",
+   "at": [
+    7.0,
+    7.0
+   ],
+   "text": "Put z in (1):  w = 5/2 − 3/2i",
+   "role": "res",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==1 && shown>=7 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1_8",
+   "at": [
+    7.0,
+    5.8
+   ],
+   "text": "Check (1): 5   Check (2): 3i",
+   "role": "res",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==1 && shown>=8 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_0",
+   "at": [
+    7.0,
+    15.4
+   ],
+   "text": "(1)  z + −4w = 3i",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==2 && shown>=0 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_1",
+   "at": [
+    7.0,
+    14.2
+   ],
+   "text": "(2)  2z + 3w = 11 − 5i",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==2 && shown>=0 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_2",
+   "at": [
+    7.0,
+    13.0
+   ],
+   "text": "Make the w-terms match:",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==2 && shown>=2 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_3",
+   "at": [
+    7.0,
+    11.8
+   ],
+   "text": "(1)×b₂:  3z + −12w = 9i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==2 && shown>=3 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_4",
+   "at": [
+    7.0,
+    10.6
+   ],
+   "text": "(2)×b₁:  −8z + −12w = −44 + 20i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==2 && shown>=4 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_5",
+   "at": [
+    7.0,
+    9.4
+   ],
+   "text": "Subtract:  (11) z = 44 − 11i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==2 && shown>=5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_6",
+   "at": [
+    7.0,
+    8.2
+   ],
+   "text": "So  z = 4 − i",
+   "role": "res",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==2 && shown>=6 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_7",
+   "at": [
+    7.0,
+    7.0
+   ],
+   "text": "Put z in (1):  w = 1 − i",
+   "role": "res",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==2 && shown>=7 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2_8",
+   "at": [
+    7.0,
+    5.8
+   ],
+   "text": "Check (1): 3i   Check (2): 11 − 5i",
+   "role": "res",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==2 && shown>=8 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_0",
+   "at": [
+    7.0,
+    15.4
+   ],
+   "text": "(1)  3z + (2 + i)w = 11 − i",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==3 && shown>=0 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_1",
+   "at": [
+    7.0,
+    14.2
+   ],
+   "text": "(2)  (2 − i)z + −w = −1 + i",
+   "role": "a",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==3 && shown>=0 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_2",
+   "at": [
+    7.0,
+    13.0
+   ],
+   "text": "Make the w-terms match:",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==3 && shown>=2 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_3",
+   "at": [
+    7.0,
+    11.8
+   ],
+   "text": "(1)×b₂:  −3z + (−2 − i)w = −11 + i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==3 && shown>=3 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_4",
+   "at": [
+    7.0,
+    10.6
+   ],
+   "text": "(2)×b₁:  5z + (−2 − i)w = −3 + i",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==3 && shown>=4 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_5",
+   "at": [
+    7.0,
+    9.4
+   ],
+   "text": "Subtract:  (−8) z = −8",
+   "role": "wall",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==3 && shown>=5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_6",
+   "at": [
+    7.0,
+    8.2
+   ],
+   "text": "So  z = 1",
+   "role": "res",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "qs==3 && shown>=6 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_7",
+   "at": [
+    7.0,
+    7.0
+   ],
+   "text": "Put z in (1):  w = 3 − 2i",
+   "role": "res",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==3 && shown>=7 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l3_8",
+   "at": [
+    7.0,
+    5.8
+   ],
+   "text": "Check (1): 11 − i   Check (2): −1 + i",
+   "role": "res",
+   "size": "m",
+   "bold": false,
+   "keep": true,
+   "visible": "qs==3 && shown>=8 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "wrongmsg",
+   "at": [
+    7.0,
+    12.0
+   ],
+   "text": "WRONG: only one sign changed.",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wrongfix",
+   "at": [
+    7.0,
+    10.8
+   ],
+   "text": "Subtract every term, right side too.",
+   "role": "bad",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "pax",
+   "from": [
+    4.7,
+    2.6
+   ],
+   "to": [
+    9.3,
+    2.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "pay",
+   "from": [
+    7.0,
+    0.6000000000000001
+   ],
+   "to": [
+    7.0,
+    4.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "pre",
+   "at": [
+    9.0,
+    3.1500000000000004
+   ],
+   "text": "Re",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "pim",
+   "at": [
+    6.3,
+    4.6
+   ],
+   "text": "Im",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "pzz",
+   "at": [
+    "qs==0 ? 6.6 : (qs==1 ? 7.5 : (qs==2 ? 7.8 : (7.2)))",
+    "qs==0 ? 4.4 : (qs==1 ? 2.9 : (qs==2 ? 2.4 : (2.6)))"
+   ],
+   "r": 7,
+   "role": "a",
+   "layer": "front",
+   "label": {
+    "text": "z",
+    "role": "a",
+    "size": "m",
+    "off": -2,
+    "dx": 20,
+    "dy": 14
+   },
+   "visible": "shown>=6 && wrong<0.5 && showAns>0.5"
+  },
+  {
+   "type": "point",
+   "id": "pww",
+   "at": [
+    "qs==0 ? 7.4 : (qs==1 ? 7.5 : (qs==2 ? 7.2 : (7.6)))",
+    "qs==0 ? 1.4 : (qs==1 ? 2.3 : (qs==2 ? 2.4 : (2.2)))"
+   ],
+   "r": 7,
+   "role": "b",
+   "layer": "front",
+   "label": {
+    "text": "w",
+    "role": "b",
+    "size": "m",
+    "off": -2,
+    "dx": 20,
+    "dy": 14
+   },
+   "visible": "shown>=7 && wrong<0.5 && showAns>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two equations, two unknowns",
+   "text": "The letters \\(z\\) and \\(w\\) stand for complex numbers. The method is the same as for real numbers.",
+   "actions": [
+    {
+     "set": {
+      "qs": 0,
+      "shown": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Line them up",
+   "text": "Write both equations one under the other. Set 1: \\(z+w=3i\\) and \\(2z+3w=2\\).",
+   "actions": [
+    {
+     "set": {
+      "shown": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Match one letter",
+   "text": "Multiply the equations by suitable numbers so the \\(w\\) terms are equal.",
+   "actions": [
+    {
+     "set": {
+      "shown": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Subtract",
+   "text": "The \\(w\\) terms cancel and fade out. Only \\(z\\) is left.",
+   "actions": [
+    {
+     "set": {
+      "shown": 5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Solve for z",
+   "text": "\\(z=-2+9i\\). It appears on the plane.",
+   "actions": [
+    {
+     "set": {
+      "shown": 6
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Back-substitute",
+   "text": "Put \\(z\\) into the first equation: \\(w=2-6i\\).",
+   "actions": [
+    {
+     "set": {
+      "shown": 7
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Check",
+   "text": "Put both answers into both equations: they must give the right sides.",
+   "actions": [
+    {
+     "set": {
+      "shown": 8
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s7",
+   "title": "Next set",
+   "text": "Choose another set in Values and repeat.",
+   "actions": [],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "z",
+   "value": "{{zr|3}} {{if (zi)<0|−|+}} {{abs(zi)|3}}i",
+   "role": "a",
+   "when": "shown>=6 && showAns>0.5"
+  },
+  {
+   "label": "w",
+   "value": "{{wr|3}} {{if (wi)<0|−|+}} {{abs(wi)|3}}i",
+   "role": "b",
+   "when": "shown>=7 && showAns>0.5"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Which letter first?",
+   "prompt": "In Set 2 (\\(z+w=5\\), \\(z-w=3i\\)) which move removes \\(w\\) fastest?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Subtract the equations"
+    },
+    {
+     "id": "b",
+     "label": "Add the equations"
+    },
+    {
+     "id": "c",
+     "label": "Multiply (1) by i"
+    },
+    {
+     "id": "d",
+     "label": "Divide by z"
+    }
+   ],
+   "answer": "b",
+   "hint": "The \\(w\\) terms are \\(+w\\) and \\(-w\\).",
+   "explain": "Adding gives \\(2z=5+3i\\), so \\(z=2.5+1.5i\\); then \\(w=5-z=2.5-1.5i\\).",
+   "set": {
+    "qs": 1,
+    "shown": 0,
+    "wrong": 0
+   },
+   "hold": {
+    "showAns": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Set 2: real part of z",
+   "prompt": "For \\(z+w=5\\) and \\(z-w=3i\\), what is the real part of \\(z\\)?",
+   "answer": 2.5,
+   "hint": "Add the equations: \\(2z=5+3i\\).",
+   "explain": "\\(z=\\dfrac{5+3i}{2}=2.5+1.5i\\).",
+   "tolerance": 0.01,
+   "set": {
+    "qs": 1,
+    "shown": 0,
+    "wrong": 0
+   },
+   "hold": {
+    "showAns": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Elimination",
+   "tex": "(a_1b_2-a_2b_1)\\,z=p_1b_2-p_2b_1",
+   "text": "Works exactly as with real numbers. If the factor is 0 there is no unique solution."
+  }
+ ],
+ "takeaways": [
+  "Complex systems are solved like real ones.",
+  "Subtract every term, not just one.",
+  "Always check in both equations."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ]
+}

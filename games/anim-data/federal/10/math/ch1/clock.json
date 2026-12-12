@@ -1,0 +1,467 @@
+{
+ "id": "g10-math-c1-clock",
+ "title": "Powers of i clock",
+ "summary": "Turn the pointer 90° for every power of i and read the value from the remainder after dividing by 4.",
+ "alt": "A clock with 1, i, -1, -i and a pointer for i to the power n.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   0,
+   14
+  ],
+  "y": [
+   -0.4,
+   10.8
+  ],
+  "ratio": 0.8,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "n",
+   "label": "Power n",
+   "min": 0,
+   "max": 1000,
+   "step": 1,
+   "default": 1,
+   "group": "Pick the power",
+   "hint": "Type a power or drag the slider."
+  },
+  {
+   "id": "wrong",
+   "label": "Show a common mistake",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "r": "mod(n,4)",
+  "q": "floor(n/4)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "ring",
+   "c": [
+    7.0,
+    4.6
+   ],
+   "r": 3.2,
+   "role": "ghost",
+   "fill": false,
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "hx",
+   "from": [
+    3.0,
+    4.6
+   ],
+   "to": [
+    11.0,
+    4.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "hy",
+   "from": [
+    7.0,
+    0.5999999999999994
+   ],
+   "to": [
+    7.0,
+    8.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "point",
+   "id": "pt0",
+   "at": [
+    10.2,
+    4.6
+   ],
+   "r": 6,
+   "role": "wall",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lb0",
+   "at": [
+    10.75,
+    4.699999999999999
+   ],
+   "text": "1",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "pt90",
+   "at": [
+    7.0,
+    7.8
+   ],
+   "r": 6,
+   "role": "wall",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lb90",
+   "at": [
+    7.1,
+    8.35
+   ],
+   "text": "i",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "pt180",
+   "at": [
+    3.8,
+    4.6
+   ],
+   "r": 6,
+   "role": "wall",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lb180",
+   "at": [
+    3.0999999999999996,
+    4.699999999999999
+   ],
+   "text": "−1",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "pt270",
+   "at": [
+    6.999999999999999,
+    1.3999999999999995
+   ],
+   "r": 6,
+   "role": "wall",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lb270",
+   "at": [
+    7.1,
+    0.8499999999999994
+   ],
+   "text": "−i",
+   "role": "wall",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "vector",
+   "id": "hand",
+   "from": [
+    7.0,
+    4.6
+   ],
+   "to": [
+    "7.0+3.2*cos(90*r)",
+    "4.6+3.2*sin(90*r)"
+   ],
+   "role": "a",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "point",
+   "id": "tip",
+   "at": [
+    "7.0+3.2*cos(90*r)",
+    "4.6+3.2*sin(90*r)"
+   ],
+   "r": 8,
+   "role": "a",
+   "layer": "front"
+  },
+  {
+   "type": "plot",
+   "id": "sweep",
+   "x": "7.0+0.9*cos(u)",
+   "y": "4.6+0.9*sin(u)",
+   "var": "u",
+   "domain": [
+    0,
+    360
+   ],
+   "role": "b",
+   "strokeWidth": 3,
+   "samples": 80,
+   "upTo": "r/4"
+  },
+  {
+   "type": "text",
+   "id": "turns",
+   "at": [
+    7.0,
+    9.6
+   ],
+   "text": "turns: {{q|int}}   left over: {{r|int}}",
+   "role": "wall",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "wrongtxt",
+   "at": [
+    7.0,
+    10.3
+   ],
+   "text": "WRONG: i⁸ = i² × i⁴ = −i",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wrongfix",
+   "at": [
+    7.0,
+    9.6
+   ],
+   "text": "RIGHT: 8 = 4×2 + 0, so i⁸ = 1",
+   "role": "res",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Four numbers repeat",
+   "text": "Start at \\(i^0=1\\). Each multiplication by \\(i\\) turns the pointer **90°** anticlockwise: \\(1,\\ i,\\ -1,\\ -i,\\ 1,\\ \\dots\\)",
+   "actions": [
+    {
+     "tween": {
+      "n": 1
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Four turns = back home",
+   "text": "\\(i^4=1\\): one full turn. Only the remainder after dividing by 4 matters.",
+   "actions": [
+    {
+     "tween": {
+      "n": 4
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Use the remainder",
+   "text": "For \\(i^{23}\\): \\(23=4\\times5+3\\), so \\(i^{23}=i^3=-i\\).",
+   "actions": [
+    {
+     "tween": {
+      "n": 23
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Big powers too",
+   "text": "\\(i^{100}\\): \\(100=4\\times25+0\\), so \\(i^{100}=1\\).",
+   "actions": [
+    {
+     "tween": {
+      "n": 100
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Do not add the wrong exponents",
+   "text": "Turn on the mistake: \\(i^2\\times i^4=i^{2+4}=i^6\\), not \\(i^8\\).",
+   "actions": [
+    {
+     "tween": {
+      "n": 8
+     },
+     "at": 0,
+     "dur": 700
+    },
+    {
+     "set": {
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "n",
+   "value": "{{n|int}}",
+   "role": "a"
+  },
+  {
+   "label": "n = 4q + r",
+   "value": "{{n|int}} = 4 × {{q|int}} + {{r|int}}",
+   "role": "b"
+  },
+  {
+   "label": "Value of iⁿ",
+   "value": "{{if r==0|1|}}{{if r==1|i|}}{{if r==2|−1|}}{{if r==3|−i|}}",
+   "role": "res"
+  },
+  {
+   "label": "Pointer turns",
+   "value": "{{90*r|int}}°",
+   "role": "a"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict i²³",
+   "prompt": "What is \\(i^{23}\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "1"
+    },
+    {
+     "id": "b",
+     "label": "i"
+    },
+    {
+     "id": "c",
+     "label": "−1"
+    },
+    {
+     "id": "d",
+     "label": "−i"
+    }
+   ],
+   "answer": "d",
+   "hint": "Divide 23 by 4 and look at the remainder.",
+   "explain": "\\(23=4\\times5+3\\), so \\(i^{23}=i^3=-i\\).",
+   "set": {
+    "n": 23
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Difference of two powers",
+   "prompt": "Find \\(i^{74}-i^{100}\\).",
+   "answer": -2,
+   "hint": "\\(74\\) leaves remainder 2 and \\(100\\) leaves remainder 0.",
+   "explain": "\\(i^{74}=i^2=-1\\) and \\(i^{100}=1\\), so the difference is \\(-1-1=-2\\).",
+   "tolerance": 0.01,
+   "set": {
+    "n": 74,
+    "wrong": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Rule",
+   "tex": "\\role{res}{i^{n}=i^{\\,r}}\\quad\\text{where } r \\text{ is the remainder of } n\\div4",
+   "text": "Divide n by 4. The remainder (0, 1, 2 or 3) tells you the value."
+  }
+ ],
+ "takeaways": [
+  "\\(i^0=1,\\ i^1=i,\\ i^2=-1,\\ i^3=-i\\), then the cycle repeats.",
+  "Divide the power by 4 and use the remainder.",
+  "Powers multiply only inside a bracket: \\((i^2)^4=i^8\\); but \\(i^2\\times i^4=i^6\\)."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ]
+}

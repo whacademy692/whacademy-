@@ -1,0 +1,544 @@
+{
+ "id": "g10-math-c1-hidden",
+ "title": "The hidden parabola",
+ "summary": "Turn a 3D model to see where x² + 1 becomes zero. Extension idea.",
+ "alt": "A 3D picture of two perpendicular parabolas showing real and imaginary inputs of x squared plus one.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   -5.6,
+   5.6
+  ],
+  "y": [
+   -4.6,
+   7.9
+  ],
+  "ratio": 1.116,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "rot",
+   "label": "Turn the model (°)",
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "default": 35,
+   "group": "View",
+   "hint": "Drag to turn: 0 = front (real side), 90 = side (imaginary)."
+  },
+  {
+   "id": "tilt",
+   "label": "Tilt (°)",
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "default": 25,
+   "group": "View",
+   "hint": "0 = level, 90 = from above."
+  },
+  {
+   "id": "sr",
+   "label": "Real input s",
+   "min": -2.5,
+   "max": 2.5,
+   "step": 0.1,
+   "default": 0,
+   "group": "Probe the curves"
+  },
+  {
+   "id": "tt",
+   "label": "Imaginary input t",
+   "min": -2.5,
+   "max": 2.5,
+   "step": 0.1,
+   "default": 0,
+   "group": "Probe the curves"
+  },
+  {
+   "id": "wrong",
+   "label": "Front view only (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "cp": "cos(rot)",
+  "sp": "sin(rot)",
+  "ct": "cos(tilt)",
+  "sn": "sin(tilt)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "fl0",
+   "from": [
+    "0.9*((-2.6)*cp+(-2.6)*sp)",
+    "0.9*((0)*ct+((0-(-2.6))*sp+(-2.6)*cp)*sn)"
+   ],
+   "to": [
+    "0.9*((2.6)*cp+(-2.6)*sp)",
+    "0.9*((0)*ct+((0-(2.6))*sp+(-2.6)*cp)*sn)"
+   ],
+   "role": "ghost",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "fl1",
+   "from": [
+    "0.9*((2.6)*cp+(-2.6)*sp)",
+    "0.9*((0)*ct+((0-(2.6))*sp+(-2.6)*cp)*sn)"
+   ],
+   "to": [
+    "0.9*((2.6)*cp+(2.6)*sp)",
+    "0.9*((0)*ct+((0-(2.6))*sp+(2.6)*cp)*sn)"
+   ],
+   "role": "ghost",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "fl2",
+   "from": [
+    "0.9*((2.6)*cp+(2.6)*sp)",
+    "0.9*((0)*ct+((0-(2.6))*sp+(2.6)*cp)*sn)"
+   ],
+   "to": [
+    "0.9*((-2.6)*cp+(2.6)*sp)",
+    "0.9*((0)*ct+((0-(-2.6))*sp+(2.6)*cp)*sn)"
+   ],
+   "role": "ghost",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "fl3",
+   "from": [
+    "0.9*((-2.6)*cp+(2.6)*sp)",
+    "0.9*((0)*ct+((0-(-2.6))*sp+(2.6)*cp)*sn)"
+   ],
+   "to": [
+    "0.9*((-2.6)*cp+(-2.6)*sp)",
+    "0.9*((0)*ct+((0-(-2.6))*sp+(-2.6)*cp)*sn)"
+   ],
+   "role": "ghost",
+   "strokeWidth": 2
+  },
+  {
+   "type": "vector",
+   "id": "axs",
+   "from": [
+    "0.9*((-3.2)*cp+(0)*sp)",
+    "0.9*((0)*ct+((0-(-3.2))*sp+(0)*cp)*sn)"
+   ],
+   "to": [
+    "0.9*((3.2)*cp+(0)*sp)",
+    "0.9*((0)*ct+((0-(3.2))*sp+(0)*cp)*sn)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "vector",
+   "id": "axt",
+   "from": [
+    "0.9*((0)*cp+(-3.2)*sp)",
+    "0.9*((0)*ct+((0-(0))*sp+(-3.2)*cp)*sn)"
+   ],
+   "to": [
+    "0.9*((0)*cp+(3.2)*sp)",
+    "0.9*((0)*ct+((0-(0))*sp+(3.2)*cp)*sn)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "vector",
+   "id": "axy",
+   "from": [
+    "0.9*((0)*cp+(0)*sp)",
+    "0.9*((-4.2)*ct+((0-(0))*sp+(0)*cp)*sn)"
+   ],
+   "to": [
+    "0.9*((0)*cp+(0)*sp)",
+    "0.9*((7.6)*ct+((0-(0))*sp+(0)*cp)*sn)"
+   ],
+   "role": "wall",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "ls",
+   "at": [
+    "0.9*((3.6)*cp+(0)*sp)",
+    "0.9*((0)*ct+((0-(3.6))*sp+(0)*cp)*sn)"
+   ],
+   "text": "s",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lt",
+   "at": [
+    "0.9*((0)*cp+(3.6)*sp)",
+    "0.9*((0)*ct+((0-(0))*sp+(3.6)*cp)*sn)"
+   ],
+   "text": "t",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ly",
+   "at": [
+    "0.9*((0)*cp+(0)*sp)",
+    "0.9*((7.9)*ct+((0-(0))*sp+(0)*cp)*sn)"
+   ],
+   "text": "y",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "red",
+   "x": "0.9*(u*cp)",
+   "y": "0.9*((u^2+1)*ct+(0-u*sp)*sn)",
+   "var": "u",
+   "domain": [
+    -2.5,
+    2.5
+   ],
+   "role": "bad",
+   "strokeWidth": 3.6,
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "teal",
+   "x": "0.9*(u*sp)",
+   "y": "0.9*((1-u^2)*ct+(u*cp)*sn)",
+   "var": "u",
+   "domain": [
+    -2.5,
+    2.5
+   ],
+   "role": "a",
+   "strokeWidth": 3.6,
+   "samples": 120,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "point",
+   "id": "rt1",
+   "at": [
+    "0.9*((0)*cp+(1)*sp)",
+    "0.9*((0)*ct+((0-(0))*sp+(1)*cp)*sn)"
+   ],
+   "r": 8,
+   "role": "res",
+   "layer": "front",
+   "label": {
+    "text": "x = i",
+    "role": "res",
+    "size": "m",
+    "off": -2,
+    "dx": 18,
+    "dy": 16
+   },
+   "visible": "wrong<0.5 && rot>50"
+  },
+  {
+   "type": "point",
+   "id": "rt2",
+   "at": [
+    "0.9*((0)*cp+(-1)*sp)",
+    "0.9*((0)*ct+((0-(0))*sp+(-1)*cp)*sn)"
+   ],
+   "r": 8,
+   "role": "res",
+   "layer": "front",
+   "label": {
+    "text": "x = −i",
+    "role": "res",
+    "size": "m",
+    "off": -2,
+    "dx": -30,
+    "dy": 16
+   },
+   "visible": "wrong<0.5 && rot>50"
+  },
+  {
+   "type": "point",
+   "id": "pr_",
+   "at": [
+    "0.9*((sr)*cp+(0)*sp)",
+    "0.9*((sr^2+1)*ct+((0-(sr))*sp+(0)*cp)*sn)"
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "pt_",
+   "at": [
+    "0.9*((0)*cp+(tt)*sp)",
+    "0.9*((1-tt^2)*ct+((0-(0))*sp+(tt)*cp)*sn)"
+   ],
+   "r": 7,
+   "role": "a",
+   "layer": "front",
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "wrongmsg",
+   "at": [
+    0,
+    -4.2
+   ],
+   "text": "Front view only: \"no real root\"",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ext",
+   "at": [
+    0,
+    -4.3
+   ],
+   "text": "EXTENSION: not in the exam",
+   "role": "b",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Front view: real inputs",
+   "text": "Looking from the front, only the red parabola \\(y=s^2+1\\) shows. It never touches \\(y=0\\): there is no **real** x with \\(x^2+1=0\\).",
+   "actions": [
+    {
+     "tween": {
+      "rot": 0,
+      "tilt": 0,
+      "sr": 0,
+      "tt": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Turn 90 degrees",
+   "text": "Turn the model: a second, teal parabola appears. It is \\(y=1-t^2\\) above the **imaginary** axis, where \\(x=it\\), because \\((it)^2+1=1-t^2\\).",
+   "actions": [
+    {
+     "tween": {
+      "rot": 90,
+      "tilt": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Where it meets the floor",
+   "text": "The teal curve meets \\(y=0\\) at \\(t=\\pm1\\), i.e. \\(x=\\pm i\\). These are the roots of \\(x^2+1=0\\).",
+   "actions": [
+    {
+     "tween": {
+      "rot": 90,
+      "tilt": 0,
+      "tt": 1
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "View from above",
+   "text": "From the top you see the real axis and the imaginary axis as perpendicular lines on the floor.",
+   "actions": [
+    {
+     "tween": {
+      "rot": 0,
+      "tilt": 90
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The whole picture",
+   "text": "Back to a 3D view. Only these two slices give a real value of \\(y\\).",
+   "actions": [
+    {
+     "tween": {
+      "rot": 35,
+      "tilt": 25
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ],
+   "challenge": "c1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Real input x = s",
+   "value": "{{sr|2}}",
+   "role": "bad"
+  },
+  {
+   "label": "y = s² + 1",
+   "value": "{{sr^2+1|2}}",
+   "role": "bad"
+  },
+  {
+   "label": "Imaginary input x = it, t",
+   "value": "{{tt|2}}",
+   "role": "a",
+   "when": "wrong<0.5"
+  },
+  {
+   "label": "y = 1 − t²",
+   "value": "{{1-tt^2|2}}",
+   "role": "a",
+   "when": "wrong<0.5"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Can x² + 1 be zero?",
+   "prompt": "Which numbers make \\(x^2+1=0\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "No number at all"
+    },
+    {
+     "id": "b",
+     "label": "x = ±1"
+    },
+    {
+     "id": "c",
+     "label": "x = ±i"
+    },
+    {
+     "id": "d",
+     "label": "x = 0"
+    }
+   ],
+   "answer": "c",
+   "hint": "Look at the teal curve on the floor.",
+   "explain": "\\(i^2+1=0\\) and \\((-i)^2+1=0\\). The roots are not real, so the red curve never touches the floor.",
+   "set": {
+    "rot": 90,
+    "tilt": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Make y = −3",
+   "prompt": "On the imaginary axis \\(y=1-t^2\\). Which positive \\(t\\) gives \\(y=-3\\)?",
+   "answer": 2,
+   "hint": "Solve \\(1-t^2=-3\\).",
+   "explain": "\\(t^2=4\\), so \\(t=2\\) and \\(x=\\pm2i\\).",
+   "tolerance": 0.05,
+   "set": {
+    "rot": 90,
+    "tilt": 0,
+    "tt": 0,
+    "wrong": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Two slices",
+   "tex": "\\role{bad}{y=s^2+1}\\ (x=s),\\qquad \\role{a}{y=1-t^2}\\ (x=it)",
+   "text": "Only these two slices of the complex plane give a real y."
+  }
+ ],
+ "takeaways": [
+  "Extension only: not in the exam.",
+  "The real slice never reaches 0; the imaginary slice reaches 0 at \\(t=\\pm1\\).",
+  "\\(x=\\pm i\\) are the roots of \\(x^2+1=0\\)."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ]
+}

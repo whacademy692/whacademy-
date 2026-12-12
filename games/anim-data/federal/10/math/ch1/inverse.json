@@ -1,0 +1,473 @@
+{
+ "id": "g10-math-c1-inverse",
+ "title": "Number times its inverse is 1",
+ "summary": "Check that z times 1/z gives 1 and see the inverse across the unit circle.",
+ "alt": "Complex plane with z, its inverse and the unit circle.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   -9,
+   9
+  ],
+  "y": [
+   -9,
+   9
+  ],
+  "ratio": 1.0,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (real part)",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "default": 1,
+   "group": "z = a + bi"
+  },
+  {
+   "id": "b",
+   "label": "b (imaginary part)",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "default": 1,
+   "group": "z = a + bi"
+  },
+  {
+   "id": "mul",
+   "label": "Multiply z by its inverse",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "group": "Check",
+   "hint": "Slide to move the product to 1."
+  },
+  {
+   "id": "wrong",
+   "label": "Inverse = conjugate (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  },
+  {
+   "id": "showAns",
+   "label": "Show answer",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 1,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "nz": "a^2+b^2",
+  "tx": "wrong>0.5 ? a^2+b^2 : 1"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "numbers": true,
+   "yLabel": "Im",
+   "role": "wall"
+  },
+  {
+   "type": "text",
+   "id": "re_lab_ax",
+   "at": [
+    6.3,
+    0.9
+   ],
+   "text": "Re",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "circle",
+   "id": "uc",
+   "c": [
+    0,
+    0
+   ],
+   "r": 1,
+   "role": "ghost",
+   "fill": false,
+   "strokeWidth": 2.4,
+   "dash": true
+  },
+  {
+   "type": "vector",
+   "id": "vz",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "a",
+    "b"
+   ],
+   "role": "a",
+   "strokeWidth": 3.6,
+   "visible": "nz>0"
+  },
+  {
+   "type": "point",
+   "id": "pz",
+   "at": [
+    "a",
+    "b"
+   ],
+   "r": 7,
+   "role": "a",
+   "layer": "front",
+   "label": {
+    "text": "z",
+    "role": "a",
+    "size": "m",
+    "off": -2,
+    "dx": 16,
+    "dy": -16
+   },
+   "visible": "nz>0"
+  },
+  {
+   "type": "vector",
+   "id": "vi",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "a/nz",
+    "-b/nz"
+   ],
+   "role": "res",
+   "strokeWidth": 3.6,
+   "visible": "nz>0"
+  },
+  {
+   "type": "point",
+   "id": "pi",
+   "at": [
+    "a/nz",
+    "-b/nz"
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "label": {
+    "text": "1/z",
+    "role": "res",
+    "size": "m",
+    "off": -2,
+    "dx": 16,
+    "dy": 16
+   },
+   "visible": "nz>0"
+  },
+  {
+   "type": "point",
+   "id": "pc",
+   "at": [
+    "a",
+    "-b"
+   ],
+   "r": 6,
+   "role": "bad",
+   "layer": "front",
+   "label": {
+    "text": "z̄",
+    "role": "bad",
+    "size": "m",
+    "off": -2,
+    "dx": -30,
+    "dy": 16
+   },
+   "visible": "wrong>0.5 && nz>0"
+  },
+  {
+   "type": "point",
+   "id": "pmul",
+   "at": [
+    "a+(tx-a)*mul",
+    "b-b*mul"
+   ],
+   "r": 8,
+   "role": "b",
+   "layer": "front",
+   "label": {
+    "text": "z × (1/z)",
+    "role": "b",
+    "size": "m",
+    "off": -2,
+    "dx": -46,
+    "dy": 22
+   },
+   "visible": "nz>0 && mul>0"
+  },
+  {
+   "type": "text",
+   "id": "none",
+   "at": [
+    0,
+    5.5
+   ],
+   "text": "z = 0 has no inverse",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "nz==0"
+  },
+  {
+   "type": "text",
+   "id": "wnote",
+   "at": [
+    0,
+    -6.5
+   ],
+   "text": "z̄ alone gives z × z̄ = |z|², not 1",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5 && nz>0"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The inverse of z",
+   "text": "The inverse \\(\\dfrac1z\\) is the number that gives \\(1\\) when multiplied by \\(z\\). For \\(z=1+i\\): \\(\\dfrac1{1+i}=\\dfrac12-\\dfrac12i\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "mul": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Formula",
+   "text": "\\(\\dfrac1z=\\dfrac{\\bar z}{|z|^2}=\\dfrac{a}{a^2+b^2}-\\dfrac{b}{a^2+b^2}\\,i\\).",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Check by multiplying",
+   "text": "Slide the multiply control: the product dot travels to \\(1\\) on the real axis.",
+   "actions": [
+    {
+     "tween": {
+      "mul": 1
+     },
+     "at": 0,
+     "dur": 1400
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Outside goes inside",
+   "text": "The inverse of a point outside the unit circle lies inside it, and the other way round. For \\(3+4i\\): \\(\\dfrac1z=0.12-0.16i\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 4,
+      "mul": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The mistake",
+   "text": "Using only the conjugate gives \\(z\\bar z=|z|^2\\), not \\(1\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "wrong": 1,
+      "mul": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "z",
+   "value": "{{a|1}} {{if (b)<0|−|+}} {{abs(b)|1}}i",
+   "role": "a"
+  },
+  {
+   "label": "|z|²",
+   "value": "{{nz|3}}",
+   "role": "wall",
+   "when": "nz>0"
+  },
+  {
+   "label": "Inverse 1/z",
+   "value": "{{a/nz|3}} {{if (-b/nz)<0|−|+}} {{abs(-b/nz)|3}}i",
+   "role": "res",
+   "when": "nz>0 && showAns>0.5"
+  },
+  {
+   "label": "z × (1/z)",
+   "value": "{{tx|3}}",
+   "role": "b",
+   "when": "nz>0 && mul>0.99 && wrong<0.5"
+  },
+  {
+   "label": "z × z̄ (not 1)",
+   "value": "{{tx|3}}",
+   "role": "bad",
+   "when": "nz>0 && mul>0.99 && wrong>0.5"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict the inverse",
+   "prompt": "What is the multiplicative inverse of \\(1+i\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "1 − i"
+    },
+    {
+     "id": "b",
+     "label": "1/2 − 1/2 i"
+    },
+    {
+     "id": "c",
+     "label": "−1 − i"
+    },
+    {
+     "id": "d",
+     "label": "1/2 + 1/2 i"
+    }
+   ],
+   "answer": "b",
+   "hint": "Use \\(\\dfrac{\\bar z}{|z|^2}\\); here \\(|z|^2=2\\).",
+   "explain": "\\(\\dfrac{1-i}{2}=\\dfrac12-\\dfrac12i\\). Check: \\((1+i)\\left(\\tfrac12-\\tfrac12i\\right)=1\\).",
+   "set": {
+    "a": 1,
+    "b": 1,
+    "wrong": 0,
+    "mul": 0
+   },
+   "hold": {
+    "showAns": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Find z from its inverse",
+   "prompt": "Which z has the inverse \\(-i\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "i"
+    },
+    {
+     "id": "b",
+     "label": "−i"
+    },
+    {
+     "id": "c",
+     "label": "1"
+    },
+    {
+     "id": "d",
+     "label": "−1"
+    }
+   ],
+   "answer": "a",
+   "hint": "Check \\(z\\times(-i)=1\\).",
+   "explain": "\\(i\\times(-i)=-i^2=1\\). So \\(z=i\\) and \\(\\dfrac1i=-i\\).",
+   "set": {
+    "a": 0,
+    "b": 1,
+    "wrong": 0,
+    "mul": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Inverse",
+   "tex": "\\dfrac1z=\\dfrac{\\bar z}{\\role{b}{|z|^2}}=\\role{res}{\\dfrac{a}{a^2+b^2}-\\dfrac{b}{a^2+b^2}\\,i}",
+   "text": "Multiply the top and bottom of 1/z by the conjugate."
+  }
+ ],
+ "takeaways": [
+  "The inverse of z is \\(\\bar z/|z|^2\\).",
+  "z has no inverse when \\(z=0\\).",
+  "A point outside the unit circle has its inverse inside (Extension idea)."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ]
+}

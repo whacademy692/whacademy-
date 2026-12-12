@@ -1,0 +1,523 @@
+{
+ "id": "g10-math-c1-stretch",
+ "title": "Stretch and turn (Extension)",
+ "summary": "Multiplication stretches and turns; division shrinks and turns back. Extension idea.",
+ "alt": "The complex plane with two arrows and their product or quotient.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   -16,
+   20.48
+  ],
+  "y": [
+   -15,
+   15
+  ],
+  "ratio": 0.822,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "p",
+   "label": "z₁ real",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 4,
+   "group": "z₁"
+  },
+  {
+   "id": "q",
+   "label": "z₁ imaginary",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 3,
+   "group": "z₁"
+  },
+  {
+   "id": "r",
+   "label": "z₂ real",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 2,
+   "group": "z₂"
+  },
+  {
+   "id": "s",
+   "label": "z₂ imaginary",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": -2,
+   "group": "z₂"
+  },
+  {
+   "id": "op",
+   "label": "Operation",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Multiply"
+    },
+    {
+     "value": 1,
+     "label": "Divide"
+    }
+   ],
+   "default": 0,
+   "group": "Operation"
+  },
+  {
+   "id": "wrong",
+   "label": "Show (ac) + (bd)i (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "n2": "p*p+q*q",
+  "d2": "r*r+s*s",
+  "ok": "op==0 || d2>0",
+  "rx": "op==0 ? p*r-q*s : (d2>0 ? (p*r+q*s)/d2 : 0)",
+  "ry": "op==0 ? p*s+q*r : (d2>0 ? (q*r-p*s)/d2 : 0)",
+  "m1": "hypot(p,q)",
+  "m2": "hypot(r,s)",
+  "g1": "atan2(q,p)",
+  "g2": "atan2(s,r)"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 4,
+   "numbers": true,
+   "yLabel": "Im",
+   "role": "wall"
+  },
+  {
+   "type": "text",
+   "id": "re_lab_ax",
+   "at": [
+    15.008,
+    1.5
+   ],
+   "text": "Re",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "vector",
+   "id": "v1",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "p",
+    "q"
+   ],
+   "role": "a",
+   "strokeWidth": 3.6
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "p",
+    "q"
+   ],
+   "r": 7,
+   "role": "a",
+   "layer": "front",
+   "label": {
+    "text": "z₁",
+    "role": "a",
+    "size": "m",
+    "off": -2,
+    "dx": 16,
+    "dy": -16
+   }
+  },
+  {
+   "type": "vector",
+   "id": "v2",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "r",
+    "s"
+   ],
+   "role": "b",
+   "strokeWidth": 3.6
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "r",
+    "s"
+   ],
+   "r": 7,
+   "role": "b",
+   "layer": "front",
+   "label": {
+    "text": "z₂",
+    "role": "b",
+    "size": "m",
+    "off": -2,
+    "dx": 16,
+    "dy": -16
+   }
+  },
+  {
+   "type": "vector",
+   "id": "vr",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "rx",
+    "ry"
+   ],
+   "role": "res",
+   "strokeWidth": 4.6,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "point",
+   "id": "pr",
+   "at": [
+    "rx",
+    "ry"
+   ],
+   "r": 8,
+   "role": "res",
+   "layer": "front",
+   "label": {
+    "text": "ans",
+    "role": "res",
+    "size": "m",
+    "off": -2,
+    "dx": -30,
+    "dy": 18
+   },
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "point",
+   "id": "pw",
+   "at": [
+    "p*r",
+    "q*s"
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front",
+   "label": {
+    "text": "(ac, bd)",
+    "role": "bad",
+    "size": "m",
+    "off": -2,
+    "dx": 18,
+    "dy": 18
+   },
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ext",
+   "at": [
+    0,
+    -14.5
+   ],
+   "text": "EXTENSION: not in the exam",
+   "role": "b",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "wn",
+   "at": [
+    0,
+    -14.5
+   ],
+   "text": "Component-wise product (ac) + (bd)i is WRONG",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "zero",
+   "at": [
+    0,
+    10
+   ],
+   "text": "z₂ = 0: division is not defined",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "ok<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Multiplying turns and stretches",
+   "text": "In \\(z_1z_2\\) the lengths **multiply** and the angles **add**. \\((4+3i)(2-2i)=14-2i\\).",
+   "actions": [
+    {
+     "set": {
+      "op": 0,
+      "p": 4,
+      "q": 3,
+      "r": 2,
+      "s": -2,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Dividing does the opposite",
+   "text": "In \\(\\dfrac{z_1}{z_2}\\) the lengths divide and the angles subtract. \\(\\dfrac{4+6i}{-2i}=-3+2i\\).",
+   "actions": [
+    {
+     "set": {
+      "op": 1,
+      "p": 4,
+      "q": 6,
+      "r": 0,
+      "s": -2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A book example",
+   "text": "\\(\\dfrac{-4-6i}{1+i}=-5-i\\).",
+   "actions": [
+    {
+     "set": {
+      "op": 1,
+      "p": -4,
+      "q": -6,
+      "r": 1,
+      "s": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Times i is a quarter turn",
+   "text": "Multiplying by \\(i\\) turns the arrow \\(90^\\circ\\) without stretching. \\(i(3+i)=-1+3i\\).",
+   "actions": [
+    {
+     "set": {
+      "op": 0,
+      "p": 3,
+      "q": 1,
+      "r": 0,
+      "s": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "The wrong product",
+   "text": "The red point \\((ac,\\ bd)\\) is not the product. Compare with the green result.",
+   "actions": [
+    {
+     "set": {
+      "op": 0,
+      "p": 4,
+      "q": 3,
+      "r": 2,
+      "s": -2,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "|z₁|, |z₂|",
+   "value": "{{m1|2}},  {{m2|2}}",
+   "role": "a"
+  },
+  {
+   "label": "Angles (°)",
+   "value": "{{g1|1}},  {{g2|1}}",
+   "role": "b"
+  },
+  {
+   "label": "|result|",
+   "value": "{{hypot(rx,ry)|2}}",
+   "role": "res",
+   "when": "ok>0.5"
+  },
+  {
+   "label": "Result angle (°)",
+   "value": "{{g1+g2*(1-2*op)|1}}",
+   "role": "res",
+   "when": "ok>0.5"
+  },
+  {
+   "label": "Result",
+   "value": "{{rx|2}} {{if (ry)<0|−|+}} {{abs(ry)|2}}i",
+   "role": "res",
+   "when": "ok>0.5"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict i × (3 + i)",
+   "prompt": "What is \\(i(3+i)\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "−1 + 3i"
+    },
+    {
+     "id": "b",
+     "label": "3 + i"
+    },
+    {
+     "id": "c",
+     "label": "1 + 3i"
+    },
+    {
+     "id": "d",
+     "label": "−3 − i"
+    }
+   ],
+   "answer": "a",
+   "hint": "Multiply out and use \\(i^2=-1\\).",
+   "explain": "\\(3i+i^2=-1+3i\\): the arrow turned \\(90^\\circ\\).",
+   "set": {
+    "op": 0,
+    "p": 3,
+    "q": 1,
+    "r": 0,
+    "s": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Turn 3 + i by 180°",
+   "prompt": "Which multiplier turns \\(3+i\\) through \\(180^\\circ\\) without changing its length?",
+   "options": [
+    {
+     "id": "a",
+     "label": "× i"
+    },
+    {
+     "id": "b",
+     "label": "× −1"
+    },
+    {
+     "id": "c",
+     "label": "× 2"
+    },
+    {
+     "id": "d",
+     "label": "× −i"
+    }
+   ],
+   "answer": "b",
+   "hint": "A half turn is two quarter turns.",
+   "explain": "\\(i\\times i=-1\\), so a half turn is multiplication by \\(-1\\).",
+   "set": {
+    "wrong": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Stretch and turn",
+   "tex": "|z_1z_2|=|z_1||z_2|,\\qquad \\arg(z_1z_2)=\\arg z_1+\\arg z_2",
+   "text": "Extension: not needed for the exam."
+  }
+ ],
+ "takeaways": [
+  "Extension only: not asked in the exam.",
+  "Lengths multiply, angles add (multiplication).",
+  "Lengths divide, angles subtract (division)."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ]
+}

@@ -1,0 +1,744 @@
+{
+ "id": "g10-math-c1-roots",
+ "title": "Where did the roots go?",
+ "summary": "Slide c in y = x² + c and watch the roots leave the real line and appear on the imaginary axis.",
+ "alt": "Graph of y = x² + c next to the complex plane, with the roots of x² + c = 0 marked.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   0,
+   16.128
+  ],
+  "y": [
+   0,
+   11.1
+  ],
+  "ratio": 0.688,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "c",
+   "label": "c in y = x² + c",
+   "min": -4,
+   "max": 9,
+   "step": 1,
+   "default": -1,
+   "group": "Move the parabola",
+   "hint": "Slide to change c."
+  },
+  {
+   "id": "realOnly",
+   "label": "Real line only (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad",
+   "hint": "Hides the complex plane, so roots on the imaginary axis disappear."
+  }
+ ],
+ "derived": {
+  "rr": "sqrt(abs(c))",
+  "two": "c<0 ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "vector",
+   "id": "lax",
+   "from": [
+    0.4,
+    3.6
+   ],
+   "to": [
+    6.5,
+    3.6
+   ],
+   "role": "wall",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "vector",
+   "id": "lay",
+   "from": [
+    3.4,
+    0.5
+   ],
+   "to": [
+    3.4,
+    10.4
+   ],
+   "role": "wall",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "llx",
+   "at": [
+    6.7,
+    4.05
+   ],
+   "text": "x",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lly",
+   "at": [
+    3.9,
+    9.6
+   ],
+   "text": "y",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ltt",
+   "at": [
+    3.4,
+    10.75
+   ],
+   "text": "Real line: y = x² + c",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lt2",
+   "at": [
+    0.3999999999999999,
+    3.1
+   ],
+   "text": "−3",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lt3",
+   "at": [
+    1.4,
+    3.1
+   ],
+   "text": "−2",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lt4",
+   "at": [
+    2.4,
+    3.1
+   ],
+   "text": "−1",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lt6",
+   "at": [
+    4.4,
+    3.1
+   ],
+   "text": "1",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lt7",
+   "at": [
+    5.4,
+    3.1
+   ],
+   "text": "2",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lt8",
+   "at": [
+    6.4,
+    3.1
+   ],
+   "text": "3",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "par",
+   "x": "3.4+u",
+   "y": "3.6+0.33*(u^2+c)",
+   "var": "u",
+   "domain": [
+    -3,
+    3
+   ],
+   "role": "a",
+   "strokeWidth": 3.6,
+   "samples": 90
+  },
+  {
+   "type": "point",
+   "id": "lr1",
+   "at": [
+    "3.4-sqrt(-c)",
+    3.6
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "visible": "c<0"
+  },
+  {
+   "type": "point",
+   "id": "lr2",
+   "at": [
+    "3.4+sqrt(-c)",
+    3.6
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "visible": "c<0"
+  },
+  {
+   "type": "point",
+   "id": "lr0",
+   "at": [
+    3.4,
+    3.6
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "visible": "c==0"
+  },
+  {
+   "type": "text",
+   "id": "lnone",
+   "at": [
+    3.4,
+    1.0
+   ],
+   "text": "No real roots",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "c>0"
+  },
+  {
+   "type": "vector",
+   "id": "rax",
+   "from": [
+    7.3,
+    5.9
+   ],
+   "to": [
+    14.1,
+    5.9
+   ],
+   "role": "wall",
+   "strokeWidth": 2.4,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "ray",
+   "from": [
+    10.7,
+    2.5
+   ],
+   "to": [
+    10.7,
+    9.3
+   ],
+   "role": "wall",
+   "strokeWidth": 2.4,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rre",
+   "at": [
+    13.2,
+    6.45
+   ],
+   "text": "Re",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rim",
+   "at": [
+    11.2,
+    9.65
+   ],
+   "text": "Im",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rtt",
+   "at": [
+    10.7,
+    10.35
+   ],
+   "text": "Complex plane",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rtr2",
+   "at": [
+    7.699999999999999,
+    5.4
+   ],
+   "text": "−3",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rti2",
+   "at": [
+    11.25,
+    2.9000000000000004
+   ],
+   "text": "−3i",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rtr3",
+   "at": [
+    8.7,
+    5.4
+   ],
+   "text": "−2",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rti3",
+   "at": [
+    11.25,
+    3.9000000000000004
+   ],
+   "text": "−2i",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rtr4",
+   "at": [
+    9.7,
+    5.4
+   ],
+   "text": "−1",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rtr6",
+   "at": [
+    11.7,
+    5.4
+   ],
+   "text": "1",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rtr7",
+   "at": [
+    12.7,
+    5.4
+   ],
+   "text": "2",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rti7",
+   "at": [
+    11.25,
+    7.9
+   ],
+   "text": "2i",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rtr8",
+   "at": [
+    13.7,
+    5.4
+   ],
+   "text": "3",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rti8",
+   "at": [
+    11.25,
+    8.9
+   ],
+   "text": "3i",
+   "role": "ghost",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "realOnly<0.5"
+  },
+  {
+   "type": "point",
+   "id": "cr1",
+   "at": [
+    "10.7-sqrt(-c)",
+    5.9
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "visible": "(c<0) && realOnly<0.5"
+  },
+  {
+   "type": "point",
+   "id": "cr2",
+   "at": [
+    "10.7+sqrt(-c)",
+    5.9
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "visible": "(c<0) && realOnly<0.5"
+  },
+  {
+   "type": "point",
+   "id": "cr0",
+   "at": [
+    10.7,
+    5.9
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "visible": "(c==0) && realOnly<0.5"
+  },
+  {
+   "type": "point",
+   "id": "ci1",
+   "at": [
+    10.7,
+    "5.9+sqrt(c)"
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "visible": "(c>0) && realOnly<0.5"
+  },
+  {
+   "type": "point",
+   "id": "ci2",
+   "at": [
+    10.7,
+    "5.9-sqrt(c)"
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "visible": "(c>0) && realOnly<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rw",
+   "at": [
+    10.7,
+    1.0
+   ],
+   "text": "Wrong idea: this panel is hidden",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "realOnly>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "c is negative",
+   "text": "When \\(c=-4\\) the parabola \\(y=x^2-4\\) crosses the x-axis, so \\(x^2-4=0\\) has two **real** roots \\(\\pm2\\).",
+   "actions": [
+    {
+     "tween": {
+      "c": -4
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Slide c up",
+   "text": "At \\(c=-1\\) the roots are \\(\\pm1\\). The two dots move towards each other as \\(c\\) rises.",
+   "actions": [
+    {
+     "tween": {
+      "c": -1
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The dots meet",
+   "text": "At \\(c=0\\) the parabola only touches the axis. One repeated root: \\(x=0\\).",
+   "actions": [
+    {
+     "tween": {
+      "c": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The graph leaves the axis",
+   "text": "For \\(c=1\\) the parabola floats above the x-axis. On the **real** line \\(x^2+1=0\\) has no root.",
+   "actions": [
+    {
+     "tween": {
+      "c": 1
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Look at the complex plane",
+   "text": "The roots did not disappear. For \\(c=4\\) they sit on the **imaginary** axis at \\(\\pm2i\\), because \\((2i)^2=-4\\).",
+   "actions": [
+    {
+     "tween": {
+      "c": 4
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s5",
+   "title": "Your turn",
+   "text": "Now find the value of \\(c\\) that puts the roots at \\(\\pm3i\\).",
+   "actions": [],
+   "challenge": "c2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "c",
+   "value": "{{c|int}}",
+   "role": "a"
+  },
+  {
+   "label": "Roots",
+   "value": "\\(\\pm\\sqrt{ {{-c|int}} }\\)  (about ±{{sqrt(-c)|2}})",
+   "role": "res",
+   "when": "c<0"
+  },
+  {
+   "label": "Root",
+   "value": "0 (repeated)",
+   "role": "res",
+   "when": "c==0"
+  },
+  {
+   "label": "Roots",
+   "value": "\\(\\pm i\\sqrt{ {{c|int}} }\\)  (about ±{{sqrt(c)|2}}i)",
+   "role": "res",
+   "when": "c>0"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict the roots",
+   "prompt": "Where are the roots of \\(x^2+c=0\\) when \\(c=4\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "±2 on the real axis"
+    },
+    {
+     "id": "b",
+     "label": "±2i on the imaginary axis"
+    },
+    {
+     "id": "c",
+     "label": "There are no roots at all"
+    }
+   ],
+   "answer": "b",
+   "hint": "Solve \\(x^2=-4\\). Which numbers square to a negative?",
+   "explain": "Since \\(x^2=-4\\), \\(x=\\pm\\sqrt{-4}=\\pm2i\\): both lie on the imaginary axis.",
+   "set": {
+    "c": 4
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Make the roots ±3i",
+   "prompt": "Set \\(c\\) so that the roots are \\(\\pm3i\\). What is \\(c\\)?",
+   "answer": 9,
+   "hint": "The roots are \\(\\pm i\\sqrt{c}\\). Square 3.",
+   "explain": "Roots \\(\\pm i\\sqrt{c}=\\pm3i\\) gives \\(\\sqrt{c}=3\\), so \\(c=9\\).",
+   "tolerance": 0.01,
+   "set": {
+    "c": 2
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Roots of x² + c = 0",
+   "tex": "\\role{res}{x=\\pm\\sqrt{-c}}\\ (c<0)\\qquad \\role{res}{x=\\pm i\\sqrt{c}}\\ (c>0)",
+   "text": "No real roots does not mean no roots. The roots are imaginary numbers."
+  }
+ ],
+ "takeaways": [
+  "\"No real roots\" is a statement about the real line only.",
+  "For \\(c>0\\) the roots are \\(\\pm i\\sqrt{c}\\), on the imaginary axis.",
+  "Check: \\((i\\sqrt{c})^2=-c\\), so \\(x^2+c=0\\)."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ]
+}

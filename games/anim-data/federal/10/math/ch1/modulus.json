@@ -1,0 +1,604 @@
+{
+ "id": "g10-math-c1-modulus",
+ "title": "Modulus triangle",
+ "summary": "See |a + bi| as the hypotenuse of a right triangle and compare it with the wrong sum a + b.",
+ "alt": "The complex plane with a right triangle showing the modulus of a complex number.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   -9.5,
+   9.5
+  ],
+  "y": [
+   -9.5,
+   9.5
+  ],
+  "ratio": 1.0,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (real part)",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": 4,
+   "group": "z = a + bi"
+  },
+  {
+   "id": "b",
+   "label": "b (imaginary part)",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": 3,
+   "group": "z = a + bi"
+  },
+  {
+   "id": "showSq",
+   "label": "Squares on the sides",
+   "type": "toggle",
+   "default": 0,
+   "group": "Show",
+   "role": "a"
+  },
+  {
+   "id": "fourPts",
+   "label": "Show z, −z, z̄, −z̄",
+   "type": "toggle",
+   "default": 0,
+   "group": "Show",
+   "role": "res"
+  },
+  {
+   "id": "wrong",
+   "label": "Show |z| = a + b (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "m": "sqrt(a^2+b^2)",
+  "sa": "a>=0 ? 1 : -1",
+  "sb": "b>=0 ? 1 : -1",
+  "nh": "a*b>=0 ? 1 : -1"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "numbers": true,
+   "yLabel": "Im",
+   "role": "wall"
+  },
+  {
+   "type": "text",
+   "id": "re_lab_ax",
+   "at": [
+    6.65,
+    0.95
+   ],
+   "text": "Re",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     "a",
+     0
+    ],
+    [
+     "a",
+     "b"
+    ]
+   ],
+   "role": "ghost",
+   "strokeWidth": 2,
+   "fill": "ghost",
+   "fillOpacity": 0.08,
+   "visible": "showSq<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "leg1",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "a",
+    0
+   ],
+   "role": "a",
+   "strokeWidth": 3.4
+  },
+  {
+   "type": "segment",
+   "id": "leg2",
+   "from": [
+    "a",
+    0
+   ],
+   "to": [
+    "a",
+    "b"
+   ],
+   "role": "b",
+   "strokeWidth": 3.4
+  },
+  {
+   "type": "vector",
+   "id": "hyp",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "a",
+    "b"
+   ],
+   "role": "res",
+   "strokeWidth": 4
+  },
+  {
+   "type": "point",
+   "id": "pz",
+   "at": [
+    "a",
+    "b"
+   ],
+   "r": 7,
+   "role": "res",
+   "layer": "front",
+   "label": {
+    "text": "z",
+    "role": "res",
+    "size": "m",
+    "off": -2,
+    "dx": 16,
+    "dy": -16
+   }
+  },
+  {
+   "type": "polygon",
+   "id": "sqa",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     "a",
+     0
+    ],
+    [
+     "a",
+     "-sb*abs(a)"
+    ],
+    [
+     0,
+     "-sb*abs(a)"
+    ]
+   ],
+   "role": "a",
+   "strokeWidth": 2.4,
+   "fill": "a",
+   "fillOpacity": 0.22,
+   "visible": "showSq>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "sqb",
+   "pts": [
+    [
+     "a",
+     0
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a+sa*abs(b)",
+     "b"
+    ],
+    [
+     "a+sa*abs(b)",
+     0
+    ]
+   ],
+   "role": "b",
+   "strokeWidth": 2.4,
+   "fill": "b",
+   "fillOpacity": 0.22,
+   "visible": "showSq>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "sqh",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a-nh*b",
+     "b+nh*a"
+    ],
+    [
+     "-nh*b",
+     "nh*a"
+    ]
+   ],
+   "role": "res",
+   "strokeWidth": 2.4,
+   "fill": "res",
+   "fillOpacity": 0.15,
+   "visible": "showSq>0.5"
+  },
+  {
+   "type": "point",
+   "id": "pm",
+   "at": [
+    "-a",
+    "b"
+   ],
+   "r": 5,
+   "role": "ghost",
+   "layer": "front",
+   "label": {
+    "text": "−z̄",
+    "role": "ghost",
+    "size": "m",
+    "off": -2,
+    "dx": -30,
+    "dy": -14
+   },
+   "visible": "fourPts>0.5"
+  },
+  {
+   "type": "point",
+   "id": "pn",
+   "at": [
+    "-a",
+    "-b"
+   ],
+   "r": 5,
+   "role": "ghost",
+   "layer": "front",
+   "label": {
+    "text": "−z",
+    "role": "ghost",
+    "size": "m",
+    "off": -2,
+    "dx": -26,
+    "dy": 14
+   },
+   "visible": "fourPts>0.5"
+  },
+  {
+   "type": "point",
+   "id": "pc",
+   "at": [
+    "a",
+    "-b"
+   ],
+   "r": 5,
+   "role": "ghost",
+   "layer": "front",
+   "label": {
+    "text": "z̄",
+    "role": "ghost",
+    "size": "m",
+    "off": -2,
+    "dx": 18,
+    "dy": 14
+   },
+   "visible": "fourPts>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "rc",
+   "c": [
+    0,
+    0
+   ],
+   "r": "m",
+   "role": "res",
+   "fill": false,
+   "strokeWidth": 2.4,
+   "dash": true,
+   "visible": "fourPts>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "barA",
+   "x": -8.4,
+   "y": -7.8,
+   "w": "a+b",
+   "h": 0.7,
+   "role": "bad",
+   "fill": true,
+   "fillOpacity": 0.25,
+   "strokeWidth": 2,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "barM",
+   "x": -8.4,
+   "y": -8.8,
+   "w": "m",
+   "h": 0.7,
+   "role": "res",
+   "fill": true,
+   "fillOpacity": 0.25,
+   "strokeWidth": 2,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "bl1",
+   "at": [
+    -8.2,
+    -7.0
+   ],
+   "text": "a + b  (wrong)",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5",
+   "align": "start"
+  },
+  {
+   "type": "text",
+   "id": "bl2",
+   "at": [
+    -8.2,
+    -9.4
+   ],
+   "text": "√(a² + b²)  (true length)",
+   "role": "res",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5",
+   "align": "start"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Distance from the origin",
+   "text": "\\(|z|\\) is the distance from \\(0\\) to the point \\(z=a+bi\\). For \\(4+3i\\): \\(\\sqrt{16+9}=5\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "b": 3,
+      "showSq": 0,
+      "fourPts": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The right triangle",
+   "text": "The legs are \\(|a|\\) and \\(|b|\\). Pythagoras gives the hypotenuse: \\(|z|=\\sqrt{a^2+b^2}\\).",
+   "actions": [
+    {
+     "set": {
+      "showSq": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Four numbers, one distance",
+   "text": "\\(z,\\ -z,\\ \\bar z,\\ -\\bar z\\) all lie on the same circle, so they share one modulus.",
+   "actions": [
+    {
+     "set": {
+      "showSq": 0,
+      "fourPts": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A longer example",
+   "text": "\\(|4-7i|=\\sqrt{16+49}=\\sqrt{65}\\approx8.062\\).",
+   "actions": [
+    {
+     "tween": {
+      "a": 4,
+      "b": -7
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Do not add a and b",
+   "text": "The red bar is \\(a+b\\), the green one is the true length. They are never equal unless one of them is 0.",
+   "actions": [
+    {
+     "tween": {
+      "a": 4,
+      "b": 3
+     },
+     "at": 0,
+     "dur": 700
+    },
+    {
+     "set": {
+      "wrong": 1,
+      "fourPts": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Square of a",
+   "value": "{{a^2|int}}",
+   "role": "a"
+  },
+  {
+   "label": "Square of b",
+   "value": "{{b^2|int}}",
+   "role": "b"
+  },
+  {
+   "label": "Sum of squares",
+   "value": "{{a^2+b^2|int}}",
+   "role": "wall"
+  },
+  {
+   "label": "|z|",
+   "value": "{{m|3}}",
+   "role": "res"
+  },
+  {
+   "label": "a plus b (not |z|)",
+   "value": "{{abs(a)+abs(b)|3}}",
+   "role": "bad",
+   "when": "wrong>0.5"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict |4 − 7i|",
+   "prompt": "Find \\(|4-7i|\\) to three decimals.",
+   "answer": 8.062,
+   "hint": "It is \\(\\sqrt{65}\\).",
+   "explain": "\\(|4-7i|=\\sqrt{16+49}=\\sqrt{65}\\approx8.062\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 4,
+    "b": -7,
+    "wrong": 0
+   },
+   "hold": {}
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "A point at distance 5 in quadrant II",
+   "prompt": "Which number has \\(|z|=5\\) and lies in Quadrant II?",
+   "options": [
+    {
+     "id": "a",
+     "label": "3 + 4i"
+    },
+    {
+     "id": "b",
+     "label": "−3 + 4i"
+    },
+    {
+     "id": "c",
+     "label": "−3 − 4i"
+    },
+    {
+     "id": "d",
+     "label": "−4 + 4i"
+    }
+   ],
+   "answer": "b",
+   "hint": "Quadrant II has \\(a<0\\), \\(b>0\\). Which pair gives \\(a^2+b^2=25\\)?",
+   "explain": "\\(a=-3,\\ b=4\\) gives \\(9+16=25\\); \\(-4+3i\\) works too.",
+   "set": {
+    "wrong": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Modulus",
+   "tex": "|a+bi|=\\role{res}{\\sqrt{a^2+b^2}}\\ \\ge0",
+   "text": "Pythagoras on the right triangle with legs |a| and |b|."
+  }
+ ],
+ "takeaways": [
+  "\\(|z|=\\sqrt{a^2+b^2}\\), never \\(a+b\\) or \\(\\sqrt{a^2-b^2}\\).",
+  "\\(z,\\ -z,\\ \\bar z,\\ -\\bar z\\) all have the same modulus.",
+  "\\(|z|\\) is never negative."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ]
+}

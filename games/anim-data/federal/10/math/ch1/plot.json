@@ -1,0 +1,504 @@
+{
+ "id": "g10-math-c1-plot",
+ "title": "Argand plotter",
+ "summary": "Place a + bi as the point (a, b) and read its quadrant.",
+ "alt": "The Argand plane with a movable complex number and quadrant labels.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   -7.5,
+   9.6
+  ],
+  "y": [
+   -7.5,
+   7.5
+  ],
+  "ratio": 0.877,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (across)",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 2,
+   "group": "Place the point"
+  },
+  {
+   "id": "b",
+   "label": "b (up)",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 3,
+   "group": "Place the point"
+  },
+  {
+   "id": "wrong",
+   "label": "Show swapped point (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  },
+  {
+   "id": "showAns",
+   "label": "Show answer",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 1,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "quad": "(a==0 || b==0) ? 0 : (a>0 && b>0 ? 1 : (a<0 && b>0 ? 2 : (a<0 && b<0 ? 3 : 4)))"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "numbers": true,
+   "yLabel": "Im",
+   "role": "wall"
+  },
+  {
+   "type": "text",
+   "id": "re_lab_ax",
+   "at": [
+    7.035,
+    0.75
+   ],
+   "text": "Re",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q0",
+   "at": [
+    4.9,
+    4.9
+   ],
+   "text": "I",
+   "role": "ghost",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q1",
+   "at": [
+    -4.9,
+    4.9
+   ],
+   "text": "II",
+   "role": "ghost",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q2",
+   "at": [
+    -4.9,
+    -4.9
+   ],
+   "text": "III",
+   "role": "ghost",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q3",
+   "at": [
+    4.9,
+    -4.9
+   ],
+   "text": "IV",
+   "role": "ghost",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gx",
+   "from": [
+    "a",
+    0
+   ],
+   "to": [
+    "a",
+    "b"
+   ],
+   "role": "b",
+   "strokeWidth": 2.4,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "gy",
+   "from": [
+    0,
+    "b"
+   ],
+   "to": [
+    "a",
+    "b"
+   ],
+   "role": "b",
+   "strokeWidth": 2.4,
+   "dash": true
+  },
+  {
+   "type": "vector",
+   "id": "vz",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "a",
+    "b"
+   ],
+   "role": "a",
+   "strokeWidth": 3.6
+  },
+  {
+   "type": "point",
+   "id": "pz",
+   "at": [
+    "a",
+    "b"
+   ],
+   "r": 8,
+   "role": "a",
+   "layer": "front",
+   "label": {
+    "text": "z",
+    "role": "a",
+    "size": "m",
+    "off": -2,
+    "dx": 18,
+    "dy": -18
+   }
+  },
+  {
+   "type": "point",
+   "id": "px",
+   "at": [
+    "a",
+    0
+   ],
+   "r": 5,
+   "role": "b",
+   "layer": "front",
+   "visible": "a!=0"
+  },
+  {
+   "type": "point",
+   "id": "py",
+   "at": [
+    0,
+    "b"
+   ],
+   "r": 5,
+   "role": "b",
+   "layer": "front",
+   "visible": "b!=0"
+  },
+  {
+   "type": "point",
+   "id": "psw",
+   "at": [
+    "b",
+    "a"
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front",
+   "label": {
+    "text": "(b, a)",
+    "role": "bad",
+    "size": "m",
+    "off": -2,
+    "dx": 18,
+    "dy": 18
+   },
+   "visible": "wrong>0.5 && a!=b"
+  },
+  {
+   "type": "text",
+   "id": "swn",
+   "at": [
+    0,
+    -6.3
+   ],
+   "text": "a goes across, b goes up",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "a goes across, b goes up",
+   "text": "The number \\(a+bi\\) is the point \\((a,b)\\): \\(a\\) steps **right** on the real axis, \\(b\\) steps **up** on the imaginary axis.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Four quadrants",
+   "text": "\\(-3+i\\) has \\(a<0\\) and \\(b>0\\): Quadrant II.",
+   "actions": [
+    {
+     "tween": {
+      "a": -3,
+      "b": 1
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Quadrants III and IV",
+   "text": "\\(-2-3i\\) is in Quadrant III and \\(3-2i\\) is in Quadrant IV.",
+   "actions": [
+    {
+     "tween": {
+      "a": -2,
+      "b": -3
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Pure imaginary lies on the Im axis",
+   "text": "\\(2i\\) has \\(a=0\\): it sits on the **imaginary** axis, not the real one.",
+   "actions": [
+    {
+     "tween": {
+      "a": 0,
+      "b": 2
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Do not swap a and b",
+   "text": "The red point \\((b,a)\\) is the common mistake for \\(2+3i\\).",
+   "actions": [
+    {
+     "tween": {
+      "a": 2,
+      "b": 3
+     },
+     "at": 0,
+     "dur": 700
+    },
+    {
+     "set": {
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Number",
+   "value": "{{a|int}} {{if (b)<0|−|+}} {{abs(b)|int}}i",
+   "role": "a"
+  },
+  {
+   "label": "Ordered pair",
+   "value": "({{a|int}}, {{b|int}})",
+   "role": "a"
+  },
+  {
+   "label": "Position",
+   "value": "{{if quad==1|Quadrant I|}}{{if quad==2|Quadrant II|}}{{if quad==3|Quadrant III|}}{{if quad==4|Quadrant IV|}}{{if quad==0 && (a!=0 || b!=0)|On an axis|}}{{if a==0 && b==0|The origin|}}",
+   "role": "res",
+   "when": "showAns>0.5"
+  },
+  {
+   "label": "Type",
+   "value": "{{if b==0|Real|}}{{if b!=0 && a==0|Pure imaginary|}}{{if b!=0 && a!=0|Complex with both parts|}}",
+   "role": "b",
+   "when": "showAns>0.5"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict the quadrant",
+   "prompt": "In which quadrant is \\(-3+i\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "I"
+    },
+    {
+     "id": "b",
+     "label": "II"
+    },
+    {
+     "id": "c",
+     "label": "III"
+    },
+    {
+     "id": "d",
+     "label": "IV"
+    }
+   ],
+   "answer": "b",
+   "hint": "Look at the signs of \\(a\\) and \\(b\\).",
+   "explain": "\\(a=-3<0\\) and \\(b=1>0\\), so it is Quadrant II.",
+   "set": {
+    "wrong": 0
+   },
+   "hold": {
+    "showAns": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Pure imaginary",
+   "prompt": "Where is \\(2i\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "On the real axis"
+    },
+    {
+     "id": "b",
+     "label": "On the imaginary axis"
+    },
+    {
+     "id": "c",
+     "label": "In Quadrant I"
+    },
+    {
+     "id": "d",
+     "label": "At the origin"
+    }
+   ],
+   "answer": "b",
+   "hint": "\\(2i=0+2i\\).",
+   "explain": "Here \\(a=0\\), so the point is \\((0,2)\\): on the imaginary axis.",
+   "set": {
+    "a": 0,
+    "b": 2,
+    "wrong": 0
+   },
+   "hold": {
+    "showAns": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Argand plane",
+   "tex": "a+bi\\ \\longleftrightarrow\\ \\role{a}{(a,\\ b)}",
+   "text": "Real part across, imaginary part up."
+  }
+ ],
+ "takeaways": [
+  "\\(a+bi\\) is the point \\((a,b)\\).",
+  "Pure imaginary numbers lie on the imaginary axis; real numbers on the real axis.",
+  "Quadrants follow the signs of \\(a\\) and \\(b\\)."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "a",
+    "b"
+   ],
+   "drag": {
+    "a": "round(px)",
+    "b": "round(py)"
+   },
+   "role": "a",
+   "label": "Drag the point"
+  }
+ ]
+}

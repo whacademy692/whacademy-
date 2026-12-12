@@ -1,0 +1,429 @@
+{
+ "id": "g10-math-c1-mirror",
+ "title": "Conjugate mirror",
+ "summary": "The conjugate is the mirror image in the real axis; only the imaginary part changes sign.",
+ "alt": "The complex plane with z and its conjugate reflected in the real axis.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   -7.5,
+   9.6
+  ],
+  "y": [
+   -7.5,
+   7.5
+  ],
+  "ratio": 0.877,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Real part  a",
+   "min": -7,
+   "max": 7,
+   "step": 1,
+   "default": 3,
+   "group": "The number z = a + bi"
+  },
+  {
+   "id": "b",
+   "label": "Imaginary part  b",
+   "min": -7,
+   "max": 7,
+   "step": 1,
+   "default": 2,
+   "group": "The number z = a + bi"
+  },
+  {
+   "id": "mirrorOn",
+   "label": "Show the mirror (real axis)",
+   "type": "toggle",
+   "default": 1,
+   "group": "Show",
+   "role": "res"
+  },
+  {
+   "id": "showNeg",
+   "label": "Show −z (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "numbers": true,
+   "yLabel": "Im",
+   "role": "wall"
+  },
+  {
+   "type": "text",
+   "id": "re_lab_ax",
+   "at": [
+    7.035,
+    0.75
+   ],
+   "text": "Re",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "mir",
+   "from": [
+    -6.8,
+    0
+   ],
+   "to": [
+    6.8,
+    0
+   ],
+   "role": "res",
+   "strokeWidth": 5,
+   "opacity": 0.35,
+   "visible": "mirrorOn>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "link",
+   "from": [
+    "a",
+    "b"
+   ],
+   "to": [
+    "a",
+    "-b"
+   ],
+   "role": "ghost",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "vector",
+   "id": "vz",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "a",
+    "b"
+   ],
+   "role": "a",
+   "strokeWidth": 3.6
+  },
+  {
+   "type": "point",
+   "id": "pz",
+   "at": [
+    "a",
+    "b"
+   ],
+   "r": 7,
+   "role": "a",
+   "layer": "front",
+   "label": {
+    "text": "z",
+    "role": "a",
+    "size": "m",
+    "off": -2,
+    "dx": 26,
+    "dy": -22
+   }
+  },
+  {
+   "type": "vector",
+   "id": "vc",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "a",
+    "-b"
+   ],
+   "role": "b",
+   "strokeWidth": 3.6
+  },
+  {
+   "type": "point",
+   "id": "pc",
+   "at": [
+    "a",
+    "-b"
+   ],
+   "r": 7,
+   "role": "b",
+   "layer": "front",
+   "label": {
+    "text": "z̄",
+    "role": "b",
+    "size": "m",
+    "off": -2,
+    "dx": 14,
+    "dy": 14
+   }
+  },
+  {
+   "type": "point",
+   "id": "pn",
+   "at": [
+    "-a",
+    "-b"
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front",
+   "label": {
+    "text": "−z (additive inverse)",
+    "role": "bad",
+    "size": "m",
+    "off": -2,
+    "dx": 14,
+    "dy": 14
+   },
+   "visible": "showNeg>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "vn",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "-a",
+    "-b"
+   ],
+   "role": "bad",
+   "strokeWidth": 2.4,
+   "dash": true,
+   "visible": "showNeg>0.5"
+  },
+  {
+   "type": "text",
+   "id": "negnote",
+   "at": [
+    0,
+    -6.9
+   ],
+   "text": "This is −z, not the conjugate.",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "showNeg>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "z and its mirror image",
+   "text": "The conjugate of \\(z=a+bi\\) is \\(\\bar z=a-bi\\): only the **imaginary** part changes sign. It is the reflection of \\(z\\) in the real axis.",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 2,
+      "mirrorOn": 1,
+      "showNeg": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Sum and difference",
+   "text": "\\(z+\\bar z=2a\\) is real. \\(z-\\bar z=2bi\\) is pure imaginary. For \\(3+2i\\): \\(6\\) and \\(4i\\).",
+   "actions": [
+    {
+     "tween": {
+      "a": 3,
+      "b": 2
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The product is never negative",
+   "text": "\\(z\\bar z=a^2+b^2\\ge0\\). For \\(3+2i\\) it is \\(13\\). For \\(7-6i\\) it is \\(85\\).",
+   "actions": [
+    {
+     "tween": {
+      "a": 3,
+      "b": 2
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A common mistake",
+   "text": "Changing **both** signs gives \\(-z\\), the additive inverse, which sits on the opposite side of the origin.",
+   "actions": [
+    {
+     "set": {
+      "showNeg": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "z",
+   "value": "{{a}} {{if (b)<0|−|+}} {{abs(b)}}i",
+   "role": "a"
+  },
+  {
+   "label": "Conjugate z̄",
+   "value": "{{a}} {{if (-b)<0|−|+}} {{abs(-b)}}i",
+   "role": "b"
+  },
+  {
+   "label": "z + z̄",
+   "value": "{{2*a|int}}",
+   "role": "res"
+  },
+  {
+   "label": "z − z̄",
+   "value": "{{2*b|int}}i",
+   "role": "res"
+  },
+  {
+   "label": "z × z̄",
+   "value": "{{a^2+b^2|int}}",
+   "role": "res"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict the conjugate",
+   "prompt": "What is the conjugate of \\(-5-7i\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "5 + 7i"
+    },
+    {
+     "id": "b",
+     "label": "−5 + 7i"
+    },
+    {
+     "id": "c",
+     "label": "−5 − 7i"
+    },
+    {
+     "id": "d",
+     "label": "5 − 7i"
+    }
+   ],
+   "answer": "b",
+   "hint": "Only one sign changes.",
+   "explain": "The conjugate changes only the sign of the imaginary part: \\(\\overline{-5-7i}=-5+7i\\)."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Make z × z̄ = 25",
+   "prompt": "Keep \\(a=3\\). Which positive integer \\(b\\) makes \\(z\\bar z=25\\)?",
+   "answer": 4,
+   "hint": "\\(z\\bar z=a^2+b^2\\).",
+   "explain": "\\(9+b^2=25\\) gives \\(b^2=16\\), so \\(b=4\\) (also \\(b=-4\\) works).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 3,
+    "b": 1,
+    "showNeg": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Conjugate",
+   "tex": "\\overline{a+bi}=\\role{b}{a-bi},\\qquad z\\bar z=\\role{res}{a^2+b^2}",
+   "text": "z̄ is the reflection of z in the real axis."
+  }
+ ],
+ "takeaways": [
+  "Conjugate: change the sign of the imaginary part only.",
+  "\\(z+\\bar z=2a\\), \\(z-\\bar z=2bi\\), \\(z\\bar z=a^2+b^2\\).",
+  "\\(-z\\) is the additive inverse, not the conjugate."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "a",
+    "b"
+   ],
+   "drag": {
+    "a": "round(px)",
+    "b": "round(py)"
+   },
+   "role": "a",
+   "label": "Drag z"
+  }
+ ]
+}

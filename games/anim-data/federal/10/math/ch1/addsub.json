@@ -1,0 +1,639 @@
+{
+ "id": "g10-math-c1-addsub",
+ "title": "Parallelogram builder",
+ "summary": "Add as a diagonal, subtract as adding the opposite arrow, or chain three arrows head to tail.",
+ "alt": "The complex plane with two arrows and the parallelogram that shows their sum.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   -10,
+   12.8
+  ],
+  "y": [
+   -9,
+   9
+  ],
+  "ratio": 0.789,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, frames and fixed parts.",
+   "legend": false
+  },
+  "a": {
+   "label": "First quantity",
+   "color": "#0E7C86",
+   "text": "The number you set or drag.",
+   "legend": true
+  },
+  "b": {
+   "label": "Second quantity",
+   "color": "#B7791F",
+   "text": "The second number, or a helper.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The answer or the correct picture.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "The common mistake, shown so you can avoid it.",
+   "legend": true
+  },
+  "ghost": {
+   "label": "Reference",
+   "color": "#94a3b8",
+   "text": "Grid, circle or earlier position.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "Operation",
+   "default": 0,
+   "group": "Operation",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Add"
+    },
+    {
+     "value": 1,
+     "label": "Subtract"
+    },
+    {
+     "value": 2,
+     "label": "Head-to-tail (3)"
+    }
+   ]
+  },
+  {
+   "id": "p",
+   "label": "z₁ real",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 4,
+   "group": "z₁"
+  },
+  {
+   "id": "q",
+   "label": "z₁ imaginary",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 2,
+   "group": "z₁"
+  },
+  {
+   "id": "r",
+   "label": "z₂ real",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 2,
+   "group": "z₂"
+  },
+  {
+   "id": "s",
+   "label": "z₂ imaginary",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 3,
+   "group": "z₂"
+  },
+  {
+   "id": "u",
+   "label": "z₃ real",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 1,
+   "group": "z₃ (mode 2)"
+  },
+  {
+   "id": "v",
+   "label": "z₃ imaginary",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": -2,
+   "group": "z₃ (mode 2)"
+  },
+  {
+   "id": "par",
+   "label": "Show the parallelogram",
+   "type": "toggle",
+   "default": 1,
+   "group": "Show",
+   "role": "b"
+  },
+  {
+   "id": "wrong",
+   "label": "Check |z₁+z₂| = |z₁|+|z₂| (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "sg": "mode==1 ? -1 : 1",
+  "wx": "p+sg*r",
+  "wy": "q+sg*s",
+  "wu": "sg*r",
+  "wv": "sg*s",
+  "rx": "mode==2 ? p+r+u : p+sg*r",
+  "ry": "mode==2 ? q+s+v : q+sg*s",
+  "abs_res": "hypot(p+r, q+s)",
+  "abs_sum": "hypot(p,q)+hypot(r,s)"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "numbers": true,
+   "yLabel": "Im",
+   "role": "wall"
+  },
+  {
+   "type": "text",
+   "id": "re_lab_ax",
+   "at": [
+    9.38,
+    0.9
+   ],
+   "text": "Re",
+   "role": "wall",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "vector",
+   "id": "v1",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "p",
+    "q"
+   ],
+   "role": "a",
+   "strokeWidth": 3.6
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "p",
+    "q"
+   ],
+   "r": 7,
+   "role": "a",
+   "layer": "front",
+   "label": {
+    "text": "z₁",
+    "role": "a",
+    "size": "m",
+    "off": -2,
+    "dx": 16,
+    "dy": -16
+   }
+  },
+  {
+   "type": "vector",
+   "id": "v2",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "r",
+    "s"
+   ],
+   "role": "b",
+   "strokeWidth": 3.6,
+   "visible": "mode!=2"
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "r",
+    "s"
+   ],
+   "r": 7,
+   "role": "b",
+   "layer": "front",
+   "label": {
+    "text": "z₂",
+    "role": "b",
+    "size": "m",
+    "off": -2,
+    "dx": 16,
+    "dy": -16
+   },
+   "visible": "mode!=2"
+  },
+  {
+   "type": "vector",
+   "id": "v2n",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "-r",
+    "-s"
+   ],
+   "role": "bad",
+   "strokeWidth": 2.8,
+   "dash": true,
+   "visible": "mode==1"
+  },
+  {
+   "type": "point",
+   "id": "p2n",
+   "at": [
+    "-r",
+    "-s"
+   ],
+   "r": 5,
+   "role": "bad",
+   "layer": "front",
+   "label": {
+    "text": "−z₂",
+    "role": "bad",
+    "size": "m",
+    "off": -2,
+    "dx": -26,
+    "dy": 14
+   },
+   "visible": "mode==1"
+  },
+  {
+   "type": "segment",
+   "id": "pa",
+   "from": [
+    "p",
+    "q"
+   ],
+   "to": [
+    "wx",
+    "wy"
+   ],
+   "role": "b",
+   "strokeWidth": 2.2,
+   "dash": true,
+   "visible": "mode!=2 && par>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "pb",
+   "from": [
+    "wu",
+    "wv"
+   ],
+   "to": [
+    "wx",
+    "wy"
+   ],
+   "role": "a",
+   "strokeWidth": 2.2,
+   "dash": true,
+   "visible": "mode!=2 && par>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "vres",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "rx",
+    "ry"
+   ],
+   "role": "res",
+   "strokeWidth": 4.6,
+   "visible": "mode!=2"
+  },
+  {
+   "type": "point",
+   "id": "pres",
+   "at": [
+    "rx",
+    "ry"
+   ],
+   "r": 8,
+   "role": "res",
+   "layer": "front",
+   "label": {
+    "text": "result",
+    "role": "res",
+    "size": "m",
+    "off": -2,
+    "dx": 18,
+    "dy": -18
+   },
+   "visible": "mode!=2"
+  },
+  {
+   "type": "vector",
+   "id": "t2",
+   "from": [
+    "p",
+    "q"
+   ],
+   "to": [
+    "p+r",
+    "q+s"
+   ],
+   "role": "b",
+   "strokeWidth": 3.2,
+   "visible": "mode==2"
+  },
+  {
+   "type": "vector",
+   "id": "t3",
+   "from": [
+    "p+r",
+    "q+s"
+   ],
+   "to": [
+    "p+r+u",
+    "q+s+v"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.2,
+   "visible": "mode==2"
+  },
+  {
+   "type": "vector",
+   "id": "t1",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "p",
+    "q"
+   ],
+   "role": "a",
+   "strokeWidth": 3.6,
+   "visible": "mode==2"
+  },
+  {
+   "type": "vector",
+   "id": "tres",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "p+r+u",
+    "q+s+v"
+   ],
+   "role": "res",
+   "strokeWidth": 4.6,
+   "visible": "mode==2"
+  },
+  {
+   "type": "point",
+   "id": "p3",
+   "at": [
+    "p+r+u",
+    "q+s+v"
+   ],
+   "r": 8,
+   "role": "res",
+   "layer": "front",
+   "label": {
+    "text": "total",
+    "role": "res",
+    "size": "m",
+    "off": -2,
+    "dx": 18,
+    "dy": -18
+   },
+   "visible": "mode==2"
+  },
+  {
+   "type": "text",
+   "id": "lens",
+   "at": [
+    0,
+    -8.3
+   ],
+   "text": "|z₁ + z₂| = {{abs_res|2}}   but   |z₁| + |z₂| = {{abs_sum|2}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5 && mode!=2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Addition is the diagonal",
+   "text": "Complete the parallelogram on \\(z_1\\) and \\(z_2\\). The diagonal from the origin is \\(z_1+z_2\\): \\((4+2i)+(2+3i)=6+5i\\).",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "p": 4,
+      "q": 2,
+      "r": 2,
+      "s": 3,
+      "par": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Subtract: add the opposite",
+   "text": "To find \\(z_1-z_2\\) first turn \\(z_2\\) through \\(180^\\circ\\) into \\(-z_2\\), then add. \\((4+2i)-(2+3i)=2-i\\).",
+   "actions": [
+    {
+     "set": {
+      "mode": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Another subtraction",
+   "text": "\\((5+3i)-(2-3i)=3+6i\\).",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "p": 5,
+      "q": 3,
+      "r": 2,
+      "s": -3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Three numbers head to tail",
+   "text": "Place the arrows tip to tail. The arrow from the origin to the last tip is the total.",
+   "actions": [
+    {
+     "set": {
+      "mode": 2,
+      "p": 4,
+      "q": 2,
+      "r": 2,
+      "s": 3,
+      "u": 1,
+      "v": -2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Lengths do not simply add",
+   "text": "The side lengths add up to more than the diagonal. \\(|z_1+z_2|\\neq|z_1|+|z_2|\\) in general.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "p": 4,
+      "q": 2,
+      "r": 2,
+      "s": 3,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "z₁",
+   "value": "{{p|int}} {{if (q)<0|−|+}} {{abs(q)|int}}i",
+   "role": "a"
+  },
+  {
+   "label": "z₂",
+   "value": "{{r|int}} {{if (s)<0|−|+}} {{abs(s)|int}}i",
+   "role": "b",
+   "when": "mode!=2"
+  },
+  {
+   "label": "z₃",
+   "value": "{{u|int}} {{if (v)<0|−|+}} {{abs(v)|int}}i",
+   "role": "bad",
+   "when": "mode==2"
+  },
+  {
+   "label": "Result",
+   "value": "{{rx|int}} {{if (ry)<0|−|+}} {{abs(ry)|int}}i",
+   "role": "res"
+  },
+  {
+   "label": "|result|",
+   "value": "{{hypot(rx,ry)|3}}",
+   "role": "wall"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict the sum",
+   "prompt": "What is \\((4+2i)+(2+3i)\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "6 + 5i"
+    },
+    {
+     "id": "b",
+     "label": "2 − i"
+    },
+    {
+     "id": "c",
+     "label": "8 + 6i"
+    },
+    {
+     "id": "d",
+     "label": "6 − 5i"
+    }
+   ],
+   "answer": "a",
+   "hint": "Add the real parts, then the imaginary parts.",
+   "explain": "\\((4+2)+(2+3)i=6+5i\\), the diagonal of the parallelogram.",
+   "set": {
+    "mode": 0,
+    "p": 4,
+    "q": 2,
+    "r": 2,
+    "s": 3,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Choose z₂ so that z₁ + z₂ = 0",
+   "prompt": "With \\(z_1=4+2i\\), what real part must \\(z_2\\) have so that \\(z_1+z_2=0\\)?",
+   "answer": -4,
+   "hint": "The sum is zero when \\(z_2=-z_1\\).",
+   "explain": "\\(z_2=-z_1=-4-2i\\), so its real part is \\(-4\\).",
+   "tolerance": 0.01,
+   "set": {
+    "mode": 0,
+    "p": 4,
+    "q": 2,
+    "wrong": 0
+   }
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Add and subtract",
+   "tex": "z_1\\pm z_2=(a\\pm c)+(b\\pm d)\\,i",
+   "text": "Add: diagonal. Subtract: add −z₂."
+  }
+ ],
+ "takeaways": [
+  "\\(z_1+z_2\\) is the diagonal of the parallelogram.",
+  "\\(z_1-z_2=z_1+(-z_2)\\).",
+  "Side lengths do not add to the diagonal: \\(|z_1+z_2|\\le|z_1|+|z_2|\\)."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or tap Next to follow the idea. Then open the Try it tab: predict first, check, then take the challenge. The red toggle shows the common mistake."
+  }
+ ]
+}
