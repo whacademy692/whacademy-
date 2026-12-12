@@ -1292,6 +1292,20 @@ window.WHA_CONTENT = {
       }
     },
     "10": {
+      "math": {
+        "name": "Mathematics",
+        "code": "MATH",
+        "chapters": [
+          {
+            "n": 1,
+            "unit": 1,
+            "title": "Complex Numbers",
+            "notes": "https://whacademypk.com/notes/class-10/math/complex-numbers.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/complex_numbers"
+          }
+        ]
+      },
       "chem": {
         "name": "Chemistry",
         "code": "CHEM",

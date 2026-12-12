@@ -21,7 +21,7 @@
 // v187: Class 11 Physics Unit 9 (Waves) animations, 3-D models, solved exercise and advanced-game questions added.
 // v188: Class 11 Physics Unit 9 (Waves) and Unit 10 (Electrostatics) game content + notes pages added.
 // v189: Class 11 Physics Unit 10 (Electrostatics) animations, 3-D models, solved exercise and advanced-game questions added.
-const CACHE_VERSION = 'wha-v189';
+const CACHE_VERSION = 'wha-v190';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
