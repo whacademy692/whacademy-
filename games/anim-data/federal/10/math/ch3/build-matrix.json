@@ -1,0 +1,1330 @@
+{
+ "id": "g10-math-c3-build-matrix",
+ "title": "Build a matrix and read its order",
+ "summary": "Change the rows and columns and watch the order, the entry names and the transpose update.",
+ "alt": "Build a matrix and read its order: Change the rows and columns and watch the order, the entry names and the transpose update.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   0,
+   70
+  ],
+  "y": [
+   -3,
+   62
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The matrices and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Row / column",
+   "color": "#0E7C86",
+   "text": "The row and the column being used right now.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The entry or answer to look at.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / negative",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or negative.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / positive",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or positive.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "rows",
+   "label": "Rows (m)",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 2,
+   "group": "Build the matrix",
+   "hint": "How many horizontal lines of numbers.",
+   "role": "flow"
+  },
+  {
+   "id": "cols",
+   "label": "Columns (n)",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 3,
+   "group": "Build the matrix",
+   "hint": "How many vertical lines of numbers.",
+   "role": "flow"
+  },
+  {
+   "id": "tr",
+   "label": "Transpose (swap rows and columns)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Build the matrix",
+   "hint": "Each row of Q becomes a column of Q-transpose."
+  },
+  {
+   "id": "ri",
+   "label": "Entry: row i",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 1,
+   "group": "Pick an entry",
+   "hint": "The first number of a(i,j) is the ROW.",
+   "role": "hi"
+  },
+  {
+   "id": "cj",
+   "label": "Entry: column j",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 1,
+   "group": "Pick an entry",
+   "hint": "The second number of a(i,j) is the COLUMN.",
+   "role": "hi"
+  },
+  {
+   "id": "wrong",
+   "label": "Show the wrong idea (columns × rows)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to see why this rule fails."
+  }
+ ],
+ "derived": {
+  "t11": 95,
+  "t12": 93,
+  "t13": 96,
+  "t14": 92,
+  "t21": 97,
+  "t22": 90,
+  "t23": 94,
+  "t24": 89,
+  "t31": 91,
+  "t32": 88,
+  "t33": 99,
+  "t34": 85,
+  "t41": 86,
+  "t42": 94,
+  "t43": 90,
+  "t44": 87,
+  "rs": "tr>0.5 ? cols : rows",
+  "cs": "tr>0.5 ? rows : cols",
+  "o1": "wrong>0.5 ? cs : rs",
+  "o2": "wrong>0.5 ? rs : cs",
+  "kd": "rs==cs ? 1 : (rs==1 ? 2 : (cs==1 ? 3 : 4))",
+  "sel": "(ri-1==0 ? (cj-1==0 ? t11 : (cj-1==1 ? t12 : (cj-1==2 ? t13 : t14))) : (ri-1==1 ? (cj-1==0 ? t21 : (cj-1==1 ? t22 : (cj-1==2 ? t23 : t24))) : (ri-1==2 ? (cj-1==0 ? t31 : (cj-1==1 ? t32 : (cj-1==2 ? t33 : t34))) : (cj-1==0 ? t41 : (cj-1==1 ? t42 : (cj-1==2 ? t43 : t44))))))",
+  "okSel": "(ri<=rows && cj<=cols) ? 1 : 0",
+  "hp": "tr>0.5 ? cj-1 : ri-1",
+  "hq": "tr>0.5 ? ri-1 : cj-1"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "hl",
+   "x": "13.1+11*hq",
+   "y": "42-8.5*hp-3.9",
+   "w": 10.0,
+   "h": 7.8,
+   "role": "hi",
+   "fill": "hi",
+   "strokeWidth": 3,
+   "fillOpacity": 0.35,
+   "visible": "okSel>0.5",
+   "layer": "back"
+  },
+  {
+   "type": "text",
+   "id": "rl0",
+   "at": [
+    6.5,
+    42.0
+   ],
+   "text": "R1",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "0<rs"
+  },
+  {
+   "type": "segment",
+   "id": "rb0",
+   "from": [
+    10.4,
+    38.7
+   ],
+   "to": [
+    10.4,
+    45.3
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "0<rs"
+  },
+  {
+   "type": "text",
+   "id": "rl1",
+   "at": [
+    6.5,
+    33.5
+   ],
+   "text": "R2",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "1<rs"
+  },
+  {
+   "type": "segment",
+   "id": "rb1",
+   "from": [
+    10.4,
+    30.2
+   ],
+   "to": [
+    10.4,
+    36.8
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "1<rs"
+  },
+  {
+   "type": "text",
+   "id": "rl2",
+   "at": [
+    6.5,
+    25.0
+   ],
+   "text": "R3",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "2<rs"
+  },
+  {
+   "type": "segment",
+   "id": "rb2",
+   "from": [
+    10.4,
+    21.7
+   ],
+   "to": [
+    10.4,
+    28.3
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "2<rs"
+  },
+  {
+   "type": "text",
+   "id": "rl3",
+   "at": [
+    6.5,
+    16.5
+   ],
+   "text": "R4",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "3<rs"
+  },
+  {
+   "type": "segment",
+   "id": "rb3",
+   "from": [
+    10.4,
+    13.2
+   ],
+   "to": [
+    10.4,
+    19.8
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "3<rs"
+  },
+  {
+   "type": "text",
+   "id": "cl0",
+   "at": [
+    18.5,
+    53.6
+   ],
+   "text": "C1",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "0<cs"
+  },
+  {
+   "type": "segment",
+   "id": "cb0",
+   "from": [
+    14.5,
+    49.6
+   ],
+   "to": [
+    22.5,
+    49.6
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "0<cs"
+  },
+  {
+   "type": "text",
+   "id": "cl1",
+   "at": [
+    29.5,
+    53.6
+   ],
+   "text": "C2",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "1<cs"
+  },
+  {
+   "type": "segment",
+   "id": "cb1",
+   "from": [
+    25.5,
+    49.6
+   ],
+   "to": [
+    33.5,
+    49.6
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "1<cs"
+  },
+  {
+   "type": "text",
+   "id": "cl2",
+   "at": [
+    40.5,
+    53.6
+   ],
+   "text": "C3",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "2<cs"
+  },
+  {
+   "type": "segment",
+   "id": "cb2",
+   "from": [
+    36.5,
+    49.6
+   ],
+   "to": [
+    44.5,
+    49.6
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "2<cs"
+  },
+  {
+   "type": "text",
+   "id": "cl3",
+   "at": [
+    51.5,
+    53.6
+   ],
+   "text": "C4",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "3<cs"
+  },
+  {
+   "type": "segment",
+   "id": "cb3",
+   "from": [
+    47.5,
+    49.6
+   ],
+   "to": [
+    55.5,
+    49.6
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "3<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx00",
+   "x": 13.4,
+   "y": 38.2,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "0<rs && 0<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v00",
+   "at": [
+    18.5,
+    42.0
+   ],
+   "text": "{{tr>0.5 ? t11 : t11|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<rs && 0<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx01",
+   "x": 24.4,
+   "y": 38.2,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "0<rs && 1<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v01",
+   "at": [
+    29.5,
+    42.0
+   ],
+   "text": "{{tr>0.5 ? t21 : t12|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<rs && 1<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx02",
+   "x": 35.4,
+   "y": 38.2,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "0<rs && 2<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v02",
+   "at": [
+    40.5,
+    42.0
+   ],
+   "text": "{{tr>0.5 ? t31 : t13|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<rs && 2<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx03",
+   "x": 46.4,
+   "y": 38.2,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "0<rs && 3<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v03",
+   "at": [
+    51.5,
+    42.0
+   ],
+   "text": "{{tr>0.5 ? t41 : t14|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<rs && 3<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx10",
+   "x": 13.4,
+   "y": 29.7,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "1<rs && 0<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v10",
+   "at": [
+    18.5,
+    33.5
+   ],
+   "text": "{{tr>0.5 ? t12 : t21|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<rs && 0<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx11",
+   "x": 24.4,
+   "y": 29.7,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "1<rs && 1<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v11",
+   "at": [
+    29.5,
+    33.5
+   ],
+   "text": "{{tr>0.5 ? t22 : t22|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<rs && 1<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx12",
+   "x": 35.4,
+   "y": 29.7,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "1<rs && 2<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v12",
+   "at": [
+    40.5,
+    33.5
+   ],
+   "text": "{{tr>0.5 ? t32 : t23|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<rs && 2<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx13",
+   "x": 46.4,
+   "y": 29.7,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "1<rs && 3<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v13",
+   "at": [
+    51.5,
+    33.5
+   ],
+   "text": "{{tr>0.5 ? t42 : t24|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<rs && 3<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx20",
+   "x": 13.4,
+   "y": 21.2,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "2<rs && 0<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v20",
+   "at": [
+    18.5,
+    25.0
+   ],
+   "text": "{{tr>0.5 ? t13 : t31|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<rs && 0<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx21",
+   "x": 24.4,
+   "y": 21.2,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "2<rs && 1<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v21",
+   "at": [
+    29.5,
+    25.0
+   ],
+   "text": "{{tr>0.5 ? t23 : t32|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<rs && 1<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx22",
+   "x": 35.4,
+   "y": 21.2,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "2<rs && 2<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v22",
+   "at": [
+    40.5,
+    25.0
+   ],
+   "text": "{{tr>0.5 ? t33 : t33|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<rs && 2<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx23",
+   "x": 46.4,
+   "y": 21.2,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "2<rs && 3<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v23",
+   "at": [
+    51.5,
+    25.0
+   ],
+   "text": "{{tr>0.5 ? t43 : t34|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<rs && 3<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx30",
+   "x": 13.4,
+   "y": 12.7,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "3<rs && 0<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v30",
+   "at": [
+    18.5,
+    16.5
+   ],
+   "text": "{{tr>0.5 ? t14 : t41|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "3<rs && 0<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx31",
+   "x": 24.4,
+   "y": 12.7,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "3<rs && 1<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v31",
+   "at": [
+    29.5,
+    16.5
+   ],
+   "text": "{{tr>0.5 ? t24 : t42|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "3<rs && 1<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx32",
+   "x": 35.4,
+   "y": 12.7,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "3<rs && 2<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v32",
+   "at": [
+    40.5,
+    16.5
+   ],
+   "text": "{{tr>0.5 ? t34 : t43|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "3<rs && 2<cs"
+  },
+  {
+   "type": "rect",
+   "id": "bx33",
+   "x": 46.4,
+   "y": 12.7,
+   "w": 10.2,
+   "h": 7.6,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.07,
+   "visible": "3<rs && 3<cs",
+   "pick": true
+  },
+  {
+   "type": "text",
+   "id": "v33",
+   "at": [
+    51.5,
+    16.5
+   ],
+   "text": "{{tr>0.5 ? t44 : t44|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "3<rs && 3<cs"
+  },
+  {
+   "type": "segment",
+   "id": "bklv",
+   "from": [
+    "12.0",
+    "46.8"
+   ],
+   "to": [
+    "12.0",
+    "42-8.5*(rs-1)-4.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bklt",
+   "from": [
+    "12.0",
+    "46.8"
+   ],
+   "to": [
+    "(12.0)+(1.1)",
+    "46.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bklb",
+   "from": [
+    "12.0",
+    "42-8.5*(rs-1)-4.8"
+   ],
+   "to": [
+    "(12.0)+(1.1)",
+    "42-8.5*(rs-1)-4.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bkrv",
+   "from": [
+    "14+11*cs",
+    "46.8"
+   ],
+   "to": [
+    "14+11*cs",
+    "42-8.5*(rs-1)-4.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bkrt",
+   "from": [
+    "14+11*cs",
+    "46.8"
+   ],
+   "to": [
+    "(14+11*cs)+(-1.1)",
+    "46.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bkrb",
+   "from": [
+    "14+11*cs",
+    "42-8.5*(rs-1)-4.8"
+   ],
+   "to": [
+    "(14+11*cs)+(-1.1)",
+    "42-8.5*(rs-1)-4.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "ord",
+   "at": [
+    "35",
+    59
+   ],
+   "text": "Order  {{o1|int}} × {{o2|int}}",
+   "role": "str",
+   "size": "xl",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ordw",
+   "at": [
+    "35",
+    59
+   ],
+   "text": "Order  {{o1|int}} × {{o2|int}}",
+   "role": "bad",
+   "size": "xl",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "mname",
+   "at": [
+    63,
+    56
+   ],
+   "text": "{{if tr>0.5|\\(Q^t\\)|\\(Q\\)}}",
+   "role": "str",
+   "size": "xl",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "selname",
+   "at": [
+    35,
+    9
+   ],
+   "text": "\\(a_{ {{ri|int}} {{cj|int}} }\\) = {{sel|int}}   (row {{ri|int}}, column {{cj|int}})",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okSel>0.5"
+  },
+  {
+   "type": "text",
+   "id": "trnote",
+   "at": [
+    35,
+    4.5
+   ],
+   "text": "In Q^t this entry moves to row {{cj|int}}, column {{ri|int}}",
+   "role": "flow",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "tr>0.5 && okSel>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wrongnote",
+   "at": [
+    35,
+    0
+   ],
+   "text": "Wrong rule: rows come first. Q has {{rs|int}} rows.",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Meet the matrix Q",
+   "text": "The matrix\n\\[Q=\\begin{bmatrix}95&93&96\\\\97&90&94\\end{bmatrix}\\]\nhas **2 rows** and **3 columns**, so its order is \\(2\\times3\\): rows first, then columns.",
+   "actions": [
+    {
+     "set": {
+      "rows": 2,
+      "cols": 3,
+      "tr": 0,
+      "wrong": 0,
+      "ri": 1,
+      "cj": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** Before the picture changes: what is the order of a matrix with 4 rows and 2 columns?",
+   "actions": [
+    {
+     "set": {
+      "rows": 2,
+      "cols": 3,
+      "tr": 0,
+      "wrong": 0,
+      "ri": 1,
+      "cj": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c0"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: 4 rows, 2 columns",
+   "text": "Now the grid has **4 rows** and **2 columns**: order \\(4\\times2\\). The order is always **rows × columns**.",
+   "actions": [
+    {
+     "set": {
+      "rows": 4,
+      "cols": 2,
+      "tr": 0,
+      "wrong": 0,
+      "ri": 1,
+      "cj": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Name an entry",
+   "text": "\\(a_{23}\\) means **row 2, column 3**. In \\(Q\\) it is \\(a_{23}=94\\). The first number is the row, the second is the column.",
+   "actions": [
+    {
+     "set": {
+      "rows": 2,
+      "cols": 3,
+      "tr": 0,
+      "wrong": 0,
+      "ri": 2,
+      "cj": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Transpose",
+   "text": "\\(Q^t\\) turns each row of \\(Q\\) into a column. Its order is \\(3\\times2\\), and the entry \\(94\\) moves from row 2, column 3 to row 3, column 2.",
+   "actions": [
+    {
+     "set": {
+      "rows": 2,
+      "cols": 3,
+      "tr": 1,
+      "wrong": 0,
+      "ri": 2,
+      "cj": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"order = columns × rows\". That would call \\(Q\\) a \\(3\\times2\\) matrix, but \\(Q\\) has only 2 rows. Rows always come first.",
+   "actions": [
+    {
+     "set": {
+      "rows": 2,
+      "cols": 3,
+      "tr": 0,
+      "wrong": 1,
+      "ri": 1,
+      "cj": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c0",
+   "type": "choice",
+   "title": "Predict the order",
+   "prompt": "A matrix has **4 rows** and **2 columns**. What is its order?",
+   "options": [
+    {
+     "id": "a",
+     "label": "4 × 2"
+    },
+    {
+     "id": "b",
+     "label": "2 × 4"
+    },
+    {
+     "id": "c",
+     "label": "8"
+    },
+    {
+     "id": "d",
+     "label": "6"
+    }
+   ],
+   "answer": "a",
+   "hint": "Rows first, then columns.",
+   "explain": "Order = rows × columns = \\(4\\times2\\).",
+   "set": {
+    "rows": 2,
+    "cols": 3,
+    "tr": 0,
+    "wrong": 0,
+    "ri": 1,
+    "cj": 1
+   }
+  },
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Read an entry",
+   "prompt": "Which entry sits in **row 2, column 3** of \\(Q\\)?",
+   "answer": 94,
+   "hint": "Go down to row 2, then across to column 3.",
+   "explain": "\\(a_{23}=94\\).",
+   "tolerance": 0.01,
+   "set": {
+    "rows": 2,
+    "cols": 3,
+    "tr": 0,
+    "wrong": 0,
+    "ri": 1,
+    "cj": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Order of the transpose",
+   "prompt": "What is the order of \\(Q^t\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "2 × 3"
+    },
+    {
+     "id": "b",
+     "label": "3 × 2"
+    },
+    {
+     "id": "c",
+     "label": "6 × 1"
+    },
+    {
+     "id": "d",
+     "label": "3 × 3"
+    }
+   ],
+   "answer": "b",
+   "hint": "Rows and columns swap.",
+   "explain": "\\(Q\\) is \\(2\\times3\\), so \\(Q^t\\) is \\(3\\times2\\).",
+   "set": {
+    "rows": 2,
+    "cols": 3,
+    "tr": 0,
+    "wrong": 0,
+    "ri": 1,
+    "cj": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "pick",
+   "title": "Tap the entry",
+   "prompt": "Tap the entry \\(a_{12}\\) of \\(Q\\) (row 1, column 2).",
+   "answer": "bx01",
+   "hint": "Row 1 is the top row. Column 2 is the middle one.",
+   "explain": "\\(a_{12}=93\\): top row, middle column.",
+   "set": {
+    "rows": 2,
+    "cols": 3,
+    "tr": 0,
+    "wrong": 0,
+    "ri": 1,
+    "cj": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Order",
+   "value": "{{o1|int}} × {{o2|int}}",
+   "role": "str"
+  },
+  {
+   "label": "Type",
+   "value": "square",
+   "role": "good",
+   "when": "kd==1"
+  },
+  {
+   "label": "Type",
+   "value": "row matrix",
+   "role": "flow",
+   "when": "kd==2"
+  },
+  {
+   "label": "Type",
+   "value": "column matrix",
+   "role": "flow",
+   "when": "kd==3"
+  },
+  {
+   "label": "Type",
+   "value": "rectangular",
+   "role": "str",
+   "when": "kd==4"
+  },
+  {
+   "label": "Selected entry",
+   "value": "a({{ri|int}},{{cj|int}}) = {{sel|int}}",
+   "role": "hi",
+   "when": "okSel>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Order",
+   "tex": "\\text{order}=\\role{flow}{m}\\times\\role{flow}{n}=\\text{rows}\\times\\text{columns}",
+   "text": "Say the rows first."
+  },
+  {
+   "title": "Position of an entry",
+   "tex": "a_{\\role{hi}{i}\\,\\role{hi}{j}}:\\ \\text{row } i,\\ \\text{column } j",
+   "text": "The first number is the row."
+  },
+  {
+   "title": "Transpose",
+   "tex": "Q^t:\\ \\text{order } m\\times n\\ \\to\\ n\\times m",
+   "text": "Rows become columns."
+  }
+ ],
+ "takeaways": [
+  "**Order = rows × columns.** Rows come first.",
+  "**a(i,j)** is in row i, column j.",
+  "The transpose swaps rows and columns, so \\(m\\times n\\) becomes \\(n\\times m\\)."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Make a column matrix (3 rows, 1 column) and a row matrix (1 row, 4 columns). Which one is square?"
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "Q (book matrix)",
+   "values": {
+    "rows": 2,
+    "cols": 3,
+    "tr": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "4 rows, 2 columns",
+   "values": {
+    "rows": 4,
+    "cols": 2,
+    "tr": 0
+   }
+  },
+  {
+   "name": "Square 3 × 3",
+   "values": {
+    "rows": 3,
+    "cols": 3,
+    "tr": 0
+   }
+  },
+  {
+   "name": "Row matrix 1 × 4",
+   "values": {
+    "rows": 1,
+    "cols": 4,
+    "tr": 0
+   }
+  },
+  {
+   "name": "Column matrix 3 × 1",
+   "values": {
+    "rows": 3,
+    "cols": 1,
+    "tr": 0
+   }
+  }
+ ]
+}

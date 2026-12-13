@@ -1,0 +1,1253 @@
+{
+ "id": "g10-math-c3-det-inverse-studio",
+ "title": "Determinant and inverse studio",
+ "summary": "Build ad − bc, the adjoint and the inverse step by step, then check A times its inverse.",
+ "alt": "Determinant and inverse studio: Build ad − bc, the adjoint and the inverse step by step, then check A times its inverse.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   62
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The matrices and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Row / column",
+   "color": "#0E7C86",
+   "text": "The row and the column being used right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / positive",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or positive.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / negative",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or negative.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The entry or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (top left)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 5,
+   "group": "Matrix A = [a b ; c d]",
+   "role": "str"
+  },
+  {
+   "id": "b",
+   "label": "b (top right)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 4,
+   "group": "Matrix A = [a b ; c d]",
+   "role": "str"
+  },
+  {
+   "id": "c",
+   "label": "c (bottom left)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 3,
+   "group": "Matrix A = [a b ; c d]",
+   "role": "str"
+  },
+  {
+   "id": "d",
+   "label": "d (bottom right)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 7,
+   "group": "Matrix A = [a b ; c d]",
+   "role": "str"
+  },
+  {
+   "id": "stage",
+   "label": "How far to go (0 to 4)",
+   "min": 0,
+   "max": 4,
+   "step": 1,
+   "default": 0,
+   "group": "Steps",
+   "hint": "1 diagonals, 2 adjoint, 3 inverse, 4 check.",
+   "role": "flow"
+  },
+  {
+   "id": "wrong",
+   "label": "Show the wrong idea (negate everything)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to see why it fails."
+  }
+ ],
+ "derived": {
+  "D": "a*d-b*c",
+  "P1": "a*d",
+  "P2": "b*c",
+  "ok": "(a*d-b*c)!=0 ? 1 : 0",
+  "Dn": "(a*d-b*c)!=0 ? (a*d-b*c) : 1",
+  "ad11": "wrong>0.5 ? 0-d : d",
+  "ad12": "0-b",
+  "ad21": "0-c",
+  "ad22": "wrong>0.5 ? 0-a : a",
+  "k11": "a*ad11 + b*ad21",
+  "k12": "a*ad12 + b*ad22",
+  "k21": "c*ad11 + d*ad21",
+  "k22": "c*ad12 + d*ad22",
+  "okI": "(k12==0 && k21==0 && k11==k22 && k11!=0) ? 1 : 0",
+  "sg": "Dn<0 ? -1 : 1",
+  "g11": "gcd(abs(ad11),abs(Dn))==0 ? 1 : gcd(abs(ad11),abs(Dn))",
+  "nn11": "sg*ad11/g11",
+  "dd11": "sg*Dn/g11",
+  "g12": "gcd(abs(ad12),abs(Dn))==0 ? 1 : gcd(abs(ad12),abs(Dn))",
+  "nn12": "sg*ad12/g12",
+  "dd12": "sg*Dn/g12",
+  "g21": "gcd(abs(ad21),abs(Dn))==0 ? 1 : gcd(abs(ad21),abs(Dn))",
+  "nn21": "sg*ad21/g21",
+  "dd21": "sg*Dn/g21",
+  "g22": "gcd(abs(ad22),abs(Dn))==0 ? 1 : gcd(abs(ad22),abs(Dn))",
+  "nn22": "sg*ad22/g22",
+  "dd22": "sg*Dn/g22"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "dg1",
+   "from": [
+    5.6,
+    48.6
+   ],
+   "to": [
+    22.4,
+    33.2
+   ],
+   "role": "good",
+   "strokeWidth": 2.6,
+   "visible": "stage>0.5",
+   "layer": "back"
+  },
+  {
+   "type": "segment",
+   "id": "dg2",
+   "from": [
+    22.4,
+    48.6
+   ],
+   "to": [
+    5.6,
+    33.2
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "visible": "stage>0.5",
+   "layer": "back"
+  },
+  {
+   "type": "text",
+   "id": "Aa",
+   "at": [
+    9.5,
+    45.4
+   ],
+   "text": "{{a|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "Ab",
+   "at": [
+    18.5,
+    45.4
+   ],
+   "text": "{{b|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "Ac",
+   "at": [
+    9.5,
+    36.4
+   ],
+   "text": "{{c|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "Ad",
+   "at": [
+    18.5,
+    36.4
+   ],
+   "text": "{{d|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "bAlv",
+   "from": [
+    4.4,
+    50.2
+   ],
+   "to": [
+    4.4,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bAlt",
+   "from": [
+    4.4,
+    50.2
+   ],
+   "to": [
+    5.5,
+    50.2
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bAlb",
+   "from": [
+    4.4,
+    31.8
+   ],
+   "to": [
+    5.5,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bArv",
+   "from": [
+    23.6,
+    50.2
+   ],
+   "to": [
+    23.6,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bArt",
+   "from": [
+    23.6,
+    50.2
+   ],
+   "to": [
+    22.5,
+    50.2
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bArb",
+   "from": [
+    23.6,
+    31.8
+   ],
+   "to": [
+    22.5,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "tA",
+   "at": [
+    14,
+    54.4
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "J11",
+   "at": [
+    35.5,
+    45.4
+   ],
+   "text": "{{ad11|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "J12",
+   "at": [
+    44.5,
+    45.4
+   ],
+   "text": "{{ad12|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "J21",
+   "at": [
+    35.5,
+    36.4
+   ],
+   "text": "{{ad21|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "J22",
+   "at": [
+    44.5,
+    36.4
+   ],
+   "text": "{{ad22|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "bJlv",
+   "from": [
+    30.4,
+    50.2
+   ],
+   "to": [
+    30.4,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "bJlt",
+   "from": [
+    30.4,
+    50.2
+   ],
+   "to": [
+    31.5,
+    50.2
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "bJlb",
+   "from": [
+    30.4,
+    31.8
+   ],
+   "to": [
+    31.5,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "bJrv",
+   "from": [
+    49.6,
+    50.2
+   ],
+   "to": [
+    49.6,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "bJrt",
+   "from": [
+    49.6,
+    50.2
+   ],
+   "to": [
+    48.5,
+    50.2
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "bJrb",
+   "from": [
+    49.6,
+    31.8
+   ],
+   "to": [
+    48.5,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tJ",
+   "at": [
+    40,
+    54.4
+   ],
+   "text": "adj A",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "Ni11",
+   "at": [
+    60.5,
+    45.4
+   ],
+   "text": "{{nn11|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5 && dd11==1"
+  },
+  {
+   "type": "text",
+   "id": "Nf11",
+   "at": [
+    60.5,
+    45.4
+   ],
+   "text": "\\(\\dfrac{ {{nn11|int}} }{ {{dd11|int}} }\\)",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5 && dd11!=1"
+  },
+  {
+   "type": "text",
+   "id": "Ni12",
+   "at": [
+    71.5,
+    45.4
+   ],
+   "text": "{{nn12|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5 && dd12==1"
+  },
+  {
+   "type": "text",
+   "id": "Nf12",
+   "at": [
+    71.5,
+    45.4
+   ],
+   "text": "\\(\\dfrac{ {{nn12|int}} }{ {{dd12|int}} }\\)",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5 && dd12!=1"
+  },
+  {
+   "type": "text",
+   "id": "Ni21",
+   "at": [
+    60.5,
+    36.4
+   ],
+   "text": "{{nn21|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5 && dd21==1"
+  },
+  {
+   "type": "text",
+   "id": "Nf21",
+   "at": [
+    60.5,
+    36.4
+   ],
+   "text": "\\(\\dfrac{ {{nn21|int}} }{ {{dd21|int}} }\\)",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5 && dd21!=1"
+  },
+  {
+   "type": "text",
+   "id": "Ni22",
+   "at": [
+    71.5,
+    36.4
+   ],
+   "text": "{{nn22|int}}",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5 && dd22==1"
+  },
+  {
+   "type": "text",
+   "id": "Nf22",
+   "at": [
+    71.5,
+    36.4
+   ],
+   "text": "\\(\\dfrac{ {{nn22|int}} }{ {{dd22|int}} }\\)",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5 && dd22!=1"
+  },
+  {
+   "type": "segment",
+   "id": "bNlv",
+   "from": [
+    54.4,
+    50.2
+   ],
+   "to": [
+    54.4,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5 && ok>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bNlt",
+   "from": [
+    54.4,
+    50.2
+   ],
+   "to": [
+    55.5,
+    50.2
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5 && ok>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bNlb",
+   "from": [
+    54.4,
+    31.8
+   ],
+   "to": [
+    55.5,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5 && ok>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bNrv",
+   "from": [
+    77.6,
+    50.2
+   ],
+   "to": [
+    77.6,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5 && ok>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bNrt",
+   "from": [
+    77.6,
+    50.2
+   ],
+   "to": [
+    76.5,
+    50.2
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5 && ok>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bNrb",
+   "from": [
+    77.6,
+    31.8
+   ],
+   "to": [
+    76.5,
+    31.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "tN",
+   "at": [
+    66,
+    54.4
+   ],
+   "text": "\\(A^{-1}\\)",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "stg",
+   "at": [
+    40,
+    59.6
+   ],
+   "text": "non-singular: |A| ≠ 0, so A has an inverse",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "stb",
+   "at": [
+    40,
+    59.6
+   ],
+   "text": "singular: |A| = 0, so A has no inverse",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "p1",
+   "at": [
+    15,
+    28.8
+   ],
+   "text": "a × d = {{P1|int}}",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "p2",
+   "at": [
+    15,
+    24.4
+   ],
+   "text": "b × c = {{P2|int}}",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "p3",
+   "at": [
+    15,
+    19.4
+   ],
+   "text": "|A| = ad − bc = {{D|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "j1",
+   "at": [
+    40,
+    28.8
+   ],
+   "text": "swap a and d",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "j2",
+   "at": [
+    40,
+    24.4
+   ],
+   "text": "flip the signs of b, c",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "jw",
+   "at": [
+    40,
+    26.6
+   ],
+   "text": "negate all (wrong!)",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "at": [
+    66,
+    28.8
+   ],
+   "text": "(1/{{D|int}}) × adj A",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "at": [
+    66,
+    40.5
+   ],
+   "text": "no inverse:",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "at": [
+    66,
+    35.5
+   ],
+   "text": "cannot divide by 0",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "c1",
+   "at": [
+    40,
+    11.2
+   ],
+   "text": "A × adj A = [ {{k11|int}}  {{k12|int}} ;  {{k21|int}}  {{k22|int}} ]",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>3.5"
+  },
+  {
+   "type": "text",
+   "id": "c2",
+   "at": [
+    40,
+    6.2
+   ],
+   "text": "= {{k11|int}} × I, so dividing by {{k11|int}} gives I ✓",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>3.5 && okI>0.5"
+  },
+  {
+   "type": "text",
+   "id": "c3",
+   "at": [
+    40,
+    6.2
+   ],
+   "text": "not a number × I: this is NOT the inverse ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>3.5 && okI<0.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "c4",
+   "at": [
+    40,
+    6.2
+   ],
+   "text": "the product is 0, never I: no inverse",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>3.5 && ok<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A matrix",
+   "text": "\\[A=\\begin{bmatrix}5&4\\\\3&7\\end{bmatrix}\\]Does \\(A\\) have an inverse? We build \\(|A|\\), then \\(\\operatorname{adj}A\\), then \\(A^{-1}\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": 4,
+      "c": 3,
+      "d": 7,
+      "stage": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** The matrix \\(\\begin{bmatrix}9&3\\\\6&2\\end{bmatrix}\\) is shown. Will it have an inverse?",
+   "actions": [
+    {
+     "set": {
+      "a": 9,
+      "b": 3,
+      "c": 6,
+      "d": 2,
+      "stage": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Determinant",
+   "text": "Multiply the diagonals: \\(a\\times d=5\\times7=35\\) (green) and \\(b\\times c=4\\times3=12\\) (red). \\[|A|=ad-bc=35-12=23\\neq0\\] so \\(A\\) is **non-singular**.",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": 4,
+      "c": 3,
+      "d": 7,
+      "stage": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The adjoint",
+   "text": "Swap \\(a\\) and \\(d\\), and flip the signs of \\(b\\) and \\(c\\): \\[\\operatorname{adj}A=\\begin{bmatrix}7&-4\\\\-3&5\\end{bmatrix}\\]",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": 4,
+      "c": 3,
+      "d": 7,
+      "stage": 2,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The inverse",
+   "text": "Divide every entry by \\(|A|=23\\): \\[A^{-1}=\\dfrac1{23}\\begin{bmatrix}7&-4\\\\-3&5\\end{bmatrix}\\]",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": 4,
+      "c": 3,
+      "d": 7,
+      "stage": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Check",
+   "text": "\\(A\\cdot\\operatorname{adj}A=23\\,I\\), so \\(A\\cdot A^{-1}=I\\). The check works.",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": 4,
+      "c": 3,
+      "d": 7,
+      "stage": 4,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "A singular matrix",
+   "text": "For \\(\\begin{bmatrix}9&3\\\\6&2\\end{bmatrix}\\): \\(|A|=18-18=0\\). We cannot divide by 0, so there is **no inverse**.",
+   "actions": [
+    {
+     "set": {
+      "a": 9,
+      "b": 3,
+      "c": 6,
+      "d": 2,
+      "stage": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Fractions are fine",
+   "text": "For \\(\\begin{bmatrix}5&2\\\\6&3\\end{bmatrix}\\): \\(|A|=15-12=3\\), so \\[A^{-1}=\\dfrac13\\begin{bmatrix}3&-2\\\\-6&5\\end{bmatrix}=\\begin{bmatrix}1&-\\frac23\\\\-2&\\frac53\\end{bmatrix}\\]",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": 2,
+      "c": 6,
+      "d": 3,
+      "stage": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"negate everything\". Then \\(A\\cdot(\\text{this matrix})\\) is not a number times \\(I\\), so it cannot be the inverse. Only \\(b\\) and \\(c\\) change sign; \\(a\\) and \\(d\\) swap places.",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": 4,
+      "c": 3,
+      "d": 7,
+      "stage": 4,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Will it have an inverse?",
+   "prompt": "\\(A=\\begin{bmatrix}9&3\\\\6&2\\end{bmatrix}\\). Does \\(A^{-1}\\) exist?",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "answer": "no",
+   "hint": "Find \\(ad-bc\\).",
+   "explain": "\\(|A|=9\\times2-3\\times6=0\\): singular, no inverse.",
+   "set": {
+    "a": 9,
+    "b": 3,
+    "c": 6,
+    "d": 2,
+    "stage": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Find |A|",
+   "prompt": "\\(A=\\begin{bmatrix}5&4\\\\3&7\\end{bmatrix}\\). Type \\(|A|\\).",
+   "answer": 23,
+   "hint": "\\(ad-bc\\).",
+   "explain": "\\(5\\times7-4\\times3=23\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 5,
+    "b": 4,
+    "c": 3,
+    "d": 7,
+    "stage": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Make it singular",
+   "prompt": "For \\(\\begin{bmatrix}6&3\\\\c&2\\end{bmatrix}\\) which value of \\(c\\) makes the matrix singular?",
+   "answer": 4,
+   "hint": "Solve \\(6\\times2-3c=0\\).",
+   "explain": "\\(12-3c=0\\) gives \\(c=4\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 6,
+    "b": 3,
+    "c": 1,
+    "d": 2,
+    "stage": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Another determinant",
+   "prompt": "\\(A=\\begin{bmatrix}5&4\\\\2&6\\end{bmatrix}\\). Type \\(|A|\\).",
+   "answer": 22,
+   "hint": "\\(ad-bc\\).",
+   "explain": "\\(30-8=22\\), so \\(A^{-1}=\\frac1{22}\\begin{bmatrix}6&-4\\\\-2&5\\end{bmatrix}\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 5,
+    "b": 4,
+    "c": 2,
+    "d": 6,
+    "stage": 0,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "|A|",
+   "value": "{{D|int}}",
+   "role": "str",
+   "when": "stage>0.5"
+  },
+  {
+   "label": "Matrix",
+   "value": "non-singular",
+   "role": "good",
+   "when": "stage>0.5 && ok>0.5"
+  },
+  {
+   "label": "Matrix",
+   "value": "singular",
+   "role": "bad",
+   "when": "stage>0.5 && ok<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Determinant",
+   "tex": "|A|=\\role{good}{ad}-\\role{bad}{bc}",
+   "text": "Main diagonal minus the other diagonal."
+  },
+  {
+   "title": "Adjoint",
+   "tex": "\\operatorname{adj}A=\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}",
+   "text": "Swap a and d, flip the signs of b and c."
+  },
+  {
+   "title": "Inverse",
+   "tex": "A^{-1}=\\dfrac{1}{|A|}\\operatorname{adj}A\\quad(|A|\\neq0)",
+   "text": "No inverse when the determinant is 0."
+  }
+ ],
+ "takeaways": [
+  "**|A| = ad − bc.** If it is 0 the matrix has no inverse.",
+  "**adj A:** swap a and d, flip the signs of b and c.",
+  "**A⁻¹ = adj A ÷ |A|**, and A times A⁻¹ gives I."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Use the sliders to find a matrix with |A| = 0 and watch the inverse disappear."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "E19 matrix",
+   "values": {
+    "a": 5,
+    "b": 4,
+    "c": 3,
+    "d": 7,
+    "stage": 4,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "Singular example",
+   "values": {
+    "a": 9,
+    "b": 3,
+    "c": 6,
+    "d": 2,
+    "stage": 3,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "Book B (fractions)",
+   "values": {
+    "a": 5,
+    "b": 2,
+    "c": 6,
+    "d": 3,
+    "stage": 3,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "[5 4; 2 6]",
+   "values": {
+    "a": 5,
+    "b": 4,
+    "c": 2,
+    "d": 6,
+    "stage": 3,
+    "wrong": 0
+   }
+  }
+ ]
+}
