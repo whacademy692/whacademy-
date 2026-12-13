@@ -1305,6 +1305,14 @@ window.WHA_CONTENT = {
             "game": "https://whacademypk.com/games/chapter.html?ch=10/math/complex_numbers"
           },
           {
+            "n": 2,
+            "unit": 2,
+            "title": "Quadratic Equations",
+            "notes": "https://whacademypk.com/notes/class-10/math/quadratic-equations.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/quadratic_equations"
+          },
+          {
             "n": 3,
             "unit": 3,
             "title": "Matrices and Determinants",
