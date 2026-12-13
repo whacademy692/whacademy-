@@ -23,7 +23,8 @@
 // v189: Class 11 Physics Unit 10 (Electrostatics) animations, 3-D models, solved exercise and advanced-game questions added.
 // v193: Class 10 Maths Unit 3 (Matrices and Determinants) animations, solved exercise and advanced-game questions added.
 // v194: Class 10 Maths Unit 2 (Quadratic Equations) notes page and game content added.
-const CACHE_VERSION = 'wha-v194';
+// v195: Class 10 Maths Unit 2 (Quadratic Equations) animations, solved exercise and advanced-game questions added.
+const CACHE_VERSION = 'wha-v195';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
