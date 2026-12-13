@@ -1,0 +1,805 @@
+{
+ "id": "g10-math-c2-formula-builder",
+ "title": "Formula builder",
+ "summary": "Every algebra step from ax² + bx + c = 0 to the quadratic formula.",
+ "alt": "Formula builder: Every algebra step from ax² + bx + c = 0 to the quadratic formula.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -2,
+   84
+  ],
+  "y": [
+   3,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "group": "Numeric check",
+   "role": "str"
+  },
+  {
+   "id": "b",
+   "label": "b",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": -5,
+   "group": "Numeric check",
+   "role": "flow"
+  },
+  {
+   "id": "c",
+   "label": "c",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": -3,
+   "group": "Numeric check",
+   "role": "hi"
+  },
+  {
+   "id": "k",
+   "label": "k",
+   "min": 1,
+   "max": 7,
+   "step": 1,
+   "default": 1,
+   "hidden": true
+  },
+  {
+   "id": "chk",
+   "label": "Show the numeric check",
+   "type": "toggle",
+   "default": 1,
+   "group": "Numeric check",
+   "hint": "Puts the numbers a, b, c into the formula."
+  },
+  {
+   "id": "wrong",
+   "label": "Forget the ±",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Shows only one root."
+  }
+ ],
+ "derived": {
+  "D": "b*b-4*a*c",
+  "sq": "sqrt(max(b*b-4*a*c,0))",
+  "ae": "a==0 ? 1 : a",
+  "r1": "(0-b+sqrt(max(b*b-4*a*c,0)))/(2*(a==0 ? 1 : a))",
+  "r2": "(0-b-sqrt(max(b*b-4*a*c,0)))/(2*(a==0 ? 1 : a))",
+  "real": "(a!=0 && b*b-4*a*c>=0) ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "ln1",
+   "at": [
+    42,
+    75
+   ],
+   "text": "ax² + bx + c = 0",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "k>0.5"
+  },
+  {
+   "type": "text",
+   "id": "nt1",
+   "at": [
+    40,
+    69.6
+   ],
+   "text": "Start with the general quadratic.",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "abs(k-1)<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "hr1",
+   "c": [
+    5,
+    75
+   ],
+   "r": 3.2,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.4,
+   "visible": "abs(k-1)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nn1",
+   "at": [
+    5,
+    75
+   ],
+   "text": "1",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "k>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ln2",
+   "at": [
+    42,
+    67
+   ],
+   "text": "x² + (b/a)x = −c/a",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "k>1"
+  },
+  {
+   "type": "text",
+   "id": "nt2",
+   "at": [
+    40,
+    61.6
+   ],
+   "text": "Divide by a and move c/a across.",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "k>1 && abs(k-2)<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "hr2",
+   "c": [
+    5,
+    67
+   ],
+   "r": 3.2,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.4,
+   "visible": "abs(k-2)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nn2",
+   "at": [
+    5,
+    67
+   ],
+   "text": "2",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "k>1"
+  },
+  {
+   "type": "text",
+   "id": "ln3",
+   "at": [
+    42,
+    59
+   ],
+   "text": "x² + (b/a)x + b²/4a² = b²/4a² − c/a",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "k>2"
+  },
+  {
+   "type": "text",
+   "id": "nt3",
+   "at": [
+    40,
+    53.6
+   ],
+   "text": "Add (b/2a)² to both sides.",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "k>2 && abs(k-3)<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "hr3",
+   "c": [
+    5,
+    59
+   ],
+   "r": 3.2,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.4,
+   "visible": "abs(k-3)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nn3",
+   "at": [
+    5,
+    59
+   ],
+   "text": "3",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "k>2"
+  },
+  {
+   "type": "text",
+   "id": "ln4",
+   "at": [
+    42,
+    51
+   ],
+   "text": "(x + b/2a)² = (b² − 4ac)/4a²",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "k>3"
+  },
+  {
+   "type": "text",
+   "id": "nt4",
+   "at": [
+    40,
+    45.6
+   ],
+   "text": "Left side is a perfect square.",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "k>3 && abs(k-4)<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "hr4",
+   "c": [
+    5,
+    51
+   ],
+   "r": 3.2,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.4,
+   "visible": "abs(k-4)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nn4",
+   "at": [
+    5,
+    51
+   ],
+   "text": "4",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "k>3"
+  },
+  {
+   "type": "text",
+   "id": "ln5",
+   "at": [
+    42,
+    43
+   ],
+   "text": "x + b/2a = ± √(b² − 4ac)/2a",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "k>4"
+  },
+  {
+   "type": "text",
+   "id": "nt5",
+   "at": [
+    40,
+    37.6
+   ],
+   "text": "Take the square root of both sides.",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "k>4 && abs(k-5)<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "hr5",
+   "c": [
+    5,
+    43
+   ],
+   "r": 3.2,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.4,
+   "visible": "abs(k-5)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nn5",
+   "at": [
+    5,
+    43
+   ],
+   "text": "5",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "k>4"
+  },
+  {
+   "type": "text",
+   "id": "ln6",
+   "at": [
+    42,
+    35
+   ],
+   "text": "x = −b/2a ± √(b² − 4ac)/2a",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "k>5"
+  },
+  {
+   "type": "text",
+   "id": "nt6",
+   "at": [
+    40,
+    29.6
+   ],
+   "text": "Move b/2a across.",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "k>5 && abs(k-6)<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "hr6",
+   "c": [
+    5,
+    35
+   ],
+   "r": 3.2,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.4,
+   "visible": "abs(k-6)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nn6",
+   "at": [
+    5,
+    35
+   ],
+   "text": "6",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "k>5"
+  },
+  {
+   "type": "text",
+   "id": "ln7",
+   "at": [
+    42,
+    27
+   ],
+   "text": "x = (−b ± √(b² − 4ac))/2a",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "k>6"
+  },
+  {
+   "type": "text",
+   "id": "nt7",
+   "at": [
+    40,
+    21.6
+   ],
+   "text": "Put over one denominator.",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "k>6 && abs(k-7)<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "hr7",
+   "c": [
+    5,
+    27
+   ],
+   "r": 3.2,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2.4,
+   "visible": "abs(k-7)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nn7",
+   "at": [
+    5,
+    27
+   ],
+   "text": "7",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "k>6"
+  },
+  {
+   "type": "text",
+   "id": "ck0",
+   "at": [
+    40,
+    15.0
+   ],
+   "text": "check: a={{a|int}}, b={{b|int}}, c={{c|int}}",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "chk>0.5 && k>6.5"
+  },
+  {
+   "type": "text",
+   "id": "ck1",
+   "at": [
+    40,
+    10.6
+   ],
+   "text": "D = {{D|int}},  √D = {{sq|2}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "chk>0.5 && k>6.5 && real>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ck2",
+   "at": [
+    40,
+    6.2
+   ],
+   "text": "x = {{r1|2}}  and  x = {{r2|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "chk>0.5 && k>6.5 && real>0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ck3",
+   "at": [
+    40,
+    6.2
+   ],
+   "text": "x = {{r1|2}}   (one root is lost!)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "chk>0.5 && k>6.5 && real>0.5 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ck4",
+   "at": [
+    40,
+    10.6
+   ],
+   "text": "D < 0: no real roots",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "chk>0.5 && k>6.5 && real<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "**Line 1.** Start with the general quadratic \\(ax^2+bx+c=0\\).",
+   "actions": [
+    {
+     "set": {
+      "k": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "**Line 2.** Divide by \\(a\\) and move \\(\\dfrac ca\\) to the right: \\(x^2+\\dfrac bax=-\\dfrac ca\\).",
+   "actions": [
+    {
+     "set": {
+      "k": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "**Line 3.** **Predict.** What do we add to both sides to complete the square? Then see: add \\(\\left(\\dfrac b{2a}\\right)^2=\\dfrac{b^2}{4a^2}\\).",
+   "actions": [
+    {
+     "set": {
+      "k": 3
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "**Line 4.** The left side is a perfect square: \\(\\left(x+\\dfrac b{2a}\\right)^2=\\dfrac{b^2-4ac}{4a^2}\\).",
+   "actions": [
+    {
+     "set": {
+      "k": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "**Line 5.** Take the square root of both sides. The \\(\\pm\\) is needed, and \\(\\sqrt{4a^2}=2|a|\\) is absorbed by it.",
+   "actions": [
+    {
+     "set": {
+      "k": 5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "**Line 6.** Move \\(\\dfrac b{2a}\\) to the right: \\(x=-\\dfrac b{2a}\\pm\\dfrac{\\sqrt{b^2-4ac}}{2a}\\).",
+   "actions": [
+    {
+     "set": {
+      "k": 6
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "**Line 7.** Put over one denominator: \\(x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}\\). This is the **quadratic formula**.",
+   "actions": [
+    {
+     "set": {
+      "k": 7,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "What do we add?",
+   "prompt": "What do we add to both sides in step 3?",
+   "options": [
+    {
+     "id": "a",
+     "label": "\\(\\dfrac b{2a}\\)"
+    },
+    {
+     "id": "b",
+     "label": "\\(\\left(\\dfrac b{2a}\\right)^2\\)"
+    },
+    {
+     "id": "c",
+     "label": "\\(b^2\\)"
+    }
+   ],
+   "answer": "b",
+   "hint": "Half of the coefficient of \\(x\\), squared.",
+   "explain": "We add \\(\\left(\\dfrac b{2a}\\right)^2\\), the square of half the coefficient of \\(x\\).",
+   "set": {
+    "k": 3
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "The larger root",
+   "prompt": "Use the formula for \\(x^2-6x+5=0\\). Type the larger root.",
+   "answer": 5,
+   "hint": "\\(a=1,\\ b=-6,\\ c=5\\), \\(D=16\\).",
+   "explain": "\\(x=\\dfrac{6\\pm4}2=5\\) or \\(1\\).",
+   "tolerance": 0.01,
+   "set": {
+    "k": 7,
+    "a": 1,
+    "b": -6,
+    "c": 5
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "D for (2, −5, −3)",
+   "prompt": "Type \\(D\\) for \\(2x^2-5x-3=0\\).",
+   "answer": 49,
+   "hint": "\\(b^2-4ac\\).",
+   "explain": "\\(25+24=49\\).",
+   "tolerance": 0.01,
+   "set": {
+    "k": 7,
+    "a": 2,
+    "b": -5,
+    "c": -3
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "D",
+   "value": "{{D|int}}",
+   "role": "str",
+   "when": "k>6.5 && chk>0.5"
+  },
+  {
+   "label": "√D",
+   "value": "{{sq|2}}",
+   "role": "str",
+   "when": "k>6.5 && chk>0.5 && real>0.5"
+  },
+  {
+   "label": "Roots",
+   "value": "{{r1|2}} and {{r2|2}}",
+   "role": "good",
+   "when": "k>6.5 && chk>0.5 && real>0.5"
+  },
+  {
+   "label": "Roots",
+   "value": "none (real)",
+   "role": "bad",
+   "when": "k>6.5 && chk>0.5 && real<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "The quadratic formula",
+   "tex": "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+   "text": "Works for every quadratic with \\(a\\neq0\\)."
+  },
+  {
+   "title": "Why ±",
+   "tex": "\\sqrt{4a^2}=2|a|",
+   "text": "The \\(\\pm\\) covers the sign of \\(a\\)."
+  }
+ ],
+ "takeaways": [
+  "**Complete the square** on the general equation and the formula appears.",
+  "**Do not forget ±:** it gives the second root."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Press Next through the seven lines. On the last line change a, b, c and watch the numeric check."
+  }
+ ],
+ "presets": [
+  {
+   "name": "(2, −5, −3)",
+   "values": {
+    "k": 7,
+    "a": 2,
+    "b": -5,
+    "c": -3,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "(1, −6, 5)",
+   "values": {
+    "k": 7,
+    "a": 1,
+    "b": -6,
+    "c": 5,
+    "wrong": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,730 @@
+{
+ "id": "g10-math-c2-sum-product",
+ "title": "Sum and product of the roots",
+ "summary": "Move the two roots and watch S, P and the equation change.",
+ "alt": "Sum and product of the roots: Move the two roots and watch S, P and the equation change.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -8,
+   8
+  ],
+  "y": [
+   -3.5,
+   28
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "r1",
+   "label": "First root α",
+   "min": -6,
+   "max": 6,
+   "step": 0.5,
+   "default": 2,
+   "group": "The two roots",
+   "role": "flow"
+  },
+  {
+   "id": "r2",
+   "label": "Second root β",
+   "min": -6,
+   "max": 6,
+   "step": 0.5,
+   "default": 3,
+   "group": "The two roots",
+   "role": "hi"
+  },
+  {
+   "id": "stage",
+   "label": "stage",
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "default": 3,
+   "hidden": true
+  },
+  {
+   "id": "wrong",
+   "label": "Use S = b/a (forget the minus)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Shows the sign slip: the sum of roots is −b/a."
+  }
+ ],
+ "derived": {
+  "S": "r1+r2",
+  "Pr": "r1*r2",
+  "D": "(r1-r2)^2",
+  "Sw": "0-(r1+r2)",
+  "nS": "0-(r1+r2)"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "eqgp",
+   "at": [
+    0,
+    21.0
+   ],
+   "text": "x²{{if S>=0|−|+}} {{abs(S)|2}}x {{if Pr>=0|+|−}} {{abs(Pr)|2}} = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && abs(S)>0.001 && abs(abs(S)-1)>0.001 && abs(Pr)>0.001"
+  },
+  {
+   "type": "text",
+   "id": "eqgq",
+   "at": [
+    0,
+    21.0
+   ],
+   "text": "x²{{if S>=0|−|+}} {{abs(S)|2}}x = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && abs(S)>0.001 && abs(abs(S)-1)>0.001 && abs(Pr)<=0.001"
+  },
+  {
+   "type": "text",
+   "id": "eqop",
+   "at": [
+    0,
+    21.0
+   ],
+   "text": "x²{{if S>=0|−|+}} x {{if Pr>=0|+|−}} {{abs(Pr)|2}} = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && abs(abs(S)-1)<=0.001 && abs(Pr)>0.001"
+  },
+  {
+   "type": "text",
+   "id": "eqoq",
+   "at": [
+    0,
+    21.0
+   ],
+   "text": "x²{{if S>=0|−|+}} x = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && abs(abs(S)-1)<=0.001 && abs(Pr)<=0.001"
+  },
+  {
+   "type": "text",
+   "id": "eqzp",
+   "at": [
+    0,
+    21.0
+   ],
+   "text": "x² {{if Pr>=0|+|−}} {{abs(Pr)|2}} = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && abs(S)<=0.001 && abs(Pr)>0.001"
+  },
+  {
+   "type": "text",
+   "id": "eqzq",
+   "at": [
+    0,
+    21.0
+   ],
+   "text": "x² = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && abs(S)<=0.001 && abs(Pr)<=0.001"
+  },
+  {
+   "type": "text",
+   "id": "fac",
+   "at": [
+    0,
+    25.0
+   ],
+   "text": "(x {{if r1>=0|−|+}} {{abs(r1)|2}})(x {{if r2>=0|−|+}} {{abs(r2)|2}}) = 0",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    0,
+    16.5
+   ],
+   "text": "b/a = {{0-S|2}}, so S = −b/a = {{S|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1w",
+   "at": [
+    0,
+    16.5
+   ],
+   "text": "S = b/a = {{0-S|2}}  ✗  (the sign is wrong)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    0,
+    12.8
+   ],
+   "text": "P = c/a = {{Pr|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "b3",
+   "at": [
+    0,
+    9.4
+   ],
+   "text": "(α − β)² = S² − 4P = {{D|2}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "nl",
+   "from": [
+    -7,
+    0
+   ],
+   "to": [
+    7,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "tk-6",
+   "from": [
+    -6,
+    -0.5
+   ],
+   "to": [
+    -6,
+    0.5
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl-6",
+   "at": [
+    -6,
+    -1.8
+   ],
+   "text": "-6",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk-4",
+   "from": [
+    -4,
+    -0.5
+   ],
+   "to": [
+    -4,
+    0.5
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl-4",
+   "at": [
+    -4,
+    -1.8
+   ],
+   "text": "-4",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk-2",
+   "from": [
+    -2,
+    -0.5
+   ],
+   "to": [
+    -2,
+    0.5
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl-2",
+   "at": [
+    -2,
+    -1.8
+   ],
+   "text": "-2",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk0",
+   "from": [
+    0,
+    -0.5
+   ],
+   "to": [
+    0,
+    0.5
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl0",
+   "at": [
+    0,
+    -1.8
+   ],
+   "text": "0",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk2",
+   "from": [
+    2,
+    -0.5
+   ],
+   "to": [
+    2,
+    0.5
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl2",
+   "at": [
+    2,
+    -1.8
+   ],
+   "text": "2",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk4",
+   "from": [
+    4,
+    -0.5
+   ],
+   "to": [
+    4,
+    0.5
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl4",
+   "at": [
+    4,
+    -1.8
+   ],
+   "text": "4",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk6",
+   "from": [
+    6,
+    -0.5
+   ],
+   "to": [
+    6,
+    0.5
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl6",
+   "at": [
+    6,
+    -1.8
+   ],
+   "text": "6",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "pa",
+   "at": [
+    "r1",
+    0
+   ],
+   "r": 8,
+   "role": "flow",
+   "layer": "front",
+   "label": {
+    "text": "α = {{r1|2}}",
+    "role": "flow",
+    "size": "m",
+    "dy": -22
+   }
+  },
+  {
+   "type": "point",
+   "id": "pb",
+   "at": [
+    "r2",
+    0
+   ],
+   "r": 8,
+   "role": "hi",
+   "layer": "front",
+   "label": {
+    "text": "β = {{r2|2}}",
+    "role": "hi",
+    "size": "m",
+    "dy": -48
+   }
+  },
+  {
+   "type": "segment",
+   "id": "mid",
+   "from": [
+    "S/2",
+    -0.6
+   ],
+   "to": [
+    "S/2",
+    0.9
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "stage>1.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two roots, one equation",
+   "text": "If the roots are \\(\\alpha\\) and \\(\\beta\\), the equation is \\((x-\\alpha)(x-\\beta)=0\\). Take \\(\\alpha=2,\\ \\beta=3\\).",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "r1": 2,
+      "r2": 3,
+      "stage": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Expand",
+   "text": "\\((x-\\alpha)(x-\\beta)=x^2-(\\alpha+\\beta)x+\\alpha\\beta\\). For 2 and 3 this is \\(x^2-5x+6=0\\).",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "r1": 2,
+      "r2": 3,
+      "stage": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict.** The roots are 3 and \\(-2\\). What is the **sum** \\(S=\\alpha+\\beta\\)?",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "r1": 3,
+      "r2": -2,
+      "stage": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Read S and P",
+   "text": "For 3 and \\(-2\\): \\(S=1,\\ P=-6\\), equation \\(x^2-x-6=0\\). So \\(S=-\\dfrac ba\\) and \\(P=\\dfrac ca\\).",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "r1": 3,
+      "r2": -2,
+      "stage": 3
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Difference of roots",
+   "text": "\\((\\alpha-\\beta)^2=S^2-4P\\). For 1 and 3 it is \\(16-12=4\\), so the roots differ by 2.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "r1": 1,
+      "r2": 3,
+      "stage": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"\\(S=\\dfrac ba\\)\". Check with 2 and 3: \\(\\dfrac ba=-5\\) but \\(S=5\\). The minus sign is needed.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 1,
+      "r1": 2,
+      "r2": 3,
+      "stage": 3
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Sum of roots",
+   "prompt": "What is \\(S\\) when the roots are 3 and \\(-2\\)?",
+   "answer": 1,
+   "hint": "Add the roots.",
+   "explain": "\\(3+(-2)=1\\).",
+   "tolerance": 0.01,
+   "set": {
+    "wrong": 0,
+    "r1": 3,
+    "r2": -2,
+    "stage": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Product of roots",
+   "prompt": "What is \\(P\\) when the roots are 3 and \\(-2\\)?",
+   "answer": -6,
+   "hint": "Multiply the roots.",
+   "explain": "\\(3\\times(-2)=-6\\).",
+   "tolerance": 0.01,
+   "set": {
+    "wrong": 0,
+    "r1": 3,
+    "r2": -2,
+    "stage": 3
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "The constant c",
+   "prompt": "Roots are 1 and 3. The equation is \\(x^2-4x+c=0\\). Type \\(c\\).",
+   "answer": 3,
+   "hint": "\\(c=P\\).",
+   "explain": "\\(P=1\\times3=3\\).",
+   "tolerance": 0.01,
+   "set": {
+    "wrong": 0,
+    "r1": 1,
+    "r2": 3,
+    "stage": 3
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "S",
+   "value": "{{S|2}}",
+   "role": "good",
+   "when": "stage>0.5"
+  },
+  {
+   "label": "P",
+   "value": "{{Pr|2}}",
+   "role": "good",
+   "when": "stage>0.5"
+  },
+  {
+   "label": "(α−β)²",
+   "value": "{{D|2}}",
+   "role": "hi",
+   "when": "stage>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Sum and product",
+   "tex": "S=\\alpha+\\beta=-\\dfrac ba,\\qquad P=\\alpha\\beta=\\dfrac ca",
+   "text": "From \\(ax^2+bx+c=0\\)."
+  },
+  {
+   "title": "The equation from its roots",
+   "tex": "x^2-Sx+P=0",
+   "text": "Use it to build an equation."
+  },
+  {
+   "title": "Difference",
+   "tex": "(\\alpha-\\beta)^2=S^2-4P",
+   "text": "Always \\(\\geq 0\\) for real roots."
+  }
+ ],
+ "takeaways": [
+  "**S = −b/a** and **P = c/a**.",
+  "**Equation from roots:** \\(x^2-Sx+P=0\\)."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Set the roots to 1 and 3. Then change them to 2 and 3. Which of S, P and the equation change?"
+  }
+ ],
+ "presets": [
+  {
+   "name": "2 and 3",
+   "values": {
+    "r1": 2,
+    "r2": 3,
+    "stage": 3,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "3 and −2",
+   "values": {
+    "r1": 3,
+    "r2": -2,
+    "stage": 3,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "1 and 3",
+   "values": {
+    "r1": 1,
+    "r2": 3,
+    "stage": 3,
+    "wrong": 0
+   }
+  }
+ ]
+}

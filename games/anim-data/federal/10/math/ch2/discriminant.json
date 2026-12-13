@@ -1,0 +1,572 @@
+{
+ "id": "g10-math-c2-discriminant",
+ "title": "Discriminant explorer",
+ "summary": "See D = b² − 4ac decide two, one or no real x-intercepts.",
+ "alt": "Discriminant explorer: See D = b² − 4ac decide two, one or no real x-intercepts.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -9.2,
+   7
+  ],
+  "y": [
+   -10.8,
+   8.4
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (x² coefficient)",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "group": "The curve  y = ax² + bx + c",
+   "role": "str"
+  },
+  {
+   "id": "b",
+   "label": "b (x coefficient)",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": -4,
+   "group": "The curve  y = ax² + bx + c",
+   "role": "flow"
+  },
+  {
+   "id": "c",
+   "label": "c (constant)",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": 3,
+   "group": "The curve  y = ax² + bx + c",
+   "role": "hi"
+  },
+  {
+   "id": "cplx",
+   "label": "Show the complex roots",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "When D < 0, writes the roots as numbers with i."
+  },
+  {
+   "id": "hide",
+   "label": "Hide the results (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Hides D and the roots so you can predict."
+  }
+ ],
+ "derived": {
+  "ae": "a==0 ? 0.5 : a",
+  "D": "b*b-4*a*c",
+  "sq": "sqrt(max(b*b-4*a*c,0))",
+  "r1": "(0-b+sqrt(max(b*b-4*a*c,0)))/(2*(a==0 ? 0.5 : a))",
+  "r2": "(0-b-sqrt(max(b*b-4*a*c,0)))/(2*(a==0 ? 0.5 : a))",
+  "vx": "0-b/(2*(a==0 ? 0.5 : a))",
+  "vy": "c-b*b/(4*(a==0 ? 0.5 : a))",
+  "two": "(a!=0 && b*b-4*a*c>0) ? 1 : 0",
+  "one": "(a!=0 && b*b-4*a*c==0) ? 1 : 0",
+  "none": "(a!=0 && b*b-4*a*c<0) ? 1 : 0",
+  "az": "a==0 ? 1 : 0",
+  "im": "sqrt(max(4*a*c-b*b,0))/(2*abs(a==0 ? 0.5 : a))"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "plot",
+   "id": "curve",
+   "x": "t",
+   "y": "a*t^2+b*t+c",
+   "var": "t",
+   "domain": [
+    -6,
+    6
+   ],
+   "role": "flow",
+   "strokeWidth": 3.6,
+   "samples": 120,
+   "visible": "az<0.5"
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "r1",
+    0
+   ],
+   "r": 7,
+   "role": "good",
+   "layer": "front",
+   "visible": "two>0.5 && hide<0.5",
+   "label": {
+    "text": "x = {{r1|2}}",
+    "role": "good",
+    "size": "m",
+    "dy": -20
+   }
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "r2",
+    0
+   ],
+   "r": 7,
+   "role": "good",
+   "layer": "front",
+   "visible": "two>0.5 && hide<0.5",
+   "label": {
+    "text": "x = {{r2|2}}",
+    "role": "good",
+    "size": "m",
+    "dy": 38
+   }
+  },
+  {
+   "type": "point",
+   "id": "p3",
+   "at": [
+    "r1",
+    0
+   ],
+   "r": 8,
+   "role": "hi",
+   "layer": "front",
+   "visible": "one>0.5 && hide<0.5",
+   "label": {
+    "text": "x = {{r1|2}} (repeated)",
+    "role": "hi",
+    "size": "m",
+    "dy": -18
+   }
+  },
+  {
+   "type": "point",
+   "id": "vtx",
+   "at": [
+    "vx",
+    "vy"
+   ],
+   "r": 5,
+   "role": "hi",
+   "layer": "front",
+   "visible": "az<0.5 && hide<0.5 && abs(vy)<8 && abs(vx)<6"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    -4.6,
+    -9.9
+   ],
+   "text": "two real roots",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "two>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    -4.6,
+    -9.9
+   ],
+   "text": "one repeated root",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "one>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b3",
+   "at": [
+    -4.6,
+    -9.9
+   ],
+   "text": "no real roots",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "none>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b4",
+   "at": [
+    -4.6,
+    -9.9
+   ],
+   "text": "a cannot be 0",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "az>0.5"
+  },
+  {
+   "type": "text",
+   "id": "cx1",
+   "at": [
+    -4.6,
+    -8.2
+   ],
+   "text": "x = {{(0-b)/(2*ae)|2}} ± {{im|2}} i",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "none>0.5 && cplx>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    -4.6,
+    -9.9
+   ],
+   "text": "D = ?",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The idea",
+   "text": "A quadratic \\(y=ax^2+bx+c\\) crosses the \\(x\\)-axis where \\(y=0\\). Whether it crosses twice, touches once or misses depends on the **discriminant** \\(D=b^2-4ac\\). Here \\(D=16-12=4\\), roots 1 and 3.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": -4,
+      "c": 3,
+      "cplx": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** The curve for \\(a=1,\\ b=-4,\\ c=4\\) is drawn. Will it cross the axis twice, touch it once or miss it?",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": -4,
+      "c": 4,
+      "cplx": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: touches",
+   "text": "\\(D=16-16=0\\): the curve **just touches** the axis at \\(x=2\\). One repeated root.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": -4,
+      "c": 4,
+      "cplx": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "D below zero",
+   "text": "Raise \\(c\\) to 5: \\(D=16-20=-4<0\\). The curve never reaches the axis: **no real roots**.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": -4,
+      "c": 5,
+      "cplx": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "A harder one",
+   "text": "\\(a=2,\\ b=-5,\\ c=-3\\): \\(D=25+24=49\\), \\(\\sqrt D=7\\). Roots \\(x=\\dfrac{5\\pm7}{4}=3\\) and \\(-\\dfrac12\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": -5,
+      "c": -3,
+      "cplx": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s5",
+   "title": "Complex roots",
+   "text": "For \\(D<0\\) the roots exist but are **not real**. With \\(a=1,\\ b=-4,\\ c=5\\) they are \\(2\\pm i\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": -4,
+      "c": 5,
+      "cplx": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Two, one or none?",
+   "prompt": "For \\(a=1,\\ b=-4,\\ c=4\\) how many real roots?",
+   "options": [
+    {
+     "id": "two",
+     "label": "Two"
+    },
+    {
+     "id": "one",
+     "label": "One (repeated)"
+    },
+    {
+     "id": "none",
+     "label": "None"
+    }
+   ],
+   "answer": "one",
+   "hint": "Find \\(D=b^2-4ac\\).",
+   "explain": "\\(D=16-16=0\\): one repeated root, \\(x=2\\).",
+   "set": {
+    "a": 1,
+    "b": -4,
+    "c": 4,
+    "cplx": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "The smallest whole c",
+   "prompt": "Keep \\(a=1,\\ b=-4\\). What is the smallest whole number \\(c\\) for which the roots disappear?",
+   "answer": 5,
+   "hint": "Need \\(16-4c<0\\).",
+   "explain": "\\(D<0\\) when \\(c>4\\), so the smallest whole \\(c\\) is 5.",
+   "tolerance": 0.01,
+   "set": {
+    "a": 1,
+    "b": -4,
+    "c": 3,
+    "cplx": 0,
+    "hide": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "D for (2, −5, −3)",
+   "prompt": "Type \\(D\\) for \\(2x^2-5x-3=0\\).",
+   "answer": 49,
+   "hint": "\\(D=b^2-4ac\\).",
+   "explain": "\\(D=25-4(2)(-3)=49\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 2,
+    "b": -5,
+    "c": -3,
+    "cplx": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "D",
+   "value": "{{D|int}}",
+   "role": "str",
+   "when": "hide<0.5 && az<0.5"
+  },
+  {
+   "label": "Roots",
+   "value": "{{r1|2}} and {{r2|2}}",
+   "role": "good",
+   "when": "hide<0.5 && two>0.5"
+  },
+  {
+   "label": "Root",
+   "value": "{{r1|2}} (repeated)",
+   "role": "hi",
+   "when": "hide<0.5 && one>0.5"
+  },
+  {
+   "label": "Roots",
+   "value": "none (real)",
+   "role": "bad",
+   "when": "hide<0.5 && none>0.5"
+  },
+  {
+   "label": "Vertex",
+   "value": "({{vx|1}}, {{vy|1}})",
+   "role": "flow",
+   "when": "hide<0.5 && az<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Discriminant",
+   "tex": "D=b^2-4ac",
+   "text": "Its sign decides the number of real roots."
+  },
+  {
+   "title": "D > 0",
+   "tex": "D>0",
+   "text": "Two real, unequal roots."
+  },
+  {
+   "title": "D = 0",
+   "tex": "D=0",
+   "text": "One repeated root, \\(x=-\\dfrac{b}{2a}\\)."
+  },
+  {
+   "title": "D < 0",
+   "tex": "D<0",
+   "text": "No real roots (the roots are complex)."
+  },
+  {
+   "title": "Roots",
+   "tex": "x=\\dfrac{-b\\pm\\sqrt{D}}{2a}",
+   "text": "If \\(D<0\\) the roots are complex."
+  }
+ ],
+ "takeaways": [
+  "**D > 0:** two real roots (the curve crosses twice).",
+  "**D = 0:** one repeated root (the curve touches).",
+  "**D < 0:** no real roots (the curve misses the axis)."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Fix \\(a=1\\) and \\(b=-4\\). Move \\(c\\) from 0 up to 8 and watch the roots come together and vanish."
+  }
+ ],
+ "presets": [
+  {
+   "name": "D = 4",
+   "values": {
+    "a": 1,
+    "b": -4,
+    "c": 3,
+    "cplx": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "D = 0",
+   "values": {
+    "a": 1,
+    "b": -4,
+    "c": 4,
+    "cplx": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "D = −4",
+   "values": {
+    "a": 1,
+    "b": -4,
+    "c": 5,
+    "cplx": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "D = 49",
+   "values": {
+    "a": 2,
+    "b": -5,
+    "c": -3,
+    "cplx": 0,
+    "hide": 0
+   }
+  }
+ ]
+}

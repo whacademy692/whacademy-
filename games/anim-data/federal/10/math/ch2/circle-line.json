@@ -1,0 +1,472 @@
+{
+ "id": "g10-math-c2-circle-line",
+ "title": "Circle and line",
+ "summary": "Slide the line and see how many solutions the pair has.",
+ "alt": "Circle and line: Slide the line and see how many solutions the pair has.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -9,
+   9
+  ],
+  "y": [
+   -10.5,
+   9
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "c",
+   "label": "c in 2x + y = c",
+   "min": -9,
+   "max": 9,
+   "step": 0.01,
+   "default": 1,
+   "group": "The line",
+   "role": "hi"
+  },
+  {
+   "id": "always",
+   "label": "The line always cuts twice",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Wrong idea: every line meets the circle twice."
+  }
+ ],
+ "derived": {
+  "D": "200-4*c*c",
+  "sq": "sqrt(max(200-4*c*c,0))",
+  "x1": "(4*c+sqrt(max(200-4*c*c,0)))/10",
+  "x2": "(4*c-sqrt(max(200-4*c*c,0)))/10",
+  "y1": "c-2*(4*c+sqrt(max(200-4*c*c,0)))/10",
+  "y2": "c-2*(4*c-sqrt(max(200-4*c*c,0)))/10",
+  "two": "200-4*c*c>0.1 ? 1 : 0",
+  "tan": "abs(200-4*c*c)<=0.1 ? 1 : 0",
+  "none": "200-4*c*c<-0.1 ? 1 : 0",
+  "Dd": "abs(200-4*c*c)<=0.1 ? 0 : 200-4*c*c",
+  "tx": "0.4*c",
+  "ty": "0.2*c",
+  "r": "sqrt(10)"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "plot",
+   "id": "circ",
+   "x": "sqrt(10)*cos(t)",
+   "y": "sqrt(10)*sin(t)",
+   "var": "t",
+   "domain": [
+    0,
+    360
+   ],
+   "role": "str",
+   "strokeWidth": 3.4,
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "line",
+   "x": "t",
+   "y": "c-2*t",
+   "var": "t",
+   "domain": [
+    -9,
+    9
+   ],
+   "role": "hi",
+   "strokeWidth": 3.2,
+   "samples": 120
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "x1",
+    "y1"
+   ],
+   "r": 8,
+   "role": "good",
+   "layer": "front",
+   "visible": "two>0.5",
+   "label": {
+    "text": "({{x1|2}}, {{y1|2}})",
+    "role": "good",
+    "size": "m",
+    "dx": 58,
+    "dy": 12
+   }
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "x2",
+    "y2"
+   ],
+   "r": 8,
+   "role": "good",
+   "layer": "front",
+   "visible": "two>0.5",
+   "label": {
+    "text": "({{x2|2}}, {{y2|2}})",
+    "role": "good",
+    "size": "m",
+    "dx": -60,
+    "dy": -8
+   }
+  },
+  {
+   "type": "point",
+   "id": "p3",
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "r": 9,
+   "role": "hi",
+   "layer": "front",
+   "visible": "tan>0.5",
+   "label": {
+    "text": "touch ({{tx|2}}, {{ty|2}})",
+    "role": "hi",
+    "size": "m",
+    "dx": 70,
+    "dy": -18
+   }
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    -4.7,
+    -8.0
+   ],
+   "text": "D = {{Dd|1}} > 0: two points",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "two>0.5"
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    -4.7,
+    -8.0
+   ],
+   "text": "D = 0: tangent, one point",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "tan>0.5"
+  },
+  {
+   "type": "text",
+   "id": "b3",
+   "at": [
+    -4.7,
+    -8.0
+   ],
+   "text": "D = {{Dd|1}} < 0: no points",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "none>0.5"
+  },
+  {
+   "type": "text",
+   "id": "b4",
+   "at": [
+    -4.7,
+    -9.4
+   ],
+   "text": "it cannot cut twice",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "none>0.5 && always>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A circle and a line",
+   "text": "The circle \\(x^2+y^2=10\\) and the line \\(2x+y=c\\). Substitute \\(y=c-2x\\): \\(5x^2-4cx+c^2-10=0\\), with \\(D=200-4c^2\\). For \\(c=1\\), \\(D=196\\).",
+   "actions": [
+    {
+     "set": {
+      "c": 1,
+      "always": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Two points",
+   "text": "\\(c=1\\): \\(D=196>0\\). The line cuts the circle at \\((-1,3)\\) and \\((1.8,-2.6)\\).",
+   "actions": [
+    {
+     "set": {
+      "c": 1,
+      "always": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict.** As \\(c\\) grows the line slides away. At which \\(c\\) does it **just touch** the circle?",
+   "actions": [
+    {
+     "set": {
+      "c": 3,
+      "always": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Tangent",
+   "text": "\\(D=0\\Rightarrow c^2=50\\), \\(c=5\\sqrt2\\approx7.07\\). One point of contact, \\((2.83,\\,1.41)\\).",
+   "actions": [
+    {
+     "set": {
+      "c": 7.0711,
+      "always": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Too far",
+   "text": "\\(c=8\\): \\(D=200-256=-56<0\\). The line misses the circle: **no solution** of the pair.",
+   "actions": [
+    {
+     "set": {
+      "c": 8,
+      "always": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Through the centre side",
+   "text": "\\(c=0\\): \\(5x^2=10\\), so \\(x=\\pm1.414\\). Two points, symmetric about the origin.",
+   "actions": [
+    {
+     "set": {
+      "c": 0,
+      "always": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"a line always meets the circle twice\". Slide \\(c\\) beyond 7.07 to see it fail.",
+   "actions": [
+    {
+     "set": {
+      "c": 8.5,
+      "always": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "The tangent value",
+   "prompt": "Which positive \\(c\\) makes the line tangent? Give it to 2 decimals.",
+   "answer": 7.07,
+   "hint": "Set \\(D=0\\).",
+   "explain": "\\(200-4c^2=0\\Rightarrow c=\\sqrt{50}\\approx7.07\\).",
+   "tolerance": 0.02,
+   "set": {
+    "c": 3,
+    "always": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Meets or not?",
+   "prompt": "For \\(c=8\\) how many common points are there?",
+   "options": [
+    {
+     "id": "0",
+     "label": "0"
+    },
+    {
+     "id": "1",
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "label": "2"
+    }
+   ],
+   "answer": "0",
+   "hint": "Find \\(D\\).",
+   "explain": "\\(D=-56<0\\): none.",
+   "set": {
+    "c": 8,
+    "always": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "D for c = 1",
+   "prompt": "Type \\(D\\) for \\(c=1\\).",
+   "answer": 196,
+   "hint": "\\(D=200-4c^2\\).",
+   "explain": "\\(200-4=196\\).",
+   "tolerance": 0.01,
+   "set": {
+    "c": 1,
+    "always": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "D",
+   "value": "{{Dd|1}}",
+   "role": "str"
+  },
+  {
+   "label": "Common points",
+   "value": "two",
+   "role": "good",
+   "when": "two>0.5"
+  },
+  {
+   "label": "Common points",
+   "value": "one",
+   "role": "hi",
+   "when": "tan>0.5"
+  },
+  {
+   "label": "Common points",
+   "value": "none",
+   "role": "bad",
+   "when": "none>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Substitute",
+   "tex": "y=c-2x\\ \\Rightarrow\\ 5x^2-4cx+c^2-10=0",
+   "text": "Put the line into the circle."
+  },
+  {
+   "title": "The discriminant",
+   "tex": "D=200-4c^2",
+   "text": "\\(D>0\\) two points, \\(D=0\\) tangent, \\(D<0\\) none."
+  }
+ ],
+ "takeaways": [
+  "**Substitute** one equation into the other to get a quadratic.",
+  "**D** tells how many common points: 2, 1 (tangent) or 0."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Drag c slowly from 0 to 9. At what c does the second point merge into the first?"
+  }
+ ],
+ "presets": [
+  {
+   "name": "c = 1",
+   "values": {
+    "c": 1,
+    "always": 0
+   }
+  },
+  {
+   "name": "tangent",
+   "values": {
+    "c": 7.0711,
+    "always": 0
+   }
+  },
+  {
+   "name": "c = 8",
+   "values": {
+    "c": 8,
+    "always": 0
+   }
+  },
+  {
+   "name": "c = 0",
+   "values": {
+    "c": 0,
+    "always": 0
+   }
+  }
+ ]
+}

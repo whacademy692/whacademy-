@@ -1,0 +1,562 @@
+{
+ "id": "g10-math-c2-sidewalk",
+ "title": "Grow the sidewalk",
+ "summary": "A wider sidewalk shrinks the pool area in a curve, not a line.",
+ "alt": "Grow the sidewalk: A wider sidewalk shrinks the pool area in a curve, not a line.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -1,
+   37
+  ],
+  "y": [
+   -1,
+   54
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Sidewalk width x",
+   "min": 0,
+   "max": 8,
+   "step": 0.1,
+   "default": 1,
+   "group": "Controls",
+   "role": "flow",
+   "unit": "m"
+  },
+  {
+   "id": "wrong",
+   "label": "Show the linear guess (A = 320 − 2x)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Draws the wrong straight-line idea as a dashed red line."
+  },
+  {
+   "id": "hide",
+   "label": "Hide the results (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Hides the readouts so you can predict."
+  }
+ ],
+ "derived": {
+  "L": "20-2*x",
+  "W": "16-2*x",
+  "A": "(20-2*x)*(16-2*x)",
+  "SW": "320-(20-2*x)*(16-2*x)",
+  "ok": "abs((20-2*x)*(16-2*x)-192)<0.05 ? 1 : 0",
+  "pv": "x<7.95 ? 1 : 0",
+  "cx": "4+3.75*x",
+  "cy": "4+0.05*A",
+  "lg": "320-2*x"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "outer",
+   "x": 2,
+   "y": 26,
+   "w": 30.0,
+   "h": 24.0,
+   "role": "str",
+   "strokeWidth": 2.6,
+   "fill": "str",
+   "fillOpacity": 0.1
+  },
+  {
+   "type": "rect",
+   "id": "pool",
+   "x": "2+1.5*x",
+   "y": "26+1.5*x",
+   "w": "30-3*x",
+   "h": "24-3*x",
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "fill": "flow",
+   "fillOpacity": 0.32,
+   "visible": "pv>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lbl_pool",
+   "at": [
+    "2+15",
+    "26+12"
+   ],
+   "text": "{{L|1}} × {{W|1}} m",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pv>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lbl_x",
+   "at": [
+    17,
+    24.1
+   ],
+   "text": "sidewalk width x = {{x|1}} m",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lbl_out",
+   "at": [
+    17,
+    52.4
+   ],
+   "text": "outer rectangle 20 m × 16 m",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ax1",
+   "from": [
+    4,
+    4
+   ],
+   "to": [
+    34,
+    4
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "ax2",
+   "from": [
+    4,
+    4
+   ],
+   "to": [
+    4,
+    20.5
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "at": [
+    4,
+    1.6
+   ],
+   "text": "0",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "t8",
+   "at": [
+    34,
+    1.6
+   ],
+   "text": "x = 8 m",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "tA",
+   "at": [
+    30,
+    20.6
+   ],
+   "text": "pool area A (m²)",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tgt",
+   "from": [
+    4,
+    13.6
+   ],
+   "to": [
+    34,
+    13.6
+   ],
+   "role": "good",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "id": "tgtl",
+   "at": [
+    31,
+    15.6
+   ],
+   "text": "192",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "curve",
+   "x": "4+3.75*t",
+   "y": "4+0.05*(20-2*t)*(16-2*t)",
+   "var": "t",
+   "domain": [
+    0,
+    8
+   ],
+   "role": "flow",
+   "strokeWidth": 3.4,
+   "samples": 120
+  },
+  {
+   "type": "plot",
+   "id": "lin",
+   "x": "4+3.75*t",
+   "y": "4+0.05*(320-2*t)",
+   "var": "t",
+   "domain": [
+    0,
+    8
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "samples": 120,
+   "dash": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "point",
+   "id": "cur",
+   "at": [
+    "cx",
+    "cy"
+   ],
+   "r": 6.5,
+   "role": "hi",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lock",
+   "at": [
+    17,
+    17.4
+   ],
+   "text": "A = 192 m²  ✓",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "ok>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vanish",
+   "at": [
+    17,
+    38
+   ],
+   "text": "pool is gone at x = 8",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pv<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The idea",
+   "text": "A rectangular pool is **20 m by 16 m** including a sidewalk of width \\(x\\) all around. The pool is \\((20-2x)\\) by \\((16-2x)\\), so its area is \\(A=(20-2x)(16-2x)\\). Move the slider: the pool shrinks, but **not in a straight line**.",
+   "actions": [
+    {
+     "set": {
+      "x": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** The pool area must be \\(192\\text{ m}^2\\). Is the sidewalk width \\(x\\) more than 2 m, exactly 2 m, or less than 2 m?",
+   "actions": [
+    {
+     "set": {
+      "x": 1,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: x = 2",
+   "text": "At \\(x=2\\): \\(16\\times12=192\\). The pool area locks to \\(192\\text{ m}^2\\) (green tick).",
+   "actions": [
+    {
+     "set": {
+      "x": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The equation",
+   "text": "\\((20-2x)(16-2x)=192\\) \\(\\Rightarrow\\) \\(320-72x+4x^2=192\\) \\(\\Rightarrow\\) \\(x^2-18x+32=0\\) \\(\\Rightarrow\\) \\((x-2)(x-16)=0\\). Only \\(x=2\\) fits, because \\(x<8\\).",
+   "actions": [
+    {
+     "set": {
+      "x": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Another area",
+   "text": "For a pool of \\(120\\text{ m}^2\\): \\((20-2x)(16-2x)=120\\) gives \\(x^2-18x+50=0\\), so \\(x=9-\\sqrt{31}\\approx3.43\\) m.",
+   "actions": [
+    {
+     "set": {
+      "x": 3.4,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"area goes down by 2 for every metre\" (the dashed line \\(A=320-2x\\)). At \\(x=2\\) it says 316, but the true area is 192.",
+   "actions": [
+    {
+     "set": {
+      "x": 2,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "More, equal or less?",
+   "prompt": "The pool area must be \\(192\\text{ m}^2\\). Is \\(x\\) more than 2 m, exactly 2 m, or less?",
+   "options": [
+    {
+     "id": "more",
+     "label": "More than 2 m"
+    },
+    {
+     "id": "exact",
+     "label": "Exactly 2 m"
+    },
+    {
+     "id": "less",
+     "label": "Less than 2 m"
+    }
+   ],
+   "answer": "exact",
+   "hint": "Try \\(x=2\\): \\(16\\times12\\).",
+   "explain": "At \\(x=2\\) the pool is \\(16\\times12=192\\).",
+   "set": {
+    "x": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Find x for 120 m²",
+   "prompt": "Find \\(x\\) so that the pool area is \\(120\\text{ m}^2\\). Type \\(x\\) in metres (2 decimals).",
+   "answer": "9-sqrt(31)",
+   "hint": "Solve \\(x^2-18x+50=0\\).",
+   "explain": "\\(x=9-\\sqrt{31}\\approx3.43\\) m.",
+   "tolerance": 0.05,
+   "set": {
+    "x": 3,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Area at x = 0",
+   "prompt": "What is the pool area when the sidewalk has width 0?",
+   "answer": 320,
+   "hint": "No sidewalk: the pool is the whole 20 by 16.",
+   "explain": "\\(20\\times16=320\\text{ m}^2\\).",
+   "tolerance": 0.01,
+   "set": {
+    "x": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Length L",
+   "value": "{{L|=1}} m",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Width W",
+   "value": "{{W|=1}} m",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Pool area A",
+   "value": "{{A|=1}} m²",
+   "role": "good",
+   "when": "hide<0.5 && ok>0.5"
+  },
+  {
+   "label": "Pool area A",
+   "value": "{{A|=1}} m²",
+   "role": "hi",
+   "when": "hide<0.5 && ok<0.5"
+  },
+  {
+   "label": "Sidewalk area",
+   "value": "{{SW|=1}} m²",
+   "role": "str",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Linear guess at this x",
+   "value": "{{lg|=1}} m²",
+   "role": "bad",
+   "when": "wrong>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Pool area",
+   "tex": "A=(20-2x)(16-2x)",
+   "text": "Not a straight line: it has an \\(x^2\\) term."
+  },
+  {
+   "title": "Equation for A = 192",
+   "tex": "x^2-18x+32=0\\ \\Rightarrow\\ x=2\\ \\text{or}\\ x=16",
+   "text": "Reject \\(x=16\\): the pool would not exist."
+  }
+ ],
+ "takeaways": [
+  "**Area is not linear in \\(x\\):** the product of two shrinking sides has an \\(x^2\\) term.",
+  "**Reject impossible roots:** \\(x=16\\) is too wide for a 16 m side."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Drag \\(x\\) until the green tick appears. Then switch on the linear guess and compare the two curves."
+  }
+ ],
+ "presets": [
+  {
+   "name": "Area 192",
+   "values": {
+    "x": 2,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "No sidewalk",
+   "values": {
+    "x": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "Area 120",
+   "values": {
+    "x": 3.43,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ]
+}

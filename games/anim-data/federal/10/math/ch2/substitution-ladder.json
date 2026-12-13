@@ -1,0 +1,859 @@
+{
+ "id": "g10-math-c2-substitution-ladder",
+ "title": "Substitution ladder",
+ "summary": "Climb down to a quadratic in y = x² and back up to the roots.",
+ "alt": "Substitution ladder: Climb down to a quadratic in y = x² and back up to the roots.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -14,
+   14
+  ],
+  "y": [
+   -10,
+   30
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "eq",
+   "label": "Equation",
+   "type": "choice",
+   "default": 1,
+   "group": "Controls",
+   "options": [
+    {
+     "value": 1,
+     "label": "x⁴ − 5x² + 4 = 0"
+    },
+    {
+     "value": 2,
+     "label": "x⁴ − 13x² + 36 = 0"
+    },
+    {
+     "value": 3,
+     "label": "x⁴ + 3x² − 4 = 0"
+    }
+   ]
+  },
+  {
+   "id": "stage",
+   "label": "stage",
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "default": 3,
+   "hidden": true
+  },
+  {
+   "id": "wrong",
+   "label": "Stop at y (the wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Treats the y answers as the final answers."
+  }
+ ],
+ "derived": {
+  "p": "eq==1 ? -5 : (eq==2 ? -13 : 3)",
+  "q": "eq==1 ? 4 : (eq==2 ? 36 : -4)",
+  "y1": "(0-(eq==1 ? -5 : (eq==2 ? -13 : 3))+sqrt((eq==1 ? -5 : (eq==2 ? -13 : 3))^2-4*(eq==1 ? 4 : (eq==2 ? 36 : -4))))/2",
+  "y2": "(0-(eq==1 ? -5 : (eq==2 ? -13 : 3))-sqrt((eq==1 ? -5 : (eq==2 ? -13 : 3))^2-4*(eq==1 ? 4 : (eq==2 ? 36 : -4))))/2",
+  "g1": "y1>=0 ? 1 : 0",
+  "g2": "y2>=0 ? 1 : 0",
+  "s1": "sqrt(max(y1,0))",
+  "s2": "sqrt(max(y2,0))"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "top1",
+   "at": [
+    0,
+    24
+   ],
+   "text": "x⁴ − 5x² + 4 = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==1"
+  },
+  {
+   "type": "text",
+   "id": "top2",
+   "at": [
+    0,
+    24
+   ],
+   "text": "x⁴ − 13x² + 36 = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==2"
+  },
+  {
+   "type": "text",
+   "id": "top3",
+   "at": [
+    0,
+    24
+   ],
+   "text": "x⁴ + 3x² − 4 = 0",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==3"
+  },
+  {
+   "type": "text",
+   "id": "rung1",
+   "at": [
+    0,
+    28.2
+   ],
+   "text": "top rung: degree 4",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "1==1"
+  },
+  {
+   "type": "text",
+   "id": "sub",
+   "at": [
+    0,
+    "19.2"
+   ],
+   "text": "let y = x²",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "m1",
+   "at": [
+    0,
+    "15.4"
+   ],
+   "text": "y² − 5y + 4 = 0",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && eq==1"
+  },
+  {
+   "type": "text",
+   "id": "m2",
+   "at": [
+    0,
+    "15.4"
+   ],
+   "text": "y² − 13y + 36 = 0",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && eq==2"
+  },
+  {
+   "type": "text",
+   "id": "m3",
+   "at": [
+    0,
+    "15.4"
+   ],
+   "text": "y² + 3y − 4 = 0",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && eq==3"
+  },
+  {
+   "type": "text",
+   "id": "yr",
+   "at": [
+    0,
+    "11.0"
+   ],
+   "text": "y = {{y1|int}}  or  y = {{y2|int}}",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "back",
+   "at": [
+    0,
+    "6.4"
+   ],
+   "text": "back to x:  x² = {{y1|int}}  or  x² = {{y2|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "stop",
+   "at": [
+    0,
+    "6.4"
+   ],
+   "text": "y answers are not final: go back to x!",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "nl",
+   "from": [
+    -12.4,
+    0.2
+   ],
+   "to": [
+    12.4,
+    0.2
+   ],
+   "role": "ink",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "xr",
+   "at": [
+    0,
+    -7.0
+   ],
+   "text": "x = {{0-s1|2}}, {{0-s2|2}}, {{s2|2}}, {{s1|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && g1>0.5 && g2>0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "xr2",
+   "at": [
+    0,
+    -7.0
+   ],
+   "text": "real x: {{0-s1|2}}, {{s1|2}}  (y = {{y2|int}} gives no real x)",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && g1>0.5 && g2<0.5 && wrong<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "tk-6",
+   "from": [
+    -12,
+    -0.3
+   ],
+   "to": [
+    -12,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl-6",
+   "at": [
+    -12,
+    -1.1
+   ],
+   "text": "-6",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk-5",
+   "from": [
+    -10,
+    -0.3
+   ],
+   "to": [
+    -10,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "tk-4",
+   "from": [
+    -8,
+    -0.3
+   ],
+   "to": [
+    -8,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "tk-3",
+   "from": [
+    -6,
+    -0.3
+   ],
+   "to": [
+    -6,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl-3",
+   "at": [
+    -6,
+    -1.1
+   ],
+   "text": "-3",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk-2",
+   "from": [
+    -4,
+    -0.3
+   ],
+   "to": [
+    -4,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "tk-1",
+   "from": [
+    -2,
+    -0.3
+   ],
+   "to": [
+    -2,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "tk0",
+   "from": [
+    0,
+    -0.3
+   ],
+   "to": [
+    0,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl0",
+   "at": [
+    0,
+    -1.1
+   ],
+   "text": "0",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk1",
+   "from": [
+    2,
+    -0.3
+   ],
+   "to": [
+    2,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "tk2",
+   "from": [
+    4,
+    -0.3
+   ],
+   "to": [
+    4,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "tk3",
+   "from": [
+    6,
+    -0.3
+   ],
+   "to": [
+    6,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl3",
+   "at": [
+    6,
+    -1.1
+   ],
+   "text": "3",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tk4",
+   "from": [
+    8,
+    -0.3
+   ],
+   "to": [
+    8,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "tk5",
+   "from": [
+    10,
+    -0.3
+   ],
+   "to": [
+    10,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "tk6",
+   "from": [
+    12,
+    -0.3
+   ],
+   "to": [
+    12,
+    0.9
+   ],
+   "role": "ink",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "tl6",
+   "at": [
+    12,
+    -1.1
+   ],
+   "text": "6",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "d1",
+   "at": [
+    "2*(0-s1)",
+    0.2
+   ],
+   "r": 7,
+   "role": "good",
+   "layer": "front",
+   "visible": "stage>2.5 && g1>0.5 && wrong<0.5"
+  },
+  {
+   "type": "point",
+   "id": "d2",
+   "at": [
+    "2*s1",
+    0.2
+   ],
+   "r": 7,
+   "role": "good",
+   "layer": "front",
+   "visible": "stage>2.5 && g1>0.5 && wrong<0.5"
+  },
+  {
+   "type": "point",
+   "id": "d3",
+   "at": [
+    "2*(0-s2)",
+    0.2
+   ],
+   "r": 7,
+   "role": "good",
+   "layer": "front",
+   "visible": "stage>2.5 && g2>0.5 && wrong<0.5"
+  },
+  {
+   "type": "point",
+   "id": "d4",
+   "at": [
+    "2*s2",
+    0.2
+   ],
+   "r": 7,
+   "role": "good",
+   "layer": "front",
+   "visible": "stage>2.5 && g2>0.5 && wrong<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Degree 4, but a quadratic in disguise",
+   "text": "\\(x^4-5x^2+4=0\\) looks hard (degree 4). But \\(x^4=(x^2)^2\\), so it is a quadratic in \\(x^2\\).",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "wrong": 0,
+      "stage": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Let y = x²",
+   "text": "Put \\(y=x^2\\). The equation becomes \\(y^2-5y+4=0\\).",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "wrong": 0,
+      "stage": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict.** How many real roots will \\(x^4-5x^2+4=0\\) have: 2, 3 or 4?",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "wrong": 0,
+      "stage": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Solve for y",
+   "text": "\\(y^2-5y+4=(y-1)(y-4)=0\\), so \\(y=1\\) or \\(y=4\\).",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "wrong": 0,
+      "stage": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Climb back to x",
+   "text": "\\(x^2=1\\Rightarrow x=\\pm1\\) and \\(x^2=4\\Rightarrow x=\\pm2\\). **Four real roots**: \\(-2,-1,1,2\\).",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "wrong": 0,
+      "stage": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Another equation",
+   "text": "\\(x^4-13x^2+36=0\\): \\(y^2-13y+36=0\\), \\(y=4\\) or \\(9\\), so \\(x=\\pm2,\\pm3\\).",
+   "actions": [
+    {
+     "set": {
+      "eq": 2,
+      "wrong": 0,
+      "stage": 3
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s6",
+   "title": "When y is negative",
+   "text": "\\(x^4+3x^2-4=0\\): \\(y=1\\) or \\(y=-4\\). But \\(x^2=-4\\) has **no real** \\(x\\). Only \\(x=\\pm1\\) are real.",
+   "actions": [
+    {
+     "set": {
+      "eq": 3,
+      "wrong": 0,
+      "stage": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"\\(y=1\\) and \\(y=4\\) are the answers\". They are answers for \\(y\\), not for \\(x\\). You must go back to \\(x\\).",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "wrong": 1,
+      "stage": 3
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "How many real roots?",
+   "prompt": "How many real roots does \\(x^4-5x^2+4=0\\) have?",
+   "options": [
+    {
+     "id": "2",
+     "label": "2"
+    },
+    {
+     "id": "3",
+     "label": "3"
+    },
+    {
+     "id": "4",
+     "label": "4"
+    }
+   ],
+   "answer": "4",
+   "hint": "Solve \\(y^2-5y+4=0\\) first.",
+   "explain": "\\(y=1,4\\) both positive, so each gives two real \\(x\\): four roots.",
+   "set": {
+    "eq": 1,
+    "wrong": 0,
+    "stage": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Largest root",
+   "prompt": "Solve \\(x^4-13x^2+36=0\\). Type the largest root.",
+   "answer": 3,
+   "hint": "\\(y=4\\) or \\(9\\).",
+   "explain": "\\(x=\\pm2,\\pm3\\); the largest is 3.",
+   "tolerance": 0.01,
+   "set": {
+    "eq": 2,
+    "wrong": 0,
+    "stage": 3
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Real roots of the third",
+   "prompt": "How many real roots does \\(x^4+3x^2-4=0\\) have?",
+   "options": [
+    {
+     "id": "0",
+     "label": "0"
+    },
+    {
+     "id": "2",
+     "label": "2"
+    },
+    {
+     "id": "4",
+     "label": "4"
+    }
+   ],
+   "answer": "2",
+   "hint": "One of the \\(y\\) values is negative.",
+   "explain": "\\(y=1\\) gives \\(\\pm1\\); \\(y=-4\\) gives no real \\(x\\).",
+   "set": {
+    "eq": 3,
+    "wrong": 0,
+    "stage": 3
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "y roots",
+   "value": "{{y1|int}} and {{y2|int}}",
+   "role": "flow",
+   "when": "stage>1.5"
+  },
+  {
+   "label": "Real x",
+   "value": "four",
+   "role": "good",
+   "when": "stage>2.5 && g1>0.5 && g2>0.5"
+  },
+  {
+   "label": "Real x",
+   "value": "two",
+   "role": "hi",
+   "when": "stage>2.5 && g1>0.5 && g2<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Substitution",
+   "tex": "y=x^2\\ \\Rightarrow\\ x^4=y^2",
+   "text": "Solve for \\(y\\), then go back to \\(x\\)."
+  },
+  {
+   "title": "Back to x",
+   "tex": "x^2=y\\ \\Rightarrow\\ x=\\pm\\sqrt y",
+   "text": "Real only when \\(y\\geq0\\)."
+  }
+ ],
+ "takeaways": [
+  "**Let \\(y=x^2\\):** a degree-4 equation becomes a quadratic.",
+  "**Return to x:** every positive \\(y\\) gives two values of \\(x\\)."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Switch between the three equations and count the green dots on the number line."
+  }
+ ],
+ "presets": [
+  {
+   "name": "x⁴ − 5x² + 4",
+   "values": {
+    "eq": 1,
+    "wrong": 0,
+    "stage": 3
+   }
+  },
+  {
+   "name": "x⁴ − 13x² + 36",
+   "values": {
+    "eq": 2,
+    "wrong": 0,
+    "stage": 3
+   }
+  },
+  {
+   "name": "x⁴ + 3x² − 4",
+   "values": {
+    "eq": 3,
+    "wrong": 0,
+    "stage": 3
+   }
+  }
+ ]
+}

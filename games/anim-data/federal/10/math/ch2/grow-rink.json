@@ -1,0 +1,479 @@
+{
+ "id": "g10-math-c2-grow-rink",
+ "title": "Grow the rink",
+ "summary": "Widen a path round a rink until the area reaches a target.",
+ "alt": "Grow the rink: Widen a path round a rink until the area reaches a target.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -1,
+   48
+  ],
+  "y": [
+   -2,
+   40
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Path width x (m)",
+   "min": 0,
+   "max": 25,
+   "step": 0.1,
+   "default": 5,
+   "group": "The path",
+   "role": "hi"
+  },
+  {
+   "id": "only",
+   "label": "Add 30 to the length only",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Wrong idea: add x to one side only."
+  }
+ ],
+ "derived": {
+  "L": "60+x",
+  "W": "30+x",
+  "A": "(60+x)*(30+x)",
+  "Ao": "(60+x)*30",
+  "xs": "0-45+15*sqrt(17)",
+  "lt": "A>=3600 ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "outer",
+   "x": 2.0,
+   "y": 8.0,
+   "w": "0.5*(60+x)",
+   "h": "0.5*(30+x)",
+   "role": "flow",
+   "strokeWidth": 2.8,
+   "fill": "flow",
+   "fillOpacity": 0.16,
+   "visible": "only<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "outer2",
+   "x": 2.0,
+   "y": 8.0,
+   "w": "0.5*(60+x)",
+   "h": "0.5*30",
+   "role": "bad",
+   "strokeWidth": 2.8,
+   "fill": "bad",
+   "fillOpacity": 0.12,
+   "visible": "only>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "rink",
+   "x": "2+0.25*x",
+   "y": "8+0.25*x",
+   "w": 30,
+   "h": 15,
+   "role": "str",
+   "strokeWidth": 3,
+   "fill": "str",
+   "fillOpacity": 0.25,
+   "visible": "only<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "rink2",
+   "x": 2.0,
+   "y": 8.0,
+   "w": 30,
+   "h": 15,
+   "role": "str",
+   "strokeWidth": 3,
+   "fill": "str",
+   "fillOpacity": 0.25,
+   "visible": "only>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lr",
+   "at": [
+    "2+15+0.25*x",
+    "8+7.5+0.25*x"
+   ],
+   "text": "rink 60 × 30",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lL",
+   "at": [
+    "2+0.25*(60+x)",
+    "8+0.5*(30+x)+1.6"
+   ],
+   "text": "length {{L|2}} m",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "only<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lW",
+   "at": [
+    "2+0.5*(60+x)+6.5",
+    "8+0.25*(30+x)"
+   ],
+   "text": "width {{W|2}} m",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "only<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lL2",
+   "at": [
+    "2+0.25*(60+x)",
+    "8+15+1.6"
+   ],
+   "text": "length {{L|2}} m, width 30 m",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "only>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "barb",
+   "x": 2.0,
+   "y": 2.6,
+   "w": "A/120",
+   "h": 3,
+   "role": "hi",
+   "strokeWidth": 2.4,
+   "fill": "hi",
+   "fillOpacity": 0.35
+  },
+  {
+   "type": "segment",
+   "id": "tgt",
+   "from": [
+    "2+3600/120",
+    1.4
+   ],
+   "to": [
+    "2+3600/120",
+    6.6
+   ],
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "al",
+   "at": [
+    11.0,
+    -0.3
+   ],
+   "text": "area = {{A|0}} m²",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "only<0.5"
+  },
+  {
+   "type": "text",
+   "id": "al2",
+   "at": [
+    11.0,
+    -0.3
+   ],
+   "text": "area = {{Ao|0}} m²",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "only>0.5"
+  },
+  {
+   "type": "text",
+   "id": "tl",
+   "at": [
+    32.0,
+    -0.3
+   ],
+   "text": "target 3600",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A rink with a path",
+   "text": "A rink is 60 m by 30 m (area 1800). A path of width \\(x\\) m goes round it. The outer area is \\((60+x)(30+x)\\). Here \\(x=5\\): \\(65\\times35=2275\\).",
+   "actions": [
+    {
+     "set": {
+      "x": 5,
+      "only": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** The outer area must be **3600** m². Will \\(x=10\\) give less than, equal to or more than 3600?",
+   "actions": [
+    {
+     "set": {
+      "x": 10,
+      "only": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "x = 10",
+   "text": "\\(70\\times40=2800\\). That is **less** than 3600, so \\(x\\) must be bigger.",
+   "actions": [
+    {
+     "set": {
+      "x": 10,
+      "only": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "x = 20",
+   "text": "\\(80\\times50=4000\\): too much. The answer is between 10 and 20.",
+   "actions": [
+    {
+     "set": {
+      "x": 20,
+      "only": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Solve exactly",
+   "text": "\\((60+x)(30+x)=3600\\Rightarrow x^2+90x-1800=0\\), so \\(x=-45+15\\sqrt{17}\\approx16.85\\) m. The negative root is rejected.",
+   "actions": [
+    {
+     "set": {
+      "x": 16.85,
+      "only": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** the path adds \\(x\\) to the length only. The area would be \\((60+x)\\times30\\), which is smaller. The path is on **all four sides**.",
+   "actions": [
+    {
+     "set": {
+      "x": 10,
+      "only": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "More or less?",
+   "prompt": "For \\(x=10\\), is the outer area less than, equal to or more than 3600?",
+   "options": [
+    {
+     "id": "less",
+     "label": "Less"
+    },
+    {
+     "id": "eq",
+     "label": "Equal"
+    },
+    {
+     "id": "more",
+     "label": "More"
+    }
+   ],
+   "answer": "less",
+   "hint": "Find \\((60+10)(30+10)\\).",
+   "explain": "\\(70\\times40=2800<3600\\).",
+   "set": {
+    "x": 10,
+    "only": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "The width",
+   "prompt": "Find \\(x\\) (in metres, 2 decimals) so that the outer area is 3600.",
+   "answer": 16.85,
+   "hint": "Solve \\(x^2+90x-1800=0\\).",
+   "explain": "\\(x=-45+15\\sqrt{17}\\approx16.85\\).",
+   "tolerance": 0.02,
+   "set": {
+    "x": 5,
+    "only": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Area at x = 20",
+   "prompt": "Type the outer area when \\(x=20\\).",
+   "answer": 4000,
+   "hint": "\\((60+20)(30+20)\\).",
+   "explain": "\\(80\\times50=4000\\).",
+   "tolerance": 0.5,
+   "set": {
+    "x": 20,
+    "only": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Length",
+   "value": "{{L|2}} m",
+   "role": "flow"
+  },
+  {
+   "label": "Width",
+   "value": "{{W|2}} m",
+   "role": "flow"
+  },
+  {
+   "label": "Area",
+   "value": "{{A|0}} m²",
+   "role": "hi"
+  },
+  {
+   "label": "Target",
+   "value": "3600 m²",
+   "role": "bad"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Outer area",
+   "tex": "A=(60+x)(30+x)",
+   "text": "The path adds \\(x\\) on every side."
+  },
+  {
+   "title": "Equation",
+   "tex": "x^2+90x-1800=0",
+   "text": "From \\(A=3600\\)."
+  },
+  {
+   "title": "Solution",
+   "tex": "x=-45+15\\sqrt{17}\\approx16.85",
+   "text": "Reject the negative root."
+  }
+ ],
+ "takeaways": [
+  "**The path is on all four sides,** so both length and width grow.",
+  "**Solve** \\((60+x)(30+x)=3600\\) and reject the negative root."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Drag x until the amber bar reaches the red line."
+  }
+ ],
+ "presets": [
+  {
+   "name": "x = 0",
+   "values": {
+    "x": 0,
+    "only": 0
+   }
+  },
+  {
+   "name": "x = 10",
+   "values": {
+    "x": 10,
+    "only": 0
+   }
+  },
+  {
+   "name": "x = 16.85",
+   "values": {
+    "x": 16.85,
+    "only": 0
+   }
+  },
+  {
+   "name": "x = 20",
+   "values": {
+    "x": 20,
+    "only": 0
+   }
+  }
+ ]
+}

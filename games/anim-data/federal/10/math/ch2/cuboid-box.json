@@ -1,0 +1,540 @@
+{
+ "id": "g10-math-c2-cuboid-box",
+ "title": "Box that fits the rule",
+ "summary": "A real box whose volume equals 6x exactly when x = 3.",
+ "alt": "Box that fits the rule: A real box whose volume equals 6x exactly when x = 3.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -1,
+   15
+  ],
+  "y": [
+   -6,
+   17.5
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "x (edge)",
+   "min": 2,
+   "max": 6,
+   "step": 0.1,
+   "default": 4,
+   "group": "The box",
+   "role": "hi"
+  },
+  {
+   "id": "view",
+   "label": "View",
+   "type": "choice",
+   "default": 1,
+   "group": "The box",
+   "options": [
+    {
+     "value": 1,
+     "label": "3D"
+    },
+    {
+     "value": 2,
+     "label": "Front"
+    },
+    {
+     "value": 3,
+     "label": "Top"
+    },
+    {
+     "value": 4,
+     "label": "Side"
+    }
+   ]
+  },
+  {
+   "id": "zero",
+   "label": "Allow x = 0",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Wrong idea: any x works, even 0."
+  }
+ ],
+ "derived": {
+  "xe": "zero>0.5 ? 0 : x",
+  "L": "max(zero>0.5 ? 0 : x,0)",
+  "W": "max((zero>0.5 ? 0 : x)-2,0)",
+  "H": "(zero>0.5 ? 0 : x)+3",
+  "V": "max(zero>0.5 ? 0 : x,0)*max((zero>0.5 ? 0 : x)-2,0)*((zero>0.5 ? 0 : x)+3)",
+  "T": "6*(zero>0.5 ? 0 : x)",
+  "ok": "abs(x-3)<0.05 && zero<0.5 ? 1 : 0",
+  "a1": "view==1 ? 0.866 : (view==4 ? 0 : 1)",
+  "a2": "view==1 ? -0.866 : (view==4 ? 1 : 0)",
+  "b1": "view==1 ? 0.5 : 0",
+  "b2": "view==1 ? 0.5 : (view==3 ? 1 : 0)",
+  "b3": "view==3 ? 0 : 1"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "fL",
+   "pts": [
+    [
+     "4+a1*(0)+a2*(0)",
+     "2+b3*(0)+b1*(0)+b2*(0)"
+    ],
+    [
+     "4+a1*(0)+a2*(W)",
+     "2+b3*(0)+b1*(0)+b2*(W)"
+    ],
+    [
+     "4+a1*(0)+a2*(W)",
+     "2+b3*(H)+b1*(0)+b2*(W)"
+    ],
+    [
+     "4+a1*(0)+a2*(0)",
+     "2+b3*(H)+b1*(0)+b2*(0)"
+    ]
+   ],
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.22,
+   "strokeWidth": 2.6,
+   "visible": "zero<0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "fF",
+   "pts": [
+    [
+     "4+a1*(0)+a2*(0)",
+     "2+b3*(0)+b1*(0)+b2*(0)"
+    ],
+    [
+     "4+a1*(L)+a2*(0)",
+     "2+b3*(0)+b1*(L)+b2*(0)"
+    ],
+    [
+     "4+a1*(L)+a2*(0)",
+     "2+b3*(H)+b1*(L)+b2*(0)"
+    ],
+    [
+     "4+a1*(0)+a2*(0)",
+     "2+b3*(H)+b1*(0)+b2*(0)"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.22,
+   "strokeWidth": 2.6,
+   "visible": "zero<0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "fT",
+   "pts": [
+    [
+     "4+a1*(0)+a2*(0)",
+     "2+b3*(H)+b1*(0)+b2*(0)"
+    ],
+    [
+     "4+a1*(L)+a2*(0)",
+     "2+b3*(H)+b1*(L)+b2*(0)"
+    ],
+    [
+     "4+a1*(L)+a2*(W)",
+     "2+b3*(H)+b1*(L)+b2*(W)"
+    ],
+    [
+     "4+a1*(0)+a2*(W)",
+     "2+b3*(H)+b1*(0)+b2*(W)"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2.6,
+   "visible": "zero<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "frame",
+   "x": -0.6,
+   "y": -5.6,
+   "w": 15.2,
+   "h": 22.4,
+   "role": "good",
+   "strokeWidth": 5,
+   "fill": "good",
+   "fillOpacity": 0.0,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "sz",
+   "at": [
+    7.5,
+    -0.9
+   ],
+   "text": "{{L|1}} × {{W|1}} × {{H|1}}",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "zero<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vv",
+   "at": [
+    7.5,
+    -3.4
+   ],
+   "text": "V = {{V|3}}  ·  6x = {{T|3}}",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "zero<0.5 && ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ok1",
+   "at": [
+    7.5,
+    -3.4
+   ],
+   "text": "V = 6x = {{T|2}}  ✓",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "z1",
+   "at": [
+    7.5,
+    6.0
+   ],
+   "text": "x = 0 gives edges 0, −2 and 3: no box",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "zero>0.5"
+  },
+  {
+   "type": "text",
+   "id": "z2",
+   "at": [
+    7.5,
+    3.8
+   ],
+   "text": "a length cannot be 0 or negative",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "zero>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A box with edges x, x − 2, x + 3",
+   "text": "A box has length \\(x\\), width \\(x-2\\) and height \\(x+3\\). Its volume is \\(V=x(x-2)(x+3)\\). We ask: for which \\(x\\) is \\(V=6x\\)?",
+   "actions": [
+    {
+     "set": {
+      "x": 4,
+      "view": 1,
+      "zero": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** At \\(x=4\\) the box is \\(4\\times2\\times7\\). Is its volume bigger or smaller than \\(6x\\)?",
+   "actions": [
+    {
+     "set": {
+      "x": 4,
+      "view": 1,
+      "zero": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "\\(V=4\\times2\\times7=56\\) and \\(6x=24\\). The volume is **bigger**.",
+   "actions": [
+    {
+     "set": {
+      "x": 4,
+      "view": 1,
+      "zero": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A smaller x",
+   "text": "\\(x=2.5\\): \\(2.5\\times0.5\\times5.5=6.875\\), but \\(6x=15\\). Now the volume is **smaller**. So the two meet between 2.5 and 4.",
+   "actions": [
+    {
+     "set": {
+      "x": 2.5,
+      "view": 1,
+      "zero": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "They meet at x = 3",
+   "text": "\\(V-6x=x(x-3)(x+4)\\). So \\(V=6x\\) at \\(x=3\\) (the box is \\(3\\times1\\times6\\), \\(V=18\\)). The roots \\(x=0\\) and \\(x=-4\\) give no box.",
+   "actions": [
+    {
+     "set": {
+      "x": 3,
+      "view": 1,
+      "zero": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Three views",
+   "text": "Same box, seen from the front, the top and the side. The three edges \\(3,\\ 1,\\ 6\\) are all visible.",
+   "actions": [
+    {
+     "set": {
+      "x": 3,
+      "view": 2,
+      "zero": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"any \\(x\\) works\". Try \\(x=0\\): the edges would be 0, \\(-2\\) and 3. A length cannot be 0 or negative, so that root is rejected.",
+   "actions": [
+    {
+     "set": {
+      "x": 3,
+      "view": 1,
+      "zero": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Bigger or smaller?",
+   "prompt": "At \\(x=4\\) is \\(V\\) bigger than, equal to or smaller than \\(6x\\)?",
+   "options": [
+    {
+     "id": "big",
+     "label": "Bigger"
+    },
+    {
+     "id": "eq",
+     "label": "Equal"
+    },
+    {
+     "id": "small",
+     "label": "Smaller"
+    }
+   ],
+   "answer": "big",
+   "hint": "Find \\(4\\times2\\times7\\) and \\(6\\times4\\).",
+   "explain": "\\(V=56>24\\).",
+   "set": {
+    "x": 4,
+    "view": 1,
+    "zero": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Where V = 6x",
+   "prompt": "Find \\(x\\) where the volume equals \\(6x\\).",
+   "answer": 3,
+   "hint": "Solve \\(x(x-3)(x+4)=0\\).",
+   "explain": "\\(x=3\\): the box is \\(3\\times1\\times6\\), \\(V=18=6x\\).",
+   "tolerance": 0.05,
+   "set": {
+    "x": 4,
+    "view": 1,
+    "zero": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Volume at x = 4",
+   "prompt": "Type the volume at \\(x=4\\).",
+   "answer": 56,
+   "hint": "\\(4\\times2\\times7\\).",
+   "explain": "\\(V=56\\).",
+   "tolerance": 0.01,
+   "set": {
+    "x": 4,
+    "view": 1,
+    "zero": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Length",
+   "value": "{{L|1}}",
+   "role": "flow"
+  },
+  {
+   "label": "Width",
+   "value": "{{W|1}}",
+   "role": "flow"
+  },
+  {
+   "label": "Height",
+   "value": "{{H|1}}",
+   "role": "flow"
+  },
+  {
+   "label": "V",
+   "value": "{{V|3}}",
+   "role": "hi"
+  },
+  {
+   "label": "6x",
+   "value": "{{T|3}}",
+   "role": "str"
+  },
+  {
+   "label": "V − 6x",
+   "value": "{{V-T|2}}",
+   "role": "good",
+   "when": "abs(V-T)<0.005"
+  },
+  {
+   "label": "V − 6x",
+   "value": "{{V-T|2}}",
+   "role": "bad",
+   "when": "abs(V-T)>=0.005"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Volume",
+   "tex": "V=x(x-2)(x+3)",
+   "text": "Length × width × height."
+  },
+  {
+   "title": "Difference",
+   "tex": "V-6x=x(x-3)(x+4)",
+   "text": "Zero only at \\(x=3\\) for a real box."
+  }
+ ],
+ "takeaways": [
+  "**Volume \\(=x(x-2)(x+3)\\).**",
+  "**Only \\(x=3\\) works:** \\(x=0\\) and \\(x=-4\\) are not lengths."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Drag x from 2 to 6 and watch V pass 6x. Switch the view to Front, Top and Side."
+  }
+ ],
+ "presets": [
+  {
+   "name": "x = 3",
+   "values": {
+    "x": 3,
+    "view": 1,
+    "zero": 0
+   }
+  },
+  {
+   "name": "x = 4",
+   "values": {
+    "x": 4,
+    "view": 1,
+    "zero": 0
+   }
+  },
+  {
+   "name": "x = 2.5",
+   "values": {
+    "x": 2.5,
+    "view": 1,
+    "zero": 0
+   }
+  },
+  {
+   "name": "x = 2",
+   "values": {
+    "x": 2,
+    "view": 1,
+    "zero": 0
+   }
+  }
+ ]
+}

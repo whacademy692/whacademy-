@@ -1,0 +1,480 @@
+{
+ "id": "g10-math-c2-complete-square",
+ "title": "Complete the square",
+ "summary": "Completing the square as an area model of tiles.",
+ "alt": "Complete the square: Completing the square as an area model of tiles.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -3,
+   37
+  ],
+  "y": [
+   -1.5,
+   48
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The equation, the sides and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Pool / working",
+   "color": "#0E7C86",
+   "text": "The part being worked on right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / valid",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or a valid root.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / wrong",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or rejected.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The number or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "b",
+   "label": "b (the number in x² + bx)",
+   "min": 2,
+   "max": 12,
+   "step": 2,
+   "default": 6,
+   "group": "Controls",
+   "role": "str"
+  },
+  {
+   "id": "stage",
+   "label": "stage",
+   "min": 0,
+   "max": 5,
+   "step": 1,
+   "default": 1,
+   "hidden": true
+  },
+  {
+   "id": "wrong",
+   "label": "Add the number to the left only",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Shows why adding to one side breaks the equation."
+  }
+ ],
+ "derived": {
+  "h": "b/2",
+  "hw": "2*b/2",
+  "m": "(b/2)^2",
+  "side": "4",
+  "SZ": "8"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "sq",
+   "x": 3,
+   "y": "6+3*b/2",
+   "w": 12,
+   "h": 12,
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "fill": "flow",
+   "fillOpacity": 0.3,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "rr",
+   "x": "3+12",
+   "y": "6+3*b/2",
+   "w": "3*b/2",
+   "h": 12,
+   "role": "str",
+   "strokeWidth": 2.6,
+   "fill": "str",
+   "fillOpacity": 0.22,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "rb",
+   "x": 3,
+   "y": 6,
+   "w": 12,
+   "h": "3*b/2",
+   "role": "str",
+   "strokeWidth": 2.6,
+   "fill": "str",
+   "fillOpacity": 0.22,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "rect",
+   "id": "cd",
+   "x": "3+12",
+   "y": 6,
+   "w": "3*b/2",
+   "h": "3*b/2",
+   "role": "hi",
+   "strokeWidth": 2.6,
+   "fill": "hi",
+   "fillOpacity": 0.0,
+   "visible": "stage>1.5 && stage<2.5",
+   "dash": true
+  },
+  {
+   "type": "rect",
+   "id": "cf",
+   "x": "3+12",
+   "y": 6,
+   "w": "3*b/2",
+   "h": "3*b/2",
+   "role": "good",
+   "strokeWidth": 2.6,
+   "fill": "good",
+   "fillOpacity": 0.35,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "lx",
+   "at": [
+    9.0,
+    "6+3*b/2+12+1.8"
+   ],
+   "text": "x",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lh2",
+   "at": [
+    9.0,
+    "6+3*b/4"
+   ],
+   "text": "x · {{b/2|int}}",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lc",
+   "at": [
+    "3+12+3*b/4",
+    "6+3*b/4"
+   ],
+   "text": "{{b/2|int}}²",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "area0",
+   "at": [
+    14,
+    "6+3*b/2+12+5.4"
+   ],
+   "text": "x² + {{b|int}}x",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>0.5 && stage<2.5"
+  },
+  {
+   "type": "text",
+   "id": "area1",
+   "at": [
+    14,
+    "6+3*b/2+12+5.4"
+   ],
+   "text": "(x + {{b/2|int}})² = x² + {{b|int}}x + {{m|int}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "add",
+   "at": [
+    14,
+    "6+3*b/2+12+3.0"
+   ],
+   "text": "add {{m|int}} to complete the square",
+   "role": "hi",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5 && stage<2.5"
+  },
+  {
+   "type": "text",
+   "id": "scale",
+   "at": [
+    14,
+    1.2
+   ],
+   "text": "x² + {{b|int}}x + {{m|int}} = 7 ?   NOT balanced",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "bal",
+   "at": [
+    14,
+    1.2
+   ],
+   "text": "x² + {{b|int}}x − 7 = 0  →  (x + {{b/2|int}})² = {{7+m|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5 && stage>3.5 && b==6"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The idea",
+   "text": "Completing the square is **literally completing a square of tiles**. We want to turn \\(x^2+bx\\) into a perfect square.",
+   "actions": [
+    {
+     "set": {
+      "b": 6,
+      "stage": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Build x² + 6x",
+   "text": "A square of side \\(x\\) (area \\(x^2\\)) plus two rectangles \\(x\\) by \\(3\\) (area \\(3x\\) each) make the area \\(x^2+6x\\). They fit together except for a **missing corner**.",
+   "actions": [
+    {
+     "set": {
+      "b": 6,
+      "stage": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The missing corner",
+   "text": "The empty corner is a square \\(3\\) by \\(3\\). Its area is \\(\\left(\\dfrac b2\\right)^2=9\\). Predict it before you look.",
+   "actions": [
+    {
+     "set": {
+      "b": 6,
+      "stage": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Complete it",
+   "text": "Adding \\(9\\) fills the corner. The big square has side \\(x+3\\), so \\(x^2+6x+9=(x+3)^2\\).",
+   "actions": [
+    {
+     "set": {
+      "b": 6,
+      "stage": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Solve x² + 6x − 7 = 0",
+   "text": "\\(x^2+6x=7\\). Add \\(9\\) to **both** sides: \\((x+3)^2=16\\). So \\(x+3=\\pm4\\), giving \\(x=1\\) or \\(x=-7\\).",
+   "actions": [
+    {
+     "set": {
+      "b": 6,
+      "stage": 4,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s5",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** add \\(9\\) to one side only. Then \\(x^2+6x+9=7\\) is a different equation. What you add to one side you must add to the other.",
+   "actions": [
+    {
+     "set": {
+      "b": 6,
+      "stage": 4,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "The missing corner",
+   "prompt": "\\(x^2+6x\\): what area must the missing corner have?",
+   "answer": 9,
+   "hint": "Half of 6, then square.",
+   "explain": "\\((6/2)^2=3^2=9\\).",
+   "tolerance": 0.001,
+   "set": {
+    "b": 6,
+    "stage": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Complete x² + 10x",
+   "prompt": "What number completes the square for \\(x^2+10x\\)?",
+   "answer": 25,
+   "hint": "Half of 10, squared.",
+   "explain": "\\((10/2)^2=25\\).",
+   "tolerance": 0.001,
+   "set": {
+    "b": 10,
+    "stage": 3,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "The positive root",
+   "prompt": "Solve \\(x^2+6x-7=0\\). Type the positive root.",
+   "answer": 1,
+   "hint": "\\((x+3)^2=16\\).",
+   "explain": "\\(x+3=\\pm4\\), so \\(x=1\\) or \\(-7\\).",
+   "tolerance": 0.01,
+   "set": {
+    "b": 6,
+    "stage": 4,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "b",
+   "value": "{{b|int}}",
+   "role": "str"
+  },
+  {
+   "label": "Area before",
+   "value": "x² + {{b|int}}x",
+   "role": "flow"
+  },
+  {
+   "label": "Added piece",
+   "value": "{{m|int}}",
+   "role": "hi",
+   "when": "stage>1.5"
+  },
+  {
+   "label": "New area",
+   "value": "(x + {{b/2|int}})²",
+   "role": "good",
+   "when": "stage>2.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Completing the square",
+   "tex": "x^2+bx+\\left(\\dfrac b2\\right)^2=\\left(x+\\dfrac b2\\right)^2",
+   "text": "Add the square of half the coefficient of \\(x\\)."
+  },
+  {
+   "title": "Example",
+   "tex": "(x+3)^2=16\\Rightarrow x=1,\\,-7",
+   "text": "From \\(x^2+6x-7=0\\): add 9 to both sides."
+  }
+ ],
+ "takeaways": [
+  "**Add \\((b/2)^2\\)** to complete \\(x^2+bx\\).",
+  "**Both sides:** whatever you add to one side, add to the other."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Change \\(b\\) to 10 or 12 and find the missing corner each time."
+  }
+ ],
+ "presets": [
+  {
+   "name": "b = 6",
+   "values": {
+    "b": 6,
+    "stage": 4,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "b = 10",
+   "values": {
+    "b": 10,
+    "stage": 3,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "b = 12",
+   "values": {
+    "b": 12,
+    "stage": 3,
+    "wrong": 0
+   }
+  }
+ ]
+}
