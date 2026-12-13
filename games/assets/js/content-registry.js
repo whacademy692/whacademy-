@@ -1303,6 +1303,14 @@ window.WHA_CONTENT = {
             "notes": "https://whacademypk.com/notes/class-10/math/complex-numbers.html",
             "quiz": null,
             "game": "https://whacademypk.com/games/chapter.html?ch=10/math/complex_numbers"
+          },
+          {
+            "n": 3,
+            "unit": 3,
+            "title": "Matrices and Determinants",
+            "notes": "https://whacademypk.com/notes/class-10/math/matrices-and-determinants.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/matrices_and_determinants"
           }
         ]
       },
