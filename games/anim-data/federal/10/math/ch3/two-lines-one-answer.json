@@ -1,0 +1,691 @@
+{
+ "id": "g10-math-c3-two-lines-one-answer",
+ "title": "Two lines, one answer",
+ "summary": "See two equations as lines and link D to the number of solutions.",
+ "alt": "Two lines, one answer: See two equations as lines and link D to the number of solutions.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -2,
+   6.2
+  ],
+  "y": [
+   -3.7,
+   6.2
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The matrices and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Row / column",
+   "color": "#0E7C86",
+   "text": "The row and the column being used right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / positive",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or positive.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / negative",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or negative.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The entry or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a1",
+   "label": "a₁ (x in line 1)",
+   "min": -20,
+   "max": 40,
+   "step": 1,
+   "default": 5,
+   "group": "Line 1: a₁x + b₁y = c₁",
+   "role": "str"
+  },
+  {
+   "id": "b1",
+   "label": "b₁ (y in line 1)",
+   "min": -20,
+   "max": 40,
+   "step": 1,
+   "default": 4,
+   "group": "Line 1: a₁x + b₁y = c₁",
+   "role": "str"
+  },
+  {
+   "id": "c1",
+   "label": "c₁ (right side, line 1)",
+   "min": -20,
+   "max": 40,
+   "step": 1,
+   "default": 14,
+   "group": "Line 1: a₁x + b₁y = c₁",
+   "role": "str"
+  },
+  {
+   "id": "a2",
+   "label": "a₂ (x in line 2)",
+   "min": -20,
+   "max": 40,
+   "step": 1,
+   "default": 3,
+   "group": "Line 2: a₂x + b₂y = c₂",
+   "role": "flow"
+  },
+  {
+   "id": "b2",
+   "label": "b₂ (y in line 2)",
+   "min": -20,
+   "max": 40,
+   "step": 1,
+   "default": 7,
+   "group": "Line 2: a₂x + b₂y = c₂",
+   "role": "flow"
+  },
+  {
+   "id": "c2",
+   "label": "c₂ (right side, line 2)",
+   "min": -20,
+   "max": 40,
+   "step": 1,
+   "default": 13,
+   "group": "Line 2: a₂x + b₂y = c₂",
+   "role": "flow"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the results (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Hides D and the result so you can predict."
+  },
+  {
+   "id": "wrong",
+   "label": "Show the wrong idea (always one answer)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to see why this idea fails."
+  }
+ ],
+ "derived": {
+  "q1": "(a1*a1+b1*b1)==0 ? 1 : (a1*a1+b1*b1)",
+  "n1": "sqrt(q1)",
+  "px1": "a1*c1/q1",
+  "py1": "b1*c1/q1",
+  "dx1": "0-b1/n1",
+  "dy1": "a1/n1",
+  "xa1": "abs(dx1)>0.000001 ? (-2-px1)/dx1 : 0",
+  "xb1": "abs(dx1)>0.000001 ? (6-px1)/dx1 : 0",
+  "lx1": "abs(dx1)>0.000001 ? min(xa1,xb1) : ((px1>=-2 && px1<=6) ? -1000000 : 1000000)",
+  "hx1": "abs(dx1)>0.000001 ? max(xa1,xb1) : ((px1>=-2 && px1<=6) ? 1000000 : -1000000)",
+  "ya1": "abs(dy1)>0.000001 ? (-2-py1)/dy1 : 0",
+  "yb1": "abs(dy1)>0.000001 ? (6-py1)/dy1 : 0",
+  "ly1": "abs(dy1)>0.000001 ? min(ya1,yb1) : ((py1>=-2 && py1<=6) ? -1000000 : 1000000)",
+  "hy1": "abs(dy1)>0.000001 ? max(ya1,yb1) : ((py1>=-2 && py1<=6) ? 1000000 : -1000000)",
+  "ul1": "max(lx1,ly1)",
+  "uh1": "min(hx1,hy1)",
+  "vl1": "uh1>ul1+0.000001 ? 1 : 0",
+  "p_e1a": [
+   "px1+dx1*ul1",
+   "py1+dy1*ul1"
+  ],
+  "p_e1b": [
+   "px1+dx1*uh1",
+   "py1+dy1*uh1"
+  ],
+  "q2": "(a2*a2+b2*b2)==0 ? 1 : (a2*a2+b2*b2)",
+  "n2": "sqrt(q2)",
+  "px2": "a2*c2/q2",
+  "py2": "b2*c2/q2",
+  "dx2": "0-b2/n2",
+  "dy2": "a2/n2",
+  "xa2": "abs(dx2)>0.000001 ? (-2-px2)/dx2 : 0",
+  "xb2": "abs(dx2)>0.000001 ? (6-px2)/dx2 : 0",
+  "lx2": "abs(dx2)>0.000001 ? min(xa2,xb2) : ((px2>=-2 && px2<=6) ? -1000000 : 1000000)",
+  "hx2": "abs(dx2)>0.000001 ? max(xa2,xb2) : ((px2>=-2 && px2<=6) ? 1000000 : -1000000)",
+  "ya2": "abs(dy2)>0.000001 ? (-2-py2)/dy2 : 0",
+  "yb2": "abs(dy2)>0.000001 ? (6-py2)/dy2 : 0",
+  "ly2": "abs(dy2)>0.000001 ? min(ya2,yb2) : ((py2>=-2 && py2<=6) ? -1000000 : 1000000)",
+  "hy2": "abs(dy2)>0.000001 ? max(ya2,yb2) : ((py2>=-2 && py2<=6) ? 1000000 : -1000000)",
+  "ul2": "max(lx2,ly2)",
+  "uh2": "min(hx2,hy2)",
+  "vl2": "uh2>ul2+0.000001 ? 1 : 0",
+  "p_e2a": [
+   "px2+dx2*ul2",
+   "py2+dy2*ul2"
+  ],
+  "p_e2b": [
+   "px2+dx2*uh2",
+   "py2+dy2*uh2"
+  ],
+  "D": "a1*b2-a2*b1",
+  "Dx": "c1*b2-b1*c2",
+  "Dy": "a1*c2-a2*c1",
+  "one": "(a1*b2-a2*b1)!=0 ? 1 : 0",
+  "same": "(D==0 && Dx==0 && Dy==0) ? 1 : 0",
+  "para": "(D==0 && (Dx!=0 || Dy!=0)) ? 1 : 0",
+  "Dd": "D!=0 ? D : 1",
+  "sg": "Dd<0 ? -1 : 1",
+  "gx": "gcd(abs(Dx),abs(Dd))==0 ? 1 : gcd(abs(Dx),abs(Dd))",
+  "gy": "gcd(abs(Dy),abs(Dd))==0 ? 1 : gcd(abs(Dy),abs(Dd))",
+  "nx": "sg*Dx/gx",
+  "dxn": "sg*Dd/gx",
+  "ny": "sg*Dy/gy",
+  "dyn": "sg*Dd/gy",
+  "X": "Dx/Dd",
+  "Y": "Dy/Dd",
+  "inw": "(one>0.5 && X>=-2 && X<=6 && Y>=-2 && Y<=6) ? 1 : 0",
+  "f1": "a1*1+b1*1",
+  "f2": "a2*1+b2*1"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "segment",
+   "id": "L1",
+   "from": [
+    "px1+dx1*ul1",
+    "py1+dy1*ul1"
+   ],
+   "to": [
+    "px1+dx1*uh1",
+    "py1+dy1*uh1"
+   ],
+   "role": "str",
+   "strokeWidth": 4,
+   "visible": "vl1>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "L2",
+   "from": [
+    "px2+dx2*ul2",
+    "py2+dy2*ul2"
+   ],
+   "to": [
+    "px2+dx2*uh2",
+    "py2+dy2*uh2"
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "vl2>0.5"
+  },
+  {
+   "type": "point",
+   "id": "P",
+   "at": [
+    "X",
+    "Y"
+   ],
+   "r": 8,
+   "role": "hi",
+   "layer": "front",
+   "visible": "inw>0.5 && wrong<0.5",
+   "label": {
+    "text": "the solution",
+    "role": "ink",
+    "size": "m",
+    "dx": 26,
+    "dy": -18
+   }
+  },
+  {
+   "type": "point",
+   "id": "Pf",
+   "at": [
+    1,
+    1
+   ],
+   "r": 8,
+   "role": "bad",
+   "layer": "front",
+   "visible": "wrong>0.5",
+   "label": {
+    "text": "fake point (1, 1)",
+    "role": "bad",
+    "size": "m",
+    "dx": 44,
+    "dy": -18
+   }
+  },
+  {
+   "type": "text",
+   "id": "eq1",
+   "at": [
+    2.1,
+    -2.75
+   ],
+   "text": "{{a1|int}}x {{if b1<0|−|+}} {{abs(b1)|int}}y = {{c1|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "eq2",
+   "at": [
+    2.1,
+    -3.3
+   ],
+   "text": "{{a2|int}}x {{if b2<0|−|+}} {{abs(b2)|int}}y = {{c2|int}}",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two lines, one point",
+   "text": "Each equation is a **straight line**. For \\(5x+4y=14\\) and \\(3x+7y=13\\) the lines cross at **one point**. \\[D=35-12=23,\\quad D_x=98-52=46,\\quad D_y=65-42=23\\] so \\(x=\\dfrac{46}{23}=2,\\ y=\\dfrac{23}{23}=1\\).",
+   "actions": [
+    {
+     "set": {
+      "a1": 5,
+      "b1": 4,
+      "c1": 14,
+      "a2": 3,
+      "b2": 7,
+      "c2": 13,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** The lines \\(9x+3y=24\\) and \\(6x+2y=10\\) are drawn. How many solutions will the system have?",
+   "actions": [
+    {
+     "set": {
+      "a1": 9,
+      "b1": 3,
+      "c1": 24,
+      "a2": 6,
+      "b2": 2,
+      "c2": 10,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: parallel lines",
+   "text": "\\(D=18-18=0\\) and \\(D_x=48-30=18\\neq0\\). The lines are **parallel**: they never meet, so there is **no solution**.",
+   "actions": [
+    {
+     "set": {
+      "a1": 9,
+      "b1": 3,
+      "c1": 24,
+      "a2": 6,
+      "b2": 2,
+      "c2": 10,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The same line",
+   "text": "For \\(5x+2y=19\\) and \\(10x+4y=38\\): \\(D=D_x=D_y=0\\). The second equation is just double the first, so the two lines are the **same line**: **infinitely many** solutions.",
+   "actions": [
+    {
+     "set": {
+      "a1": 5,
+      "b1": 2,
+      "c1": 19,
+      "a2": 10,
+      "b2": 4,
+      "c2": 38,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Book Example 21",
+   "text": "\\(x+2y=6\\) and \\(4x-2y=4\\): \\(D=-2-8=-10\\), \\(D_x=-12-8=-20\\), \\(D_y=4-24=-20\\). \\[x=\\dfrac{-20}{-10}=2,\\quad y=\\dfrac{-20}{-10}=2\\]",
+   "actions": [
+    {
+     "set": {
+      "a1": 1,
+      "b1": 2,
+      "c1": 6,
+      "a2": 4,
+      "b2": -2,
+      "c2": 4,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"every system has exactly one answer\". A made-up point such as \\((1,1)\\) does not satisfy both equations, and when \\(D=0\\) there is no single crossing point at all.",
+   "actions": [
+    {
+     "set": {
+      "a1": 5,
+      "b1": 4,
+      "c1": 14,
+      "a2": 3,
+      "b2": 7,
+      "c2": 13,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "How many solutions?",
+   "prompt": "\\(9x+3y=24\\) and \\(6x+2y=10\\). How many solutions?",
+   "options": [
+    {
+     "id": "one",
+     "label": "Exactly one"
+    },
+    {
+     "id": "none",
+     "label": "None"
+    },
+    {
+     "id": "many",
+     "label": "Infinitely many"
+    }
+   ],
+   "answer": "none",
+   "hint": "Find \\(D\\) first, then \\(D_x\\).",
+   "explain": "\\(D=0\\) but \\(D_x=18\\neq0\\): parallel lines, no solution.",
+   "set": {
+    "a1": 9,
+    "b1": 3,
+    "c1": 24,
+    "a2": 6,
+    "b2": 2,
+    "c2": 10,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Find x for E19",
+   "prompt": "For \\(5x+4y=14\\) and \\(3x+7y=13\\) type \\(x\\).",
+   "answer": 2,
+   "hint": "\\(x=D_x/D\\).",
+   "explain": "\\(D=23,\\ D_x=46\\), so \\(x=2\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a1": 5,
+    "b1": 4,
+    "c1": 14,
+    "a2": 3,
+    "b2": 7,
+    "c2": 13,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Same line?",
+   "prompt": "\\(5x+2y=19\\) and \\(10x+4y=38\\). How many solutions?",
+   "options": [
+    {
+     "id": "one",
+     "label": "Exactly one"
+    },
+    {
+     "id": "none",
+     "label": "None"
+    },
+    {
+     "id": "many",
+     "label": "Infinitely many"
+    }
+   ],
+   "answer": "many",
+   "hint": "Compare the two equations.",
+   "explain": "The second equation is twice the first: \\(D=D_x=D_y=0\\), the same line.",
+   "set": {
+    "a1": 5,
+    "b1": 2,
+    "c1": 19,
+    "a2": 10,
+    "b2": 4,
+    "c2": 38,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Find D for E21",
+   "prompt": "For \\(x+2y=6\\) and \\(4x-2y=4\\) type \\(D\\).",
+   "answer": -10,
+   "hint": "\\(D=a_1b_2-a_2b_1\\).",
+   "explain": "\\(D=1\\times(-2)-4\\times2=-10\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a1": 1,
+    "b1": 2,
+    "c1": 6,
+    "a2": 4,
+    "b2": -2,
+    "c2": 4,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "D",
+   "value": "{{D|int}}",
+   "role": "str",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Dx",
+   "value": "{{Dx|int}}",
+   "role": "str",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Dy",
+   "value": "{{Dy|int}}",
+   "role": "str",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Result",
+   "value": "one solution",
+   "role": "good",
+   "when": "hide<0.5 && one>0.5"
+  },
+  {
+   "label": "Result",
+   "value": "no solution (parallel)",
+   "role": "bad",
+   "when": "hide<0.5 && para>0.5"
+  },
+  {
+   "label": "Result",
+   "value": "infinitely many (same line)",
+   "role": "hi",
+   "when": "hide<0.5 && same>0.5"
+  },
+  {
+   "label": "x",
+   "value": "{{nx|int}}",
+   "role": "hi",
+   "when": "hide<0.5 && one>0.5 && dxn==1"
+  },
+  {
+   "label": "x",
+   "value": "{{nx|int}}/{{dxn|int}}",
+   "role": "hi",
+   "when": "hide<0.5 && one>0.5 && dxn!=1"
+  },
+  {
+   "label": "y",
+   "value": "{{ny|int}}",
+   "role": "hi",
+   "when": "hide<0.5 && one>0.5 && dyn==1"
+  },
+  {
+   "label": "y",
+   "value": "{{ny|int}}/{{dyn|int}}",
+   "role": "hi",
+   "when": "hide<0.5 && one>0.5 && dyn!=1"
+  },
+  {
+   "label": "Fake point (1, 1) in line 1",
+   "value": "{{f1|int}} vs {{c1|int}}",
+   "role": "bad",
+   "when": "wrong>0.5"
+  },
+  {
+   "label": "Fake point (1, 1) in line 2",
+   "value": "{{f2|int}} vs {{c2|int}}",
+   "role": "bad",
+   "when": "wrong>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Determinants",
+   "tex": "D=a_1b_2-a_2b_1,\\ \\ D_x=c_1b_2-b_1c_2,\\ \\ D_y=a_1c_2-a_2c_1",
+   "text": ""
+  },
+  {
+   "title": "One solution",
+   "tex": "D\\neq0:\\ \\ x=\\dfrac{D_x}{D},\\ \\ y=\\dfrac{D_y}{D}",
+   "text": "The lines cross at one point."
+  },
+  {
+   "title": "D = 0",
+   "tex": "D=0\\text{ and }D_x\\ne0\\text{ or }D_y\\ne0:\\ \\text{parallel}\\qquad D=D_x=D_y=0:\\ \\text{same line}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "**D ≠ 0:** one solution, where the lines cross.",
+  "**D = 0 and Dx or Dy ≠ 0:** parallel lines, no solution.",
+  "**D = Dx = Dy = 0:** the same line, infinitely many solutions."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Change one number of the parallel preset until the lines cross. Watch D become non-zero."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "E19",
+   "values": {
+    "a1": 5,
+    "b1": 4,
+    "c1": 14,
+    "a2": 3,
+    "b2": 7,
+    "c2": 13,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "Parallel",
+   "values": {
+    "a1": 9,
+    "b1": 3,
+    "c1": 24,
+    "a2": 6,
+    "b2": 2,
+    "c2": 10,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "Same line",
+   "values": {
+    "a1": 5,
+    "b1": 2,
+    "c1": 19,
+    "a2": 10,
+    "b2": 4,
+    "c2": 38,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "E21",
+   "values": {
+    "a1": 1,
+    "b1": 2,
+    "c1": 6,
+    "a2": 4,
+    "b2": -2,
+    "c2": 4,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ]
+}

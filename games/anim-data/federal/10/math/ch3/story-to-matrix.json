@@ -1,0 +1,1555 @@
+{
+ "id": "g10-math-c3-story-to-matrix",
+ "title": "Story to matrix to answer",
+ "summary": "Turn a word problem into equations, a matrix equation and an answer, then check it in the story.",
+ "alt": "Story to matrix to answer: Turn a word problem into equations, a matrix equation and an answer, then check it in the story.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   0,
+   76
+  ],
+  "y": [
+   -15,
+   72
+  ],
+  "pad": 3
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The matrices and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Row / column",
+   "color": "#0E7C86",
+   "text": "The row and the column being used right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / positive",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or positive.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / negative",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or negative.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The entry or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "story",
+   "label": "Story",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Anas and Abid (Example 22)"
+    },
+    {
+     "value": 1,
+     "label": "Naveed's acid (Example 23)"
+    },
+    {
+     "value": 2,
+     "label": "Notebooks and books (Ex 3.4 Q3)"
+    }
+   ],
+   "default": 0,
+   "group": "Choose"
+  },
+  {
+   "id": "method",
+   "label": "Solve with",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Cramer's rule"
+    },
+    {
+     "value": 1,
+     "label": "Matrix inversion"
+    }
+   ],
+   "default": 0,
+   "group": "Choose"
+  },
+  {
+   "id": "stage",
+   "label": "How far to go (0 to 5)",
+   "min": 0,
+   "max": 5,
+   "step": 1,
+   "default": 0,
+   "group": "Steps",
+   "hint": "1 unknowns, 2 table, 3 matrices, 4 solve, 5 answer and check.",
+   "role": "flow"
+  },
+  {
+   "id": "swap",
+   "label": "Show the wrong idea (swap the columns)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Puts y first in the matrix and shows the answers swapped."
+  }
+ ],
+ "derived": {
+  "a1": "story==0 ? 3 : (story==1 ? 1 : 3)",
+  "b1": "story==0 ? 5 : (story==1 ? 1 : 2)",
+  "c1": "story==0 ? 650 : (story==1 ? 200 : 600)",
+  "a2": "story==0 ? 4 : (story==1 ? 12 : 4)",
+  "b2": "story==0 ? 2 : (story==1 ? -8 : 1)",
+  "c2": "story==0 ? 400 : (story==1 ? 0 : 550)",
+  "sa1": "swap>0.5 ? b1 : a1",
+  "sb1": "swap>0.5 ? a1 : b1",
+  "sa2": "swap>0.5 ? b2 : a2",
+  "sb2": "swap>0.5 ? a2 : b2",
+  "D": "sa1*sb2-sa2*sb1",
+  "Dx": "c1*sb2-sb1*c2",
+  "Dy": "sa1*c2-sa2*c1",
+  "x": "Dx/D",
+  "y": "Dy/D",
+  "v1": "a1*x+b1*y",
+  "v2": "a2*x+b2*y",
+  "ok1": "abs(v1-c1)<0.0001 ? 1 : 0",
+  "ok2": "abs(v2-c2)<0.0001 ? 1 : 0",
+  "acid": "0.6*x+0.4*y",
+  "okA": "abs(0.6*x+0.4*y-96)<0.0001 ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "card",
+   "x": 1,
+   "y": 56.5,
+   "w": 74,
+   "h": 15.5,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.6,
+   "fillOpacity": 0.05,
+   "layer": "back"
+  },
+  {
+   "type": "text",
+   "id": "st00",
+   "at": [
+    38,
+    68.6
+   ],
+   "text": "Anas: 3 cream puffs and 5 pringle packs: Rs. 650",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "story==0"
+  },
+  {
+   "type": "text",
+   "id": "st01",
+   "at": [
+    38,
+    64.39999999999999
+   ],
+   "text": "Abid: 4 cream puffs and 2 pringle packs: Rs. 400",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "story==0"
+  },
+  {
+   "type": "text",
+   "id": "st02",
+   "at": [
+    38,
+    60.199999999999996
+   ],
+   "text": "x = a cream puff (Rs.),  y = a pringle pack (Rs.)",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "story==0 && stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "st10",
+   "at": [
+    38,
+    68.6
+   ],
+   "text": "Naveed needs 200 ml of a 48% acid solution.",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "story==1"
+  },
+  {
+   "type": "text",
+   "id": "st11",
+   "at": [
+    38,
+    64.39999999999999
+   ],
+   "text": "He has only 60% acid and 40% acid.",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "story==1"
+  },
+  {
+   "type": "text",
+   "id": "st12",
+   "at": [
+    38,
+    60.199999999999996
+   ],
+   "text": "x = ml of 60% acid,  y = ml of 40% acid",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "story==1 && stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "st20",
+   "at": [
+    38,
+    68.6
+   ],
+   "text": "Asad: 3 notebooks and 2 books: Rs. 600",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "story==2"
+  },
+  {
+   "type": "text",
+   "id": "st21",
+   "at": [
+    38,
+    64.39999999999999
+   ],
+   "text": "Iman: 4 notebooks and 1 book: Rs. 550",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "story==2"
+  },
+  {
+   "type": "text",
+   "id": "st22",
+   "at": [
+    38,
+    60.199999999999996
+   ],
+   "text": "x = a notebook (Rs.),  y = a book (Rs.)",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "story==2 && stage>0.5"
+  },
+  {
+   "type": "text",
+   "id": "th0",
+   "at": [
+    20,
+    52.6
+   ],
+   "text": "x",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "th1",
+   "at": [
+    38,
+    52.6
+   ],
+   "text": "y",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "th2",
+   "at": [
+    58,
+    52.6
+   ],
+   "text": "total",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tr0",
+   "at": [
+    7,
+    47.5
+   ],
+   "text": "1st",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "rect",
+   "id": "tb00",
+   "x": 13,
+   "y": 45.3,
+   "w": 14,
+   "h": 4.4,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tv00",
+   "at": [
+    20,
+    47.5
+   ],
+   "text": "{{a1|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "rect",
+   "id": "tb01",
+   "x": 31,
+   "y": 45.3,
+   "w": 14,
+   "h": 4.4,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tv01",
+   "at": [
+    38,
+    47.5
+   ],
+   "text": "{{b1|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "rect",
+   "id": "tb02",
+   "x": 51,
+   "y": 45.3,
+   "w": 14,
+   "h": 4.4,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tv02",
+   "at": [
+    58,
+    47.5
+   ],
+   "text": "{{c1|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tr1",
+   "at": [
+    7,
+    42.5
+   ],
+   "text": "2nd",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "rect",
+   "id": "tb10",
+   "x": 13,
+   "y": 40.3,
+   "w": 14,
+   "h": 4.4,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tv10",
+   "at": [
+    20,
+    42.5
+   ],
+   "text": "{{a2|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "rect",
+   "id": "tb11",
+   "x": 31,
+   "y": 40.3,
+   "w": 14,
+   "h": 4.4,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tv11",
+   "at": [
+    38,
+    42.5
+   ],
+   "text": "{{b2|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "rect",
+   "id": "tb12",
+   "x": 51,
+   "y": 40.3,
+   "w": 14,
+   "h": 4.4,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "text",
+   "id": "tv12",
+   "at": [
+    58,
+    42.5
+   ],
+   "text": "{{c2|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "mAlv",
+   "from": [
+    5.4,
+    34.6
+   ],
+   "to": [
+    5.4,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mAlt",
+   "from": [
+    5.4,
+    34.6
+   ],
+   "to": [
+    6.5,
+    34.6
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mAlb",
+   "from": [
+    5.4,
+    23.4
+   ],
+   "to": [
+    6.5,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mArv",
+   "from": [
+    25.6,
+    34.6
+   ],
+   "to": [
+    25.6,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mArt",
+   "from": [
+    25.6,
+    34.6
+   ],
+   "to": [
+    24.5,
+    34.6
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mArb",
+   "from": [
+    25.6,
+    23.4
+   ],
+   "to": [
+    24.5,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mXlv",
+   "from": [
+    29.8,
+    34.6
+   ],
+   "to": [
+    29.8,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mXlt",
+   "from": [
+    29.8,
+    34.6
+   ],
+   "to": [
+    30.900000000000002,
+    34.6
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mXlb",
+   "from": [
+    29.8,
+    23.4
+   ],
+   "to": [
+    30.900000000000002,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mXrv",
+   "from": [
+    36.2,
+    34.6
+   ],
+   "to": [
+    36.2,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mXrt",
+   "from": [
+    36.2,
+    34.6
+   ],
+   "to": [
+    35.1,
+    34.6
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mXrb",
+   "from": [
+    36.2,
+    23.4
+   ],
+   "to": [
+    35.1,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mBlv",
+   "from": [
+    44.4,
+    34.6
+   ],
+   "to": [
+    44.4,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mBlt",
+   "from": [
+    44.4,
+    34.6
+   ],
+   "to": [
+    45.5,
+    34.6
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mBlb",
+   "from": [
+    44.4,
+    23.4
+   ],
+   "to": [
+    45.5,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mBrv",
+   "from": [
+    55.6,
+    34.6
+   ],
+   "to": [
+    55.6,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mBrt",
+   "from": [
+    55.6,
+    34.6
+   ],
+   "to": [
+    54.5,
+    34.6
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "segment",
+   "id": "mBrb",
+   "from": [
+    55.6,
+    23.4
+   ],
+   "to": [
+    54.5,
+    23.4
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "mlA",
+   "at": [
+    15.5,
+    37.6
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "mlX",
+   "at": [
+    33,
+    37.6
+   ],
+   "text": "X",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "mlB",
+   "at": [
+    50,
+    37.6
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "meq",
+   "at": [
+    40,
+    29
+   ],
+   "text": "=",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "ma00",
+   "at": [
+    11,
+    31.6
+   ],
+   "text": "{{sa1|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "ma01",
+   "at": [
+    20,
+    31.6
+   ],
+   "text": "{{sb1|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "mx0",
+   "at": [
+    33,
+    31.6
+   ],
+   "text": "x",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "mb0",
+   "at": [
+    50,
+    31.6
+   ],
+   "text": "{{c1|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "ma10",
+   "at": [
+    11,
+    26.4
+   ],
+   "text": "{{sa2|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "ma11",
+   "at": [
+    20,
+    26.4
+   ],
+   "text": "{{sb2|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "mx1",
+   "at": [
+    33,
+    26.4
+   ],
+   "text": "y",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "mb1",
+   "at": [
+    50,
+    26.4
+   ],
+   "text": "{{c2|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5"
+  },
+  {
+   "type": "text",
+   "id": "swn",
+   "at": [
+    38,
+    21.0
+   ],
+   "text": "Wrong: y's numbers were put first",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>2.5 && swap>0.5"
+  },
+  {
+   "type": "text",
+   "id": "s10",
+   "at": [
+    38,
+    16.6
+   ],
+   "text": "D = {{D|int}},   Dx = {{Dx|int}},   Dy = {{Dy|int}}",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>3.5 && method<0.5"
+  },
+  {
+   "type": "text",
+   "id": "s11",
+   "at": [
+    38,
+    16.6
+   ],
+   "text": "adj A = [ {{sb2|int}}  {{0-sb1|int}} ;  {{0-sa2|int}}  {{sa1|int}} ],   |A| = {{D|int}}",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>3.5 && method>0.5"
+  },
+  {
+   "type": "text",
+   "id": "s20",
+   "at": [
+    38,
+    12.2
+   ],
+   "text": "x = {{Dx|int}}/{{D|int}} = {{x|int}},    y = {{Dy|int}}/{{D|int}} = {{y|int}}",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>3.5 && method<0.5"
+  },
+  {
+   "type": "text",
+   "id": "s21",
+   "at": [
+    38,
+    12.2
+   ],
+   "text": "X = (1/{{D|int}}) adj A B:   x = {{x|int}},  y = {{y|int}}",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>3.5 && method>0.5"
+  },
+  {
+   "type": "text",
+   "id": "an_good",
+   "at": [
+    38,
+    6.4
+   ],
+   "text": "x = {{x|int}},   y = {{y|int}}",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && swap<0.5"
+  },
+  {
+   "type": "text",
+   "id": "mn0_good",
+   "at": [
+    38,
+    1.2
+   ],
+   "text": "cream puff Rs. {{x|int}},  pringle pack Rs. {{y|int}}",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && story==0 && swap<0.5"
+  },
+  {
+   "type": "text",
+   "id": "mn1_good",
+   "at": [
+    38,
+    1.2
+   ],
+   "text": "{{x|int}} ml of 60% acid and {{y|int}} ml of 40% acid",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && story==1 && swap<0.5"
+  },
+  {
+   "type": "text",
+   "id": "mn2_good",
+   "at": [
+    38,
+    1.2
+   ],
+   "text": "notebook Rs. {{x|int}},  book Rs. {{y|int}}",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && story==2 && swap<0.5"
+  },
+  {
+   "type": "text",
+   "id": "an_bad",
+   "at": [
+    38,
+    6.4
+   ],
+   "text": "x = {{x|int}},   y = {{y|int}}",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && swap>0.5"
+  },
+  {
+   "type": "text",
+   "id": "mn0_bad",
+   "at": [
+    38,
+    1.2
+   ],
+   "text": "cream puff Rs. {{x|int}},  pringle pack Rs. {{y|int}}",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && story==0 && swap>0.5"
+  },
+  {
+   "type": "text",
+   "id": "mn1_bad",
+   "at": [
+    38,
+    1.2
+   ],
+   "text": "{{x|int}} ml of 60% acid and {{y|int}} ml of 40% acid",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && story==1 && swap>0.5"
+  },
+  {
+   "type": "text",
+   "id": "mn2_bad",
+   "at": [
+    38,
+    1.2
+   ],
+   "text": "notebook Rs. {{x|int}},  book Rs. {{y|int}}",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && story==2 && swap>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ck0g",
+   "at": [
+    38,
+    -3.4
+   ],
+   "text": "{{a1|int}} × {{x|int}} {{if b1<0|−|+}} {{abs(b1)|int}} × {{y|int}} = {{v1|int}}   ✓",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && ok1>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ck0b",
+   "at": [
+    38,
+    -3.4
+   ],
+   "text": "{{a1|int}} × {{x|int}} {{if b1<0|−|+}} {{abs(b1)|int}} × {{y|int}} = {{v1|int}}   ✗ (should be {{c1|int}})",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && ok1<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ck1g",
+   "at": [
+    38,
+    -7.800000000000001
+   ],
+   "text": "{{a2|int}} × {{x|int}} {{if b2<0|−|+}} {{abs(b2)|int}} × {{y|int}} = {{v2|int}}   ✓",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && ok2>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ck1b",
+   "at": [
+    38,
+    -7.800000000000001
+   ],
+   "text": "{{a2|int}} × {{x|int}} {{if b2<0|−|+}} {{abs(b2)|int}} × {{y|int}} = {{v2|int}}   ✗ (should be {{c2|int}})",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && ok2<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cka",
+   "at": [
+    38,
+    -12.4
+   ],
+   "text": "acid: 0.6 × {{x|int}} + 0.4 × {{y|int}} = {{acid|int}}  (0.48 × 200 = 96) ✓",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && story==1 && okA>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ckab",
+   "at": [
+    38,
+    -12.4
+   ],
+   "text": "acid: 0.6 × {{x|int}} + 0.4 × {{y|int}} = {{acid|int}}  (needs 96) ✗",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "stage>4.5 && story==1 && okA<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The story",
+   "text": "Anas buys 3 cream puffs and 5 pringle packs for **Rs. 650**. Abid buys 4 cream puffs and 2 pringle packs for **Rs. 400**. Find the price of each item.",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 0,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** Before we write anything: what should the letter \\(x\\) stand for?",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 0,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Name the unknowns",
+   "text": "Let \\(x\\) be the price of **one cream puff** and \\(y\\) the price of **one pringle pack**. Name them in the same order as the columns.",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 1,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Fill the table",
+   "text": "Each person gives one equation: \\[3x+5y=650,\\qquad 4x+2y=400\\] Row 1 is Anas, row 2 is Abid.",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 2,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Write AX = B",
+   "text": "\\[\\begin{bmatrix}3&5\\\\4&2\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}650\\\\400\\end{bmatrix}\\] The first column holds the numbers of \\(x\\), the second the numbers of \\(y\\).",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 3,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Cramer's rule",
+   "text": "\\(D=6-20=-14\\), \\(D_x=1300-2000=-700\\), \\(D_y=1200-2600=-1400\\). \\[x=\\dfrac{-700}{-14}=50,\\quad y=\\dfrac{-1400}{-14}=100\\]",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 4,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Answer and check",
+   "text": "A cream puff costs **Rs. 50** and a pringle pack **Rs. 100**. Check in the story: \\(3\\times50+5\\times100=650\\) and \\(4\\times50+2\\times100=400\\).",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 5,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Matrix inversion works too",
+   "text": "\\(A^{-1}=\\dfrac1{-14}\\begin{bmatrix}2&-5\\\\-4&3\\end{bmatrix}\\) and \\(X=A^{-1}B\\) gives the same answer: \\(x=50,\\ y=100\\).",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 5,
+      "method": 1,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Example 23: the acid",
+   "text": "For 200 ml at 48%: \\(x+y=200\\) and \\(0.60x+0.40y=0.48(x+y)\\), which simplifies to \\(12x-8y=0\\). Then \\(D=-20\\) and \\(x=80,\\ y=120\\). Check: \\(0.6\\times80+0.4\\times120=96=0.48\\times200\\).",
+   "actions": [
+    {
+     "set": {
+      "story": 1,
+      "stage": 5,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Exercise 3.4, Question 3",
+   "text": "\\(3x+2y=600\\) and \\(4x+y=550\\): \\(D=-5\\), \\(D_x=-500\\), \\(D_y=-750\\), so a notebook costs **Rs. 100** and a book **Rs. 150**.",
+   "actions": [
+    {
+     "set": {
+      "story": 2,
+      "stage": 5,
+      "method": 0,
+      "swap": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"swap the columns\". If the numbers of \\(y\\) are written first but the unknowns are still named \\(x\\), then \\(y\\), the answers come out **swapped**, and the story check fails. Keep the order \\(x\\) then \\(y\\).",
+   "actions": [
+    {
+     "set": {
+      "story": 0,
+      "stage": 5,
+      "method": 0,
+      "swap": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "What does x stand for?",
+   "prompt": "In the story of Anas and Abid, what should \\(x\\) stand for?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The price of one cream puff"
+    },
+    {
+     "id": "b",
+     "label": "The total money Anas paid"
+    },
+    {
+     "id": "c",
+     "label": "The number of pringle packs"
+    }
+   ],
+   "answer": "a",
+   "hint": "The unknowns are what we want to find.",
+   "explain": "We want the price of each item, so \\(x\\) is the price of one cream puff and \\(y\\) the price of one pringle pack.",
+   "set": {
+    "story": 0,
+    "stage": 0,
+    "method": 0,
+    "swap": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Cost of a cream puff",
+   "prompt": "Solve the system for Anas and Abid. Type the price of **one cream puff** (Rs.).",
+   "answer": 50,
+   "hint": "Cramer: \\(x=D_x/D\\).",
+   "explain": "\\(x=\\dfrac{-700}{-14}=50\\).",
+   "tolerance": 0.01,
+   "set": {
+    "story": 0,
+    "stage": 0,
+    "method": 0,
+    "swap": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Does 40 ml work?",
+   "prompt": "Naveed uses **40 ml** of the 60% solution (so 160 ml of the 40% solution). Does he get 48%?",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "answer": "no",
+   "hint": "Total acid must be \\(0.48\\times200=96\\) ml.",
+   "explain": "\\(0.6\\times40+0.4\\times160=88\\neq96\\). He needs 80 ml and 120 ml.",
+   "set": {
+    "story": 1,
+    "stage": 0,
+    "method": 0,
+    "swap": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Price of a notebook",
+   "prompt": "Asad: 3 notebooks and 2 books for Rs. 600. Iman: 4 notebooks and 1 book for Rs. 550. Type the price of **one notebook** (Rs.).",
+   "answer": 100,
+   "hint": "Use Cramer's rule with \\(D=-5\\).",
+   "explain": "\\(x=\\dfrac{-500}{-5}=100\\).",
+   "tolerance": 0.01,
+   "set": {
+    "story": 2,
+    "stage": 0,
+    "method": 0,
+    "swap": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "D",
+   "value": "{{D|int}}",
+   "role": "str",
+   "when": "stage>3.5"
+  },
+  {
+   "label": "x",
+   "value": "{{x|int}}",
+   "role": "hi",
+   "when": "stage>4.5"
+  },
+  {
+   "label": "y",
+   "value": "{{y|int}}",
+   "role": "hi",
+   "when": "stage>4.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Matrix form",
+   "tex": "\\begin{bmatrix}a_1&b_1\\\\a_2&b_2\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}c_1\\\\c_2\\end{bmatrix}",
+   "text": "Keep the order x then y."
+  },
+  {
+   "title": "Cramer's rule",
+   "tex": "x=\\dfrac{D_x}{D},\\quad y=\\dfrac{D_y}{D}",
+   "text": ""
+  },
+  {
+   "title": "Inversion",
+   "tex": "X=A^{-1}B",
+   "text": "Needs |A| not 0."
+  }
+ ],
+ "takeaways": [
+  "**Name the unknowns first**, in the order the columns will use.",
+  "Write one equation per sentence, then \\(AX=B\\).",
+  "**Always check in the story**, not only in the equations."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Pick another story and move the stage slider from 0 to 5."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "Anas and Abid (E22)",
+   "values": {
+    "story": 0,
+    "stage": 5,
+    "method": 0,
+    "swap": 0
+   }
+  },
+  {
+   "name": "Naveed's acid (E23)",
+   "values": {
+    "story": 1,
+    "stage": 5,
+    "method": 0,
+    "swap": 0
+   }
+  },
+  {
+   "name": "Notebooks and books",
+   "values": {
+    "story": 2,
+    "stage": 5,
+    "method": 0,
+    "swap": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,992 @@
+{
+ "id": "g10-math-c3-matrix-transformer",
+ "title": "Matrix transformer (extension)",
+ "summary": "See what a 2 × 2 matrix does to the plane, and why |A| is the area factor.",
+ "alt": "Matrix transformer (extension): See what a 2 × 2 matrix does to the plane, and why |A| is the area factor.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -4,
+   4.4
+  ],
+  "y": [
+   -4,
+   4.4
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The matrices and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Row / column",
+   "color": "#0E7C86",
+   "text": "The row and the column being used right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / positive",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or positive.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / negative",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or negative.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The entry or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (where (1,0) lands: x)",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "group": "Matrix A = [a b ; c d]",
+   "role": "good"
+  },
+  {
+   "id": "b",
+   "label": "b (where (0,1) lands: x)",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": 1,
+   "group": "Matrix A = [a b ; c d]",
+   "role": "bad"
+  },
+  {
+   "id": "c",
+   "label": "c (where (1,0) lands: y)",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": 0,
+   "group": "Matrix A = [a b ; c d]",
+   "role": "good"
+  },
+  {
+   "id": "d",
+   "label": "d (where (0,1) lands: y)",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": 1,
+   "group": "Matrix A = [a b ; c d]",
+   "role": "bad"
+  },
+  {
+   "id": "t",
+   "label": "Apply A (0 = nothing yet, 1 = full)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 1,
+   "group": "Morph",
+   "hint": "Slide to watch the unit square change into its image.",
+   "role": "flow"
+  },
+  {
+   "id": "u",
+   "label": "Undo (carry back to the unit square)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0,
+   "group": "Morph",
+   "hint": "Only possible when |A| is not 0.",
+   "role": "hi"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the numbers (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Hides the area so you can predict it."
+  },
+  {
+   "id": "wrong",
+   "label": "Show the wrong idea (area stays 1)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to see why it fails."
+  }
+ ],
+ "derived": {
+  "ew": "wrong>0.5 ? 0 : 1",
+  "s": "(1-u)*t*ew",
+  "ma": "1+s*(a-1)",
+  "mb": "s*b",
+  "mc": "s*c",
+  "md": "1+s*(d-1)",
+  "D": "a*d-b*c",
+  "ar": "abs(a*d-b*c)"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "polygon",
+   "id": "sq0",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "role": "muted",
+   "fill": "muted",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "f00",
+   "pts": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "role": "muted",
+   "fill": "muted",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1.6,
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "f01",
+   "pts": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "role": "muted",
+   "fill": "muted",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1.6,
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "f02",
+   "pts": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "role": "muted",
+   "fill": "muted",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1.6,
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "f03",
+   "pts": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "role": "muted",
+   "fill": "muted",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1.6,
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "f04",
+   "pts": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "role": "muted",
+   "fill": "muted",
+   "fillOpacity": 0.25,
+   "strokeWidth": 1.6,
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "f10",
+   "pts": [
+    [
+     "ma*1+mb*1",
+     "mc*1+md*1"
+    ],
+    [
+     "ma*2+mb*1",
+     "mc*2+md*1"
+    ],
+    [
+     "ma*2+mb*2",
+     "mc*2+md*2"
+    ],
+    [
+     "ma*1+mb*2",
+     "mc*1+md*2"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.28,
+   "strokeWidth": 1.8
+  },
+  {
+   "type": "polygon",
+   "id": "f11",
+   "pts": [
+    [
+     "ma*1+mb*2",
+     "mc*1+md*2"
+    ],
+    [
+     "ma*2+mb*2",
+     "mc*2+md*2"
+    ],
+    [
+     "ma*2+mb*3",
+     "mc*2+md*3"
+    ],
+    [
+     "ma*1+mb*3",
+     "mc*1+md*3"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.28,
+   "strokeWidth": 1.8
+  },
+  {
+   "type": "polygon",
+   "id": "f12",
+   "pts": [
+    [
+     "ma*1+mb*3",
+     "mc*1+md*3"
+    ],
+    [
+     "ma*2+mb*3",
+     "mc*2+md*3"
+    ],
+    [
+     "ma*2+mb*4",
+     "mc*2+md*4"
+    ],
+    [
+     "ma*1+mb*4",
+     "mc*1+md*4"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.28,
+   "strokeWidth": 1.8
+  },
+  {
+   "type": "polygon",
+   "id": "f13",
+   "pts": [
+    [
+     "ma*2+mb*3",
+     "mc*2+md*3"
+    ],
+    [
+     "ma*3+mb*3",
+     "mc*3+md*3"
+    ],
+    [
+     "ma*3+mb*4",
+     "mc*3+md*4"
+    ],
+    [
+     "ma*2+mb*4",
+     "mc*2+md*4"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.28,
+   "strokeWidth": 1.8
+  },
+  {
+   "type": "polygon",
+   "id": "f14",
+   "pts": [
+    [
+     "ma*2+mb*2",
+     "mc*2+md*2"
+    ],
+    [
+     "ma*3+mb*2",
+     "mc*3+md*2"
+    ],
+    [
+     "ma*3+mb*3",
+     "mc*3+md*3"
+    ],
+    [
+     "ma*2+mb*3",
+     "mc*2+md*3"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.28,
+   "strokeWidth": 1.8
+  },
+  {
+   "type": "polygon",
+   "id": "sq1",
+   "pts": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "ma*1+mb*0",
+     "mc*1+md*0"
+    ],
+    [
+     "ma*1+mb*1",
+     "mc*1+md*1"
+    ],
+    [
+     "ma*0+mb*1",
+     "mc*0+md*1"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.4,
+   "strokeWidth": 3.4,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "c1",
+   "at": [
+    "ma*1+mb*0",
+    "mc*1+md*0"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front",
+   "visible": "hide<0.5",
+   "label": {
+    "text": "({{ma|int}}, {{mc|int}})",
+    "role": "ink",
+    "size": "s",
+    "dx": 30,
+    "dy": -12
+   }
+  },
+  {
+   "type": "point",
+   "id": "c2",
+   "at": [
+    "ma*0+mb*1",
+    "mc*0+md*1"
+   ],
+   "r": 6,
+   "role": "bad",
+   "layer": "front",
+   "visible": "hide<0.5",
+   "label": {
+    "text": "({{mb|int}}, {{md|int}})",
+    "role": "ink",
+    "size": "s",
+    "dx": 30,
+    "dy": -12
+   }
+  },
+  {
+   "type": "point",
+   "id": "c3",
+   "at": [
+    "ma*1+mb*1",
+    "mc*1+md*1"
+   ],
+   "r": 6,
+   "role": "hi",
+   "layer": "front",
+   "visible": "hide<0.5",
+   "label": {
+    "text": "({{ma+mb|int}}, {{mc+md|int}})",
+    "role": "ink",
+    "size": "s",
+    "dx": 30,
+    "dy": -12
+   }
+  },
+  {
+   "type": "text",
+   "id": "ext",
+   "at": [
+    -2.45,
+    -3.6
+   ],
+   "text": "🔷 Extension lab",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nom1",
+   "at": [
+    -2.4,
+    -2.9
+   ],
+   "text": "no inverse:",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && D==0 && wrong<0.5 && s>0.95"
+  },
+  {
+   "type": "text",
+   "id": "nom2",
+   "at": [
+    -2.4,
+    -2.4
+   ],
+   "text": "many points, one spot",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && D==0 && wrong<0.5 && s>0.95"
+  },
+  {
+   "type": "text",
+   "id": "mir",
+   "at": [
+    -2.4,
+    3.8
+   ],
+   "text": "|A| < 0: mirrored",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && D<0 && wrong<0.5 && s>0.95"
+  },
+  {
+   "type": "text",
+   "id": "wr1",
+   "at": [
+    -2.4,
+    3.8
+   ],
+   "text": "Wrong: the area",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wr2",
+   "at": [
+    -2.4,
+    3.3
+   ],
+   "text": "does not stay 1",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The unit square",
+   "text": "\\(A=\\begin{bmatrix}2&1\\\\0&1\\end{bmatrix}\\) sends the point \\((x,y)\\) to \\((2x+y,\\ y)\\). The grey unit square has area 1.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 1,
+      "c": 0,
+      "d": 1,
+      "t": 0,
+      "u": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Apply A",
+   "text": "\\((1,0)\\to(a,c)=(2,0)\\), \\((0,1)\\to(b,d)=(1,1)\\), \\((1,1)\\to(3,1)\\). The image has area \\(|A|=2\\times1-1\\times0=2\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 1,
+      "c": 0,
+      "d": 1,
+      "t": 1,
+      "u": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict.** For \\(A=\\begin{bmatrix}3&1\\\\1&2\\end{bmatrix}\\), what is the area of the image of the unit square?",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 1,
+      "c": 1,
+      "d": 2,
+      "t": 0,
+      "u": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal",
+   "text": "\\(|A|=3\\times2-1\\times1=5\\), so the image has **area 5**.",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 1,
+      "c": 1,
+      "d": 2,
+      "t": 1,
+      "u": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A negative determinant",
+   "text": "\\(A=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\) has \\(|A|=-1\\). The area is still 1, but the picture is **mirrored** (the F is flipped).",
+   "actions": [
+    {
+     "set": {
+      "a": 0,
+      "b": 1,
+      "c": 1,
+      "d": 0,
+      "t": 1,
+      "u": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A zero determinant",
+   "text": "\\(A=\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}\\) has \\(|A|=0\\): everything is squashed onto the line \\(y=2x\\). Many points land on the same spot, so there is **no inverse**.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 2,
+      "c": 2,
+      "d": 4,
+      "t": 1,
+      "u": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Undo with the inverse",
+   "text": "When \\(|A|\\neq0\\) we can go back: \\(A^{-1}\\) carries the image to the unit square exactly.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 1,
+      "c": 0,
+      "d": 1,
+      "t": 1,
+      "u": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** \"the area always stays 1\". The area of the image is \\(|ad-bc|\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 1,
+      "c": 1,
+      "d": 2,
+      "t": 1,
+      "u": 0,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Area of the image",
+   "prompt": "\\(A=\\begin{bmatrix}3&1\\\\1&2\\end{bmatrix}\\). What is the area of the image of the unit square?",
+   "answer": 5,
+   "hint": "Area = \\(|ad-bc|\\).",
+   "explain": "\\(3\\times2-1\\times1=5\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 3,
+    "b": 1,
+    "c": 1,
+    "d": 2,
+    "t": 0,
+    "u": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Make the area 4",
+   "prompt": "For \\(A=\\begin{bmatrix}2&0\\\\0&d\\end{bmatrix}\\), which positive \\(d\\) gives area 4?",
+   "answer": 2,
+   "hint": "Area = \\(2d\\).",
+   "explain": "\\(|2d-0|=4\\) gives \\(d=2\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 2,
+    "b": 0,
+    "c": 0,
+    "d": 1,
+    "t": 1,
+    "u": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "No inverse",
+   "prompt": "Which matrix has no inverse?",
+   "options": [
+    {
+     "id": "a",
+     "label": "[2 1; 0 1]"
+    },
+    {
+     "id": "b",
+     "label": "[3 1; 1 2]"
+    },
+    {
+     "id": "c",
+     "label": "[0 1; 1 0]"
+    },
+    {
+     "id": "d",
+     "label": "[1 2; 2 4]"
+    }
+   ],
+   "answer": "d",
+   "hint": "Find the one with \\(|A|=0\\).",
+   "explain": "\\(1\\times4-2\\times2=0\\): the plane is squashed onto a line.",
+   "set": {
+    "a": 2,
+    "b": 1,
+    "c": 0,
+    "d": 1,
+    "t": 0,
+    "u": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Mirror matrix",
+   "prompt": "Type \\(|A|\\) for \\(\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\).",
+   "answer": -1,
+   "hint": "\\(ad-bc\\).",
+   "explain": "\\(0\\times0-1\\times1=-1\\): negative, so the picture is mirrored.",
+   "tolerance": 0.01,
+   "set": {
+    "a": 0,
+    "b": 1,
+    "c": 1,
+    "d": 0,
+    "t": 0,
+    "u": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "|A|",
+   "value": "{{D|int}}",
+   "role": "str",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Area of image",
+   "value": "{{ar|int}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "(1,0) goes to",
+   "value": "({{a|int}}, {{c|int}})",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "(0,1) goes to",
+   "value": "({{b|int}}, {{d|int}})",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Inverse",
+   "value": "exists",
+   "role": "good",
+   "when": "hide<0.5 && D!=0"
+  },
+  {
+   "label": "Inverse",
+   "value": "none",
+   "role": "bad",
+   "when": "hide<0.5 && D==0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Where a point goes",
+   "tex": "(x,y)\\ \\to\\ (ax+by,\\ cx+dy)",
+   "text": ""
+  },
+  {
+   "title": "The corners",
+   "tex": "(1,0)\\to(a,c),\\qquad(0,1)\\to(b,d)",
+   "text": ""
+  },
+  {
+   "title": "Area factor",
+   "tex": "\\text{area of image}=|ad-bc|=\\big||A|\\big|",
+   "text": "A negative |A| also mirrors the picture."
+  }
+ ],
+ "takeaways": [
+  "**Area of the image = |ad − bc|.**",
+  "A negative determinant **mirrors** the picture.",
+  "**|A| = 0** squashes the plane onto a line, so the matrix has no inverse."
+ ],
+ "notes": [
+  {
+   "title": "Extension",
+   "text": "This lab is an extra for curious students. It is not needed for the board exam."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "A = [2 1; 0 1]",
+   "values": {
+    "a": 2,
+    "b": 1,
+    "c": 0,
+    "d": 1,
+    "t": 1,
+    "u": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "[3 1; 1 2]",
+   "values": {
+    "a": 3,
+    "b": 1,
+    "c": 1,
+    "d": 2,
+    "t": 1,
+    "u": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "Mirror [0 1; 1 0]",
+   "values": {
+    "a": 0,
+    "b": 1,
+    "c": 1,
+    "d": 0,
+    "t": 1,
+    "u": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "Squash [1 2; 2 4]",
+   "values": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "d": 4,
+    "t": 1,
+    "u": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ]
+}

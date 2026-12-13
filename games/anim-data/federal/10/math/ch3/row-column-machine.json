@@ -1,0 +1,2082 @@
+{
+ "id": "g10-math-c3-row-column-machine",
+ "title": "Row × column machine",
+ "summary": "Build the product of two matrices entry by entry and see when it is possible.",
+ "alt": "Row × column machine: Build the product of two matrices entry by entry and see when it is possible.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   -1,
+   62
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The matrices and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Row / column",
+   "color": "#0E7C86",
+   "text": "The row and the column being used right now.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / positive",
+   "color": "#2E7D32",
+   "text": "Something that is right, possible or positive.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Warning / negative",
+   "color": "#C0392B",
+   "text": "Something that is wrong, impossible or negative.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The entry or answer to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "ra",
+   "label": "Rows of A",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "group": "Orders",
+   "hint": "Number of rows of A.",
+   "role": "flow"
+  },
+  {
+   "id": "ca",
+   "label": "Columns of A",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "group": "Orders",
+   "hint": "Number of columns of A.",
+   "role": "flow"
+  },
+  {
+   "id": "rb",
+   "label": "Rows of B",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "group": "Orders",
+   "hint": "Number of rows of B.",
+   "role": "flow"
+  },
+  {
+   "id": "cb",
+   "label": "Columns of B",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "group": "Orders",
+   "hint": "Number of columns of B.",
+   "role": "flow"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Build the product",
+   "hint": "Hides the order of the answer so you can predict it."
+  },
+  {
+   "id": "swap",
+   "label": "Swap A and B (show BA)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Build the product",
+   "hint": "The first matrix becomes B and the second becomes A."
+  },
+  {
+   "id": "fill",
+   "label": "Entries of the answer shown",
+   "min": 0,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Build the product",
+   "hint": "0 = none yet. Each step adds the next entry, row by row.",
+   "role": "hi"
+  },
+  {
+   "id": "wrong",
+   "label": "Show the wrong idea (element by element)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to see why this is wrong."
+  },
+  {
+   "id": "a11",
+   "label": "A: row 1, col 1",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 5,
+   "group": "Entries of A"
+  },
+  {
+   "id": "a12",
+   "label": "A: row 1, col 2",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 3,
+   "group": "Entries of A"
+  },
+  {
+   "id": "a13",
+   "label": "A: row 1, col 3",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of A"
+  },
+  {
+   "id": "a21",
+   "label": "A: row 2, col 1",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 2,
+   "group": "Entries of A"
+  },
+  {
+   "id": "a22",
+   "label": "A: row 2, col 2",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 6,
+   "group": "Entries of A"
+  },
+  {
+   "id": "a23",
+   "label": "A: row 2, col 3",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of A"
+  },
+  {
+   "id": "a31",
+   "label": "A: row 3, col 1",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of A"
+  },
+  {
+   "id": "a32",
+   "label": "A: row 3, col 2",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of A"
+  },
+  {
+   "id": "a33",
+   "label": "A: row 3, col 3",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of A"
+  },
+  {
+   "id": "b11",
+   "label": "B: row 1, col 1",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 7,
+   "group": "Entries of B"
+  },
+  {
+   "id": "b12",
+   "label": "B: row 1, col 2",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 2,
+   "group": "Entries of B"
+  },
+  {
+   "id": "b13",
+   "label": "B: row 1, col 3",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of B"
+  },
+  {
+   "id": "b21",
+   "label": "B: row 2, col 1",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 4,
+   "group": "Entries of B"
+  },
+  {
+   "id": "b22",
+   "label": "B: row 2, col 2",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 9,
+   "group": "Entries of B"
+  },
+  {
+   "id": "b23",
+   "label": "B: row 2, col 3",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of B"
+  },
+  {
+   "id": "b31",
+   "label": "B: row 3, col 1",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of B"
+  },
+  {
+   "id": "b32",
+   "label": "B: row 3, col 2",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of B"
+  },
+  {
+   "id": "b33",
+   "label": "B: row 3, col 3",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Entries of B"
+  }
+ ],
+ "derived": {
+  "x11": "swap>0.5 ? b11 : a11",
+  "y11": "swap>0.5 ? a11 : b11",
+  "x12": "swap>0.5 ? b12 : a12",
+  "y12": "swap>0.5 ? a12 : b12",
+  "x13": "swap>0.5 ? b13 : a13",
+  "y13": "swap>0.5 ? a13 : b13",
+  "x21": "swap>0.5 ? b21 : a21",
+  "y21": "swap>0.5 ? a21 : b21",
+  "x22": "swap>0.5 ? b22 : a22",
+  "y22": "swap>0.5 ? a22 : b22",
+  "x23": "swap>0.5 ? b23 : a23",
+  "y23": "swap>0.5 ? a23 : b23",
+  "x31": "swap>0.5 ? b31 : a31",
+  "y31": "swap>0.5 ? a31 : b31",
+  "x32": "swap>0.5 ? b32 : a32",
+  "y32": "swap>0.5 ? a32 : b32",
+  "x33": "swap>0.5 ? b33 : a33",
+  "y33": "swap>0.5 ? a33 : b33",
+  "r1": "swap>0.5 ? rb : ra",
+  "c1": "swap>0.5 ? cb : ca",
+  "r2": "swap>0.5 ? ra : rb",
+  "c2": "swap>0.5 ? ca : cb",
+  "ok": "c1==r2 ? 1 : 0",
+  "okv": "(c1==r2 && hide<0.5) ? 1 : 0",
+  "tot": "r1*c2",
+  "fl": "ok>0.5 ? min(fill,tot) : 0",
+  "ai": "floor(max(fl-1,0)/c2)",
+  "aj": "mod(max(fl-1,0),c2)",
+  "z11": "x11*y11 + (c1>1 ? x12*y21 : 0) + (c1>2 ? x13*y31 : 0)",
+  "z12": "x11*y12 + (c1>1 ? x12*y22 : 0) + (c1>2 ? x13*y32 : 0)",
+  "z13": "x11*y13 + (c1>1 ? x12*y23 : 0) + (c1>2 ? x13*y33 : 0)",
+  "z21": "x21*y11 + (c1>1 ? x22*y21 : 0) + (c1>2 ? x23*y31 : 0)",
+  "z22": "x21*y12 + (c1>1 ? x22*y22 : 0) + (c1>2 ? x23*y32 : 0)",
+  "z23": "x21*y13 + (c1>1 ? x22*y23 : 0) + (c1>2 ? x23*y33 : 0)",
+  "z31": "x31*y11 + (c1>1 ? x32*y21 : 0) + (c1>2 ? x33*y31 : 0)",
+  "z32": "x31*y12 + (c1>1 ? x32*y22 : 0) + (c1>2 ? x33*y32 : 0)",
+  "z33": "x31*y13 + (c1>1 ? x32*y23 : 0) + (c1>2 ? x33*y33 : 0)",
+  "pa0": "(ai==0 ? (0==0 ? x11 : (0==1 ? x12 : x13)) : (ai==1 ? (0==0 ? x21 : (0==1 ? x22 : x23)) : (0==0 ? x31 : (0==1 ? x32 : x33))))",
+  "pb0": "(0==0 ? (aj==0 ? y11 : (aj==1 ? y12 : y13)) : (0==1 ? (aj==0 ? y21 : (aj==1 ? y22 : y23)) : (aj==0 ? y31 : (aj==1 ? y32 : y33))))",
+  "pa1": "(ai==0 ? (1==0 ? x11 : (1==1 ? x12 : x13)) : (ai==1 ? (1==0 ? x21 : (1==1 ? x22 : x23)) : (1==0 ? x31 : (1==1 ? x32 : x33))))",
+  "pb1": "(1==0 ? (aj==0 ? y11 : (aj==1 ? y12 : y13)) : (1==1 ? (aj==0 ? y21 : (aj==1 ? y22 : y23)) : (aj==0 ? y31 : (aj==1 ? y32 : y33))))",
+  "pa2": "(ai==0 ? (2==0 ? x11 : (2==1 ? x12 : x13)) : (ai==1 ? (2==0 ? x21 : (2==1 ? x22 : x23)) : (2==0 ? x31 : (2==1 ? x32 : x33))))",
+  "pb2": "(2==0 ? (aj==0 ? y11 : (aj==1 ? y12 : y13)) : (2==1 ? (aj==0 ? y21 : (aj==1 ? y22 : y23)) : (aj==0 ? y31 : (aj==1 ? y32 : y33))))",
+  "sumact": "(ai==0 ? (aj==0 ? z11 : (aj==1 ? z12 : z13)) : (ai==1 ? (aj==0 ? z21 : (aj==1 ? z22 : z23)) : (aj==0 ? z31 : (aj==1 ? z32 : z33))))"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "hr",
+   "x": "3",
+   "y": "46-6.5*ai-3.25",
+   "w": "7*c1",
+   "h": 6.5,
+   "role": "flow",
+   "fill": "flow",
+   "strokeWidth": 2.4,
+   "fillOpacity": 0.2,
+   "visible": "fl>0.5",
+   "layer": "back"
+  },
+  {
+   "type": "rect",
+   "id": "hc",
+   "x": "30+7*aj",
+   "y": "46-6.5*(r2-1)-3.25",
+   "w": 7,
+   "h": "6.5*r2",
+   "role": "flow",
+   "fill": "flow",
+   "strokeWidth": 2.4,
+   "fillOpacity": 0.2,
+   "visible": "fl>0.5",
+   "layer": "back"
+  },
+  {
+   "type": "rect",
+   "id": "hz",
+   "x": "57+7*aj",
+   "y": "46-6.5*ai-3.25",
+   "w": 7,
+   "h": 6.5,
+   "role": "hi",
+   "fill": "hi",
+   "strokeWidth": 2.4,
+   "fillOpacity": 0.4,
+   "visible": "fl>0.5",
+   "layer": "back"
+  },
+  {
+   "type": "text",
+   "id": "x00",
+   "at": [
+    6.5,
+    46.0
+   ],
+   "text": "{{x11|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<r1 && 0<c1"
+  },
+  {
+   "type": "text",
+   "id": "y00",
+   "at": [
+    33.5,
+    46.0
+   ],
+   "text": "{{y11|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<r2 && 0<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb00",
+   "x": 57.4,
+   "y": 43.15,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 0<r1 && 0<c2"
+  },
+  {
+   "type": "text",
+   "id": "z00",
+   "at": [
+    60.5,
+    46.0
+   ],
+   "text": "{{z11|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 0<r1 && 0<c2 && (0*c2+0)<fl"
+  },
+  {
+   "type": "text",
+   "id": "x01",
+   "at": [
+    13.5,
+    46.0
+   ],
+   "text": "{{x12|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<r1 && 1<c1"
+  },
+  {
+   "type": "text",
+   "id": "y01",
+   "at": [
+    40.5,
+    46.0
+   ],
+   "text": "{{y12|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<r2 && 1<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb01",
+   "x": 64.4,
+   "y": 43.15,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 0<r1 && 1<c2"
+  },
+  {
+   "type": "text",
+   "id": "z01",
+   "at": [
+    67.5,
+    46.0
+   ],
+   "text": "{{z12|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 0<r1 && 1<c2 && (0*c2+1)<fl"
+  },
+  {
+   "type": "text",
+   "id": "x02",
+   "at": [
+    20.5,
+    46.0
+   ],
+   "text": "{{x13|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<r1 && 2<c1"
+  },
+  {
+   "type": "text",
+   "id": "y02",
+   "at": [
+    47.5,
+    46.0
+   ],
+   "text": "{{y13|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "0<r2 && 2<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb02",
+   "x": 71.4,
+   "y": 43.15,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 0<r1 && 2<c2"
+  },
+  {
+   "type": "text",
+   "id": "z02",
+   "at": [
+    74.5,
+    46.0
+   ],
+   "text": "{{z13|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 0<r1 && 2<c2 && (0*c2+2)<fl"
+  },
+  {
+   "type": "text",
+   "id": "x10",
+   "at": [
+    6.5,
+    39.5
+   ],
+   "text": "{{x21|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<r1 && 0<c1"
+  },
+  {
+   "type": "text",
+   "id": "y10",
+   "at": [
+    33.5,
+    39.5
+   ],
+   "text": "{{y21|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<r2 && 0<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb10",
+   "x": 57.4,
+   "y": 36.65,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 1<r1 && 0<c2"
+  },
+  {
+   "type": "text",
+   "id": "z10",
+   "at": [
+    60.5,
+    39.5
+   ],
+   "text": "{{z21|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 1<r1 && 0<c2 && (1*c2+0)<fl"
+  },
+  {
+   "type": "text",
+   "id": "x11",
+   "at": [
+    13.5,
+    39.5
+   ],
+   "text": "{{x22|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<r1 && 1<c1"
+  },
+  {
+   "type": "text",
+   "id": "y11",
+   "at": [
+    40.5,
+    39.5
+   ],
+   "text": "{{y22|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<r2 && 1<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb11",
+   "x": 64.4,
+   "y": 36.65,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 1<r1 && 1<c2"
+  },
+  {
+   "type": "text",
+   "id": "z11",
+   "at": [
+    67.5,
+    39.5
+   ],
+   "text": "{{z22|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 1<r1 && 1<c2 && (1*c2+1)<fl"
+  },
+  {
+   "type": "text",
+   "id": "x12",
+   "at": [
+    20.5,
+    39.5
+   ],
+   "text": "{{x23|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<r1 && 2<c1"
+  },
+  {
+   "type": "text",
+   "id": "y12",
+   "at": [
+    47.5,
+    39.5
+   ],
+   "text": "{{y23|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "1<r2 && 2<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb12",
+   "x": 71.4,
+   "y": 36.65,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 1<r1 && 2<c2"
+  },
+  {
+   "type": "text",
+   "id": "z12",
+   "at": [
+    74.5,
+    39.5
+   ],
+   "text": "{{z23|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 1<r1 && 2<c2 && (1*c2+2)<fl"
+  },
+  {
+   "type": "text",
+   "id": "x20",
+   "at": [
+    6.5,
+    33.0
+   ],
+   "text": "{{x31|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<r1 && 0<c1"
+  },
+  {
+   "type": "text",
+   "id": "y20",
+   "at": [
+    33.5,
+    33.0
+   ],
+   "text": "{{y31|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<r2 && 0<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb20",
+   "x": 57.4,
+   "y": 30.15,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 2<r1 && 0<c2"
+  },
+  {
+   "type": "text",
+   "id": "z20",
+   "at": [
+    60.5,
+    33.0
+   ],
+   "text": "{{z31|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 2<r1 && 0<c2 && (2*c2+0)<fl"
+  },
+  {
+   "type": "text",
+   "id": "x21",
+   "at": [
+    13.5,
+    33.0
+   ],
+   "text": "{{x32|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<r1 && 1<c1"
+  },
+  {
+   "type": "text",
+   "id": "y21",
+   "at": [
+    40.5,
+    33.0
+   ],
+   "text": "{{y32|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<r2 && 1<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb21",
+   "x": 64.4,
+   "y": 30.15,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 2<r1 && 1<c2"
+  },
+  {
+   "type": "text",
+   "id": "z21",
+   "at": [
+    67.5,
+    33.0
+   ],
+   "text": "{{z32|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 2<r1 && 1<c2 && (2*c2+1)<fl"
+  },
+  {
+   "type": "text",
+   "id": "x22",
+   "at": [
+    20.5,
+    33.0
+   ],
+   "text": "{{x33|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<r1 && 2<c1"
+  },
+  {
+   "type": "text",
+   "id": "y22",
+   "at": [
+    47.5,
+    33.0
+   ],
+   "text": "{{y33|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "2<r2 && 2<c2"
+  },
+  {
+   "type": "rect",
+   "id": "zb22",
+   "x": 71.4,
+   "y": 30.15,
+   "w": 6.2,
+   "h": 5.7,
+   "role": "str",
+   "fill": "str",
+   "strokeWidth": 1.2,
+   "fillOpacity": 0.05,
+   "visible": "okv>0.5 && 2<r1 && 2<c2"
+  },
+  {
+   "type": "text",
+   "id": "z22",
+   "at": [
+    74.5,
+    33.0
+   ],
+   "text": "{{z33|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5 && 2<r1 && 2<c2 && (2*c2+2)<fl"
+  },
+  {
+   "type": "segment",
+   "id": "b1lv",
+   "from": [
+    3.3,
+    49.8
+   ],
+   "to": [
+    3.3,
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b1lt",
+   "from": [
+    3.3,
+    49.8
+   ],
+   "to": [
+    4.4,
+    49.8
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b1lb",
+   "from": [
+    3.3,
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "to": [
+    4.4,
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b1rv",
+   "from": [
+    "3.7+7*c1",
+    49.8
+   ],
+   "to": [
+    "3.7+7*c1",
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b1rt",
+   "from": [
+    "3.7+7*c1",
+    49.8
+   ],
+   "to": [
+    "(3.7+7*c1)+(-1.1)",
+    49.8
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b1rb",
+   "from": [
+    "3.7+7*c1",
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "to": [
+    "(3.7+7*c1)+(-1.1)",
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b2lv",
+   "from": [
+    30.3,
+    49.8
+   ],
+   "to": [
+    30.3,
+    "46-6.5*(r2-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b2lt",
+   "from": [
+    30.3,
+    49.8
+   ],
+   "to": [
+    31.400000000000002,
+    49.8
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b2lb",
+   "from": [
+    30.3,
+    "46-6.5*(r2-1)-3.8"
+   ],
+   "to": [
+    31.400000000000002,
+    "46-6.5*(r2-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b2rv",
+   "from": [
+    "30.7+7*c2",
+    49.8
+   ],
+   "to": [
+    "30.7+7*c2",
+    "46-6.5*(r2-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b2rt",
+   "from": [
+    "30.7+7*c2",
+    49.8
+   ],
+   "to": [
+    "(30.7+7*c2)+(-1.1)",
+    49.8
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b2rb",
+   "from": [
+    "30.7+7*c2",
+    "46-6.5*(r2-1)-3.8"
+   ],
+   "to": [
+    "(30.7+7*c2)+(-1.1)",
+    "46-6.5*(r2-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "b3lv",
+   "from": [
+    56.3,
+    49.8
+   ],
+   "to": [
+    56.3,
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "b3lt",
+   "from": [
+    56.3,
+    49.8
+   ],
+   "to": [
+    57.4,
+    49.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "b3lb",
+   "from": [
+    56.3,
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "to": [
+    57.4,
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "b3rv",
+   "from": [
+    "57.7+7*c2",
+    49.8
+   ],
+   "to": [
+    "57.7+7*c2",
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "b3rt",
+   "from": [
+    "57.7+7*c2",
+    49.8
+   ],
+   "to": [
+    "(57.7+7*c2)+(-1.1)",
+    49.8
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "b3rb",
+   "from": [
+    "57.7+7*c2",
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "to": [
+    "(57.7+7*c2)+(-1.1)",
+    "46-6.5*(r1-1)-3.8"
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "text",
+   "id": "times",
+   "at": [
+    27,
+    43
+   ],
+   "text": "×",
+   "role": "str",
+   "size": "xl",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    54,
+    43
+   ],
+   "text": "=",
+   "role": "str",
+   "size": "xl",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "at": [
+    "3+3.5*c1",
+    54
+   ],
+   "text": "{{if swap>0.5|B|A}}",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "at": [
+    "30+3.5*c2",
+    54
+   ],
+   "text": "{{if swap>0.5|A|B}}",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "at": [
+    "57+3.5*c2",
+    54
+   ],
+   "text": "{{if swap>0.5|BA|AB}}",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "text",
+   "id": "o1",
+   "at": [
+    "3+3.5*c1",
+    25.8
+   ],
+   "text": "order {{r1|int}} × {{c1|int}}",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "o2",
+   "at": [
+    "30+3.5*c2",
+    25.8
+   ],
+   "text": "order {{r2|int}} × {{c2|int}}",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "o3",
+   "at": [
+    "57+3.5*c2",
+    25.8
+   ],
+   "text": "order {{r1|int}} × {{c2|int}}",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "text",
+   "id": "banok",
+   "at": [
+    40,
+    59.5
+   ],
+   "text": "{{if swap>0.5|BA|AB}} is possible: order {{r1|int}} × {{c2|int}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "okv>0.5"
+  },
+  {
+   "type": "text",
+   "id": "banno",
+   "at": [
+    40,
+    59.5
+   ],
+   "text": "Not possible: columns {{c1|int}} ≠ rows {{r2|int}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "ok<0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "hdr",
+   "at": [
+    40,
+    20.2
+   ],
+   "text": "Row {{ai+1|int}} of the first × column {{aj+1|int}} of the second",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "at": [
+    20,
+    14.8
+   ],
+   "text": "{{pa0|int}} × {{pb0|int}} = {{pa0*pb0|int}}",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "tw0",
+   "at": [
+    20,
+    14.8
+   ],
+   "text": "{{pa0|int}} × {{pb0|int}} = {{pa0*pb0|int}}",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    20,
+    10.200000000000001
+   ],
+   "text": "{{pa1|int}} × {{pb1|int}} = {{pa1*pb1|int}}",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && c1>1 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "tw1",
+   "at": [
+    20,
+    10.200000000000001
+   ],
+   "text": "{{pa1|int}} × {{pb1|int}} = {{pa1*pb1|int}}",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && c1>1 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    20,
+    5.600000000000001
+   ],
+   "text": "{{pa2|int}} × {{pb2|int}} = {{pa2*pb2|int}}",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && c1>2 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "tw2",
+   "at": [
+    20,
+    5.600000000000001
+   ],
+   "text": "{{pa2|int}} × {{pb2|int}} = {{pa2*pb2|int}}",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && c1>2 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "sum",
+   "at": [
+    58,
+    9.5
+   ],
+   "text": "sum = {{sumact|int}}",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "wn1",
+   "at": [
+    58,
+    10
+   ],
+   "text": "separate answers?",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wn2",
+   "at": [
+    40,
+    0.6
+   ],
+   "text": "Wrong: one entry = a sum of pairs",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fl>0.5 && wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two matrices",
+   "text": "To find \\(AB\\) the **columns of A** must equal the **rows of B**. Here both are 2, so \\(AB\\) exists and its order is \\(2\\times2\\).",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "ra": 2,
+      "ca": 2,
+      "rb": 2,
+      "cb": 2,
+      "swap": 0,
+      "fill": 0,
+      "wrong": 0,
+      "a11": 5,
+      "b11": 7,
+      "a12": 3,
+      "b12": 2,
+      "a13": 0,
+      "b13": 0,
+      "a21": 2,
+      "b21": 4,
+      "a22": 6,
+      "b22": 9,
+      "a23": 0,
+      "b23": 0,
+      "a31": 0,
+      "b31": 0,
+      "a32": 0,
+      "b32": 0,
+      "a33": 0,
+      "b33": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** \\(A\\) is \\(2\\times3\\) and \\(B\\) is \\(3\\times2\\). Is \\(AB\\) possible? What is its order?",
+   "actions": [
+    {
+     "set": {
+      "hide": 1,
+      "ra": 2,
+      "ca": 3,
+      "rb": 3,
+      "cb": 2,
+      "swap": 0,
+      "fill": 0,
+      "wrong": 0,
+      "a11": 1,
+      "b11": 2,
+      "a12": 2,
+      "b12": 1,
+      "a13": 0,
+      "b13": 0,
+      "a21": -1,
+      "b21": 0,
+      "a22": 3,
+      "b22": 4,
+      "a23": 1,
+      "b23": 0,
+      "a31": 0,
+      "b31": 5,
+      "a32": 0,
+      "b32": -2,
+      "a33": 0,
+      "b33": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "Columns of \\(A\\) = 3 = rows of \\(B\\), so \\(AB\\) exists. Its order is **rows of A × columns of B = \\(2\\times2\\)**.",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "ra": 2,
+      "ca": 3,
+      "rb": 3,
+      "cb": 2,
+      "swap": 0,
+      "fill": 0,
+      "wrong": 0,
+      "a11": 1,
+      "b11": 2,
+      "a12": 2,
+      "b12": 1,
+      "a13": 0,
+      "b13": 0,
+      "a21": -1,
+      "b21": 0,
+      "a22": 3,
+      "b22": 4,
+      "a23": 1,
+      "b23": 0,
+      "a31": 0,
+      "b31": 5,
+      "a32": 0,
+      "b32": -2,
+      "a33": 0,
+      "b33": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "One entry",
+   "text": "For the entry in row 1, column 1 of \\(AB\\): take **row 1 of A** and **column 1 of B**, multiply the pairs and add: \\(5\\times7+3\\times4=47\\).",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "ra": 2,
+      "ca": 2,
+      "rb": 2,
+      "cb": 2,
+      "swap": 0,
+      "fill": 1,
+      "wrong": 0,
+      "a11": 5,
+      "b11": 7,
+      "a12": 3,
+      "b12": 2,
+      "a13": 0,
+      "b13": 0,
+      "a21": 2,
+      "b21": 4,
+      "a22": 6,
+      "b22": 9,
+      "a23": 0,
+      "b23": 0,
+      "a31": 0,
+      "b31": 0,
+      "a32": 0,
+      "b32": 0,
+      "a33": 0,
+      "b33": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Fill the whole answer",
+   "text": "Do the same for every entry: \\[AB=\\begin{bmatrix}47&37\\\\38&58\\end{bmatrix}\\]",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "ra": 2,
+      "ca": 2,
+      "rb": 2,
+      "cb": 2,
+      "swap": 0,
+      "fill": 4,
+      "wrong": 0,
+      "a11": 5,
+      "b11": 7,
+      "a12": 3,
+      "b12": 2,
+      "a13": 0,
+      "b13": 0,
+      "a21": 2,
+      "b21": 4,
+      "a22": 6,
+      "b22": 9,
+      "a23": 0,
+      "b23": 0,
+      "a31": 0,
+      "b31": 0,
+      "a32": 0,
+      "b32": 0,
+      "a33": 0,
+      "b33": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "BA is different",
+   "text": "Swap the order: \\[BA=\\begin{bmatrix}39&33\\\\38&66\\end{bmatrix}\\] so \\(AB\\neq BA\\). Matrix multiplication is **not commutative**.",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "ra": 2,
+      "ca": 2,
+      "rb": 2,
+      "cb": 2,
+      "swap": 1,
+      "fill": 4,
+      "wrong": 0,
+      "a11": 5,
+      "b11": 7,
+      "a12": 3,
+      "b12": 2,
+      "a13": 0,
+      "b13": 0,
+      "a21": 2,
+      "b21": 4,
+      "a22": 6,
+      "b22": 9,
+      "a23": 0,
+      "b23": 0,
+      "a31": 0,
+      "b31": 0,
+      "a32": 0,
+      "b32": 0,
+      "a33": 0,
+      "b33": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Sometimes BA does not exist",
+   "text": "For book Example 9, \\(A\\) is \\(2\\times2\\) and \\(B\\) is \\(2\\times1\\). \\(AB\\) exists, but \\(BA\\) needs \\(1=2\\), which is false: **BA is not possible**.",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "ra": 2,
+      "ca": 2,
+      "rb": 2,
+      "cb": 1,
+      "swap": 1,
+      "fill": 0,
+      "wrong": 0,
+      "a11": 5,
+      "b11": 6,
+      "a12": 3,
+      "b12": 0,
+      "a13": 0,
+      "b13": 0,
+      "a21": 1,
+      "b21": 4,
+      "a22": -2,
+      "b22": 0,
+      "a23": 0,
+      "b23": 0,
+      "a31": 0,
+      "b31": 0,
+      "a32": 0,
+      "b32": 0,
+      "a33": 0,
+      "b33": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "The wrong idea",
+   "text": "**Wrong idea:** multiplying element by element and keeping separate answers. Each entry of the product is **one number**: the pairs are **added**.",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "ra": 2,
+      "ca": 2,
+      "rb": 2,
+      "cb": 2,
+      "swap": 0,
+      "fill": 1,
+      "wrong": 1,
+      "a11": 5,
+      "b11": 7,
+      "a12": 3,
+      "b12": 2,
+      "a13": 0,
+      "b13": 0,
+      "a21": 2,
+      "b21": 4,
+      "a22": 6,
+      "b22": 9,
+      "a23": 0,
+      "b23": 0,
+      "a31": 0,
+      "b31": 0,
+      "a32": 0,
+      "b32": 0,
+      "a33": 0,
+      "b33": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Order of AB",
+   "prompt": "\\(A\\) is \\(2\\times3\\) and \\(B\\) is \\(3\\times2\\). What happens with \\(AB\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Possible, order 2 × 2"
+    },
+    {
+     "id": "b",
+     "label": "Possible, order 3 × 3"
+    },
+    {
+     "id": "c",
+     "label": "Possible, order 2 × 3"
+    },
+    {
+     "id": "d",
+     "label": "Not possible"
+    }
+   ],
+   "answer": "a",
+   "hint": "Compare columns of A with rows of B.",
+   "explain": "Columns of \\(A\\) = 3 = rows of \\(B\\), so \\(AB\\) exists, with order \\(2\\times2\\).",
+   "set": {
+    "hide": 1,
+    "ra": 2,
+    "ca": 3,
+    "rb": 3,
+    "cb": 2,
+    "swap": 0,
+    "fill": 0,
+    "wrong": 0,
+    "a11": 1,
+    "b11": 2,
+    "a12": 2,
+    "b12": 1,
+    "a13": 0,
+    "b13": 0,
+    "a21": -1,
+    "b21": 0,
+    "a22": 3,
+    "b22": 4,
+    "a23": 1,
+    "b23": 0,
+    "a31": 0,
+    "b31": 5,
+    "a32": 0,
+    "b32": -2,
+    "a33": 0,
+    "b33": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "One entry of AB",
+   "prompt": "For \\(A=\\begin{bmatrix}5&3\\\\2&6\\end{bmatrix}\\) and \\(B=\\begin{bmatrix}7&2\\\\4&9\\end{bmatrix}\\) type the entry in **row 2, column 1** of \\(AB\\).",
+   "answer": 38,
+   "hint": "Row 2 of A with column 1 of B.",
+   "explain": "\\(2\\times7+6\\times4=14+24=38\\).",
+   "tolerance": 0.01,
+   "set": {
+    "hide": 0,
+    "ra": 2,
+    "ca": 2,
+    "rb": 2,
+    "cb": 2,
+    "swap": 0,
+    "fill": 0,
+    "wrong": 0,
+    "a11": 5,
+    "b11": 7,
+    "a12": 3,
+    "b12": 2,
+    "a13": 0,
+    "b13": 0,
+    "a21": 2,
+    "b21": 4,
+    "a22": 6,
+    "b22": 9,
+    "a23": 0,
+    "b23": 0,
+    "a31": 0,
+    "b31": 0,
+    "a32": 0,
+    "b32": 0,
+    "a33": 0,
+    "b33": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Book Example 9",
+   "prompt": "\\(A=\\begin{bmatrix}5&3\\\\1&-2\\end{bmatrix}\\), \\(B=\\begin{bmatrix}6\\\\4\\end{bmatrix}\\). Which is true?",
+   "options": [
+    {
+     "id": "a",
+     "label": "AB and BA both exist"
+    },
+    {
+     "id": "b",
+     "label": "AB exists, BA does not"
+    },
+    {
+     "id": "c",
+     "label": "BA exists, AB does not"
+    },
+    {
+     "id": "d",
+     "label": "Neither exists"
+    }
+   ],
+   "answer": "b",
+   "hint": "Check columns of the first against rows of the second, both ways.",
+   "explain": "\\(AB\\): \\(2=2\\) works, order \\(2\\times1\\). \\(BA\\): columns of \\(B\\) = 1 but rows of \\(A\\) = 2, so it fails.",
+   "set": {
+    "hide": 0,
+    "ra": 2,
+    "ca": 2,
+    "rb": 2,
+    "cb": 1,
+    "swap": 0,
+    "fill": 0,
+    "wrong": 0,
+    "a11": 5,
+    "b11": 6,
+    "a12": 3,
+    "b12": 0,
+    "a13": 0,
+    "b13": 0,
+    "a21": 1,
+    "b21": 4,
+    "a22": -2,
+    "b22": 0,
+    "a23": 0,
+    "b23": 0,
+    "a31": 0,
+    "b31": 0,
+    "a32": 0,
+    "b32": 0,
+    "a33": 0,
+    "b33": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Entry of BA",
+   "prompt": "For the same \\(A\\) and \\(B\\) as in the first challenge, type the entry in **row 2, column 2** of \\(BA\\).",
+   "answer": 66,
+   "hint": "Use row 2 of B with column 2 of A.",
+   "explain": "\\(4\\times3+9\\times6=12+54=66\\).",
+   "tolerance": 0.01,
+   "set": {
+    "hide": 0,
+    "ra": 2,
+    "ca": 2,
+    "rb": 2,
+    "cb": 2,
+    "swap": 1,
+    "fill": 0,
+    "wrong": 0,
+    "a11": 5,
+    "b11": 7,
+    "a12": 3,
+    "b12": 2,
+    "a13": 0,
+    "b13": 0,
+    "a21": 2,
+    "b21": 4,
+    "a22": 6,
+    "b22": 9,
+    "a23": 0,
+    "b23": 0,
+    "a31": 0,
+    "b31": 0,
+    "a32": 0,
+    "b32": 0,
+    "a33": 0,
+    "b33": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Order of AB",
+   "value": "{{r1|int}} × {{c2|int}}",
+   "role": "good",
+   "when": "okv>0.5"
+  },
+  {
+   "label": "Product",
+   "value": "not possible",
+   "role": "bad",
+   "when": "ok<0.5 && hide<0.5"
+  },
+  {
+   "label": "Entry being built",
+   "value": "row {{ai+1|int}}, column {{aj+1|int}} = {{sumact|int}}",
+   "role": "hi",
+   "when": "fl>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "When it exists",
+   "tex": "AB\\ \\text{exists}\\iff\\ \\role{flow}{\\text{columns of }A}=\\role{flow}{\\text{rows of }B}",
+   "text": "Check this first."
+  },
+  {
+   "title": "Order of the answer",
+   "tex": "\\text{order}(AB)=\\text{rows of }A\\times\\text{columns of }B",
+   "text": ""
+  },
+  {
+   "title": "One entry",
+   "tex": "(AB)_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\\cdots",
+   "text": "Row i of A with column j of B, pairs multiplied then added."
+  }
+ ],
+ "takeaways": [
+  "**AB exists only if columns of A = rows of B.**",
+  "Each entry is **one** number: multiply the pairs, then add.",
+  "\\(AB\\) and \\(BA\\) are usually different, and one of them may not exist."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Use the sliders to make A a 2 × 3 matrix and B a 3 × 2 matrix. Then swap them: \\(BA\\) is 3 × 3."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "Book Example 9",
+   "values": {
+    "hide": 0,
+    "ra": 2,
+    "ca": 2,
+    "rb": 2,
+    "cb": 1,
+    "swap": 0,
+    "fill": 0,
+    "wrong": 0,
+    "a11": 5,
+    "b11": 6,
+    "a12": 3,
+    "b12": 0,
+    "a13": 0,
+    "b13": 0,
+    "a21": 1,
+    "b21": 4,
+    "a22": -2,
+    "b22": 0,
+    "a23": 0,
+    "b23": 0,
+    "a31": 0,
+    "b31": 0,
+    "a32": 0,
+    "b32": 0,
+    "a33": 0,
+    "b33": 0
+   }
+  },
+  {
+   "name": "Book Example 11",
+   "values": {
+    "hide": 0,
+    "ra": 2,
+    "ca": 2,
+    "rb": 2,
+    "cb": 2,
+    "swap": 0,
+    "fill": 0,
+    "wrong": 0,
+    "a11": 5,
+    "b11": 7,
+    "a12": 3,
+    "b12": 2,
+    "a13": 0,
+    "b13": 0,
+    "a21": 2,
+    "b21": 4,
+    "a22": 6,
+    "b22": 9,
+    "a23": 0,
+    "b23": 0,
+    "a31": 0,
+    "b31": 0,
+    "a32": 0,
+    "b32": 0,
+    "a33": 0,
+    "b33": 0
+   }
+  },
+  {
+   "name": "Orders 2×3 and 3×2",
+   "values": {
+    "hide": 0,
+    "ra": 2,
+    "ca": 3,
+    "rb": 3,
+    "cb": 2,
+    "swap": 0,
+    "fill": 0,
+    "wrong": 0,
+    "a11": 1,
+    "b11": 2,
+    "a12": 2,
+    "b12": 1,
+    "a13": 0,
+    "b13": 0,
+    "a21": -1,
+    "b21": 0,
+    "a22": 3,
+    "b22": 4,
+    "a23": 1,
+    "b23": 0,
+    "a31": 0,
+    "b31": 5,
+    "a32": 0,
+    "b32": -2,
+    "a33": 0,
+    "b33": 0
+   }
+  },
+  {
+   "name": "Book Example 11, show BA",
+   "values": {
+    "hide": 0,
+    "ra": 2,
+    "ca": 2,
+    "rb": 2,
+    "cb": 2,
+    "swap": 1,
+    "fill": 4,
+    "wrong": 0,
+    "a11": 5,
+    "b11": 7,
+    "a12": 3,
+    "b12": 2,
+    "a13": 0,
+    "b13": 0,
+    "a21": 2,
+    "b21": 4,
+    "a22": 6,
+    "b22": 9,
+    "a23": 0,
+    "b23": 0,
+    "a31": 0,
+    "b31": 0,
+    "a32": 0,
+    "b32": 0,
+    "a33": 0,
+    "b33": 0
+   }
+  }
+ ]
+}
