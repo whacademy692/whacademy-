@@ -1,0 +1,711 @@
+{
+ "id": "g10-math-c4-absdist",
+ "title": "Distance on the number line",
+ "summary": "Read |x − a| as a distance and write the solution.",
+ "alt": "Distance on the number line: Read |x − a| as a distance and write the solution.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -18,
+   18
+  ],
+  "y": [
+   -12.5,
+   9.5
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The numbers and the inequality that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Boundary / line",
+   "color": "#0E7C86",
+   "text": "The boundary: the line, the roots or the end points.",
+   "legend": true
+  },
+  "good": {
+   "label": "Solution",
+   "color": "#2E7D32",
+   "text": "The values that satisfy the inequality.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Excluded / wrong",
+   "color": "#C0392B",
+   "text": "Values that fail, or a wrong rule.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The point or value to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (the centre)",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "default": 2,
+   "group": "|x − a| ? r",
+   "role": "str"
+  },
+  {
+   "id": "r",
+   "label": "r (the distance)",
+   "min": 0.5,
+   "max": 8,
+   "step": 0.5,
+   "default": 3,
+   "group": "|x − a| ? r",
+   "role": "flow"
+  },
+  {
+   "id": "rel",
+   "label": "Sign",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "<"
+    },
+    {
+     "value": 1,
+     "label": "≤"
+    },
+    {
+     "value": 2,
+     "label": ">"
+    },
+    {
+     "value": 3,
+     "label": "≥"
+    }
+   ],
+   "default": 0,
+   "group": "|x − a| ? r"
+  },
+  {
+   "id": "x",
+   "label": "Test value of x",
+   "min": -16,
+   "max": 16,
+   "step": 0.5,
+   "default": 0,
+   "group": "Check",
+   "role": "hi",
+   "hint": "Slide x and compare its distance from a with r."
+  },
+  {
+   "id": "hide",
+   "label": "Hide the solution (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict",
+   "hint": "Hides the shaded set."
+  },
+  {
+   "id": "wrong",
+   "label": "Ignore the bars",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to read |x − a| as if the bars were not there."
+  }
+ ],
+ "derived": {
+  "lo": "a-r",
+  "hi": "a+r",
+  "d": "abs(x-a)",
+  "inT": "rel<2 ? 1 : 0",
+  "strict": "(rel==0||rel==2) ? 1 : 0",
+  "holds": "rel==0 ? (d<r?1:0) : (rel==1 ? (d<=r?1:0) : (rel==2 ? (d>r?1:0) : (d>=r?1:0)))",
+  "inS": "inT>0.5 ? (strict>0.5 ? ((x>lo && x<hi)?1:0) : ((x>=lo && x<=hi)?1:0)) : (strict>0.5 ? ((x<lo || x>hi)?1:0) : ((x<=lo || x>=hi)?1:0))",
+  "wS": "inT>0.5 ? (strict>0.5 ? (x<hi?1:0) : (x<=hi?1:0)) : (strict>0.5 ? (x>hi?1:0) : (x>=hi?1:0))",
+  "shown": "wrong>0.5 ? wS : inS",
+  "mism": "shown!=holds ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "numberline",
+   "id": "nl",
+   "from": -17,
+   "to": 17,
+   "y": 0,
+   "step": 1,
+   "labelEvery": 2,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "numberline",
+   "id": "in",
+   "from": -17,
+   "to": 17,
+   "y": 0,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && wrong<0.5 && inT>0.5",
+   "spans": [
+    {
+     "from": "lo",
+     "to": "hi",
+     "openFrom": "strict",
+     "openTo": "strict",
+     "role": "good"
+    }
+   ]
+  },
+  {
+   "type": "numberline",
+   "id": "oL",
+   "from": -17,
+   "to": 17,
+   "y": 0,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && wrong<0.5 && inT<0.5",
+   "spans": [
+    {
+     "from": null,
+     "to": "lo",
+     "openTo": "strict",
+     "role": "good"
+    }
+   ]
+  },
+  {
+   "type": "numberline",
+   "id": "oR",
+   "from": -17,
+   "to": 17,
+   "y": 0,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && wrong<0.5 && inT<0.5",
+   "spans": [
+    {
+     "from": "hi",
+     "to": null,
+     "openFrom": "strict",
+     "role": "good"
+    }
+   ]
+  },
+  {
+   "type": "numberline",
+   "id": "wl",
+   "from": -17,
+   "to": 17,
+   "y": 0,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && wrong>0.5 && inT>0.5",
+   "spans": [
+    {
+     "from": null,
+     "to": "hi",
+     "openTo": "strict",
+     "role": "bad"
+    }
+   ]
+  },
+  {
+   "type": "numberline",
+   "id": "wr",
+   "from": -17,
+   "to": 17,
+   "y": 0,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && wrong>0.5 && inT<0.5",
+   "spans": [
+    {
+     "from": "hi",
+     "to": null,
+     "openFrom": "strict",
+     "role": "bad"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "id": "ca",
+   "at": [
+    "a",
+    0
+   ],
+   "r": 7,
+   "role": "hi",
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "dst",
+   "from": [
+    "a",
+    2.4
+   ],
+   "to": [
+    "x",
+    2.4
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "arrow": true
+  },
+  {
+   "type": "point",
+   "id": "tg",
+   "at": [
+    "x",
+    0
+   ],
+   "r": 8,
+   "role": "good",
+   "layer": "front",
+   "visible": "holds>0.5"
+  },
+  {
+   "type": "point",
+   "id": "tb",
+   "at": [
+    "x",
+    0
+   ],
+   "r": 8,
+   "role": "bad",
+   "layer": "front",
+   "visible": "holds<0.5"
+  },
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    0,
+    7.2
+   ],
+   "text": "|x {{if a<0|+|−}} {{abs(a)|2}}|  {{if rel==0|<}}{{if rel==1|≤}}{{if rel==2|>}}{{if rel==3|≥}}  {{r|2}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "dd",
+   "at": [
+    0,
+    -5
+   ],
+   "text": "distance {{d|2}}  vs  r = {{r|2}}  →  {{if holds>0.5|true ✓|false ✗}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "mm",
+   "at": [
+    0,
+    -7.6
+   ],
+   "text": "The shaded set disagrees with the test ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && mism>0.5"
+  },
+  {
+   "type": "text",
+   "id": "s1g",
+   "at": [
+    0,
+    -10.4
+   ],
+   "text": "{{lo|2}} < x < {{hi|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && inT>0.5 && strict>0.5"
+  },
+  {
+   "type": "text",
+   "id": "s2g",
+   "at": [
+    0,
+    -10.4
+   ],
+   "text": "{{lo|2}} ≤ x ≤ {{hi|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && inT>0.5 && strict<0.5"
+  },
+  {
+   "type": "text",
+   "id": "s3g",
+   "at": [
+    0,
+    -10.4
+   ],
+   "text": "x < {{lo|2}}   or   x > {{hi|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && inT<0.5 && strict>0.5"
+  },
+  {
+   "type": "text",
+   "id": "s4g",
+   "at": [
+    0,
+    -10.4
+   ],
+   "text": "x ≤ {{lo|2}}   or   x ≥ {{hi|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && inT<0.5 && strict<0.5"
+  },
+  {
+   "type": "text",
+   "id": "w1",
+   "at": [
+    0,
+    -10.4
+   ],
+   "text": "x {{if strict>0.5|<|≤}} {{hi|2}}  (wrong)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5 && inT>0.5"
+  },
+  {
+   "type": "text",
+   "id": "w2",
+   "at": [
+    0,
+    -10.4
+   ],
+   "text": "x {{if strict>0.5|>|≥}} {{hi|2}}  (wrong)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5 && inT<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Distance",
+   "text": "\\(|x-2|<3\\) means: the **distance** from \\(x\\) to \\(2\\) is less than \\(3\\). That is every number between \\(-1\\) and \\(5\\): \\(-1<x<5\\), with open circles.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "r": 3,
+      "rel": 0,
+      "x": 0,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Test values",
+   "text": "\\(x=0\\): distance \\(2<3\\), true. \\(x=5\\): distance \\(3<3\\), false. \\(x=-1\\): distance \\(3\\), false. The end points are not included.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "r": 3,
+      "rel": 0,
+      "x": 5,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict.** Now \\(|x-2|\\ge3\\): the distance from \\(2\\) is **at least** \\(3\\). Where will the green part be?",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "r": 3,
+      "rel": 3,
+      "x": 0,
+      "hide": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal: outside",
+   "text": "\\(x\\le-1\\) or \\(x\\ge5\\). The end points are included because \\(\\ge\\) allows a distance of exactly 3. Test \\(x=5\\): true. Test \\(x=2\\): distance \\(0\\), false.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "r": 3,
+      "rel": 3,
+      "x": 5,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "With **Ignore the bars** on, \\(|x-2|<3\\) is read as \\(x-2<3\\), that is \\(x<5\\). But \\(x=-5\\) has distance \\(7\\), which is **not** less than \\(3\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "r": 3,
+      "rel": 0,
+      "x": -5,
+      "hide": 0,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Distance at least 3",
+   "prompt": "\\(|x-2|\\ge3\\). Which is the solution?",
+   "options": [
+    {
+     "id": "in",
+     "label": "\\(-1\\le x\\le5\\)"
+    },
+    {
+     "id": "out",
+     "label": "\\(x\\le-1\\) or \\(x\\ge5\\)"
+    },
+    {
+     "id": "r",
+     "label": "\\(x\\ge5\\)"
+    }
+   ],
+   "answer": "out",
+   "hint": "Which numbers are far from 2?",
+   "explain": "Distance at least 3 from 2: \\(x\\le-1\\) or \\(x\\ge5\\).",
+   "set": {
+    "a": 2,
+    "r": 3,
+    "rel": 3,
+    "x": 0,
+    "hide": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Distance",
+   "prompt": "For \\(|x-2|<3\\) and \\(x=0\\) type the distance \\(|x-2|\\).",
+   "answer": 2,
+   "hint": "\\(|0-2|\\).",
+   "explain": "\\(|0-2|=2\\), which is less than 3, so true.",
+   "tolerance": 0.01,
+   "set": {
+    "a": 2,
+    "r": 3,
+    "rel": 0,
+    "x": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "End point",
+   "prompt": "\\(|x-2|<3\\). Is \\(x=5\\) a solution?",
+   "options": [
+    {
+     "id": "y",
+     "label": "Yes"
+    },
+    {
+     "id": "n",
+     "label": "No"
+    }
+   ],
+   "answer": "n",
+   "hint": "The distance of 5 from 2 is exactly 3.",
+   "explain": "\\(3<3\\) is false, so 5 is not included (open circle).",
+   "set": {
+    "a": 2,
+    "r": 3,
+    "rel": 0,
+    "x": 5,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "A big example",
+   "prompt": "\\(|x-638|\\le100\\). Which of \\(570,\\ 680,\\ 750\\) are solutions?",
+   "options": [
+    {
+     "id": "a",
+     "label": "570 and 680 only"
+    },
+    {
+     "id": "b",
+     "label": "570, 680 and 750"
+    },
+    {
+     "id": "c",
+     "label": "750 only"
+    }
+   ],
+   "answer": "a",
+   "hint": "The distance from 638 must be at most 100.",
+   "explain": "\\(|570-638|=68\\), \\(|680-638|=42\\) are \\(\\le100\\); \\(|750-638|=112\\) is not.",
+   "set": {
+    "a": 2,
+    "r": 3,
+    "rel": 0,
+    "x": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Distance |x − a|",
+   "value": "{{d|2}}",
+   "role": "hi"
+  },
+  {
+   "label": "r",
+   "value": "{{r|2}}",
+   "role": "flow"
+  },
+  {
+   "label": "Test",
+   "value": "{{if holds>0.5|true|false}}",
+   "role": "good",
+   "when": "holds>0.5"
+  },
+  {
+   "label": "Test",
+   "value": "{{if holds>0.5|true|false}}",
+   "role": "bad",
+   "when": "holds<0.5"
+  },
+  {
+   "label": "Ends",
+   "value": "{{lo|2}} and {{hi|2}}",
+   "role": "str",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Less than r",
+   "tex": "|x-a|<r\\ \\Leftrightarrow\\ a-r<x<a+r",
+   "text": "Inside: between the two end points."
+  },
+  {
+   "title": "More than r",
+   "tex": "|x-a|>r\\ \\Leftrightarrow\\ x<a-r\\ \\text{or}\\ x>a+r",
+   "text": "Outside: two rays."
+  }
+ ],
+ "takeaways": [
+  "**\\(|x-a|<r\\):** inside, one interval.",
+  "**\\(|x-a|>r\\):** outside, two rays.",
+  "**\\(\\le,\\ge\\):** end points are included."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Slide the test point to each end of the shaded part and see how \\(\\le\\) and \\(<\\) differ."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "|x−2| < 3",
+   "values": {
+    "a": 2,
+    "r": 3,
+    "rel": 0,
+    "x": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "|x−2| ≥ 3",
+   "values": {
+    "a": 2,
+    "r": 3,
+    "rel": 3,
+    "x": 5,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "|x−2| ≤ 3",
+   "values": {
+    "a": 2,
+    "r": 3,
+    "rel": 1,
+    "x": 5,
+    "hide": 0,
+    "wrong": 0
+   }
+  }
+ ]
+}

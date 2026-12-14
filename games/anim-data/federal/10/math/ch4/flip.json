@@ -1,0 +1,555 @@
+{
+ "id": "g10-math-c4-flip",
+ "title": "Flip the sign",
+ "summary": "See why multiplying by a negative number reverses an inequality.",
+ "alt": "Flip the sign: See why multiplying by a negative number reverses an inequality.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -27,
+   27
+  ],
+  "y": [
+   -15,
+   22.5
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The numbers and the inequality that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Boundary / line",
+   "color": "#0E7C86",
+   "text": "The boundary: the line, the roots or the end points.",
+   "legend": true
+  },
+  "good": {
+   "label": "Solution",
+   "color": "#2E7D32",
+   "text": "The values that satisfy the inequality.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Excluded / wrong",
+   "color": "#C0392B",
+   "text": "Values that fail, or a wrong rule.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The point or value to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "k",
+   "label": "k (the number you multiply by)",
+   "min": -5,
+   "max": 5,
+   "step": 0.5,
+   "default": 2,
+   "group": "Multiply both numbers by k",
+   "role": "hi"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the result (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict",
+   "hint": "Hides the new numbers so you can guess the symbol first."
+  },
+  {
+   "id": "wrong",
+   "label": "Ignore the rule (always keep <)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to see what goes wrong when the sign is never flipped."
+  }
+ ],
+ "derived": {
+  "a": "2",
+  "b": "5",
+  "ka": "k*a",
+  "kb": "k*b",
+  "truth": "sign(k)",
+  "shown": "wrong>0.5 ? 1 : sign(k)",
+  "okSym": "(wrong>0.5 && sign(k)<0.5) ? 0 : 1"
+ },
+ "shapes": [
+  {
+   "type": "numberline",
+   "id": "nl1",
+   "from": -26,
+   "to": 26,
+   "y": 13,
+   "step": 1,
+   "labelEvery": 5,
+   "numbers": false,
+   "role": "ink",
+   "marks": [
+    {
+     "at": 0,
+     "r": 3.5,
+     "role": "ink"
+    },
+    {
+     "at": "a",
+     "label": "{{a|int}}",
+     "role": "str"
+    },
+    {
+     "at": "b",
+     "label": "{{b|int}}",
+     "role": "flow"
+    }
+   ]
+  },
+  {
+   "type": "numberline",
+   "id": "nl2",
+   "from": -26,
+   "to": 26,
+   "y": -1,
+   "step": 1,
+   "labelEvery": 5,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5",
+   "marks": [
+    {
+     "at": 0,
+     "r": 3.5,
+     "role": "ink"
+    },
+    {
+     "at": "ka",
+     "label": "{{ka|2}}",
+     "role": "str"
+    },
+    {
+     "at": "kb",
+     "label": {
+      "text": "{{kb|2}}",
+      "off": 18
+     },
+     "role": "flow",
+     "below": true
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    0,
+    20.2
+   ],
+   "text": "Before:  {{a|int}} < {{b|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lt_g",
+   "at": [
+    0,
+    6.6
+   ],
+   "text": "After × {{k|2}}:   {{ka|2}} < {{kb|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && shown>0.5 && okSym>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lt_b",
+   "at": [
+    0,
+    6.6
+   ],
+   "text": "After × {{k|2}}:   {{ka|2}} < {{kb|2}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && shown>0.5 && okSym<0.5"
+  },
+  {
+   "type": "text",
+   "id": "gt",
+   "at": [
+    0,
+    6.6
+   ],
+   "text": "After × {{k|2}}:   {{ka|2}} >  {{kb|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && shown<-0.5"
+  },
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    0,
+    6.6
+   ],
+   "text": "After × {{k|2}}:   {{ka|2}} = {{kb|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && shown>-0.5 && shown<0.5"
+  },
+  {
+   "type": "text",
+   "id": "r1",
+   "at": [
+    0,
+    -12.5
+   ],
+   "text": "k > 0:  the sign stays",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && k>0"
+  },
+  {
+   "type": "text",
+   "id": "r2",
+   "at": [
+    0,
+    -12.5
+   ],
+   "text": "k < 0:  the sign FLIPS",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && k<0"
+  },
+  {
+   "type": "text",
+   "id": "r3",
+   "at": [
+    0,
+    -12.5
+   ],
+   "text": "k = 0:  both become 0",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && k==0"
+  },
+  {
+   "type": "text",
+   "id": "r4",
+   "at": [
+    0,
+    -12.5
+   ],
+   "text": "Rule ignored: still < (wrong when k ≤ 0)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Positive k",
+   "text": "Multiply \\(2<5\\) by \\(k=2\\): \\(4<10\\). The numbers move away from 0 but keep their **order**. The sign stays \\(<\\).",
+   "actions": [
+    {
+     "set": {
+      "k": 2,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** Multiply \\(2\\) and \\(5\\) by \\(k=-3\\). Which symbol belongs between the two new numbers?",
+   "actions": [
+    {
+     "set": {
+      "k": -3,
+      "hide": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: negative k",
+   "text": "\\(-3\\times2=-6\\) and \\(-3\\times5=-15\\). On the number line \\(-6\\) is to the **right** of \\(-15\\), so \\(-6>-15\\). Multiplying by a negative number **flips** the sign.",
+   "actions": [
+    {
+     "set": {
+      "k": -3,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Zero",
+   "text": "With \\(k=0\\) both numbers become \\(0\\), so \\(0=0\\). That is why we never multiply or divide an inequality by \\(0\\).",
+   "actions": [
+    {
+     "set": {
+      "k": 0,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "Switch on **Ignore the rule** and take \\(k=-1.5\\): the numbers are \\(-3\\) and \\(-7.5\\). Keeping \\(<\\) would say \\(-3<-7.5\\), which is **false**. The correct sign is \\(>\\).",
+   "actions": [
+    {
+     "set": {
+      "k": -1.5,
+      "hide": 0,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The rule",
+   "text": "**Multiply or divide by a positive number: keep the sign. Multiply or divide by a negative number: flip the sign.**",
+   "actions": [
+    {
+     "set": {
+      "k": -1.5,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Which symbol?",
+   "prompt": "Multiply \\(2<5\\) by \\(-3\\). Which sign goes between \\(-6\\) and \\(-15\\)?",
+   "options": [
+    {
+     "id": "lt",
+     "label": "\\(-6<-15\\)"
+    },
+    {
+     "id": "gt",
+     "label": "\\(-6>-15\\)"
+    },
+    {
+     "id": "eq",
+     "label": "\\(-6=-15\\)"
+    }
+   ],
+   "answer": "gt",
+   "hint": "Where do \\(-6\\) and \\(-15\\) sit on the number line?",
+   "explain": "\\(-6\\) is to the right of \\(-15\\), so \\(-6>-15\\): the sign flips.",
+   "set": {
+    "k": -3,
+    "hide": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Find kb",
+   "prompt": "With \\(k=-1.5\\) type the new value of \\(5\\), that is \\(k\\times5\\).",
+   "answer": -7.5,
+   "hint": "Multiply \\(-1.5\\times5\\).",
+   "explain": "\\(-1.5\\times5=-7.5\\).",
+   "tolerance": 0.01,
+   "set": {
+    "k": -1.5,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Which is bigger?",
+   "prompt": "With \\(k=-1\\): \\(-1\\times2\\) and \\(-1\\times5\\). Which is bigger?",
+   "options": [
+    {
+     "id": "m2",
+     "label": "\\(-2\\) is bigger"
+    },
+    {
+     "id": "m5",
+     "label": "\\(-5\\) is bigger"
+    }
+   ],
+   "answer": "m2",
+   "hint": "Think of the number line: bigger means further right.",
+   "explain": "\\(-2\\) is to the right of \\(-5\\). The order is reversed: \\(2<5\\) but \\(-2>-5\\).",
+   "set": {
+    "k": -1,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "Multiply by zero",
+   "prompt": "What does \\(2<5\\) become after multiplying by \\(0\\)?",
+   "options": [
+    {
+     "id": "lt",
+     "label": "\\(0<0\\)"
+    },
+    {
+     "id": "gt",
+     "label": "\\(0>0\\)"
+    },
+    {
+     "id": "eq",
+     "label": "\\(0=0\\)"
+    }
+   ],
+   "answer": "eq",
+   "hint": "Both sides become the same number.",
+   "explain": "\\(0\\times2=0\\) and \\(0\\times5=0\\), so the statement becomes \\(0=0\\). The strict inequality is lost.",
+   "set": {
+    "k": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "k",
+   "value": "{{k|2}}",
+   "role": "hi"
+  },
+  {
+   "label": "k × 2",
+   "value": "{{ka|2}}",
+   "role": "str",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "k × 5",
+   "value": "{{kb|2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "New order",
+   "value": "{{if k>0|2 < 5 stays <}}{{if k<0|2 < 5 becomes >}}{{if k==0|2 < 5 becomes =}}",
+   "role": "good",
+   "when": "hide<0.5 && wrong<0.5"
+  },
+  {
+   "label": "What the numbers really say",
+   "value": "{{if k>0|ka < kb}}{{if k<0|ka > kb}}{{if k==0|ka = kb}}",
+   "role": "bad",
+   "when": "hide<0.5 && wrong>0.5 && k<=0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "The sign rule",
+   "tex": "a<b\\ \\Rightarrow\\ \\begin{cases}ka<kb & k>0\\\\ ka>kb & k<0\\end{cases}",
+   "text": "Multiply or divide by a negative number and the inequality sign flips."
+  },
+  {
+   "title": "Never multiply by 0",
+   "tex": "k=0:\\ \\ ka=kb=0",
+   "text": "The strict inequality disappears."
+  }
+ ],
+ "takeaways": [
+  "**k > 0:** keep the sign.",
+  "**k < 0:** flip the sign.",
+  "**k = 0:** both sides become 0, so do not use it."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Slide \\(k\\) from 3 down to -3 and watch the two points swap places on the number line."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "k = 3",
+   "values": {
+    "k": 3,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "k = -3",
+   "values": {
+    "k": -3,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "k = 0",
+   "values": {
+    "k": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "k = -1.5",
+   "values": {
+    "k": -1.5,
+    "hide": 0,
+    "wrong": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,1880 @@
+{
+ "id": "g10-math-c4-system",
+ "title": "System of inequalities",
+ "summary": "Shade two or three half-planes and find where they overlap.",
+ "alt": "System of inequalities: Shade two or three half-planes and find where they overlap.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -8,
+   12
+  ],
+  "y": [
+   -12.6,
+   8.6
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The numbers and the inequality that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Boundary / line",
+   "color": "#0E7C86",
+   "text": "The boundary: the line, the roots or the end points.",
+   "legend": true
+  },
+  "good": {
+   "label": "Solution",
+   "color": "#2E7D32",
+   "text": "The values that satisfy the inequality.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Excluded / wrong",
+   "color": "#C0392B",
+   "text": "Values that fail, or a wrong rule.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The point or value to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a1",
+   "label": "a1 (x)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 1,
+   "group": "Inequality 1",
+   "role": "str"
+  },
+  {
+   "id": "b1",
+   "label": "b1 (y)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 1,
+   "group": "Inequality 1"
+  },
+  {
+   "id": "c1",
+   "label": "c1 (number)",
+   "min": -24,
+   "max": 24,
+   "step": 1,
+   "default": 4,
+   "group": "Inequality 1"
+  },
+  {
+   "id": "rel1",
+   "label": "Sign 1",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "<"
+    },
+    {
+     "value": 1,
+     "label": "≤"
+    },
+    {
+     "value": 2,
+     "label": ">"
+    },
+    {
+     "value": 3,
+     "label": "≥"
+    }
+   ],
+   "default": 1,
+   "group": "Inequality 1"
+  },
+  {
+   "id": "a2",
+   "label": "a2 (x)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 1,
+   "group": "Inequality 2",
+   "role": "flow"
+  },
+  {
+   "id": "b2",
+   "label": "b2 (y)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": -1,
+   "group": "Inequality 2"
+  },
+  {
+   "id": "c2",
+   "label": "c2 (number)",
+   "min": -24,
+   "max": 24,
+   "step": 1,
+   "default": 4,
+   "group": "Inequality 2"
+  },
+  {
+   "id": "rel2",
+   "label": "Sign 2",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "<"
+    },
+    {
+     "value": 1,
+     "label": "≤"
+    },
+    {
+     "value": 2,
+     "label": ">"
+    },
+    {
+     "value": 3,
+     "label": "≥"
+    }
+   ],
+   "default": 0,
+   "group": "Inequality 2"
+  },
+  {
+   "id": "a3",
+   "label": "a3 (x)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 0,
+   "group": "Inequality 3 (optional)",
+   "role": "hi"
+  },
+  {
+   "id": "b3",
+   "label": "b3 (y)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 1,
+   "group": "Inequality 3 (optional)"
+  },
+  {
+   "id": "c3",
+   "label": "c3 (number)",
+   "min": -24,
+   "max": 24,
+   "step": 1,
+   "default": 0,
+   "group": "Inequality 3 (optional)"
+  },
+  {
+   "id": "rel3",
+   "label": "Sign 3",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "<"
+    },
+    {
+     "value": 1,
+     "label": "≤"
+    },
+    {
+     "value": 2,
+     "label": ">"
+    },
+    {
+     "value": 3,
+     "label": "≥"
+    }
+   ],
+   "default": 3,
+   "group": "Inequality 3 (optional)"
+  },
+  {
+   "id": "on3",
+   "label": "Use inequality 3",
+   "type": "toggle",
+   "default": 0,
+   "group": "Inequality 3 (optional)",
+   "hint": "Adds a third inequality."
+  },
+  {
+   "id": "tx",
+   "label": "Test point x",
+   "min": -8,
+   "max": 12,
+   "step": 1,
+   "default": 0,
+   "group": "Test point",
+   "role": "hi"
+  },
+  {
+   "id": "ty",
+   "label": "Test point y",
+   "min": -12,
+   "max": 8,
+   "step": 1,
+   "default": 0,
+   "group": "Test point",
+   "role": "hi"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the solution (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict",
+   "hint": "Hides the shading and the corner point."
+  },
+  {
+   "id": "union",
+   "label": "Union instead of overlap",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to join the shaded regions instead of overlapping them."
+  }
+ ],
+ "derived": {
+  "en1": "1",
+  "A1": "a1",
+  "B1": "b1",
+  "C1": "c1",
+  "S1": "(rel1>=2 ? 1 : -1)",
+  "st1": "(rel1==0||rel1==2) ? 1 : 0",
+  "f1": "a1*tx+b1*ty-c1",
+  "h1": "rel1==0 ? (f1<0?1:0) : (rel1==1 ? (f1<=0?1:0) : (rel1==2 ? (f1>0?1:0) : (f1>=0?1:0)))",
+  "en2": "1",
+  "A2": "a2",
+  "B2": "b2",
+  "C2": "c2",
+  "S2": "(rel2>=2 ? 1 : -1)",
+  "st2": "(rel2==0||rel2==2) ? 1 : 0",
+  "f2": "a2*tx+b2*ty-c2",
+  "h2": "rel2==0 ? (f2<0?1:0) : (rel2==1 ? (f2<=0?1:0) : (rel2==2 ? (f2>0?1:0) : (f2>=0?1:0)))",
+  "en3": "on3>0.5 ? 1 : 0",
+  "A3": "(on3>0.5 ? a3 : 0)",
+  "B3": "(on3>0.5 ? b3 : 0)",
+  "C3": "(on3>0.5 ? c3 : -1)",
+  "S3": "(on3>0.5 ? (rel3>=2 ? 1 : -1) : 1)",
+  "st3": "(rel3==0||rel3==2) ? 1 : 0",
+  "f3": "a3*tx+b3*ty-c3",
+  "h3": "on3>0.5 ? (rel3==0 ? (f3<0?1:0) : (rel3==1 ? (f3<=0?1:0) : (rel3==2 ? (f3>0?1:0) : (f3>=0?1:0)))) : 1",
+  "L1_q": "((a1)*(a1)+(b1)*(b1))==0 ? 1 : ((a1)*(a1)+(b1)*(b1))",
+  "L1_n": "sqrt(L1_q)",
+  "L1_px": "(a1)*(c1)/L1_q",
+  "L1_py": "(b1)*(c1)/L1_q",
+  "L1_dx": "0-(b1)/L1_n",
+  "L1_dy": "(a1)/L1_n",
+  "L1_ax": "abs(L1_dx)>0.000001 ? (-14-L1_px)/L1_dx : 0",
+  "L1_bx": "abs(L1_dx)>0.000001 ? (14-L1_px)/L1_dx : 0",
+  "L1_lx": "abs(L1_dx)>0.000001 ? min(L1_ax,L1_bx) : ((L1_px>=-14 && L1_px<=14) ? -1000000 : 1000000)",
+  "L1_hx": "abs(L1_dx)>0.000001 ? max(L1_ax,L1_bx) : ((L1_px>=-14 && L1_px<=14) ? 1000000 : -1000000)",
+  "L1_ay": "abs(L1_dy)>0.000001 ? (-14-L1_py)/L1_dy : 0",
+  "L1_by": "abs(L1_dy)>0.000001 ? (14-L1_py)/L1_dy : 0",
+  "L1_ly": "abs(L1_dy)>0.000001 ? min(L1_ay,L1_by) : ((L1_py>=-14 && L1_py<=14) ? -1000000 : 1000000)",
+  "L1_hy": "abs(L1_dy)>0.000001 ? max(L1_ay,L1_by) : ((L1_py>=-14 && L1_py<=14) ? 1000000 : -1000000)",
+  "L1_ul": "max(L1_lx,L1_ly)",
+  "L1_uh": "min(L1_hx,L1_hy)",
+  "L1_vl": "(((a1)!=0 || (b1)!=0) && L1_uh>L1_ul+0.000001) ? 1 : 0",
+  "L1_x1": "L1_px+L1_dx*L1_ul",
+  "L1_y1": "L1_py+L1_dy*L1_ul",
+  "L1_x2": "L1_px+L1_dx*L1_uh",
+  "L1_y2": "L1_py+L1_dy*L1_uh",
+  "L2_q": "((a2)*(a2)+(b2)*(b2))==0 ? 1 : ((a2)*(a2)+(b2)*(b2))",
+  "L2_n": "sqrt(L2_q)",
+  "L2_px": "(a2)*(c2)/L2_q",
+  "L2_py": "(b2)*(c2)/L2_q",
+  "L2_dx": "0-(b2)/L2_n",
+  "L2_dy": "(a2)/L2_n",
+  "L2_ax": "abs(L2_dx)>0.000001 ? (-14-L2_px)/L2_dx : 0",
+  "L2_bx": "abs(L2_dx)>0.000001 ? (14-L2_px)/L2_dx : 0",
+  "L2_lx": "abs(L2_dx)>0.000001 ? min(L2_ax,L2_bx) : ((L2_px>=-14 && L2_px<=14) ? -1000000 : 1000000)",
+  "L2_hx": "abs(L2_dx)>0.000001 ? max(L2_ax,L2_bx) : ((L2_px>=-14 && L2_px<=14) ? 1000000 : -1000000)",
+  "L2_ay": "abs(L2_dy)>0.000001 ? (-14-L2_py)/L2_dy : 0",
+  "L2_by": "abs(L2_dy)>0.000001 ? (14-L2_py)/L2_dy : 0",
+  "L2_ly": "abs(L2_dy)>0.000001 ? min(L2_ay,L2_by) : ((L2_py>=-14 && L2_py<=14) ? -1000000 : 1000000)",
+  "L2_hy": "abs(L2_dy)>0.000001 ? max(L2_ay,L2_by) : ((L2_py>=-14 && L2_py<=14) ? 1000000 : -1000000)",
+  "L2_ul": "max(L2_lx,L2_ly)",
+  "L2_uh": "min(L2_hx,L2_hy)",
+  "L2_vl": "(((a2)!=0 || (b2)!=0) && L2_uh>L2_ul+0.000001) ? 1 : 0",
+  "L2_x1": "L2_px+L2_dx*L2_ul",
+  "L2_y1": "L2_py+L2_dy*L2_ul",
+  "L2_x2": "L2_px+L2_dx*L2_uh",
+  "L2_y2": "L2_py+L2_dy*L2_uh",
+  "L3_q": "((a3)*(a3)+(b3)*(b3))==0 ? 1 : ((a3)*(a3)+(b3)*(b3))",
+  "L3_n": "sqrt(L3_q)",
+  "L3_px": "(a3)*(c3)/L3_q",
+  "L3_py": "(b3)*(c3)/L3_q",
+  "L3_dx": "0-(b3)/L3_n",
+  "L3_dy": "(a3)/L3_n",
+  "L3_ax": "abs(L3_dx)>0.000001 ? (-14-L3_px)/L3_dx : 0",
+  "L3_bx": "abs(L3_dx)>0.000001 ? (14-L3_px)/L3_dx : 0",
+  "L3_lx": "abs(L3_dx)>0.000001 ? min(L3_ax,L3_bx) : ((L3_px>=-14 && L3_px<=14) ? -1000000 : 1000000)",
+  "L3_hx": "abs(L3_dx)>0.000001 ? max(L3_ax,L3_bx) : ((L3_px>=-14 && L3_px<=14) ? 1000000 : -1000000)",
+  "L3_ay": "abs(L3_dy)>0.000001 ? (-14-L3_py)/L3_dy : 0",
+  "L3_by": "abs(L3_dy)>0.000001 ? (14-L3_py)/L3_dy : 0",
+  "L3_ly": "abs(L3_dy)>0.000001 ? min(L3_ay,L3_by) : ((L3_py>=-14 && L3_py<=14) ? -1000000 : 1000000)",
+  "L3_hy": "abs(L3_dy)>0.000001 ? max(L3_ay,L3_by) : ((L3_py>=-14 && L3_py<=14) ? 1000000 : -1000000)",
+  "L3_ul": "max(L3_lx,L3_ly)",
+  "L3_uh": "min(L3_hx,L3_hy)",
+  "L3_vl": "(((a3)!=0 || (b3)!=0) && L3_uh>L3_ul+0.000001) ? 1 : 0",
+  "L3_x1": "L3_px+L3_dx*L3_ul",
+  "L3_y1": "L3_py+L3_dy*L3_ul",
+  "L3_x2": "L3_px+L3_dx*L3_uh",
+  "L3_y2": "L3_py+L3_dy*L3_uh",
+  "all": "h1*h2*h3",
+  "rg0_g0": "(S1)*((A1)*-8+(B1)*-12-(C1))",
+  "rg0_g1": "(S1)*((A1)*12+(B1)*-12-(C1))",
+  "rg0_g2": "(S1)*((A1)*12+(B1)*8-(C1))",
+  "rg0_g3": "(S1)*((A1)*-8+(B1)*8-(C1))",
+  "rg0_vc0": "rg0_g0>=0",
+  "rg0_vi0": "(rg0_g0*rg0_g1)<0",
+  "rg0_t0": "(rg0_g0*rg0_g1)<0 ? rg0_g0/(rg0_g0-rg0_g1) : 0",
+  "rg0_ix0": "-8+rg0_t0*(12--8)",
+  "rg0_iy0": "-12+rg0_t0*(-12--12)",
+  "rg0_vc1": "rg0_g1>=0",
+  "rg0_vi1": "(rg0_g1*rg0_g2)<0",
+  "rg0_t1": "(rg0_g1*rg0_g2)<0 ? rg0_g1/(rg0_g1-rg0_g2) : 0",
+  "rg0_ix1": "12+rg0_t1*(12-12)",
+  "rg0_iy1": "-12+rg0_t1*(8--12)",
+  "rg0_vc2": "rg0_g2>=0",
+  "rg0_vi2": "(rg0_g2*rg0_g3)<0",
+  "rg0_t2": "(rg0_g2*rg0_g3)<0 ? rg0_g2/(rg0_g2-rg0_g3) : 0",
+  "rg0_ix2": "12+rg0_t2*(-8-12)",
+  "rg0_iy2": "8+rg0_t2*(8-8)",
+  "rg0_vc3": "rg0_g3>=0",
+  "rg0_vi3": "(rg0_g3*rg0_g0)<0",
+  "rg0_t3": "(rg0_g3*rg0_g0)<0 ? rg0_g3/(rg0_g3-rg0_g0) : 0",
+  "rg0_ix3": "-8+rg0_t3*(-8--8)",
+  "rg0_iy3": "8+rg0_t3*(-12-8)",
+  "rg0_fbx": "(rg0_vc0 ? -8 : (rg0_vi0 ? rg0_ix0 : (rg0_vc1 ? 12 : (rg0_vi1 ? rg0_ix1 : (rg0_vc2 ? 12 : (rg0_vi2 ? rg0_ix2 : (rg0_vc3 ? -8 : (rg0_vi3 ? rg0_ix3 : -8))))))))",
+  "rg0_fby": "(rg0_vc0 ? -12 : (rg0_vi0 ? rg0_iy0 : (rg0_vc1 ? -12 : (rg0_vi1 ? rg0_iy1 : (rg0_vc2 ? 8 : (rg0_vi2 ? rg0_iy2 : (rg0_vc3 ? 8 : (rg0_vi3 ? rg0_iy3 : -12))))))))",
+  "rg0_any": "rg0_vc0 || rg0_vi0 || rg0_vc1 || rg0_vi1 || rg0_vc2 || rg0_vi2 || rg0_vc3 || rg0_vi3",
+  "rg0_ox0": "rg0_vc0 ? -8 : rg0_fbx",
+  "rg0_oy0": "rg0_vc0 ? -12 : rg0_fby",
+  "rg0_ox1": "rg0_vi0 ? rg0_ix0 : rg0_ox0",
+  "rg0_oy1": "rg0_vi0 ? rg0_iy0 : rg0_oy0",
+  "rg0_ox2": "rg0_vc1 ? 12 : rg0_ox1",
+  "rg0_oy2": "rg0_vc1 ? -12 : rg0_oy1",
+  "rg0_ox3": "rg0_vi1 ? rg0_ix1 : rg0_ox2",
+  "rg0_oy3": "rg0_vi1 ? rg0_iy1 : rg0_oy2",
+  "rg0_ox4": "rg0_vc2 ? 12 : rg0_ox3",
+  "rg0_oy4": "rg0_vc2 ? 8 : rg0_oy3",
+  "rg0_ox5": "rg0_vi2 ? rg0_ix2 : rg0_ox4",
+  "rg0_oy5": "rg0_vi2 ? rg0_iy2 : rg0_oy4",
+  "rg0_ox6": "rg0_vc3 ? -8 : rg0_ox5",
+  "rg0_oy6": "rg0_vc3 ? 8 : rg0_oy5",
+  "rg0_ox7": "rg0_vi3 ? rg0_ix3 : rg0_ox6",
+  "rg0_oy7": "rg0_vi3 ? rg0_iy3 : rg0_oy6",
+  "rg1_g0": "(S2)*((A2)*rg0_ox0+(B2)*rg0_oy0-(C2))",
+  "rg1_g1": "(S2)*((A2)*rg0_ox1+(B2)*rg0_oy1-(C2))",
+  "rg1_g2": "(S2)*((A2)*rg0_ox2+(B2)*rg0_oy2-(C2))",
+  "rg1_g3": "(S2)*((A2)*rg0_ox3+(B2)*rg0_oy3-(C2))",
+  "rg1_g4": "(S2)*((A2)*rg0_ox4+(B2)*rg0_oy4-(C2))",
+  "rg1_g5": "(S2)*((A2)*rg0_ox5+(B2)*rg0_oy5-(C2))",
+  "rg1_g6": "(S2)*((A2)*rg0_ox6+(B2)*rg0_oy6-(C2))",
+  "rg1_g7": "(S2)*((A2)*rg0_ox7+(B2)*rg0_oy7-(C2))",
+  "rg1_vc0": "rg1_g0>=0",
+  "rg1_vi0": "(rg1_g0*rg1_g1)<0",
+  "rg1_t0": "(rg1_g0*rg1_g1)<0 ? rg1_g0/(rg1_g0-rg1_g1) : 0",
+  "rg1_ix0": "rg0_ox0+rg1_t0*(rg0_ox1-rg0_ox0)",
+  "rg1_iy0": "rg0_oy0+rg1_t0*(rg0_oy1-rg0_oy0)",
+  "rg1_vc1": "rg1_g1>=0",
+  "rg1_vi1": "(rg1_g1*rg1_g2)<0",
+  "rg1_t1": "(rg1_g1*rg1_g2)<0 ? rg1_g1/(rg1_g1-rg1_g2) : 0",
+  "rg1_ix1": "rg0_ox1+rg1_t1*(rg0_ox2-rg0_ox1)",
+  "rg1_iy1": "rg0_oy1+rg1_t1*(rg0_oy2-rg0_oy1)",
+  "rg1_vc2": "rg1_g2>=0",
+  "rg1_vi2": "(rg1_g2*rg1_g3)<0",
+  "rg1_t2": "(rg1_g2*rg1_g3)<0 ? rg1_g2/(rg1_g2-rg1_g3) : 0",
+  "rg1_ix2": "rg0_ox2+rg1_t2*(rg0_ox3-rg0_ox2)",
+  "rg1_iy2": "rg0_oy2+rg1_t2*(rg0_oy3-rg0_oy2)",
+  "rg1_vc3": "rg1_g3>=0",
+  "rg1_vi3": "(rg1_g3*rg1_g4)<0",
+  "rg1_t3": "(rg1_g3*rg1_g4)<0 ? rg1_g3/(rg1_g3-rg1_g4) : 0",
+  "rg1_ix3": "rg0_ox3+rg1_t3*(rg0_ox4-rg0_ox3)",
+  "rg1_iy3": "rg0_oy3+rg1_t3*(rg0_oy4-rg0_oy3)",
+  "rg1_vc4": "rg1_g4>=0",
+  "rg1_vi4": "(rg1_g4*rg1_g5)<0",
+  "rg1_t4": "(rg1_g4*rg1_g5)<0 ? rg1_g4/(rg1_g4-rg1_g5) : 0",
+  "rg1_ix4": "rg0_ox4+rg1_t4*(rg0_ox5-rg0_ox4)",
+  "rg1_iy4": "rg0_oy4+rg1_t4*(rg0_oy5-rg0_oy4)",
+  "rg1_vc5": "rg1_g5>=0",
+  "rg1_vi5": "(rg1_g5*rg1_g6)<0",
+  "rg1_t5": "(rg1_g5*rg1_g6)<0 ? rg1_g5/(rg1_g5-rg1_g6) : 0",
+  "rg1_ix5": "rg0_ox5+rg1_t5*(rg0_ox6-rg0_ox5)",
+  "rg1_iy5": "rg0_oy5+rg1_t5*(rg0_oy6-rg0_oy5)",
+  "rg1_vc6": "rg1_g6>=0",
+  "rg1_vi6": "(rg1_g6*rg1_g7)<0",
+  "rg1_t6": "(rg1_g6*rg1_g7)<0 ? rg1_g6/(rg1_g6-rg1_g7) : 0",
+  "rg1_ix6": "rg0_ox6+rg1_t6*(rg0_ox7-rg0_ox6)",
+  "rg1_iy6": "rg0_oy6+rg1_t6*(rg0_oy7-rg0_oy6)",
+  "rg1_vc7": "rg1_g7>=0",
+  "rg1_vi7": "(rg1_g7*rg1_g0)<0",
+  "rg1_t7": "(rg1_g7*rg1_g0)<0 ? rg1_g7/(rg1_g7-rg1_g0) : 0",
+  "rg1_ix7": "rg0_ox7+rg1_t7*(rg0_ox0-rg0_ox7)",
+  "rg1_iy7": "rg0_oy7+rg1_t7*(rg0_oy0-rg0_oy7)",
+  "rg1_fbx": "(rg1_vc0 ? rg0_ox0 : (rg1_vi0 ? rg1_ix0 : (rg1_vc1 ? rg0_ox1 : (rg1_vi1 ? rg1_ix1 : (rg1_vc2 ? rg0_ox2 : (rg1_vi2 ? rg1_ix2 : (rg1_vc3 ? rg0_ox3 : (rg1_vi3 ? rg1_ix3 : (rg1_vc4 ? rg0_ox4 : (rg1_vi4 ? rg1_ix4 : (rg1_vc5 ? rg0_ox5 : (rg1_vi5 ? rg1_ix5 : (rg1_vc6 ? rg0_ox6 : (rg1_vi6 ? rg1_ix6 : (rg1_vc7 ? rg0_ox7 : (rg1_vi7 ? rg1_ix7 : rg0_ox0))))))))))))))))",
+  "rg1_fby": "(rg1_vc0 ? rg0_oy0 : (rg1_vi0 ? rg1_iy0 : (rg1_vc1 ? rg0_oy1 : (rg1_vi1 ? rg1_iy1 : (rg1_vc2 ? rg0_oy2 : (rg1_vi2 ? rg1_iy2 : (rg1_vc3 ? rg0_oy3 : (rg1_vi3 ? rg1_iy3 : (rg1_vc4 ? rg0_oy4 : (rg1_vi4 ? rg1_iy4 : (rg1_vc5 ? rg0_oy5 : (rg1_vi5 ? rg1_iy5 : (rg1_vc6 ? rg0_oy6 : (rg1_vi6 ? rg1_iy6 : (rg1_vc7 ? rg0_oy7 : (rg1_vi7 ? rg1_iy7 : rg0_oy0))))))))))))))))",
+  "rg1_any": "rg1_vc0 || rg1_vi0 || rg1_vc1 || rg1_vi1 || rg1_vc2 || rg1_vi2 || rg1_vc3 || rg1_vi3 || rg1_vc4 || rg1_vi4 || rg1_vc5 || rg1_vi5 || rg1_vc6 || rg1_vi6 || rg1_vc7 || rg1_vi7",
+  "rg1_ox0": "rg1_vc0 ? rg0_ox0 : rg1_fbx",
+  "rg1_oy0": "rg1_vc0 ? rg0_oy0 : rg1_fby",
+  "rg1_ox1": "rg1_vi0 ? rg1_ix0 : rg1_ox0",
+  "rg1_oy1": "rg1_vi0 ? rg1_iy0 : rg1_oy0",
+  "rg1_ox2": "rg1_vc1 ? rg0_ox1 : rg1_ox1",
+  "rg1_oy2": "rg1_vc1 ? rg0_oy1 : rg1_oy1",
+  "rg1_ox3": "rg1_vi1 ? rg1_ix1 : rg1_ox2",
+  "rg1_oy3": "rg1_vi1 ? rg1_iy1 : rg1_oy2",
+  "rg1_ox4": "rg1_vc2 ? rg0_ox2 : rg1_ox3",
+  "rg1_oy4": "rg1_vc2 ? rg0_oy2 : rg1_oy3",
+  "rg1_ox5": "rg1_vi2 ? rg1_ix2 : rg1_ox4",
+  "rg1_oy5": "rg1_vi2 ? rg1_iy2 : rg1_oy4",
+  "rg1_ox6": "rg1_vc3 ? rg0_ox3 : rg1_ox5",
+  "rg1_oy6": "rg1_vc3 ? rg0_oy3 : rg1_oy5",
+  "rg1_ox7": "rg1_vi3 ? rg1_ix3 : rg1_ox6",
+  "rg1_oy7": "rg1_vi3 ? rg1_iy3 : rg1_oy6",
+  "rg1_ox8": "rg1_vc4 ? rg0_ox4 : rg1_ox7",
+  "rg1_oy8": "rg1_vc4 ? rg0_oy4 : rg1_oy7",
+  "rg1_ox9": "rg1_vi4 ? rg1_ix4 : rg1_ox8",
+  "rg1_oy9": "rg1_vi4 ? rg1_iy4 : rg1_oy8",
+  "rg1_ox10": "rg1_vc5 ? rg0_ox5 : rg1_ox9",
+  "rg1_oy10": "rg1_vc5 ? rg0_oy5 : rg1_oy9",
+  "rg1_ox11": "rg1_vi5 ? rg1_ix5 : rg1_ox10",
+  "rg1_oy11": "rg1_vi5 ? rg1_iy5 : rg1_oy10",
+  "rg1_ox12": "rg1_vc6 ? rg0_ox6 : rg1_ox11",
+  "rg1_oy12": "rg1_vc6 ? rg0_oy6 : rg1_oy11",
+  "rg1_ox13": "rg1_vi6 ? rg1_ix6 : rg1_ox12",
+  "rg1_oy13": "rg1_vi6 ? rg1_iy6 : rg1_oy12",
+  "rg1_ox14": "rg1_vc7 ? rg0_ox7 : rg1_ox13",
+  "rg1_oy14": "rg1_vc7 ? rg0_oy7 : rg1_oy13",
+  "rg1_ox15": "rg1_vi7 ? rg1_ix7 : rg1_ox14",
+  "rg1_oy15": "rg1_vi7 ? rg1_iy7 : rg1_oy14",
+  "rg2_g0": "(S3)*((A3)*rg1_ox0+(B3)*rg1_oy0-(C3))",
+  "rg2_g1": "(S3)*((A3)*rg1_ox1+(B3)*rg1_oy1-(C3))",
+  "rg2_g2": "(S3)*((A3)*rg1_ox2+(B3)*rg1_oy2-(C3))",
+  "rg2_g3": "(S3)*((A3)*rg1_ox3+(B3)*rg1_oy3-(C3))",
+  "rg2_g4": "(S3)*((A3)*rg1_ox4+(B3)*rg1_oy4-(C3))",
+  "rg2_g5": "(S3)*((A3)*rg1_ox5+(B3)*rg1_oy5-(C3))",
+  "rg2_g6": "(S3)*((A3)*rg1_ox6+(B3)*rg1_oy6-(C3))",
+  "rg2_g7": "(S3)*((A3)*rg1_ox7+(B3)*rg1_oy7-(C3))",
+  "rg2_g8": "(S3)*((A3)*rg1_ox8+(B3)*rg1_oy8-(C3))",
+  "rg2_g9": "(S3)*((A3)*rg1_ox9+(B3)*rg1_oy9-(C3))",
+  "rg2_g10": "(S3)*((A3)*rg1_ox10+(B3)*rg1_oy10-(C3))",
+  "rg2_g11": "(S3)*((A3)*rg1_ox11+(B3)*rg1_oy11-(C3))",
+  "rg2_g12": "(S3)*((A3)*rg1_ox12+(B3)*rg1_oy12-(C3))",
+  "rg2_g13": "(S3)*((A3)*rg1_ox13+(B3)*rg1_oy13-(C3))",
+  "rg2_g14": "(S3)*((A3)*rg1_ox14+(B3)*rg1_oy14-(C3))",
+  "rg2_g15": "(S3)*((A3)*rg1_ox15+(B3)*rg1_oy15-(C3))",
+  "rg2_vc0": "rg2_g0>=0",
+  "rg2_vi0": "(rg2_g0*rg2_g1)<0",
+  "rg2_t0": "(rg2_g0*rg2_g1)<0 ? rg2_g0/(rg2_g0-rg2_g1) : 0",
+  "rg2_ix0": "rg1_ox0+rg2_t0*(rg1_ox1-rg1_ox0)",
+  "rg2_iy0": "rg1_oy0+rg2_t0*(rg1_oy1-rg1_oy0)",
+  "rg2_vc1": "rg2_g1>=0",
+  "rg2_vi1": "(rg2_g1*rg2_g2)<0",
+  "rg2_t1": "(rg2_g1*rg2_g2)<0 ? rg2_g1/(rg2_g1-rg2_g2) : 0",
+  "rg2_ix1": "rg1_ox1+rg2_t1*(rg1_ox2-rg1_ox1)",
+  "rg2_iy1": "rg1_oy1+rg2_t1*(rg1_oy2-rg1_oy1)",
+  "rg2_vc2": "rg2_g2>=0",
+  "rg2_vi2": "(rg2_g2*rg2_g3)<0",
+  "rg2_t2": "(rg2_g2*rg2_g3)<0 ? rg2_g2/(rg2_g2-rg2_g3) : 0",
+  "rg2_ix2": "rg1_ox2+rg2_t2*(rg1_ox3-rg1_ox2)",
+  "rg2_iy2": "rg1_oy2+rg2_t2*(rg1_oy3-rg1_oy2)",
+  "rg2_vc3": "rg2_g3>=0",
+  "rg2_vi3": "(rg2_g3*rg2_g4)<0",
+  "rg2_t3": "(rg2_g3*rg2_g4)<0 ? rg2_g3/(rg2_g3-rg2_g4) : 0",
+  "rg2_ix3": "rg1_ox3+rg2_t3*(rg1_ox4-rg1_ox3)",
+  "rg2_iy3": "rg1_oy3+rg2_t3*(rg1_oy4-rg1_oy3)",
+  "rg2_vc4": "rg2_g4>=0",
+  "rg2_vi4": "(rg2_g4*rg2_g5)<0",
+  "rg2_t4": "(rg2_g4*rg2_g5)<0 ? rg2_g4/(rg2_g4-rg2_g5) : 0",
+  "rg2_ix4": "rg1_ox4+rg2_t4*(rg1_ox5-rg1_ox4)",
+  "rg2_iy4": "rg1_oy4+rg2_t4*(rg1_oy5-rg1_oy4)",
+  "rg2_vc5": "rg2_g5>=0",
+  "rg2_vi5": "(rg2_g5*rg2_g6)<0",
+  "rg2_t5": "(rg2_g5*rg2_g6)<0 ? rg2_g5/(rg2_g5-rg2_g6) : 0",
+  "rg2_ix5": "rg1_ox5+rg2_t5*(rg1_ox6-rg1_ox5)",
+  "rg2_iy5": "rg1_oy5+rg2_t5*(rg1_oy6-rg1_oy5)",
+  "rg2_vc6": "rg2_g6>=0",
+  "rg2_vi6": "(rg2_g6*rg2_g7)<0",
+  "rg2_t6": "(rg2_g6*rg2_g7)<0 ? rg2_g6/(rg2_g6-rg2_g7) : 0",
+  "rg2_ix6": "rg1_ox6+rg2_t6*(rg1_ox7-rg1_ox6)",
+  "rg2_iy6": "rg1_oy6+rg2_t6*(rg1_oy7-rg1_oy6)",
+  "rg2_vc7": "rg2_g7>=0",
+  "rg2_vi7": "(rg2_g7*rg2_g8)<0",
+  "rg2_t7": "(rg2_g7*rg2_g8)<0 ? rg2_g7/(rg2_g7-rg2_g8) : 0",
+  "rg2_ix7": "rg1_ox7+rg2_t7*(rg1_ox8-rg1_ox7)",
+  "rg2_iy7": "rg1_oy7+rg2_t7*(rg1_oy8-rg1_oy7)",
+  "rg2_vc8": "rg2_g8>=0",
+  "rg2_vi8": "(rg2_g8*rg2_g9)<0",
+  "rg2_t8": "(rg2_g8*rg2_g9)<0 ? rg2_g8/(rg2_g8-rg2_g9) : 0",
+  "rg2_ix8": "rg1_ox8+rg2_t8*(rg1_ox9-rg1_ox8)",
+  "rg2_iy8": "rg1_oy8+rg2_t8*(rg1_oy9-rg1_oy8)",
+  "rg2_vc9": "rg2_g9>=0",
+  "rg2_vi9": "(rg2_g9*rg2_g10)<0",
+  "rg2_t9": "(rg2_g9*rg2_g10)<0 ? rg2_g9/(rg2_g9-rg2_g10) : 0",
+  "rg2_ix9": "rg1_ox9+rg2_t9*(rg1_ox10-rg1_ox9)",
+  "rg2_iy9": "rg1_oy9+rg2_t9*(rg1_oy10-rg1_oy9)",
+  "rg2_vc10": "rg2_g10>=0",
+  "rg2_vi10": "(rg2_g10*rg2_g11)<0",
+  "rg2_t10": "(rg2_g10*rg2_g11)<0 ? rg2_g10/(rg2_g10-rg2_g11) : 0",
+  "rg2_ix10": "rg1_ox10+rg2_t10*(rg1_ox11-rg1_ox10)",
+  "rg2_iy10": "rg1_oy10+rg2_t10*(rg1_oy11-rg1_oy10)",
+  "rg2_vc11": "rg2_g11>=0",
+  "rg2_vi11": "(rg2_g11*rg2_g12)<0",
+  "rg2_t11": "(rg2_g11*rg2_g12)<0 ? rg2_g11/(rg2_g11-rg2_g12) : 0",
+  "rg2_ix11": "rg1_ox11+rg2_t11*(rg1_ox12-rg1_ox11)",
+  "rg2_iy11": "rg1_oy11+rg2_t11*(rg1_oy12-rg1_oy11)",
+  "rg2_vc12": "rg2_g12>=0",
+  "rg2_vi12": "(rg2_g12*rg2_g13)<0",
+  "rg2_t12": "(rg2_g12*rg2_g13)<0 ? rg2_g12/(rg2_g12-rg2_g13) : 0",
+  "rg2_ix12": "rg1_ox12+rg2_t12*(rg1_ox13-rg1_ox12)",
+  "rg2_iy12": "rg1_oy12+rg2_t12*(rg1_oy13-rg1_oy12)",
+  "rg2_vc13": "rg2_g13>=0",
+  "rg2_vi13": "(rg2_g13*rg2_g14)<0",
+  "rg2_t13": "(rg2_g13*rg2_g14)<0 ? rg2_g13/(rg2_g13-rg2_g14) : 0",
+  "rg2_ix13": "rg1_ox13+rg2_t13*(rg1_ox14-rg1_ox13)",
+  "rg2_iy13": "rg1_oy13+rg2_t13*(rg1_oy14-rg1_oy13)",
+  "rg2_vc14": "rg2_g14>=0",
+  "rg2_vi14": "(rg2_g14*rg2_g15)<0",
+  "rg2_t14": "(rg2_g14*rg2_g15)<0 ? rg2_g14/(rg2_g14-rg2_g15) : 0",
+  "rg2_ix14": "rg1_ox14+rg2_t14*(rg1_ox15-rg1_ox14)",
+  "rg2_iy14": "rg1_oy14+rg2_t14*(rg1_oy15-rg1_oy14)",
+  "rg2_vc15": "rg2_g15>=0",
+  "rg2_vi15": "(rg2_g15*rg2_g0)<0",
+  "rg2_t15": "(rg2_g15*rg2_g0)<0 ? rg2_g15/(rg2_g15-rg2_g0) : 0",
+  "rg2_ix15": "rg1_ox15+rg2_t15*(rg1_ox0-rg1_ox15)",
+  "rg2_iy15": "rg1_oy15+rg2_t15*(rg1_oy0-rg1_oy15)",
+  "rg2_fbx": "(rg2_vc0 ? rg1_ox0 : (rg2_vi0 ? rg2_ix0 : (rg2_vc1 ? rg1_ox1 : (rg2_vi1 ? rg2_ix1 : (rg2_vc2 ? rg1_ox2 : (rg2_vi2 ? rg2_ix2 : (rg2_vc3 ? rg1_ox3 : (rg2_vi3 ? rg2_ix3 : (rg2_vc4 ? rg1_ox4 : (rg2_vi4 ? rg2_ix4 : (rg2_vc5 ? rg1_ox5 : (rg2_vi5 ? rg2_ix5 : (rg2_vc6 ? rg1_ox6 : (rg2_vi6 ? rg2_ix6 : (rg2_vc7 ? rg1_ox7 : (rg2_vi7 ? rg2_ix7 : (rg2_vc8 ? rg1_ox8 : (rg2_vi8 ? rg2_ix8 : (rg2_vc9 ? rg1_ox9 : (rg2_vi9 ? rg2_ix9 : (rg2_vc10 ? rg1_ox10 : (rg2_vi10 ? rg2_ix10 : (rg2_vc11 ? rg1_ox11 : (rg2_vi11 ? rg2_ix11 : (rg2_vc12 ? rg1_ox12 : (rg2_vi12 ? rg2_ix12 : (rg2_vc13 ? rg1_ox13 : (rg2_vi13 ? rg2_ix13 : (rg2_vc14 ? rg1_ox14 : (rg2_vi14 ? rg2_ix14 : (rg2_vc15 ? rg1_ox15 : (rg2_vi15 ? rg2_ix15 : rg1_ox0))))))))))))))))))))))))))))))))",
+  "rg2_fby": "(rg2_vc0 ? rg1_oy0 : (rg2_vi0 ? rg2_iy0 : (rg2_vc1 ? rg1_oy1 : (rg2_vi1 ? rg2_iy1 : (rg2_vc2 ? rg1_oy2 : (rg2_vi2 ? rg2_iy2 : (rg2_vc3 ? rg1_oy3 : (rg2_vi3 ? rg2_iy3 : (rg2_vc4 ? rg1_oy4 : (rg2_vi4 ? rg2_iy4 : (rg2_vc5 ? rg1_oy5 : (rg2_vi5 ? rg2_iy5 : (rg2_vc6 ? rg1_oy6 : (rg2_vi6 ? rg2_iy6 : (rg2_vc7 ? rg1_oy7 : (rg2_vi7 ? rg2_iy7 : (rg2_vc8 ? rg1_oy8 : (rg2_vi8 ? rg2_iy8 : (rg2_vc9 ? rg1_oy9 : (rg2_vi9 ? rg2_iy9 : (rg2_vc10 ? rg1_oy10 : (rg2_vi10 ? rg2_iy10 : (rg2_vc11 ? rg1_oy11 : (rg2_vi11 ? rg2_iy11 : (rg2_vc12 ? rg1_oy12 : (rg2_vi12 ? rg2_iy12 : (rg2_vc13 ? rg1_oy13 : (rg2_vi13 ? rg2_iy13 : (rg2_vc14 ? rg1_oy14 : (rg2_vi14 ? rg2_iy14 : (rg2_vc15 ? rg1_oy15 : (rg2_vi15 ? rg2_iy15 : rg1_oy0))))))))))))))))))))))))))))))))",
+  "rg2_any": "rg2_vc0 || rg2_vi0 || rg2_vc1 || rg2_vi1 || rg2_vc2 || rg2_vi2 || rg2_vc3 || rg2_vi3 || rg2_vc4 || rg2_vi4 || rg2_vc5 || rg2_vi5 || rg2_vc6 || rg2_vi6 || rg2_vc7 || rg2_vi7 || rg2_vc8 || rg2_vi8 || rg2_vc9 || rg2_vi9 || rg2_vc10 || rg2_vi10 || rg2_vc11 || rg2_vi11 || rg2_vc12 || rg2_vi12 || rg2_vc13 || rg2_vi13 || rg2_vc14 || rg2_vi14 || rg2_vc15 || rg2_vi15",
+  "rg2_ox0": "rg2_vc0 ? rg1_ox0 : rg2_fbx",
+  "rg2_oy0": "rg2_vc0 ? rg1_oy0 : rg2_fby",
+  "rg2_ox1": "rg2_vi0 ? rg2_ix0 : rg2_ox0",
+  "rg2_oy1": "rg2_vi0 ? rg2_iy0 : rg2_oy0",
+  "rg2_ox2": "rg2_vc1 ? rg1_ox1 : rg2_ox1",
+  "rg2_oy2": "rg2_vc1 ? rg1_oy1 : rg2_oy1",
+  "rg2_ox3": "rg2_vi1 ? rg2_ix1 : rg2_ox2",
+  "rg2_oy3": "rg2_vi1 ? rg2_iy1 : rg2_oy2",
+  "rg2_ox4": "rg2_vc2 ? rg1_ox2 : rg2_ox3",
+  "rg2_oy4": "rg2_vc2 ? rg1_oy2 : rg2_oy3",
+  "rg2_ox5": "rg2_vi2 ? rg2_ix2 : rg2_ox4",
+  "rg2_oy5": "rg2_vi2 ? rg2_iy2 : rg2_oy4",
+  "rg2_ox6": "rg2_vc3 ? rg1_ox3 : rg2_ox5",
+  "rg2_oy6": "rg2_vc3 ? rg1_oy3 : rg2_oy5",
+  "rg2_ox7": "rg2_vi3 ? rg2_ix3 : rg2_ox6",
+  "rg2_oy7": "rg2_vi3 ? rg2_iy3 : rg2_oy6",
+  "rg2_ox8": "rg2_vc4 ? rg1_ox4 : rg2_ox7",
+  "rg2_oy8": "rg2_vc4 ? rg1_oy4 : rg2_oy7",
+  "rg2_ox9": "rg2_vi4 ? rg2_ix4 : rg2_ox8",
+  "rg2_oy9": "rg2_vi4 ? rg2_iy4 : rg2_oy8",
+  "rg2_ox10": "rg2_vc5 ? rg1_ox5 : rg2_ox9",
+  "rg2_oy10": "rg2_vc5 ? rg1_oy5 : rg2_oy9",
+  "rg2_ox11": "rg2_vi5 ? rg2_ix5 : rg2_ox10",
+  "rg2_oy11": "rg2_vi5 ? rg2_iy5 : rg2_oy10",
+  "rg2_ox12": "rg2_vc6 ? rg1_ox6 : rg2_ox11",
+  "rg2_oy12": "rg2_vc6 ? rg1_oy6 : rg2_oy11",
+  "rg2_ox13": "rg2_vi6 ? rg2_ix6 : rg2_ox12",
+  "rg2_oy13": "rg2_vi6 ? rg2_iy6 : rg2_oy12",
+  "rg2_ox14": "rg2_vc7 ? rg1_ox7 : rg2_ox13",
+  "rg2_oy14": "rg2_vc7 ? rg1_oy7 : rg2_oy13",
+  "rg2_ox15": "rg2_vi7 ? rg2_ix7 : rg2_ox14",
+  "rg2_oy15": "rg2_vi7 ? rg2_iy7 : rg2_oy14",
+  "rg2_ox16": "rg2_vc8 ? rg1_ox8 : rg2_ox15",
+  "rg2_oy16": "rg2_vc8 ? rg1_oy8 : rg2_oy15",
+  "rg2_ox17": "rg2_vi8 ? rg2_ix8 : rg2_ox16",
+  "rg2_oy17": "rg2_vi8 ? rg2_iy8 : rg2_oy16",
+  "rg2_ox18": "rg2_vc9 ? rg1_ox9 : rg2_ox17",
+  "rg2_oy18": "rg2_vc9 ? rg1_oy9 : rg2_oy17",
+  "rg2_ox19": "rg2_vi9 ? rg2_ix9 : rg2_ox18",
+  "rg2_oy19": "rg2_vi9 ? rg2_iy9 : rg2_oy18",
+  "rg2_ox20": "rg2_vc10 ? rg1_ox10 : rg2_ox19",
+  "rg2_oy20": "rg2_vc10 ? rg1_oy10 : rg2_oy19",
+  "rg2_ox21": "rg2_vi10 ? rg2_ix10 : rg2_ox20",
+  "rg2_oy21": "rg2_vi10 ? rg2_iy10 : rg2_oy20",
+  "rg2_ox22": "rg2_vc11 ? rg1_ox11 : rg2_ox21",
+  "rg2_oy22": "rg2_vc11 ? rg1_oy11 : rg2_oy21",
+  "rg2_ox23": "rg2_vi11 ? rg2_ix11 : rg2_ox22",
+  "rg2_oy23": "rg2_vi11 ? rg2_iy11 : rg2_oy22",
+  "rg2_ox24": "rg2_vc12 ? rg1_ox12 : rg2_ox23",
+  "rg2_oy24": "rg2_vc12 ? rg1_oy12 : rg2_oy23",
+  "rg2_ox25": "rg2_vi12 ? rg2_ix12 : rg2_ox24",
+  "rg2_oy25": "rg2_vi12 ? rg2_iy12 : rg2_oy24",
+  "rg2_ox26": "rg2_vc13 ? rg1_ox13 : rg2_ox25",
+  "rg2_oy26": "rg2_vc13 ? rg1_oy13 : rg2_oy25",
+  "rg2_ox27": "rg2_vi13 ? rg2_ix13 : rg2_ox26",
+  "rg2_oy27": "rg2_vi13 ? rg2_iy13 : rg2_oy26",
+  "rg2_ox28": "rg2_vc14 ? rg1_ox14 : rg2_ox27",
+  "rg2_oy28": "rg2_vc14 ? rg1_oy14 : rg2_oy27",
+  "rg2_ox29": "rg2_vi14 ? rg2_ix14 : rg2_ox28",
+  "rg2_oy29": "rg2_vi14 ? rg2_iy14 : rg2_oy28",
+  "rg2_ox30": "rg2_vc15 ? rg1_ox15 : rg2_ox29",
+  "rg2_oy30": "rg2_vc15 ? rg1_oy15 : rg2_oy29",
+  "rg2_ox31": "rg2_vi15 ? rg2_ix15 : rg2_ox30",
+  "rg2_oy31": "rg2_vi15 ? rg2_iy15 : rg2_oy30",
+  "rg_Q0": [
+   "rg2_ox0",
+   "rg2_oy0"
+  ],
+  "rg_Q1": [
+   "rg2_ox1",
+   "rg2_oy1"
+  ],
+  "rg_Q2": [
+   "rg2_ox2",
+   "rg2_oy2"
+  ],
+  "rg_Q3": [
+   "rg2_ox3",
+   "rg2_oy3"
+  ],
+  "rg_Q4": [
+   "rg2_ox4",
+   "rg2_oy4"
+  ],
+  "rg_Q5": [
+   "rg2_ox5",
+   "rg2_oy5"
+  ],
+  "rg_Q6": [
+   "rg2_ox6",
+   "rg2_oy6"
+  ],
+  "rg_Q7": [
+   "rg2_ox7",
+   "rg2_oy7"
+  ],
+  "rg_Q8": [
+   "rg2_ox8",
+   "rg2_oy8"
+  ],
+  "rg_Q9": [
+   "rg2_ox9",
+   "rg2_oy9"
+  ],
+  "rg_Q10": [
+   "rg2_ox10",
+   "rg2_oy10"
+  ],
+  "rg_Q11": [
+   "rg2_ox11",
+   "rg2_oy11"
+  ],
+  "rg_Q12": [
+   "rg2_ox12",
+   "rg2_oy12"
+  ],
+  "rg_Q13": [
+   "rg2_ox13",
+   "rg2_oy13"
+  ],
+  "rg_Q14": [
+   "rg2_ox14",
+   "rg2_oy14"
+  ],
+  "rg_Q15": [
+   "rg2_ox15",
+   "rg2_oy15"
+  ],
+  "rg_Q16": [
+   "rg2_ox16",
+   "rg2_oy16"
+  ],
+  "rg_Q17": [
+   "rg2_ox17",
+   "rg2_oy17"
+  ],
+  "rg_Q18": [
+   "rg2_ox18",
+   "rg2_oy18"
+  ],
+  "rg_Q19": [
+   "rg2_ox19",
+   "rg2_oy19"
+  ],
+  "rg_Q20": [
+   "rg2_ox20",
+   "rg2_oy20"
+  ],
+  "rg_Q21": [
+   "rg2_ox21",
+   "rg2_oy21"
+  ],
+  "rg_Q22": [
+   "rg2_ox22",
+   "rg2_oy22"
+  ],
+  "rg_Q23": [
+   "rg2_ox23",
+   "rg2_oy23"
+  ],
+  "rg_Q24": [
+   "rg2_ox24",
+   "rg2_oy24"
+  ],
+  "rg_Q25": [
+   "rg2_ox25",
+   "rg2_oy25"
+  ],
+  "rg_Q26": [
+   "rg2_ox26",
+   "rg2_oy26"
+  ],
+  "rg_Q27": [
+   "rg2_ox27",
+   "rg2_oy27"
+  ],
+  "rg_Q28": [
+   "rg2_ox28",
+   "rg2_oy28"
+  ],
+  "rg_Q29": [
+   "rg2_ox29",
+   "rg2_oy29"
+  ],
+  "rg_Q30": [
+   "rg2_ox30",
+   "rg2_oy30"
+  ],
+  "rg_Q31": [
+   "rg2_ox31",
+   "rg2_oy31"
+  ],
+  "u10_g0": "(S1)*((A1)*-8+(B1)*-12-(C1))",
+  "u10_g1": "(S1)*((A1)*12+(B1)*-12-(C1))",
+  "u10_g2": "(S1)*((A1)*12+(B1)*8-(C1))",
+  "u10_g3": "(S1)*((A1)*-8+(B1)*8-(C1))",
+  "u10_vc0": "u10_g0>=0",
+  "u10_vi0": "(u10_g0*u10_g1)<0",
+  "u10_t0": "(u10_g0*u10_g1)<0 ? u10_g0/(u10_g0-u10_g1) : 0",
+  "u10_ix0": "-8+u10_t0*(12--8)",
+  "u10_iy0": "-12+u10_t0*(-12--12)",
+  "u10_vc1": "u10_g1>=0",
+  "u10_vi1": "(u10_g1*u10_g2)<0",
+  "u10_t1": "(u10_g1*u10_g2)<0 ? u10_g1/(u10_g1-u10_g2) : 0",
+  "u10_ix1": "12+u10_t1*(12-12)",
+  "u10_iy1": "-12+u10_t1*(8--12)",
+  "u10_vc2": "u10_g2>=0",
+  "u10_vi2": "(u10_g2*u10_g3)<0",
+  "u10_t2": "(u10_g2*u10_g3)<0 ? u10_g2/(u10_g2-u10_g3) : 0",
+  "u10_ix2": "12+u10_t2*(-8-12)",
+  "u10_iy2": "8+u10_t2*(8-8)",
+  "u10_vc3": "u10_g3>=0",
+  "u10_vi3": "(u10_g3*u10_g0)<0",
+  "u10_t3": "(u10_g3*u10_g0)<0 ? u10_g3/(u10_g3-u10_g0) : 0",
+  "u10_ix3": "-8+u10_t3*(-8--8)",
+  "u10_iy3": "8+u10_t3*(-12-8)",
+  "u10_fbx": "(u10_vc0 ? -8 : (u10_vi0 ? u10_ix0 : (u10_vc1 ? 12 : (u10_vi1 ? u10_ix1 : (u10_vc2 ? 12 : (u10_vi2 ? u10_ix2 : (u10_vc3 ? -8 : (u10_vi3 ? u10_ix3 : -8))))))))",
+  "u10_fby": "(u10_vc0 ? -12 : (u10_vi0 ? u10_iy0 : (u10_vc1 ? -12 : (u10_vi1 ? u10_iy1 : (u10_vc2 ? 8 : (u10_vi2 ? u10_iy2 : (u10_vc3 ? 8 : (u10_vi3 ? u10_iy3 : -12))))))))",
+  "u10_any": "u10_vc0 || u10_vi0 || u10_vc1 || u10_vi1 || u10_vc2 || u10_vi2 || u10_vc3 || u10_vi3",
+  "u10_ox0": "u10_vc0 ? -8 : u10_fbx",
+  "u10_oy0": "u10_vc0 ? -12 : u10_fby",
+  "u10_ox1": "u10_vi0 ? u10_ix0 : u10_ox0",
+  "u10_oy1": "u10_vi0 ? u10_iy0 : u10_oy0",
+  "u10_ox2": "u10_vc1 ? 12 : u10_ox1",
+  "u10_oy2": "u10_vc1 ? -12 : u10_oy1",
+  "u10_ox3": "u10_vi1 ? u10_ix1 : u10_ox2",
+  "u10_oy3": "u10_vi1 ? u10_iy1 : u10_oy2",
+  "u10_ox4": "u10_vc2 ? 12 : u10_ox3",
+  "u10_oy4": "u10_vc2 ? 8 : u10_oy3",
+  "u10_ox5": "u10_vi2 ? u10_ix2 : u10_ox4",
+  "u10_oy5": "u10_vi2 ? u10_iy2 : u10_oy4",
+  "u10_ox6": "u10_vc3 ? -8 : u10_ox5",
+  "u10_oy6": "u10_vc3 ? 8 : u10_oy5",
+  "u10_ox7": "u10_vi3 ? u10_ix3 : u10_ox6",
+  "u10_oy7": "u10_vi3 ? u10_iy3 : u10_oy6",
+  "u1_Q0": [
+   "u10_ox0",
+   "u10_oy0"
+  ],
+  "u1_Q1": [
+   "u10_ox1",
+   "u10_oy1"
+  ],
+  "u1_Q2": [
+   "u10_ox2",
+   "u10_oy2"
+  ],
+  "u1_Q3": [
+   "u10_ox3",
+   "u10_oy3"
+  ],
+  "u1_Q4": [
+   "u10_ox4",
+   "u10_oy4"
+  ],
+  "u1_Q5": [
+   "u10_ox5",
+   "u10_oy5"
+  ],
+  "u1_Q6": [
+   "u10_ox6",
+   "u10_oy6"
+  ],
+  "u1_Q7": [
+   "u10_ox7",
+   "u10_oy7"
+  ],
+  "u20_g0": "(S2)*((A2)*-8+(B2)*-12-(C2))",
+  "u20_g1": "(S2)*((A2)*12+(B2)*-12-(C2))",
+  "u20_g2": "(S2)*((A2)*12+(B2)*8-(C2))",
+  "u20_g3": "(S2)*((A2)*-8+(B2)*8-(C2))",
+  "u20_vc0": "u20_g0>=0",
+  "u20_vi0": "(u20_g0*u20_g1)<0",
+  "u20_t0": "(u20_g0*u20_g1)<0 ? u20_g0/(u20_g0-u20_g1) : 0",
+  "u20_ix0": "-8+u20_t0*(12--8)",
+  "u20_iy0": "-12+u20_t0*(-12--12)",
+  "u20_vc1": "u20_g1>=0",
+  "u20_vi1": "(u20_g1*u20_g2)<0",
+  "u20_t1": "(u20_g1*u20_g2)<0 ? u20_g1/(u20_g1-u20_g2) : 0",
+  "u20_ix1": "12+u20_t1*(12-12)",
+  "u20_iy1": "-12+u20_t1*(8--12)",
+  "u20_vc2": "u20_g2>=0",
+  "u20_vi2": "(u20_g2*u20_g3)<0",
+  "u20_t2": "(u20_g2*u20_g3)<0 ? u20_g2/(u20_g2-u20_g3) : 0",
+  "u20_ix2": "12+u20_t2*(-8-12)",
+  "u20_iy2": "8+u20_t2*(8-8)",
+  "u20_vc3": "u20_g3>=0",
+  "u20_vi3": "(u20_g3*u20_g0)<0",
+  "u20_t3": "(u20_g3*u20_g0)<0 ? u20_g3/(u20_g3-u20_g0) : 0",
+  "u20_ix3": "-8+u20_t3*(-8--8)",
+  "u20_iy3": "8+u20_t3*(-12-8)",
+  "u20_fbx": "(u20_vc0 ? -8 : (u20_vi0 ? u20_ix0 : (u20_vc1 ? 12 : (u20_vi1 ? u20_ix1 : (u20_vc2 ? 12 : (u20_vi2 ? u20_ix2 : (u20_vc3 ? -8 : (u20_vi3 ? u20_ix3 : -8))))))))",
+  "u20_fby": "(u20_vc0 ? -12 : (u20_vi0 ? u20_iy0 : (u20_vc1 ? -12 : (u20_vi1 ? u20_iy1 : (u20_vc2 ? 8 : (u20_vi2 ? u20_iy2 : (u20_vc3 ? 8 : (u20_vi3 ? u20_iy3 : -12))))))))",
+  "u20_any": "u20_vc0 || u20_vi0 || u20_vc1 || u20_vi1 || u20_vc2 || u20_vi2 || u20_vc3 || u20_vi3",
+  "u20_ox0": "u20_vc0 ? -8 : u20_fbx",
+  "u20_oy0": "u20_vc0 ? -12 : u20_fby",
+  "u20_ox1": "u20_vi0 ? u20_ix0 : u20_ox0",
+  "u20_oy1": "u20_vi0 ? u20_iy0 : u20_oy0",
+  "u20_ox2": "u20_vc1 ? 12 : u20_ox1",
+  "u20_oy2": "u20_vc1 ? -12 : u20_oy1",
+  "u20_ox3": "u20_vi1 ? u20_ix1 : u20_ox2",
+  "u20_oy3": "u20_vi1 ? u20_iy1 : u20_oy2",
+  "u20_ox4": "u20_vc2 ? 12 : u20_ox3",
+  "u20_oy4": "u20_vc2 ? 8 : u20_oy3",
+  "u20_ox5": "u20_vi2 ? u20_ix2 : u20_ox4",
+  "u20_oy5": "u20_vi2 ? u20_iy2 : u20_oy4",
+  "u20_ox6": "u20_vc3 ? -8 : u20_ox5",
+  "u20_oy6": "u20_vc3 ? 8 : u20_oy5",
+  "u20_ox7": "u20_vi3 ? u20_ix3 : u20_ox6",
+  "u20_oy7": "u20_vi3 ? u20_iy3 : u20_oy6",
+  "u2_Q0": [
+   "u20_ox0",
+   "u20_oy0"
+  ],
+  "u2_Q1": [
+   "u20_ox1",
+   "u20_oy1"
+  ],
+  "u2_Q2": [
+   "u20_ox2",
+   "u20_oy2"
+  ],
+  "u2_Q3": [
+   "u20_ox3",
+   "u20_oy3"
+  ],
+  "u2_Q4": [
+   "u20_ox4",
+   "u20_oy4"
+  ],
+  "u2_Q5": [
+   "u20_ox5",
+   "u20_oy5"
+  ],
+  "u2_Q6": [
+   "u20_ox6",
+   "u20_oy6"
+  ],
+  "u2_Q7": [
+   "u20_ox7",
+   "u20_oy7"
+  ],
+  "u30_g0": "(S3)*((A3)*-8+(B3)*-12-(C3))",
+  "u30_g1": "(S3)*((A3)*12+(B3)*-12-(C3))",
+  "u30_g2": "(S3)*((A3)*12+(B3)*8-(C3))",
+  "u30_g3": "(S3)*((A3)*-8+(B3)*8-(C3))",
+  "u30_vc0": "u30_g0>=0",
+  "u30_vi0": "(u30_g0*u30_g1)<0",
+  "u30_t0": "(u30_g0*u30_g1)<0 ? u30_g0/(u30_g0-u30_g1) : 0",
+  "u30_ix0": "-8+u30_t0*(12--8)",
+  "u30_iy0": "-12+u30_t0*(-12--12)",
+  "u30_vc1": "u30_g1>=0",
+  "u30_vi1": "(u30_g1*u30_g2)<0",
+  "u30_t1": "(u30_g1*u30_g2)<0 ? u30_g1/(u30_g1-u30_g2) : 0",
+  "u30_ix1": "12+u30_t1*(12-12)",
+  "u30_iy1": "-12+u30_t1*(8--12)",
+  "u30_vc2": "u30_g2>=0",
+  "u30_vi2": "(u30_g2*u30_g3)<0",
+  "u30_t2": "(u30_g2*u30_g3)<0 ? u30_g2/(u30_g2-u30_g3) : 0",
+  "u30_ix2": "12+u30_t2*(-8-12)",
+  "u30_iy2": "8+u30_t2*(8-8)",
+  "u30_vc3": "u30_g3>=0",
+  "u30_vi3": "(u30_g3*u30_g0)<0",
+  "u30_t3": "(u30_g3*u30_g0)<0 ? u30_g3/(u30_g3-u30_g0) : 0",
+  "u30_ix3": "-8+u30_t3*(-8--8)",
+  "u30_iy3": "8+u30_t3*(-12-8)",
+  "u30_fbx": "(u30_vc0 ? -8 : (u30_vi0 ? u30_ix0 : (u30_vc1 ? 12 : (u30_vi1 ? u30_ix1 : (u30_vc2 ? 12 : (u30_vi2 ? u30_ix2 : (u30_vc3 ? -8 : (u30_vi3 ? u30_ix3 : -8))))))))",
+  "u30_fby": "(u30_vc0 ? -12 : (u30_vi0 ? u30_iy0 : (u30_vc1 ? -12 : (u30_vi1 ? u30_iy1 : (u30_vc2 ? 8 : (u30_vi2 ? u30_iy2 : (u30_vc3 ? 8 : (u30_vi3 ? u30_iy3 : -12))))))))",
+  "u30_any": "u30_vc0 || u30_vi0 || u30_vc1 || u30_vi1 || u30_vc2 || u30_vi2 || u30_vc3 || u30_vi3",
+  "u30_ox0": "u30_vc0 ? -8 : u30_fbx",
+  "u30_oy0": "u30_vc0 ? -12 : u30_fby",
+  "u30_ox1": "u30_vi0 ? u30_ix0 : u30_ox0",
+  "u30_oy1": "u30_vi0 ? u30_iy0 : u30_oy0",
+  "u30_ox2": "u30_vc1 ? 12 : u30_ox1",
+  "u30_oy2": "u30_vc1 ? -12 : u30_oy1",
+  "u30_ox3": "u30_vi1 ? u30_ix1 : u30_ox2",
+  "u30_oy3": "u30_vi1 ? u30_iy1 : u30_oy2",
+  "u30_ox4": "u30_vc2 ? 12 : u30_ox3",
+  "u30_oy4": "u30_vc2 ? 8 : u30_oy3",
+  "u30_ox5": "u30_vi2 ? u30_ix2 : u30_ox4",
+  "u30_oy5": "u30_vi2 ? u30_iy2 : u30_oy4",
+  "u30_ox6": "u30_vc3 ? -8 : u30_ox5",
+  "u30_oy6": "u30_vc3 ? 8 : u30_oy5",
+  "u30_ox7": "u30_vi3 ? u30_ix3 : u30_ox6",
+  "u30_oy7": "u30_vi3 ? u30_iy3 : u30_oy6",
+  "u3_Q0": [
+   "u30_ox0",
+   "u30_oy0"
+  ],
+  "u3_Q1": [
+   "u30_ox1",
+   "u30_oy1"
+  ],
+  "u3_Q2": [
+   "u30_ox2",
+   "u30_oy2"
+  ],
+  "u3_Q3": [
+   "u30_ox3",
+   "u30_oy3"
+  ],
+  "u3_Q4": [
+   "u30_ox4",
+   "u30_oy4"
+  ],
+  "u3_Q5": [
+   "u30_ox5",
+   "u30_oy5"
+  ],
+  "u3_Q6": [
+   "u30_ox6",
+   "u30_oy6"
+  ],
+  "u3_Q7": [
+   "u30_ox7",
+   "u30_oy7"
+  ],
+  "D12": "a1*b2-a2*b1",
+  "X12": "D12!=0 ? (c1*b2-c2*b1)/D12 : 0",
+  "Y12": "D12!=0 ? (a1*c2-a2*c1)/D12 : 0",
+  "sat12": "(S3*(A3*X12+B3*Y12-C3))>=-0.000001 ? 1 : 0",
+  "vis12": "(en1>0.5 && en2>0.5 && D12!=0 && sat12>0.5 && X12>=-8 && X12<=12 && Y12>=-12 && Y12<=8) ? 1 : 0",
+  "cl12": "(st1<0.5 && st2<0.5) ? 1 : 0",
+  "D13": "a1*b3-a3*b1",
+  "X13": "D13!=0 ? (c1*b3-c3*b1)/D13 : 0",
+  "Y13": "D13!=0 ? (a1*c3-a3*c1)/D13 : 0",
+  "sat13": "(S2*(A2*X13+B2*Y13-C2))>=-0.000001 ? 1 : 0",
+  "vis13": "(en1>0.5 && en3>0.5 && D13!=0 && sat13>0.5 && X13>=-8 && X13<=12 && Y13>=-12 && Y13<=8) ? 1 : 0",
+  "cl13": "(st1<0.5 && st3<0.5) ? 1 : 0",
+  "D23": "a2*b3-a3*b2",
+  "X23": "D23!=0 ? (c2*b3-c3*b2)/D23 : 0",
+  "Y23": "D23!=0 ? (a2*c3-a3*c2)/D23 : 0",
+  "sat23": "(S1*(A1*X23+B1*Y23-C1))>=-0.000001 ? 1 : 0",
+  "vis23": "(en2>0.5 && en3>0.5 && D23!=0 && sat23>0.5 && X23>=-8 && X23<=12 && Y23>=-12 && Y23<=8) ? 1 : 0",
+  "cl23": "(st2<0.5 && st3<0.5) ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "ov1",
+   "pts": [
+    "u1_Q0",
+    "u1_Q1",
+    "u1_Q2",
+    "u1_Q3",
+    "u1_Q4",
+    "u1_Q5",
+    "u1_Q6",
+    "u1_Q7"
+   ],
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.18,
+   "stroke": false,
+   "layer": "back",
+   "visible": "hide<0.5 && union>0.5 && en1>0.5 && u10_any"
+  },
+  {
+   "type": "polygon",
+   "id": "ov2",
+   "pts": [
+    "u2_Q0",
+    "u2_Q1",
+    "u2_Q2",
+    "u2_Q3",
+    "u2_Q4",
+    "u2_Q5",
+    "u2_Q6",
+    "u2_Q7"
+   ],
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.18,
+   "stroke": false,
+   "layer": "back",
+   "visible": "hide<0.5 && union>0.5 && en2>0.5 && u20_any"
+  },
+  {
+   "type": "polygon",
+   "id": "ov3",
+   "pts": [
+    "u3_Q0",
+    "u3_Q1",
+    "u3_Q2",
+    "u3_Q3",
+    "u3_Q4",
+    "u3_Q5",
+    "u3_Q6",
+    "u3_Q7"
+   ],
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.18,
+   "stroke": false,
+   "layer": "back",
+   "visible": "hide<0.5 && union>0.5 && en3>0.5 && u30_any"
+  },
+  {
+   "type": "polygon",
+   "id": "res",
+   "pts": [
+    "rg_Q0",
+    "rg_Q1",
+    "rg_Q2",
+    "rg_Q3",
+    "rg_Q4",
+    "rg_Q5",
+    "rg_Q6",
+    "rg_Q7",
+    "rg_Q8",
+    "rg_Q9",
+    "rg_Q10",
+    "rg_Q11",
+    "rg_Q12",
+    "rg_Q13",
+    "rg_Q14",
+    "rg_Q15",
+    "rg_Q16",
+    "rg_Q17",
+    "rg_Q18",
+    "rg_Q19",
+    "rg_Q20",
+    "rg_Q21",
+    "rg_Q22",
+    "rg_Q23",
+    "rg_Q24",
+    "rg_Q25",
+    "rg_Q26",
+    "rg_Q27",
+    "rg_Q28",
+    "rg_Q29",
+    "rg_Q30",
+    "rg_Q31"
+   ],
+   "role": "good",
+   "fill": "good",
+   "fillOpacity": 0.32,
+   "stroke": false,
+   "layer": "back",
+   "visible": "hide<0.5 && union<0.5 && rg2_any"
+  },
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "segment",
+   "id": "ln1s",
+   "from": [
+    "L1_x1",
+    "L1_y1"
+   ],
+   "to": [
+    "L1_x2",
+    "L1_y2"
+   ],
+   "role": "str",
+   "strokeWidth": 4,
+   "visible": "en1>0.5 && L1_vl>0.5 && st1<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ln1d",
+   "from": [
+    "L1_x1",
+    "L1_y1"
+   ],
+   "to": [
+    "L1_x2",
+    "L1_y2"
+   ],
+   "role": "str",
+   "strokeWidth": 4,
+   "visible": "en1>0.5 && L1_vl>0.5 && st1>0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "ln2s",
+   "from": [
+    "L2_x1",
+    "L2_y1"
+   ],
+   "to": [
+    "L2_x2",
+    "L2_y2"
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "en2>0.5 && L2_vl>0.5 && st2<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ln2d",
+   "from": [
+    "L2_x1",
+    "L2_y1"
+   ],
+   "to": [
+    "L2_x2",
+    "L2_y2"
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "en2>0.5 && L2_vl>0.5 && st2>0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "ln3s",
+   "from": [
+    "L3_x1",
+    "L3_y1"
+   ],
+   "to": [
+    "L3_x2",
+    "L3_y2"
+   ],
+   "role": "hi",
+   "strokeWidth": 4,
+   "visible": "en3>0.5 && L3_vl>0.5 && st3<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ln3d",
+   "from": [
+    "L3_x1",
+    "L3_y1"
+   ],
+   "to": [
+    "L3_x2",
+    "L3_y2"
+   ],
+   "role": "hi",
+   "strokeWidth": 4,
+   "visible": "en3>0.5 && L3_vl>0.5 && st3>0.5",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "cp12",
+   "at": [
+    "X12",
+    "Y12"
+   ],
+   "r": 7,
+   "role": "hi",
+   "layer": "front",
+   "visible": "hide<0.5 && vis12>0.5 && cl12>0.5",
+   "label": {
+    "text": "({{X12|2}}, {{Y12|2}})",
+    "role": "hi",
+    "off": -17
+   }
+  },
+  {
+   "type": "circle",
+   "id": "co12",
+   "c": [
+    "X12",
+    "Y12"
+   ],
+   "r": 0.42,
+   "role": "hi",
+   "fill": false,
+   "strokeWidth": 3,
+   "layer": "front",
+   "visible": "hide<0.5 && vis12>0.5 && cl12<0.5",
+   "label": {
+    "text": "({{X12|2}}, {{Y12|2}})",
+    "role": "hi",
+    "off": -17
+   }
+  },
+  {
+   "type": "point",
+   "id": "cp13",
+   "at": [
+    "X13",
+    "Y13"
+   ],
+   "r": 7,
+   "role": "hi",
+   "layer": "front",
+   "visible": "hide<0.5 && vis13>0.5 && cl13>0.5",
+   "label": {
+    "text": "({{X13|2}}, {{Y13|2}})",
+    "role": "hi",
+    "off": -17
+   }
+  },
+  {
+   "type": "circle",
+   "id": "co13",
+   "c": [
+    "X13",
+    "Y13"
+   ],
+   "r": 0.42,
+   "role": "hi",
+   "fill": false,
+   "strokeWidth": 3,
+   "layer": "front",
+   "visible": "hide<0.5 && vis13>0.5 && cl13<0.5",
+   "label": {
+    "text": "({{X13|2}}, {{Y13|2}})",
+    "role": "hi",
+    "off": -17
+   }
+  },
+  {
+   "type": "point",
+   "id": "cp23",
+   "at": [
+    "X23",
+    "Y23"
+   ],
+   "r": 7,
+   "role": "hi",
+   "layer": "front",
+   "visible": "hide<0.5 && vis23>0.5 && cl23>0.5",
+   "label": {
+    "text": "({{X23|2}}, {{Y23|2}})",
+    "role": "hi",
+    "off": -17
+   }
+  },
+  {
+   "type": "circle",
+   "id": "co23",
+   "c": [
+    "X23",
+    "Y23"
+   ],
+   "r": 0.42,
+   "role": "hi",
+   "fill": false,
+   "strokeWidth": 3,
+   "layer": "front",
+   "visible": "hide<0.5 && vis23>0.5 && cl23<0.5",
+   "label": {
+    "text": "({{X23|2}}, {{Y23|2}})",
+    "role": "hi",
+    "off": -17
+   }
+  },
+  {
+   "type": "point",
+   "id": "tg",
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "r": 8,
+   "role": "good",
+   "layer": "front",
+   "visible": "all>0.5"
+  },
+  {
+   "type": "point",
+   "id": "tb",
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "r": 8,
+   "role": "bad",
+   "layer": "front",
+   "visible": "all<0.5"
+  },
+  {
+   "type": "text",
+   "id": "tt",
+   "at": [
+    2,
+    -11.2
+   ],
+   "text": "({{tx|int}}, {{ty|int}}):  {{if all>0.5|in the solution ✓|not in the solution ✗}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two half-planes",
+   "text": "\\(x+y\\le4\\) (solid line) and \\(x-y<4\\) (dashed line). The solution is where **both** shadings overlap. The lines meet at \\((4,0)\\), which is **open** because one inequality is strict. Test \\((0,0)\\): both true. Test \\((3,3)\\): \\(6\\le4\\) is false.",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "union": 0,
+      "tx": 0,
+      "ty": 0,
+      "a1": 1,
+      "b1": 1,
+      "c1": 4,
+      "rel1": 1,
+      "a2": 1,
+      "b2": -1,
+      "c2": 4,
+      "rel2": 0,
+      "a3": 0,
+      "b3": 0,
+      "c3": -1,
+      "rel3": 3,
+      "on3": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** \\(x-y>9\\) and \\(2x+y<9\\). The boundary lines meet at one point. Is that point part of the solution?",
+   "actions": [
+    {
+     "set": {
+      "hide": 1,
+      "union": 0,
+      "tx": 6,
+      "ty": -3,
+      "a1": 1,
+      "b1": -1,
+      "c1": 9,
+      "rel1": 2,
+      "a2": 2,
+      "b2": 1,
+      "c2": 9,
+      "rel2": 0,
+      "a3": 0,
+      "b3": 0,
+      "c3": -1,
+      "rel3": 3,
+      "on3": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: open corner",
+   "text": "The lines meet at \\((6,-3)\\). Both signs are strict, so the corner is **not** included (open circle). \\((7,-6)\\) is inside: \\(13>9\\) and \\(8<9\\).",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "union": 0,
+      "tx": 7,
+      "ty": -6,
+      "a1": 1,
+      "b1": -1,
+      "c1": 9,
+      "rel1": 2,
+      "a2": 2,
+      "b2": 1,
+      "c2": 9,
+      "rel2": 0,
+      "a3": 0,
+      "b3": 0,
+      "c3": -1,
+      "rel3": 3,
+      "on3": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Three inequalities",
+   "text": "\\(x+y\\le6,\\ x\\ge1,\\ y\\ge0\\) give a triangle with corners \\((1,0),(1,5),(6,0)\\). All signs are \\(\\le\\) or \\(\\ge\\), so the corners are **closed**.",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "union": 0,
+      "tx": 2,
+      "ty": 1,
+      "a1": 1,
+      "b1": 1,
+      "c1": 6,
+      "rel1": 1,
+      "a2": 1,
+      "b2": 0,
+      "c2": 1,
+      "rel2": 3,
+      "a3": 0,
+      "b3": 1,
+      "c3": 0,
+      "rel3": 3,
+      "on3": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "No common region",
+   "text": "\\(x-y>5\\) and \\(x-y<1\\) have **parallel** boundaries. A number \\(x-y\\) cannot be both greater than 5 and less than 1, so there is **no solution**.",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "union": 0,
+      "tx": 3,
+      "ty": -3,
+      "a1": 1,
+      "b1": -1,
+      "c1": 5,
+      "rel1": 2,
+      "a2": 1,
+      "b2": -1,
+      "c2": 1,
+      "rel2": 0,
+      "a3": 0,
+      "b3": 0,
+      "c3": -1,
+      "rel3": 3,
+      "on3": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "**Union instead of overlap** joins the two shaded half-planes. But \\((3,3)\\) is in one of them and fails the other inequality. A system needs **every** inequality true.",
+   "actions": [
+    {
+     "set": {
+      "hide": 0,
+      "union": 1,
+      "tx": 3,
+      "ty": 3,
+      "a1": 1,
+      "b1": 1,
+      "c1": 4,
+      "rel1": 1,
+      "a2": 1,
+      "b2": -1,
+      "c2": 4,
+      "rel2": 0,
+      "a3": 0,
+      "b3": 0,
+      "c3": -1,
+      "rel3": 3,
+      "on3": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Open or closed corner?",
+   "prompt": "\\(x-y>9\\) and \\(2x+y<9\\) meet at \\((6,-3)\\). Is it part of the solution?",
+   "options": [
+    {
+     "id": "y",
+     "label": "Yes, closed circle"
+    },
+    {
+     "id": "n",
+     "label": "No, open circle"
+    }
+   ],
+   "answer": "n",
+   "hint": "Check the two signs.",
+   "explain": "Both \\(>\\) and \\(<\\) are strict, so the corner is not included.",
+   "set": {
+    "hide": 1,
+    "union": 0,
+    "tx": 6,
+    "ty": -3,
+    "a1": 1,
+    "b1": -1,
+    "c1": 9,
+    "rel1": 2,
+    "a2": 2,
+    "b2": 1,
+    "c2": 9,
+    "rel2": 0,
+    "a3": 0,
+    "b3": 0,
+    "c3": -1,
+    "rel3": 3,
+    "on3": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Any solution?",
+   "prompt": "\\(x-y>5\\) and \\(x-y<1\\). Is there a common region?",
+   "options": [
+    {
+     "id": "y",
+     "label": "Yes"
+    },
+    {
+     "id": "n",
+     "label": "No"
+    }
+   ],
+   "answer": "n",
+   "hint": "The two lines are parallel.",
+   "explain": "\\(x-y\\) cannot be both \\(>5\\) and \\(<1\\), so the system has no solution.",
+   "set": {
+    "hide": 0,
+    "union": 0,
+    "tx": 3,
+    "ty": -3,
+    "a1": 1,
+    "b1": -1,
+    "c1": 5,
+    "rel1": 2,
+    "a2": 1,
+    "b2": -1,
+    "c2": 1,
+    "rel2": 0,
+    "a3": 0,
+    "b3": 0,
+    "c3": -1,
+    "rel3": 3,
+    "on3": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Corner",
+   "prompt": "For \\(x+y\\le6,\\ x\\ge1,\\ y\\ge0\\) type the x-coordinate of the corner where \\(x+y=6\\) meets \\(y=0\\).",
+   "answer": 6,
+   "hint": "Put \\(y=0\\) in \\(x+y=6\\).",
+   "explain": "\\(x+0=6\\) gives \\(x=6\\): the corner \\((6,0)\\).",
+   "tolerance": 0.01,
+   "set": {
+    "hide": 0,
+    "union": 0,
+    "tx": 2,
+    "ty": 1,
+    "a1": 1,
+    "b1": 1,
+    "c1": 6,
+    "rel1": 1,
+    "a2": 1,
+    "b2": 0,
+    "c2": 1,
+    "rel2": 3,
+    "a3": 0,
+    "b3": 1,
+    "c3": 0,
+    "rel3": 3,
+    "on3": 1
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "Test a point",
+   "prompt": "Is \\((3,3)\\) a solution of \\(x+y\\le4\\) and \\(x-y<4\\)?",
+   "options": [
+    {
+     "id": "y",
+     "label": "Yes"
+    },
+    {
+     "id": "n",
+     "label": "No"
+    }
+   ],
+   "answer": "n",
+   "hint": "Test both inequalities.",
+   "explain": "\\(3+3=6\\le4\\) is false, so \\((3,3)\\) fails the first inequality.",
+   "set": {
+    "hide": 0,
+    "union": 0,
+    "tx": 3,
+    "ty": 3,
+    "a1": 1,
+    "b1": 1,
+    "c1": 4,
+    "rel1": 1,
+    "a2": 1,
+    "b2": -1,
+    "c2": 4,
+    "rel2": 0,
+    "a3": 0,
+    "b3": 0,
+    "c3": -1,
+    "rel3": 3,
+    "on3": 0
+   }
+  },
+  {
+   "id": "c5",
+   "type": "choice",
+   "title": "Overlap or join?",
+   "prompt": "The solution of a system of inequalities is where the shaded regions...",
+   "options": [
+    {
+     "id": "o",
+     "label": "overlap (all inequalities true)"
+    },
+    {
+     "id": "j",
+     "label": "join together (any inequality true)"
+    }
+   ],
+   "answer": "o",
+   "hint": "Every inequality must be true at the same time.",
+   "explain": "A point must satisfy **all** the inequalities, so we keep only the overlap.",
+   "set": {
+    "hide": 0,
+    "union": 0,
+    "tx": 0,
+    "ty": 0,
+    "a1": 1,
+    "b1": 1,
+    "c1": 4,
+    "rel1": 1,
+    "a2": 1,
+    "b2": -1,
+    "c2": 4,
+    "rel2": 0,
+    "a3": 0,
+    "b3": 0,
+    "c3": -1,
+    "rel3": 3,
+    "on3": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Inequality 1",
+   "value": "{{a1|int}}x {{if b1<0|−|+}} {{abs(b1)|int}}y  {{if rel1==0|<}}{{if rel1==1|≤}}{{if rel1==2|>}}{{if rel1==3|≥}}  {{c1|int}}",
+   "role": "str"
+  },
+  {
+   "label": "Inequality 2",
+   "value": "{{a2|int}}x {{if b2<0|−|+}} {{abs(b2)|int}}y  {{if rel2==0|<}}{{if rel2==1|≤}}{{if rel2==2|>}}{{if rel2==3|≥}}  {{c2|int}}",
+   "role": "flow"
+  },
+  {
+   "label": "Inequality 3",
+   "value": "{{a3|int}}x {{if b3<0|−|+}} {{abs(b3)|int}}y  {{if rel3==0|<}}{{if rel3==1|≤}}{{if rel3==2|>}}{{if rel3==3|≥}}  {{c3|int}}",
+   "role": "hi",
+   "when": "on3>0.5"
+  },
+  {
+   "label": "Test point",
+   "value": "({{tx|int}}, {{ty|int}})",
+   "role": "hi"
+  },
+  {
+   "label": "Test",
+   "value": "{{if all>0.5|true for every inequality|false for at least one}}",
+   "role": "good",
+   "when": "all>0.5"
+  },
+  {
+   "label": "Test",
+   "value": "{{if all>0.5|true for every inequality|false for at least one}}",
+   "role": "bad",
+   "when": "all<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "System",
+   "tex": "a_1x+b_1y\\ \\square\\ c_1\\ \\text{and}\\ a_2x+b_2y\\ \\square\\ c_2",
+   "text": "Shade each half-plane. The solution is the overlap."
+  },
+  {
+   "title": "Corner point",
+   "tex": "x=\\dfrac{c_1b_2-c_2b_1}{a_1b_2-a_2b_1},\\ \\ y=\\dfrac{a_1c_2-a_2c_1}{a_1b_2-a_2b_1}",
+   "text": "Closed only if both signs are ≤ or ≥."
+  }
+ ],
+ "takeaways": [
+  "**Shade each inequality** with its own test point.",
+  "**The solution is the overlap**, not the union.",
+  "**A corner is open** if either of its two signs is strict."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Make the two lines parallel (same a and b) and watch the overlap disappear."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "x+y≤4, x−y<4",
+   "values": {
+    "hide": 0,
+    "union": 0,
+    "tx": 0,
+    "ty": 0,
+    "a1": 1,
+    "b1": 1,
+    "c1": 4,
+    "rel1": 1,
+    "a2": 1,
+    "b2": -1,
+    "c2": 4,
+    "rel2": 0,
+    "a3": 0,
+    "b3": 0,
+    "c3": -1,
+    "rel3": 3,
+    "on3": 0
+   }
+  },
+  {
+   "name": "x−y>9, 2x+y<9",
+   "values": {
+    "hide": 0,
+    "union": 0,
+    "tx": 7,
+    "ty": -6,
+    "a1": 1,
+    "b1": -1,
+    "c1": 9,
+    "rel1": 2,
+    "a2": 2,
+    "b2": 1,
+    "c2": 9,
+    "rel2": 0,
+    "a3": 0,
+    "b3": 0,
+    "c3": -1,
+    "rel3": 3,
+    "on3": 0
+   }
+  },
+  {
+   "name": "Triangle (3)",
+   "values": {
+    "hide": 0,
+    "union": 0,
+    "tx": 2,
+    "ty": 1,
+    "a1": 1,
+    "b1": 1,
+    "c1": 6,
+    "rel1": 1,
+    "a2": 1,
+    "b2": 0,
+    "c2": 1,
+    "rel2": 3,
+    "a3": 0,
+    "b3": 1,
+    "c3": 0,
+    "rel3": 3,
+    "on3": 1
+   }
+  },
+  {
+   "name": "No solution",
+   "values": {
+    "hide": 0,
+    "union": 0,
+    "tx": 3,
+    "ty": -3,
+    "a1": 1,
+    "b1": -1,
+    "c1": 5,
+    "rel1": 2,
+    "a2": 1,
+    "b2": -1,
+    "c2": 1,
+    "rel2": 0,
+    "a3": 0,
+    "b3": 0,
+    "c3": -1,
+    "rel3": 3,
+    "on3": 0
+   }
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "drag": {
+    "tx": "round(px)",
+    "ty": "round(py)"
+   },
+   "role": "hi",
+   "label": "Drag the test point"
+  }
+ ]
+}

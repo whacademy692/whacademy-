@@ -1,0 +1,852 @@
+{
+ "id": "g10-math-c4-halfplane",
+ "title": "Half-plane explorer",
+ "summary": "Draw the line, test a point and shade the right side.",
+ "alt": "Half-plane explorer: Draw the line, test a point and shade the right side.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -8,
+   8
+  ],
+  "y": [
+   -8.6,
+   8.6
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The numbers and the inequality that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Boundary / line",
+   "color": "#0E7C86",
+   "text": "The boundary: the line, the roots or the end points.",
+   "legend": true
+  },
+  "good": {
+   "label": "Solution",
+   "color": "#2E7D32",
+   "text": "The values that satisfy the inequality.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Excluded / wrong",
+   "color": "#C0392B",
+   "text": "Values that fail, or a wrong rule.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The point or value to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (x)",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 2,
+   "group": "Line: ax + by = c",
+   "role": "str"
+  },
+  {
+   "id": "b",
+   "label": "b (y)",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": -3,
+   "group": "Line: ax + by = c",
+   "role": "str"
+  },
+  {
+   "id": "c",
+   "label": "c (number)",
+   "min": -12,
+   "max": 12,
+   "step": 1,
+   "default": 6,
+   "group": "Line: ax + by = c",
+   "role": "str"
+  },
+  {
+   "id": "rel",
+   "label": "Sign",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "<"
+    },
+    {
+     "value": 1,
+     "label": "≤"
+    },
+    {
+     "value": 2,
+     "label": ">"
+    },
+    {
+     "value": 3,
+     "label": "≥"
+    }
+   ],
+   "default": 0,
+   "group": "Inequality: ax + by ? c"
+  },
+  {
+   "id": "tx",
+   "label": "Test point x",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": 0,
+   "group": "Test point",
+   "role": "hi",
+   "hint": "Or drag the amber point on the plane."
+  },
+  {
+   "id": "ty",
+   "label": "Test point y",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": 0,
+   "group": "Test point",
+   "role": "hi"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the shading (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict",
+   "hint": "Hides the shaded side."
+  },
+  {
+   "id": "wrong",
+   "label": "Always shade above",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to shade above the line whatever the sign says."
+  }
+ ],
+ "derived": {
+  "f": "a*tx+b*ty-c",
+  "strict": "(rel==0||rel==2) ? 1 : 0",
+  "s": "rel>=2 ? 1 : -1",
+  "sw": "b<0 ? -1 : 1",
+  "holds": "rel==0 ? (f<0?1:0) : (rel==1 ? (f<=0?1:0) : (rel==2 ? (f>0?1:0) : (f>=0?1:0)))",
+  "inW": "f==0 ? (strict>0.5 ? 0 : 1) : ((sw*f>0) ? 1 : 0)",
+  "mism": "(wrong>0.5 && inW!=holds) ? 1 : 0",
+  "xi": "a!=0 ? c/a : 0",
+  "yi": "b!=0 ? c/b : 0",
+  "hx": "(a!=0 && abs(c/a)<=8 && c!=0) ? 1 : 0",
+  "hy": "(b!=0 && abs(c/b)<=8 && c!=0) ? 1 : 0",
+  "L_q": "((a)*(a)+(b)*(b))==0 ? 1 : ((a)*(a)+(b)*(b))",
+  "L_n": "sqrt(L_q)",
+  "L_px": "(a)*(c)/L_q",
+  "L_py": "(b)*(c)/L_q",
+  "L_dx": "0-(b)/L_n",
+  "L_dy": "(a)/L_n",
+  "L_ax": "abs(L_dx)>0.000001 ? (-8-L_px)/L_dx : 0",
+  "L_bx": "abs(L_dx)>0.000001 ? (8-L_px)/L_dx : 0",
+  "L_lx": "abs(L_dx)>0.000001 ? min(L_ax,L_bx) : ((L_px>=-8 && L_px<=8) ? -1000000 : 1000000)",
+  "L_hx": "abs(L_dx)>0.000001 ? max(L_ax,L_bx) : ((L_px>=-8 && L_px<=8) ? 1000000 : -1000000)",
+  "L_ay": "abs(L_dy)>0.000001 ? (-8-L_py)/L_dy : 0",
+  "L_by": "abs(L_dy)>0.000001 ? (8-L_py)/L_dy : 0",
+  "L_ly": "abs(L_dy)>0.000001 ? min(L_ay,L_by) : ((L_py>=-8 && L_py<=8) ? -1000000 : 1000000)",
+  "L_hy": "abs(L_dy)>0.000001 ? max(L_ay,L_by) : ((L_py>=-8 && L_py<=8) ? 1000000 : -1000000)",
+  "L_ul": "max(L_lx,L_ly)",
+  "L_uh": "min(L_hx,L_hy)",
+  "L_vl": "(((a)!=0 || (b)!=0) && L_uh>L_ul+0.000001) ? 1 : 0",
+  "L_x1": "L_px+L_dx*L_ul",
+  "L_y1": "L_py+L_dy*L_ul",
+  "L_x2": "L_px+L_dx*L_uh",
+  "L_y2": "L_py+L_dy*L_uh",
+  "hp0_g0": "(s)*((a)*-8+(b)*-8-(c))",
+  "hp0_g1": "(s)*((a)*8+(b)*-8-(c))",
+  "hp0_g2": "(s)*((a)*8+(b)*8-(c))",
+  "hp0_g3": "(s)*((a)*-8+(b)*8-(c))",
+  "hp0_vc0": "hp0_g0>=0",
+  "hp0_vi0": "(hp0_g0*hp0_g1)<0",
+  "hp0_t0": "(hp0_g0*hp0_g1)<0 ? hp0_g0/(hp0_g0-hp0_g1) : 0",
+  "hp0_ix0": "-8+hp0_t0*(8--8)",
+  "hp0_iy0": "-8+hp0_t0*(-8--8)",
+  "hp0_vc1": "hp0_g1>=0",
+  "hp0_vi1": "(hp0_g1*hp0_g2)<0",
+  "hp0_t1": "(hp0_g1*hp0_g2)<0 ? hp0_g1/(hp0_g1-hp0_g2) : 0",
+  "hp0_ix1": "8+hp0_t1*(8-8)",
+  "hp0_iy1": "-8+hp0_t1*(8--8)",
+  "hp0_vc2": "hp0_g2>=0",
+  "hp0_vi2": "(hp0_g2*hp0_g3)<0",
+  "hp0_t2": "(hp0_g2*hp0_g3)<0 ? hp0_g2/(hp0_g2-hp0_g3) : 0",
+  "hp0_ix2": "8+hp0_t2*(-8-8)",
+  "hp0_iy2": "8+hp0_t2*(8-8)",
+  "hp0_vc3": "hp0_g3>=0",
+  "hp0_vi3": "(hp0_g3*hp0_g0)<0",
+  "hp0_t3": "(hp0_g3*hp0_g0)<0 ? hp0_g3/(hp0_g3-hp0_g0) : 0",
+  "hp0_ix3": "-8+hp0_t3*(-8--8)",
+  "hp0_iy3": "8+hp0_t3*(-8-8)",
+  "hp0_fbx": "(hp0_vc0 ? -8 : (hp0_vi0 ? hp0_ix0 : (hp0_vc1 ? 8 : (hp0_vi1 ? hp0_ix1 : (hp0_vc2 ? 8 : (hp0_vi2 ? hp0_ix2 : (hp0_vc3 ? -8 : (hp0_vi3 ? hp0_ix3 : -8))))))))",
+  "hp0_fby": "(hp0_vc0 ? -8 : (hp0_vi0 ? hp0_iy0 : (hp0_vc1 ? -8 : (hp0_vi1 ? hp0_iy1 : (hp0_vc2 ? 8 : (hp0_vi2 ? hp0_iy2 : (hp0_vc3 ? 8 : (hp0_vi3 ? hp0_iy3 : -8))))))))",
+  "hp0_any": "hp0_vc0 || hp0_vi0 || hp0_vc1 || hp0_vi1 || hp0_vc2 || hp0_vi2 || hp0_vc3 || hp0_vi3",
+  "hp0_ox0": "hp0_vc0 ? -8 : hp0_fbx",
+  "hp0_oy0": "hp0_vc0 ? -8 : hp0_fby",
+  "hp0_ox1": "hp0_vi0 ? hp0_ix0 : hp0_ox0",
+  "hp0_oy1": "hp0_vi0 ? hp0_iy0 : hp0_oy0",
+  "hp0_ox2": "hp0_vc1 ? 8 : hp0_ox1",
+  "hp0_oy2": "hp0_vc1 ? -8 : hp0_oy1",
+  "hp0_ox3": "hp0_vi1 ? hp0_ix1 : hp0_ox2",
+  "hp0_oy3": "hp0_vi1 ? hp0_iy1 : hp0_oy2",
+  "hp0_ox4": "hp0_vc2 ? 8 : hp0_ox3",
+  "hp0_oy4": "hp0_vc2 ? 8 : hp0_oy3",
+  "hp0_ox5": "hp0_vi2 ? hp0_ix2 : hp0_ox4",
+  "hp0_oy5": "hp0_vi2 ? hp0_iy2 : hp0_oy4",
+  "hp0_ox6": "hp0_vc3 ? -8 : hp0_ox5",
+  "hp0_oy6": "hp0_vc3 ? 8 : hp0_oy5",
+  "hp0_ox7": "hp0_vi3 ? hp0_ix3 : hp0_ox6",
+  "hp0_oy7": "hp0_vi3 ? hp0_iy3 : hp0_oy6",
+  "hp_Q0": [
+   "hp0_ox0",
+   "hp0_oy0"
+  ],
+  "hp_Q1": [
+   "hp0_ox1",
+   "hp0_oy1"
+  ],
+  "hp_Q2": [
+   "hp0_ox2",
+   "hp0_oy2"
+  ],
+  "hp_Q3": [
+   "hp0_ox3",
+   "hp0_oy3"
+  ],
+  "hp_Q4": [
+   "hp0_ox4",
+   "hp0_oy4"
+  ],
+  "hp_Q5": [
+   "hp0_ox5",
+   "hp0_oy5"
+  ],
+  "hp_Q6": [
+   "hp0_ox6",
+   "hp0_oy6"
+  ],
+  "hp_Q7": [
+   "hp0_ox7",
+   "hp0_oy7"
+  ],
+  "wp0_g0": "(sw)*((a)*-8+(b)*-8-(c))",
+  "wp0_g1": "(sw)*((a)*8+(b)*-8-(c))",
+  "wp0_g2": "(sw)*((a)*8+(b)*8-(c))",
+  "wp0_g3": "(sw)*((a)*-8+(b)*8-(c))",
+  "wp0_vc0": "wp0_g0>=0",
+  "wp0_vi0": "(wp0_g0*wp0_g1)<0",
+  "wp0_t0": "(wp0_g0*wp0_g1)<0 ? wp0_g0/(wp0_g0-wp0_g1) : 0",
+  "wp0_ix0": "-8+wp0_t0*(8--8)",
+  "wp0_iy0": "-8+wp0_t0*(-8--8)",
+  "wp0_vc1": "wp0_g1>=0",
+  "wp0_vi1": "(wp0_g1*wp0_g2)<0",
+  "wp0_t1": "(wp0_g1*wp0_g2)<0 ? wp0_g1/(wp0_g1-wp0_g2) : 0",
+  "wp0_ix1": "8+wp0_t1*(8-8)",
+  "wp0_iy1": "-8+wp0_t1*(8--8)",
+  "wp0_vc2": "wp0_g2>=0",
+  "wp0_vi2": "(wp0_g2*wp0_g3)<0",
+  "wp0_t2": "(wp0_g2*wp0_g3)<0 ? wp0_g2/(wp0_g2-wp0_g3) : 0",
+  "wp0_ix2": "8+wp0_t2*(-8-8)",
+  "wp0_iy2": "8+wp0_t2*(8-8)",
+  "wp0_vc3": "wp0_g3>=0",
+  "wp0_vi3": "(wp0_g3*wp0_g0)<0",
+  "wp0_t3": "(wp0_g3*wp0_g0)<0 ? wp0_g3/(wp0_g3-wp0_g0) : 0",
+  "wp0_ix3": "-8+wp0_t3*(-8--8)",
+  "wp0_iy3": "8+wp0_t3*(-8-8)",
+  "wp0_fbx": "(wp0_vc0 ? -8 : (wp0_vi0 ? wp0_ix0 : (wp0_vc1 ? 8 : (wp0_vi1 ? wp0_ix1 : (wp0_vc2 ? 8 : (wp0_vi2 ? wp0_ix2 : (wp0_vc3 ? -8 : (wp0_vi3 ? wp0_ix3 : -8))))))))",
+  "wp0_fby": "(wp0_vc0 ? -8 : (wp0_vi0 ? wp0_iy0 : (wp0_vc1 ? -8 : (wp0_vi1 ? wp0_iy1 : (wp0_vc2 ? 8 : (wp0_vi2 ? wp0_iy2 : (wp0_vc3 ? 8 : (wp0_vi3 ? wp0_iy3 : -8))))))))",
+  "wp0_any": "wp0_vc0 || wp0_vi0 || wp0_vc1 || wp0_vi1 || wp0_vc2 || wp0_vi2 || wp0_vc3 || wp0_vi3",
+  "wp0_ox0": "wp0_vc0 ? -8 : wp0_fbx",
+  "wp0_oy0": "wp0_vc0 ? -8 : wp0_fby",
+  "wp0_ox1": "wp0_vi0 ? wp0_ix0 : wp0_ox0",
+  "wp0_oy1": "wp0_vi0 ? wp0_iy0 : wp0_oy0",
+  "wp0_ox2": "wp0_vc1 ? 8 : wp0_ox1",
+  "wp0_oy2": "wp0_vc1 ? -8 : wp0_oy1",
+  "wp0_ox3": "wp0_vi1 ? wp0_ix1 : wp0_ox2",
+  "wp0_oy3": "wp0_vi1 ? wp0_iy1 : wp0_oy2",
+  "wp0_ox4": "wp0_vc2 ? 8 : wp0_ox3",
+  "wp0_oy4": "wp0_vc2 ? 8 : wp0_oy3",
+  "wp0_ox5": "wp0_vi2 ? wp0_ix2 : wp0_ox4",
+  "wp0_oy5": "wp0_vi2 ? wp0_iy2 : wp0_oy4",
+  "wp0_ox6": "wp0_vc3 ? -8 : wp0_ox5",
+  "wp0_oy6": "wp0_vc3 ? 8 : wp0_oy5",
+  "wp0_ox7": "wp0_vi3 ? wp0_ix3 : wp0_ox6",
+  "wp0_oy7": "wp0_vi3 ? wp0_iy3 : wp0_oy6",
+  "wp_Q0": [
+   "wp0_ox0",
+   "wp0_oy0"
+  ],
+  "wp_Q1": [
+   "wp0_ox1",
+   "wp0_oy1"
+  ],
+  "wp_Q2": [
+   "wp0_ox2",
+   "wp0_oy2"
+  ],
+  "wp_Q3": [
+   "wp0_ox3",
+   "wp0_oy3"
+  ],
+  "wp_Q4": [
+   "wp0_ox4",
+   "wp0_oy4"
+  ],
+  "wp_Q5": [
+   "wp0_ox5",
+   "wp0_oy5"
+  ],
+  "wp_Q6": [
+   "wp0_ox6",
+   "wp0_oy6"
+  ],
+  "wp_Q7": [
+   "wp0_ox7",
+   "wp0_oy7"
+  ]
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "shC",
+   "pts": [
+    "hp_Q0",
+    "hp_Q1",
+    "hp_Q2",
+    "hp_Q3",
+    "hp_Q4",
+    "hp_Q5",
+    "hp_Q6",
+    "hp_Q7"
+   ],
+   "role": "good",
+   "fill": "good",
+   "fillOpacity": 0.2,
+   "stroke": false,
+   "layer": "back",
+   "visible": "hide<0.5 && wrong<0.5 && hp0_any"
+  },
+  {
+   "type": "polygon",
+   "id": "shW",
+   "pts": [
+    "wp_Q0",
+    "wp_Q1",
+    "wp_Q2",
+    "wp_Q3",
+    "wp_Q4",
+    "wp_Q5",
+    "wp_Q6",
+    "wp_Q7"
+   ],
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.22,
+   "stroke": false,
+   "layer": "back",
+   "visible": "hide<0.5 && wrong>0.5 && wp0_any"
+  },
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "segment",
+   "id": "lns",
+   "from": [
+    "L_x1",
+    "L_y1"
+   ],
+   "to": [
+    "L_x2",
+    "L_y2"
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "1>0 && L_vl>0.5 && strict<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "lnd",
+   "from": [
+    "L_x1",
+    "L_y1"
+   ],
+   "to": [
+    "L_x2",
+    "L_y2"
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "1>0 && L_vl>0.5 && strict>0.5",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "pxi",
+   "at": [
+    "xi",
+    0
+   ],
+   "r": 6,
+   "role": "flow",
+   "layer": "front",
+   "visible": "hx>0.5",
+   "label": {
+    "text": "({{xi|2}}, 0)",
+    "role": "flow",
+    "off": 16
+   }
+  },
+  {
+   "type": "point",
+   "id": "pyi",
+   "at": [
+    0,
+    "yi"
+   ],
+   "r": 6,
+   "role": "flow",
+   "layer": "front",
+   "visible": "hy>0.5",
+   "label": {
+    "text": "(0, {{yi|2}})",
+    "role": "flow",
+    "off": -16
+   }
+  },
+  {
+   "type": "point",
+   "id": "tg",
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "r": 8,
+   "role": "good",
+   "layer": "front",
+   "visible": "holds>0.5"
+  },
+  {
+   "type": "point",
+   "id": "tb",
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "r": 8,
+   "role": "bad",
+   "layer": "front",
+   "visible": "holds<0.5"
+  },
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    0,
+    7.4
+   ],
+   "text": "{{a|int}}x {{if b<0|−|+}} {{abs(b)|int}}y  {{if rel==0|<}}{{if rel==1|≤}}{{if rel==2|>}}{{if rel==3|≥}}  {{c|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "tt",
+   "at": [
+    0,
+    -7.4
+   ],
+   "text": "({{tx|int}}, {{ty|int}}):  {{f|int}} vs {{c|int}}  →  {{if holds>0.5|true ✓|false ✗}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "mm",
+   "at": [
+    0,
+    -6.0
+   ],
+   "text": "The shaded side disagrees with the test ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && mism>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Boundary and test",
+   "text": "\\(2x-3y<6\\). The boundary \\(2x-3y=6\\) crosses the axes at \\((3,0)\\) and \\((0,-2)\\). Because the sign is \\(<\\) the line is **dashed**. Test \\((0,0)\\): \\(0<6\\) is true, so shade the side with the origin.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": -3,
+      "c": 6,
+      "rel": 0,
+      "tx": 0,
+      "ty": 0,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "A point on the other side",
+   "text": "Test \\((4,0)\\): \\(8<6\\) is false, so \\((4,0)\\) is not shaded. Test \\((3,0)\\) on the line: \\(6<6\\) is false, which is why the dashed line is not part of the solution.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": -3,
+      "c": 6,
+      "rel": 0,
+      "tx": 4,
+      "ty": 0,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict.** Draw \\(5x-y<4\\). The test point is the origin. Which side will be shaded?",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": -1,
+      "c": 4,
+      "rel": 0,
+      "tx": 0,
+      "ty": 0,
+      "hide": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal",
+   "text": "\\((0,0)\\): \\(0<4\\) is true, so the **origin side** is shaded. Test \\((1,0)\\): \\(5<4\\) is false, so it is on the other side.",
+   "actions": [
+    {
+     "set": {
+      "a": 5,
+      "b": -1,
+      "c": 4,
+      "rel": 0,
+      "tx": 1,
+      "ty": 0,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Line through the origin",
+   "text": "\\(x+2y\\le0\\) passes through \\((0,0)\\), so the origin cannot be a test point. Use \\((1,0)\\): \\(1\\le0\\) false; \\((-2,0)\\): \\(-2\\le0\\) true; \\((2,-1)\\): \\(0\\le0\\) true. The line is **solid** because of \\(\\le\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 2,
+      "c": 0,
+      "rel": 1,
+      "tx": -2,
+      "ty": 0,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "With **Always shade above** on, \\(x+y<2\\) is shaded above the line. But \\((0,3)\\) gives \\(3<2\\), false, and it lies in the red region.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "rel": 0,
+      "tx": 0,
+      "ty": 3,
+      "hide": 0,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Which side?",
+   "prompt": "\\(5x-y<4\\). The origin gives \\(0<4\\). Which side is shaded?",
+   "options": [
+    {
+     "id": "o",
+     "label": "The side with the origin"
+    },
+    {
+     "id": "n",
+     "label": "The side without the origin"
+    }
+   ],
+   "answer": "o",
+   "hint": "Is the test inequality true at the origin?",
+   "explain": "\\(0<4\\) is true, so the origin side is shaded.",
+   "set": {
+    "a": 5,
+    "b": -1,
+    "c": 4,
+    "rel": 0,
+    "tx": 0,
+    "ty": 0,
+    "hide": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "y-intercept",
+   "prompt": "For \\(2x-3y<6\\) type the y-intercept of the boundary line.",
+   "answer": -2,
+   "hint": "Put \\(x=0\\) in \\(2x-3y=6\\).",
+   "explain": "\\(-3y=6\\) gives \\(y=-2\\): the point \\((0,-2)\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 2,
+    "b": -3,
+    "c": 6,
+    "rel": 0,
+    "tx": 0,
+    "ty": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Point test",
+   "prompt": "Is \\((4,0)\\) a solution of \\(2x-3y<6\\)?",
+   "options": [
+    {
+     "id": "y",
+     "label": "Yes"
+    },
+    {
+     "id": "n",
+     "label": "No"
+    }
+   ],
+   "answer": "n",
+   "hint": "Put \\(x=4,\\ y=0\\) into \\(2x-3y\\).",
+   "explain": "\\(8<6\\) is false, so \\((4,0)\\) is not a solution.",
+   "set": {
+    "a": 2,
+    "b": -3,
+    "c": 6,
+    "rel": 0,
+    "tx": 4,
+    "ty": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "Dashed or solid?",
+   "prompt": "\\(x+2y\\le0\\). Is the boundary line dashed or solid?",
+   "options": [
+    {
+     "id": "d",
+     "label": "Dashed"
+    },
+    {
+     "id": "s",
+     "label": "Solid"
+    }
+   ],
+   "answer": "s",
+   "hint": "Does \\(\\le\\) include the line?",
+   "explain": "\\(\\le\\) includes the boundary, so the line is solid.",
+   "set": {
+    "a": 1,
+    "b": 2,
+    "c": 0,
+    "rel": 1,
+    "tx": -2,
+    "ty": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Test point",
+   "value": "({{tx|int}}, {{ty|int}})",
+   "role": "hi"
+  },
+  {
+   "label": "ax + by",
+   "value": "{{f|int}}",
+   "role": "str"
+  },
+  {
+   "label": "Compare with c",
+   "value": "{{c|int}}",
+   "role": "flow"
+  },
+  {
+   "label": "Test",
+   "value": "{{if holds>0.5|true|false}}",
+   "role": "good",
+   "when": "holds>0.5"
+  },
+  {
+   "label": "Test",
+   "value": "{{if holds>0.5|true|false}}",
+   "role": "bad",
+   "when": "holds<0.5"
+  },
+  {
+   "label": "Boundary",
+   "value": "{{if strict>0.5|dashed|solid}}",
+   "role": "flow"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Boundary",
+   "tex": "ax+by=c",
+   "text": "Draw it dashed for < and >, solid for ≤ and ≥."
+  },
+  {
+   "title": "Test point",
+   "tex": "(x_0,y_0)\\ \\text{in}\\ ax+by\\ \\square\\ c",
+   "text": "If true shade its side; if false shade the other side. Use (0,0) unless the line passes through it."
+  }
+ ],
+ "takeaways": [
+  "**Draw the boundary** from its two intercepts.",
+  "**Test a point** (the origin if the line misses it).",
+  "**True:** shade that side. **False:** shade the other side."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Drag the amber point across the line and watch the test change from true to false."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "2x−3y < 6",
+   "values": {
+    "a": 2,
+    "b": -3,
+    "c": 6,
+    "rel": 0,
+    "tx": 0,
+    "ty": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "5x−y < 4",
+   "values": {
+    "a": 5,
+    "b": -1,
+    "c": 4,
+    "rel": 0,
+    "tx": 0,
+    "ty": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "x+2y ≤ 0",
+   "values": {
+    "a": 1,
+    "b": 2,
+    "c": 0,
+    "rel": 1,
+    "tx": -2,
+    "ty": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "drag": {
+    "tx": "round(px)",
+    "ty": "round(py)"
+   },
+   "role": "hi",
+   "label": "Drag the test point"
+  }
+ ]
+}

@@ -1,0 +1,777 @@
+{
+ "id": "g10-math-c4-writesystem",
+ "title": "Write the system",
+ "summary": "Read the inequalities of a region from its picture.",
+ "alt": "Write the system: Read the inequalities of a region from its picture.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -1.5,
+   8.5
+  ],
+  "y": [
+   -3.9,
+   5.9
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The numbers and the inequality that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Boundary / line",
+   "color": "#0E7C86",
+   "text": "The boundary: the line, the roots or the end points.",
+   "legend": true
+  },
+  "good": {
+   "label": "Solution",
+   "color": "#2E7D32",
+   "text": "The values that satisfy the inequality.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Excluded / wrong",
+   "color": "#C0392B",
+   "text": "Values that fail, or a wrong rule.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The point or value to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "reg",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "Rectangle"
+    },
+    {
+     "value": 2,
+     "label": "Triangle 1"
+    },
+    {
+     "value": 3,
+     "label": "Triangle 2"
+    }
+   ],
+   "default": 1,
+   "group": "Region"
+  },
+  {
+   "id": "tx",
+   "label": "Test point x",
+   "min": -1,
+   "max": 8,
+   "step": 0.5,
+   "default": 4,
+   "group": "Test point",
+   "role": "hi",
+   "hint": "Or drag the amber point."
+  },
+  {
+   "id": "ty",
+   "label": "Test point y",
+   "min": -3,
+   "max": 5,
+   "step": 0.5,
+   "default": 2.5,
+   "group": "Test point",
+   "role": "hi"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the inequalities (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict",
+   "hint": "Hides the answer so you can write the system first."
+  }
+ ],
+ "derived": {
+  "nv": "reg==1 ? 4 : 3",
+  "vx0": "(reg==1 ? 2 : (reg==2 ? 3 : 2))",
+  "vy0": "(reg==1 ? 1 : (reg==2 ? 0 : 1))",
+  "V0": [
+   "vx0",
+   "vy0"
+  ],
+  "vx1": "(reg==1 ? 2 : (reg==2 ? 3 : 2))",
+  "vy1": "(reg==1 ? 4 : (reg==2 ? 2 : 3))",
+  "V1": [
+   "vx1",
+   "vy1"
+  ],
+  "vx2": "(reg==1 ? 6 : (reg==2 ? 0 : 4))",
+  "vy2": "(reg==1 ? 4 : (reg==2 ? -2 : 1))",
+  "V2": [
+   "vx2",
+   "vy2"
+  ],
+  "vx3": "(reg==1 ? 6 : (reg==2 ? 0 : 4))",
+  "vy3": "(reg==1 ? 1 : (reg==2 ? -2 : 1))",
+  "V3": [
+   "vx3",
+   "vy3"
+  ],
+  "a0": "(reg==1 ? 1 : (reg==2 ? 1 : 1))",
+  "b0": "(reg==1 ? 0 : (reg==2 ? 0 : 0))",
+  "c0": "(reg==1 ? 2 : (reg==2 ? 3 : 2))",
+  "r0": "(reg==1 ? 3 : (reg==2 ? 1 : 3))",
+  "f0": "a0*tx+b0*ty-c0",
+  "h0": "r0==0 ? (f0<0?1:0) : (r0==1 ? (f0<=0?1:0) : (r0==2 ? (f0>0?1:0) : (f0>=0?1:0)))",
+  "a1": "(reg==1 ? 1 : (reg==2 ? 2 : 0))",
+  "b1": "(reg==1 ? 0 : (reg==2 ? -3 : 1))",
+  "c1": "(reg==1 ? 6 : (reg==2 ? 6 : 1))",
+  "r1": "(reg==1 ? 1 : (reg==2 ? 1 : 3))",
+  "f1": "a1*tx+b1*ty-c1",
+  "h1": "r1==0 ? (f1<0?1:0) : (r1==1 ? (f1<=0?1:0) : (r1==2 ? (f1>0?1:0) : (f1>=0?1:0)))",
+  "a2": "(reg==1 ? 0 : (reg==2 ? 4 : 1))",
+  "b2": "(reg==1 ? 1 : (reg==2 ? -3 : 1))",
+  "c2": "(reg==1 ? 1 : (reg==2 ? 6 : 5))",
+  "r2": "(reg==1 ? 3 : (reg==2 ? 3 : 1))",
+  "f2": "a2*tx+b2*ty-c2",
+  "h2": "r2==0 ? (f2<0?1:0) : (r2==1 ? (f2<=0?1:0) : (r2==2 ? (f2>0?1:0) : (f2>=0?1:0)))",
+  "a3": "(reg==1 ? 0 : (reg==2 ? 0 : 0))",
+  "b3": "(reg==1 ? 1 : (reg==2 ? 0 : 0))",
+  "c3": "(reg==1 ? 4 : (reg==2 ? -1 : -1))",
+  "r3": "(reg==1 ? 1 : (reg==2 ? 3 : 3))",
+  "f3": "a3*tx+b3*ty-c3",
+  "h3": "r3==0 ? (f3<0?1:0) : (r3==1 ? (f3<=0?1:0) : (r3==2 ? (f3>0?1:0) : (f3>=0?1:0)))",
+  "all": "h0*h1*h2*h3"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "polygon",
+   "id": "reg",
+   "pts": [
+    "V0",
+    "V1",
+    "V2",
+    "V3"
+   ],
+   "role": "flow",
+   "fill": "good",
+   "fillOpacity": 0.22,
+   "strokeWidth": 4
+  },
+  {
+   "type": "point",
+   "id": "v1_0",
+   "at": [
+    2,
+    1
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==1",
+   "label": {
+    "text": "(2, 1)",
+    "role": "flow",
+    "off": 17,
+    "dx": -6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v1_1",
+   "at": [
+    2,
+    4
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==1",
+   "label": {
+    "text": "(2, 4)",
+    "role": "flow",
+    "off": -17,
+    "dx": -6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v1_2",
+   "at": [
+    6,
+    4
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==1",
+   "label": {
+    "text": "(6, 4)",
+    "role": "flow",
+    "off": -17,
+    "dx": 6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v1_3",
+   "at": [
+    6,
+    1
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==1",
+   "label": {
+    "text": "(6, 1)",
+    "role": "flow",
+    "off": 17,
+    "dx": 6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v2_0",
+   "at": [
+    3,
+    0
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==2",
+   "label": {
+    "text": "(3, 0)",
+    "role": "flow",
+    "off": -17,
+    "dx": 6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v2_1",
+   "at": [
+    3,
+    2
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==2",
+   "label": {
+    "text": "(3, 2)",
+    "role": "flow",
+    "off": -17,
+    "dx": 6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v2_2",
+   "at": [
+    0,
+    -2
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==2",
+   "label": {
+    "text": "(0, -2)",
+    "role": "flow",
+    "off": 17,
+    "dx": -6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v3_0",
+   "at": [
+    2,
+    1
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==3",
+   "label": {
+    "text": "(2, 1)",
+    "role": "flow",
+    "off": 17,
+    "dx": -6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v3_1",
+   "at": [
+    2,
+    3
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==3",
+   "label": {
+    "text": "(2, 3)",
+    "role": "flow",
+    "off": -17,
+    "dx": -6
+   }
+  },
+  {
+   "type": "point",
+   "id": "v3_2",
+   "at": [
+    4,
+    1
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "reg==3",
+   "label": {
+    "text": "(4, 1)",
+    "role": "flow",
+    "off": 17,
+    "dx": 6
+   }
+  },
+  {
+   "type": "point",
+   "id": "tg",
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "r": 8,
+   "role": "good",
+   "layer": "front",
+   "visible": "all>0.5"
+  },
+  {
+   "type": "point",
+   "id": "tb",
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "r": 8,
+   "role": "bad",
+   "layer": "front",
+   "visible": "all<0.5"
+  },
+  {
+   "type": "text",
+   "id": "tt",
+   "at": [
+    3.5,
+    -3.1
+   ],
+   "text": "({{tx|2}}, {{ty|2}}):  {{if all>0.5|inside the region ✓|outside the region ✗}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Rectangle",
+   "text": "The rectangle has corners \\((2,1),(2,4),(6,4),(6,1)\\). Its sides are \\(x=2,\\ x=6,\\ y=1,\\ y=4\\). The inside is to the right of \\(x=2\\), to the left of \\(x=6\\), above \\(y=1\\) and below \\(y=4\\): \\(x\\ge2,\\ x\\le6,\\ y\\ge1,\\ y\\le4\\).",
+   "actions": [
+    {
+     "set": {
+      "reg": 1,
+      "tx": 4,
+      "ty": 2.5,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict.** The triangle has corners \\((3,0),(3,2),(0,-2)\\). Find the equation of the slanted side through \\((3,0)\\) and \\((0,-2)\\), then decide which sign points to the inside.",
+   "actions": [
+    {
+     "set": {
+      "reg": 2,
+      "tx": 2,
+      "ty": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: triangle 1",
+   "text": "The slope is \\(\\dfrac23\\), so the line is \\(2x-3y=6\\). The other slanted side is \\(4x-3y=6\\). With the interior point \\((2,0)\\): \\(4\\le6\\) and \\(8\\ge6\\), so the system is \\(x\\le3,\\ 2x-3y\\le6,\\ 4x-3y\\ge6\\).",
+   "actions": [
+    {
+     "set": {
+      "reg": 2,
+      "tx": 2,
+      "ty": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Triangle 2",
+   "text": "Corners \\((2,1),(2,3),(4,1)\\). The slanted side is \\(x+y=5\\). Interior point \\((3,1.5)\\): \\(4.5\\le5\\). The system is \\(x\\ge2,\\ y\\ge1,\\ x+y\\le5\\).",
+   "actions": [
+    {
+     "set": {
+      "reg": 3,
+      "tx": 3,
+      "ty": 1.5,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A point outside",
+   "text": "Move the test point to \\((1,2)\\) in triangle 2: \\(x\\ge2\\) fails, so the point is **outside** the region. One failed inequality is enough.",
+   "actions": [
+    {
+     "set": {
+      "reg": 3,
+      "tx": 1,
+      "ty": 2,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Slanted side",
+   "prompt": "The line through \\((3,0)\\) and \\((0,-2)\\) is \\(2x-3y=6\\). The interior point is \\((2,0)\\). Which inequality describes the triangle?",
+   "options": [
+    {
+     "id": "le",
+     "label": "\\(2x-3y\\le6\\)"
+    },
+    {
+     "id": "ge",
+     "label": "\\(2x-3y\\ge6\\)"
+    },
+    {
+     "id": "odd",
+     "label": "\\(3x-2y\\le6\\)"
+    }
+   ],
+   "answer": "le",
+   "hint": "Put \\((2,0)\\) into \\(2x-3y\\).",
+   "explain": "\\(2(2)-0=4\\le6\\), so the inside satisfies \\(2x-3y\\le6\\).",
+   "set": {
+    "reg": 2,
+    "tx": 2,
+    "ty": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Write the rectangle",
+   "prompt": "Which system describes the rectangle with corners \\((2,1),(2,4),(6,4),(6,1)\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "\\(2\\le x\\le6,\\ 1\\le y\\le4\\)"
+    },
+    {
+     "id": "b",
+     "label": "\\(1\\le x\\le4,\\ 2\\le y\\le6\\)"
+    },
+    {
+     "id": "c",
+     "label": "\\(x\\le2\\) or \\(x\\ge6\\)"
+    }
+   ],
+   "answer": "a",
+   "hint": "The x-values run from 2 to 6.",
+   "explain": "\\(x\\) runs from 2 to 6 and \\(y\\) from 1 to 4.",
+   "set": {
+    "reg": 1,
+    "tx": 4,
+    "ty": 2.5,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "The number c",
+   "prompt": "The slanted side \\(4x-3y\\ge c\\) passes through \\((3,2)\\). Type \\(c\\).",
+   "answer": 6,
+   "hint": "\\(c=4\\times3-3\\times2\\).",
+   "explain": "\\(12-6=6\\).",
+   "tolerance": 0.01,
+   "set": {
+    "reg": 2,
+    "tx": 2,
+    "ty": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "Triangle 2",
+   "prompt": "Which inequality describes the slanted side of the triangle with corners \\((2,1),(2,3),(4,1)\\), with the inside below it?",
+   "options": [
+    {
+     "id": "a",
+     "label": "\\(x+y\\le5\\)"
+    },
+    {
+     "id": "b",
+     "label": "\\(x+y\\ge5\\)"
+    },
+    {
+     "id": "c",
+     "label": "\\(x-y\\le1\\)"
+    }
+   ],
+   "answer": "a",
+   "hint": "The line is \\(x+y=5\\). Test the interior point \\((3,1.5)\\).",
+   "explain": "\\(3+1.5=4.5\\le5\\).",
+   "set": {
+    "reg": 3,
+    "tx": 3,
+    "ty": 1.5,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Inequality 1",
+   "value": "x ≥ 2   {{if h0>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==1 && h0>0.5"
+  },
+  {
+   "label": "Inequality 1",
+   "value": "x ≥ 2   {{if h0>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==1 && h0<0.5"
+  },
+  {
+   "label": "Inequality 2",
+   "value": "x ≤ 6   {{if h1>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==1 && h1>0.5"
+  },
+  {
+   "label": "Inequality 2",
+   "value": "x ≤ 6   {{if h1>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==1 && h1<0.5"
+  },
+  {
+   "label": "Inequality 3",
+   "value": "y ≥ 1   {{if h2>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==1 && h2>0.5"
+  },
+  {
+   "label": "Inequality 3",
+   "value": "y ≥ 1   {{if h2>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==1 && h2<0.5"
+  },
+  {
+   "label": "Inequality 4",
+   "value": "y ≤ 4   {{if h3>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==1 && h3>0.5"
+  },
+  {
+   "label": "Inequality 4",
+   "value": "y ≤ 4   {{if h3>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==1 && h3<0.5"
+  },
+  {
+   "label": "Inequality 1",
+   "value": "x ≤ 3   {{if h0>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==2 && h0>0.5"
+  },
+  {
+   "label": "Inequality 1",
+   "value": "x ≤ 3   {{if h0>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==2 && h0<0.5"
+  },
+  {
+   "label": "Inequality 2",
+   "value": "2x − 3y ≤ 6   {{if h1>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==2 && h1>0.5"
+  },
+  {
+   "label": "Inequality 2",
+   "value": "2x − 3y ≤ 6   {{if h1>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==2 && h1<0.5"
+  },
+  {
+   "label": "Inequality 3",
+   "value": "4x − 3y ≥ 6   {{if h2>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==2 && h2>0.5"
+  },
+  {
+   "label": "Inequality 3",
+   "value": "4x − 3y ≥ 6   {{if h2>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==2 && h2<0.5"
+  },
+  {
+   "label": "Inequality 1",
+   "value": "x ≥ 2   {{if h0>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==3 && h0>0.5"
+  },
+  {
+   "label": "Inequality 1",
+   "value": "x ≥ 2   {{if h0>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==3 && h0<0.5"
+  },
+  {
+   "label": "Inequality 2",
+   "value": "y ≥ 1   {{if h1>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==3 && h1>0.5"
+  },
+  {
+   "label": "Inequality 2",
+   "value": "y ≥ 1   {{if h1>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==3 && h1<0.5"
+  },
+  {
+   "label": "Inequality 3",
+   "value": "x + y ≤ 5   {{if h2>0.5|✓|✗}}",
+   "role": "good",
+   "when": "hide<0.5 && reg==3 && h2>0.5"
+  },
+  {
+   "label": "Inequality 3",
+   "value": "x + y ≤ 5   {{if h2>0.5|✓|✗}}",
+   "role": "bad",
+   "when": "hide<0.5 && reg==3 && h2<0.5"
+  },
+  {
+   "label": "Test point",
+   "value": "({{tx|2}}, {{ty|2}})",
+   "role": "hi"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "From the picture",
+   "tex": "ax+by=c",
+   "text": "Find the equation of each side from two points on it."
+  },
+  {
+   "title": "Choose the sign",
+   "tex": "ax_0+by_0\\ \\square\\ c",
+   "text": "Put an inside point (x₀, y₀) in. The sign that is true there is the sign to use."
+  }
+ ],
+ "takeaways": [
+  "**Find each side's equation** from two points.",
+  "**Use an inside point** to choose the sign.",
+  "**A point is inside** only if every inequality is true."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Write the inequalities first, then switch the hide toggle off and compare."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "Rectangle",
+   "values": {
+    "reg": 1,
+    "tx": 4,
+    "ty": 2.5,
+    "hide": 0
+   }
+  },
+  {
+   "name": "Triangle 1",
+   "values": {
+    "reg": 2,
+    "tx": 2,
+    "ty": 0,
+    "hide": 0
+   }
+  },
+  {
+   "name": "Triangle 2",
+   "values": {
+    "reg": 3,
+    "tx": 3,
+    "ty": 1.5,
+    "hide": 0
+   }
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "tx",
+    "ty"
+   ],
+   "drag": {
+    "tx": "round(px*2)/2",
+    "ty": "round(py*2)/2"
+   },
+   "role": "hi",
+   "label": "Drag the test point"
+  }
+ ]
+}

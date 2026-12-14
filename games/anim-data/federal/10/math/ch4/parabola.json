@@ -1,0 +1,813 @@
+{
+ "id": "g10-math-c4-parabola",
+ "title": "Parabola sign sweep",
+ "summary": "Read the sign of a quadratic from its graph and write the solution set.",
+ "alt": "Parabola sign sweep: Read the sign of a quadratic from its graph and write the solution set.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -14,
+   14
+  ],
+  "y": [
+   -17.5,
+   17.5
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The numbers and the inequality that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Boundary / line",
+   "color": "#0E7C86",
+   "text": "The boundary: the line, the roots or the end points.",
+   "legend": true
+  },
+  "good": {
+   "label": "Solution",
+   "color": "#2E7D32",
+   "text": "The values that satisfy the inequality.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Excluded / wrong",
+   "color": "#C0392B",
+   "text": "Values that fail, or a wrong rule.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The point or value to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "r1",
+   "label": "Root 1",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": -2,
+   "group": "y = a(x − r₁)(x − r₂)",
+   "role": "flow"
+  },
+  {
+   "id": "r2",
+   "label": "Root 2",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 6,
+   "group": "y = a(x − r₁)(x − r₂)",
+   "role": "flow"
+  },
+  {
+   "id": "sy",
+   "label": "Opening",
+   "type": "choice",
+   "options": [
+    {
+     "value": -1,
+     "label": "Down (a = −1)"
+    },
+    {
+     "value": 1,
+     "label": "Up (a = +1)"
+    }
+   ],
+   "default": 1,
+   "group": "y = a(x − r₁)(x − r₂)"
+  },
+  {
+   "id": "rel",
+   "label": "Inequality",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "y > 0"
+    },
+    {
+     "value": 1,
+     "label": "y < 0"
+    },
+    {
+     "value": 2,
+     "label": "y ≥ 0"
+    },
+    {
+     "value": 3,
+     "label": "y ≤ 0"
+    }
+   ],
+   "default": 0,
+   "group": "Question"
+  },
+  {
+   "id": "x0",
+   "label": "Test point x",
+   "min": -12,
+   "max": 12,
+   "step": 0.5,
+   "default": 0,
+   "group": "Sweep",
+   "role": "hi",
+   "hint": "Slide the test point along the x-axis."
+  },
+  {
+   "id": "hide",
+   "label": "Hide the solution (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict",
+   "hint": "Hides the green parts and the solution set."
+  },
+  {
+   "id": "wrong",
+   "label": "Between the roots always",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to see what goes wrong when you always shade between the roots."
+  }
+ ],
+ "derived": {
+  "lo": "min(r1,r2)",
+  "hi": "max(r1,r2)",
+  "w": "hi-lo",
+  "sc": "max(1, (w*w/4)/16)",
+  "yv": "sy*(x0-r1)*(x0-r2)",
+  "cy": "clamp(yv/sc,-16.5,16.5)",
+  "wantPos": "(rel==0||rel==2) ? 1 : 0",
+  "incl": "rel>=2 ? 1 : 0",
+  "outT": "sy>0 ? wantPos : 1-wantPos",
+  "outOK": "wrong>0.5 ? 0 : outT",
+  "inOK": "1-outOK",
+  "holds": "rel==0 ? (yv>0?1:0) : (rel==1 ? (yv<0?1:0) : (rel==2 ? (yv>=0?1:0) : (yv<=0?1:0)))",
+  "inS": "(x0>lo && x0<hi) ? 1 : 0",
+  "outS": "(x0<lo || x0>hi) ? 1 : 0",
+  "rtS": "(x0==lo || x0==hi) ? 1 : 0",
+  "shown": "((inS>0.5 && inOK>0.5) || (outS>0.5 && outOK>0.5) || (rtS>0.5 && incl>0.5)) ? 1 : 0",
+  "mism": "shown!=holds ? 1 : 0",
+  "gap": "hi>lo ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "plot",
+   "id": "par",
+   "fn": "clamp(sy*(x-r1)*(x-r2)/sc,-40,40)",
+   "var": "x",
+   "domain": [
+    -14,
+    14
+   ],
+   "samples": 240,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "gl",
+   "from": [
+    -14,
+    0
+   ],
+   "to": [
+    "lo",
+    0
+   ],
+   "role": "good",
+   "strokeWidth": 9,
+   "layer": "front",
+   "visible": "hide<0.5 && wrong<0.5 && outOK>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "gr",
+   "from": [
+    "hi",
+    0
+   ],
+   "to": [
+    14,
+    0
+   ],
+   "role": "good",
+   "strokeWidth": 9,
+   "layer": "front",
+   "visible": "hide<0.5 && wrong<0.5 && outOK>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "gm",
+   "from": [
+    "lo",
+    0
+   ],
+   "to": [
+    "hi",
+    0
+   ],
+   "role": "good",
+   "strokeWidth": 9,
+   "layer": "front",
+   "visible": "hide<0.5 && wrong<0.5 && inOK>0.5 && gap>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bm",
+   "from": [
+    "lo",
+    0
+   ],
+   "to": [
+    "hi",
+    0
+   ],
+   "role": "bad",
+   "strokeWidth": 9,
+   "layer": "front",
+   "visible": "hide<0.5 && wrong>0.5 && gap>0.5"
+  },
+  {
+   "type": "point",
+   "id": "rc1",
+   "at": [
+    "lo",
+    0
+   ],
+   "r": 7,
+   "role": "flow",
+   "layer": "front",
+   "visible": "hide<0.5 && incl>0.5"
+  },
+  {
+   "type": "point",
+   "id": "rc2",
+   "at": [
+    "hi",
+    0
+   ],
+   "r": 7,
+   "role": "flow",
+   "layer": "front",
+   "visible": "hide<0.5 && incl>0.5 && gap>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ro1",
+   "c": [
+    "lo",
+    0
+   ],
+   "r": 0.5,
+   "role": "flow",
+   "fill": false,
+   "strokeWidth": 3,
+   "layer": "front",
+   "visible": "hide<0.5 && incl<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ro2",
+   "c": [
+    "hi",
+    0
+   ],
+   "r": 0.5,
+   "role": "flow",
+   "fill": false,
+   "strokeWidth": 3,
+   "layer": "front",
+   "visible": "hide<0.5 && incl<0.5 && gap>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "drop",
+   "from": [
+    "x0",
+    0
+   ],
+   "to": [
+    "x0",
+    "cy"
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "P",
+   "at": [
+    "x0",
+    "cy"
+   ],
+   "r": 8,
+   "role": "hi",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "top",
+   "at": [
+    0,
+    15.6
+   ],
+   "text": "y = {{if sy<0|−}}(x {{if r1>0|−|+}} {{abs(r1)|int}})(x {{if r2>0|−|+}} {{abs(r2)|int}})   {{if rel==0|>}}{{if rel==1|<}}{{if rel==2|≥}}{{if rel==3|≤}}  0",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "sa_good",
+   "at": [
+    0,
+    -15.6
+   ],
+   "text": "x < {{lo|int}}   or   x > {{hi|int}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && outOK>0.5 && incl<0.5"
+  },
+  {
+   "type": "text",
+   "id": "sb_good",
+   "at": [
+    0,
+    -15.6
+   ],
+   "text": "x ≤ {{lo|int}}   or   x ≥ {{hi|int}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && outOK>0.5 && incl>0.5"
+  },
+  {
+   "type": "text",
+   "id": "sc_good",
+   "at": [
+    0,
+    -15.6
+   ],
+   "text": "{{lo|int}} < x < {{hi|int}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && inOK>0.5 && incl<0.5"
+  },
+  {
+   "type": "text",
+   "id": "sd_good",
+   "at": [
+    0,
+    -15.6
+   ],
+   "text": "{{lo|int}} ≤ x ≤ {{hi|int}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && inOK>0.5 && incl>0.5"
+  },
+  {
+   "type": "text",
+   "id": "sa_bad",
+   "at": [
+    0,
+    -15.6
+   ],
+   "text": "x < {{lo|int}}   or   x > {{hi|int}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5 && outOK>0.5 && incl<0.5"
+  },
+  {
+   "type": "text",
+   "id": "sb_bad",
+   "at": [
+    0,
+    -15.6
+   ],
+   "text": "x ≤ {{lo|int}}   or   x ≥ {{hi|int}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5 && outOK>0.5 && incl>0.5"
+  },
+  {
+   "type": "text",
+   "id": "sc_bad",
+   "at": [
+    0,
+    -15.6
+   ],
+   "text": "{{lo|int}} < x < {{hi|int}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5 && inOK>0.5 && incl<0.5"
+  },
+  {
+   "type": "text",
+   "id": "sd_bad",
+   "at": [
+    0,
+    -15.6
+   ],
+   "text": "{{lo|int}} ≤ x ≤ {{hi|int}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5 && inOK>0.5 && incl>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The graph",
+   "text": "\\(y=(x+2)(x-6)=x^2-4x-12\\) opens up and cuts the x-axis at the **roots** \\(-2\\) and \\(6\\). Move the test point: \\(x=-3\\) gives \\(y=9>0\\), \\(x=0\\) gives \\(y=-12<0\\), \\(x=2\\) is the vertex \\(y=-16\\).",
+   "actions": [
+    {
+     "set": {
+      "r1": -2,
+      "r2": 6,
+      "sy": 1,
+      "rel": 0,
+      "x0": -3,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Positive outside",
+   "text": "\\(y>0\\) where the graph is **above** the axis: \\(x<-2\\) or \\(x>6\\). The roots themselves give \\(y=0\\), so they are left out (open circles).",
+   "actions": [
+    {
+     "set": {
+      "r1": -2,
+      "r2": 6,
+      "sy": 1,
+      "rel": 0,
+      "x0": 7,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict.** For \\(y=(x+2)(x-6)\\) where is \\(y<0\\)? Look at where the graph is below the x-axis.",
+   "actions": [
+    {
+     "set": {
+      "r1": -2,
+      "r2": 6,
+      "sy": 1,
+      "rel": 1,
+      "x0": 0,
+      "hide": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal: between the roots",
+   "text": "\\(y<0\\) only for \\(-2<x<6\\), between the roots. The graph is below the axis there. For \\(y\\le0\\) the roots are included: \\(-2\\le x\\le6\\).",
+   "actions": [
+    {
+     "set": {
+      "r1": -2,
+      "r2": 6,
+      "sy": 1,
+      "rel": 1,
+      "x0": 0,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Opens down",
+   "text": "For \\(y=-(x+2)(x-6)\\) the parabola opens **down**. Now \\(y>0\\) between the roots: \\(-2<x<6\\). Always look at the opening before you shade.",
+   "actions": [
+    {
+     "set": {
+      "r1": -2,
+      "r2": 6,
+      "sy": -1,
+      "rel": 0,
+      "x0": 2,
+      "hide": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "With **Between the roots always** on, the up-opening parabola and \\(y>0\\) are shaded between \\(-2\\) and \\(6\\), but the test point \\(x=0\\) gives \\(y=-12\\), which is not \\(>0\\).",
+   "actions": [
+    {
+     "set": {
+      "r1": -2,
+      "r2": 6,
+      "sy": 1,
+      "rel": 0,
+      "x0": 0,
+      "hide": 0,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Where is y < 0?",
+   "prompt": "\\(y=(x+2)(x-6)\\). For which \\(x\\) is \\(y<0\\)?",
+   "options": [
+    {
+     "id": "out",
+     "label": "\\(x<-2\\) or \\(x>6\\)"
+    },
+    {
+     "id": "in",
+     "label": "\\(-2<x<6\\)"
+    },
+    {
+     "id": "l",
+     "label": "\\(x<-2\\)"
+    },
+    {
+     "id": "r",
+     "label": "\\(x>6\\)"
+    }
+   ],
+   "answer": "in",
+   "hint": "Is the graph above or below the axis between the roots?",
+   "explain": "Between the roots the graph is below the axis, so \\(y<0\\) for \\(-2<x<6\\).",
+   "set": {
+    "r1": -2,
+    "r2": 6,
+    "sy": 1,
+    "rel": 1,
+    "x0": 0,
+    "hide": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Vertex value",
+   "prompt": "For \\(y=(x+2)(x-6)\\) type \\(y\\) at \\(x=2\\).",
+   "answer": -16,
+   "hint": "\\(y=(2+2)(2-6)\\).",
+   "explain": "\\(4\\times(-4)=-16\\): the lowest point.",
+   "tolerance": 0.01,
+   "set": {
+    "r1": -2,
+    "r2": 6,
+    "sy": 1,
+    "rel": 0,
+    "x0": 2,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Opens down",
+   "prompt": "\\(y=-(x+2)(x-6)\\). For which \\(x\\) is \\(y>0\\)?",
+   "options": [
+    {
+     "id": "out",
+     "label": "\\(x<-2\\) or \\(x>6\\)"
+    },
+    {
+     "id": "in",
+     "label": "\\(-2<x<6\\)"
+    }
+   ],
+   "answer": "in",
+   "hint": "Which way does the parabola open?",
+   "explain": "It opens down, so it is above the axis between the roots.",
+   "set": {
+    "r1": -2,
+    "r2": 6,
+    "sy": -1,
+    "rel": 0,
+    "x0": 2,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Test value",
+   "prompt": "For \\(y=(x+2)(x-6)\\) type \\(y\\) at \\(x=7\\).",
+   "answer": 9,
+   "hint": "\\(y=(7+2)(7-6)\\).",
+   "explain": "\\(9\\times1=9>0\\): outside the roots, \\(y\\) is positive.",
+   "tolerance": 0.01,
+   "set": {
+    "r1": -2,
+    "r2": 6,
+    "sy": 1,
+    "rel": 0,
+    "x0": 7,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c5",
+   "type": "choice",
+   "title": "Closed or open?",
+   "prompt": "\\(y\\le0\\) for \\(y=(x+2)(x-6)\\). Which is the solution?",
+   "options": [
+    {
+     "id": "a",
+     "label": "\\(-2<x<6\\)"
+    },
+    {
+     "id": "b",
+     "label": "\\(-2\\le x\\le6\\)"
+    },
+    {
+     "id": "c",
+     "label": "\\(x\\le-2\\) or \\(x\\ge6\\)"
+    }
+   ],
+   "answer": "b",
+   "hint": "\\(\\le\\) includes the points where \\(y=0\\).",
+   "explain": "The roots give \\(y=0\\), which is allowed, so both end points are included.",
+   "set": {
+    "r1": -2,
+    "r2": 6,
+    "sy": 1,
+    "rel": 3,
+    "x0": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Roots",
+   "value": "{{lo|int}} and {{hi|int}}",
+   "role": "flow"
+  },
+  {
+   "label": "x",
+   "value": "{{x0|2}}",
+   "role": "hi"
+  },
+  {
+   "label": "y at x",
+   "value": "{{yv|2}}",
+   "role": "hi"
+  },
+  {
+   "label": "True here?",
+   "value": "{{if holds>0.5|yes|no}}",
+   "role": "good",
+   "when": "hide<0.5 && holds>0.5"
+  },
+  {
+   "label": "True here?",
+   "value": "{{if holds>0.5|yes|no}}",
+   "role": "bad",
+   "when": "hide<0.5 && holds<0.5"
+  },
+  {
+   "label": "Graph scale",
+   "value": "squeezed ÷ {{sc|1}}",
+   "role": "muted",
+   "when": "sc>1.01"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Factor form",
+   "tex": "y=a(x-r_1)(x-r_2)",
+   "text": "The roots are r₁ and r₂. a>0 opens up, a<0 opens down."
+  },
+  {
+   "title": "Sign of y",
+   "tex": "a>0:\\ y>0\\ \\text{outside},\\ y<0\\ \\text{between}",
+   "text": "For a<0 the two cases swap."
+  }
+ ],
+ "takeaways": [
+  "**Find the roots** (zeros).",
+  "**Look at the opening** (up or down).",
+  "**Above the axis** is \\(y>0\\), **below** is \\(y<0\\); \\(\\le,\\ge\\) include the roots."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Move the roots apart and together. Then switch the opening to Down and watch the green parts swap."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "x²−4x−12 > 0",
+   "values": {
+    "r1": -2,
+    "r2": 6,
+    "sy": 1,
+    "rel": 0,
+    "x0": -3,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "x²−4x−12 < 0",
+   "values": {
+    "r1": -2,
+    "r2": 6,
+    "sy": 1,
+    "rel": 1,
+    "x0": 0,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "x²−4x−12 ≤ 0",
+   "values": {
+    "r1": -2,
+    "r2": 6,
+    "sy": 1,
+    "rel": 3,
+    "x0": 2,
+    "hide": 0,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "Opens down",
+   "values": {
+    "r1": -2,
+    "r2": 6,
+    "sy": -1,
+    "rel": 0,
+    "x0": 2,
+    "hide": 0,
+    "wrong": 0
+   }
+  }
+ ]
+}

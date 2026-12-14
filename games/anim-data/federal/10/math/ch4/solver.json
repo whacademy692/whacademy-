@@ -1,0 +1,773 @@
+{
+ "id": "g10-math-c4-solver",
+ "title": "Inequality solver",
+ "summary": "Solve a linear inequality step by step and check it with a test value.",
+ "alt": "Inequality solver: Solve a linear inequality step by step and check it with a test value.",
+ "autoGrid": false,
+ "defaultTab": "formula",
+ "world": {
+  "x": [
+   -13,
+   13
+  ],
+  "y": [
+   -9.5,
+   10
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The numbers and the inequality that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Boundary / line",
+   "color": "#0E7C86",
+   "text": "The boundary: the line, the roots or the end points.",
+   "legend": true
+  },
+  "good": {
+   "label": "Solution",
+   "color": "#2E7D32",
+   "text": "The values that satisfy the inequality.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Excluded / wrong",
+   "color": "#C0392B",
+   "text": "Values that fail, or a wrong rule.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The point or value to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (x on the left)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 6,
+   "group": "Left side: ax + b",
+   "role": "str"
+  },
+  {
+   "id": "b",
+   "label": "b (number on the left)",
+   "min": -20,
+   "max": 20,
+   "step": 1,
+   "default": -7,
+   "group": "Left side: ax + b",
+   "role": "str"
+  },
+  {
+   "id": "c",
+   "label": "c (x on the right)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 2,
+   "group": "Right side: cx + d",
+   "role": "flow"
+  },
+  {
+   "id": "d",
+   "label": "d (number on the right)",
+   "min": -20,
+   "max": 20,
+   "step": 1,
+   "default": 17,
+   "group": "Right side: cx + d",
+   "role": "flow"
+  },
+  {
+   "id": "rel",
+   "label": "Sign",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "<"
+    },
+    {
+     "value": 1,
+     "label": "≤"
+    },
+    {
+     "value": 2,
+     "label": ">"
+    },
+    {
+     "value": 3,
+     "label": "≥"
+    }
+   ],
+   "default": 3,
+   "group": "Inequality sign"
+  },
+  {
+   "id": "xt",
+   "label": "Test value of x",
+   "min": -10,
+   "max": 10,
+   "step": 1,
+   "default": 6,
+   "group": "Check",
+   "role": "hi",
+   "hint": "Put a number into the original inequality."
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict",
+   "hint": "Hides the steps and the solution set."
+  },
+  {
+   "id": "never",
+   "label": "Never flip the sign",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Switch on to divide by a negative number without flipping."
+  }
+ ],
+ "derived": {
+  "A": "a-c",
+  "B": "d-b",
+  "has": "(a-c)!=0 ? 1 : 0",
+  "t": "(a-c)!=0 ? (d-b)/(a-c) : 0",
+  "flip": "((a-c)<0 && never<0.5) ? 1 : 0",
+  "okset": "((a-c)<0 && never>0.5) ? 0 : 1",
+  "rel2": "flip>0.5 ? mod(rel+2,4) : rel",
+  "dir": "rel2>=2 ? 1 : 0",
+  "strict": "(rel2==0 || rel2==2) ? 1 : 0",
+  "lhs": "a*xt+b",
+  "rhs": "c*xt+d",
+  "holds": "rel==0 ? (lhs<rhs?1:0) : (rel==1 ? (lhs<=rhs?1:0) : (rel==2 ? (lhs>rhs?1:0) : (lhs>=rhs?1:0)))",
+  "zok": "rel==0 ? (0<B?1:0) : (rel==1 ? (0<=B?1:0) : (rel==2 ? (0>B?1:0) : (0>=B?1:0)))",
+  "inset": "has>0.5 ? (dir>0.5 ? (strict>0.5 ? (xt>t?1:0) : (xt>=t?1:0)) : (strict>0.5 ? (xt<t?1:0) : (xt<=t?1:0))) : zok",
+  "mism": "inset!=holds ? 1 : 0",
+  "onl": "abs(t)<11.5 ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    0,
+    8.2
+   ],
+   "text": "{{a|int}}x {{if b<0|−|+}} {{abs(b)|int}}  {{if rel==0|<}}{{if rel==1|≤}}{{if rel==2|>}}{{if rel==3|≥}}  {{c|int}}x {{if d<0|−|+}} {{abs(d)|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "col",
+   "at": [
+    0,
+    5.4
+   ],
+   "text": "Collect x:   {{A|int}}x  {{if rel==0|<}}{{if rel==1|≤}}{{if rel==2|>}}{{if rel==3|≥}}  {{B|int}}",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && has>0.5"
+  },
+  {
+   "type": "text",
+   "id": "dv1",
+   "at": [
+    0,
+    2.8
+   ],
+   "text": "Divide by {{A|int}}:   x  {{if rel2==0|<}}{{if rel2==1|≤}}{{if rel2==2|>}}{{if rel2==3|≥}}  {{t|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && has>0.5 && okset>0.5"
+  },
+  {
+   "type": "text",
+   "id": "dv2",
+   "at": [
+    0,
+    2.8
+   ],
+   "text": "Divide by {{A|int}}: sign NOT flipped ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && has>0.5 && okset<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ns",
+   "at": [
+    0,
+    3.6
+   ],
+   "text": "0  {{if rel==0|<}}{{if rel==1|≤}}{{if rel==2|>}}{{if rel==3|≥}}  {{B|int}}  is  {{if zok>0.5|TRUE: all real numbers|FALSE: no solution}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && has<0.5"
+  },
+  {
+   "type": "numberline",
+   "id": "nl",
+   "from": -12,
+   "to": 12,
+   "y": -2.4,
+   "step": 1,
+   "labelEvery": 2,
+   "numbers": true,
+   "role": "ink"
+  },
+  {
+   "type": "numberline",
+   "id": "Rg",
+   "from": -12,
+   "to": 12,
+   "y": -2.4,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && has>0.5 && dir>0.5 && okset>0.5 && onl>0.5",
+   "spans": [
+    {
+     "from": "t",
+     "to": null,
+     "openFrom": "strict",
+     "role": "good"
+    }
+   ]
+  },
+  {
+   "type": "numberline",
+   "id": "Lg",
+   "from": -12,
+   "to": 12,
+   "y": -2.4,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && has>0.5 && dir<0.5 && okset>0.5 && onl>0.5",
+   "spans": [
+    {
+     "from": null,
+     "to": "t",
+     "openTo": "strict",
+     "role": "good"
+    }
+   ]
+  },
+  {
+   "type": "numberline",
+   "id": "Rb",
+   "from": -12,
+   "to": 12,
+   "y": -2.4,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && has>0.5 && dir>0.5 && okset<0.5 && onl>0.5",
+   "spans": [
+    {
+     "from": "t",
+     "to": null,
+     "openFrom": "strict",
+     "role": "bad"
+    }
+   ]
+  },
+  {
+   "type": "numberline",
+   "id": "Lb",
+   "from": -12,
+   "to": 12,
+   "y": -2.4,
+   "step": 1,
+   "numbers": false,
+   "role": "ink",
+   "visible": "hide<0.5 && has>0.5 && dir<0.5 && okset<0.5 && onl>0.5",
+   "spans": [
+    {
+     "from": null,
+     "to": "t",
+     "openTo": "strict",
+     "role": "bad"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "id": "tp_g",
+   "at": [
+    "xt",
+    -2.4
+   ],
+   "r": 8,
+   "role": "good",
+   "layer": "front",
+   "visible": "holds>0.5"
+  },
+  {
+   "type": "point",
+   "id": "tp_b",
+   "at": [
+    "xt",
+    -2.4
+   ],
+   "r": 8,
+   "role": "bad",
+   "layer": "front",
+   "visible": "holds<0.5"
+  },
+  {
+   "type": "text",
+   "id": "tx",
+   "at": [
+    0,
+    -6.3
+   ],
+   "text": "x = {{xt|int}}:   {{lhs|int}} {{if rel==0|<}}{{if rel==1|≤}}{{if rel==2|>}}{{if rel==3|≥}} {{rhs|int}}   is {{if holds>0.5|true ✓|false ✗}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "mm",
+   "at": [
+    0,
+    -8.2
+   ],
+   "text": "The shaded set disagrees with the test ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && mism>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Example 1",
+   "text": "\\(6x-7\\ge2x+17\\). Collect \\(x\\): \\(4x\\ge24\\). Divide by \\(4>0\\): \\(x\\ge6\\), with a closed circle at 6. Test \\(x=6\\): \\(29\\ge29\\) is true.",
+   "actions": [
+    {
+     "set": {
+      "a": 6,
+      "b": -7,
+      "c": 2,
+      "d": 17,
+      "rel": 3,
+      "xt": 6,
+      "hide": 0,
+      "never": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "A false test",
+   "text": "Test \\(x=5\\): \\(23\\ge27\\) is **false**. So 5 is not in the solution set, and the arrow points to the right of 6.",
+   "actions": [
+    {
+     "set": {
+      "a": 6,
+      "b": -7,
+      "c": 2,
+      "d": 17,
+      "rel": 3,
+      "xt": 5,
+      "hide": 0,
+      "never": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict.** \\(1-3x\\le-14+2x\\). Collect \\(x\\) on one side and divide. Which way will the arrow point?",
+   "actions": [
+    {
+     "set": {
+      "a": -3,
+      "b": 1,
+      "c": 2,
+      "d": -14,
+      "rel": 1,
+      "xt": 4,
+      "hide": 1,
+      "never": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal: divide by a negative",
+   "text": "\\(15\\le5x\\), so \\(x\\ge3\\) (closed circle). If you write \\(-5x\\le-15\\) you divide by \\(-5\\) and the sign **flips** to \\(x\\ge3\\).",
+   "actions": [
+    {
+     "set": {
+      "a": -3,
+      "b": 1,
+      "c": 2,
+      "d": -14,
+      "rel": 1,
+      "xt": 4,
+      "hide": 0,
+      "never": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Example 3",
+   "text": "\\(-3(2x-1)\\ge1-8x\\). Expand: \\(-6x+3\\ge1-8x\\). Collect: \\(2x\\ge-2\\), so \\(x\\ge-1\\).",
+   "actions": [
+    {
+     "set": {
+      "a": -6,
+      "b": 3,
+      "c": -8,
+      "d": 1,
+      "rel": 3,
+      "xt": 0,
+      "hide": 0,
+      "never": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "With **Never flip** on, \\(-5x\\le-15\\) gives \\(x\\le3\\) and the test \\(x=0\\) disagrees: \\(1\\le-14\\) is false but 0 is shaded.",
+   "actions": [
+    {
+     "set": {
+      "a": -3,
+      "b": 1,
+      "c": 2,
+      "d": -14,
+      "rel": 1,
+      "xt": 0,
+      "hide": 0,
+      "never": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "No solution",
+   "text": "\\(2x+1\\ge2x+5\\) gives \\(0\\ge4\\): **false** for every \\(x\\). No solution.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 1,
+      "c": 2,
+      "d": 5,
+      "rel": 3,
+      "xt": 0,
+      "hide": 0,
+      "never": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "All real numbers",
+   "text": "\\(2x+1\\le2x+5\\) gives \\(0\\le4\\): **true** for every \\(x\\). The solution is all real numbers.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 1,
+      "c": 2,
+      "d": 5,
+      "rel": 1,
+      "xt": 0,
+      "hide": 0,
+      "never": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Which way?",
+   "prompt": "\\(1-3x\\le-14+2x\\). What is the solution?",
+   "options": [
+    {
+     "id": "le3",
+     "label": "\\(x\\le3\\)"
+    },
+    {
+     "id": "ge3",
+     "label": "\\(x\\ge3\\)"
+    },
+    {
+     "id": "gem3",
+     "label": "\\(x\\ge-3\\)"
+    }
+   ],
+   "answer": "ge3",
+   "hint": "Collect \\(x\\) on the side where it is positive: \\(15\\le5x\\).",
+   "explain": "\\(15\\le5x\\) gives \\(x\\ge3\\).",
+   "set": {
+    "a": -3,
+    "b": 1,
+    "c": 2,
+    "d": -14,
+    "rel": 1,
+    "xt": 4,
+    "hide": 1,
+    "never": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Boundary",
+   "prompt": "For \\(-3(2x-1)\\ge1-8x\\) type the boundary value of \\(x\\).",
+   "answer": -1,
+   "hint": "Collect: \\(2x\\ge-2\\).",
+   "explain": "\\(2x\\ge-2\\) gives \\(x\\ge-1\\), so the boundary is \\(-1\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": -6,
+    "b": 3,
+    "c": -8,
+    "d": 1,
+    "rel": 3,
+    "xt": 0,
+    "hide": 0,
+    "never": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Divide by a negative",
+   "prompt": "You divide both sides of \\(-5x\\le-15\\) by \\(-5\\). What happens to \\(\\le\\)?",
+   "options": [
+    {
+     "id": "keep",
+     "label": "It stays \\(\\le\\)"
+    },
+    {
+     "id": "flip",
+     "label": "It becomes \\(\\ge\\)"
+    }
+   ],
+   "answer": "flip",
+   "hint": "The divisor is negative.",
+   "explain": "Dividing by a negative number flips the sign: \\(x\\ge3\\).",
+   "set": {
+    "a": -3,
+    "b": 1,
+    "c": 2,
+    "d": -14,
+    "rel": 1,
+    "xt": 4,
+    "hide": 0,
+    "never": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "How many solutions?",
+   "prompt": "\\(2x+1\\ge2x+5\\). What is the solution set?",
+   "options": [
+    {
+     "id": "x2",
+     "label": "\\(x\\ge2\\)"
+    },
+    {
+     "id": "none",
+     "label": "No solution"
+    },
+    {
+     "id": "all",
+     "label": "All real numbers"
+    }
+   ],
+   "answer": "none",
+   "hint": "Collect \\(x\\) and look at what is left.",
+   "explain": "\\(0\\ge4\\) is false for every \\(x\\), so there is no solution.",
+   "set": {
+    "a": 2,
+    "b": 1,
+    "c": 2,
+    "d": 5,
+    "rel": 3,
+    "xt": 0,
+    "hide": 0,
+    "never": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Left side",
+   "value": "{{lhs|int}}",
+   "role": "str"
+  },
+  {
+   "label": "Right side",
+   "value": "{{rhs|int}}",
+   "role": "flow"
+  },
+  {
+   "label": "Boundary x",
+   "value": "{{t|2}}",
+   "role": "hi",
+   "when": "hide<0.5 && has>0.5"
+  },
+  {
+   "label": "Test",
+   "value": "{{if holds>0.5|true|false}}",
+   "role": "good",
+   "when": "holds>0.5"
+  },
+  {
+   "label": "Test",
+   "value": "{{if holds>0.5|true|false}}",
+   "role": "bad",
+   "when": "holds<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Solve like an equation",
+   "tex": "ax+b\\ \\square\\ cx+d\\ \\Rightarrow\\ (a-c)x\\ \\square\\ d-b",
+   "text": "Collect the x terms on one side."
+  },
+  {
+   "title": "Divide",
+   "tex": "x\\ \\square\\ \\dfrac{d-b}{a-c}\\quad(a-c>0),\\qquad x\\ \\square'\\ \\dfrac{d-b}{a-c}\\quad(a-c<0)",
+   "text": "Flip the sign when you divide by a negative number."
+  }
+ ],
+ "takeaways": [
+  "**Collect x** on one side.",
+  "**Flip** the sign when you divide or multiply by a negative number.",
+  "**Check** with a test value from inside and one from outside."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Change \\(a\\) so that \\(a-c\\) becomes negative and watch the arrow turn."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "(1) 6x−7 ≥ 2x+17",
+   "values": {
+    "a": 6,
+    "b": -7,
+    "c": 2,
+    "d": 17,
+    "rel": 3,
+    "xt": 6,
+    "hide": 0,
+    "never": 0
+   }
+  },
+  {
+   "name": "(2) 1−3x ≤ −14+2x",
+   "values": {
+    "a": -3,
+    "b": 1,
+    "c": 2,
+    "d": -14,
+    "rel": 1,
+    "xt": 4,
+    "hide": 0,
+    "never": 0
+   }
+  },
+  {
+   "name": "(3) −3(2x−1) ≥ 1−8x",
+   "values": {
+    "a": -6,
+    "b": 3,
+    "c": -8,
+    "d": 1,
+    "rel": 3,
+    "xt": 0,
+    "hide": 0,
+    "never": 0
+   }
+  },
+  {
+   "name": "No solution",
+   "values": {
+    "a": 2,
+    "b": 1,
+    "c": 2,
+    "d": 5,
+    "rel": 3,
+    "xt": 0,
+    "hide": 0,
+    "never": 0
+   }
+  },
+  {
+   "name": "All real numbers",
+   "values": {
+    "a": 2,
+    "b": 1,
+    "c": 2,
+    "d": 5,
+    "rel": 1,
+    "xt": 0,
+    "hide": 0,
+    "never": 0
+   }
+  }
+ ]
+}
