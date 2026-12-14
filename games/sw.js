@@ -27,7 +27,8 @@
 // v197: Class 10 Maths Unit 4 (Linear and Quadratic Inequalities) animations, solved exercise and advanced-game questions added.
 // v198: Class 10 Maths Unit 5 (Algebraic Fractions) notes page and game content added.
 // v199: Class 10 Maths Unit 5 (Algebraic Fractions) animations, solved exercise and advanced-game questions added.
-const CACHE_VERSION = 'wha-v199';
+// v200: new "Exercise Solutions" tab (digital key book): Class 11 Maths Unit 1, Exercise 1.1 first (test).
+const CACHE_VERSION = 'wha-v200';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -56,7 +57,8 @@ const STATIC_ASSETS = [
   'games.html', 'leaderboard.html', 'revision.html', 'achievements.html', 'boss-battle.html', 'badges.html',
   'progress.html', 'guide.html', 'advanced-games.html', 'advanced-ranks.html',
   'assets/css/pages/adv.css', 'assets/js/adv-games.js', 'assets/js/adv-ranks.js',
-  'animations.html', 'anim-player.html', 'upgrade.html', 'fee.html',
+  'animations.html', 'anim-player.html', 'exercise-solutions.html', 'upgrade.html', 'fee.html',
+  'assets/css/pages/ex.css', 'assets/js/ex-registry.js', 'assets/js/ex-hub.js',
   'assets/css/pages/upgrade.css', 'assets/js/upgrade.js',
   'assets/css/pages/requests.css', 'assets/js/requests.js',
   'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',

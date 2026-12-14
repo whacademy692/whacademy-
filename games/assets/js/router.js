@@ -137,6 +137,27 @@ const Router = (() => {
     // Phone: Animate lives in the hamburger drawer (built in buildMobileShell).
   }
 
+  /**
+   * Adds the "Exercise Solutions" item (the digital key book) right after "Animations" in the sidebar.
+   * Same app-wide injection; which chapters a student sees is decided by scope.js on the page itself,
+   * and the plan gate is Plan.FEATURES.exerciseSolutions. Idempotent. Phone: item is in the hamburger drawer.
+   */
+  function injectExerciseNav() {
+    const icon = '<svg viewBox="0 0 24 24" stroke-width="2" fill="none">' +
+      '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l4 4v14H6V3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13l1.8 1.8L14.5 11M9 18h6"/></svg>';
+    const sidebar = document.querySelector('.sidebar__nav');
+    if (sidebar && !sidebar.querySelector('[data-nav-page="exercise-solutions.html"]')) {
+      const a = document.createElement('a');
+      a.className = 'sidebar__item';
+      a.href = 'exercise-solutions.html';
+      a.setAttribute('data-nav-page', 'exercise-solutions.html');
+      a.innerHTML = icon + ' Exercise Solutions';
+      const after = sidebar.querySelector('[data-nav-page="animations.html"]') || sidebar.querySelector('[data-nav-page="games.html"]');
+      if (after && after.nextSibling) sidebar.insertBefore(a, after.nextSibling);
+      else sidebar.appendChild(a);
+    }
+  }
+
 
   /**
    * Adds the Max-only "Advanced Games" and "Advanced Ranks" items. They are a SEPARATE
@@ -356,6 +377,7 @@ const Router = (() => {
     classes: '<rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M7 9h4M7 13h7"/>',
     progress: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 20V10M10 20V4M16 20v-6M20 20H3"/>',
     animate: '<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M10 8.6l5.4 3.4-5.4 3.4V8.6z"/>',
+    solutions: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l4 4v14H6V3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13l1.8 1.8L14.5 11M9 18h6"/>',
     boss: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8L15 9.8"/>',
     revision: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v16l4-4h12V4H4z"/>',
     ranks: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M6 3h12v6a6 6 0 01-12 0V3z"/>',
@@ -431,6 +453,7 @@ const Router = (() => {
     if (!document.querySelector('.wha-drawer')) {
       const items = [
         drawerLink('animations.html', 'Animate', NAV_SVG.animate),
+        drawerLink('exercise-solutions.html', 'Exercise Solutions', NAV_SVG.solutions),
         drawerLink('boss-battle.html', 'Boss Battle', NAV_SVG.boss),
         drawerLink('revision.html', 'Revision', NAV_SVG.revision),
         drawerLink('leaderboard.html', 'Ranks', NAV_SVG.ranks),
@@ -510,6 +533,7 @@ const Router = (() => {
     injectProgressNav();
     injectGuideNav();
     injectAnimationsNav();
+    injectExerciseNav();
     injectFeeNav();
     buildMobileShell();   // phone 3-tab bar + drawer; before upgrade so its drawer item exists
     injectUpgradeNav();
@@ -624,6 +648,7 @@ const Plan = (() => {
   // feature key -> lowest plan that includes it.
   const FEATURES = {
     animations:    { min: 'Max',  label: 'Animations' },
+    exerciseSolutions: { min: 'Plus', label: 'Exercise Solutions' },
     rechecking:    { min: 'Plus', label: 'Rechecking' },
     pastPapers:    { min: 'Plus', label: 'Past Papers' },
     advancedGames: { min: 'Max',  label: 'Advanced games' },

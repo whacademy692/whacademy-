@@ -1,0 +1,385 @@
+/**
+ * ex-hub.js - W.H. Academy
+ * The "Exercise Solutions" tab: a digital key book.
+ *   level 1  chapter cards            (exercise-solutions.html)
+ *   level 2  exercise cards of one chapter, with buttons to the related theory
+ *   level 3  one exercise: the book's question, then its step-by-step solution, question after question
+ * The address keeps the place:  #1  = chapter 1,  #1-1.1 = chapter 1, exercise 1.1  (so Back and refresh land right).
+ * What a student sees is gated by scope.js (same call as the Animations tab) on ex-registry.js; the plan gate is
+ * Plan.FEATURES.exerciseSolutions in router.js. Solutions are plain data (assets in games/exercise-data/…), no player.
+ */
+(function () {
+  'use strict';
+
+  var ACCENT = { phys: 'physics', chem: 'chemistry', bio: 'biology', math: 'mathematics', cs: 'computerscience', science: 'science', geography: 'geography', history: 'history' };
+  var ICON = { phys: '⚛️', chem: '🧪', bio: '🧬', math: '📐', cs: '💻', science: '🔬', geography: '🌍', history: '📜' };
+  var CH_PALETTE = ['#7c3aed', '#0891b2', '#e11d48', '#059669', '#d97706', '#2563eb', '#c026d3', '#0d9488', '#ea580c', '#4f46e5', '#65a30d', '#db2777'];
+
+  var profileCache = null;
+  var groups = [];                 // [{key,name,classLevel,chapters:[{n,title,notes,exercises:[…]}]}]
+  var view = { n: null, ex: null };
+  var dataCache = {};              // file → parsed exercise json
+  var hidePref = false;
+  try { hidePref = localStorage.getItem('wha:ex:hide') === '1'; } catch (e) { /* ignore */ }
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function el(tag, attrs, kids) { return Utils.createEl(tag, attrs || {}, kids || []); }
+
+  async function resolveProfile() {
+    if (profileCache) return profileCache;
+    var profile = null, gaps = [0, 600, 1400, 2800];
+    for (var i = 0; i < gaps.length && !profile; i++) {
+      if (gaps[i]) await sleep(gaps[i]);
+      var cached = null;
+      try { cached = Storage.getCachedDashboard(); } catch (e) { cached = null; }
+      if (cached && cached.data && cached.data.profile && cached.data.profile.enrolledScope) { profile = cached.data.profile; break; }
+      try {
+        var data = await Api.dashboard.compose();
+        if (data && data.profile) { try { Storage.setCachedDashboard(data); } catch (e) { /* ignore */ } profile = data.profile; }
+      } catch (e) { /* retry */ }
+    }
+    profileCache = profile;
+    return profile;
+  }
+
+  function accentStyle(key) {
+    var a = ACCENT[key];
+    return a ? '--subject-accent: var(--subject-' + a + '-primary); --subject-accent-tint: var(--subject-' + a + '-secondary);' : '';
+  }
+  function chapterAccent(group, ch) {
+    var h = 0, k = String(group.key || '');
+    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 97;
+    return CH_PALETTE[(h + (parseInt(ch.n, 10) || 0)) % CH_PALETTE.length];
+  }
+
+  /* ---------------------------------------------------------------- data */
+  function buildGroups(profile) {
+    if (!window.WHA_Scope || !window.WHA_EXSOL || !profile) return [];
+    var scope = window.WHA_Scope.parse(profile.enrolledScope);
+    var out = [];
+    window.WHA_Scope.allowedSubjects(scope, window.WHA_EXSOL).forEach(function (subj) {
+      var chs = (subj.chapters || []).filter(function (c) { return (c.exercises || []).some(function (e) { return e.file; }); });
+      if (!chs.length) return;
+      chs.sort(function (a, b) { return a.n - b.n; });
+      out.push({ key: subj.key, name: subj.name, classLevel: scope.classLevel, chapters: chs });
+    });
+    return out;
+  }
+  function countQ(ch) { return ch.exercises.reduce(function (s, e) { return s + (e.file ? e.count || 0 : 0); }, 0); }
+
+  /** the animation registry tells us if this chapter has theory animations / animated solutions to link to */
+  function animInfo(subjectKey, chapterN, exKey) {
+    var r = { theory: false, solved: false };
+    try {
+      var scope = window.WHA_Scope.parse(profileCache.enrolledScope);
+      var subs = window.WHA_Scope.allowedSubjects(scope, window.WHA_ANIMS || {});
+      subs.forEach(function (s) {
+        if (s.key !== subjectKey) return;
+        (s.chapters || []).forEach(function (c) {
+          if (c.n !== chapterN) return;
+          (c.animations || []).forEach(function (a) {
+            if (a.section === 'theory') r.theory = true;
+            if (a.section === exKey) r.solved = true;
+          });
+        });
+      });
+    } catch (e) { /* no animation data: no buttons */ }
+    return r;
+  }
+
+  async function loadExercise(file) {
+    if (dataCache[file]) return dataCache[file];
+    var res = await fetch(file, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var d = await res.json();
+    dataCache[file] = d;
+    return d;
+  }
+
+  /* ---------------------------------------------------------------- maths text */
+  function mathInto(node, tex, display) {
+    if (window.katex && typeof window.katex.render === 'function') {
+      try { window.katex.render(tex, node, { displayMode: !!display, throwOnError: false }); return; } catch (e) { /* fall through */ }
+    }
+    node.textContent = tex;
+  }
+  /** question statement: plain words with \( … \) maths */
+  function setQuestion(node, str) {
+    str = String(str == null ? '' : str);
+    if (str.indexOf('\\(') === -1) {
+      if (window.WHAText) window.WHAText.set(node, str); else node.textContent = str;
+      return;
+    }
+    var re = /\\\(([\s\S]*?)\\\)/g, last = 0, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) node.appendChild(document.createTextNode(str.slice(last, m.index)));
+      var s = document.createElement('span'); mathInto(s, m[1], false); node.appendChild(s);
+      last = re.lastIndex;
+    }
+    if (last < str.length) node.appendChild(document.createTextNode(str.slice(last)));
+  }
+  function setStep(node, str) {
+    var t = String(str || '').trim(), d = false;
+    if (t.slice(0, 2) === '\\[' && t.slice(-2) === '\\]') { t = t.slice(2, -2); d = true; }
+    mathInto(node, t, d);
+  }
+
+  /* ---------------------------------------------------------------- level 1: chapter cards */
+  function chapterArt() {
+    return '<svg viewBox="0 0 150 96" class="anim-chart ex-chart" focusable="false">' +
+      '<rect class="ex-chart__sheet" x="34" y="10" width="62" height="78" rx="7"/>' +
+      '<polyline class="anim-chart__a" points="46,30 52,36 62,24"/><polyline class="anim-chart__a" points="70,30 88,30"/>' +
+      '<polyline class="anim-chart__b" points="46,52 52,58 62,46"/><polyline class="anim-chart__b" points="70,52 88,52"/>' +
+      '<polyline class="anim-chart__c" points="46,74 52,80 62,68"/><polyline class="anim-chart__c" points="70,74 82,74"/>' +
+      '<polyline class="anim-chart__c ex-chart__pen" points="104,70 128,30 134,34 110,74 102,78 104,70"/></svg>';
+  }
+  function chapterCard(group, ch) {
+    var total = countQ(ch);
+    var chips = ch.exercises.map(function (e) {
+      return el('span', { class: 'anim-chip' + (e.file ? '' : ' is-soon'), title: e.title || e.label }, [
+        el('span', { text: e.label }), el('b', { text: e.file ? String(e.count) : '·' })
+      ]);
+    });
+    var art = el('span', { class: 'anim-chcard__art', 'aria-hidden': 'true' }, [el('span', { class: 'anim-chcard__n', text: 'Ch ' + ch.n })]);
+    var pic = el('span', { class: 'anim-chcard__pic' }); pic.innerHTML = chapterArt(); art.appendChild(pic);
+    var card = el('button', {
+      class: 'anim-chcard', type: 'button', style: accentStyle(group.key) + '--acc:' + chapterAccent(group, ch) + ';',
+      'aria-label': 'Chapter ' + ch.n + ' · ' + ch.title + ' — ' + total + ' solved questions'
+    }, [
+      art,
+      el('span', { class: 'anim-chcard__body' }, [
+        el('span', { class: 'anim-chcard__title', text: ch.title }),
+        el('span', { class: 'anim-chcard__meta', text: total + (total === 1 ? ' question' : ' questions') + ' solved step by step' }),
+        el('span', { class: 'anim-chcard__chips' }, chips)
+      ]),
+      el('span', { class: 'anim-chcard__foot' }, [
+        el('span', { class: 'anim-chcard__done', text: ch.exercises.filter(function (e) { return e.file; }).length + ' of ' + ch.exercises.length + ' exercises ready' }),
+        el('span', { class: 'anim-chcard__cta' }, [el('span', { text: 'Open' }), el('span', { class: 'anim-chcard__go', 'aria-hidden': 'true', text: '→' })])
+      ])
+    ]);
+    card.addEventListener('click', function () { go(ch.n, null); });
+    return card;
+  }
+
+  /* ---------------------------------------------------------------- level 2: exercise cards */
+  function btnLink(label, href, cls, newTab) {
+    var a = el('a', { class: 'ex-btn ' + (cls || ''), href: href }, [el('span', { text: label })]);
+    if (newTab) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+  function exerciseCard(group, ch, e) {
+    var ready = !!e.file;
+    var kids = [
+      el('div', { class: 'ex-card__top' }, [
+        el('span', { class: 'ex-card__chip', text: e.label }),
+        el('span', { class: 'ex-card__count', text: ready ? e.count + (e.count === 1 ? ' question' : ' questions') : 'Coming soon' })
+      ]),
+      el('h4', { class: 'ex-card__title', text: e.title || e.label })
+    ];
+    if (ready) {
+      var open = el('button', { class: 'ex-btn ex-btn--primary', type: 'button' }, [el('span', { text: 'Open solutions' }), el('span', { 'aria-hidden': 'true', text: ' →' })]);
+      open.addEventListener('click', function () { go(ch.n, e.key); });
+      kids.push(open);
+      var an = animInfo(group.key, ch.n, e.key);
+      var theory = [];
+      (e.theory || []).forEach(function (t) { theory.push(btnLink(t.label, t.href, 'ex-btn--theory', true)); });
+      if (an.theory) theory.push(btnLink('Theory animations', 'animations.html#' + ch.n + '-theory', 'ex-btn--anim'));
+      if (theory.length) {
+        kids.push(el('p', { class: 'ex-card__lead', text: 'Related theory' }));
+        kids.push(el('div', { class: 'ex-card__btns' }, theory));
+      }
+      if (an.solved) {
+        kids.push(el('div', { class: 'ex-card__btns ex-card__btns--alt' }, [btnLink('Watch these questions animated', 'animations.html#' + ch.n + '-' + e.key, 'ex-btn--anim')]));
+      }
+    }
+    return el('article', { class: 'ex-card' + (ready ? '' : ' is-soon'), style: '--acc:' + chapterAccent(group, ch) + ';' }, kids);
+  }
+  function chapterView(group, ch) {
+    var back = el('button', { class: 'anim-chback', type: 'button' }, [el('span', { 'aria-hidden': 'true', text: '← ' }), el('span', { text: 'All chapters' })]);
+    back.addEventListener('click', function () { go(null, null); });
+    return [
+      back,
+      el('h3', { class: 'anim-chapterhead', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
+      el('p', { class: 'anim-chhint', text: 'Pick an exercise. Each question is shown exactly as in the book, with its solution step by step.' }),
+      el('div', { class: 'ex-grid' }, ch.exercises.map(function (e) { return exerciseCard(group, ch, e); }))
+    ];
+  }
+
+  /* ---------------------------------------------------------------- level 3: one exercise */
+  function stepNode(s, i) {
+    var body = el('div', { class: 'ex-step__math' });
+    setStep(body, s.x);
+    return el('li', { class: 'ex-step' }, [
+      el('span', { class: 'ex-step__n', 'aria-hidden': 'true', text: String(i + 1) }),
+      el('div', { class: 'ex-step__main' }, [el('p', { class: 'ex-step__t', text: s.t }), body])
+    ]);
+  }
+  function partCard(g, p, qLabel) {
+    var chipText = p.part ? '(' + p.part + ')' : 'Q' + g.n;
+    var stmt = el('p', { class: 'ex-q__text' }); setQuestion(stmt, p.q);
+    var sol = el('details', { class: 'ex-sol' });
+    sol.open = !hidePref;
+    sol.appendChild(el('summary', { class: 'ex-sol__sum' }, [el('span', { text: 'Solution' }), el('span', { class: 'ex-sol__n', text: p.steps.length + (p.steps.length === 1 ? ' step' : ' steps') })]));
+    var list = el('ol', { class: 'ex-steps' });
+    p.steps.forEach(function (s, i) { list.appendChild(stepNode(s, i)); });
+    sol.appendChild(list);
+    return el('article', { class: 'ex-q', id: 'q-' + qLabel.replace(/[^A-Za-z0-9]/g, '') }, [
+      el('div', { class: 'ex-q__head' }, [
+        el('span', { class: 'ex-q__chip', text: chipText }),
+        p.level ? el('span', { class: 'ex-q__lvl ex-q__lvl--' + String(p.level).toLowerCase(), text: p.level }) : null
+      ]),
+      stmt, sol
+    ]);
+  }
+  function exerciseView(group, ch, e, data) {
+    var back = el('button', { class: 'anim-chback', type: 'button' }, [el('span', { 'aria-hidden': 'true', text: '← ' }), el('span', { text: 'Chapter ' + ch.n })]);
+    back.addEventListener('click', function () { go(ch.n, null); });
+
+    var tools = [];
+    var toggle = el('button', { class: 'ex-btn', type: 'button', text: hidePref ? 'Show all solutions' : 'Hide all solutions' });
+    toggle.addEventListener('click', function () {
+      hidePref = !hidePref;
+      try { localStorage.setItem('wha:ex:hide', hidePref ? '1' : '0'); } catch (er) { /* ignore */ }
+      document.querySelectorAll('.ex-sol').forEach(function (d) { d.open = !hidePref; });
+      toggle.textContent = hidePref ? 'Show all solutions' : 'Hide all solutions';
+    });
+    tools.push(toggle);
+    (e.theory || []).slice(0, 0).forEach(function () { /* theory buttons live on the exercise card and per question */ });
+
+    var jump = el('nav', { class: 'ex-jump', 'aria-label': 'Jump to a question' });
+    data.questions.forEach(function (g) {
+      var a = el('a', { class: 'ex-jump__a', href: '#q-Q' + g.n, text: 'Q' + g.n });
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var t = document.getElementById('q-Q' + g.n + 'grp');
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      jump.appendChild(a);
+    });
+
+    var wrap = el('div', { class: 'ex-list' });
+    var an = animInfo(group.key, ch.n, e.key);
+    var head = [
+      back,
+      el('h3', { class: 'anim-chapterhead', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
+      el('div', { class: 'ex-bar' }, [
+        el('div', { class: 'ex-bar__t' }, [
+          el('h4', { class: 'ex-bar__title', text: e.label + ' · ' + (e.title || '') }),
+          el('p', { class: 'ex-bar__meta', text: data.questions.reduce(function (s, g) { return s + g.parts.length; }, 0) + ' questions · step-by-step solutions' })
+        ]),
+        el('div', { class: 'ex-bar__btns' }, tools.concat(an.solved ? [btnLink('Watch animated', 'animations.html#' + ch.n + '-' + e.key, 'ex-btn--anim')] : []))
+      ]),
+      jump, wrap
+    ];
+
+    // build the question cards in small batches so a long exercise never blocks the page
+    var queue = data.questions.slice();
+    (function next() {
+      var n = 0;
+      while (queue.length && n < 3) {
+        var g = queue.shift(); n++;
+        var box = el('section', { class: 'ex-group', id: 'q-Q' + g.n + 'grp' });
+        var gh = [el('h5', { class: 'ex-group__t', text: g.parts.length > 1 || g.parts[0].part ? 'Question ' + g.n : 'Question ' + g.n })];
+        if (g.theory) {
+          var tl = btnLink('Theory: ' + g.theory.label, g.theory.href, 'ex-btn--theory ex-btn--sm', true);
+          gh.push(tl);
+        }
+        box.appendChild(el('div', { class: 'ex-group__head' }, gh));
+        g.parts.forEach(function (p) { box.appendChild(partCard(g, p, 'Q' + g.n + (p.part || ''))); });
+        wrap.appendChild(box);
+      }
+      if (queue.length) setTimeout(next, 0);
+    })();
+    return head;
+  }
+
+  /* ---------------------------------------------------------------- routing + page */
+  function go(n, exKey) {
+    view = { n: n, ex: exKey };
+    try { history.pushState(null, '', n == null ? location.pathname : '#' + n + (exKey ? '-' + exKey : '')); } catch (e) { /* ignore */ }
+    render();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* ignore */ }
+  }
+  function readHash() {
+    var m = /^#(\d+)(?:-(.+))?$/.exec(window.location.hash || '');
+    view = m ? { n: parseInt(m[1], 10), ex: m[2] ? decodeURIComponent(m[2]) : null } : { n: null, ex: null };
+  }
+
+  async function render() {
+    var box = Utils.qs('#ex-grid');
+    if (!box) return;
+    box.textContent = '';
+    if (!groups.length) {
+      box.appendChild(el('div', { class: 'empty-state' }, [
+        el('p', { class: 'empty-state__title', text: 'No exercise solutions for your subjects yet' }),
+        el('p', { text: 'Solutions are added chapter by chapter — check back soon.' })
+      ]));
+      return;
+    }
+    groups.forEach(function (g) { box.appendChild(await_section(g)); });
+  }
+
+  function groupHead(g) {
+    var total = g.chapters.reduce(function (s, c) { return s + countQ(c); }, 0);
+    return el('div', { class: 'subject-group__head', style: accentStyle(g.key) }, [
+      el('span', { class: 'subject-group__icon', 'aria-hidden': 'true', text: ICON[g.key] || '📘' }),
+      el('div', { class: 'subject-group__titles' }, [
+        el('h2', { class: 'subject-group__name', text: g.name }),
+        el('p', { class: 'subject-group__meta', text: 'Class ' + g.classLevel + ' · ' + total + ' solved questions' })
+      ])
+    ]);
+  }
+  function await_section(g) {
+    var sec = el('section', { class: 'subject-group', style: accentStyle(g.key) }, [groupHead(g)]);
+    var ch = view.n != null ? g.chapters.filter(function (c) { return c.n === view.n; })[0] : null;
+    if (!ch) {
+      sec.appendChild(el('p', { class: 'anim-chhint', text: 'Pick a chapter to open its exercise solutions.' }));
+      sec.appendChild(el('div', { class: 'anim-chgrid' }, g.chapters.map(function (c) { return chapterCard(g, c); })));
+      return sec;
+    }
+    var e = view.ex ? ch.exercises.filter(function (x) { return x.key === view.ex && x.file; })[0] : null;
+    if (!e) { chapterView(g, ch).forEach(function (k) { sec.appendChild(k); }); return sec; }
+    var holder = el('div', { class: 'ex-holder' }, [el('p', { class: 'anim-chhint', text: 'Loading solutions…' })]);
+    sec.appendChild(holder);
+    loadExercise(e.file).then(function (data) {
+      holder.textContent = '';
+      exerciseView(g, ch, e, data).forEach(function (k) { holder.appendChild(k); });
+    }).catch(function () {
+      holder.textContent = '';
+      var rb = el('button', { class: 'btn btn--primary btn--sm', type: 'button', text: 'Try again' });
+      rb.addEventListener('click', function () { render(); });
+      holder.appendChild(el('div', { class: 'anim-fatal' }, [
+        el('p', { class: 'anim-fatal__t', text: 'Could not load these solutions' }),
+        el('p', { class: 'anim-fatal__s', text: 'Check your connection and try again.' }), rb
+      ]));
+    });
+    return sec;
+  }
+
+  document.addEventListener('wha:ready', async function () {
+    if (Router.currentPageName() !== 'exercise-solutions.html') return;
+    var box = Utils.qs('#ex-grid');
+    var profile = await resolveProfile();
+    if (!profile) {
+      if (box) {
+        box.textContent = '';
+        var rb = el('button', { class: 'btn btn--primary btn--sm', type: 'button', text: 'Try again' });
+        rb.addEventListener('click', function () { window.location.reload(); });
+        box.appendChild(el('div', { class: 'anim-fatal' }, [
+          el('p', { class: 'anim-fatal__t', text: 'Could not check your account' }),
+          el('p', { class: 'anim-fatal__s', text: 'The connection looks slow. Tap Try again.' }), rb
+        ]));
+      }
+      return;
+    }
+    if (!(await Plan.can('exerciseSolutions'))) {
+      if (box) box.innerHTML = Plan.lockHtml('exerciseSolutions', { message: 'Step-by-step solutions of every textbook exercise are part of the Plus and Max plans. Upgrade to open them.' });
+      return;
+    }
+    groups = buildGroups(profile);
+    readHash();
+    render();
+    window.addEventListener('hashchange', function () { readHash(); render(); });
+    window.addEventListener('popstate', function () { readHash(); render(); });
+  });
+})();
