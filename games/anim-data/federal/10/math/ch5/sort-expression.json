@@ -1,0 +1,795 @@
+{
+ "id": "g10-math-c5-sort-expression",
+ "title": "Sort the expression",
+ "summary": "Sort 12 expressions into polynomial, rational and irrational.",
+ "alt": "Sort the expression: Sort 12 expressions into polynomial, rational and irrational.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -27,
+   27
+  ],
+  "y": [
+   -9,
+   23
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The fraction, its bar and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Steps / flow",
+   "color": "#0E7C86",
+   "text": "The step being built or the working that leads to the answer.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / kept",
+   "color": "#2E7D32",
+   "text": "A correct result, a kept root or two values that are equal.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong / excluded",
+   "color": "#C0392B",
+   "text": "A wrong idea, an excluded value or an undefined result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The common factor, the LCD or the item to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "card",
+   "label": "Card number (0 to 11)",
+   "min": 0,
+   "max": 11,
+   "step": 1,
+   "default": 5,
+   "group": "The card",
+   "role": "hi",
+   "hint": "The 12 cards: 0 to 3 are polynomials, 4 to 7 rational, 8 to 11 irrational. Sort them in any order."
+  },
+  {
+   "id": "bin",
+   "label": "Your bin",
+   "type": "choice",
+   "default": 1,
+   "group": "Your choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "Polynomial"
+    },
+    {
+     "value": 2,
+     "label": "Rational (not a polynomial)"
+    },
+    {
+     "value": 3,
+     "label": "Irrational"
+    }
+   ]
+  },
+  {
+   "id": "wrong",
+   "label": "Pretend √5 makes it irrational (wrong idea)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Drops 2x² − √5 into Irrational and shows why that is wrong."
+  }
+ ],
+ "derived": {
+  "card_e": "wrong>0.5 ? 3 : card",
+  "bin_e": "wrong>0.5 ? 3 : bin",
+  "kind": "card_e<4 ? 1 : (card_e<8 ? 2 : 3)",
+  "ok": "bin_e==kind ? 1 : 0",
+  "terms": "card_e==0 ? 3 : 2",
+  "deg": "card_e==0 ? 2 : (card_e==1 ? 4 : (card_e==2 ? 1 : 2))"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    0,
+    21
+   ],
+   "text": "Which kind of expression is this?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "sc",
+   "at": [
+    0,
+    -6.4
+   ],
+   "text": "",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "0>1"
+  },
+  {
+   "type": "text",
+   "id": "c0",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "3x² − 5x + 1",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==0"
+  },
+  {
+   "type": "text",
+   "id": "c1",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "x³y − 7",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==1"
+  },
+  {
+   "type": "text",
+   "id": "c2",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "x/2 + 3",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==2"
+  },
+  {
+   "type": "text",
+   "id": "c3",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "2x² − √5",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==3"
+  },
+  {
+   "type": "text",
+   "id": "c4",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "(x + 1)/(x² − 4)",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==4"
+  },
+  {
+   "type": "text",
+   "id": "c5",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "1/x",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==5"
+  },
+  {
+   "type": "text",
+   "id": "c6",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "3/(x + 2)",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==6"
+  },
+  {
+   "type": "text",
+   "id": "c7",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "(x² + 1)/x",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==7"
+  },
+  {
+   "type": "text",
+   "id": "c8",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "√x + 1",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==8"
+  },
+  {
+   "type": "text",
+   "id": "c9",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "x/√y",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==9"
+  },
+  {
+   "type": "text",
+   "id": "c10",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "x^(1/3) + 2",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==10"
+  },
+  {
+   "type": "text",
+   "id": "c11",
+   "at": [
+    0,
+    14.5
+   ],
+   "text": "1/√(x + 1)",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card_e==11"
+  },
+  {
+   "type": "rect",
+   "id": "bx1",
+   "x": -25.0,
+   "y": 1,
+   "w": 15,
+   "h": 7.5,
+   "role": "flow",
+   "strokeWidth": 2.2
+  },
+  {
+   "type": "rect",
+   "id": "bh1",
+   "x": -25.0,
+   "y": 1,
+   "w": 15,
+   "h": 7.5,
+   "role": "hi",
+   "strokeWidth": 3.4,
+   "fill": "hi",
+   "fillOpacity": 0.28,
+   "visible": "bin_e==1"
+  },
+  {
+   "type": "text",
+   "id": "bl1",
+   "at": [
+    -17.5,
+    4.75
+   ],
+   "text": "Polynomial",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "rect",
+   "id": "bx2",
+   "x": -7.5,
+   "y": 1,
+   "w": 15,
+   "h": 7.5,
+   "role": "flow",
+   "strokeWidth": 2.2
+  },
+  {
+   "type": "rect",
+   "id": "bh2",
+   "x": -7.5,
+   "y": 1,
+   "w": 15,
+   "h": 7.5,
+   "role": "hi",
+   "strokeWidth": 3.4,
+   "fill": "hi",
+   "fillOpacity": 0.28,
+   "visible": "bin_e==2"
+  },
+  {
+   "type": "text",
+   "id": "bl2",
+   "at": [
+    0.0,
+    4.75
+   ],
+   "text": "Rational",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "rect",
+   "id": "bx3",
+   "x": 10.0,
+   "y": 1,
+   "w": 15,
+   "h": 7.5,
+   "role": "flow",
+   "strokeWidth": 2.2
+  },
+  {
+   "type": "rect",
+   "id": "bh3",
+   "x": 10.0,
+   "y": 1,
+   "w": 15,
+   "h": 7.5,
+   "role": "hi",
+   "strokeWidth": 3.4,
+   "fill": "hi",
+   "fillOpacity": 0.28,
+   "visible": "bin_e==3"
+  },
+  {
+   "type": "text",
+   "id": "bl3",
+   "at": [
+    17.5,
+    4.75
+   ],
+   "text": "Irrational",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ok1",
+   "at": [
+    0,
+    -2.6
+   ],
+   "text": "✓ Correct bin",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ok0",
+   "at": [
+    0,
+    -2.6
+   ],
+   "text": "✗ Not this bin",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "trm",
+   "at": [
+    0,
+    10.6
+   ],
+   "text": "terms: {{terms|int}}   degree: {{deg|int}}   {{if terms==3|trinomial}}{{if terms==2|binomial}}",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "kind==1 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ruP",
+   "at": [
+    0,
+    -6.6
+   ],
+   "text": "Whole-number powers only.",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "kind==1 && ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ruR",
+   "at": [
+    0,
+    -6.6
+   ],
+   "text": "Variable below the bar, none under a root.",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "kind==2 && ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ruI",
+   "at": [
+    0,
+    -6.6
+   ],
+   "text": "Variable under a root or a fractional power.",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "kind==3 && ok<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "**Predict.** Is \\(\\dfrac1x\\) a polynomial? The card shows \\(1/x\\) and you have put it in **Polynomial**.",
+   "actions": [
+    {
+     "set": {
+      "card": 5,
+      "bin": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Reveal: not a polynomial",
+   "text": "\\(\\dfrac1x=x^{-1}\\): a variable in the denominator is an exponent that is not 0, 1, 2, …, so it is **not** a polynomial. It is a ratio of polynomials, so it goes in **Rational**.",
+   "actions": [
+    {
+     "set": {
+      "card": 5,
+      "bin": 2,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A real polynomial",
+   "text": "\\(3x^2-5x+1\\): whole-number powers only. Terms 3, degree 2, a **trinomial**.",
+   "actions": [
+    {
+     "set": {
+      "card": 0,
+      "bin": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A number under a root is fine",
+   "text": "\\(2x^2-\\sqrt5\\): \\(\\sqrt5\\) is only a number (a constant), the variable has power 2. It **is** a polynomial of degree 2.",
+   "actions": [
+    {
+     "set": {
+      "card": 3,
+      "bin": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "Switch on the wrong idea: \\(\\sqrt5\\) does **not** make the expression irrational. The root must be over a **variable**.",
+   "actions": [
+    {
+     "set": {
+      "card": 3,
+      "bin": 3,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Irrational",
+   "text": "\\(\\sqrt x+1\\): the variable is under the root (power \\(\\tfrac12\\)). **Irrational**.",
+   "actions": [
+    {
+     "set": {
+      "card": 8,
+      "bin": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Is 1/x a polynomial?",
+   "prompt": "Is \\(\\dfrac1x\\) a polynomial?",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "answer": "no",
+   "hint": "Write 1/x as a power of x.",
+   "explain": "\\(1/x=x^{-1}\\); the exponent is −1, so it is not a polynomial."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Mystery card 1",
+   "prompt": "Which kind is \\(x^2+\\dfrac1x\\)?",
+   "options": [
+    {
+     "id": "p",
+     "label": "Polynomial"
+    },
+    {
+     "id": "r",
+     "label": "Rational, not a polynomial"
+    },
+    {
+     "id": "i",
+     "label": "Irrational"
+    }
+   ],
+   "answer": "r",
+   "hint": "Look at the second term.",
+   "explain": "\\(\\dfrac1x\\) has x below the bar, so the whole expression is rational but not a polynomial."
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Mystery card 2",
+   "prompt": "Which kind is \\(\\sqrt9\\,x\\)?",
+   "options": [
+    {
+     "id": "p",
+     "label": "Polynomial"
+    },
+    {
+     "id": "r",
+     "label": "Rational, not a polynomial"
+    },
+    {
+     "id": "i",
+     "label": "Irrational"
+    }
+   ],
+   "answer": "p",
+   "hint": "What is \\(\\sqrt9\\)?",
+   "explain": "\\(\\sqrt9=3\\), so the expression is \\(3x\\): a polynomial."
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "Mystery card 3",
+   "prompt": "Which kind is \\(x^{-1}+1\\)?",
+   "options": [
+    {
+     "id": "p",
+     "label": "Polynomial"
+    },
+    {
+     "id": "r",
+     "label": "Rational, not a polynomial"
+    },
+    {
+     "id": "i",
+     "label": "Irrational"
+    }
+   ],
+   "answer": "r",
+   "hint": "A negative power means the variable is in the denominator.",
+   "explain": "\\(x^{-1}=1/x\\), so it is rational and not a polynomial."
+  },
+  {
+   "id": "c5",
+   "type": "number",
+   "title": "Degree",
+   "prompt": "What is the degree of \\(x^3y-7\\)?",
+   "answer": 4,
+   "hint": "Add the powers of x and y in the first term.",
+   "explain": "\\(x^3y\\) has degree \\(3+1=4\\); the expression has 2 terms (a binomial).",
+   "tolerance": 0.01,
+   "set": {
+    "card": 1,
+    "bin": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c6",
+   "type": "number",
+   "title": "Terms",
+   "prompt": "How many terms does \\(3x^2-5x+1\\) have?",
+   "answer": 3,
+   "hint": "Count the parts joined by + or −.",
+   "explain": "Three terms: \\(3x^2\\), \\(-5x\\) and \\(1\\). It is a trinomial.",
+   "tolerance": 0.01,
+   "set": {
+    "card": 0,
+    "bin": 1,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Card",
+   "value": "{{card_e|int}}",
+   "role": "hi"
+  },
+  {
+   "label": "True kind",
+   "value": "{{if kind==1|Polynomial}}{{if kind==2|Rational (not polynomial)}}{{if kind==3|Irrational}}",
+   "role": "str"
+  },
+  {
+   "label": "Your bin",
+   "value": "{{if bin_e==1|Polynomial}}{{if bin_e==2|Rational}}{{if bin_e==3|Irrational}}",
+   "role": "flow"
+  },
+  {
+   "label": "Terms",
+   "value": "{{terms|int}}",
+   "role": "str",
+   "when": "kind==1"
+  },
+  {
+   "label": "Degree",
+   "value": "{{deg|int}}",
+   "role": "str",
+   "when": "kind==1"
+  },
+  {
+   "label": "Result",
+   "value": "{{if ok>0.5|correct}}{{if ok<0.5|not this bin}}",
+   "role": "good",
+   "when": "wrong<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Polynomial",
+   "tex": "x^0,\\ x^1,\\ x^2,\\ \\dots\\ \\text{only}",
+   "text": "Every exponent is a whole number; no variable below a bar or under a root. Numbers such as \\(\\sqrt5\\) or \\(\\tfrac12\\) may be coefficients."
+  },
+  {
+   "title": "Rational",
+   "tex": "\\dfrac{P(x)}{Q(x)},\\ Q\\ne0",
+   "text": "A ratio of two polynomials with a variable in the denominator."
+  },
+  {
+   "title": "Irrational",
+   "tex": "\\sqrt{x},\\ x^{1/3}",
+   "text": "A variable under a root sign or with a fractional exponent."
+  }
+ ],
+ "takeaways": [
+  "**Polynomial:** whole-number powers only.",
+  "**Rational:** a ratio of polynomials, variable below the bar.",
+  "**Irrational:** a variable under a root.",
+  "A number such as \\(\\sqrt5\\) does not make an expression irrational."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Sort all 12 cards by choosing a card number and a bin, then read the colour of the verdict."
+  }
+ ],
+ "challengeIntro": "Test yourself with three mystery cards and two counting questions.",
+ "presets": [
+  {
+   "name": "1/x in Polynomial (wrong)",
+   "values": {
+    "card": 5,
+    "bin": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "3x² − 5x + 1",
+   "values": {
+    "card": 0,
+    "bin": 1,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "√5 trap",
+   "values": {
+    "card": 3,
+    "bin": 3,
+    "wrong": 1
+   }
+  }
+ ]
+}

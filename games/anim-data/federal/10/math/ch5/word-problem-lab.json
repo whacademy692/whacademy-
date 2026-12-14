@@ -1,0 +1,757 @@
+{
+ "id": "g10-math-c5-word-problem-lab",
+ "title": "Word-problem lab",
+ "summary": "Work-together and mixture problems made visible.",
+ "alt": "Word-problem lab: Work-together and mixture problems made visible.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -27,
+   27
+  ],
+  "y": [
+   -8,
+   23
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The fraction, its bar and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Steps / flow",
+   "color": "#0E7C86",
+   "text": "The step being built or the working that leads to the answer.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / kept",
+   "color": "#2E7D32",
+   "text": "A correct result, a kept root or two values that are equal.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong / excluded",
+   "color": "#C0392B",
+   "text": "A wrong idea, an excluded value or an undefined result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The common factor, the LCD or the item to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "tab",
+   "label": "Tab",
+   "type": "choice",
+   "default": 1,
+   "group": "Choose",
+   "options": [
+    {
+     "value": 1,
+     "label": "Work together"
+    },
+    {
+     "value": 2,
+     "label": "Mixture"
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "label": "a: hours for Kaleem alone",
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "default": 4,
+   "group": "Work together",
+   "role": "str"
+  },
+  {
+   "id": "b",
+   "label": "b: hours for Moiz alone",
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "default": 5,
+   "group": "Work together",
+   "role": "flow"
+  },
+  {
+   "id": "h",
+   "label": "Time worked (hours)",
+   "min": 0,
+   "max": 12,
+   "step": 0.1,
+   "default": 0,
+   "group": "Work together",
+   "role": "hi",
+   "hint": "Slide to fill the bars."
+  },
+  {
+   "id": "wrong",
+   "label": "Add the hours (wrong)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Shows 4 + 5 = 9 hours and why it cannot be right."
+  },
+  {
+   "id": "x",
+   "label": "x: pints of yellow added",
+   "min": 0,
+   "max": 40,
+   "step": 0.5,
+   "default": 0,
+   "group": "Mixture",
+   "role": "hi",
+   "hint": "Slide to add pure yellow paint."
+  },
+  {
+   "id": "tg",
+   "label": "Target percentage",
+   "min": 50,
+   "max": 95,
+   "step": 5,
+   "default": 80,
+   "group": "Mixture",
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "t": "a*b/(a+b)",
+  "w": "h*(1/a+1/b)",
+  "pp": "(4+x)/(8+x)",
+  "ra": "1/a",
+  "rb": "1/b",
+  "tot": "1/a+1/b",
+  "hh": "floor(t)",
+  "mm": "floor((t-floor(t))*60)",
+  "ss": "round(((t-floor(t))*60-floor((t-floor(t))*60))*60)",
+  "tgp": "tg/100",
+  "xneed": "(8*tgp-4)/(1-tgp)"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "h1",
+   "at": [
+    0,
+    21
+   ],
+   "text": "Work together: 1/a + 1/b = 1/t",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    -14,
+    18.1
+   ],
+   "text": "Kaleem",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "rect",
+   "id": "ba0",
+   "x": -20,
+   "y": 14.2,
+   "w": 40,
+   "h": 2.4,
+   "role": "str",
+   "strokeWidth": 2.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "rect",
+   "id": "ba",
+   "x": -20,
+   "y": 14.2,
+   "w": "40*min(1,h/a)",
+   "h": 2.4,
+   "role": "str",
+   "strokeWidth": 2.2,
+   "fill": "str",
+   "fillOpacity": 0.55,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    -14,
+    12.9
+   ],
+   "text": "Moiz",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "rect",
+   "id": "bb0",
+   "x": -20,
+   "y": 9,
+   "w": 40,
+   "h": 2.4,
+   "role": "flow",
+   "strokeWidth": 2.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "rect",
+   "id": "bb",
+   "x": -20,
+   "y": 9,
+   "w": "40*min(1,h/b)",
+   "h": 2.4,
+   "role": "flow",
+   "strokeWidth": 2.2,
+   "fill": "flow",
+   "fillOpacity": 0.55,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "lt",
+   "at": [
+    -14,
+    7.7
+   ],
+   "text": "Together",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "rect",
+   "id": "bt0",
+   "x": -20,
+   "y": 3.8,
+   "w": 40,
+   "h": 2.4,
+   "role": "good",
+   "strokeWidth": 2.2,
+   "visible": "tab==1"
+  },
+  {
+   "type": "rect",
+   "id": "bt",
+   "x": -20,
+   "y": 3.8,
+   "w": "40*min(1,w)",
+   "h": 2.4,
+   "role": "good",
+   "strokeWidth": 2.2,
+   "fill": "good",
+   "fillOpacity": 0.6,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "tm",
+   "at": [
+    0,
+    0.4
+   ],
+   "text": "time {{h|2}} h   work done {{w*100|0}} %",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "tt",
+   "at": [
+    0,
+    -2.6
+   ],
+   "text": "t = ab/(a+b) = {{t|4}} h",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==1"
+  },
+  {
+   "type": "text",
+   "id": "wr1",
+   "at": [
+    0,
+    -5.6
+   ],
+   "text": "Wrong: add the hours  {{a|int}} + {{b|int}} = {{a+b|int}} h  ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==1 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "h2",
+   "at": [
+    0,
+    21
+   ],
+   "text": "Mixture: p(x) = (4 + x)/(8 + x)",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==2"
+  },
+  {
+   "type": "rect",
+   "id": "bk",
+   "x": -24,
+   "y": 3,
+   "w": 14,
+   "h": 16,
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "tab==2"
+  },
+  {
+   "type": "rect",
+   "id": "bkb",
+   "x": -24,
+   "y": 3,
+   "w": 14,
+   "h": "16*4/48",
+   "role": "str",
+   "strokeWidth": 2.2,
+   "fill": "str",
+   "fillOpacity": 0.5,
+   "visible": "tab==2"
+  },
+  {
+   "type": "rect",
+   "id": "bky",
+   "x": -24,
+   "y": "3+16*4/48",
+   "w": 14,
+   "h": "16*(4+x)/48",
+   "role": "hi",
+   "strokeWidth": 2.2,
+   "fill": "hi",
+   "fillOpacity": 0.7,
+   "visible": "tab==2"
+  },
+  {
+   "type": "text",
+   "id": "bkl",
+   "at": [
+    -17,
+    0.4
+   ],
+   "text": "{{8+x|1}} pints in the beaker",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==2"
+  },
+  {
+   "type": "plot",
+   "id": "cv",
+   "x": "2+t*0.55",
+   "y": "3+(((4+t)/(8+t))-0.4)/0.6*14",
+   "domain": [
+    0,
+    40
+   ],
+   "role": "str",
+   "strokeWidth": 2.4,
+   "visible": "tab==2"
+  },
+  {
+   "type": "segment",
+   "id": "tg",
+   "from": [
+    2,
+    "3+(tg/100-0.4)/0.6*14"
+   ],
+   "to": [
+    24,
+    "3+(tg/100-0.4)/0.6*14"
+   ],
+   "role": "bad",
+   "strokeWidth": 1.8,
+   "visible": "tab==2"
+  },
+  {
+   "type": "text",
+   "id": "tgl",
+   "at": [
+    20,
+    "3+(tg/100-0.4)/0.6*14-1.3"
+   ],
+   "text": "target {{tg|0}} %",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==2"
+  },
+  {
+   "type": "circle",
+   "id": "pt",
+   "c": [
+    "2+x*0.55",
+    "3+(pp-0.4)/0.6*14"
+   ],
+   "r": 0.55,
+   "role": "hi",
+   "strokeWidth": 2.4,
+   "fill": "hi",
+   "fillOpacity": 0.9,
+   "visible": "tab==2"
+  },
+  {
+   "type": "text",
+   "id": "pg",
+   "at": [
+    0,
+    -2.6
+   ],
+   "text": "yellow share {{pp*100|1}} %   (yellow {{4+x|1}} of {{8+x|1}} pints)",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==2"
+  },
+  {
+   "type": "text",
+   "id": "ax",
+   "at": [
+    13,
+    0.4
+   ],
+   "text": "x = pints of yellow added  (0 to 40)",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "tab==2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "**Predict.** Kaleem takes 4 hours, Moiz 5 hours. Together, is the time more or less than 4 hours?",
+   "actions": [
+    {
+     "set": {
+      "tab": 1,
+      "a": 4,
+      "b": 5,
+      "h": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Rates",
+   "text": "Kaleem does \\(\\dfrac14\\) of the lawn per hour, Moiz \\(\\dfrac15\\). Together \\(\\dfrac14+\\dfrac15=0.45\\) per hour.",
+   "actions": [
+    {
+     "set": {
+      "tab": 1,
+      "a": 4,
+      "b": 5,
+      "h": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The time",
+   "text": "\\(\\dfrac1t=\\dfrac14+\\dfrac15\\), so \\(t=\\dfrac{20}9=2.2222\\) h \\(=2\\) h \\(13\\) min \\(20\\) s. Slide the time to \\(2.22\\): the green bar is full.",
+   "actions": [
+    {
+     "set": {
+      "tab": 1,
+      "a": 4,
+      "b": 5,
+      "h": 2.2,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wrong idea",
+   "text": "\\(4+5=9\\) hours is longer than either worker alone: impossible.",
+   "actions": [
+    {
+     "set": {
+      "tab": 1,
+      "a": 4,
+      "b": 5,
+      "h": 2.2,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Mixture",
+   "text": "Adding \\(x\\) pints of pure yellow to 4 yellow + 4 blue: \\(p(x)=\\dfrac{4+x}{8+x}\\). At \\(x=4\\) it is \\(66.7\\%\\), not 80 %.",
+   "actions": [
+    {
+     "set": {
+      "tab": 2,
+      "x": 4,
+      "tg": 80,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Reach 80 %",
+   "text": "Solve \\(\\dfrac{4+x}{8+x}=\\dfrac45\\): \\(x=12\\). The curve never reaches 100 %.",
+   "actions": [
+    {
+     "set": {
+      "tab": 2,
+      "x": 12,
+      "tg": 80,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "More or less than 4 h?",
+   "prompt": "Will they take more or less than 4 hours together?",
+   "options": [
+    {
+     "id": "m",
+     "label": "More"
+    },
+    {
+     "id": "l",
+     "label": "Less"
+    }
+   ],
+   "answer": "l",
+   "hint": "Two workers cannot be slower than the faster one alone.",
+   "explain": "Together they do 0.45 of the job per hour, so less than 4 hours."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Mixture at x = 4",
+   "prompt": "What percentage of yellow is there after adding 4 pints (type the percentage)?",
+   "answer": 66.7,
+   "hint": "\\(8/12\\).",
+   "explain": "\\(8/12=0.6667=66.7\\%\\).",
+   "tolerance": 0.2,
+   "set": {
+    "tab": 2,
+    "x": 4,
+    "tg": 80,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "x for 80 %",
+   "prompt": "How many pints of yellow must be added to reach 80 %?",
+   "answer": 12,
+   "hint": "Solve \\(\\dfrac{4+x}{8+x}=0.8\\).",
+   "explain": "\\(4+x=0.8(8+x)\\), so \\(0.2x=2.4\\) and \\(x=12\\).",
+   "tolerance": 0.1,
+   "set": {
+    "tab": 2,
+    "x": 0,
+    "tg": 80,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "x for 60 %",
+   "prompt": "With the target 60 %, how many pints must be added?",
+   "answer": 2,
+   "hint": "Solve \\(\\dfrac{4+x}{8+x}=0.6\\).",
+   "explain": "\\(4+x=4.8+0.6x\\), so \\(0.4x=0.8\\) and \\(x=2\\).",
+   "tolerance": 0.1,
+   "set": {
+    "tab": 2,
+    "x": 0,
+    "tg": 60,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c5",
+   "type": "number",
+   "title": "Wasi's hours",
+   "prompt": "Waqar takes 9 hours longer than Wasi; together they take 20 hours. How many hours does Wasi take alone?",
+   "answer": 36,
+   "hint": "Solve \\(\\dfrac1x+\\dfrac1{x+9}=\\dfrac1{20}\\).",
+   "explain": "\\(20(2x+9)=x(x+9)\\), \\(x^2-31x-180=0\\), \\(x=36\\) (and Waqar 45).",
+   "tolerance": 0.5
+  },
+  {
+   "id": "c6",
+   "type": "number",
+   "title": "Together time",
+   "prompt": "Type the time together (hours) for \\(a=4,\\ b=5\\).",
+   "answer": 2.2222,
+   "hint": "\\(\\dfrac{ab}{a+b}\\).",
+   "explain": "\\(20/9=2.2222\\).",
+   "tolerance": 0.01,
+   "set": {
+    "tab": 1,
+    "a": 4,
+    "b": 5,
+    "h": 0,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "rate of Kaleem",
+   "value": "{{ra|3}} per h",
+   "role": "str",
+   "when": "tab==1"
+  },
+  {
+   "label": "rate of Moiz",
+   "value": "{{rb|3}} per h",
+   "role": "flow",
+   "when": "tab==1"
+  },
+  {
+   "label": "together",
+   "value": "{{tot|3}} per h",
+   "role": "good",
+   "when": "tab==1"
+  },
+  {
+   "label": "time t",
+   "value": "{{t|4}} h = {{hh|0}} h {{mm|0}} min {{ss|0}} s",
+   "role": "good",
+   "when": "tab==1"
+  },
+  {
+   "label": "yellow share",
+   "value": "{{pp*100|1}} %",
+   "role": "hi",
+   "when": "tab==2"
+  },
+  {
+   "label": "x for the target",
+   "value": "{{xneed|2}} pints",
+   "role": "bad",
+   "when": "tab==2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Work together",
+   "tex": "\\dfrac1a+\\dfrac1b=\\dfrac1t\\ \\Rightarrow\\ t=\\dfrac{ab}{a+b}",
+   "text": "Add the rates (jobs per hour), not the hours."
+  },
+  {
+   "title": "Mixture",
+   "tex": "p(x)=\\dfrac{4+x}{8+x}",
+   "text": "The share of yellow after adding \\(x\\) pints of pure yellow."
+  }
+ ],
+ "takeaways": [
+  "Add **rates**, not times.",
+  "Together is always faster than the faster worker.",
+  "Adding a fixed amount does not add a fixed percentage.",
+  "Form the equation, solve it, then check the answer in the problem."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Choose the Work tab, slide the time and watch the three bars; then open the Mixture tab and drag \\(x\\) until the dot touches the red target line."
+  }
+ ],
+ "challengeIntro": "Six checks on work and mixture problems.",
+ "presets": [
+  {
+   "name": "Work: 4 h and 5 h",
+   "values": {
+    "tab": 1,
+    "a": 4,
+    "b": 5,
+    "h": 2.2,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "Mixture: 80 %",
+   "values": {
+    "tab": 2,
+    "x": 12,
+    "tg": 80,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "Mixture: 60 %",
+   "values": {
+    "tab": 2,
+    "x": 2,
+    "tg": 60,
+    "wrong": 0
+   }
+  }
+ ]
+}

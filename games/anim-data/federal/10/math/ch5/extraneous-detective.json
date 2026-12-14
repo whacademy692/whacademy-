@@ -1,0 +1,914 @@
+{
+ "id": "g10-math-c5-extraneous-detective",
+ "title": "Extraneous-solution detective",
+ "summary": "Find which answers of the algebra are real solutions and which are extraneous.",
+ "alt": "Extraneous-solution detective: Find which answers of the algebra are real solutions and which are extraneous.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -7.5,
+   9.5
+  ],
+  "y": [
+   -4,
+   11
+  ],
+  "pad": 3
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The fraction, its bar and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Steps / flow",
+   "color": "#0E7C86",
+   "text": "The step being built or the working that leads to the answer.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / kept",
+   "color": "#2E7D32",
+   "text": "A correct result, a kept root or two values that are equal.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong / excluded",
+   "color": "#C0392B",
+   "text": "A wrong idea, an excluded value or an undefined result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The common factor, the LCD or the item to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "eq",
+   "label": "Equation",
+   "type": "choice",
+   "default": 1,
+   "group": "Choose the equation",
+   "options": [
+    {
+     "value": 1,
+     "label": "E1: x/(x−2) + 1/5 = 2/(x−2)"
+    },
+    {
+     "value": 2,
+     "label": "E2: 3y/(y+1) = 12/(y²−1) + (y+4)/(y+1)"
+    },
+    {
+     "value": 3,
+     "label": "E3: x + 5/(x+2) = 4"
+    },
+    {
+     "value": 4,
+     "label": "E4: (x+7)/(x+4) − 1 = (x+10)/(2x+8)"
+    }
+   ]
+  },
+  {
+   "id": "p",
+   "label": "Point P (the value of the unknown)",
+   "min": -6,
+   "max": 8,
+   "step": 0.5,
+   "default": 3,
+   "group": "Test a value",
+   "role": "hi",
+   "hint": "Use the arrow keys for steps of 0.5."
+  },
+  {
+   "id": "skip",
+   "label": "Skip the check (wrong)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Accepts every answer of the algebra and shows which ones the original cannot compute."
+  },
+  {
+   "id": "st",
+   "label": "st",
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "und": "eq==1 ? (p==2 ? 1 : 0) : (eq==2 ? (p==1 || p==-1 ? 1 : 0) : (eq==3 ? (p==-2 ? 1 : 0) : (p==-4 ? 1 : 0)))",
+  "L": "und>0.5 ? 0 : (eq==1 ? p/(p-2)+0.2 : (eq==2 ? 3*p/(p+1) : (eq==3 ? p+5/(p+2) : (p+7)/(p+4)-1)))",
+  "R": "und>0.5 ? 0 : (eq==1 ? 2/(p-2) : (eq==2 ? 12/(p*p-1)+(p+4)/(p+1) : (eq==3 ? 4 : (p+10)/(2*p+8))))",
+  "df": "L-R",
+  "same": "und<0.5 && abs(df)<0.0001 ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    1,
+    10.7
+   ],
+   "text": "Move the point P and read both sides",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "numberline",
+   "id": "nl",
+   "from": -6,
+   "to": 8,
+   "y": 1.6,
+   "step": 1,
+   "labelEvery": 2,
+   "role": "str"
+  },
+  {
+   "type": "text",
+   "id": "e1",
+   "at": [
+    1,
+    9.3
+   ],
+   "text": "x/(x−2) + 1/5 = 2/(x−2)",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==1"
+  },
+  {
+   "type": "circle",
+   "id": "h1_11",
+   "c": [
+    2,
+    1.6
+   ],
+   "r": 0.34,
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "fill": false,
+   "visible": "eq==1"
+  },
+  {
+   "type": "text",
+   "id": "k1_11",
+   "at": [
+    2,
+    0.2
+   ],
+   "text": "◆",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==1"
+  },
+  {
+   "type": "text",
+   "id": "a1_0",
+   "at": [
+    1,
+    7.7
+   ],
+   "text": "× 5(x−2):  5x + (x−2) = 10",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==1 && st>=1"
+  },
+  {
+   "type": "text",
+   "id": "a1_1",
+   "at": [
+    1,
+    6.300000000000001
+   ],
+   "text": "6x = 12,  so  x = 2",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==1 && st>=2"
+  },
+  {
+   "type": "text",
+   "id": "a1_2",
+   "at": [
+    1,
+    4.9
+   ],
+   "text": "x = 2 makes x−2 = 0:  REJECT → no solution",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==1 && st>=3"
+  },
+  {
+   "type": "text",
+   "id": "s1",
+   "at": [
+    1,
+    -3.0
+   ],
+   "text": "If you skip the check you would accept:  x = 2",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==1 && skip>0.5"
+  },
+  {
+   "type": "text",
+   "id": "e2",
+   "at": [
+    1,
+    9.3
+   ],
+   "text": "3y/(y+1) = 12/(y²−1) + (y+4)/(y+1)",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==2"
+  },
+  {
+   "type": "circle",
+   "id": "h2_8",
+   "c": [
+    -1,
+    1.6
+   ],
+   "r": 0.34,
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "fill": false,
+   "visible": "eq==2"
+  },
+  {
+   "type": "circle",
+   "id": "h2_10",
+   "c": [
+    1,
+    1.6
+   ],
+   "r": 0.34,
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "fill": false,
+   "visible": "eq==2"
+  },
+  {
+   "type": "text",
+   "id": "k2_13",
+   "at": [
+    4,
+    0.2
+   ],
+   "text": "◆",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==2"
+  },
+  {
+   "type": "text",
+   "id": "k2_8",
+   "at": [
+    -1,
+    0.2
+   ],
+   "text": "◆",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==2"
+  },
+  {
+   "type": "text",
+   "id": "a2_0",
+   "at": [
+    1,
+    7.7
+   ],
+   "text": "× (y+1)(y−1):  3y(y−1) = 12 + (y+4)(y−1)",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==2 && st>=1"
+  },
+  {
+   "type": "text",
+   "id": "a2_1",
+   "at": [
+    1,
+    6.300000000000001
+   ],
+   "text": "y² − 3y − 4 = 0,  so  y = 4  or  y = −1",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==2 && st>=2"
+  },
+  {
+   "type": "text",
+   "id": "a2_2",
+   "at": [
+    1,
+    4.9
+   ],
+   "text": "y = −1 breaks y+1: REJECT.  y = 4 works ✓",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==2 && st>=3"
+  },
+  {
+   "type": "text",
+   "id": "s2",
+   "at": [
+    1,
+    -3.0
+   ],
+   "text": "If you skip the check you would accept:  y = 4 or y = −1",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==2 && skip>0.5"
+  },
+  {
+   "type": "text",
+   "id": "e3",
+   "at": [
+    1,
+    9.3
+   ],
+   "text": "x + 5/(x+2) = 4",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==3"
+  },
+  {
+   "type": "circle",
+   "id": "h3_7",
+   "c": [
+    -2,
+    1.6
+   ],
+   "r": 0.34,
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "fill": false,
+   "visible": "eq==3"
+  },
+  {
+   "type": "text",
+   "id": "k3_12",
+   "at": [
+    3,
+    0.2
+   ],
+   "text": "◆",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==3"
+  },
+  {
+   "type": "text",
+   "id": "k3_8",
+   "at": [
+    -1,
+    0.2
+   ],
+   "text": "◆",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==3"
+  },
+  {
+   "type": "text",
+   "id": "a3_0",
+   "at": [
+    1,
+    7.7
+   ],
+   "text": "× (x+2):  x(x+2) + 5 = 4(x+2)",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==3 && st>=1"
+  },
+  {
+   "type": "text",
+   "id": "a3_1",
+   "at": [
+    1,
+    6.300000000000001
+   ],
+   "text": "x² − 2x − 3 = 0,  so  x = 3  or  x = −1",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==3 && st>=2"
+  },
+  {
+   "type": "text",
+   "id": "a3_2",
+   "at": [
+    1,
+    4.9
+   ],
+   "text": "both are defined and work ✓",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==3 && st>=3"
+  },
+  {
+   "type": "text",
+   "id": "s3",
+   "at": [
+    1,
+    -3.0
+   ],
+   "text": "If you skip the check you would accept:  x = 3 or x = −1",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==3 && skip>0.5"
+  },
+  {
+   "type": "text",
+   "id": "e4",
+   "at": [
+    1,
+    9.3
+   ],
+   "text": "(x+7)/(x+4) − 1 = (x+10)/(2x+8)",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==4"
+  },
+  {
+   "type": "circle",
+   "id": "h4_5",
+   "c": [
+    -4,
+    1.6
+   ],
+   "r": 0.34,
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "fill": false,
+   "visible": "eq==4"
+  },
+  {
+   "type": "text",
+   "id": "k4_5",
+   "at": [
+    -4,
+    0.2
+   ],
+   "text": "◆",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==4"
+  },
+  {
+   "type": "text",
+   "id": "a4_0",
+   "at": [
+    1,
+    7.7
+   ],
+   "text": "× 2(x+4):  2(x+7) − 2(x+4) = x+10",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==4 && st>=1"
+  },
+  {
+   "type": "text",
+   "id": "a4_1",
+   "at": [
+    1,
+    6.300000000000001
+   ],
+   "text": "6 = x + 10,  so  x = −4",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==4 && st>=2"
+  },
+  {
+   "type": "text",
+   "id": "a4_2",
+   "at": [
+    1,
+    4.9
+   ],
+   "text": "x = −4 makes x+4 = 0:  REJECT → no solution",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==4 && st>=3"
+  },
+  {
+   "type": "text",
+   "id": "s4",
+   "at": [
+    1,
+    -3.0
+   ],
+   "text": "If you skip the check you would accept:  x = −4",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "eq==4 && skip>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "pu",
+   "c": [
+    "p",
+    1.6
+   ],
+   "r": 0.5,
+   "role": "bad",
+   "strokeWidth": 2.4,
+   "fill": "bad",
+   "fillOpacity": 0.9,
+   "visible": "und>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "pv",
+   "c": [
+    "p",
+    1.6
+   ],
+   "r": 0.5,
+   "role": "hi",
+   "strokeWidth": 2.4,
+   "fill": "hi",
+   "fillOpacity": 0.9,
+   "visible": "und<0.5"
+  },
+  {
+   "type": "text",
+   "id": "pl",
+   "at": [
+    "p",
+    -1.3
+   ],
+   "text": "P",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "**Predict.** Does equation E1 have a solution?",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "p": 3,
+      "st": 0,
+      "skip": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Test P",
+   "text": "At \\(P=3\\) the left side is \\(3.2\\) and the right side is \\(2\\): not equal. Move \\(P\\) to \\(2\\): both sides are **undefined** (red).",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "p": 3,
+      "st": 0,
+      "skip": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Do the algebra",
+   "text": "Multiply by the LCD and solve: the only answer of the algebra is \\(x=2\\).",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "p": 2,
+      "st": 2,
+      "skip": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Check in the original",
+   "text": "\\(x=2\\) makes \\(x-2=0\\). It is **extraneous**: E1 has **no** solution.",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "p": 2,
+      "st": 3,
+      "skip": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A valid one",
+   "text": "E3: the algebra gives \\(x=3\\) and \\(x=-1\\). Both sides equal 4 at each, so both are real solutions.",
+   "actions": [
+    {
+     "set": {
+      "eq": 3,
+      "p": 3,
+      "st": 3,
+      "skip": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Skip the check?",
+   "text": "If you skip the check you accept every algebra answer, even one the original equation cannot compute.",
+   "actions": [
+    {
+     "set": {
+      "eq": 1,
+      "p": 2,
+      "st": 3,
+      "skip": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Does E1 have a solution?",
+   "prompt": "Does \\(\\dfrac x{x-2}+\\dfrac15=\\dfrac2{x-2}\\) have a solution?",
+   "options": [
+    {
+     "id": "y",
+     "label": "Yes, x = 2"
+    },
+    {
+     "id": "n",
+     "label": "No solution"
+    }
+   ],
+   "answer": "n",
+   "hint": "Check x = 2 in the original.",
+   "explain": "x = 2 breaks the denominator, so it is extraneous. No solution."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "E2: which root to reject?",
+   "prompt": "For E2 the algebra gives \\(y=4\\) or \\(y=-1\\). Which one must be rejected?",
+   "options": [
+    {
+     "id": "a",
+     "label": "y = 4"
+    },
+    {
+     "id": "b",
+     "label": "y = −1"
+    }
+   ],
+   "answer": "b",
+   "hint": "Which value makes a denominator 0?",
+   "explain": "\\(y=-1\\) makes \\(y+1=0\\); \\(y=4\\) gives 2.4 on both sides.",
+   "set": {
+    "eq": 2,
+    "p": -1,
+    "st": 3,
+    "skip": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "E2 at y = 4",
+   "prompt": "Type the left side of E2 at \\(y=4\\).",
+   "answer": 2.4,
+   "hint": "\\(3\\cdot4/5\\).",
+   "explain": "\\(12/5=2.4\\); the right side \\(0.8+1.6=2.4\\).",
+   "tolerance": 0.01,
+   "set": {
+    "eq": 2,
+    "p": 4,
+    "st": 3,
+    "skip": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "E3 at x = −1",
+   "prompt": "Type the left side of E3 at \\(x=-1\\).",
+   "answer": 4,
+   "hint": "\\(-1+5/1\\).",
+   "explain": "\\(-1+5=4\\): equal to the right side.",
+   "tolerance": 0.01,
+   "set": {
+    "eq": 3,
+    "p": -1,
+    "st": 3,
+    "skip": 0
+   }
+  },
+  {
+   "id": "c5",
+   "type": "choice",
+   "title": "E4",
+   "prompt": "How many solutions does E4 have?",
+   "options": [
+    {
+     "id": "0",
+     "label": "None"
+    },
+    {
+     "id": "1",
+     "label": "One"
+    },
+    {
+     "id": "2",
+     "label": "Two"
+    }
+   ],
+   "answer": "0",
+   "hint": "The algebra gives x = −4.",
+   "explain": "x = −4 makes \\(x+4=0\\), so it is rejected: no solution.",
+   "set": {
+    "eq": 4,
+    "p": -4,
+    "st": 3,
+    "skip": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "P",
+   "value": "{{p|1}}",
+   "role": "hi"
+  },
+  {
+   "label": "Left side",
+   "value": "{{L|3}}",
+   "role": "str",
+   "when": "und<0.5"
+  },
+  {
+   "label": "Right side",
+   "value": "{{R|3}}",
+   "role": "flow",
+   "when": "und<0.5"
+  },
+  {
+   "label": "Left side",
+   "value": "undefined (denominator 0)",
+   "role": "bad",
+   "when": "und>0.5"
+  },
+  {
+   "label": "Right side",
+   "value": "undefined (denominator 0)",
+   "role": "bad",
+   "when": "und>0.5"
+  },
+  {
+   "label": "Difference",
+   "value": "{{df|3}}",
+   "role": "good",
+   "when": "und<0.5"
+  },
+  {
+   "label": "Verdict",
+   "value": "{{if same>0.5|a solution (both sides equal)}}{{if same<0.5|not a solution here}}",
+   "role": "good"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Rational equation",
+   "tex": "\\text{solve}\\ \\Rightarrow\\ \\text{check every root in the original}",
+   "text": "A root is real only if every denominator is non-zero there and both sides are equal."
+  }
+ ],
+ "takeaways": [
+  "Write the excluded values first.",
+  "Solve by multiplying with the LCD.",
+  "Check every answer in the **original** equation.",
+  "A root that makes a denominator 0 is **extraneous**: reject it."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "In E2 move P to −1 (undefined) and to 4 (equal sides)."
+  }
+ ],
+ "challengeIntro": "Five checks on extraneous solutions.",
+ "presets": [
+  {
+   "name": "E1 at x = 3",
+   "values": {
+    "eq": 1,
+    "p": 3,
+    "st": 0,
+    "skip": 0
+   }
+  },
+  {
+   "name": "E2 at y = 4",
+   "values": {
+    "eq": 2,
+    "p": 4,
+    "st": 3,
+    "skip": 0
+   }
+  },
+  {
+   "name": "E3 at x = −1",
+   "values": {
+    "eq": 3,
+    "p": -1,
+    "st": 3,
+    "skip": 0
+   }
+  },
+  {
+   "name": "E4 at x = 0",
+   "values": {
+    "eq": 4,
+    "p": 0,
+    "st": 3,
+    "skip": 0
+   }
+  }
+ ]
+}

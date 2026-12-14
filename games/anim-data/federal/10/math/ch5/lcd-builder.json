@@ -1,0 +1,597 @@
+{
+ "id": "g10-math-c5-lcd-builder",
+ "title": "LCD builder",
+ "summary": "Build the LCD, rewrite each fraction and add the tops.",
+ "alt": "LCD builder: Build the LCD, rewrite each fraction and add the tops.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -27,
+   27
+  ],
+  "y": [
+   -4,
+   24
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The fraction, its bar and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Steps / flow",
+   "color": "#0E7C86",
+   "text": "The step being built or the working that leads to the answer.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / kept",
+   "color": "#2E7D32",
+   "text": "A correct result, a kept root or two values that are equal.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong / excluded",
+   "color": "#C0392B",
+   "text": "A wrong idea, an excluded value or an undefined result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The common factor, the LCD or the item to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "pre",
+   "label": "Example",
+   "type": "choice",
+   "default": 1,
+   "group": "Choose the fractions",
+   "options": [
+    {
+     "value": 1,
+     "label": "x/2 + x/5"
+    },
+    {
+     "value": 2,
+     "label": "3/(x+2) + 4/(x−2)"
+    },
+    {
+     "value": 3,
+     "label": "1/(x−1) − 1/(x+1)"
+    }
+   ]
+  },
+  {
+   "id": "x",
+   "label": "Check number x",
+   "min": -12,
+   "max": 12,
+   "step": 1,
+   "default": 10,
+   "group": "Test the answer",
+   "role": "hi",
+   "hint": "Both sides must give the same number."
+  },
+  {
+   "id": "wrong",
+   "label": "Add the denominators (wrong)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Shows 2x/7 for the first example."
+  },
+  {
+   "id": "st",
+   "label": "st",
+   "min": 0,
+   "max": 4,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "u": "pre==2 ? (x==2||x==-2 ? 1 : 0) : (pre==3 ? (x==1||x==-1 ? 1 : 0) : 0)",
+  "left": "u>0.5 ? 0 : (pre==1 ? x/2+x/5 : (pre==2 ? 3/(x+2)+4/(x-2) : 1/(x-1)-1/(x+1)))",
+  "comb": "u>0.5 ? 0 : (pre==1 ? 7*x/10 : (pre==2 ? (7*x+2)/(x*x-4) : 2/(x*x-1)))",
+  "diff": "left-comb",
+  "wv": "2*x/7",
+  "wd": "left-wv"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    0,
+    22
+   ],
+   "text": "{{if pre==1|x/2 + x/5}}{{if pre==2|3/(x+2) + 4/(x−2)}}{{if pre==3|1/(x−1) − 1/(x+1)}}",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "a1",
+   "at": [
+    0,
+    17
+   ],
+   "text": "LCD = 2 × 5 = 10",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==1 && st>=1"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    0,
+    13.2
+   ],
+   "text": "x·5 / 2·5   +   x·2 / 5·2",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==1 && st>=2"
+  },
+  {
+   "type": "text",
+   "id": "c1",
+   "at": [
+    0,
+    9.4
+   ],
+   "text": "5x/10 + 2x/10",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==1 && st>=3"
+  },
+  {
+   "type": "text",
+   "id": "d1",
+   "at": [
+    0,
+    5.8
+   ],
+   "text": "= 7x/10",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==1 && st>=4"
+  },
+  {
+   "type": "text",
+   "id": "a2",
+   "at": [
+    0,
+    17
+   ],
+   "text": "LCD = (x+2)(x−2) = x²−4",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==2 && st>=1"
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    0,
+    13.2
+   ],
+   "text": "3(x−2) / LCD  +  4(x+2) / LCD",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==2 && st>=2"
+  },
+  {
+   "type": "text",
+   "id": "c2",
+   "at": [
+    0,
+    9.4
+   ],
+   "text": "(3x−6 + 4x+8)/(x²−4)",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==2 && st>=3"
+  },
+  {
+   "type": "text",
+   "id": "d2",
+   "at": [
+    0,
+    5.8
+   ],
+   "text": "= (7x+2)/(x²−4)",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==2 && st>=4"
+  },
+  {
+   "type": "text",
+   "id": "a3",
+   "at": [
+    0,
+    17
+   ],
+   "text": "LCD = (x−1)(x+1) = x²−1",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==3 && st>=1"
+  },
+  {
+   "type": "text",
+   "id": "b3",
+   "at": [
+    0,
+    13.2
+   ],
+   "text": "(x+1) / LCD  −  (x−1) / LCD",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==3 && st>=2"
+  },
+  {
+   "type": "text",
+   "id": "c3",
+   "at": [
+    0,
+    9.4
+   ],
+   "text": "(x+1 − (x−1))/(x²−1)",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==3 && st>=3"
+  },
+  {
+   "type": "text",
+   "id": "d3",
+   "at": [
+    0,
+    5.8
+   ],
+   "text": "= 2/(x²−1)",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "pre==3 && st>=4"
+  },
+  {
+   "type": "text",
+   "id": "wr",
+   "at": [
+    0,
+    1.6
+   ],
+   "text": "Wrong: add the denominators  →  2x/7 (preset 1)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5 && pre==1 && st>=4"
+  },
+  {
+   "type": "text",
+   "id": "ex",
+   "at": [
+    0,
+    -1.8
+   ],
+   "text": "{{if pre==2|valid for x ≠ 2 and x ≠ −2}}{{if pre==3|valid for x ≠ 1 and x ≠ −1}}",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "pre>1.5 && st>=4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The sum",
+   "text": "**Predict:** what is the LCD of 2 and 5?",
+   "actions": [
+    {
+     "set": {
+      "st": 0,
+      "pre": 1,
+      "x": 10,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Find the LCD",
+   "text": "Every different factor at its highest power: \\(2\\times5=10\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 1,
+      "pre": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Missing factors",
+   "text": "\\(\\dfrac x2\\) needs \\(\\times5\\) and \\(\\dfrac x5\\) needs \\(\\times2\\), on the top **and** the bottom.",
+   "actions": [
+    {
+     "set": {
+      "st": 2,
+      "pre": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Same denominator",
+   "text": "\\(\\dfrac{5x}{10}+\\dfrac{2x}{10}\\): now the denominators are equal.",
+   "actions": [
+    {
+     "set": {
+      "st": 3,
+      "pre": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Add the tops",
+   "text": "\\(\\dfrac{7x}{10}\\). Check at \\(x=10\\): \\(5+2=7\\) and \\(\\dfrac{7\\cdot10}{10}=7\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 4,
+      "pre": 1,
+      "x": 10,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "Adding the denominators gives \\(\\dfrac{2x}{7}\\): at \\(x=10\\) that is \\(2.857\\), not \\(7\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 4,
+      "pre": 1,
+      "x": 10,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Subtraction",
+   "text": "\\(\\dfrac1{x-1}-\\dfrac1{x+1}=\\dfrac{(x+1)-(x-1)}{x^2-1}=\\dfrac2{x^2-1}\\). The second top goes in **brackets** before the minus is applied.",
+   "actions": [
+    {
+     "set": {
+      "st": 4,
+      "pre": 3,
+      "x": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "LCD of 2 and 5",
+   "prompt": "What is the LCD of 2 and 5?",
+   "options": [
+    {
+     "id": "7",
+     "label": "7"
+    },
+    {
+     "id": "10",
+     "label": "10"
+    },
+    {
+     "id": "25",
+     "label": "25"
+    }
+   ],
+   "answer": "10",
+   "hint": "The smallest number both divide into.",
+   "explain": "\\(10\\) is the smallest number that 2 and 5 both divide."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "x/3 + x/4 at x = 12",
+   "prompt": "Simplify \\(\\dfrac x3+\\dfrac x4=\\dfrac{7x}{12}\\) and type its value at \\(x=12\\).",
+   "answer": 7,
+   "hint": "LCD 12: \\(4x/12+3x/12\\).",
+   "explain": "At \\(x=12\\): \\(4+3=7=\\dfrac{7\\cdot12}{12}\\).",
+   "tolerance": 0.01
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Preset 2 at x = 4",
+   "prompt": "Type the value of \\(\\dfrac3{x+2}+\\dfrac4{x-2}\\) at \\(x=4\\).",
+   "answer": 2.5,
+   "hint": "\\(3/6+4/2\\).",
+   "explain": "\\(0.5+2=2.5\\) and \\((7\\cdot4+2)/(16-4)=30/12=2.5\\).",
+   "tolerance": 0.01,
+   "set": {
+    "pre": 2,
+    "x": 4,
+    "st": 4,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Preset 3 at x = 3",
+   "prompt": "Type the value of \\(\\dfrac1{x-1}-\\dfrac1{x+1}\\) at \\(x=3\\).",
+   "answer": 0.25,
+   "hint": "\\(1/2-1/4\\).",
+   "explain": "\\(0.5-0.25=0.25\\) and \\(2/(9-1)=0.25\\).",
+   "tolerance": 0.01,
+   "set": {
+    "pre": 3,
+    "x": 3,
+    "st": 4,
+    "wrong": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "x",
+   "value": "{{x|int}}",
+   "role": "hi"
+  },
+  {
+   "label": "left side",
+   "value": "{{left|3}}",
+   "role": "str",
+   "when": "u<0.5"
+  },
+  {
+   "label": "left side",
+   "value": "undefined",
+   "role": "bad",
+   "when": "u>0.5"
+  },
+  {
+   "label": "combined",
+   "value": "{{comb|3}}",
+   "role": "flow",
+   "when": "u<0.5"
+  },
+  {
+   "label": "difference",
+   "value": "{{diff|3}}",
+   "role": "good",
+   "when": "u<0.5"
+  },
+  {
+   "label": "wrong 2x/7",
+   "value": "{{wv|3}}",
+   "role": "bad",
+   "when": "wrong>0.5 && pre==1"
+  },
+  {
+   "label": "difference (wrong)",
+   "value": "{{wd|3}}",
+   "role": "bad",
+   "when": "wrong>0.5 && pre==1"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Add with an LCD",
+   "tex": "\\dfrac ab+\\dfrac cd=\\dfrac{ad+cb}{bd}",
+   "text": "Rewrite both fractions with the LCD, then add the tops and keep the denominator once."
+  },
+  {
+   "title": "Subtracting",
+   "tex": "\\dfrac PQ-\\dfrac RQ=\\dfrac{P-R}{Q}",
+   "text": "Put the whole second top in brackets before you subtract."
+  }
+ ],
+ "takeaways": [
+  "Find the **LCD**: every different factor at its highest power.",
+  "Multiply top **and** bottom by the missing factors.",
+  "Add the tops only; keep the denominator once.",
+  "Put the second top in brackets when you subtract."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Choose each example and slide \\(x\\): the left side and the combined fraction always agree (except at excluded values)."
+  }
+ ],
+ "challengeIntro": "Four checks on the LCD.",
+ "presets": [
+  {
+   "name": "x/2 + x/5, x = 10",
+   "values": {
+    "pre": 1,
+    "x": 10,
+    "st": 4,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "3/(x+2) + 4/(x−2), x = 4",
+   "values": {
+    "pre": 2,
+    "x": 4,
+    "st": 4,
+    "wrong": 0
+   }
+  },
+  {
+   "name": "1/(x−1) − 1/(x+1), x = 3",
+   "values": {
+    "pre": 3,
+    "x": 3,
+    "st": 4,
+    "wrong": 0
+   }
+  }
+ ]
+}

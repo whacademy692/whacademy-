@@ -1,0 +1,523 @@
+{
+ "id": "g10-math-c5-complex-fraction",
+ "title": "Collapse the complex fraction",
+ "summary": "Collapse the layers, flip, factorise and cancel; check with a number.",
+ "alt": "Collapse the complex fraction: Collapse the layers, flip, factorise and cancel; check with a number.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -27,
+   27
+  ],
+  "y": [
+   -9,
+   24
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The fraction, its bar and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Steps / flow",
+   "color": "#0E7C86",
+   "text": "The step being built or the working that leads to the answer.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / kept",
+   "color": "#2E7D32",
+   "text": "A correct result, a kept root or two values that are equal.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong / excluded",
+   "color": "#C0392B",
+   "text": "A wrong idea, an excluded value or an undefined result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The common factor, the LCD or the item to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Check number x",
+   "min": 2.5,
+   "max": 8,
+   "step": 0.5,
+   "default": 3,
+   "group": "Test the answer",
+   "role": "hi",
+   "hint": "x must not be 0, 2, −1 or 2/3; the slider keeps away from them."
+  },
+  {
+   "id": "fac",
+   "label": "Show the factorisation of 3x² + x − 2",
+   "type": "toggle",
+   "default": 0,
+   "group": "Show",
+   "hint": "Shows the factorisation instead of the cancel line."
+  },
+  {
+   "id": "wrong",
+   "label": "Divide only the top layer (wrong)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Shows a wrong result and the mismatch at x = 3."
+  },
+  {
+   "id": "st",
+   "label": "st",
+   "min": 0,
+   "max": 6,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "top": "3/x-2/(x*x)",
+  "bot": "3/(x-2)+1/(x*x)",
+  "q": "top/bot",
+  "ans": "(x-2)/(x+1)",
+  "diff": "q-ans",
+  "wv": "(3*x-2)/(x*x)",
+  "wd": "q-wv"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    0,
+    22
+   ],
+   "text": "Simplify the complex fraction",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q0",
+   "at": [
+    0,
+    18
+   ],
+   "text": "(3/x − 2/x²) ÷ (3/(x−2) + 1/x²)",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q1",
+   "at": [
+    0,
+    14.2
+   ],
+   "text": "top layer:  (3x − 2)/x²",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=1"
+  },
+  {
+   "type": "text",
+   "id": "q2",
+   "at": [
+    0,
+    10.4
+   ],
+   "text": "bottom layer:  (3x² + x − 2)/(x²(x − 2))",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=2"
+  },
+  {
+   "type": "text",
+   "id": "q3",
+   "at": [
+    0,
+    6.6
+   ],
+   "text": "× reciprocal:  (3x−2)/x² · x²(x−2)/(3x²+x−2)",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=3"
+  },
+  {
+   "type": "text",
+   "id": "q4",
+   "at": [
+    0,
+    3.0
+   ],
+   "text": "3x² + x − 2 = (3x − 2)(x + 1)",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=4 && fac>0.5"
+  },
+  {
+   "type": "text",
+   "id": "q5",
+   "at": [
+    0,
+    3.0
+   ],
+   "text": "cancel (3x − 2) and x²",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=5 && fac<0.5"
+  },
+  {
+   "type": "text",
+   "id": "q6",
+   "at": [
+    0,
+    -0.6
+   ],
+   "text": "answer:  (x − 2)/(x + 1)",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=6"
+  },
+  {
+   "type": "text",
+   "id": "wr",
+   "at": [
+    0,
+    -4.0
+   ],
+   "text": "Wrong: divide only the top layer  →  (3x − 2)/x²",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ex",
+   "at": [
+    0,
+    -7.2
+   ],
+   "text": "excluded values: x ≠ 0, 2, −1, 2/3",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=6"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "**Predict.** What will be left after all the cancelling? Think of the answer, then follow the steps.",
+   "actions": [
+    {
+     "set": {
+      "st": 0,
+      "wrong": 0,
+      "x": 3,
+      "fac": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Top layer",
+   "text": "LCD \\(x^2\\): \\(\\dfrac3x-\\dfrac2{x^2}=\\dfrac{3x-2}{x^2}\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Bottom layer",
+   "text": "LCD \\(x^2(x-2)\\): \\(\\dfrac3{x-2}+\\dfrac1{x^2}=\\dfrac{3x^2+(x-2)}{x^2(x-2)}=\\dfrac{3x^2+x-2}{x^2(x-2)}\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 2,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Flip and multiply",
+   "text": "Dividing by a fraction is multiplying by its reciprocal: \\(\\dfrac{3x-2}{x^2}\\times\\dfrac{x^2(x-2)}{3x^2+x-2}\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Factorise",
+   "text": "\\(3x^2+x-2=(3x-2)(x+1)\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 4,
+      "wrong": 0,
+      "fac": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Cancel",
+   "text": "Cancel the common factors \\((3x-2)\\) and \\(x^2\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 5,
+      "wrong": 0,
+      "fac": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Result",
+   "text": "\\(\\dfrac{x-2}{x+1}\\) with \\(x\\ne0,\\ 2,\\ -1,\\ \\tfrac23\\). Check \\(x=3\\): the question gives \\(\\dfrac{7/9}{28/9}=\\dfrac14\\) and the answer \\(\\dfrac{1}{4}\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 6,
+      "wrong": 0,
+      "x": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Wrong idea",
+   "text": "Dividing only the top layer gives \\(\\dfrac{3x-2}{x^2}=\\dfrac79\\) at \\(x=3\\), which is not \\(\\dfrac14\\).",
+   "actions": [
+    {
+     "set": {
+      "st": 6,
+      "wrong": 1,
+      "x": 3
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "What is left?",
+   "prompt": "After cancelling, what is left?",
+   "options": [
+    {
+     "id": "a",
+     "label": "\\(\\dfrac{x-2}{x+1}\\)"
+    },
+    {
+     "id": "b",
+     "label": "\\(\\dfrac{x+2}{x-1}\\)"
+    },
+    {
+     "id": "c",
+     "label": "\\(3x-2\\)"
+    }
+   ],
+   "answer": "a",
+   "hint": "Follow the six steps, then compare.",
+   "explain": "The result is \\(\\dfrac{x-2}{x+1}\\)."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Value at x = 3",
+   "prompt": "Type the value of the complex fraction at \\(x=3\\).",
+   "answer": 0.25,
+   "hint": "\\((7/9)\\div(28/9)\\).",
+   "explain": "\\(\\dfrac{7/9}{28/9}=\\dfrac14=0.25\\), and \\(\\dfrac{3-2}{3+1}=0.25\\).",
+   "tolerance": 0.01,
+   "set": {
+    "x": 3,
+    "wrong": 0,
+    "st": 6
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Value at x = 4",
+   "prompt": "Type the value at \\(x=4\\).",
+   "answer": 0.4,
+   "hint": "\\(0.625\\div1.5625\\).",
+   "explain": "\\(\\dfrac{4-2}{4+1}=0.4\\).",
+   "tolerance": 0.01,
+   "set": {
+    "x": 4,
+    "wrong": 0,
+    "st": 6
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "A new one",
+   "prompt": "Simplify \\(\\dfrac{1/x-1/y}{1/x^2-1/y^2}=\\dfrac{xy}{x+y}\\). Type its value at \\(x=2,\\ y=3\\).",
+   "answer": 1.2,
+   "hint": "\\(\\dfrac{2\\cdot3}{2+3}\\).",
+   "explain": "Top \\(\\dfrac12-\\dfrac13=\\dfrac16\\), bottom \\(\\dfrac14-\\dfrac19=\\dfrac5{36}\\), ratio \\(\\dfrac65=1.2\\).",
+   "tolerance": 0.01
+  }
+ ],
+ "readouts": [
+  {
+   "label": "x",
+   "value": "{{x|2}}",
+   "role": "hi"
+  },
+  {
+   "label": "top layer",
+   "value": "{{top|4}}",
+   "role": "str"
+  },
+  {
+   "label": "bottom layer",
+   "value": "{{bot|4}}",
+   "role": "str"
+  },
+  {
+   "label": "question value",
+   "value": "{{q|4}}",
+   "role": "flow"
+  },
+  {
+   "label": "answer value",
+   "value": "{{ans|4}}",
+   "role": "good"
+  },
+  {
+   "label": "difference",
+   "value": "{{diff|4}}",
+   "role": "good",
+   "when": "wrong<0.5"
+  },
+  {
+   "label": "wrong result",
+   "value": "{{wv|4}}",
+   "role": "bad",
+   "when": "wrong>0.5"
+  },
+  {
+   "label": "difference (wrong)",
+   "value": "{{wd|4}}",
+   "role": "bad",
+   "when": "wrong>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Divide by a fraction",
+   "tex": "\\dfrac{A/B}{C/D}=\\dfrac AB\\times\\dfrac DC",
+   "text": "Make one fraction on top and one at the bottom, then multiply by the reciprocal."
+  },
+  {
+   "title": "Factorise the quadratic",
+   "tex": "3x^2+x-2=(3x-2)(x+1)",
+   "text": "Then the common factor \\((3x-2)\\) cancels."
+  }
+ ],
+ "takeaways": [
+  "Collapse the top layer and the bottom layer first.",
+  "Divide = multiply by the reciprocal.",
+  "Factorise, then cancel common factors.",
+  "Write the excluded values."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Move the check number. The question value and the answer value are equal at every allowed \\(x\\)."
+  }
+ ],
+ "challengeIntro": "Four checks on complex fractions.",
+ "presets": [
+  {
+   "name": "x = 3",
+   "values": {
+    "x": 3,
+    "st": 6,
+    "wrong": 0,
+    "fac": 0
+   }
+  },
+  {
+   "name": "x = 4",
+   "values": {
+    "x": 4,
+    "st": 6,
+    "wrong": 0,
+    "fac": 0
+   }
+  },
+  {
+   "name": "Wrong idea at x = 3",
+   "values": {
+    "x": 3,
+    "st": 6,
+    "wrong": 1,
+    "fac": 0
+   }
+  }
+ ]
+}

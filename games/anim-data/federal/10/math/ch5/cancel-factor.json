@@ -1,0 +1,565 @@
+{
+ "id": "g10-math-c5-cancel-factor",
+ "title": "Cancel the common factor",
+ "summary": "Cancel a common factor and keep the value; cancelling a term changes it.",
+ "alt": "Cancel the common factor: Cancel a common factor and keep the value; cancelling a term changes it.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -27,
+   27
+  ],
+  "y": [
+   -6,
+   32
+  ],
+  "pad": 4
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "The fraction, its bar and the numbers that belong to the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Steps / flow",
+   "color": "#0E7C86",
+   "text": "The step being built or the working that leads to the answer.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct / kept",
+   "color": "#2E7D32",
+   "text": "A correct result, a kept root or two values that are equal.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong / excluded",
+   "color": "#C0392B",
+   "text": "A wrong idea, an excluded value or an undefined result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The common factor, the LCD or the item to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Test number x",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 1,
+   "group": "Test the fraction",
+   "role": "hi",
+   "hint": "Put a number in place of x in both fractions."
+  },
+  {
+   "id": "wrong",
+   "label": "Cancel the x² terms (wrong)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea",
+   "hint": "Cancelling a TERM changes the value."
+  },
+  {
+   "id": "st",
+   "label": "st",
+   "min": 0,
+   "max": 4,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {
+  "num": "x*x-9",
+  "den": "x*x+3*x",
+  "orig": "den==0 ? 0 : num/den",
+  "red": "x==0 ? 0 : (x-3)/x",
+  "diff": "orig-red",
+  "wv": "x==0 ? 0 : -9/(3*x)",
+  "wd": "orig-wv",
+  "uo": "den==0 ? 1 : 0",
+  "ur": "x==0 ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    0,
+    29.5
+   ],
+   "text": "Reduce  (x² − 9) ÷ (x² + 3x)",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "f0n",
+   "at": [
+    0,
+    26.1
+   ],
+   "text": "x² − 9",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "f0b",
+   "from": [
+    -9,
+    24.5
+   ],
+   "to": [
+    9,
+    24.5
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "f0d",
+   "at": [
+    0,
+    22.9
+   ],
+   "text": "x² + 3x",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "f1n",
+   "at": [
+    0,
+    18.6
+   ],
+   "text": "(x − 3)(x + 3)",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=1"
+  },
+  {
+   "type": "segment",
+   "id": "f1b",
+   "from": [
+    -9,
+    17
+   ],
+   "to": [
+    9,
+    17
+   ],
+   "role": "flow",
+   "strokeWidth": 2,
+   "visible": "st>=1"
+  },
+  {
+   "type": "text",
+   "id": "f1d",
+   "at": [
+    0,
+    15.4
+   ],
+   "text": "x (x + 3)",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=1"
+  },
+  {
+   "type": "text",
+   "id": "hi1",
+   "at": [
+    0,
+    11.4
+   ],
+   "text": "same bracket: (x + 3)",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=2 && st<3"
+  },
+  {
+   "type": "text",
+   "id": "cn",
+   "at": [
+    0,
+    11.4
+   ],
+   "text": "÷ (x + 3) on the top and the bottom",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=3 && st<4"
+  },
+  {
+   "type": "text",
+   "id": "f2n",
+   "at": [
+    0,
+    7.1
+   ],
+   "text": "x − 3",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=4"
+  },
+  {
+   "type": "segment",
+   "id": "f2b",
+   "from": [
+    -6,
+    5.5
+   ],
+   "to": [
+    6,
+    5.5
+   ],
+   "role": "good",
+   "strokeWidth": 2,
+   "visible": "st>=4"
+  },
+  {
+   "type": "text",
+   "id": "f2d",
+   "at": [
+    0,
+    3.9
+   ],
+   "text": "x",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=4"
+  },
+  {
+   "type": "text",
+   "id": "ex",
+   "at": [
+    0,
+    0.2
+   ],
+   "text": "valid for x ≠ 0 and x ≠ −3",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=4"
+  },
+  {
+   "type": "text",
+   "id": "wr",
+   "at": [
+    0,
+    -3.6
+   ],
+   "text": "Wrong: cancel the x² terms → −9/(3x)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5 && st<4"
+  },
+  {
+   "type": "text",
+   "id": "wr2",
+   "at": [
+    0,
+    -3.6
+   ],
+   "text": "Wrong: cancel the x² terms → {{wv|3}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5 && st>=4 && x!=0"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The fraction",
+   "text": "Reduce \\(\\dfrac{x^2-9}{x^2+3x}\\). **Predict:** will the value change when you cancel the common bracket?",
+   "actions": [
+    {
+     "set": {
+      "st": 0,
+      "wrong": 0,
+      "x": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Factorise",
+   "text": "\\(x^2-9=(x-3)(x+3)\\) (difference of squares) and \\(x^2+3x=x(x+3)\\) (common factor \\(x\\)).",
+   "actions": [
+    {
+     "set": {
+      "st": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Pair the common factor",
+   "text": "The same bracket \\((x+3)\\) is on the top and on the bottom.",
+   "actions": [
+    {
+     "set": {
+      "st": 2,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Cancel the factor",
+   "text": "Divide the top and the bottom by \\((x+3)\\). A common **factor** may be cancelled; a **term** never.",
+   "actions": [
+    {
+     "set": {
+      "st": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Write what is left",
+   "text": "\\(\\dfrac{x^2-9}{x^2+3x}=\\dfrac{x-3}{x}\\) for \\(x\\ne0,\\ x\\ne-3\\). Slide \\(x\\): the two values match every time.",
+   "actions": [
+    {
+     "set": {
+      "st": 4,
+      "wrong": 0,
+      "x": 5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "Switch on the wrong idea. At \\(x=1\\) the true value is \\(-2\\) but cancelling the \\(x^2\\) terms gives \\(-3\\): the difference box turns red.",
+   "actions": [
+    {
+     "set": {
+      "st": 4,
+      "wrong": 1,
+      "x": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Does the value change?",
+   "prompt": "After cancelling the common factor \\((x+3)\\), does the value of the fraction change?",
+   "options": [
+    {
+     "id": "y",
+     "label": "Yes"
+    },
+    {
+     "id": "n",
+     "label": "No, only where it is defined"
+    }
+   ],
+   "answer": "n",
+   "hint": "Cancelling divides top and bottom by the same number.",
+   "explain": "Dividing the numerator and the denominator by the same non-zero number keeps the value."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Value at x = 5",
+   "prompt": "Type the value of \\(\\dfrac{x^2-9}{x^2+3x}\\) at \\(x=5\\) as a decimal.",
+   "answer": 0.4,
+   "hint": "Use \\(16/40\\).",
+   "explain": "\\((25-9)/(25+15)=16/40=2/5=0.4\\).",
+   "tolerance": 0.01,
+   "set": {
+    "x": 5,
+    "wrong": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Reduce",
+   "prompt": "Reduce \\(\\dfrac{x^2-49}{x^2-14x+49}\\).",
+   "options": [
+    {
+     "id": "a",
+     "label": "\\(\\dfrac{x+7}{x-7}\\)"
+    },
+    {
+     "id": "b",
+     "label": "\\(\\dfrac{x-7}{x+7}\\)"
+    },
+    {
+     "id": "c",
+     "label": "\\(\\dfrac{1}{x-7}\\)"
+    }
+   ],
+   "answer": "a",
+   "hint": "Factorise: \\(x^2-49=(x-7)(x+7)\\), \\(x^2-14x+49=(x-7)^2\\).",
+   "explain": "Cancel one factor \\((x-7)\\): \\(\\dfrac{x+7}{x-7}\\), for \\(x\\ne7\\)."
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Wrong form at x = 1",
+   "prompt": "With the wrong idea, what number does \\(-9/(3x)\\) give at \\(x=1\\)?",
+   "answer": -3,
+   "hint": "Put \\(x=1\\).",
+   "explain": "\\(-9/3=-3\\), but the true value is \\(-2\\).",
+   "tolerance": 0.01,
+   "set": {
+    "x": 1,
+    "wrong": 1,
+    "st": 4
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "x",
+   "value": "{{x|int}}",
+   "role": "hi"
+  },
+  {
+   "label": "original",
+   "value": "{{num|int}}/{{den|int}} = {{orig|3}}",
+   "role": "str",
+   "when": "uo<0.5"
+  },
+  {
+   "label": "original",
+   "value": "undefined (denominator 0)",
+   "role": "bad",
+   "when": "uo>0.5"
+  },
+  {
+   "label": "reduced",
+   "value": "{{x-3|int}}/{{x|int}} = {{red|3}}",
+   "role": "flow",
+   "when": "ur<0.5"
+  },
+  {
+   "label": "reduced",
+   "value": "undefined",
+   "role": "bad",
+   "when": "ur>0.5"
+  },
+  {
+   "label": "difference",
+   "value": "{{diff|3}}",
+   "role": "good",
+   "when": "uo<0.5 && ur<0.5 && wrong<0.5"
+  },
+  {
+   "label": "wrong form −9/(3x)",
+   "value": "{{wv|3}}",
+   "role": "bad",
+   "when": "wrong>0.5 && ur<0.5"
+  },
+  {
+   "label": "difference (wrong)",
+   "value": "{{wd|3}}",
+   "role": "bad",
+   "when": "wrong>0.5 && ur<0.5 && uo<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Cancelling a factor",
+   "tex": "\\dfrac{a\\cdot c}{b\\cdot c}=\\dfrac ab\\quad(c\\ne0)",
+   "text": "Only a common factor (a bracket or product) can be cancelled."
+  },
+  {
+   "title": "Not a term",
+   "tex": "\\dfrac{x^2-9}{x^2+3x}\\ne\\dfrac{-9}{3x}",
+   "text": "The \\(x^2\\) are terms of a sum, so they cannot be cancelled."
+  }
+ ],
+ "takeaways": [
+  "Factorise first, then cancel common **factors**.",
+  "Never cancel a **term** of a sum.",
+  "State the excluded values: \\(x\\ne0\\) and \\(x\\ne-3\\)."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Slide \\(x\\) from −6 to 6. At \\(x=-3\\) the original is undefined but the reduced fraction is 2: that is why we write the excluded values."
+  }
+ ],
+ "challengeIntro": "Four short checks on cancelling.",
+ "presets": [
+  {
+   "name": "x = 1",
+   "values": {
+    "x": 1,
+    "wrong": 0,
+    "st": 4
+   }
+  },
+  {
+   "name": "x = −3 (excluded)",
+   "values": {
+    "x": -3,
+    "wrong": 0,
+    "st": 4
+   }
+  },
+  {
+   "name": "Wrong cancel at x = 1",
+   "values": {
+    "x": 1,
+    "wrong": 1,
+    "st": 4
+   }
+  }
+ ]
+}
