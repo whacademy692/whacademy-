@@ -305,15 +305,31 @@
     view = m ? { n: parseInt(m[1], 10), ex: m[2] ? decodeURIComponent(m[2]) : null } : { n: null, ex: null };
   }
 
+  /** one plain line saying WHY the list is empty for this account (class / board / subjects) and what exists today */
+  function emptyReason() {
+    try {
+      if (!profileCache || !window.WHA_Scope) return '';
+      var sc = window.WHA_Scope.parse(profileCache.enrolledScope);
+      var NAMES = { math: 'Mathematics', phys: 'Physics', chem: 'Chemistry', bio: 'Biology', cs: 'Computer Science' };
+      var board = sc.board === 'kpk' ? ' (KPK Board)' : sc.board === 'punjab' ? ' (Punjab Board)' : sc.board === 'olevel' ? ' (O Level)' : '';
+      var mine = sc.classLevel === null ? 'Your class could not be read from your account.'
+        : 'Your account: Class ' + sc.classLevel + board + ' · ' + (sc.fullClass ? 'all subjects' : (sc.subjectKeys.map(function (k) { return NAMES[k] || k; }).join(', ') || 'no subject'));
+      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 — Exercise 1.1.';
+    } catch (e) { return ''; }
+  }
+
   async function render() {
     var box = Utils.qs('#ex-grid');
     if (!box) return;
     box.textContent = '';
     if (!groups.length) {
-      box.appendChild(el('div', { class: 'empty-state' }, [
+      var kids = [
         el('p', { class: 'empty-state__title', text: 'No exercise solutions for your subjects yet' }),
         el('p', { text: 'Solutions are added chapter by chapter — check back soon.' })
-      ]));
+      ];
+      var why = emptyReason();
+      if (why) kids.push(el('p', { class: 'ex-empty__why', text: why }));
+      box.appendChild(el('div', { class: 'empty-state' }, kids));
       return;
     }
     groups.forEach(function (g) { box.appendChild(await_section(g)); });

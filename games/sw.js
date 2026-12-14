@@ -28,7 +28,8 @@
 // v198: Class 10 Maths Unit 5 (Algebraic Fractions) notes page and game content added.
 // v199: Class 10 Maths Unit 5 (Algebraic Fractions) animations, solved exercise and advanced-game questions added.
 // v200: new "Exercise Solutions" tab (digital key book): Class 11 Maths Unit 1, Exercise 1.1 first (test).
-const CACHE_VERSION = 'wha-v200';
+// v201: Exercise Solutions empty-state now says why (class/board/subjects).
+const CACHE_VERSION = 'wha-v201';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
