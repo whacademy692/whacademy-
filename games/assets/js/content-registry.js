@@ -1327,6 +1327,14 @@ window.WHA_CONTENT = {
             "notes": "https://whacademypk.com/notes/class-10/math/linear-and-quadratic-inequalities.html",
             "quiz": null,
             "game": "https://whacademypk.com/games/chapter.html?ch=10/math/linear_and_quadratic_inequalities"
+          },
+          {
+            "n": 5,
+            "unit": 5,
+            "title": "Algebraic Fractions",
+            "notes": "https://whacademypk.com/notes/class-10/math/algebraic-fractions.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/algebraic_fractions"
           }
         ]
       },

@@ -25,7 +25,8 @@
 // v194: Class 10 Maths Unit 2 (Quadratic Equations) notes page and game content added.
 // v195: Class 10 Maths Unit 2 (Quadratic Equations) animations, solved exercise and advanced-game questions added.
 // v197: Class 10 Maths Unit 4 (Linear and Quadratic Inequalities) animations, solved exercise and advanced-game questions added.
-const CACHE_VERSION = 'wha-v197';
+// v198: Class 10 Maths Unit 5 (Algebraic Fractions) notes page and game content added.
+const CACHE_VERSION = 'wha-v198';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
