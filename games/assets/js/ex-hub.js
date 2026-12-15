@@ -206,12 +206,27 @@
   }
 
   /* ---------------------------------------------------------------- level 3: one exercise */
-  function stepNode(s, i) {
+  function stepNode(s, i, last) {
     var body = el('div', { class: 'ex-step__math' });
     setStep(body, s.x);
-    return el('li', { class: 'ex-step' }, [
-      el('span', { class: 'ex-step__n', 'aria-hidden': 'true', text: String(i + 1) }),
-      el('div', { class: 'ex-step__main' }, [el('p', { class: 'ex-step__t', text: s.t }), body])
+    var isAns = last && /^answer$/i.test(s.t || '');
+    var refs = (s.r || []).map(function (txt) {
+      return el('div', { class: 'ex-ref' }, [el('span', { class: 'ex-ref__tag', text: 'Reference' }), el('p', { text: txt })]);
+    });
+    var kids = [el('div', { class: 'ex-step__sol' }, [
+      el('div', { class: 'ex-step__head' }, [el('span', { class: 'ex-step__n', 'aria-hidden': 'true', text: String(i + 1) }), el('p', { class: 'ex-step__t', text: s.t })]),
+      body
+    ])];
+    if (refs.length) kids.push(el('div', { class: 'ex-step__refs' }, refs));
+    return el('li', { class: 'ex-step' + (isAns ? ' ex-step--ans' : '') + (refs.length ? ' ex-step--hasref' : '') }, kids);
+  }
+  /** the colour key shown above every exercise: what the indigo, orange and green boxes mean */
+  function colourKey() {
+    function item(cls, title, text) { return el('div', { class: 'ex-key__i ex-key__i--' + cls }, [el('div', {}, [el('b', { text: title }), el('span', { text: text })])]); }
+    return el('div', { class: 'ex-key', role: 'note', 'aria-label': 'What the colours mean' }, [
+      item('sol', 'Blue box: solution', 'Each step of the working. This is what you write on your paper.'),
+      item('ref', 'Orange box: reference', 'A reason or logic point to help you understand. It is not part of the solution, so you do not write it on paper.'),
+      item('ans', 'Green box: answer', 'The final result of the question.')
     ]);
   }
   function partCard(g, p, qLabel) {
@@ -221,7 +236,7 @@
     sol.open = !hidePref;
     sol.appendChild(el('summary', { class: 'ex-sol__sum' }, [el('span', { text: 'Solution' }), el('span', { class: 'ex-sol__n', text: p.steps.length + (p.steps.length === 1 ? ' step' : ' steps') })]));
     var list = el('ol', { class: 'ex-steps' });
-    p.steps.forEach(function (s, i) { list.appendChild(stepNode(s, i)); });
+    p.steps.forEach(function (s, i) { list.appendChild(stepNode(s, i, i === p.steps.length - 1)); });
     sol.appendChild(list);
     return el('article', { class: 'ex-q', id: 'q-' + qLabel.replace(/[^A-Za-z0-9]/g, '') }, [
       el('div', { class: 'ex-q__head' }, [
@@ -269,7 +284,7 @@
         ]),
         el('div', { class: 'ex-bar__btns' }, tools.concat(an.solved ? [btnLink('Watch animated', 'animations.html#' + ch.n + '-' + e.key, 'ex-btn--anim')] : []))
       ]),
-      jump, wrap
+      colourKey(), jump, wrap
     ];
 
     // build the question cards in small batches so a long exercise never blocks the page

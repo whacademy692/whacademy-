@@ -62,40 +62,68 @@
   background: var(--color-bg-surface-solid); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
 }
 .ex-q__head { display: flex; align-items: center; gap: 8px; }
-.ex-q__chip { padding: 3px 11px; border-radius: var(--radius-pill, 99px); font: 800 13px var(--font-body); background: var(--color-brand-ink-tint); color: var(--color-text-primary); }
-.ex-q__lvl { padding: 2px 9px; border-radius: var(--radius-pill, 99px); font: 700 11px var(--font-body); text-transform: uppercase; letter-spacing: 0.04em; }
+.ex-q__chip { padding: 3px 11px; border-radius: var(--radius-pill, 99px); font: 800 14.5px var(--font-body); background: var(--color-brand-ink-tint); color: var(--color-text-primary); }
+.ex-q__lvl { padding: 2px 9px; border-radius: var(--radius-pill, 99px); font: 700 12.5px var(--font-body); text-transform: uppercase; letter-spacing: 0.04em; }
 .ex-q__lvl--starter { background: #dcfce7; color: #166534; }
 .ex-q__lvl--core { background: #fef3c7; color: #92400e; }
 .ex-q__lvl--challenge { background: #fee2e2; color: #991b1b; }
-.ex-q__text { margin: 0; font: 500 17px/1.7 var(--font-body); color: var(--color-text-primary); overflow-wrap: anywhere; }
-.ex-q__text .katex { font-size: 1.12em; }
+.ex-q__text { margin: 0; font: 500 18px/1.7 var(--font-body); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.ex-q__text .katex { font-size: 1.15em; }
 
 .ex-sol { border-top: 1px dashed var(--color-border); padding-top: 8px; }
 .ex-sol__sum {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; list-style: none;
-  font: 800 14px var(--font-body); color: var(--color-brand-ink); min-height: 32px;
+  font: 800 16px var(--font-body); color: var(--color-brand-ink); min-height: 36px;
 }
 .ex-sol__sum::-webkit-details-marker { display: none; }
 .ex-sol__sum::before { content: '▸'; margin-right: 6px; transition: transform 0.15s; display: inline-block; }
 .ex-sol[open] > .ex-sol__sum::before { transform: rotate(90deg); }
 .ex-sol__sum span:first-child { flex: 1; }
-.ex-sol__n { font: 600 12px var(--font-body); color: var(--color-text-secondary); }
+.ex-sol__n { font: 600 14px var(--font-body); color: var(--color-text-secondary); }
 .ex-sol__sum:focus-visible { outline: 3px solid var(--brand-primary-light); outline-offset: 2px; border-radius: 6px; }
 
-.ex-steps { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.ex-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
-.ex-step__n {
-  display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%;
-  font: 800 12.5px var(--font-body); color: #fff; background: var(--color-brand-ink);
+/* ---- the three colours of a solution (same on the dashboard and on the public notes pages) ----
+   indigo = solution (what you write on paper) · orange = reference (a reason / logic point, NOT part of the solution) · green = answer */
+:root {
+  --sol-bg: #eef2ff; --sol-bar: #4f46e5; --sol-line: #c7d2fe;
+  --ref-bg: #fff7ed; --ref-bar: #ea580c; --ref-line: #fdba74; --ref-ink: #7c2d12;
+  --ans-bg: #ecfdf5; --ans-bar: #059669; --ans-line: #6ee7b7; --ans-ink: #047857;
+  --sol-ink: #111827;
 }
-.ex-step__main { min-width: 0; }
-.ex-step__t { margin: 0 0 4px; font: 700 13px/1.3 var(--font-body); color: var(--color-text-secondary); }
-/* working is shown on a light "paper" in every theme so the green answers stay readable */
-.ex-step__math { background: #fff; color: #111827; border: 1px solid #e2e8f0; border-radius: 10px; padding: 4px 12px; overflow-x: auto; overflow-y: hidden; }
-[data-theme="dark"] .ex-step__math { background: #f8fafc; }
-.ex-step__math .katex-display { margin: 0.45em 0; text-align: left; }
+.ex-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.ex-key__i { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 2px solid; font: 500 15px/1.45 var(--font-body); color: var(--sol-ink); }
+.ex-key__i b { display: block; font: 800 15.5px var(--font-body); margin-bottom: 2px; }
+.ex-key__i--sol { background: var(--sol-bg); border-color: var(--sol-line); border-left: 8px solid var(--sol-bar); }
+.ex-key__i--ref { background: var(--ref-bg); border-color: var(--ref-line); border-left: 8px solid var(--ref-bar); }
+.ex-key__i--ans { background: var(--ans-bg); border-color: var(--ans-line); border-left: 8px solid var(--ans-bar); }
+@media (max-width: 760px) { .ex-key { grid-template-columns: 1fr; } }
+
+.ex-sol { container-type: inline-size; container-name: exsol; }
+.ex-steps { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ex-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: start; }
+.ex-step__sol { background: var(--sol-bg); border: 2px solid var(--sol-line); border-left: 8px solid var(--sol-bar); border-radius: 12px; padding: 10px 12px 6px; min-width: 0; color: var(--sol-ink); }
+.ex-step__head { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.ex-step__n {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
+  font: 800 14px var(--font-body); color: #fff; background: var(--sol-bar);
+}
+.ex-step__t { margin: 0; font: 700 16px/1.3 var(--font-body); color: var(--sol-ink); }
+.ex-step__math { color: var(--sol-ink); overflow-x: auto; overflow-y: hidden; padding: 0 2px; }
+.ex-step__math .katex-display { margin: 0.4em 0; text-align: left; }
 .ex-step__math .katex-display > .katex { text-align: left; }
-.ex-step__math .katex { font-size: 1.08em; }
+.ex-step__math .katex { font-size: 1.22em; }
+.ex-step--ans .ex-step__sol { background: var(--ans-bg); border-color: var(--ans-line); border-left-color: var(--ans-bar); }
+.ex-step--ans .ex-step__n { background: var(--ans-bar); }
+.ex-step--ans .ex-step__t { color: var(--ans-ink); }
+.ex-step__refs { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ex-ref { background: var(--ref-bg); border: 2px solid var(--ref-line); border-left: 8px solid var(--ref-bar); border-radius: 12px; padding: 8px 12px; color: var(--ref-ink); font: 500 15px/1.5 var(--font-body); }
+.ex-ref__tag { display: block; font: 800 12.5px var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ref-bar); margin-bottom: 2px; }
+.ex-ref p { margin: 0; overflow-wrap: anywhere; }
+/* wide screens: the references sit beside the step they explain, never inside the working */
+@container exsol (min-width: 760px) {
+  .ex-step--hasref { grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr); gap: 12px; }
+  .ex-step__math .katex { font-size: 1.3em; }
+}
 
 @media (max-width: 900px) {
   .ex-jump { top: 62px; }
@@ -103,10 +131,10 @@
 }
 @media (max-width: 520px) {
   .ex-q { padding: 12px 12px; border-left-width: 4px; }
-  .ex-q__text { font-size: 16px; }
-  .ex-step { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
-  .ex-step__n { width: 22px; height: 22px; font-size: 11.5px; }
-  .ex-step__math { padding: 2px 8px; }
+  .ex-q__text { font-size: 17px; }
+  .ex-step__sol { padding: 8px 10px 4px; border-left-width: 6px; }
+  .ex-step__n { width: 26px; height: 26px; font-size: 13px; }
+  .ex-step__math .katex { font-size: 1.15em; }
   .ex-bar__title { font-size: 18px; }
   .ex-bar__btns .ex-btn { flex: 1 1 auto; }
 }

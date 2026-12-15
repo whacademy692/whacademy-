@@ -29,7 +29,9 @@
 // v199: Class 10 Maths Unit 5 (Algebraic Fractions) animations, solved exercise and advanced-game questions added.
 // v200: new "Exercise Solutions" tab (digital key book): Class 11 Maths Unit 1, Exercise 1.1 first (test).
 // v201: Exercise Solutions empty-state now says why (class/board/subjects).
-const CACHE_VERSION = 'wha-v201';
+// v202: Exercise Solutions Ex 1.1 re-written step by step in the reference-PDF method (academy style); phone maths fits.
+// v203: Ex 1.1 final format: blue solution / orange reference / green answer boxes with a colour key, bigger maths; public Complex Numbers page uses the same format (15 of 32 parts).
+const CACHE_VERSION = 'wha-v203';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
