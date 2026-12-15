@@ -4,6 +4,7 @@
  *   level 1  chapter cards            (exercise-solutions.html)
  *   level 2  exercise cards of one chapter, with buttons to the related theory
  *   level 3  one exercise: the book's question, then its step-by-step solution, question after question
+ *            (one purple card with the whole working + one orange card with all the references), or a scenario MCQ test
  * The address keeps the place:  #1  = chapter 1,  #1-1.1 = chapter 1, exercise 1.1  (so Back and refresh land right).
  * What a student sees is gated by scope.js (same call as the Animations tab) on ex-registry.js; the plan gate is
  * Plan.FEATURES.exerciseSolutions in router.js. Solutions are plain data (assets in games/exercise-data/…), no player.
@@ -149,7 +150,7 @@
       art,
       el('span', { class: 'anim-chcard__body' }, [
         el('span', { class: 'anim-chcard__title', text: ch.title }),
-        el('span', { class: 'anim-chcard__meta', text: total + (total === 1 ? ' question' : ' questions') + ' solved step by step' }),
+        el('span', { class: 'anim-chcard__meta', text: total + (total === 1 ? ' question' : ' questions') + ' solved step by step' + ((ch.tests || []).length ? ' + ' + ch.tests.reduce(function (s, x) { return s + (x.count || 0); }, 0) + ' scenario MCQs' : '') }),
         el('span', { class: 'anim-chcard__chips' }, chips)
       ]),
       el('span', { class: 'anim-chcard__foot' }, [
@@ -202,31 +203,57 @@
       el('h3', { class: 'anim-chapterhead', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
       el('p', { class: 'anim-chhint', text: 'Pick an exercise. Each question is shown exactly as in the book, with its solution step by step.' }),
       el('div', { class: 'ex-grid' }, ch.exercises.map(function (e) { return exerciseCard(group, ch, e); }))
-    ];
+    ].concat((ch.tests || []).length ? [
+      el('h4', { class: 'ex-tests__h', text: 'Scenario tests and practice' }),
+      el('p', { class: 'anim-chhint', text: 'Real-life scenarios with multiple-choice questions on the whole chapter. Pick an option, see if you are right, then read the full solution.' }),
+      el('div', { class: 'ex-grid' }, ch.tests.map(function (e) { return testCard(group, ch, e); }))
+    ] : []);
+  }
+  function testCard(group, ch, e) {
+    var open = el('button', { class: 'ex-btn ex-btn--primary', type: 'button' }, [el('span', { text: e.key === 'p' ? 'Start practice' : 'Start test' }), el('span', { 'aria-hidden': 'true', text: ' →' })]);
+    open.addEventListener('click', function () { go(ch.n, e.key); });
+    return el('article', { class: 'ex-card ex-card--test', style: '--acc:' + chapterAccent(group, ch) + ';' }, [
+      el('div', { class: 'ex-card__top' }, [el('span', { class: 'ex-card__chip', text: e.label }), el('span', { class: 'ex-card__count', text: e.count + ' MCQs' })]),
+      el('h4', { class: 'ex-card__title', text: e.title }),
+      el('p', { class: 'ex-card__lead', text: e.about || '' }), open
+    ]);
   }
 
   /* ---------------------------------------------------------------- level 3: one exercise */
-  function stepNode(s, i, last) {
-    var body = el('div', { class: 'ex-step__math' });
-    setStep(body, s.x);
-    var isAns = last && /^answer$/i.test(s.t || '');
-    var refs = (s.r || []).map(function (txt) {
-      return el('div', { class: 'ex-ref' }, [el('span', { class: 'ex-ref__tag', text: 'Reference' }), el('p', { text: txt })]);
+  /** ONE purple card holds the whole working (every step in it, the answer as a green line at the bottom) and ONE orange
+   *  card holds all the references of that solution, each tagged with the step it explains. Wide screens: side by side.
+   *  Phones: the purple card first, the orange card under it. Used by the solutions AND by the MCQ tests. */
+  function solBlock(steps) {
+    var n = steps.length, anyRef = false;
+    var sol = el('div', { class: 'ex-sc' });
+    var refs = el('ol', { class: 'ex-rc__list' });
+    steps.forEach(function (s, i) {
+      var isAns = (i === n - 1) && /^answer$/i.test(s.t || '');
+      var body = el('div', { class: 'ex-sc__math' });
+      if (s.p != null) { body.className = 'ex-sc__txt'; setQuestion(body, s.p); } else setStep(body, s.x);
+      sol.appendChild(el('div', { class: 'ex-sc__step' + (isAns ? ' ex-sc__step--ans' : '') }, [
+        el('div', { class: 'ex-sc__head' }, [
+          el('span', { class: 'ex-sc__n', 'aria-hidden': 'true', text: String(i + 1) }),
+          el('p', { class: 'ex-sc__t', text: s.t })
+        ]),
+        body
+      ]));
+      (s.r || []).forEach(function (txt) {
+        anyRef = true;
+        refs.appendChild(el('li', { class: 'ex-rc__i' }, [el('span', { class: 'ex-rc__n', text: 'Step ' + (i + 1) }), el('p', { text: txt })]));
+      });
     });
-    var kids = [el('div', { class: 'ex-step__sol' }, [
-      el('div', { class: 'ex-step__head' }, [el('span', { class: 'ex-step__n', 'aria-hidden': 'true', text: String(i + 1) }), el('p', { class: 'ex-step__t', text: s.t })]),
-      body
-    ])];
-    if (refs.length) kids.push(el('div', { class: 'ex-step__refs' }, refs));
-    return el('li', { class: 'ex-step' + (isAns ? ' ex-step--ans' : '') + (refs.length ? ' ex-step--hasref' : '') }, kids);
+    var kids = [sol];
+    if (anyRef) kids.push(el('aside', { class: 'ex-rc', 'aria-label': 'References for this solution' }, [el('div', { class: 'ex-rc__tag', text: 'References' }), refs]));
+    return el('div', { class: 'ex-solgrid' + (anyRef ? ' ex-solgrid--ref' : '') }, kids);
   }
-  /** the colour key shown above every exercise: what the indigo, orange and green boxes mean */
+  /** the colour key shown above every exercise: what the purple, orange and green parts mean */
   function colourKey() {
     function item(cls, title, text) { return el('div', { class: 'ex-key__i ex-key__i--' + cls }, [el('div', {}, [el('b', { text: title }), el('span', { text: text })])]); }
     return el('div', { class: 'ex-key', role: 'note', 'aria-label': 'What the colours mean' }, [
-      item('sol', 'Blue box: solution', 'Each step of the working. This is what you write on your paper.'),
-      item('ref', 'Orange box: reference', 'A reason or logic point to help you understand. It is not part of the solution, so you do not write it on paper.'),
-      item('ans', 'Green box: answer', 'The final result of the question.')
+      item('sol', 'Purple card: solution', 'The whole working, step by step. This is what you write on your paper.'),
+      item('ref', 'Orange card: references', 'The reasons and logic behind the steps, all in one place. They are not part of the solution, so you do not write them on paper.'),
+      item('ans', 'Green line: answer', 'The final result, at the end of the purple card.')
     ]);
   }
   function partCard(g, p, qLabel) {
@@ -235,9 +262,7 @@
     var sol = el('details', { class: 'ex-sol' });
     sol.open = !hidePref;
     sol.appendChild(el('summary', { class: 'ex-sol__sum' }, [el('span', { text: 'Solution' }), el('span', { class: 'ex-sol__n', text: p.steps.length + (p.steps.length === 1 ? ' step' : ' steps') })]));
-    var list = el('ol', { class: 'ex-steps' });
-    p.steps.forEach(function (s, i) { list.appendChild(stepNode(s, i, i === p.steps.length - 1)); });
-    sol.appendChild(list);
+    sol.appendChild(solBlock(p.steps));
     return el('article', { class: 'ex-q', id: 'q-' + qLabel.replace(/[^A-Za-z0-9]/g, '') }, [
       el('div', { class: 'ex-q__head' }, [
         el('span', { class: 'ex-q__chip', text: chipText }),
@@ -245,6 +270,112 @@
       ]),
       stmt, sol
     ]);
+  }
+
+  /* ---------------------------------------------------------------- level 3b: a scenario MCQ test / the practice set */
+  var LET = 'ABCD';
+  function optNode(o, i) {
+    var b = el('button', { class: 'ex-opt', type: 'button', 'data-i': String(i) }, [el('span', { class: 'ex-opt__l', 'aria-hidden': 'true', text: LET[i] })]);
+    var v = el('span', { class: 'ex-opt__v' });
+    if (o.k === 'tex') mathInto(v, o.v, false); else v.textContent = o.v;
+    b.appendChild(v);
+    return b;
+  }
+  function mcqSteps(q) {
+    var o = q.opts[q.key];
+    var ans = { t: 'Answer' };
+    if (o.k === 'tex') ans.x = '\\[\\begin{aligned}&\\text{Option ' + LET[q.key] + ':}\\\\[7pt]&\\textcolor{#047857}{\\mathbf{' + o.v + '}}\\end{aligned}\\]';
+    else ans.p = 'Option ' + LET[q.key] + ': ' + o.v;
+    return [{ t: 'Solution', x: q.sol, r: q.ref ? [q.ref] : [] }, ans];
+  }
+  function testView(group, ch, e, data) {
+    var skey = 'wha:ex:t:' + e.file, saved = {};
+    try { saved = JSON.parse(localStorage.getItem(skey) || '{}') || {}; } catch (er) { saved = {}; }
+    var back = el('button', { class: 'anim-chback', type: 'button' }, [el('span', { 'aria-hidden': 'true', text: '← ' }), el('span', { text: 'Chapter ' + ch.n })]);
+    back.addEventListener('click', function () { go(ch.n, null); });
+    var total = data.count, cards = [];
+    var scoreT = el('span', { class: 'ex-tbar__s' }), fill = el('span', { class: 'ex-tbar__fill' });
+    var reset = el('button', { class: 'ex-btn ex-btn--sm', type: 'button', text: 'Try again' });
+    var done = el('div', { class: 'ex-tdone', role: 'status' });
+    function update() {
+      var a = 0, r = 0;
+      cards.forEach(function (c) { if (saved[c.q.n] != null) { a++; if (saved[c.q.n] === c.q.key) r++; } });
+      scoreT.textContent = 'Score ' + r + ' / ' + total + ' · answered ' + a;
+      fill.style.width = Math.round(100 * a / total) + '%';
+      done.textContent = '';
+      if (a === total) {
+        var pc = Math.round(100 * r / total);
+        done.appendChild(el('b', { text: 'Test finished: ' + r + ' out of ' + total + ' (' + pc + '%)' }));
+        done.appendChild(el('span', { text: pc >= 80 ? ' Excellent work.' : pc >= 50 ? ' Good. Read the solutions of the ones you missed and try again.' : ' Read the purple solutions carefully, then try the test again.' }));
+      }
+    }
+    function mark(c, fromUser) {
+      var pick = saved[c.q.n];
+      var btns = c.node.querySelectorAll('.ex-opt');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].disabled = true;
+        btns[i].classList.toggle('is-right', i === c.q.key);
+        btns[i].classList.toggle('is-wrong', i === pick && i !== c.q.key);
+      }
+      c.res.textContent = pick === c.q.key ? 'Correct' : 'Not quite. The right answer is ' + LET[c.q.key] + '.';
+      c.res.className = 'ex-mq__res ' + (pick === c.q.key ? 'is-right' : 'is-wrong');
+      if (!c.sol.firstChild) c.sol.appendChild(solBlock(mcqSteps(c.q)));
+      c.sol.hidden = false;
+    }
+    function clear(c) {
+      c.node.querySelectorAll('.ex-opt').forEach(function (b) { b.disabled = false; b.classList.remove('is-right', 'is-wrong'); });
+      c.res.textContent = ''; c.res.className = 'ex-mq__res'; c.sol.textContent = ''; c.sol.hidden = true;
+    }
+    reset.addEventListener('click', function () {
+      saved = {}; try { localStorage.removeItem(skey); } catch (er) { /* ignore */ }
+      cards.forEach(clear); update();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (er) { /* ignore */ }
+    });
+
+    var body = el('div', { class: 'ex-list' });
+    data.scenarios.forEach(function (S, si) {
+      var intro = el('p', { class: 'ex-scn__intro' }); setQuestion(intro, S.intro);
+      var box = el('section', { class: 'ex-scn' }, [
+        el('div', { class: 'ex-group__head' }, [el('h5', { class: 'ex-group__t', text: 'Scenario ' + (si + 1) + ' · ' + S.title })]),
+        el('div', { class: 'ex-scn__card' }, [el('span', { class: 'ex-scn__tag', text: 'Scenario' }), intro])
+      ]);
+      S.mcqs.forEach(function (q) {
+        var stmt = el('p', { class: 'ex-q__text' }); setQuestion(stmt, q.q);
+        var res = el('p', { class: 'ex-mq__res', role: 'status' });
+        var sol = el('div', { class: 'ex-mq__sol' }); sol.hidden = true;
+        var opts = el('div', { class: 'ex-opts', role: 'group', 'aria-label': 'Answer options' }, q.opts.map(optNode));
+        var node = el('article', { class: 'ex-q ex-mq', id: 'mq-' + q.n }, [
+          el('div', { class: 'ex-q__head' }, [el('span', { class: 'ex-q__chip', text: 'Q' + q.n })]), stmt, opts, res, sol
+        ]);
+        var c = { q: q, node: node, res: res, sol: sol };
+        cards.push(c);
+        opts.addEventListener('click', function (ev) {
+          var b = ev.target.closest ? ev.target.closest('.ex-opt') : null;
+          if (!b || b.disabled) return;
+          saved[q.n] = parseInt(b.getAttribute('data-i'), 10);
+          try { localStorage.setItem(skey, JSON.stringify(saved)); } catch (er) { /* ignore */ }
+          mark(c, true); update();
+        });
+        box.appendChild(node);
+      });
+      body.appendChild(box);
+    });
+    cards.forEach(function (c) { if (saved[c.q.n] != null) mark(c, false); });
+    update();
+
+    var kind = data.id === 'p' ? 'Practice set' : 'Test';
+    return [
+      back,
+      el('h3', { class: 'anim-chapterhead', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
+      el('div', { class: 'ex-bar' }, [el('div', { class: 'ex-bar__t' }, [
+        el('h4', { class: 'ex-bar__title', text: data.title }),
+        el('p', { class: 'ex-bar__meta', text: total + ' scenario-based MCQs · pick an option to see the solution' })
+      ])]),
+      data.blurb ? el('p', { class: 'anim-chhint', text: data.blurb }) : null,
+      colourKey(),
+      el('div', { class: 'ex-tbar' }, [el('div', { class: 'ex-tbar__top' }, [scoreT, reset]), el('span', { class: 'ex-tbar__track', 'aria-hidden': 'true' }, [fill])]),
+      body, done
+    ];
   }
   function exerciseView(group, ch, e, data) {
     var back = el('button', { class: 'anim-chback', type: 'button' }, [el('span', { 'aria-hidden': 'true', text: '← ' }), el('span', { text: 'Chapter ' + ch.n })]);
@@ -329,7 +460,7 @@
       var board = sc.board === 'kpk' ? ' (KPK Board)' : sc.board === 'punjab' ? ' (Punjab Board)' : sc.board === 'olevel' ? ' (O Level)' : '';
       var mine = sc.classLevel === null ? 'Your class could not be read from your account.'
         : 'Your account: Class ' + sc.classLevel + board + ' · ' + (sc.fullClass ? 'all subjects' : (sc.subjectKeys.map(function (k) { return NAMES[k] || k; }).join(', ') || 'no subject'));
-      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 — Exercise 1.1.';
+      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 — Exercises 1.1 to 1.4, the Review Exercise and the scenario tests.';
     } catch (e) { return ''; }
   }
 
@@ -369,12 +500,14 @@
       return sec;
     }
     var e = view.ex ? ch.exercises.filter(function (x) { return x.key === view.ex && x.file; })[0] : null;
+    var isTest = false;
+    if (!e && view.ex) { e = (ch.tests || []).filter(function (x) { return x.key === view.ex && x.file; })[0] || null; isTest = !!e; }
     if (!e) { chapterView(g, ch).forEach(function (k) { sec.appendChild(k); }); return sec; }
     var holder = el('div', { class: 'ex-holder' }, [el('p', { class: 'anim-chhint', text: 'Loading solutions…' })]);
     sec.appendChild(holder);
     loadExercise(e.file).then(function (data) {
       holder.textContent = '';
-      exerciseView(g, ch, e, data).forEach(function (k) { holder.appendChild(k); });
+      (isTest ? testView(g, ch, e, data) : exerciseView(g, ch, e, data)).forEach(function (k) { if (k) holder.appendChild(k); });
     }).catch(function () {
       holder.textContent = '';
       var rb = el('button', { class: 'btn btn--primary btn--sm', type: 'button', text: 'Try again' });
