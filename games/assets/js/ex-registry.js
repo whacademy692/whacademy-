@@ -147,8 +147,8 @@ window.WHA_EXSOL = {
        {
         "key": "t1",
         "label": "Test 1",
-        "title": "Book scenarios (from the Scholar guide)",
-        "about": "The 4 scenarios at the end of the book: AC circuit, Mandelbrot set, FFT, impedance.",
+        "title": "Real-life scenarios",
+        "about": "Four real-life scenarios: AC circuit, Mandelbrot set, FFT, impedance.",
         "count": 16,
         "file": "exercise-data/federal/11/math/ch1/tests/test1.json"
        },

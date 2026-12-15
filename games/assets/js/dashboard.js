@@ -492,7 +492,7 @@
     if (fl && fl.locked) { showFeeLock(fl); return; }
     hideFeeLock();
     renderIdentity(data.profile, data.plan);
-    if (typeof Router !== 'undefined' && Router.setUpgradePlan) Router.setUpgradePlan(data.plan);
+    if (typeof Router !== 'undefined' && Router.setUpgradePlan) Router.setUpgradePlan(data.plan, data.profile);
     renderRecommendation(data.recommendation);
     renderStats(data);
     renderWeakTopics(data.weakTopics);

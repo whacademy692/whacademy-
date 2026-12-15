@@ -156,6 +156,32 @@ const Router = (() => {
       if (after && after.nextSibling) sidebar.insertBefore(a, after.nextSibling);
       else sidebar.appendChild(a);
     }
+    syncExerciseNav();
+  }
+
+  /**
+   * The Exercise Solutions tab (sidebar + phone drawer) is for students whose subjects include Maths
+   * (Maths alone, or Maths with any other subjects, or a whole class FULL-Cxx). Everyone else never sees it;
+   * other subjects' menus stay exactly as they were. An unknown scope hides it (fail closed) until the dashboard
+   * reports the profile (setUpgradePlan(plan, profile)) or a cached dashboard has one. Menu-only filter, the page
+   * itself still checks scope.js.
+   */
+  function scopeHasMath(scope) {
+    const toks = String(scope || '').toUpperCase().split(/[\s,;]+/).filter(Boolean);
+    return toks.some((t) => /^FULL-C\d+/.test(t) || /^SUBJ-MATH(-|$)/.test(t));
+  }
+  function syncExerciseNav(profile) {
+    let scope = profile && profile.enrolledScope;
+    if (!scope) {
+      try {
+        const c = Storage.getCachedDashboard();
+        scope = c && c.data && c.data.profile && c.data.profile.enrolledScope;
+      } catch (e) { scope = ''; }
+    }
+    const on = scopeHasMath(scope);
+    document.querySelectorAll('[data-nav-page="exercise-solutions.html"]').forEach((el) => {
+      el.style.display = on ? '' : 'none';
+    });
   }
 
 
@@ -323,7 +349,8 @@ const Router = (() => {
   }
 
   /** Shows / labels the button for a plan name ('' = unknown -> hidden). */
-  function setUpgradePlan(plan) {
+  function setUpgradePlan(plan, profile) {
+    syncExerciseNav(profile);
     if (typeof advNavPlanHook === 'function') { try { advNavPlanHook(plan); } catch (e) {} }
     const tier = (typeof Plan !== 'undefined' && Plan.normalize) ? Plan.normalize(plan) : String(plan || '');
     const known = tier === 'Basic' || tier === 'Plus' || tier === 'Max';
@@ -358,7 +385,7 @@ const Router = (() => {
     // so it never needs this extra lookup.
     const cached = Storage.getCachedDashboard();
     if (cached && cached.data && Object.prototype.hasOwnProperty.call(cached.data, 'plan')) {
-      setUpgradePlan(cached.data.plan);
+      setUpgradePlan(cached.data.plan, cached.data.profile);
     } else if (currentPageName() !== 'dashboard.html' && typeof Plan !== 'undefined') {
       Plan.get().then(setUpgradePlan).catch(() => {});
     }
@@ -537,6 +564,7 @@ const Router = (() => {
     injectFeeNav();
     buildMobileShell();   // phone 3-tab bar + drawer; before upgrade so its drawer item exists
     injectUpgradeNav();
+    syncExerciseNav();    // drawer item exists now
     injectAdvNav();       // Max-only Advanced Games / Advanced Ranks (separate from Ranks)
     injectSidebarFooter();
     const page = currentPageName();
@@ -620,7 +648,7 @@ const Router = (() => {
   }
 
   return {
-    currentPageName, guardAuthenticatedPage, highlightActiveNav, setUpgradePlan,
+    currentPageName, guardAuthenticatedPage, highlightActiveNav, setUpgradePlan, syncExerciseNav,
     renderBreadcrumb, showStep, getQueryParam, goTo, logoutAndRedirect
   };
 })();

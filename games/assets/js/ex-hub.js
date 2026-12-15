@@ -36,7 +36,7 @@
       if (cached && cached.data && cached.data.profile && cached.data.profile.enrolledScope) { profile = cached.data.profile; break; }
       try {
         var data = await Api.dashboard.compose();
-        if (data && data.profile) { try { Storage.setCachedDashboard(data); } catch (e) { /* ignore */ } profile = data.profile; }
+        if (data && data.profile) { try { Storage.setCachedDashboard(data); } catch (e) { /* ignore */ } profile = data.profile; try { Router.syncExerciseNav(profile); } catch (e) { /* ignore */ } }
       } catch (e) { /* retry */ }
     }
     profileCache = profile;

@@ -32,7 +32,8 @@
 // v202: Exercise Solutions Ex 1.1 re-written step by step in the reference-PDF method (academy style); phone maths fits.
 // v203: Ex 1.1 final format: blue solution / orange reference / green answer boxes with a colour key, bigger maths; public Complex Numbers page uses the same format (15 of 32 parts).
 // v204: Exercise Solutions: one purple card for the whole working + one orange card for all references; Class 11 Maths Unit 1 complete (Ex 1.2, 1.3, 1.4, Review) with 5 scenario MCQ tests and a 100-MCQ practice set; public Complex Numbers page in the new format.
-const CACHE_VERSION = 'wha-v204';
+// v205: Exercise Solutions tab shown only when the student's subjects include Maths; source wording removed from Test 1 and a reference text.
+const CACHE_VERSION = 'wha-v205';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
