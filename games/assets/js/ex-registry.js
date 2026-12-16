@@ -193,6 +193,94 @@ window.WHA_EXSOL = {
         "file": "exercise-data/federal/11/math/ch1/tests/practice.json"
        }
       ]
+     },
+     {
+      "n": 2,
+      "title": "Matrices and Determinants",
+      "exercises": [
+       {
+        "key": "2.1",
+        "label": "Ex 2.1",
+        "title": "Matrices and Types",
+        "count": 26,
+        "file": "exercise-data/federal/11/math/ch2/ex2-1.json",
+        "theory": [
+         {
+          "label": "Matrices and types",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s21"
+         }
+        ]
+       },
+       {
+        "key": "2.2",
+        "label": "Ex 2.2",
+        "title": "Matrix Algebra",
+        "count": 24,
+        "file": "exercise-data/federal/11/math/ch2/ex2-2.json",
+        "theory": [
+         {
+          "label": "Matrix algebra",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s22"
+         },
+         {
+          "label": "Transpose and symmetry",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s21"
+         }
+        ]
+       },
+       {
+        "key": "2.3",
+        "label": "Ex 2.3",
+        "title": "Determinants, Adjoint and Inverse",
+        "count": 25,
+        "file": "exercise-data/federal/11/math/ch2/ex2-3.json",
+        "theory": [
+         {
+          "label": "Determinants, minors and cofactors",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s23"
+         },
+         {
+          "label": "Adjoint and inverse",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s25"
+         }
+        ]
+       },
+       {
+        "key": "2.4",
+        "label": "Ex 2.4",
+        "title": "Properties of Determinants",
+        "count": 17,
+        "file": "exercise-data/federal/11/math/ch2/ex2-4.json",
+        "theory": [
+         {
+          "label": "Properties of determinants",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s24"
+         }
+        ]
+       },
+       {
+        "key": "2.5",
+        "label": "Ex 2.5",
+        "title": "Echelon Form, Rank and Inverse",
+        "count": 0,
+        "file": null
+       },
+       {
+        "key": "2.6",
+        "label": "Ex 2.6",
+        "title": "Systems and Applications",
+        "count": 0,
+        "file": null
+       },
+       {
+        "key": "rev",
+        "label": "Review",
+        "title": "Review Exercise 2",
+        "count": 0,
+        "file": null
+       }
+      ],
+      "notes": "/notes/class-11/math/matrices-and-determinants.html"
      }
     ]
    }

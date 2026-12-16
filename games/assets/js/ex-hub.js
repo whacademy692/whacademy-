@@ -1,6 +1,6 @@
 /**
  * ex-hub.js - W.H. Academy
- * The "Exercise Solutions" tab: a digital key book.
+ * The "Exercise Solutions" tab: every book question with its step-by-step solution.
  *   level 1  chapter cards            (exercise-solutions.html)
  *   level 2  exercise cards of one chapter, with buttons to the related theory
  *   level 3  one exercise: the book's question, then its step-by-step solution, question after question
@@ -125,6 +125,19 @@
     mathInto(node, t, d);
   }
 
+  /** wide maths (matrices) comes in two layouts: `x` / `q` for wide screens, `n` / `qn` for phones (same maths, the
+   *  matrix entries on more rows). CSS shows one of the two, depending on the width of the card. */
+  function setTwo(node, wide, narrow, setter) {
+    var w = el('div', { class: 'ex-v ex-v--w' }); setter(w, wide);
+    var n = el('div', { class: 'ex-v ex-v--n' }); setter(n, narrow);
+    node.appendChild(w); node.appendChild(n);
+  }
+  function statement(cls, q, qn) {
+    var node = el(qn ? 'div' : 'p', { class: cls });
+    if (qn) setTwo(node, q, qn, setQuestion); else setQuestion(node, q);
+    return node;
+  }
+
   /* ---------------------------------------------------------------- level 1: chapter cards */
   function chapterArt() {
     return '<svg viewBox="0 0 150 96" class="anim-chart ex-chart" focusable="false">' +
@@ -230,7 +243,9 @@
     steps.forEach(function (s, i) {
       var isAns = (i === n - 1) && /^answer$/i.test(s.t || '');
       var body = el('div', { class: 'ex-sc__math' });
-      if (s.p != null) { body.className = 'ex-sc__txt'; setQuestion(body, s.p); } else setStep(body, s.x);
+      if (s.p != null) { body.className = 'ex-sc__txt'; setQuestion(body, s.p); }
+      else if (s.n) setTwo(body, s.x, s.n, setStep);
+      else setStep(body, s.x);
       sol.appendChild(el('div', { class: 'ex-sc__step' + (isAns ? ' ex-sc__step--ans' : '') }, [
         el('div', { class: 'ex-sc__head' }, [
           el('span', { class: 'ex-sc__n', 'aria-hidden': 'true', text: String(i + 1) }),
@@ -258,7 +273,7 @@
   }
   function partCard(g, p, qLabel) {
     var chipText = p.part ? '(' + p.part + ')' : 'Q' + g.n;
-    var stmt = el('p', { class: 'ex-q__text' }); setQuestion(stmt, p.q);
+    var stmt = statement('ex-q__text', p.q, p.qn);
     var sol = el('details', { class: 'ex-sol' });
     sol.open = !hidePref;
     sol.appendChild(el('summary', { class: 'ex-sol__sum' }, [el('span', { text: 'Solution' }), el('span', { class: 'ex-sol__n', text: p.steps.length + (p.steps.length === 1 ? ' step' : ' steps') })]));
@@ -460,7 +475,7 @@
       var board = sc.board === 'kpk' ? ' (KPK Board)' : sc.board === 'punjab' ? ' (Punjab Board)' : sc.board === 'olevel' ? ' (O Level)' : '';
       var mine = sc.classLevel === null ? 'Your class could not be read from your account.'
         : 'Your account: Class ' + sc.classLevel + board + ' · ' + (sc.fullClass ? 'all subjects' : (sc.subjectKeys.map(function (k) { return NAMES[k] || k; }).join(', ') || 'no subject'));
-      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 — Exercises 1.1 to 1.4, the Review Exercise and the scenario tests.';
+      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 (Exercises 1.1 to 1.4, Review Exercise and scenario tests) and Unit 2 (Exercises 2.1 to 2.4).';
     } catch (e) { return ''; }
   }
 

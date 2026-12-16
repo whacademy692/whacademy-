@@ -1,4 +1,4 @@
-/* ex.css - W.H. Academy - "Exercise Solutions" tab (digital key book). Loaded after anim.css: the chapter cards reuse its .anim-chcard look. */
+/* ex.css - W.H. Academy - "Exercise Solutions" tab. Loaded after anim.css: the chapter cards reuse its .anim-chcard look. */
 
 .anim-hub__intro + #ex-grid { margin-top: var(--space-5, 20px); }
 .anim-chart .ex-chart__sheet { fill: rgba(255, 255, 255, 0.2); stroke: rgba(255, 255, 255, 0.9); stroke-width: 4; }
@@ -99,6 +99,11 @@
 @media (max-width: 760px) { .ex-key { grid-template-columns: 1fr; } }
 
 .ex-sol, .ex-mq { container-type: inline-size; container-name: exsol; }
+/* matrices come in two layouts: phone (entries on more rows) by default, wide when the card has the room */
+.ex-q__text { container-type: inline-size; container-name: exq; }
+.ex-v--w { display: none; }
+@container exsol (min-width: 560px) { .ex-sc .ex-v--w { display: block; } .ex-sc .ex-v--n { display: none; } }
+@container exq (min-width: 600px) { .ex-q__text .ex-v--w { display: block; } .ex-q__text .ex-v--n { display: none; } }
 /* ONE purple card = the whole working; ONE orange card = all the references of that solution */
 .ex-solgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; margin-top: 10px; }
 .ex-sc { background: var(--sol-bg); border: 2px solid var(--sol-line); border-left: 8px solid var(--sol-bar); border-radius: 14px; padding: 6px 14px 12px; min-width: 0; color: var(--sol-ink); }

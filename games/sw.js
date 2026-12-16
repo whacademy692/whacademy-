@@ -27,13 +27,14 @@
 // v197: Class 10 Maths Unit 4 (Linear and Quadratic Inequalities) animations, solved exercise and advanced-game questions added.
 // v198: Class 10 Maths Unit 5 (Algebraic Fractions) notes page and game content added.
 // v199: Class 10 Maths Unit 5 (Algebraic Fractions) animations, solved exercise and advanced-game questions added.
-// v200: new "Exercise Solutions" tab (digital key book): Class 11 Maths Unit 1, Exercise 1.1 first (test).
+// v200: new "Exercise Solutions" tab: Class 11 Maths Unit 1, Exercise 1.1 first (test).
 // v201: Exercise Solutions empty-state now says why (class/board/subjects).
-// v202: Exercise Solutions Ex 1.1 re-written step by step in the reference-PDF method (academy style); phone maths fits.
+// v202: Exercise Solutions Ex 1.1 re-written step by step in academy style; phone maths fits.
 // v203: Ex 1.1 final format: blue solution / orange reference / green answer boxes with a colour key, bigger maths; public Complex Numbers page uses the same format (15 of 32 parts).
 // v204: Exercise Solutions: one purple card for the whole working + one orange card for all references; Class 11 Maths Unit 1 complete (Ex 1.2, 1.3, 1.4, Review) with 5 scenario MCQ tests and a 100-MCQ practice set; public Complex Numbers page in the new format.
 // v205: Exercise Solutions tab shown only when the student's subjects include Maths; source wording removed from Test 1 and a reference text.
-const CACHE_VERSION = 'wha-v205';
+// v206: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.1 to 2.4 (wide matrices have a phone layout).
+const CACHE_VERSION = 'wha-v206';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
