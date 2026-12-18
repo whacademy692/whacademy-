@@ -34,7 +34,8 @@
 // v204: Exercise Solutions: one purple card for the whole working + one orange card for all references; Class 11 Maths Unit 1 complete (Ex 1.2, 1.3, 1.4, Review) with 5 scenario MCQ tests and a 100-MCQ practice set; public Complex Numbers page in the new format.
 // v205: Exercise Solutions tab shown only when the student's subjects include Maths; source wording removed from Test 1 and a reference text.
 // v206: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.1 to 2.4 (wide matrices have a phone layout).
-const CACHE_VERSION = 'wha-v206';
+// v207: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.5, 2.6 and the Review Exercise (Unit 2 complete).
+const CACHE_VERSION = 'wha-v207';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

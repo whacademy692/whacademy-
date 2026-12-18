@@ -262,22 +262,52 @@ window.WHA_EXSOL = {
         "key": "2.5",
         "label": "Ex 2.5",
         "title": "Echelon Form, Rank and Inverse",
-        "count": 0,
-        "file": null
+        "count": 14,
+        "file": "exercise-data/federal/11/math/ch2/ex2-5.json",
+        "theory": [
+         {
+          "label": "Row operations, echelon form and rank",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s26"
+         }
+        ]
        },
        {
         "key": "2.6",
         "label": "Ex 2.6",
         "title": "Systems and Applications",
-        "count": 0,
-        "file": null
+        "count": 32,
+        "file": "exercise-data/federal/11/math/ch2/ex2-6.json",
+        "theory": [
+         {
+          "label": "Systems of linear equations",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s27"
+         },
+         {
+          "label": "Applications of matrices",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s28"
+         }
+        ]
        },
        {
         "key": "rev",
         "label": "Review",
         "title": "Review Exercise 2",
-        "count": 0,
-        "file": null
+        "count": 14,
+        "file": "exercise-data/federal/11/math/ch2/exrev.json",
+        "theory": [
+         {
+          "label": "Determinants, minors and cofactors",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s23"
+         },
+         {
+          "label": "Adjoint and inverse",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s25"
+         },
+         {
+          "label": "Systems of linear equations",
+          "href": "/notes/class-11/math/matrices-and-determinants.html#s27"
+         }
+        ]
        }
       ],
       "notes": "/notes/class-11/math/matrices-and-determinants.html"

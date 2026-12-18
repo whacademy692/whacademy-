@@ -475,7 +475,7 @@
       var board = sc.board === 'kpk' ? ' (KPK Board)' : sc.board === 'punjab' ? ' (Punjab Board)' : sc.board === 'olevel' ? ' (O Level)' : '';
       var mine = sc.classLevel === null ? 'Your class could not be read from your account.'
         : 'Your account: Class ' + sc.classLevel + board + ' · ' + (sc.fullClass ? 'all subjects' : (sc.subjectKeys.map(function (k) { return NAMES[k] || k; }).join(', ') || 'no subject'));
-      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 (Exercises 1.1 to 1.4, Review Exercise and scenario tests) and Unit 2 (Exercises 2.1 to 2.4).';
+      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 (Exercises 1.1 to 1.4, Review Exercise and scenario tests) and Unit 2 (Exercises 2.1 to 2.6 and Review Exercise).';
     } catch (e) { return ''; }
   }
 
