@@ -310,7 +310,645 @@ window.WHA_EXSOL = {
         ]
        }
       ],
-      "notes": "/notes/class-11/math/matrices-and-determinants.html"
+      "notes": "/notes/class-11/math/matrices-and-determinants.html",
+      "tests": [
+       {
+        "key": "t1",
+        "label": "Test 1",
+        "title": "Real-life scenarios",
+        "about": "Four real-life scenarios: a matrix cipher, graphics transformations, a traffic network and factory sales.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch2/tests/test1.json"
+       },
+       {
+        "key": "t2",
+        "label": "Test 2",
+        "title": "Matrices and types (Ex 2.1)",
+        "about": "Order, entries, types of matrices, equality, transpose, symmetric and skew-symmetric (Ex 2.1).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch2/tests/test2.json"
+       },
+       {
+        "key": "t3",
+        "label": "Test 3",
+        "title": "Matrix algebra (Ex 2.2)",
+        "about": "Building matrices from a rule, sums, scalar multiples, products, A B and B A, identities (Ex 2.2).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch2/tests/test3.json"
+       },
+       {
+        "key": "t4",
+        "label": "Test 4",
+        "title": "Determinants, adjoint and inverse (Ex 2.3)",
+        "about": "Determinants, singular matrices and lambda, cofactors, adjoint and inverse (Ex 2.3).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch2/tests/test4.json"
+       },
+       {
+        "key": "t5",
+        "label": "Test 5",
+        "title": "Properties, rank and systems (Ex 2.4 to 2.6)",
+        "about": "Determinant rules, rank and echelon form, Cramer's rule and consistency (Ex 2.4 to 2.6).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch2/tests/test5.json"
+       },
+       {
+        "key": "p",
+        "label": "Practice",
+        "title": "Practice set: 6 scenarios, whole chapter",
+        "about": "Six scenarios that mix the whole chapter: stock and sales, ciphers, graphics, systems, determinants, rank.",
+        "count": 100,
+        "file": "exercise-data/federal/11/math/ch2/tests/practice.json"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "title": "Vectors in Space",
+      "exercises": [
+       {
+        "key": "3.1",
+        "label": "Ex 3.1",
+        "title": "Vectors and Geometry",
+        "count": 31,
+        "file": "exercise-data/federal/11/math/ch3/ex3-1.json",
+        "theory": [
+         {
+          "label": "Vectors: arrows with direction",
+          "href": "/notes/class-11/math/vectors.html#s31"
+         },
+         {
+          "label": "Section formula and geometry with vectors",
+          "href": "/notes/class-11/math/vectors.html#s314"
+         },
+         {
+          "label": "Vectors in three-dimensional space",
+          "href": "/notes/class-11/math/vectors.html#s32"
+         },
+         {
+          "label": "Properties of addition and scalar multiplication",
+          "href": "/notes/class-11/math/vectors.html#s334"
+         }
+        ]
+       },
+       {
+        "key": "3.2",
+        "label": "Ex 3.2",
+        "title": "Dot Product",
+        "count": 34,
+        "file": "exercise-data/federal/11/math/ch3/ex3-2.json",
+        "theory": [
+         {
+          "label": "The dot or scalar product",
+          "href": "/notes/class-11/math/vectors.html#s35"
+         }
+        ]
+       },
+       {
+        "key": "3.3",
+        "label": "Ex 3.3",
+        "title": "Cross Product",
+        "count": 31,
+        "file": "exercise-data/federal/11/math/ch3/ex3-3.json",
+        "theory": [
+         {
+          "label": "The cross or vector product",
+          "href": "/notes/class-11/math/vectors.html#s36"
+         }
+        ]
+       },
+       {
+        "key": "3.4",
+        "label": "Ex 3.4",
+        "title": "Scalar Triple Product",
+        "count": 14,
+        "file": "exercise-data/federal/11/math/ch3/ex3-4.json",
+        "theory": [
+         {
+          "label": "The scalar triple product",
+          "href": "/notes/class-11/math/vectors.html#s37"
+         }
+        ]
+       },
+       {
+        "key": "rev",
+        "label": "Review",
+        "title": "Review Exercise 3",
+        "count": 19,
+        "file": "exercise-data/federal/11/math/ch3/exrev.json",
+        "theory": [
+         {
+          "label": "Applications of vectors",
+          "href": "/notes/class-11/math/vectors.html#s38"
+         }
+        ]
+       }
+      ],
+      "notes": "/notes/class-11/math/vectors.html",
+      "tests": [
+       {
+        "key": "t1",
+        "label": "Test 1",
+        "title": "Real-life scenarios",
+        "about": "Four real-life scenarios: a boat in a current, work done by a force, a spanner and a drone flight, all solved with vectors.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch3/tests/test1.json"
+       },
+       {
+        "key": "t2",
+        "label": "Test 2",
+        "title": "Vectors and geometry",
+        "about": "Magnitude and unit vectors, points and position vectors, parallel and collinear vectors (Ex 3.1).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch3/tests/test2.json"
+       },
+       {
+        "key": "t3",
+        "label": "Test 3",
+        "title": "The dot product",
+        "about": "The dot product, the angle between vectors, perpendicular vectors, projections and work done (Ex 3.2).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch3/tests/test3.json"
+       },
+       {
+        "key": "t4",
+        "label": "Test 4",
+        "title": "The cross product",
+        "about": "The cross product, areas, perpendicular vectors, the sine of the angle and torque (Ex 3.3).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch3/tests/test4.json"
+       },
+       {
+        "key": "t5",
+        "label": "Test 5",
+        "title": "Triple products and review",
+        "about": "The scalar triple product, volumes, coplanar vectors and a mixed review of the whole chapter (Ex 3.4 and Review).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch3/tests/test5.json"
+       },
+       {
+        "key": "p",
+        "label": "Practice",
+        "title": "Practice set: 6 scenarios, whole chapter",
+        "about": "Six scenarios that mix the whole chapter: lengths, points, dot and cross products, triple products and forces.",
+        "count": 100,
+        "file": "exercise-data/federal/11/math/ch3/tests/practice.json"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "title": "Sequences and Series",
+      "exercises": [
+       {
+        "key": "4.1",
+        "label": "Ex 4.1",
+        "title": "Sequences",
+        "count": 22,
+        "file": "exercise-data/federal/11/math/ch4/ex4-1.json",
+        "theory": [
+         {
+          "label": "Sequence and its types",
+          "href": "/notes/class-11/math/sequences-and-series.html#s41"
+         }
+        ]
+       },
+       {
+        "key": "4.2",
+        "label": "Ex 4.2",
+        "title": "Arithmetic Sequence",
+        "count": 28,
+        "file": "exercise-data/federal/11/math/ch4/ex4-2.json",
+        "theory": [
+         {
+          "label": "Arithmetic sequence (A.P.) and A.M.",
+          "href": "/notes/class-11/math/sequences-and-series.html#s42"
+         }
+        ]
+       },
+       {
+        "key": "4.3",
+        "label": "Ex 4.3",
+        "title": "Arithmetic Series",
+        "count": 26,
+        "file": "exercise-data/federal/11/math/ch4/ex4-3.json",
+        "theory": [
+         {
+          "label": "Arithmetic series",
+          "href": "/notes/class-11/math/sequences-and-series.html#s43"
+         }
+        ]
+       },
+       {
+        "key": "4.4",
+        "label": "Ex 4.4",
+        "title": "Geometric Sequence",
+        "count": 30,
+        "file": "exercise-data/federal/11/math/ch4/ex4-4.json",
+        "theory": [
+         {
+          "label": "Geometric sequence (G.P.) and G.M.",
+          "href": "/notes/class-11/math/sequences-and-series.html#s44"
+         }
+        ]
+       },
+       {
+        "key": "4.5",
+        "label": "Ex 4.5",
+        "title": "Geometric Series",
+        "count": 21,
+        "file": "exercise-data/federal/11/math/ch4/ex4-5.json",
+        "theory": [
+         {
+          "label": "Geometric series",
+          "href": "/notes/class-11/math/sequences-and-series.html#s46"
+         }
+        ]
+       },
+       {
+        "key": "4.6",
+        "label": "Ex 4.6",
+        "title": "Harmonic Sequence",
+        "count": 12,
+        "file": "exercise-data/federal/11/math/ch4/ex4-6.json",
+        "theory": [
+         {
+          "label": "Harmonic progression (H.P.)",
+          "href": "/notes/class-11/math/sequences-and-series.html#s47"
+         }
+        ]
+       },
+       {
+        "key": "4.7",
+        "label": "Ex 4.7",
+        "title": "Sigma Notation and Series",
+        "count": 30,
+        "file": "exercise-data/federal/11/math/ch4/ex4-7.json",
+        "theory": [
+         {
+          "label": "Sigma notation and standard sums",
+          "href": "/notes/class-11/math/sequences-and-series.html#s48"
+         },
+         {
+          "label": "Arithmetico-geometric series",
+          "href": "/notes/class-11/math/sequences-and-series.html#s49"
+         }
+        ]
+       },
+       {
+        "key": "4.8",
+        "label": "Ex 4.8",
+        "title": "Applications",
+        "count": 14,
+        "file": "exercise-data/federal/11/math/ch4/ex4-8.json",
+        "theory": [
+         {
+          "label": "Uses of sequences and series",
+          "href": "/notes/class-11/math/sequences-and-series.html#s410"
+         }
+        ]
+       },
+       {
+        "key": "rev",
+        "label": "Review",
+        "title": "Review Exercise 4",
+        "count": 32,
+        "file": "exercise-data/federal/11/math/ch4/exrev.json"
+       }
+      ],
+      "notes": "/notes/class-11/math/sequences-and-series.html",
+      "tests": [
+       {
+        "key": "t1",
+        "label": "Test 1",
+        "title": "Book scenarios",
+        "about": "Four real-life scenarios: concert seating, a bacteria culture, an algorithm and motion with waves.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch4/tests/test1.json"
+       },
+       {
+        "key": "t2",
+        "label": "Test 2",
+        "title": "Sequences and A.P. (Ex 4.1, 4.2)",
+        "about": "Sequences, general terms, recursion, A.P., n-th term and arithmetic means (Ex 4.1 and 4.2).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch4/tests/test2.json"
+       },
+       {
+        "key": "t3",
+        "label": "Test 3",
+        "title": "A.P. series and G.P. (Ex 4.3, 4.4)",
+        "about": "Sum of an A.P., savings and salary problems, G.P., n-th term and geometric means (Ex 4.3 and 4.4).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch4/tests/test3.json"
+       },
+       {
+        "key": "t4",
+        "label": "Test 4",
+        "title": "G.P. series and H.P. (Ex 4.5, 4.6)",
+        "about": "Sum of a G.P., infinite series, recurring decimals, H.P. and the A.M., G.M., H.M. relation (Ex 4.5 and 4.6).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch4/tests/test4.json"
+       },
+       {
+        "key": "t5",
+        "label": "Test 5",
+        "title": "Series and applications (Ex 4.7, 4.8)",
+        "about": "Sigma notation, sums of squares and cubes, telescoping sums, money and loan problems (Ex 4.7 and 4.8).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch4/tests/test5.json"
+       },
+       {
+        "key": "p",
+        "label": "Practice",
+        "title": "Practice set: 6 scenarios, whole chapter",
+        "about": "Six scenarios that mix the whole chapter: sequences, A.P., G.P., recurring decimals, means and sigma sums.",
+        "count": 100,
+        "file": "exercise-data/federal/11/math/ch4/tests/practice.json"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "title": "Division of Polynomials",
+      "exercises": [
+       {
+        "key": "5.1",
+        "label": "Ex 5.1",
+        "title": "Remainder, Zeros and Factors",
+        "count": 11,
+        "file": "exercise-data/federal/11/math/ch5/ex5-1.json",
+        "theory": [
+         {
+          "label": "Division of a polynomial",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s52"
+         },
+         {
+          "label": "Remainder Theorem",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s53"
+         },
+         {
+          "label": "Zeros of a polynomial",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s531"
+         },
+         {
+          "label": "Factor Theorem",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s54"
+         }
+        ]
+       },
+       {
+        "key": "5.2",
+        "label": "Ex 5.2",
+        "title": "Factorization of a Cubic",
+        "count": 8,
+        "file": "exercise-data/federal/11/math/ch5/ex5-2.json",
+        "theory": [
+         {
+          "label": "Division of a polynomial",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s52"
+         },
+         {
+          "label": "Factor Theorem",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s54"
+         },
+         {
+          "label": "Factorization of a cubic polynomial",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s55"
+         }
+        ]
+       },
+       {
+        "key": "5.3",
+        "label": "Ex 5.3",
+        "title": "Applications",
+        "count": 6,
+        "file": "exercise-data/federal/11/math/ch5/ex5-3.json",
+        "theory": [
+         {
+          "label": "Division of a polynomial",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s52"
+         },
+         {
+          "label": "Remainder Theorem",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s53"
+         },
+         {
+          "label": "Applications of the Remainder Theorem",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s56"
+         }
+        ]
+       },
+       {
+        "key": "rev",
+        "label": "Review",
+        "title": "Review Exercise 5",
+        "count": 15,
+        "file": "exercise-data/federal/11/math/ch5/exrev.json",
+        "theory": [
+         {
+          "label": "Division of a polynomial",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s52"
+         },
+         {
+          "label": "Remainder Theorem",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s53"
+         },
+         {
+          "label": "Factor Theorem",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s54"
+         },
+         {
+          "label": "Factorization of a cubic polynomial",
+          "href": "/notes/class-11/math/division-of-polynomials.html#s55"
+         }
+        ]
+       }
+      ],
+      "notes": "/notes/class-11/math/division-of-polynomials.html",
+      "tests": [
+       {
+        "key": "t1",
+        "label": "Test 1",
+        "title": "Real-life scenarios",
+        "about": "Four real-life scenarios: a packaging box, ticket sales, garden plots and a bridge-load model, solved with division of polynomials.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch5/tests/test1.json"
+       },
+       {
+        "key": "t2",
+        "label": "Test 2",
+        "title": "Division and Remainder Theorem",
+        "about": "Long division, quotient and remainder, writing f(x) = (x - a)q(x) + r and the Remainder Theorem (Ex 5.1).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch5/tests/test2.json"
+       },
+       {
+        "key": "t3",
+        "label": "Test 3",
+        "title": "Factor Theorem and unknown constants",
+        "about": "The Factor Theorem, testing factors and finding unknown constants (Ex 5.1).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch5/tests/test3.json"
+       },
+       {
+        "key": "t4",
+        "label": "Test 4",
+        "title": "Zeros and cubic factorisation",
+        "about": "Zeros of polynomials, other factors of a cubic and factorising cubics (Ex 5.1 and 5.2).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch5/tests/test4.json"
+       },
+       {
+        "key": "t5",
+        "label": "Test 5",
+        "title": "Applications and review",
+        "about": "Applications, models and a mixed review of the whole chapter (Ex 5.3 and the Review Exercise).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch5/tests/test5.json"
+       },
+       {
+        "key": "p",
+        "label": "Practice",
+        "title": "Practice set: 6 scenarios, whole chapter",
+        "about": "Six scenarios that mix the whole chapter: division, remainders, the Factor Theorem, zeros and cubic factorisation.",
+        "count": 100,
+        "file": "exercise-data/federal/11/math/ch5/tests/practice.json"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "title": "Permutation and Combination",
+      "exercises": [
+       {
+        "key": "6.1",
+        "label": "Ex 6.1",
+        "title": "Factorial",
+        "count": 31,
+        "file": "exercise-data/federal/11/math/ch6/ex6-1.json",
+        "theory": [
+         {
+          "label": "Rule of product",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-1"
+         },
+         {
+          "label": "Factorial",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-2"
+         }
+        ]
+       },
+       {
+        "key": "6.2",
+        "label": "Ex 6.2",
+        "title": "Permutation",
+        "count": 44,
+        "file": "exercise-data/federal/11/math/ch6/ex6-2.json",
+        "theory": [
+         {
+          "label": "Rule of product",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-1"
+         },
+         {
+          "label": "Factorial",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-2"
+         },
+         {
+          "label": "Permutation",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-3"
+         }
+        ]
+       },
+       {
+        "key": "6.3",
+        "label": "Ex 6.3",
+        "title": "Combination",
+        "count": 38,
+        "file": "exercise-data/federal/11/math/ch6/ex6-3.json",
+        "theory": [
+         {
+          "label": "Combination",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-4"
+         },
+         {
+          "label": "Choosing the tool",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-5"
+         }
+        ]
+       },
+       {
+        "key": "rev",
+        "label": "Review",
+        "title": "Review Exercise 6",
+        "count": 15,
+        "file": "exercise-data/federal/11/math/ch6/exrev.json",
+        "theory": [
+         {
+          "label": "Choosing the tool",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-5"
+         },
+         {
+          "label": "Combination",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-4"
+         },
+         {
+          "label": "Permutation",
+          "href": "/notes/class-11/math/permutation-and-combination.html#part-3"
+         }
+        ]
+       }
+      ],
+      "notes": "/notes/class-11/math/permutation-and-combination.html",
+      "tests": [
+       {
+        "key": "t1",
+        "label": "Test 1",
+        "title": "Real-life scenarios",
+        "about": "Four real-life scenarios: PINs and number plates, a wedding dinner, a school team and roads with a league, solved with counting methods.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch6/tests/test1.json"
+       },
+       {
+        "key": "t2",
+        "label": "Test 2",
+        "title": "Factorials and the rule of product",
+        "about": "Factorial values and ratios, factorial form, equations with factorials and the counting principle (Ex 6.1).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch6/tests/test2.json"
+       },
+       {
+        "key": "t3",
+        "label": "Test 3",
+        "title": "Permutations",
+        "about": "Values of nPr, equations with nPr, arrangements of letters and numbers made from digits (Ex 6.2).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch6/tests/test3.json"
+       },
+       {
+        "key": "t4",
+        "label": "Test 4",
+        "title": "Combinations",
+        "about": "Values of nCr, equations with nCr, committees, and lines, triangles and diagonals (Ex 6.3).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch6/tests/test4.json"
+       },
+       {
+        "key": "t5",
+        "label": "Test 5",
+        "title": "Review and mixed problems",
+        "about": "A mixed review of the chapter: rows and circles, repeated objects, select-and-arrange problems and identities.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch6/tests/test5.json"
+       },
+       {
+        "key": "p",
+        "label": "Practice",
+        "title": "Practice set: 6 scenarios, whole chapter",
+        "about": "Six scenarios that mix the whole chapter: factorials, the rule of product, permutations, circular arrangements and combinations.",
+        "count": 100,
+        "file": "exercise-data/federal/11/math/ch6/tests/practice.json"
+       }
+      ]
      }
     ]
    }

@@ -301,7 +301,9 @@
     var ans = { t: 'Answer' };
     if (o.k === 'tex') ans.x = '\\[\\begin{aligned}&\\text{Option ' + LET[q.key] + ':}\\\\[7pt]&\\textcolor{#047857}{\\mathbf{' + o.v + '}}\\end{aligned}\\]';
     else ans.p = 'Option ' + LET[q.key] + ': ' + o.v;
-    return [{ t: 'Solution', x: q.sol, r: q.ref ? [q.ref] : [] }, ans];
+    var sol = { t: 'Solution', x: q.sol, r: q.ref ? [q.ref] : [] };
+    if (q.soln) sol.n = q.soln;
+    return [sol, ans];
   }
   function testView(group, ch, e, data) {
     var skey = 'wha:ex:t:' + e.file, saved = {};
@@ -475,7 +477,7 @@
       var board = sc.board === 'kpk' ? ' (KPK Board)' : sc.board === 'punjab' ? ' (Punjab Board)' : sc.board === 'olevel' ? ' (O Level)' : '';
       var mine = sc.classLevel === null ? 'Your class could not be read from your account.'
         : 'Your account: Class ' + sc.classLevel + board + ' · ' + (sc.fullClass ? 'all subjects' : (sc.subjectKeys.map(function (k) { return NAMES[k] || k; }).join(', ') || 'no subject'));
-      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 (Exercises 1.1 to 1.4, Review Exercise and scenario tests) and Unit 2 (Exercises 2.1 to 2.6 and Review Exercise).';
+      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 (Exercises 1.1 to 1.4, Review Exercise and scenario tests), Unit 2 (Exercises 2.1 to 2.6, Review Exercise and scenario tests), Unit 3 (Exercises 3.1 to 3.4, Review Exercise and scenario tests), Unit 4 (Exercises 4.1 to 4.8, Review Exercise and scenario tests), Unit 5 (Exercises 5.1 to 5.3, Review Exercise and scenario tests) and Unit 6 (Exercises 6.1 to 6.3, Review Exercise and scenario tests).';
     } catch (e) { return ''; }
   }
 
