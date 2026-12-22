@@ -223,7 +223,7 @@
     ] : []);
   }
   function testCard(group, ch, e) {
-    var open = el('button', { class: 'ex-btn ex-btn--primary', type: 'button' }, [el('span', { text: e.key === 'p' ? 'Start practice' : 'Start test' }), el('span', { 'aria-hidden': 'true', text: ' →' })]);
+    var open = el('button', { class: 'ex-btn ex-btn--primary', type: 'button' }, [el('span', { text: e.key === 'p' ? 'Start practice' : e.key === 'a' ? 'Start MCQs' : 'Start test' }), el('span', { 'aria-hidden': 'true', text: ' →' })]);
     open.addEventListener('click', function () { go(ch.n, e.key); });
     return el('article', { class: 'ex-card ex-card--test', style: '--acc:' + chapterAccent(group, ch) + ';' }, [
       el('div', { class: 'ex-card__top' }, [el('span', { class: 'ex-card__chip', text: e.label }), el('span', { class: 'ex-card__count', text: e.count + ' MCQs' })]),
@@ -243,7 +243,8 @@
     steps.forEach(function (s, i) {
       var isAns = (i === n - 1) && /^answer$/i.test(s.t || '');
       var body = el('div', { class: 'ex-sc__math' });
-      if (s.p != null) { body.className = 'ex-sc__txt'; setQuestion(body, s.p); }
+      if (s.tb) { body.className = 'ex-sc__tbl'; body.appendChild(valueTable(s.tb)); }
+      else if (s.p != null) { body.className = 'ex-sc__txt'; setQuestion(body, s.p); }
       else if (s.n) setTwo(body, s.x, s.n, setStep);
       else setStep(body, s.x);
       sol.appendChild(el('div', { class: 'ex-sc__step' + (isAns ? ' ex-sc__step--ans' : '') }, [
@@ -262,6 +263,18 @@
     if (anyRef) kids.push(el('aside', { class: 'ex-rc', 'aria-label': 'References for this solution' }, [el('div', { class: 'ex-rc__tag', text: 'References' }), refs]));
     return el('div', { class: 'ex-solgrid' + (anyRef ? ' ex-solgrid--ref' : '') }, kids);
   }
+  /** table of values: cells are TeX */
+  function valueTable(tb) {
+    function row(cells, tag) { return el('tr', {}, cells.map(function (c) { var n = el(tag); mathInto(n, c, false); return n; })); }
+    return el('table', { class: 'ex-tbl' + (tb.head.length > 2 ? ' ex-tbl--3' : '') }, [el('thead', {}, [row(tb.head, 'th')]), el('tbody', {}, tb.rows.map(function (r) { return row(r, 'td'); }))]);
+  }
+  /** exam tips and common mistakes, shown under a solution */
+  function tipBox(tips) {
+    return el('div', { class: 'ex-tips', role: 'note' }, tips.map(function (t) {
+      var x = el('p'); setQuestion(x, t.x);
+      return el('div', { class: 'ex-tip ex-tip--' + t.k }, [el('b', { text: t.k === 'miss' ? '⚠️ Common mistake' : '💡 Exam tip' }), x]);
+    }));
+  }
   /** the colour key shown above every exercise: what the purple, orange and green parts mean */
   function colourKey() {
     function item(cls, title, text) { return el('div', { class: 'ex-key__i ex-key__i--' + cls }, [el('div', {}, [el('b', { text: title }), el('span', { text: text })])]); }
@@ -271,6 +284,15 @@
       item('ans', 'Green line: answer', 'The final result, at the end of the purple card.')
     ]);
   }
+  /** graph, tip and common mistake that belong to one solution (all optional) */
+  function hint(kind, title, text) { return el('div', { class: 'ex-hint ex-hint--' + kind }, [el('b', { text: title }), el('span', { text: text })]); }
+  function extras(p) {
+    var out = [], f = p.fig && window.WHAExFig ? window.WHAExFig(p.fig) : null;
+    if (f) out.push(f);
+    if (p.tip) out.push(hint('tip', '💡 Tip', p.tip));
+    if (p.miss) out.push(hint('miss', '⚠️ Common mistake', p.miss));
+    return out;
+  }
   function partCard(g, p, qLabel) {
     var chipText = p.part ? '(' + p.part + ')' : 'Q' + g.n;
     var stmt = statement('ex-q__text', p.q, p.qn);
@@ -278,6 +300,9 @@
     sol.open = !hidePref;
     sol.appendChild(el('summary', { class: 'ex-sol__sum' }, [el('span', { text: 'Solution' }), el('span', { class: 'ex-sol__n', text: p.steps.length + (p.steps.length === 1 ? ' step' : ' steps') })]));
     sol.appendChild(solBlock(p.steps));
+    extras(p).forEach(function (n) { sol.appendChild(n); });
+    if (p.g && window.WHAGraph) sol.appendChild(window.WHAGraph.card(p.g));
+    if (p.tips && p.tips.length) sol.appendChild(tipBox(p.tips));
     return el('article', { class: 'ex-q', id: 'q-' + qLabel.replace(/[^A-Za-z0-9]/g, '') }, [
       el('div', { class: 'ex-q__head' }, [
         el('span', { class: 'ex-q__chip', text: chipText }),
@@ -296,11 +321,29 @@
     b.appendChild(v);
     return b;
   }
+  /** first position of ch from `from` that is not inside { }, \left..\right or an environment (safe place to break a row) */
+  function topIndex(tex, ch, from) {
+    var depth = 0, re = /\\left(?![a-zA-Z])|\\right(?![a-zA-Z])|\\begin|\\end|\\.|[\s\S]/g, m;
+    while ((m = re.exec(tex))) {
+      var t = m[0];
+      if (t === '{' || t === '\\left' || t === '\\begin') depth++;
+      else if (t === '}' || t === '\\right' || t === '\\end') depth--;
+      else if (t === ch && depth === 0 && m.index >= from) return m.index;
+    }
+    return -1;
+  }
   function mcqSteps(q) {
     var o = q.opts[q.key];
     var ans = { t: 'Answer' };
     if (o.k === 'tex') ans.x = '\\[\\begin{aligned}&\\text{Option ' + LET[q.key] + ':}\\\\[7pt]&\\textcolor{#047857}{\\mathbf{' + o.v + '}}\\end{aligned}\\]';
     else ans.p = 'Option ' + LET[q.key] + ': ' + o.v;
+    var eq = o.k === 'tex' ? topIndex(o.v, '=', 0) : -1;
+    if (eq > 0 && o.v.length > 30) {   /* long option: two answer rows on phones */
+      var br = topIndex(o.v, '[', eq), rows = [o.v.slice(0, eq)];
+      if (br > 0) rows.push('{}' + o.v.slice(eq, br), '\\quad ' + o.v.slice(br)); else rows.push('{}' + o.v.slice(eq));
+      ans.n = '\\[\\begin{aligned}&\\text{Option ' + LET[q.key] + ':}' + rows.map(function (r) {
+        return '\\\\[7pt]&\\textcolor{#047857}{\\mathbf{' + r.replace(/\\dfrac/g, '\\tfrac') + '}}'; }).join('') + '\\end{aligned}\\]';
+    }
     var sol = { t: 'Solution', x: q.sol, r: q.ref ? [q.ref] : [] };
     if (q.soln) sol.n = q.soln;
     return [sol, ans];
@@ -353,9 +396,10 @@
     data.scenarios.forEach(function (S, si) {
       var intro = el('p', { class: 'ex-scn__intro' }); setQuestion(intro, S.intro);
       var box = el('section', { class: 'ex-scn' }, [
-        el('div', { class: 'ex-group__head' }, [el('h5', { class: 'ex-group__t', text: 'Scenario ' + (si + 1) + ' · ' + S.title })]),
-        el('div', { class: 'ex-scn__card' }, [el('span', { class: 'ex-scn__tag', text: 'Scenario' }), intro])
+        el('div', { class: 'ex-group__head' }, [el('h5', { class: 'ex-group__t', text: (data.plain ? 'Set ' : 'Scenario ') + (si + 1) + ' · ' + S.title })]),
+        el('div', { class: 'ex-scn__card' }, [el('span', { class: 'ex-scn__tag', text: data.plain ? 'Set' : 'Scenario' }), intro])
       ]);
+      if (S.fig && window.WHAExFig) { var sf = window.WHAExFig(S.fig); if (sf) box.appendChild(sf); }
       S.mcqs.forEach(function (q) {
         var stmt = el('p', { class: 'ex-q__text' }); setQuestion(stmt, q.q);
         var res = el('p', { class: 'ex-mq__res', role: 'status' });
@@ -386,7 +430,7 @@
       el('h3', { class: 'anim-chapterhead', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
       el('div', { class: 'ex-bar' }, [el('div', { class: 'ex-bar__t' }, [
         el('h4', { class: 'ex-bar__title', text: data.title }),
-        el('p', { class: 'ex-bar__meta', text: total + ' scenario-based MCQs · pick an option to see the solution' })
+        el('p', { class: 'ex-bar__meta', text: total + (data.plain ? ' MCQs' : ' scenario-based MCQs') + ' · pick an option to see the solution' })
       ])]),
       data.blurb ? el('p', { class: 'anim-chhint', text: data.blurb }) : null,
       colourKey(),
@@ -477,7 +521,7 @@
       var board = sc.board === 'kpk' ? ' (KPK Board)' : sc.board === 'punjab' ? ' (Punjab Board)' : sc.board === 'olevel' ? ' (O Level)' : '';
       var mine = sc.classLevel === null ? 'Your class could not be read from your account.'
         : 'Your account: Class ' + sc.classLevel + board + ' · ' + (sc.fullClass ? 'all subjects' : (sc.subjectKeys.map(function (k) { return NAMES[k] || k; }).join(', ') || 'no subject'));
-      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 (Exercises 1.1 to 1.4, Review Exercise and scenario tests), Unit 2 (Exercises 2.1 to 2.6, Review Exercise and scenario tests), Unit 3 (Exercises 3.1 to 3.4, Review Exercise and scenario tests), Unit 4 (Exercises 4.1 to 4.8, Review Exercise and scenario tests), Unit 5 (Exercises 5.1 to 5.3, Review Exercise and scenario tests) and Unit 6 (Exercises 6.1 to 6.3, Review Exercise and scenario tests).';
+      return mine + '. Available right now: Class 11 Mathematics (Federal Board), Unit 1 (Exercises 1.1 to 1.4, Review Exercise and scenario tests), Unit 2 (Exercises 2.1 to 2.6, Review Exercise and scenario tests), Unit 3 (Exercises 3.1 to 3.4, Review Exercise and scenario tests), Unit 4 (Exercises 4.1 to 4.8, Review Exercise and scenario tests), Unit 5 (Exercises 5.1 to 5.3, Review Exercise and scenario tests), Unit 6 (Exercises 6.1 to 6.3, Review Exercise and scenario tests), Unit 7 (Exercises 7.1 to 7.4, Review Exercise and scenario tests), Unit 8 (Exercises 8.1 to 8.3, Review Exercise, MCQs and scenario tests) and Unit 9 (Exercises 9.1 and 9.2, Review Exercise and scenario tests).';
     } catch (e) { return ''; }
   }
 

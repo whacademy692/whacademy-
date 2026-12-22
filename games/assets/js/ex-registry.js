@@ -949,6 +949,256 @@ window.WHA_EXSOL = {
         "file": "exercise-data/federal/11/math/ch6/tests/practice.json"
        }
       ]
+     },
+     {
+      "n": 7,
+      "title": "Mathematical Induction and Binomial Theorem",
+      "exercises": [
+       {
+        "key": "7.1",
+        "label": "Ex 7.1",
+        "title": "Mathematical Induction",
+        "count": 32,
+        "file": "exercise-data/federal/11/math/ch7/ex7-1.json",
+        "theory": [
+         {
+          "label": "Mathematical induction",
+          "href": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html#part-1"
+         }
+        ]
+       },
+       {
+        "key": "7.2",
+        "label": "Ex 7.2",
+        "title": "The Binomial Theorem",
+        "count": 40,
+        "file": "exercise-data/federal/11/math/ch7/ex7-2.json",
+        "theory": [
+         {
+          "label": "The binomial theorem",
+          "href": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html#part-2"
+         }
+        ]
+       },
+       {
+        "key": "7.3",
+        "label": "Ex 7.3",
+        "title": "Binomial Series",
+        "count": 26,
+        "file": "exercise-data/federal/11/math/ch7/ex7-3.json",
+        "theory": [
+         {
+          "label": "The binomial series",
+          "href": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html#part-3"
+         }
+        ]
+       },
+       {
+        "key": "7.4",
+        "label": "Ex 7.4",
+        "title": "Applications of the Binomial Theorem",
+        "count": 20,
+        "file": "exercise-data/federal/11/math/ch7/ex7-4.json",
+        "theory": [
+         {
+          "label": "Applications of the binomial theorem",
+          "href": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html#part-4"
+         }
+        ]
+       },
+       {
+        "key": "rev",
+        "label": "Review",
+        "title": "Review Exercise 7",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch7/exrev.json",
+        "theory": [
+         {
+          "label": "Mathematical induction",
+          "href": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html#part-1"
+         },
+         {
+          "label": "The binomial theorem",
+          "href": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html#part-2"
+         },
+         {
+          "label": "The binomial series",
+          "href": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html#part-3"
+         },
+         {
+          "label": "Applications",
+          "href": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html#part-4"
+         }
+        ]
+       }
+      ],
+      "notes": "/notes/class-11/math/mathematical-induction-and-binomial-theorem.html",
+      "tests": [
+       {
+        "key": "t1",
+        "label": "Test 1",
+        "title": "Real-life scenarios",
+        "about": "Four real-life scenarios: encrypted keys, an error-correcting code, an aerospace model and small measurements.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch7/tests/test1.json"
+       },
+       {
+        "key": "t2",
+        "label": "Test 2",
+        "title": "Mathematical induction",
+        "about": "Sum formulas, induction steps, divisibility and inequalities (Ex 7.1).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch7/tests/test2.json"
+       },
+       {
+        "key": "t3",
+        "label": "Test 3",
+        "title": "The binomial theorem",
+        "about": "Terms, coefficients, constant terms, middle terms and sums of coefficients (Ex 7.2).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch7/tests/test3.json"
+       },
+       {
+        "key": "t4",
+        "label": "Test 4",
+        "title": "The binomial series",
+        "about": "Binomial series expansions, validity, coefficients and estimates of roots (Ex 7.3).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch7/tests/test4.json"
+       },
+       {
+        "key": "t5",
+        "label": "Test 5",
+        "title": "Applications and review",
+        "about": "Remainders, last digits, comparisons and a short review of the chapter (Ex 7.4).",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch7/tests/test5.json"
+       },
+       {
+        "key": "p",
+        "label": "Practice",
+        "title": "Practice set: 100 MCQs, whole chapter",
+        "about": "Six sets that mix the whole chapter: induction, binomial theorem, binomial series and applications.",
+        "count": 100,
+        "file": "exercise-data/federal/11/math/ch7/tests/practice.json"
+       }
+      ]
+     },
+     {
+      "n": 9,
+      "title": "Trigonometric Functions",
+      "notes": "../notes/class-11/math/trigonometric-functions.html",
+      "exercises": [
+       {
+        "key": "9.1",
+        "label": "Ex 9.1",
+        "title": "Domain, range, period, maximum and minimum",
+        "count": 20,
+        "file": "exercise-data/federal/11/math/ch9/ex9-1.json",
+        "theory": [
+         {
+          "label": "Domain and range",
+          "href": "../notes/class-11/math/trigonometric-functions.html#s91"
+         },
+         {
+          "label": "Periodicity",
+          "href": "../notes/class-11/math/trigonometric-functions.html#s92"
+         },
+         {
+          "label": "Maximum and minimum",
+          "href": "../notes/class-11/math/trigonometric-functions.html#s93"
+         }
+        ]
+       },
+       {
+        "key": "9.2",
+        "label": "Ex 9.2",
+        "title": "Even and odd functions, graphs and applications",
+        "count": 27,
+        "file": "exercise-data/federal/11/math/ch9/ex9-2.json",
+        "theory": [
+         {
+          "label": "Even and odd",
+          "href": "../notes/class-11/math/trigonometric-functions.html#s95"
+         },
+         {
+          "label": "Graphs",
+          "href": "../notes/class-11/math/trigonometric-functions.html#s94"
+         },
+         {
+          "label": "Applications",
+          "href": "../notes/class-11/math/trigonometric-functions.html#s96"
+         }
+        ]
+       },
+       {
+        "key": "rev",
+        "label": "Review",
+        "title": "MCQs, identities, models, domain, range and period",
+        "count": 45,
+        "file": "exercise-data/federal/11/math/ch9/exrev.json",
+        "theory": [
+         {
+          "label": "Toolkit",
+          "href": "../notes/class-11/math/trigonometric-functions.html#s90"
+         },
+         {
+          "label": "Applications",
+          "href": "../notes/class-11/math/trigonometric-functions.html#s96"
+         }
+        ]
+       }
+      ],
+      "tests": [
+       {
+        "key": "t1",
+        "label": "Test 1",
+        "title": "Real-life scenarios",
+        "about": "Four scenarios: a rotating sensor, a lighthouse beam, a robotic arm and a Ferris wheel.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch9/tests/test1.json"
+       },
+       {
+        "key": "t2",
+        "label": "Test 2",
+        "title": "Maximum, range and period",
+        "about": "Maximum and minimum, reciprocal functions, domain, range and period.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch9/tests/test2.json"
+       },
+       {
+        "key": "t3",
+        "label": "Test 3",
+        "title": "Graphs, symmetry and models",
+        "about": "Even and odd functions, graph facts, AC voltage and a Ferris wheel.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch9/tests/test3.json"
+       },
+       {
+        "key": "t4",
+        "label": "Test 4",
+        "title": "Waves and constants",
+        "about": "Symmetry, range from constants, period of sums and combined waves.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch9/tests/test4.json"
+       },
+       {
+        "key": "t5",
+        "label": "Test 5",
+        "title": "Applications and exam mix",
+        "about": "A swaying pole, an observation wheel, signals and an exam mix.",
+        "count": 16,
+        "file": "exercise-data/federal/11/math/ch9/tests/test5.json"
+       },
+       {
+        "key": "p",
+        "label": "Practice",
+        "title": "Practice set: 10 short sets, whole chapter",
+        "about": "100 questions for practice, in ten short sets.",
+        "count": 100,
+        "file": "exercise-data/federal/11/math/ch9/tests/practice.json"
+       }
+      ]
      }
     ]
    }
