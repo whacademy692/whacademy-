@@ -1,0 +1,343 @@
+/**
+ * boss-fbm-exam.js — Federal (FBISE) HSSC Maths board-pattern Boss paper.
+ * Section A MCQs (straight + scenario), Sections B/C "A OR B" arrange-the-steps.
+ * 3-hour wall-clock timer, device autosave, one submit. Answer keys and solutions
+ * are never sent by the server before submission; the database grades on insert.
+ */
+(function (global) {
+  'use strict';
+  var PFX = 'whx:fbm:';
+  var S = null;
+
+  function esc(v) { return Utils.escapeHtml(v == null ? '' : String(v)); }
+  function lsGet(k) { try { return JSON.parse(global.localStorage.getItem(k)); } catch (e) { return null; } }
+  function lsSet(k, v) { try { global.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  function lsDel(k) { try { global.localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+  function toast(m, k) { try { Notifications.toast(m, k || 'info'); } catch (e) { /* ignore */ } }
+
+  function isPaper(p) { return !!(p && p.layout && p.layout.timing && p.layout.timing.variant === 'fbm'); }
+  function isResult(data) { return !!(data && isPaper(data.paper)); }
+  function cardNote() { return '<p class="bb-paper-card__meta">📝 Board pattern · 3 hours · auto-checked · solutions unlock after you submit</p>'; }
+
+  /* ---------- text: $math$ + [[argand:x,y,label;...]] animated figures ---------- */
+  function figure(spec) {
+    var pts = spec.split(';').map(function (p) { var a = p.split(','); return { x: Number(a[0]), y: Number(a[1]), l: a[2] || '' }; })
+      .filter(function (p) { return isFinite(p.x) && isFinite(p.y); });
+    if (!pts.length) return '';
+    var m = Math.max.apply(null, pts.map(function (p) { return Math.max(Math.abs(p.x), Math.abs(p.y)); }).concat([1]));
+    var n = Math.ceil(m) + 1, C = 160, u = 130 / n, g = '';
+    var every = n > 8 ? 2 : 1;
+    for (var i = -n; i <= n; i++) {
+      var X = C + i * u, Y = C - i * u;
+      g += '<path class="fbm-grid" d="M' + X + ' ' + (C - n * u) + 'V' + (C + n * u) + 'M' + (C - n * u) + ' ' + Y + 'H' + (C + n * u) + '"/>';
+      if (i && i % every === 0) g += '<text class="fbm-tick" x="' + X + '" y="' + (C + 13) + '" text-anchor="middle">' + i + '</text>' +
+        '<text class="fbm-tick" x="' + (C - 5) + '" y="' + (Y + 4) + '" text-anchor="end">' + i + '</text>';
+    }
+    var v = pts.map(function (p, k) {
+      var x = C + p.x * u, y = C - p.y * u;
+      var ang = Math.atan2(y - C, x - C), h = 9;
+      var head = 'M' + x + ' ' + y + 'L' + (x - h * Math.cos(ang - 0.45)) + ' ' + (y - h * Math.sin(ang - 0.45)) +
+        'L' + (x - h * Math.cos(ang + 0.45)) + ' ' + (y - h * Math.sin(ang + 0.45)) + 'Z';
+      return '<line class="fbm-vec fbm-c' + (k % 3) + '" x1="' + C + '" y1="' + C + '" x2="' + x + '" y2="' + y + '" pathLength="1"/>' +
+        '<path class="fbm-head fbm-c' + (k % 3) + '" d="' + head + '"/><circle class="fbm-dot fbm-c' + (k % 3) + '" cx="' + x + '" cy="' + y + '" r="3.5"/>' +
+        '<text class="fbm-lbl" x="' + (x + (p.x >= 0 ? 7 : -7)) + '" y="' + (y + (p.y >= 0 ? -9 : 20)) + '" text-anchor="' + (p.x >= 0 ? 'start' : 'end') + '">' + esc(p.l) + '</text>';
+    }).join('');
+    return '<figure class="fbm-fig"><svg viewBox="0 0 320 320" role="img" aria-label="Argand diagram">' + g +
+      '<path class="fbm-axis" d="M20 160H300M160 20V300"/><text class="fbm-ax" x="300" y="152" text-anchor="end">Re</text><text class="fbm-ax" x="168" y="28">Im</text>' + v + '</svg></figure>';
+  }
+  function html(t) {
+    return String(t == null ? '' : t).split(/(\[\[argand:[^\]]*\]\])/).map(function (part) {
+      var f = /^\[\[argand:([^\]]*)\]\]$/.exec(part);
+      if (f) return figure(f[1]);
+      return window.MathText ? MathText.toHtml(part) : esc(part);
+    }).join('');
+  }
+
+  /* ---------- paper structure ---------- */
+  function sorted(qs) { return qs.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }
+  function altOf(q) { return String(q.part || 'A').split('.')[0]; }
+  function subOf(q) { return String(q.part || '').split('.')[1] || ''; }
+  function pairs(qs, section) {
+    var map = {}, out = [];
+    sorted(qs).forEach(function (q) {
+      if (q.section !== section) return;
+      if (!map[q.group]) { map[q.group] = { no: q.group, alts: { A: [], B: [] } }; out.push(map[q.group]); }
+      map[q.group].alts[altOf(q)].push(q);
+    });
+    return out;
+  }
+  function altMarks(list) { return list.reduce(function (a, q) { return a + Number(q.marks || 0); }, 0); }
+
+  /* ---------- exam state ---------- */
+  function save() { if (S) lsSet(S.key, S.d); }
+  function stop() {
+    if (!S) return;
+    clearInterval(S.tick); clearTimeout(S.retry);
+    global.removeEventListener('online', S.online);
+    S = null;
+  }
+  function start(data, hooks, mount) {
+    stop();
+    var sid = (data.student && data.student.studentId) || 'me';
+    var key = PFX + sid + ':' + data.paper.paperId;
+    var d = lsGet(key) || { started: 0, ans: {}, steps: {}, pick: {}, tab: 'A', pending: false };
+    S = { data: data, paper: data.paper, hooks: hooks, mount: mount, key: key, d: d };
+    S.online = function () { if (S && S.d.pending) submit(true); };
+    global.addEventListener('online', S.online);
+    if (d.started) lsSet(PFX + 'data:' + data.paper.paperId, data); // for resuming without internet
+    S.mount = mount;
+    hooks.showView('bb-attempt-view');
+    if (d.started) run(); else intro();
+  }
+  function mins() { var t = S.paper.layout.timing; return Number(t.totalMinutes) || 180; }
+  function left() { return S.d.started + mins() * 60000 - Date.now(); }
+
+  function intro() {
+    S.mount.innerHTML = '<div class="bb-paper-sheet fbm">' +
+      '<button type="button" class="btn btn--tertiary btn--sm" data-act="back">‹ Back to Arena</button>' +
+      '<h2 class="fbm-title">' + esc(S.paper.title) + '</h2>' +
+      '<table class="fbm-pattern"><tr><th>Section</th><th>Questions</th><th>Marks</th></tr>' +
+      '<tr><td>A</td><td>40 MCQs + 24 scenario MCQs (0.75 each)</td><td>48</td></tr>' +
+      '<tr><td>B</td><td>7 short questions, each with an OR choice (4 each)</td><td>28</td></tr>' +
+      '<tr><td>C</td><td>3 long questions, each with an OR choice (8 each)</td><td>24</td></tr></table>' +
+      '<ul class="fbm-rules"><li><b>Time: 3 hours.</b> The clock keeps running even if you close the app. At 0:00 the paper is submitted automatically.</li>' +
+      '<li>Sections B and C: choose ONE question of each OR pair. Delete the wrong or extra steps, then put the correct steps in order.</li>' +
+      '<li>A correct step in the correct order earns marks. Every wrong step you leave in cuts marks at the same rate.</li>' +
+      '<li>A question you never touch gets 0. Your answers are saved on this device; finish on the same device.</li>' +
+      '<li>Marks and solutions appear only after you submit. You cannot attempt again.</li></ul>' +
+      '<button type="button" class="btn btn--primary fbm-big" data-act="begin">Start paper (3 hours)</button></div>';
+    S.mount.onclick = function (e) {
+      var a = e.target.closest('[data-act]'); if (!a) return;
+      if (a.dataset.act === 'back') { var h = S.hooks; stop(); h.onBack(); }
+      if (a.dataset.act === 'begin') { S.d.started = Date.now(); save(); lsSet(PFX + 'data:' + S.paper.paperId, S.data); run(); }
+    };
+  }
+
+  function stepsState(q) {
+    var st = S.d.steps[q.qId];
+    var ids = q.steps.map(function (s) { return s.sId; });
+    if (!st) st = { order: ids, removed: [], touched: false };
+    return st;
+  }
+  function stepsHtml(q) {
+    var st = stepsState(q), by = {};
+    q.steps.forEach(function (s) { by[s.sId] = s; });
+    function card(id, i, gone) {
+      if (!by[id]) return '';
+      return '<li class="fbm-step' + (gone ? ' fbm-step--gone' : '') + '" data-sid="' + esc(id) + '">' +
+        '<div class="fbm-step__text">' + html(by[id].text) + '</div><div class="fbm-step__btns">' +
+        (gone ? '<button type="button" data-op="restore">↩ Bring back</button>'
+          : '<span class="fbm-step__no">' + (i + 1) + '</span><button type="button" data-op="up" aria-label="Move up">↑</button>' +
+            '<button type="button" data-op="down" aria-label="Move down">↓</button><button type="button" data-op="del" class="fbm-del">✕ Delete</button>') +
+        '</div></li>';
+    }
+    return '<div class="fbm-steps" data-qid="' + esc(q.qId) + '">' +
+      '<p class="fbm-state">' + (st.touched ? '✔ Saved as your answer' : 'Not attempted yet') +
+      (st.touched ? ' · <button type="button" data-op="clear">Clear my answer</button>'
+        : ' · <button type="button" data-op="keep">My order is ready</button>') + '</p>' +
+      '<ol class="fbm-list">' + st.order.map(function (id, i) { return card(id, i, false); }).join('') + '</ol>' +
+      (st.removed.length ? '<p class="fbm-gone-h">Deleted steps</p><ol class="fbm-list">' + st.removed.map(function (id) { return card(id, 0, true); }).join('') + '</ol>' : '') +
+      '</div>';
+  }
+
+  function panelA() {
+    var out = '', n = 0;
+    sorted(S.paper.questions).forEach(function (q) {
+      if (q.type !== 'mcq') return;
+      n++;
+      if (q.split) out += '<div class="fbm-scenario">' + html(q.split) + '</div>';
+      out += '<fieldset class="fbm-q"><legend class="fbm-qno">Q' + n + '</legend><div class="fbm-qtext">' + html(q.text) + '</div>' +
+        q.options.map(function (o, i) {
+          var on = String(S.d.ans[q.qId]) === String(i);
+          return '<button type="button" class="fbm-opt' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" data-mcq="' + esc(q.qId) + '" data-i="' + i + '">' +
+            '<b>' + 'ABCD'[i] + '</b><span>' + html(o) + '</span></button>';
+        }).join('') + '</fieldset>';
+    });
+    return out;
+  }
+  function panelPairs(section) {
+    return pairs(S.paper.questions, section).map(function (p) {
+      var key = section + p.no, pick = S.d.pick[key];
+      function choice(a) {
+        var list = p.alts[a];
+        return '<div class="fbm-choice' + (pick === a ? ' is-on' : '') + '">' +
+          list.map(function (q) { return '<div class="fbm-qtext">' + (subOf(q) ? '<b>(' + esc(subOf(q)) + ')</b> ' : '') + html(q.text) + (list.length > 1 ? ' <em>[' + q.marks + ']</em>' : '') + '</div>'; }).join('') +
+          '<button type="button" class="btn ' + (pick === a ? 'btn--primary' : 'btn--secondary') + '" data-pick="' + key + '" data-alt="' + a + '">' + (pick === a ? '✔ Chosen' : 'Solve this one') + '</button></div>';
+      }
+      return '<section class="fbm-q" id="fbm-' + key + '"><h3 class="fbm-qno">Q' + p.no + ' · ' + altMarks(p.alts.A) + ' marks</h3>' +
+        choice('A') + '<p class="fbm-or">OR</p>' + choice('B') +
+        (pick ? p.alts[pick].map(function (q) { return (subOf(q) ? '<h4>Part (' + esc(subOf(q)) + ')</h4>' : '') + stepsHtml(q); }).join('') : '') +
+        '</section>';
+    }).join('');
+  }
+
+  function counts() {
+    var a = Object.keys(S.d.ans).length, done = { B: 0, C: 0 };
+    ['B', 'C'].forEach(function (s) {
+      pairs(S.paper.questions, s).forEach(function (p) {
+        var pick = S.d.pick[s + p.no];
+        if (pick && p.alts[pick].some(function (q) { return S.d.steps[q.qId] && S.d.steps[q.qId].touched; })) done[s]++;
+      });
+    });
+    return { a: a, b: done.B, c: done.C };
+  }
+  function tabsHtml() {
+    var c = counts();
+    return [['A', 'A · ' + c.a + '/64'], ['B', 'B · ' + c.b + '/7'], ['C', 'C · ' + c.c + '/3']].map(function (t) {
+      return '<button type="button" role="tab" aria-selected="' + (S.d.tab === t[0]) + '" data-tab="' + t[0] + '">Section ' + t[1] + '</button>';
+    }).join('');
+  }
+  function paintPanel(keep) {
+    var y = window.scrollY;
+    S.mount.querySelector('#fbm-panel').innerHTML = S.d.tab === 'A' ? panelA() : panelPairs(S.d.tab);
+    S.mount.querySelector('.fbm-tabs').innerHTML = tabsHtml();
+    if (keep) window.scrollTo(0, y);
+  }
+  function clock() {
+    if (!S) return;
+    var ms = Math.max(0, left()), s = Math.floor(ms / 1000);
+    var el = S.mount.querySelector('#fbm-clock');
+    if (el) {
+      el.textContent = Math.floor(s / 3600) + ':' + ('0' + Math.floor(s / 60) % 60).slice(-2) + ':' + ('0' + s % 60).slice(-2);
+      el.classList.toggle('is-low', ms < 600000);
+    }
+    if (ms <= 0 && !S.d.pending && !S.sending) submit(true);
+  }
+  function run() {
+    S.mount.innerHTML = '<div class="bb-paper-sheet fbm">' +
+      '<div class="fbm-bar"><button type="button" class="btn btn--tertiary btn--sm" data-act="exit">‹ Exit</button><span id="fbm-clock" role="timer"></span>' +
+      '<button type="button" class="btn btn--primary btn--sm" data-act="submit">Submit</button></div>' +
+      '<div class="fbm-tabs" role="tablist"></div><div id="fbm-panel"></div>' +
+      '<button type="button" class="btn btn--primary fbm-big" data-act="submit">Submit paper</button></div>';
+    S.mount.onclick = onClick;
+    // keep the timer bar just below the app's own sticky header
+    var bar = S.mount.querySelector('.fbm-bar');
+    var head = [].filter.call(document.querySelectorAll('header, .topbar, .app-header, .navbar'), function (h) {
+      var cs = getComputedStyle(h); return (cs.position === 'sticky' || cs.position === 'fixed') && h.getBoundingClientRect().top < 2 && h.offsetHeight < 140;
+    })[0];
+    if (head) bar.style.top = head.offsetHeight + 'px';
+    paintPanel();
+    clock();
+    S.tick = setInterval(clock, 1000);
+    if (S.d.pending) submit(true);
+  }
+  function onClick(e) {
+    var b = e.target.closest('button'); if (!b || !S) return;
+    if (S.d.pending && b.dataset.act !== 'exit' && b.dataset.act !== 'submit' && !b.dataset.tab) return; // time is up / waiting to send
+    if (b.dataset.act === 'exit') { var h = S.hooks; save(); stop(); h.onBack(); return; }
+    if (b.dataset.act === 'submit') { submit(false); return; }
+    if (b.dataset.tab) { S.d.tab = b.dataset.tab; save(); paintPanel(); window.scrollTo(0, 0); return; }
+    if (b.dataset.mcq) {
+      var q = b.dataset.mcq;
+      if (String(S.d.ans[q]) === b.dataset.i) delete S.d.ans[q]; else S.d.ans[q] = Number(b.dataset.i);
+      save(); paintPanel(true); return;
+    }
+    if (b.dataset.pick) { S.d.pick[b.dataset.pick] = b.dataset.alt; save(); paintPanel(true); return; }
+    if (b.dataset.op) {
+      var box = b.closest('.fbm-steps'), qid = box.dataset.qid;
+      var question = S.paper.questions.filter(function (x) { return x.qId === qid; })[0];
+      var st = stepsState(question), li = b.closest('li'), id = li && li.dataset.sid, op = b.dataset.op;
+      var i = st.order.indexOf(id);
+      if (op === 'clear') { delete S.d.steps[qid]; save(); paintPanel(true); return; }
+      if (op === 'up' && i > 0) st.order.splice(i - 1, 0, st.order.splice(i, 1)[0]);
+      if (op === 'down' && i >= 0 && i < st.order.length - 1) st.order.splice(i + 1, 0, st.order.splice(i, 1)[0]);
+      if (op === 'del' && i >= 0) { st.order.splice(i, 1); st.removed.push(id); }
+      if (op === 'restore') { st.removed.splice(st.removed.indexOf(id), 1); st.order.push(id); }
+      st.touched = true; S.d.steps[qid] = st; save(); paintPanel(true);
+    }
+  }
+
+  function answers() {
+    var out = {};
+    Object.keys(S.d.ans).forEach(function (k) { out[k] = S.d.ans[k]; });
+    ['B', 'C'].forEach(function (s) {
+      pairs(S.paper.questions, s).forEach(function (p) {
+        var pick = S.d.pick[s + p.no];
+        if (!pick) return;
+        p.alts[pick].forEach(function (q) { var st = S.d.steps[q.qId]; if (st && st.touched && st.order.length) out[q.qId] = st.order; });
+      });
+    });
+    return out;
+  }
+  function submit(auto) {
+    if (!S || S.sending) return;
+    if (!auto) {
+      var c = counts();
+      if (!window.confirm('Attempted: Section A ' + c.a + '/64, B ' + c.b + '/7, C ' + c.c + '/3.\nSubmit now? You cannot change your answers afterwards.')) return;
+    }
+    S.sending = true;
+    var paperId = S.paper.paperId, hooks = S.hooks, key = S.key;
+    Api.bossBattle.submit(paperId, answers()).then(function () {
+      lsDel(key); lsDel(PFX + 'data:' + paperId); stop(); toast('Paper submitted. Your result is ready.', 'success'); hooks.onDone(paperId);
+    }).catch(function (err) {
+      if (!S) return;
+      S.sending = false;
+      if (/already submitted/i.test((err && err.message) || '')) { lsDel(key); stop(); hooks.onDone(paperId); return; }
+      if (err && err.isNetworkError) {
+        // Only a time-up paper is frozen and re-sent; an early submit stays editable.
+        if (left() <= 0) { S.d.pending = true; save(); clearTimeout(S.retry); S.retry = setTimeout(function () { submit(true); }, 15000); }
+        toast('No internet. Your answers are saved' + (S.d.pending ? ' and will be sent automatically.' : '; press Submit again when online.'), 'error');
+        return;
+      }
+      toast((err && err.message) || 'Could not submit. Please try again.', 'error');
+    });
+  }
+
+  /* ---------- result: marks first, then the unlocked solutions ---------- */
+  function renderResult(sub, paper, mount, hooks) {
+    var by = {}; (sub.items || []).forEach(function (it) { by[it.qId] = it; });
+    var sec = { A: [0, 48], B: [0, 28], C: [0, 24] };
+    paper.questions.forEach(function (q) { var it = by[q.qId]; if (it && it.awardedMarks != null && sec[q.section]) sec[q.section][0] += Number(it.awardedMarks); });
+    function r2(x) { return Math.round(x * 100) / 100; }
+    var head = '<div class="bb-paper-sheet fbm"><button type="button" class="btn btn--tertiary btn--sm" data-act="back">‹ Back to Arena</button>' +
+      '<h2 class="fbm-title">' + esc(paper.title) + '</h2>';
+    if (!sub.graded) {
+      mount.innerHTML = head + '<p class="fbm-scenario">Your paper is submitted. The result is not ready yet; your teacher will check it.</p></div>';
+    } else {
+      var pct = Math.round(Number(sub.awardedMarks) / Number(sub.totalMarks || 100) * 100);
+      var body = '', n = 0;
+      sorted(paper.questions).forEach(function (q) {
+        var it = by[q.qId]; if (!it) return;
+        if (q.type === 'mcq') {
+          n++;
+          var mine = (it.yourAnswer === '' || it.yourAnswer == null) ? null : Number(it.yourAnswer);
+          body += (q.split ? '<div class="fbm-scenario">' + html(q.split) + '</div>' : '') +
+            '<div class="fbm-q"><h3 class="fbm-qno">A · Q' + n + ' · ' + r2(it.awardedMarks) + ' / ' + q.marks + '</h3><div class="fbm-qtext">' + html(q.text) + '</div>' +
+            q.options.map(function (o, i) {
+              var cls = i === Number(it.correctIndex) ? ' is-right' : (i === mine ? ' is-wrong' : '');
+              return '<div class="fbm-opt' + cls + '"><b>' + 'ABCD'[i] + '</b><span>' + html(o) + '</span>' + (i === mine ? '<i>your answer</i>' : '') + '</div>';
+            }).join('') +
+            (it.correction ? '<div class="fbm-why">' + html(it.correction) + '</div>' : '') + '</div>';
+        } else {
+          var skipped = !it.yourSteps || !it.yourSteps.length;
+          var sol = String(it.modelAnswer || '').split('\n').filter(Boolean);
+          var label = q.section + ' · Q' + q.group + ' · ' + (altOf(q) === 'A' ? 'first' : 'OR') + ' question' + (subOf(q) ? ' (' + subOf(q) + ')' : '');
+          body += '<div class="fbm-q"><h3 class="fbm-qno">' + esc(label) + (skipped ? ' · not attempted' : ' · ' + r2(it.awardedMarks) + ' / ' + q.marks) + '</h3>' +
+            '<div class="fbm-qtext">' + html(q.text) + '</div>' +
+            (skipped ? '' : '<h4>Your steps</h4><ol class="fbm-list">' + it.yourSteps.map(function (s) {
+              var ok = sol.indexOf(s.text) >= 0;
+              return '<li class="fbm-step ' + (ok ? 'is-right' : 'is-wrong') + '"><div class="fbm-step__text">' + html(s.text) + '</div><div class="fbm-step__btns">' + (ok ? '✓ belongs to the solution' : '✗ wrong step') + '</div></li>';
+            }).join('') + '</ol>' + (it.correction ? '<div class="fbm-why">' + html(it.correction) + '</div>' : '')) +
+            '<details class="fbm-sol"><summary>Show correct solution</summary><ol class="fbm-list">' + sol.map(function (l) { return '<li class="fbm-step"><div class="fbm-step__text">' + html(l) + '</div></li>'; }).join('') + '</ol></details></div>';
+        }
+      });
+      mount.innerHTML = head +
+        '<div class="fbm-score"><strong>' + r2(sub.awardedMarks) + '</strong> / ' + esc(sub.totalMarks) + ' <span>' + pct + '%</span></div><span class="bb-result-score" hidden></span>' +
+        '<table class="fbm-pattern"><tr><th>Section A</th><th>Section B</th><th>Section C</th></tr><tr>' +
+        ['A', 'B', 'C'].map(function (k) { return '<td>' + r2(sec[k][0]) + ' / ' + sec[k][1] + '</td>'; }).join('') + '</tr></table>' +
+        (sub.overallFeedback ? '<div class="fbm-why">' + html(sub.overallFeedback) + '</div>' : '') +
+        body + '</div>';
+    }
+    mount.onclick = function (e) { if (e.target.closest('[data-act="back"]')) hooks.onBack(); };
+    hooks.showView('bb-result-view');
+  }
+  function discard(sid, pid) { lsDel(PFX + sid + ':' + pid); lsDel(PFX + 'data:' + pid); }
+  function tryOffline(paperId, hooks, mount) {
+    var data = lsGet(PFX + 'data:' + paperId);
+    if (!data) return false;
+    start(data, hooks, mount);
+    return true;
+  }
+
+  global.BossFbmExam = { isPaper: isPaper, isResult: isResult, cardNote: cardNote, start: start, stop: stop, renderResult: renderResult, discard: discard, tryOffline: tryOffline };
+})(window);

@@ -36,7 +36,7 @@
 // v206: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.1 to 2.4 (wide matrices have a phone layout).
 // v207: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.5, 2.6 and the Review Exercise (Unit 2 complete).
 // v213: teacher pen on every tab: small-icon mode, hide sidebar, whiteboard, rubbing eraser, text fonts/resize, Save PDF.
-const CACHE_VERSION = 'wha-v219';
+const CACHE_VERSION = 'wha-v220';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -75,6 +75,7 @@ const STATIC_ASSETS = [
   'assets/css/pages/boss-battle.css', 'assets/js/boss-battle.js', 'assets/js/badges.js',
   'assets/css/pages/boss-steps.css', 'assets/css/pages/boss-badges.css', 'assets/js/katex-render.js',
   'assets/css/pages/boss-kpk-exam.css', 'assets/js/boss-kpk-exam.js',
+  'assets/css/pages/boss-fbm-exam.css', 'assets/js/boss-fbm-exam.js',
   'assets/vendor/katex/katex.min.js', 'assets/vendor/katex/katex.min.css',
   'assets/css/variables.css', 'assets/css/main.css', 'assets/css/layout.css',
   'assets/css/components.css', 'assets/css/animations.css', 'assets/css/responsive.css',

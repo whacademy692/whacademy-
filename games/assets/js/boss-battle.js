@@ -81,7 +81,8 @@
           '<h4 class="bb-paper-card__title">' + esc(paper.title) + '</h4>' +
           '<p class="bb-paper-card__meta">' + paperMetaLine(paper) + '</p>' +
           statusPill(paper) +
-          (window.BossKpkExam ? window.BossKpkExam.cardNote(paper) : '') +
+          (window.BossFbmExam && paper.timing && paper.timing.variant === 'fbm' ? window.BossFbmExam.cardNote() :
+            (window.BossKpkExam ? window.BossKpkExam.cardNote(paper) : '')) +
         '</div>' +
         '<button class="btn ' + (attempted ? 'btn--secondary' : 'btn--primary') + ' bb-open-btn" ' +
           'data-paper-id="' + esc(paper.paperId) + '">' + btnLabel + '</button>' +
@@ -797,6 +798,24 @@
     const kxHooks = { showView: showView, onDone: openPaper, onBack: loadList };
     try {
       const data = await Api.bossBattle.paper(paperId);
+      // Federal Maths board papers have their own screen — boss-fbm-exam.js.
+      const fbm = window.BossFbmExam;
+      if (data.paper && data.paper.layout && data.paper.layout.timing && data.paper.layout.timing.variant === 'fbm') {
+        if (!fbm) {
+          Notifications.toast('Please close the app completely and open it again to load the new exam screen.', 'error');
+          loadList(); return;
+        }
+        if (data.submission) {
+          fbm.discard((data.student && data.student.studentId) || 'me', paperId);
+          fbm.renderResult(data.submission, data.paper, el('bb-result-view'), kxHooks);
+        } else if (data.readOnly) {
+          Notifications.toast('This paper is closed. Solutions are shown only to students who submitted it.', 'info');
+          loadList();
+        } else {
+          fbm.start(data, kxHooks, el('bb-attempt-view'));
+        }
+        return;
+      }
       // Already submitted an active paper (or a graded one) → straight to result.
       if (data.submission) {
         if (kx && data.submission.boardExam) {
@@ -818,6 +837,7 @@
       renderAttempt(data);
     } catch (err) {
       // No internet but an exam is already open on this device → resume it from the saved copy.
+      if (window.BossFbmExam && err && err.isNetworkError && window.BossFbmExam.tryOffline(paperId, kxHooks, el('bb-attempt-view'))) return;
       if (kx && err && err.isNetworkError && kx.tryOffline(paperId, kxHooks)) return;
       Notifications.toast((err && err.message) || 'Could not open this paper.', 'error');
       loadList();
