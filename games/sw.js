@@ -35,7 +35,7 @@
 // v205: Exercise Solutions tab shown only when the student's subjects include Maths; source wording removed from Test 1 and a reference text.
 // v206: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.1 to 2.4 (wide matrices have a phone layout).
 // v207: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.5, 2.6 and the Review Exercise (Unit 2 complete).
-const CACHE_VERSION = 'wha-v211';
+const CACHE_VERSION = 'wha-v212';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -65,7 +65,7 @@ const STATIC_ASSETS = [
   'progress.html', 'guide.html', 'advanced-games.html', 'advanced-ranks.html',
   'assets/css/pages/adv.css', 'assets/js/adv-games.js', 'assets/js/adv-ranks.js',
   'animations.html', 'anim-player.html', 'exercise-solutions.html', 'upgrade.html', 'fee.html',
-  'assets/css/pages/ex.css', 'assets/js/ex-registry.js', 'assets/js/ex-hub.js',
+  'assets/css/pages/ex.css', 'assets/js/ex-registry.js', 'assets/js/ex-hub.js', 'assets/css/pages/ex-pen.css', 'assets/js/ex-pen.js',
   'assets/css/pages/upgrade.css', 'assets/js/upgrade.js',
   'assets/css/pages/requests.css', 'assets/js/requests.js',
   'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',
