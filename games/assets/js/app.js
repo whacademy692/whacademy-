@@ -272,6 +272,18 @@
     window.addEventListener('beforeunload', () => { goOffline(); if (presenceTimer) window.clearInterval(presenceTimer); }, { once: true });
   }
 
+  // Teacher pen + whiteboard: loaded only in a browser where the teacher switched it on (?pen=1). Students load nothing.
+  function loadTeacherPen() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('pen');
+      if (q !== '1' && localStorage.getItem('wha:exp:on') !== '1') return;
+      if (/login\.html$/.test(window.location.pathname) || document.querySelector('script[src$="ex-pen.js"]')) return;
+      var s = document.createElement('script');
+      s.src = 'assets/js/ex-pen.js';
+      document.body.appendChild(s);
+    } catch (e) { /* the page works without the pen */ }
+  }
+
   function init() {
     applySettings();
     if (!Router.guardAuthenticatedPage()) return;
@@ -287,6 +299,7 @@
     startStudentSessionHeartbeat();
     startPresenceHeartbeat();
     loadNotificationCenterAssets();
+    loadTeacherPen();
 
     document.dispatchEvent(new CustomEvent('wha:ready'));
   }
