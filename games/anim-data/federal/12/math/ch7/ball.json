@@ -1,0 +1,536 @@
+{
+ "id": "g12-math-c7-ball",
+ "title": "Catch the ball",
+ "summary": "A ball follows a parabola. Where must a 1.6 m man stand to catch it?",
+ "alt": "Catch the ball: A ball follows a parabola. Where must a 1.6 m man stand to catch it?",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "xm",
+   "label": "Man's position (m)",
+   "min": 0,
+   "max": 80,
+   "step": 0.02,
+   "default": 70,
+   "group": "Values",
+   "role": "str"
+  },
+  {
+   "id": "tm",
+   "label": "Throw the ball (press play)",
+   "type": "clock",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "speed": 0.4,
+   "loop": "once",
+   "default": 0,
+   "group": "Time"
+  },
+  {
+   "id": "wrong",
+   "label": "Vertex at the landing point",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "gr",
+   "from": [
+    5,
+    14
+   ],
+   "to": [
+    86,
+    14
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "plot",
+   "id": "path",
+   "var": "q",
+   "x": "7+(q)*0.95",
+   "y": "14+((25-((q)-40)^2/64))*1.8",
+   "domain": [
+    0,
+    80
+   ],
+   "samples": 240,
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "plot",
+   "id": "path0",
+   "var": "q",
+   "x": "7+(q)*0.95",
+   "y": "14+((25-((q)-40)^2/64))*1.8",
+   "domain": [
+    0,
+    18
+   ],
+   "samples": 60,
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "plot",
+   "id": "wp",
+   "var": "q",
+   "x": "7+(q)*0.95",
+   "y": "14+(25*(1-(q-80)^2/6400))*1.8",
+   "domain": [
+    0,
+    80
+   ],
+   "samples": 200,
+   "role": "bad",
+   "strokeWidth": 2.5,
+   "dash": [
+    6,
+    5
+   ],
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "man",
+   "from": [
+    "7+(xm)*0.95",
+    14
+   ],
+   "to": [
+    "7+(xm)*0.95",
+    "14+(1.6)*1.8"
+   ],
+   "role": "str",
+   "strokeWidth": 6
+  },
+  {
+   "type": "point",
+   "id": "head",
+   "at": [
+    "7+(xm)*0.95",
+    "14+(2.3)*1.8"
+   ],
+   "role": "str",
+   "r": 5,
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "gap",
+   "from": [
+    "7+(xm)*0.95",
+    "14+(1.6)*1.8"
+   ],
+   "to": [
+    "7+(xm)*0.95",
+    "14+((25-((xm)-40)^2/64))*1.8"
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "visible": "hide<0.5 && (25-((xm)-40)^2/64)>1.6",
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "point",
+   "id": "ball",
+   "at": [
+    "7+(80*tm)*0.95",
+    "14+((25-((80*tm)-40)^2/64))*1.8"
+   ],
+   "role": "bad",
+   "r": 8,
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "mh",
+   "from": [
+    "7+(40)*0.95",
+    14
+   ],
+   "to": [
+    "7+(40)*0.95",
+    "14+(25)*1.8"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2,
+   "visible": "hide<0.5",
+   "dash": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "top",
+   "at": [
+    "7+(40)*0.95",
+    "14+(28)*1.8"
+   ],
+   "text": "highest point: 25 m",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "n0",
+   "at": [
+    "7+(0)*0.95",
+    10
+   ],
+   "text": "0",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n40",
+   "at": [
+    "7+(40)*0.95",
+    10
+   ],
+   "text": "40",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n80",
+   "at": [
+    "7+(80)*0.95",
+    10
+   ],
+   "text": "80 m",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    75
+   ],
+   "text": "can the man catch it?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    75
+   ],
+   "text": "yes: the ball is within reach",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && ((25-((xm)-40)^2/64)>=0 && (25-((xm)-40)^2/64)<=1.6)"
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    45,
+    75
+   ],
+   "text": "no: the ball passes too high",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && !(((25-((xm)-40)^2/64)>=0 && (25-((xm)-40)^2/64)<=1.6))"
+  },
+  {
+   "type": "text",
+   "id": "bw",
+   "at": [
+    45,
+    75
+   ],
+   "text": "red: vertex put at the landing point",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "il",
+   "at": [
+    20,
+    60
+   ],
+   "text": "ILLUSTRATIVE",
+   "role": "hi",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "The throw",
+   "text": "A ball rises to 25 m and lands 80 m away. A man 1.6 m tall stands at 70 m. Can he catch it? Predict.",
+   "actions": [
+    {
+     "set": {
+      "xm": 70,
+      "tm": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The equation",
+   "text": "The vertex is the middle point \\((40,25)\\): \\((x-40)^2=-64(y-25)\\).",
+   "actions": [
+    {
+     "set": {
+      "xm": 70,
+      "tm": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "At 70 m",
+   "text": "\\(y=25-\\dfrac{900}{64}=10.94\\) m. Far above his head: **no**.",
+   "actions": [
+    {
+     "set": {
+      "xm": 70,
+      "tm": 0.875,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Where to stand",
+   "text": "He must be where \\(y\\le1.6\\): from \\(x\\approx78.70\\) m, or very near the start.",
+   "actions": [
+    {
+     "set": {
+      "xm": 79,
+      "tm": 0.99,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong vertex",
+   "text": "A vertex at \\((80,25)\\) would make the ball highest when it lands. That is impossible here.",
+   "actions": [
+    {
+     "set": {
+      "xm": 70,
+      "tm": 0,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Can the man at 70 m catch the ball?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes"
+    },
+    {
+     "id": "b",
+     "label": "No"
+    }
+   ],
+   "answer": "b",
+   "hint": "Find y at x = 70.",
+   "explain": "The ball is 10.94 m high there.",
+   "set": {
+    "xm": 70,
+    "tm": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Height",
+   "prompt": "What is the ball's height in metres at \\(x=70\\)? (2 decimals)",
+   "answer": 10.94,
+   "hint": "y = 25 − (30)²/64.",
+   "explain": "\\(25-14.06=10.94\\).",
+   "tolerance": 0.01,
+   "set": {
+    "xm": 70,
+    "tm": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Stand here",
+   "prompt": "Beyond the middle, from what distance can he catch it? (2 decimals)",
+   "answer": 78.7,
+   "hint": "Solve y = 1.6.",
+   "explain": "\\((x-40)^2=1497.6\\Rightarrow x=78.70\\).",
+   "tolerance": 0.1,
+   "set": {
+    "xm": 70,
+    "tm": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "man at",
+   "value": "{{xm|=2}} m",
+   "role": "str"
+  },
+  {
+   "label": "ball height there",
+   "value": "{{(25-((xm)-40)^2/64)|=2}} m",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Vertex form",
+   "tex": "(x-40)^2=-64(y-25)",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "The highest point is half way.",
+  "Put the man's distance into the equation to get the height there."
+ ],
+ "notes": [
+  {
+   "title": "Model",
+   "text": "ILLUSTRATIVE: the path is given; gravity and time are not modelled."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "7+(xm)*0.95",
+    "14+(2.3)*1.8"
+   ],
+   "role": "str",
+   "label": "Drag the man",
+   "drag": {
+    "xm": "(px-7)/0.95"
+   }
+  }
+ ]
+}

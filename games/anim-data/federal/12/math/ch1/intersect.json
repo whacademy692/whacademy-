@@ -1,0 +1,542 @@
+{
+ "id": "g12-math-c1-intersect",
+ "title": "Where do they meet?",
+ "summary": "The solutions of two equations are the points where their graphs cross.",
+ "world": {
+  "x": [
+   -4.9,
+   6.1
+  ],
+  "y": [
+   -2,
+   8.7
+  ],
+  "pad": 8
+ },
+ "derived": {
+  "D": "m*m-4*(1-c)",
+  "r": "sqrt(max(D,0))",
+  "x1": "(m-r)/2",
+  "x2": "(m+r)/2",
+  "y1": "m*x1+c",
+  "y2": "m*x2+c",
+  "lo": "if(m==0, -4.5, max(-4.5, min((-4-c)/m, (23-c)/m)))",
+  "hi": "if(m==0, 5.5, min(5.5, max((-4-c)/m, (23-c)/m)))"
+ },
+ "roles": {
+  "par": {
+   "label": "y = x² + 1",
+   "color": "#2563eb",
+   "text": "The parabola.",
+   "legend": true
+  },
+  "lin": {
+   "label": "y = mx + c",
+   "color": "#059669",
+   "text": "The line.",
+   "legend": true
+  },
+  "hit": {
+   "label": "Crossing points",
+   "color": "#e11d48",
+   "text": "The solutions.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Slope m",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "default": 2,
+   "role": "lin"
+  },
+  {
+   "id": "c",
+   "label": "Intercept c",
+   "min": -5,
+   "max": 8,
+   "step": 1,
+   "default": 4,
+   "role": "lin"
+  },
+  {
+   "id": "first",
+   "label": "Wrong idea: stop at the first crossing",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "rv",
+   "label": "rv",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "to": [
+    5.8,
+    0
+   ],
+   "role": "ink",
+   "arrow": true,
+   "id": "x0",
+   "from": [
+    -4.6,
+    0
+   ]
+  },
+  {
+   "type": "segment",
+   "to": [
+    0,
+    8.4
+   ],
+   "role": "ink",
+   "arrow": true,
+   "id": "x1",
+   "from": [
+    0,
+    -1.6
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    5.7,
+    -0.35
+   ],
+   "text": "x",
+   "role": "ink",
+   "size": "s",
+   "id": "x2"
+  },
+  {
+   "type": "text",
+   "at": [
+    0.4,
+    8.35
+   ],
+   "text": "y",
+   "role": "ink",
+   "size": "s",
+   "id": "x3"
+  },
+  {
+   "type": "segment",
+   "to": [
+    -4,
+    0.08
+   ],
+   "role": "ink",
+   "id": "x4",
+   "from": [
+    -4,
+    -0.08
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    -4,
+    -0.4
+   ],
+   "text": "−4",
+   "role": "muted",
+   "size": "s",
+   "id": "x5"
+  },
+  {
+   "type": "segment",
+   "to": [
+    -2,
+    0.08
+   ],
+   "role": "ink",
+   "id": "x6",
+   "from": [
+    -2,
+    -0.08
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    -2,
+    -0.4
+   ],
+   "text": "−2",
+   "role": "muted",
+   "size": "s",
+   "id": "x7"
+  },
+  {
+   "type": "segment",
+   "to": [
+    2,
+    0.08
+   ],
+   "role": "ink",
+   "id": "x8",
+   "from": [
+    2,
+    -0.08
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    2,
+    -0.4
+   ],
+   "text": "2",
+   "role": "muted",
+   "size": "s",
+   "id": "x9"
+  },
+  {
+   "type": "segment",
+   "to": [
+    4,
+    0.08
+   ],
+   "role": "ink",
+   "id": "x10",
+   "from": [
+    4,
+    -0.08
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    4,
+    -0.4
+   ],
+   "text": "4",
+   "role": "muted",
+   "size": "s",
+   "id": "x11"
+  },
+  {
+   "type": "segment",
+   "to": [
+    0.1,
+    1.75
+   ],
+   "role": "ink",
+   "id": "x12",
+   "from": [
+    -0.1,
+    1.75
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    -0.55,
+    1.75
+   ],
+   "text": "5",
+   "role": "muted",
+   "size": "s",
+   "id": "x13"
+  },
+  {
+   "type": "segment",
+   "to": [
+    0.1,
+    3.5
+   ],
+   "role": "ink",
+   "id": "x14",
+   "from": [
+    -0.1,
+    3.5
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    -0.55,
+    3.5
+   ],
+   "text": "10",
+   "role": "muted",
+   "size": "s",
+   "id": "x15"
+  },
+  {
+   "type": "segment",
+   "to": [
+    0.1,
+    5.25
+   ],
+   "role": "ink",
+   "id": "x16",
+   "from": [
+    -0.1,
+    5.25
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    -0.55,
+    5.25
+   ],
+   "text": "15",
+   "role": "muted",
+   "size": "s",
+   "id": "x17"
+  },
+  {
+   "type": "segment",
+   "to": [
+    0.1,
+    7.0
+   ],
+   "role": "ink",
+   "id": "x18",
+   "from": [
+    -0.1,
+    7.0
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    -0.55,
+    7.0
+   ],
+   "text": "20",
+   "role": "muted",
+   "size": "s",
+   "id": "x19"
+  },
+  {
+   "type": "plot",
+   "fn": "0.35*(x^2+1)",
+   "domain": [
+    -4.4,
+    4.69
+   ],
+   "role": "par",
+   "samples": 400,
+   "strokeWidth": 3.4,
+   "id": "x20"
+  },
+  {
+   "type": "plot",
+   "fn": "0.35*(m*x+c)",
+   "domain": [
+    "lo",
+    "hi"
+   ],
+   "role": "lin",
+   "samples": 400,
+   "strokeWidth": 3.4,
+   "id": "x21"
+  },
+  {
+   "type": "point",
+   "at": [
+    "x1",
+    "0.35*y1"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "rv && D>0 && !first",
+   "id": "x22"
+  },
+  {
+   "type": "point",
+   "at": [
+    "x2",
+    "0.35*y2"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "rv && D>=0 && !first",
+   "id": "x23"
+  },
+  {
+   "type": "point",
+   "at": [
+    "x2",
+    "0.35*y2"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "rv && first && D>=0",
+   "id": "x24"
+  },
+  {
+   "type": "point",
+   "at": [
+    "x1",
+    "0.35*y1"
+   ],
+   "role": "muted",
+   "r": 8,
+   "visible": "rv && first && D>0",
+   "id": "x25"
+  },
+  {
+   "type": "text",
+   "at": [
+    3.2,
+    0.9
+   ],
+   "text": "missed the other one!",
+   "role": "hit",
+   "size": "s",
+   "visible": "first && D>0",
+   "id": "x26"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Solutions",
+   "value": "{{if(D>0,2,if(D<0,0,1))|int}}",
+   "role": "hit",
+   "when": "rv"
+  },
+  {
+   "label": "Point 1",
+   "value": "({{x1|2}}, {{y1|2}})",
+   "role": "hit",
+   "when": "rv && D>0"
+  },
+  {
+   "label": "Point 2",
+   "value": "({{x2|2}}, {{y2|2}})",
+   "role": "hit",
+   "when": "rv && D>=0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Set them equal",
+   "tex": "x^2+1=mx+c \\;\\Rightarrow\\; x^2-mx+(1-c)=0",
+   "text": "Each real root is one crossing point."
+  },
+  {
+   "title": "How many?",
+   "tex": "D=m^2-4(1-c)",
+   "text": "D > 0 two points, D = 0 one point, D < 0 no point."
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict first",
+   "text": "How many times will \\(y=2x+4\\) meet \\(y=x^2+1\\)?",
+   "actions": [
+    {
+     "set": {
+      "m": 2,
+      "c": 4,
+      "first": 0,
+      "rv": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Two crossings",
+   "text": "\\(x^2-2x-3=0\\) gives \\(x=-1\\) or \\(x=3\\). The points are \\((-1,2)\\) and \\((3,10)\\).",
+   "actions": [
+    {
+     "set": {
+      "rv": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Do not stop early",
+   "text": "A quadratic can have **two** roots. Finding one crossing is only half of the answer.",
+   "actions": [
+    {
+     "set": {
+      "first": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Just touching",
+   "text": "Lower the line to \\(c=0\\). Now it touches at one point, \\((1,2)\\).",
+   "actions": [
+    {
+     "set": {
+      "first": 0,
+      "c": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "No meeting",
+   "text": "With \\(m=0,\\ c=0\\) the line is below the parabola. There is **no** solution.",
+   "actions": [
+    {
+     "set": {
+      "m": 0,
+      "c": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "How many?",
+   "prompt": "How many points do \\(y=2x+4\\) and \\(y=x^2+1\\) share?",
+   "answer": 2,
+   "hint": "Solve \\(x^2-2x-3=0\\).",
+   "explain": "Two: \\(x=-1\\) and \\(x=3\\).",
+   "tolerance": 0.01
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Touch once",
+   "prompt": "Keep \\(m=2\\). For which \\(c\\) is there exactly one point?",
+   "answer": 0,
+   "hint": "Make \\(D=0\\).",
+   "explain": "\\(4-4(1-c)=0\\) gives \\(c=0\\).",
+   "tolerance": 0.01
+  }
+ ],
+ "takeaways": [
+  "**Crossing points = solutions** of the pair of equations.",
+  "Put the two y values equal, then solve.",
+  "D tells how many points there are."
+ ],
+ "autoGrid": false,
+ "uiDefaults": {
+  "angles": false
+ },
+ "challengeIntro": "Test yourself. Move the sliders if you need to check.",
+ "alt": "Where do they meet?: The solutions of two equations are the points where their graphs cross."
+}

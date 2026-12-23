@@ -1,0 +1,449 @@
+{
+ "id": "g12-math-c1-mirror",
+ "title": "Mirror y = x: the inverse",
+ "summary": "Reflect a graph in the line y = x: the point (a, b) becomes (b, a).",
+ "world": {
+  "x": [
+   -4.6,
+   9.6
+  ],
+  "y": [
+   -4.6,
+   9.6
+  ],
+  "pad": 6
+ },
+ "derived": {
+  "px": "if(fn==1, clamp(a,-1.5,1.5), a)",
+  "py": "if(fn==1, 3-4*px, if(fn==2, 2^px, sqrt(px+2)))",
+  "qx": "px+m*(py-px)",
+  "qy": "py+m*(px-py)"
+ },
+ "roles": {
+  "cv": {
+   "label": "f",
+   "color": "#2563eb",
+   "text": "The original function.",
+   "legend": true
+  },
+  "inv": {
+   "label": "f inverse",
+   "color": "#e11d48",
+   "text": "The reflected graph.",
+   "legend": true
+  },
+  "mir": {
+   "label": "Mirror y = x",
+   "color": "#94a3b8",
+   "text": "The line of reflection.",
+   "legend": true
+  },
+  "rec": {
+   "label": "1 ÷ f",
+   "color": "#7c3aed",
+   "text": "A different curve. Not the inverse.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "fn",
+   "label": "Choose a function",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "3 − 4x"
+    },
+    {
+     "value": 2,
+     "label": "2ˣ"
+    },
+    {
+     "value": 3,
+     "label": "√(x + 2)"
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "label": "Input a of the point P",
+   "min": -1.5,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "role": "cv"
+  },
+  {
+   "id": "m",
+   "label": "Reflect (slide from 0 to 1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0,
+   "role": "inv"
+  },
+  {
+   "id": "one",
+   "label": "Wrong idea: draw 1 ÷ f",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "shapes": [
+  {
+   "type": "axes",
+   "step": 2,
+   "role": "ink",
+   "id": "x0"
+  },
+  {
+   "type": "plot",
+   "fn": "x",
+   "domain": [
+    -4.4,
+    9.4
+   ],
+   "role": "mir",
+   "samples": 400,
+   "dash": true,
+   "strokeWidth": 2,
+   "id": "x1"
+  },
+  {
+   "type": "text",
+   "at": [
+    5.9,
+    6.7
+   ],
+   "text": "y = x",
+   "role": "mir",
+   "size": "s",
+   "id": "x2"
+  },
+  {
+   "type": "plot",
+   "fn": "3-4*x",
+   "domain": [
+    -1.6,
+    1.9
+   ],
+   "role": "cv",
+   "samples": 400,
+   "visible": "fn==1",
+   "strokeWidth": 3.4,
+   "id": "x3"
+  },
+  {
+   "type": "plot",
+   "fn": "2^x",
+   "domain": [
+    -4.4,
+    3.25
+   ],
+   "role": "cv",
+   "samples": 400,
+   "visible": "fn==2",
+   "strokeWidth": 3.4,
+   "id": "x4"
+  },
+  {
+   "type": "plot",
+   "fn": "sqrt(x+2)",
+   "domain": [
+    -2,
+    9.4
+   ],
+   "role": "cv",
+   "samples": 400,
+   "visible": "fn==3",
+   "strokeWidth": 3.4,
+   "id": "x5"
+  },
+  {
+   "type": "plot",
+   "fn": "(3-x)/4",
+   "domain": [
+    -4.4,
+    9.4
+   ],
+   "role": "inv",
+   "samples": 400,
+   "visible": "fn==1 && m>=0.99",
+   "strokeWidth": 3.4,
+   "id": "x6"
+  },
+  {
+   "type": "plot",
+   "fn": "log2(x)",
+   "domain": [
+    0.04,
+    9.4
+   ],
+   "role": "inv",
+   "samples": 400,
+   "visible": "fn==2 && m>=0.99",
+   "strokeWidth": 3.4,
+   "id": "x7"
+  },
+  {
+   "type": "plot",
+   "x": "s^2-2",
+   "y": "s",
+   "var": "s",
+   "domain": [
+    0,
+    3.36
+   ],
+   "role": "inv",
+   "samples": 500,
+   "visible": "fn==3 && m>=0.99",
+   "strokeWidth": 3.4,
+   "id": "x8"
+  },
+  {
+   "type": "plot",
+   "fn": "1/(3-4*x)",
+   "domain": [
+    -4.4,
+    0.72
+   ],
+   "role": "rec",
+   "samples": 400,
+   "visible": "one && fn==1",
+   "id": "x9"
+  },
+  {
+   "type": "plot",
+   "fn": "1/(3-4*x)",
+   "domain": [
+    0.78,
+    9.4
+   ],
+   "role": "rec",
+   "samples": 400,
+   "visible": "one && fn==1",
+   "id": "x10"
+  },
+  {
+   "type": "plot",
+   "fn": "2^(0-x)",
+   "domain": [
+    -3.2,
+    9.4
+   ],
+   "role": "rec",
+   "samples": 400,
+   "visible": "one && fn==2",
+   "id": "x11"
+  },
+  {
+   "type": "plot",
+   "fn": "1/sqrt(x+2)",
+   "domain": [
+    -1.98,
+    9.4
+   ],
+   "role": "rec",
+   "samples": 400,
+   "visible": "one && fn==3",
+   "id": "x12"
+  },
+  {
+   "type": "segment",
+   "to": [
+    "qx",
+    "qy"
+   ],
+   "role": "inv",
+   "dash": true,
+   "id": "x13",
+   "from": [
+    "px",
+    "py"
+   ]
+  },
+  {
+   "type": "point",
+   "at": [
+    "px",
+    "py"
+   ],
+   "role": "cv",
+   "r": 7,
+   "id": "x14"
+  },
+  {
+   "type": "point",
+   "at": [
+    "qx",
+    "qy"
+   ],
+   "role": "inv",
+   "r": 7,
+   "visible": "m>0",
+   "id": "x15"
+  },
+  {
+   "type": "text",
+   "at": [
+    "px-0.55",
+    "py+0.35"
+   ],
+   "text": "P",
+   "role": "cv",
+   "size": "s",
+   "id": "x16"
+  },
+  {
+   "type": "text",
+   "at": [
+    "qx+0.6",
+    "qy-0.45"
+   ],
+   "text": "P′",
+   "role": "inv",
+   "size": "s",
+   "visible": "m>=0.99",
+   "id": "x17"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "P",
+   "value": "({{px|2}}, {{py|2}})",
+   "role": "cv"
+  },
+  {
+   "label": "P′",
+   "value": "({{py|2}}, {{px|2}})",
+   "role": "inv",
+   "when": "m>=0.99"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Swap the coordinates",
+   "tex": "(a,b)\\in f \\iff (b,a)\\in f^{-1}",
+   "text": "This is why the graphs are mirror images."
+  },
+  {
+   "title": "The three pairs",
+   "tex": "3-4x \\leftrightarrow \\dfrac{3-x}{4},\\quad 2^x \\leftrightarrow \\log_2 x",
+   "text": "For √(x+2) the inverse is x² − 2 with x ≥ 0."
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict first",
+   "text": "\\(f(x)=3-4x\\) passes through \\((0,3)\\). Which point must the inverse pass through?",
+   "actions": [
+    {
+     "set": {
+      "fn": 1,
+      "a": 0,
+      "m": 0,
+      "one": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Reflect the point",
+   "text": "\\(P\\) slides at right angles to the mirror and lands at \\((3,0)\\). The two coordinates have swapped.",
+   "actions": [
+    {
+     "set": {
+      "m": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Exponential and log",
+   "text": "For \\(2^x\\), the point \\((3,8)\\) becomes \\((8,3)\\), which lies on \\(\\log_2 x\\).",
+   "actions": [
+    {
+     "set": {
+      "fn": 2,
+      "a": 3,
+      "m": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A common wrong idea",
+   "text": "\\(f^{-1}(x)\\) is **not** \\(\\dfrac{1}{f(x)}\\). The purple curve is not a mirror image of the blue one.",
+   "actions": [
+    {
+     "set": {
+      "fn": 1,
+      "a": 1,
+      "m": 1,
+      "one": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Image of a point",
+   "prompt": "For \\(f(x)=3-4x\\), the point \\((0,3)\\) on f gives which point on \\(f^{-1}\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "\\((3,0)\\)"
+    },
+    {
+     "id": "b",
+     "label": "\\((0,-3)\\)"
+    },
+    {
+     "id": "c",
+     "label": "\\((-3,0)\\)"
+    },
+    {
+     "id": "d",
+     "label": "\\((0,\\tfrac13)\\)"
+    }
+   ],
+   "answer": "a",
+   "hint": "Swap the two numbers.",
+   "explain": "The point \\((a,b)\\) becomes \\((b,a)\\)."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Find a",
+   "prompt": "A point \\((a,\\,2^a)\\) on \\(y=2^x\\) reflects to \\((8,3)\\). What is \\(a\\)?",
+   "answer": 3,
+   "hint": "Which power of 2 is 8?",
+   "explain": "\\(2^3=8\\), so \\(a=3\\).",
+   "tolerance": 0.01
+  }
+ ],
+ "takeaways": [
+  "**Inverse graph = mirror image in y = x.**",
+  "(a, b) becomes (b, a).",
+  "f⁻¹ does not mean 1 ÷ f."
+ ],
+ "autoGrid": false,
+ "uiDefaults": {
+  "angles": false
+ },
+ "challengeIntro": "Test yourself. Move the sliders if you need to check.",
+ "alt": "Mirror y = x: the inverse: Reflect a graph in the line y = x: the point (a, b) becomes (b, a)."
+}

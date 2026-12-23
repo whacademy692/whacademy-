@@ -1,0 +1,1001 @@
+{
+ "id": "g12-math-c7-reflect",
+ "title": "Why a dish has a focus",
+ "summary": "Parallel rays meet at the focus of a parabola. The ellipse and hyperbola have their own rule.",
+ "alt": "Why a dish has a focus: Parallel rays meet at the focus of a parabola. The ellipse and hyperbola have their own rule.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "cv",
+   "label": "Curve",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "parabola y² = 8x"
+    },
+    {
+     "value": 2,
+     "label": "ellipse"
+    },
+    {
+     "value": 3,
+     "label": "hyperbola"
+    }
+   ],
+   "default": 1,
+   "group": "Values"
+  },
+  {
+   "id": "of",
+   "label": "Parabola: height of the ray",
+   "min": -4,
+   "max": 4,
+   "step": 0.5,
+   "default": 2,
+   "group": "Ray",
+   "role": "hi"
+  },
+  {
+   "id": "ph",
+   "label": "Ellipse: angle of the hit point",
+   "min": 10,
+   "max": 170,
+   "step": 5,
+   "default": 60,
+   "group": "Ray"
+  },
+  {
+   "id": "hz",
+   "label": "Hyperbola: place of the hit point",
+   "min": -55,
+   "max": 55,
+   "step": 5,
+   "default": 30,
+   "group": "Ray"
+  },
+  {
+   "id": "tm",
+   "label": "Send the ray (press play)",
+   "type": "clock",
+   "min": 0,
+   "max": 2,
+   "step": 0.02,
+   "speed": 0.7,
+   "loop": "once",
+   "default": 0,
+   "group": "Ray"
+  },
+  {
+   "id": "wrong",
+   "label": "Receiver at the vertex",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "45+(-7.125)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "to": [
+    "45+(7.125)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "45+(0)*5.333333",
+    "36+(-6)*5.333333"
+   ],
+   "to": [
+    "45+(0)*5.333333",
+    "36+(6)*5.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx1",
+   "from": [
+    "45+(2)*5.333333",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(2)*5.333333",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx1",
+   "at": [
+    "45+(2)*5.333333",
+    "36-2.8"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty1",
+   "from": [
+    "45-0.6",
+    "36+(2)*5.333333"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(2)*5.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny1",
+   "at": [
+    "45-3.4",
+    "36+(2)*5.333333"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx2",
+   "from": [
+    "45+(-2)*5.333333",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-2)*5.333333",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx2",
+   "at": [
+    "45+(-2)*5.333333",
+    "36-2.8"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty2",
+   "from": [
+    "45-0.6",
+    "36+(-2)*5.333333"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-2)*5.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny2",
+   "at": [
+    "45-3.4",
+    "36+(-2)*5.333333"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx3",
+   "from": [
+    "45+(4)*5.333333",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(4)*5.333333",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx3",
+   "at": [
+    "45+(4)*5.333333",
+    "36-2.8"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty3",
+   "from": [
+    "45-0.6",
+    "36+(4)*5.333333"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(4)*5.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny3",
+   "at": [
+    "45-3.4",
+    "36+(4)*5.333333"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx4",
+   "from": [
+    "45+(-4)*5.333333",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-4)*5.333333",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx4",
+   "at": [
+    "45+(-4)*5.333333",
+    "36-2.8"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty4",
+   "from": [
+    "45-0.6",
+    "36+(-4)*5.333333"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-4)*5.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny4",
+   "at": [
+    "45-3.4",
+    "36+(-4)*5.333333"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx5",
+   "from": [
+    "45+(6)*5.333333",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(6)*5.333333",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx5",
+   "at": [
+    "45+(6)*5.333333",
+    "36-2.8"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx6",
+   "from": [
+    "45+(-6)*5.333333",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-6)*5.333333",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx6",
+   "at": [
+    "45+(-6)*5.333333",
+    "36-2.8"
+   ],
+   "text": "−6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "par",
+   "var": "q",
+   "x": "45+(if(abs(q^2/8)<=7.125 && abs(q)<=6, q^2/8, 0/0))*5.333333",
+   "y": "36+(q)*5.333333",
+   "domain": [
+    -6,
+    6
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "(cv==1)"
+  },
+  {
+   "type": "point",
+   "id": "F",
+   "at": [
+    "45+(2)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "good",
+   "r": 8,
+   "layer": "front",
+   "visible": "(cv==1)"
+  },
+  {
+   "type": "segment",
+   "id": "in1",
+   "from": [
+    "45+(7.125)*5.333333",
+    "36+(of)*5.333333"
+   ],
+   "to": [
+    "45+((of^2/8))*5.333333",
+    "36+(of)*5.333333"
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "(cv==1)"
+  },
+  {
+   "type": "segment",
+   "id": "out1",
+   "from": [
+    "45+((of^2/8))*5.333333",
+    "36+(of)*5.333333"
+   ],
+   "to": [
+    "45+(2)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "cv==1 && wrong<0.5 && (hide<0.5 || tm>0.99)"
+  },
+  {
+   "type": "point",
+   "id": "h1",
+   "at": [
+    "45+((of^2/8))*5.333333",
+    "36+(of)*5.333333"
+   ],
+   "role": "bad",
+   "r": 6,
+   "layer": "front",
+   "visible": "(cv==1)"
+  },
+  {
+   "type": "point",
+   "id": "dot1",
+   "at": [
+    "45+(if(tm<1, (of^2/8)+(7.125-(of^2/8))*(1-tm), (of^2/8)+(2-(of^2/8))*(tm-1)))*5.333333",
+    "36+(if(tm<1, of, of*(2-tm)))*5.333333"
+   ],
+   "role": "bad",
+   "r": 8,
+   "layer": "front",
+   "visible": "cv==1 && wrong<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "wv",
+   "from": [
+    "45+((of^2/8))*5.333333",
+    "36+(of)*5.333333"
+   ],
+   "to": [
+    "45+(0)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "cv==1 && wrong>0.5",
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "point",
+   "id": "V",
+   "at": [
+    "45+(0)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "bad",
+   "r": 8,
+   "layer": "front",
+   "visible": "cv==1 && wrong>0.5"
+  },
+  {
+   "type": "plot",
+   "id": "ell",
+   "var": "q",
+   "x": "45+(if(abs(5*cos(q))<=7.125 && abs(4*sin(q))<=6, 5*cos(q), 0/0))*5.333333",
+   "y": "36+(4*sin(q))*5.333333",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "cv==2"
+  },
+  {
+   "type": "point",
+   "id": "F1e",
+   "at": [
+    "45+(-3)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "str",
+   "r": 8,
+   "layer": "front",
+   "visible": "cv==2"
+  },
+  {
+   "type": "point",
+   "id": "F2e",
+   "at": [
+    "45+(3)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "good",
+   "r": 8,
+   "layer": "front",
+   "visible": "cv==2"
+  },
+  {
+   "type": "segment",
+   "id": "in2",
+   "from": [
+    "45+(-3)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "to": [
+    "45+((5*cos(ph)))*5.333333",
+    "36+((4*sin(ph)))*5.333333"
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "cv==2"
+  },
+  {
+   "type": "segment",
+   "id": "out2",
+   "from": [
+    "45+((5*cos(ph)))*5.333333",
+    "36+((4*sin(ph)))*5.333333"
+   ],
+   "to": [
+    "45+(3)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "cv==2"
+  },
+  {
+   "type": "point",
+   "id": "h2",
+   "at": [
+    "45+((5*cos(ph)))*5.333333",
+    "36+((4*sin(ph)))*5.333333"
+   ],
+   "role": "bad",
+   "r": 6,
+   "layer": "front",
+   "visible": "cv==2"
+  },
+  {
+   "type": "point",
+   "id": "dot2",
+   "at": [
+    "45+(if(tm<1, 0-3+((5*cos(ph))+3)*tm, (5*cos(ph))+(3-(5*cos(ph)))*(tm-1)))*5.333333",
+    "36+(if(tm<1, (4*sin(ph))*tm, (4*sin(ph))*(2-tm)))*5.333333"
+   ],
+   "role": "bad",
+   "r": 8,
+   "layer": "front",
+   "visible": "cv==2"
+  },
+  {
+   "type": "plot",
+   "id": "hr",
+   "var": "q",
+   "x": "45+(if(abs(3/cos(q))<=7.125 && abs(4*tan(q))<=6, 3/cos(q), 0/0))*5.333333",
+   "y": "36+(4*tan(q))*5.333333",
+   "domain": [
+    -70,
+    70
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "cv==3"
+  },
+  {
+   "type": "plot",
+   "id": "hl",
+   "var": "q",
+   "x": "45+(if(abs(0-3/cos(q))<=7.125 && abs(4*tan(q))<=6, 0-3/cos(q), 0/0))*5.333333",
+   "y": "36+(4*tan(q))*5.333333",
+   "domain": [
+    -70,
+    70
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "cv==3"
+  },
+  {
+   "type": "point",
+   "id": "F1h",
+   "at": [
+    "45+(-5)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "str",
+   "r": 8,
+   "layer": "front",
+   "visible": "cv==3"
+  },
+  {
+   "type": "point",
+   "id": "F2h",
+   "at": [
+    "45+(5)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "good",
+   "r": 8,
+   "layer": "front",
+   "visible": "cv==3"
+  },
+  {
+   "type": "segment",
+   "id": "in3",
+   "from": [
+    "45+((3/cos(hz))+((3/cos(hz))-5)*1.7)*5.333333",
+    "36+((4*tan(hz))+(4*tan(hz))*1.7)*5.333333"
+   ],
+   "to": [
+    "45+((3/cos(hz)))*5.333333",
+    "36+((4*tan(hz)))*5.333333"
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "cv==3"
+  },
+  {
+   "type": "segment",
+   "id": "dash3",
+   "from": [
+    "45+((3/cos(hz)))*5.333333",
+    "36+((4*tan(hz)))*5.333333"
+   ],
+   "to": [
+    "45+(5)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "visible": "cv==3",
+   "dash": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "out3",
+   "from": [
+    "45+((3/cos(hz)))*5.333333",
+    "36+((4*tan(hz)))*5.333333"
+   ],
+   "to": [
+    "45+(-5)*5.333333",
+    "36+(0)*5.333333"
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "cv==3"
+  },
+  {
+   "type": "point",
+   "id": "h3",
+   "at": [
+    "45+((3/cos(hz)))*5.333333",
+    "36+((4*tan(hz)))*5.333333"
+   ],
+   "role": "bad",
+   "r": 6,
+   "layer": "front",
+   "visible": "cv==3"
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    75
+   ],
+   "text": "where do the rays go?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    75
+   ],
+   "text": "every ray passes through the focus",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && cv==1 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1w",
+   "at": [
+    45,
+    75
+   ],
+   "text": "the vertex is the wrong place",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "cv==1 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    45,
+    75
+   ],
+   "text": "from one focus to the other",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && cv==2"
+  },
+  {
+   "type": "text",
+   "id": "b3",
+   "at": [
+    45,
+    75
+   ],
+   "text": "aimed at one focus, goes to the other",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && cv==3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "A dish",
+   "text": "A ray parallel to the axis hits the parabola \\(y^2=8x\\). Where does it go? Predict.",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "of": 2,
+      "ph": 60,
+      "hz": 30,
+      "tm": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "To the focus",
+   "text": "It reflects through the focus \\((2,0)\\). The angle with the tangent is the same before and after.",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "of": 2,
+      "ph": 60,
+      "hz": 30,
+      "tm": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Every ray",
+   "text": "Change the height. For \\(y=4\\) the ray hits \\((2,4)\\) and goes straight down to \\((2,0)\\).",
+   "actions": [
+    {
+     "set": {
+      "cv": 1,
+      "of": 4,
+      "ph": 60,
+      "hz": 30,
+      "tm": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Ellipse",
+   "text": "A ray from one focus reflects to the other focus. The total path is always \\(2a=10\\).",
+   "actions": [
+    {
+     "set": {
+      "cv": 2,
+      "of": 2,
+      "ph": 60,
+      "hz": 30,
+      "tm": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Hyperbola",
+   "text": "A ray aimed at one focus reflects towards the other focus.",
+   "actions": [
+    {
+     "set": {
+      "cv": 3,
+      "of": 2,
+      "ph": 60,
+      "hz": 30,
+      "tm": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Rays parallel to the axis of a parabola meet at the",
+   "options": [
+    {
+     "id": "a",
+     "label": "vertex"
+    },
+    {
+     "id": "b",
+     "label": "focus"
+    },
+    {
+     "id": "c",
+     "label": "directrix"
+    },
+    {
+     "id": "d",
+     "label": "centre"
+    }
+   ],
+   "answer": "b",
+   "hint": "Think of a dish antenna.",
+   "explain": "All reflected rays pass through the focus.",
+   "set": {
+    "cv": 1,
+    "of": 3,
+    "tm": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Real dish",
+   "prompt": "A dish is 18 in wide and 4 in deep. How far is the microphone from the vertex, in inches? (2 decimals)",
+   "answer": 5.06,
+   "hint": "x² = 4ay through (9, 4).",
+   "explain": "\\(81=16a\\Rightarrow a=5.06\\).",
+   "tolerance": 0.02,
+   "set": {
+    "cv": 1,
+    "of": 2,
+    "tm": 2,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "angle in = angle out",
+   "value": "{{(if(abs(of)<0.001, 90, atan(abs(4/of))))|=1}}°",
+   "role": "hi",
+   "when": "cv==1 && hide<0.5"
+  },
+  {
+   "label": "path length",
+   "value": "10",
+   "role": "good",
+   "when": "cv==2 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Reflection",
+   "tex": "\\text{angle of incidence}=\\text{angle of reflection}",
+   "text": "Both angles are measured from the tangent."
+  }
+ ],
+ "takeaways": [
+  "Parabola: parallel rays meet at the focus.",
+  "Ellipse: focus to focus. Hyperbola: aimed at one focus, goes to the other."
+ ],
+ "notes": [
+  {
+   "title": "Model",
+   "text": "ILLUSTRATIVE: a two dimensional slice of a curved mirror."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

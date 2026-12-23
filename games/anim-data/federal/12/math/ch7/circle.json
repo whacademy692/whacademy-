@@ -1,0 +1,682 @@
+{
+ "id": "g12-math-c7-circle",
+ "title": "Build a circle from its equation",
+ "summary": "Move the centre and the radius and watch both equations change.",
+ "alt": "Build a circle from its equation: Move the centre and the radius and watch both equations change.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "h",
+   "label": "Centre h",
+   "min": -5,
+   "max": 5,
+   "step": 0.5,
+   "default": 2,
+   "group": "Values",
+   "role": "bad"
+  },
+  {
+   "id": "k",
+   "label": "Centre k",
+   "min": -5,
+   "max": 5,
+   "step": 0.5,
+   "default": -1,
+   "group": "Values",
+   "role": "bad"
+  },
+  {
+   "id": "r",
+   "label": "Radius r",
+   "min": 0.5,
+   "max": 6,
+   "step": 0.5,
+   "default": 3,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "an",
+   "label": "Point P (angle)",
+   "min": 0,
+   "max": 360,
+   "step": 5,
+   "default": 35,
+   "group": "Show"
+  },
+  {
+   "id": "wrong",
+   "label": "Centre read as (−h, −k)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "45+(-12.375)*2.909091",
+    "36+(0)*2.909091"
+   ],
+   "to": [
+    "45+(12.375)*2.909091",
+    "36+(0)*2.909091"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "45+(0)*2.909091",
+    "36+(-11)*2.909091"
+   ],
+   "to": [
+    "45+(0)*2.909091",
+    "36+(11)*2.909091"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx1",
+   "from": [
+    "45+(4)*2.909091",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(4)*2.909091",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx1",
+   "at": [
+    "45+(4)*2.909091",
+    "36-2.8"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty1",
+   "from": [
+    "45-0.6",
+    "36+(4)*2.909091"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(4)*2.909091"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny1",
+   "at": [
+    "45-3.4",
+    "36+(4)*2.909091"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx2",
+   "from": [
+    "45+(-4)*2.909091",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-4)*2.909091",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx2",
+   "at": [
+    "45+(-4)*2.909091",
+    "36-2.8"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty2",
+   "from": [
+    "45-0.6",
+    "36+(-4)*2.909091"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-4)*2.909091"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny2",
+   "at": [
+    "45-3.4",
+    "36+(-4)*2.909091"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx3",
+   "from": [
+    "45+(8)*2.909091",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(8)*2.909091",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx3",
+   "at": [
+    "45+(8)*2.909091",
+    "36-2.8"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty3",
+   "from": [
+    "45-0.6",
+    "36+(8)*2.909091"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(8)*2.909091"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny3",
+   "at": [
+    "45-3.4",
+    "36+(8)*2.909091"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx4",
+   "from": [
+    "45+(-8)*2.909091",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-8)*2.909091",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx4",
+   "at": [
+    "45+(-8)*2.909091",
+    "36-2.8"
+   ],
+   "text": "−8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty4",
+   "from": [
+    "45-0.6",
+    "36+(-8)*2.909091"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-8)*2.909091"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny4",
+   "at": [
+    "45-3.4",
+    "36+(-8)*2.909091"
+   ],
+   "text": "−8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "cir",
+   "var": "q",
+   "x": "45+(if(abs(h+r*cos(q))<=12.375 && abs(k+r*sin(q))<=11, h+r*cos(q), 0/0))*2.909091",
+   "y": "36+(k+r*sin(q))*2.909091",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "plot",
+   "id": "wcir",
+   "var": "q",
+   "x": "45+(if(abs(0-h+r*cos(q))<=12.375 && abs(0-k+r*sin(q))<=11, 0-h+r*cos(q), 0/0))*2.909091",
+   "y": "36+(0-k+r*sin(q))*2.909091",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 360,
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "wrong>0.5",
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "rad",
+   "from": [
+    "45+(h)*2.909091",
+    "36+(k)*2.909091"
+   ],
+   "to": [
+    "45+(h+r*cos(an))*2.909091",
+    "36+(k+r*sin(an))*2.909091"
+   ],
+   "role": "hi",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "lx",
+   "from": [
+    "45+(h)*2.909091",
+    "36+(k)*2.909091"
+   ],
+   "to": [
+    "45+(h+r*cos(an))*2.909091",
+    "36+(k)*2.909091"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "ly",
+   "from": [
+    "45+(h+r*cos(an))*2.909091",
+    "36+(k)*2.909091"
+   ],
+   "to": [
+    "45+(h+r*cos(an))*2.909091",
+    "36+(k+r*sin(an))*2.909091"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "point",
+   "id": "C",
+   "at": [
+    "45+(h)*2.909091",
+    "36+(k)*2.909091"
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "Pp",
+   "at": [
+    "45+(h+r*cos(an))*2.909091",
+    "36+(k+r*sin(an))*2.909091"
+   ],
+   "role": "good",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    75
+   ],
+   "text": "(x − h)² + (y − k)² = r²",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    75
+   ],
+   "text": "red: centre signs copied wrongly",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Three numbers",
+   "text": "A circle needs only its centre \\((h,k)\\) and radius \\(r\\). Here \\(h=2\\), \\(k=-1\\), \\(r=3\\).",
+   "actions": [
+    {
+     "set": {
+      "h": 2,
+      "k": -1,
+      "r": 3,
+      "an": 35,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The right triangle",
+   "text": "The legs are \\(x-h\\) and \\(y-k\\). Pythagoras gives \\((x-h)^2+(y-k)^2=r^2\\) for every point P.",
+   "actions": [
+    {
+     "set": {
+      "h": 2,
+      "k": -1,
+      "r": 3,
+      "an": 50,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Predict",
+   "text": "What is the centre of \\(x^2+y^2-6x-10y+18=0\\)? Decide first, then go on.",
+   "actions": [
+    {
+     "set": {
+      "h": 2,
+      "k": -1,
+      "r": 3,
+      "an": 120,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Check",
+   "text": "Here \\(g=-3\\), \\(f=-5\\), so the centre is \\((3,5)\\) and \\(r=\\sqrt{9+25-18}=4\\).",
+   "actions": [
+    {
+     "set": {
+      "h": 3,
+      "k": 5,
+      "r": 4,
+      "an": 35,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A common mistake",
+   "text": "For \\((x-2)^2+(y+1)^2=9\\) the centre is \\((2,-1)\\), not \\((-2,1)\\). The red circle shows the wrong reading.",
+   "actions": [
+    {
+     "set": {
+      "h": 2,
+      "k": -1,
+      "r": 3,
+      "an": 35,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Radius",
+   "prompt": "Find the radius of \\(x^2+y^2-6x-10y+18=0\\).",
+   "answer": 4,
+   "hint": "r² = g² + f² − c.",
+   "explain": "\\(\\sqrt{9+25-18}=4\\).",
+   "tolerance": 0.001,
+   "set": {
+    "h": 3,
+    "k": 5,
+    "r": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Constant c",
+   "prompt": "For centre (2, −1) and radius 3, what is c in \\(x^2+y^2+2gx+2fy+c=0\\)?",
+   "answer": -4,
+   "hint": "c = h² + k² − r².",
+   "explain": "\\(4+1-9=-4\\).",
+   "tolerance": 0.001,
+   "set": {
+    "h": 2,
+    "k": -1,
+    "r": 3,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "centre",
+   "value": "({{h|=1}}, {{k|=1}})",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "r²",
+   "value": "{{r^2|=2}}",
+   "role": "hi"
+  },
+  {
+   "label": "2g",
+   "value": "{{0-2*h|+=1}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "2f",
+   "value": "{{0-2*k|+=1}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "c",
+   "value": "{{h^2+k^2-r^2|=2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "(x−h)² + (y−k)²",
+   "value": "{{(r*cos(an))^2+(r*sin(an))^2|=2}}",
+   "role": "good"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Two forms",
+   "tex": "(x-h)^2+(y-k)^2=r^2 \\iff x^2+y^2+2gx+2fy+c=0",
+   "text": "g = −h, f = −k, c = h² + k² − r²."
+  }
+ ],
+ "takeaways": [
+  "In the general form the centre is (−g, −f).",
+  "The radius is √(g² + f² − c)."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Make the coefficients of x² and y² equal to 1 first."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "45+(h)*2.909091",
+    "36+(k)*2.909091"
+   ],
+   "role": "bad",
+   "label": "Drag the centre",
+   "drag": {
+    "h": "(px-45)/2.909091",
+    "k": "(py-36)/2.909091"
+   }
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "id": "g12-math-c1-growth",
+ "title": "Money that grows on itself",
+ "summary": "Exponential growth doubles in equal times. A straight line cannot do that.",
+ "world": {
+  "x": [
+   -2.4,
+   12.2
+  ],
+  "y": [
+   -1.1,
+   8.9
+  ],
+  "pad": 8
+ },
+ "derived": {
+  "top": "p*(1+r/100)^30",
+  "dt": "ln(2)/ln(1+r/100)",
+  "X": "t/3"
+ },
+ "roles": {
+  "exp": {
+   "label": "Compound growth",
+   "color": "#2563eb",
+   "text": "Interest is added on interest.",
+   "legend": true
+  },
+  "sim": {
+   "label": "Simple interest",
+   "color": "#e11d48",
+   "text": "The same amount is added every year.",
+   "legend": true
+  },
+  "dbl": {
+   "label": "Doubling times",
+   "color": "#059669",
+   "text": "Equal time gaps.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "p",
+   "label": "Start money P (rupees)",
+   "min": 10000,
+   "max": 100000,
+   "step": 5000,
+   "default": 30000,
+   "role": "exp"
+  },
+  {
+   "id": "r",
+   "label": "Rate r (% per year)",
+   "min": 1,
+   "max": 15,
+   "step": 1,
+   "default": 8,
+   "role": "exp"
+  },
+  {
+   "id": "t",
+   "label": "Time t (years)",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "default": 10,
+   "role": "dbl"
+  },
+  {
+   "id": "simple",
+   "label": "Wrong model: simple interest",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "rv",
+   "label": "rv",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "to": [
+    10.5,
+    0
+   ],
+   "role": "ink",
+   "arrow": true,
+   "id": "x0",
+   "from": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "segment",
+   "to": [
+    0,
+    8.7
+   ],
+   "role": "ink",
+   "arrow": true,
+   "id": "x1",
+   "from": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    5,
+    -0.85
+   ],
+   "text": "years",
+   "role": "ink",
+   "size": "s",
+   "id": "x2"
+  },
+  {
+   "type": "text",
+   "at": [
+    0,
+    -0.45
+   ],
+   "text": "0",
+   "role": "muted",
+   "size": "s",
+   "id": "x3"
+  },
+  {
+   "type": "text",
+   "at": [
+    3.333,
+    -0.45
+   ],
+   "text": "10",
+   "role": "muted",
+   "size": "s",
+   "id": "x4"
+  },
+  {
+   "type": "text",
+   "at": [
+    6.667,
+    -0.45
+   ],
+   "text": "20",
+   "role": "muted",
+   "size": "s",
+   "id": "x5"
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    -0.45
+   ],
+   "text": "30",
+   "role": "muted",
+   "size": "s",
+   "id": "x6"
+  },
+  {
+   "type": "text",
+   "at": [
+    -1.3,
+    8
+   ],
+   "text": "{{top/1000|int}}k",
+   "role": "muted",
+   "size": "s",
+   "id": "x7"
+  },
+  {
+   "type": "text",
+   "at": [
+    -1.3,
+    4
+   ],
+   "text": "{{top/2000|int}}k",
+   "role": "muted",
+   "size": "s",
+   "id": "x8"
+  },
+  {
+   "type": "segment",
+   "to": [
+    0.1,
+    8
+   ],
+   "role": "ink",
+   "id": "x9",
+   "from": [
+    -0.1,
+    8
+   ]
+  },
+  {
+   "type": "segment",
+   "to": [
+    0.1,
+    4
+   ],
+   "role": "ink",
+   "id": "x10",
+   "from": [
+    -0.1,
+    4
+   ]
+  },
+  {
+   "type": "plot",
+   "x": "s/3",
+   "y": "8*p*(1+r*s/100)/top",
+   "var": "s",
+   "domain": [
+    0,
+    30
+   ],
+   "role": "sim",
+   "samples": 500,
+   "visible": "simple",
+   "strokeWidth": 3,
+   "id": "x11"
+  },
+  {
+   "type": "plot",
+   "x": "s/3",
+   "y": "8*p*(1+r/100)^s/top",
+   "var": "s",
+   "domain": [
+    0,
+    30
+   ],
+   "role": "exp",
+   "samples": 500,
+   "strokeWidth": 3.6,
+   "id": "x12"
+  },
+  {
+   "type": "segment",
+   "to": [
+    "dt/3",
+    "16*p/top"
+   ],
+   "role": "dbl",
+   "dash": true,
+   "visible": "rv && dt<=30 && 2*p<=top",
+   "id": "x13",
+   "from": [
+    "dt/3",
+    0
+   ]
+  },
+  {
+   "type": "segment",
+   "to": [
+    "2*dt/3",
+    "32*p/top"
+   ],
+   "role": "dbl",
+   "dash": true,
+   "visible": "rv && 2*dt<=30",
+   "id": "x14",
+   "from": [
+    "2*dt/3",
+    0
+   ]
+  },
+  {
+   "type": "segment",
+   "to": [
+    "3*dt/3",
+    "64*p/top"
+   ],
+   "role": "dbl",
+   "dash": true,
+   "visible": "rv && 3*dt<=30",
+   "id": "x15",
+   "from": [
+    "3*dt/3",
+    0
+   ]
+  },
+  {
+   "type": "point",
+   "at": [
+    "X",
+    "8*p*(1+r/100)^t/top"
+   ],
+   "role": "exp",
+   "r": 7,
+   "id": "x16"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Amount A",
+   "value": "Rs {{p*(1+r/100)^t|int}}",
+   "role": "exp"
+  },
+  {
+   "label": "Doubling time",
+   "value": "{{ln(2)/ln(1+r/100)|2}} years",
+   "role": "dbl",
+   "when": "rv"
+  },
+  {
+   "label": "Simple interest",
+   "value": "Rs {{p*(1+r*t/100)|int}}",
+   "role": "sim",
+   "when": "simple"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Compound growth",
+   "tex": "A=P\\left(1+\\dfrac{r}{100}\\right)^{t}",
+   "text": "Illustrative: the rate is assumed to stay fixed."
+  },
+  {
+   "title": "Doubling time",
+   "tex": "T=\\dfrac{\\ln 2}{\\ln(1+r/100)}",
+   "text": "It does not depend on the starting amount."
+  },
+  {
+   "title": "Simple interest",
+   "tex": "A=P\\left(1+\\dfrac{rt}{100}\\right)",
+   "text": "A straight line. Not the same thing."
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict first",
+   "text": "Money grows at \\(8\\%\\) a year. About how many years will it take to **double**?",
+   "actions": [
+    {
+     "set": {
+      "p": 30000,
+      "r": 8,
+      "t": 0,
+      "simple": 0,
+      "rv": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "About 9 years",
+   "text": "The doubling time is \\(9.01\\) years. After each such gap the amount doubles again: the green lines are equally spaced.",
+   "actions": [
+    {
+     "set": {
+      "rv": 1,
+      "t": 9
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Ten years",
+   "text": "\\(30000(1.08)^{10}\\approx 64768\\) rupees.",
+   "actions": [
+    {
+     "set": {
+      "t": 10
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The wrong idea",
+   "text": "\"8% for 10 years is just 80% more\" gives \\(54000\\). That is **simple** interest. Compound growth gives more.",
+   "actions": [
+    {
+     "set": {
+      "simple": 1,
+      "t": 10
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Doubling time",
+   "prompt": "At \\(8\\%\\) per year, after how many years does money double?",
+   "answer": 9.01,
+   "hint": "Use \\(\\ln 2/\\ln 1.08\\).",
+   "explain": "About \\(9.01\\) years.",
+   "tolerance": 0.5
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Reach the target",
+   "prompt": "With \\(P=30000\\) at \\(8\\%\\), after how many years is the amount \\(150000\\)?",
+   "answer": 20.91,
+   "hint": "Solve \\(1.08^t=5\\).",
+   "explain": "\\(t=\\ln 5/\\ln 1.08\\approx 20.91\\).",
+   "tolerance": 0.5
+  }
+ ],
+ "takeaways": [
+  "**Exponential growth** multiplies by the same factor each year.",
+  "It **doubles in equal times**.",
+  "Simple interest is a straight line and falls far behind."
+ ],
+ "autoGrid": false,
+ "uiDefaults": {
+  "angles": false
+ },
+ "challengeIntro": "Test yourself. Move the sliders if you need to check.",
+ "alt": "Money that grows on itself: Exponential growth doubles in equal times. A straight line cannot do that."
+}

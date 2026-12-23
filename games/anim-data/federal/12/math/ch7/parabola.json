@@ -1,0 +1,645 @@
+{
+ "id": "g12-math-c7-parabola",
+ "title": "Focus and directrix draw the parabola",
+ "summary": "A point keeps the same distance from the focus and the directrix.",
+ "alt": "Focus and directrix draw the parabola: A point keeps the same distance from the focus and the directrix.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "dr",
+   "label": "Opens",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "right"
+    },
+    {
+     "value": 2,
+     "label": "left"
+    },
+    {
+     "value": 3,
+     "label": "up"
+    },
+    {
+     "value": 4,
+     "label": "down"
+    }
+   ],
+   "default": 1,
+   "group": "Values"
+  },
+  {
+   "id": "a",
+   "label": "Distance a",
+   "min": 0.5,
+   "max": 4,
+   "step": 0.25,
+   "default": 2,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "tp",
+   "label": "Position of P",
+   "min": -2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "group": "Values"
+  },
+  {
+   "id": "wrong",
+   "label": "Measure to the wrong side",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "45+(-11.25)*3.2",
+    "36+(0)*3.2"
+   ],
+   "to": [
+    "45+(11.25)*3.2",
+    "36+(0)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "45+(0)*3.2",
+    "36+(-10)*3.2"
+   ],
+   "to": [
+    "45+(0)*3.2",
+    "36+(10)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx1",
+   "from": [
+    "45+(5)*3.2",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(5)*3.2",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx1",
+   "at": [
+    "45+(5)*3.2",
+    "36-2.8"
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty1",
+   "from": [
+    "45-0.6",
+    "36+(5)*3.2"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(5)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny1",
+   "at": [
+    "45-3.4",
+    "36+(5)*3.2"
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx2",
+   "from": [
+    "45+(-5)*3.2",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-5)*3.2",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx2",
+   "at": [
+    "45+(-5)*3.2",
+    "36-2.8"
+   ],
+   "text": "−5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty2",
+   "from": [
+    "45-0.6",
+    "36+(-5)*3.2"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-5)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny2",
+   "at": [
+    "45-3.4",
+    "36+(-5)*3.2"
+   ],
+   "text": "−5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "par",
+   "var": "q",
+   "x": "45+(if(abs(((if(dr==1,1,0)-if(dr==2,1,0))*a*(q)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(q)))<=11.25 && abs(((if(dr==3,1,0)-if(dr==4,1,0))*a*(q)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(q)))<=10, ((if(dr==1,1,0)-if(dr==2,1,0))*a*(q)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(q)), 0/0))*3.2",
+   "y": "36+(((if(dr==3,1,0)-if(dr==4,1,0))*a*(q)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(q)))*3.2",
+   "domain": [
+    -6,
+    6
+   ],
+   "samples": 600,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "plot",
+   "id": "dirx",
+   "var": "q",
+   "x": "45+(if(abs(0-(if(dr==1,1,0)-if(dr==2,1,0))*a+(if(dr==3,1,0)-if(dr==4,1,0))*q)<=11.25 && abs(0-(if(dr==3,1,0)-if(dr==4,1,0))*a+(if(dr==1,1,0)-if(dr==2,1,0))*q)<=10, 0-(if(dr==1,1,0)-if(dr==2,1,0))*a+(if(dr==3,1,0)-if(dr==4,1,0))*q, 0/0))*3.2",
+   "y": "36+(0-(if(dr==3,1,0)-if(dr==4,1,0))*a+(if(dr==1,1,0)-if(dr==2,1,0))*q)*3.2",
+   "domain": [
+    -18,
+    18
+   ],
+   "samples": 600,
+   "role": "bad",
+   "strokeWidth": 3,
+   "dash": [
+    8,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "pf",
+   "from": [
+    "45+((if(dr==1,1,0)-if(dr==2,1,0))*a)*3.2",
+    "36+((if(dr==3,1,0)-if(dr==4,1,0))*a)*3.2"
+   ],
+   "to": [
+    "45+(((if(dr==1,1,0)-if(dr==2,1,0))*a*(tp)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(tp)))*3.2",
+    "36+(((if(dr==3,1,0)-if(dr==4,1,0))*a*(tp)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(tp)))*3.2"
+   ],
+   "role": "hi",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "pm",
+   "from": [
+    "45+(((if(dr==1,1,0)-if(dr==2,1,0))*a*(tp)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(tp)))*3.2",
+    "36+(((if(dr==3,1,0)-if(dr==4,1,0))*a*(tp)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(tp)))*3.2"
+   ],
+   "to": [
+    "45+(if((if(dr==1,1,0)-if(dr==2,1,0))==0, ((if(dr==1,1,0)-if(dr==2,1,0))*a*(tp)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(tp)), 0-(if(dr==1,1,0)-if(dr==2,1,0))*a))*3.2",
+    "36+(if((if(dr==3,1,0)-if(dr==4,1,0))==0, ((if(dr==3,1,0)-if(dr==4,1,0))*a*(tp)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(tp)), 0-(if(dr==3,1,0)-if(dr==4,1,0))*a))*3.2"
+   ],
+   "role": "hi",
+   "strokeWidth": 4
+  },
+  {
+   "type": "point",
+   "id": "F",
+   "at": [
+    "45+((if(dr==1,1,0)-if(dr==2,1,0))*a)*3.2",
+    "36+((if(dr==3,1,0)-if(dr==4,1,0))*a)*3.2"
+   ],
+   "role": "str",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "Pp",
+   "at": [
+    "45+(((if(dr==1,1,0)-if(dr==2,1,0))*a*(tp)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(tp)))*3.2",
+    "36+(((if(dr==3,1,0)-if(dr==4,1,0))*a*(tp)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(tp)))*3.2"
+   ],
+   "role": "good",
+   "r": 8,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "Mm",
+   "at": [
+    "45+(if((if(dr==1,1,0)-if(dr==2,1,0))==0, ((if(dr==1,1,0)-if(dr==2,1,0))*a*(tp)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(tp)), 0-(if(dr==1,1,0)-if(dr==2,1,0))*a))*3.2",
+    "36+(if((if(dr==3,1,0)-if(dr==4,1,0))==0, ((if(dr==3,1,0)-if(dr==4,1,0))*a*(tp)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(tp)), 0-(if(dr==3,1,0)-if(dr==4,1,0))*a))*3.2"
+   ],
+   "role": "hi",
+   "r": 5,
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "wd",
+   "from": [
+    "45+(((if(dr==1,1,0)-if(dr==2,1,0))*a*(tp)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(tp)))*3.2",
+    "36+(((if(dr==3,1,0)-if(dr==4,1,0))*a*(tp)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(tp)))*3.2"
+   ],
+   "to": [
+    "45+(if((if(dr==1,1,0)-if(dr==2,1,0))==0, ((if(dr==1,1,0)-if(dr==2,1,0))*a*(tp)^2 - (if(dr==3,1,0)-if(dr==4,1,0))*2*a*(tp)), (if(dr==1,1,0)-if(dr==2,1,0))*a))*3.2",
+    "36+(if((if(dr==3,1,0)-if(dr==4,1,0))==0, ((if(dr==3,1,0)-if(dr==4,1,0))*a*(tp)^2 + (if(dr==1,1,0)-if(dr==2,1,0))*2*a*(tp)), (if(dr==3,1,0)-if(dr==4,1,0))*a))*3.2"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "wrong>0.5",
+   "dash": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    75
+   ],
+   "text": "PF = PM for every point",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    75
+   ],
+   "text": "line through F side: PF ≠ distance",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "eq0",
+   "at": [
+    45,
+    1
+   ],
+   "text": "y² = 4ax",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && dr==1"
+  },
+  {
+   "type": "text",
+   "id": "eq1",
+   "at": [
+    45,
+    1
+   ],
+   "text": "y² = −4ax",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && dr==2"
+  },
+  {
+   "type": "text",
+   "id": "eq2",
+   "at": [
+    45,
+    1
+   ],
+   "text": "x² = 4ay",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && dr==3"
+  },
+  {
+   "type": "text",
+   "id": "eq3",
+   "at": [
+    45,
+    1
+   ],
+   "text": "x² = −4ay",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && dr==4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "The rule",
+   "text": "F is the focus and the red line is the directrix. P moves so that \\(PF=PM\\).",
+   "actions": [
+    {
+     "set": {
+      "dr": 1,
+      "a": 2,
+      "tp": 1,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "One point",
+   "text": "Here \\(P=(2,4)\\) with \\(a=2\\): \\(PF=PM=4\\).",
+   "actions": [
+    {
+     "set": {
+      "dr": 1,
+      "a": 2,
+      "tp": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Another point",
+   "text": "Slide P. With \\(t=-1.5\\) both distances are still equal.",
+   "actions": [
+    {
+     "set": {
+      "dr": 1,
+      "a": 2,
+      "tp": -1.5,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Predict",
+   "text": "Which way does \\(x^2=-5y\\) open? Decide before the next step.",
+   "actions": [
+    {
+     "set": {
+      "dr": 1,
+      "a": 1.25,
+      "tp": 1,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Down",
+   "text": "\\(x^2\\) with a minus sign opens **down**, and \\(4a=5\\), so \\(a=1.25\\).",
+   "actions": [
+    {
+     "set": {
+      "dr": 4,
+      "a": 1.25,
+      "tp": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Latus rectum",
+   "prompt": "Which value of \\(a\\) gives a latus rectum of length 12?",
+   "answer": 3,
+   "hint": "Latus rectum = 4a.",
+   "explain": "\\(4a=12\\Rightarrow a=3\\).",
+   "tolerance": 0.001,
+   "set": {
+    "dr": 1,
+    "a": 1,
+    "tp": 1,
+    "wrong": 0,
+    "hide": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Distance",
+   "prompt": "For \\(a=1.5\\) and \\(t=2\\), the point is \\((6,6)\\). Find PF.",
+   "answer": 7.5,
+   "hint": "PF = PM = x + a.",
+   "explain": "\\(6+1.5=7.5\\).",
+   "tolerance": 0.001,
+   "set": {
+    "dr": 1,
+    "a": 1.5,
+    "tp": 2,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Direction",
+   "prompt": "\\(x^2=-5y\\) opens",
+   "options": [
+    {
+     "id": "a",
+     "label": "right"
+    },
+    {
+     "id": "b",
+     "label": "left"
+    },
+    {
+     "id": "c",
+     "label": "up"
+    },
+    {
+     "id": "d",
+     "label": "down"
+    }
+   ],
+   "answer": "d",
+   "hint": "x squared means up or down.",
+   "explain": "The minus sign means down.",
+   "set": {
+    "dr": 1,
+    "a": 1.25,
+    "tp": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "a",
+   "value": "{{a|=2}}",
+   "role": "hi"
+  },
+  {
+   "label": "4a",
+   "value": "{{4*a|=2}}",
+   "role": "flow"
+  },
+  {
+   "label": "PF",
+   "value": "{{(a*(1+tp^2))|=2}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "PM",
+   "value": "{{(a*(1+tp^2))|=2}}",
+   "role": "hi",
+   "when": "hide<0.5 && wrong<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Definition",
+   "tex": "PF=PM\\;\\Rightarrow\\;y^2=4ax",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "The focus is inside the curve, the directrix is outside.",
+  "The squared letter tells the axis; the sign tells the side."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Write 4a first, then a, then the focus and directrix."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

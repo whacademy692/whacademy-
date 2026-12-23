@@ -1,0 +1,972 @@
+{
+ "id": "g12-math-c6-angle",
+ "title": "Angle between a pair",
+ "summary": "The acute angle between the two lines of a homogeneous equation.",
+ "alt": "Angle between a pair: The acute angle between the two lines of a homogeneous equation.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Line",
+   "color": "#0E7C86",
+   "text": "A line or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second line",
+   "color": "#2E7D32",
+   "text": "Another line, or the correct value.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Key line or wrong idea",
+   "color": "#C0392B",
+   "text": "The line that moves, or a common wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "pr",
+   "label": "Equation",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "6x² − xy − y² = 0"
+    },
+    {
+     "value": 2,
+     "label": "x² + 5xy + 4y² = 0"
+    },
+    {
+     "value": 3,
+     "label": "15x² − 19xy + 6y² = 0"
+    },
+    {
+     "value": 4,
+     "label": "10x² − xy − 9y² = 0"
+    },
+    {
+     "value": 5,
+     "label": "5x² − 3xy − 2y² = 0"
+    },
+    {
+     "value": 0,
+     "label": "my own a, h, b (sliders)"
+    }
+   ],
+   "default": 1,
+   "group": "Values"
+  },
+  {
+   "id": "a",
+   "label": "a (own equation)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": 7,
+   "group": "Own equation"
+  },
+  {
+   "id": "h",
+   "label": "h (own equation)",
+   "min": -6,
+   "max": 6,
+   "step": 0.5,
+   "default": 1,
+   "group": "Own equation"
+  },
+  {
+   "id": "b",
+   "label": "b (own equation)",
+   "min": -9,
+   "max": 9,
+   "step": 1,
+   "default": -9,
+   "group": "Own equation"
+  },
+  {
+   "id": "wrong",
+   "label": "Forget the modulus",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "A": "if(pr==1, 6, if(pr==2, 1, if(pr==3, 15, if(pr==4, 10, if(pr==5, 5, a)))))",
+  "Hh": "if(pr==1, -0.5, if(pr==2, 2.5, if(pr==3, -9.5, if(pr==4, -0.5, if(pr==5, -1.5, h)))))",
+  "Bb": "if(pr==1, -1, if(pr==2, 4, if(pr==3, 6, if(pr==4, -9, if(pr==5, -2, b)))))",
+  "Ds": "Hh^2-A*Bb",
+  "u1x": "if(abs(Bb)>0, 1, 0)",
+  "u1y": "if(abs(Bb)>0, (0-Hh+sqrt(max(Ds,0)))/Bb, 1)",
+  "v1x": "if(abs(Bb)>0, 1, 0-2*Hh)",
+  "v1y": "if(abs(Bb)>0, (0-Hh-sqrt(max(Ds,0)))/Bb, A)",
+  "n1": "max(0.000001, sqrt(u1x^2+u1y^2))",
+  "n2": "max(0.000001, sqrt(v1x^2+v1y^2))",
+  "sg": "if(u1x*v1x+u1y*v1y<0, 0-1, 1)",
+  "th": "atan2(2*sqrt(max(Ds,0)), abs(A+Bb))",
+  "raw": "if(A+Bb==0, 90, atan(2*sqrt(max(Ds,0))/(A+Bb)))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "46.0+(-5)*7.6",
+    "37.0+(0)*7.6"
+   ],
+   "to": [
+    "46.0+(5)*7.6",
+    "37.0+(0)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "46.0+(0)*7.6",
+    "37.0+(-4)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6",
+    "37.0+(4)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx45",
+   "from": [
+    "46.0+(-5)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-5)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx45",
+   "at": [
+    "46.0+(-5)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx46",
+   "from": [
+    "46.0+(-4)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-4)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx46",
+   "at": [
+    "46.0+(-4)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx47",
+   "from": [
+    "46.0+(-3)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-3)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx47",
+   "at": [
+    "46.0+(-3)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx48",
+   "from": [
+    "46.0+(-2)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-2)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx48",
+   "at": [
+    "46.0+(-2)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx49",
+   "from": [
+    "46.0+(-1)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-1)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx49",
+   "at": [
+    "46.0+(-1)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx51",
+   "from": [
+    "46.0+(1)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(1)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx51",
+   "at": [
+    "46.0+(1)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx52",
+   "from": [
+    "46.0+(2)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(2)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx52",
+   "at": [
+    "46.0+(2)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx53",
+   "from": [
+    "46.0+(3)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(3)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx53",
+   "at": [
+    "46.0+(3)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx54",
+   "from": [
+    "46.0+(4)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(4)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx54",
+   "at": [
+    "46.0+(4)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx55",
+   "from": [
+    "46.0+(5)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(5)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx55",
+   "at": [
+    "46.0+(5)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty46",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(-4)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(-4)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny46",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(-4)*7.6"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty47",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(-3)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(-3)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny47",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(-3)*7.6"
+   ],
+   "text": "−3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty48",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(-2)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(-2)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny48",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(-2)*7.6"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty49",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(-1)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(-1)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny49",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(-1)*7.6"
+   ],
+   "text": "−1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty51",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(1)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(1)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny51",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(1)*7.6"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty52",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(2)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(2)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny52",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(2)*7.6"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty53",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(3)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(3)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny53",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(3)*7.6"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty54",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(4)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(4)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny54",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(4)*7.6"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "angle",
+   "id": "ang",
+   "at": [
+    "46.0+(0)*7.6",
+    "37.0+(0)*7.6"
+   ],
+   "from": [
+    "46.0+(3*u1x/n1)*7.6",
+    "37.0+(3*u1y/n1)*7.6"
+   ],
+   "to": [
+    "46.0+(3*sg*v1x/n2)*7.6",
+    "37.0+(3*sg*v1y/n2)*7.6"
+   ],
+   "r": 44,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.3,
+   "visible": "Ds>=0"
+  },
+  {
+   "type": "plot",
+   "id": "l1",
+   "var": "q",
+   "x": "46.0+(if(((0)+q*(u1x)/max(0.000001, sqrt((u1x)^2+(u1y)^2)))>=-5 && ((0)+q*(u1x)/max(0.000001, sqrt((u1x)^2+(u1y)^2)))<=5 && ((0)+q*(u1y)/max(0.000001, sqrt((u1x)^2+(u1y)^2)))>=-4 && ((0)+q*(u1y)/max(0.000001, sqrt((u1x)^2+(u1y)^2)))<=4, (0)+q*(u1x)/max(0.000001, sqrt((u1x)^2+(u1y)^2)), 0/0))*7.6",
+   "y": "37.0+((0)+q*(u1y)/max(0.000001, sqrt((u1x)^2+(u1y)^2)))*7.6",
+   "domain": [
+    -30,
+    30
+   ],
+   "samples": 900,
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "Ds>=0"
+  },
+  {
+   "type": "plot",
+   "id": "l2",
+   "var": "q",
+   "x": "46.0+(if(((0)+q*(v1x)/max(0.000001, sqrt((v1x)^2+(v1y)^2)))>=-5 && ((0)+q*(v1x)/max(0.000001, sqrt((v1x)^2+(v1y)^2)))<=5 && ((0)+q*(v1y)/max(0.000001, sqrt((v1x)^2+(v1y)^2)))>=-4 && ((0)+q*(v1y)/max(0.000001, sqrt((v1x)^2+(v1y)^2)))<=4, (0)+q*(v1x)/max(0.000001, sqrt((v1x)^2+(v1y)^2)), 0/0))*7.6",
+   "y": "37.0+((0)+q*(v1y)/max(0.000001, sqrt((v1x)^2+(v1y)^2)))*7.6",
+   "domain": [
+    -30,
+    30
+   ],
+   "samples": 900,
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "Ds>=0"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    "46.0+(0)*7.6",
+    "37.0+(0)*7.6"
+   ],
+   "role": "str",
+   "r": 6,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "at": [
+    45,
+    76
+   ],
+   "text": "acute angle θ = ?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    45,
+    76
+   ],
+   "text": "θ = {{th|=2}}°",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && Ds>=0"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    45,
+    76
+   ],
+   "text": "no real lines: no angle",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "Ds<0"
+  },
+  {
+   "type": "text",
+   "id": "t3",
+   "at": [
+    45,
+    76
+   ],
+   "text": "no modulus: {{raw|=2}}° ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5 && raw<0"
+  },
+  {
+   "type": "text",
+   "id": "t4",
+   "at": [
+    45,
+    76
+   ],
+   "text": "here the sign is positive already",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5 && raw>=0 && Ds>=0"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Two lines",
+   "text": "\\(6x^2-xy-y^2=0\\) has \\(a=6\\), \\(h=-\\tfrac12\\), \\(b=-1\\).",
+   "actions": [
+    {
+     "set": {
+      "pr": 1,
+      "a": 7,
+      "h": 1,
+      "b": -9,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The angle",
+   "text": "\\(\\tan\\theta=\\left|\\dfrac{2\\sqrt{h^2-ab}}{a+b}\\right|=1\\), so \\(\\theta=45^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "pr": 1,
+      "a": 7,
+      "h": 1,
+      "b": -9,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Another pair",
+   "text": "\\(x^2+5xy+4y^2=0\\): \\(\\tan\\theta=\\dfrac35\\), \\(\\theta\\approx30.96^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "pr": 2,
+      "a": 7,
+      "h": 1,
+      "b": -9,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Why the modulus",
+   "text": "For \\(7x^2+2xy-9y^2=0\\) the fraction is negative. Without the modulus you get a negative angle.",
+   "actions": [
+    {
+     "set": {
+      "pr": 0,
+      "a": 7,
+      "h": 1,
+      "b": -9,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Right angle",
+   "text": "When \\(a+b=0\\) the lines are perpendicular: \\(\\theta=90^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "pr": 0,
+      "a": 1,
+      "h": 2.5,
+      "b": -1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The lines \\(x^2+5xy-y^2=0\\) meet at",
+   "options": [
+    {
+     "id": "a",
+     "label": "an acute angle"
+    },
+    {
+     "id": "b",
+     "label": "a right angle"
+    }
+   ],
+   "answer": "b",
+   "hint": "Add a and b.",
+   "explain": "\\(a+b=0\\), so \\(90^\\circ\\).",
+   "set": {
+    "pr": 0,
+    "a": 1,
+    "h": 2.5,
+    "b": -1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Your turn",
+   "prompt": "Find the acute angle (degrees) for \\(7x^2+2xy-9y^2=0\\).",
+   "answer": 82.87,
+   "hint": "h = 1; take the modulus.",
+   "explain": "\\(\\tan\\theta=\\left|\\frac{2\\sqrt{64}}{-2}\\right|=8\\), so \\(\\theta\\approx82.87^\\circ\\).",
+   "tolerance": 0.1,
+   "set": {
+    "pr": 0,
+    "a": 7,
+    "h": 1,
+    "b": -9,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "a, h, b",
+   "value": "{{A}}, {{Hh}}, {{Bb}}",
+   "role": "flow"
+  },
+  {
+   "label": "tan θ",
+   "value": "{{2*sqrt(max(Ds,0))/abs(A+Bb)|=3}}",
+   "role": "hi",
+   "when": "hide<0.5 && abs(A+Bb)>0 && Ds>=0"
+  },
+  {
+   "label": "tan θ",
+   "value": "not defined",
+   "role": "hi",
+   "when": "hide<0.5 && A+Bb==0"
+  },
+  {
+   "label": "θ",
+   "value": "{{th|=2}}°",
+   "role": "good",
+   "when": "hide<0.5 && Ds>=0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Angle",
+   "tex": "\\tan\\theta=\\left|\\frac{2\\sqrt{h^2-ab}}{a+b}\\right|",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "The modulus gives the acute angle.",
+  "a + b = 0 means the lines are perpendicular."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "State a, h and b before you put them in the formula."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

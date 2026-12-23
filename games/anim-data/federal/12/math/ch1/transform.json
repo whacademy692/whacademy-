@@ -1,0 +1,377 @@
+{
+ "id": "g12-math-c1-transform",
+ "title": "Shift and scale lab",
+ "summary": "See what a, b, h and k do in y = a·f(b(x − h)) + k.",
+ "world": {
+  "x": [
+   -8.6,
+   8.6
+  ],
+  "y": [
+   -8.6,
+   8.6
+  ],
+  "pad": 6
+ },
+ "derived": {
+  "bb": "if(b==0, 1, b)",
+  "qx": "1/bb+h",
+  "qy": "a+k"
+ },
+ "roles": {
+  "base": {
+   "label": "Parent",
+   "color": "#94a3b8",
+   "text": "The graph before any change.",
+   "legend": true
+  },
+  "cv": {
+   "label": "New graph",
+   "color": "#2563eb",
+   "text": "The changed graph.",
+   "legend": true
+  },
+  "key": {
+   "label": "Tracked point",
+   "color": "#d97706",
+   "text": "Follow one point from old to new.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong guess",
+   "color": "#e11d48",
+   "text": "What you get if the sign inside is read wrongly.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "pa",
+   "label": "Parent function",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "|x|"
+    },
+    {
+     "value": 2,
+     "label": "x²"
+    },
+    {
+     "value": 3,
+     "label": "√x"
+    },
+    {
+     "value": 4,
+     "label": "x³"
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "label": "a (outside: stretch, flip)",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "role": "cv"
+  },
+  {
+   "id": "b",
+   "label": "b (inside: squeeze; not 0)",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "role": "cv"
+  },
+  {
+   "id": "h",
+   "label": "h (left or right)",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 0,
+   "role": "key"
+  },
+  {
+   "id": "k",
+   "label": "k (up or down)",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 0,
+   "role": "key"
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: inside + means right",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "shapes": [
+  {
+   "type": "axes",
+   "step": 2,
+   "role": "ink",
+   "id": "x0"
+  },
+  {
+   "type": "plot",
+   "fn": "if(pa==1, abs(x), if(pa==2, (x)^2, if(pa==3, sqrt(x), (x)^3)))",
+   "domain": [
+    -8.4,
+    8.4
+   ],
+   "role": "base",
+   "samples": 400,
+   "dash": true,
+   "strokeWidth": 2.4,
+   "id": "x1"
+  },
+  {
+   "type": "plot",
+   "fn": "a*(if(pa==1, abs(bb*(x+h)), if(pa==2, (bb*(x+h))^2, if(pa==3, sqrt(bb*(x+h)), (bb*(x+h))^3))))+k",
+   "domain": [
+    -8.4,
+    8.4
+   ],
+   "role": "bad",
+   "samples": 400,
+   "visible": "wrong && h!=0",
+   "dash": true,
+   "strokeWidth": 2.6,
+   "id": "x2"
+  },
+  {
+   "type": "plot",
+   "fn": "a*(if(pa==1, abs(bb*(x-h)), if(pa==2, (bb*(x-h))^2, if(pa==3, sqrt(bb*(x-h)), (bb*(x-h))^3))))+k",
+   "domain": [
+    -8.4,
+    8.4
+   ],
+   "role": "cv",
+   "samples": 400,
+   "strokeWidth": 3.6,
+   "id": "x3"
+  },
+  {
+   "type": "segment",
+   "to": [
+    "qx",
+    "qy"
+   ],
+   "role": "key",
+   "dash": true,
+   "strokeWidth": 1.6,
+   "id": "x4",
+   "from": [
+    1,
+    1
+   ]
+  },
+  {
+   "type": "point",
+   "at": [
+    1,
+    1
+   ],
+   "role": "base",
+   "r": 6,
+   "id": "x5"
+  },
+  {
+   "type": "point",
+   "at": [
+    "qx",
+    "qy"
+   ],
+   "role": "key",
+   "r": 7,
+   "id": "x6"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Moved right",
+   "value": "{{h}}",
+   "role": "key",
+   "when": "h>0"
+  },
+  {
+   "label": "Moved left",
+   "value": "{{abs(h)}}",
+   "role": "key",
+   "when": "h<0"
+  },
+  {
+   "label": "Moved up",
+   "value": "{{k}}",
+   "role": "key",
+   "when": "k>0"
+  },
+  {
+   "label": "Moved down",
+   "value": "{{abs(k)}}",
+   "role": "key",
+   "when": "k<0"
+  },
+  {
+   "label": "Tracked point",
+   "value": "({{qx|2}}, {{qy|2}})",
+   "role": "cv"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "General form",
+   "tex": "y=a\\,f\\big(b(x-h)\\big)+k",
+   "text": "A point (u, f(u)) moves to (u/b + h, a·f(u) + k)."
+  },
+  {
+   "title": "Order of thinking",
+   "tex": "b,\\ h \\text{ act on } x;\\quad a,\\ k \\text{ act on } y",
+   "text": "Inside changes act the opposite way to how they look."
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict first",
+   "text": "Which way does \\(y=|x+2|\\) move from \\(y=|x|\\): left or right?",
+   "actions": [
+    {
+     "set": {
+      "pa": 1,
+      "a": 1,
+      "b": 1,
+      "h": 0,
+      "k": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "It goes left",
+   "text": "\\(|x+2|=|x-(-2)|\\), so \\(h=-2\\). The corner is where the inside is zero: \\(x=-2\\).",
+   "actions": [
+    {
+     "set": {
+      "h": -2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The wrong guess",
+   "text": "The red dashed graph is what \"plus means right\" would give. It is wrong.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Outside changes",
+   "text": "Outside is honest: \\(k=3\\) moves up 3, and \\(a=-1\\) flips the graph.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "h": 0,
+      "k": 3,
+      "a": -1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Inside stretch",
+   "text": "With \\(x^2\\) and \\(a=2\\), the point \\((1,1)\\) goes to \\((1,2)\\). The graph becomes steeper, so it looks thinner.",
+   "actions": [
+    {
+     "set": {
+      "pa": 2,
+      "a": 2,
+      "k": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Which way?",
+   "prompt": "\\(y=|x+2|\\) is \\(y=|x|\\) moved",
+   "options": [
+    {
+     "id": "a",
+     "label": "2 units left"
+    },
+    {
+     "id": "b",
+     "label": "2 units right"
+    },
+    {
+     "id": "c",
+     "label": "2 units up"
+    },
+    {
+     "id": "d",
+     "label": "2 units down"
+    }
+   ],
+   "answer": "a",
+   "hint": "Where is the inside zero?",
+   "explain": "The inside is zero at \\(x=-2\\)."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Place the corner: h",
+   "prompt": "You want the corner of \\(y=|x-h|+k\\) at \\((1,-1)\\). What is \\(h\\)?",
+   "answer": 1,
+   "hint": "Inside must be zero at x = 1.",
+   "explain": "\\(h=1\\).",
+   "tolerance": 0.01
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Place the corner: k",
+   "prompt": "For the same corner \\((1,-1)\\), what is \\(k\\)?",
+   "answer": -1,
+   "hint": "k is the height of the corner.",
+   "explain": "\\(k=-1\\).",
+   "tolerance": 0.01
+  }
+ ],
+ "takeaways": [
+  "**Outside** (a, k): changes y and behaves as it looks.",
+  "**Inside** (b, h): changes x and works the opposite way.",
+  "Track one point to check your answer."
+ ],
+ "autoGrid": false,
+ "uiDefaults": {
+  "angles": false
+ },
+ "challengeIntro": "Test yourself. Move the sliders if you need to check.",
+ "alt": "Shift and scale lab: See what a, b, h and k do in y = a·f(b(x − h)) + k."
+}

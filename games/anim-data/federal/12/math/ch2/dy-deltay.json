@@ -1,0 +1,461 @@
+{
+ "id": "g12-math-c2-dy-deltay",
+ "title": "dy versus Δy",
+ "summary": "Compare the change along the tangent with the change along the curve for y = 5x² + 4x + 1.",
+ "alt": "dy versus Δy: Compare the change along the tangent with the change along the curve for y = 5x² + 4x + 1.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "dx",
+   "label": "Change dx",
+   "min": 0.01,
+   "max": 1,
+   "step": 0.01,
+   "default": 1,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "wrong",
+   "label": "Claim: dy = Δy always",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the gap (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    14,
+    12
+   ],
+   "to": [
+    60,
+    12
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    14,
+    12
+   ],
+   "to": [
+    14,
+    66
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "x0",
+   "at": [
+    14,
+    8
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "x1",
+   "at": [
+    "14+44/1.1",
+    8
+   ],
+   "text": "6 + dx",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "cur",
+   "var": "q",
+   "x": "14+((q)-(0))*44.0",
+   "y": "12+(((64*q*1.1*dx + 5*(q*1.1*dx)^2)/(1.12*(64*dx+5*dx^2)))-(0))*52.0",
+   "domain": [
+    0,
+    1
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "plot",
+   "id": "tg",
+   "var": "q",
+   "x": "14+((q)-(0))*44.0",
+   "y": "12+((64*q*1.1*dx/(1.12*(64*dx+5*dx^2)))-(0))*52.0",
+   "domain": [
+    0,
+    1
+   ],
+   "samples": 200,
+   "role": "hi",
+   "strokeWidth": 3,
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "point",
+   "id": "e1",
+   "at": [
+    "14+((1/1.1)-(0))*44.0",
+    "12+(((64*dx+5*dx^2)/(1.12*(64*dx+5*dx^2)))-(0))*52.0"
+   ],
+   "role": "flow",
+   "r": 6,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "e2",
+   "at": [
+    "14+((1/1.1)-(0))*44.0",
+    "12+((64*dx/(1.12*(64*dx+5*dx^2)))-(0))*52.0"
+   ],
+   "role": "hi",
+   "r": 6,
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "vb",
+   "from": [
+    "14+((1/1.1)-(0))*44.0",
+    12
+   ],
+   "to": [
+    "14+((1/1.1)-(0))*44.0",
+    "12+((64*dx/(1.12*(64*dx+5*dx^2)))-(0))*52.0"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2,
+   "dash": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "polygon",
+   "id": "bar1",
+   "pts": [
+    [
+     65,
+     12
+    ],
+    [
+     69,
+     12
+    ],
+    [
+     69,
+     "12+((64*dx/(1.12*(64*dx+5*dx^2)))-(0))*52.0"
+    ],
+    [
+     65,
+     "12+((64*dx/(1.12*(64*dx+5*dx^2)))-(0))*52.0"
+    ]
+   ],
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2
+  },
+  {
+   "type": "polygon",
+   "id": "bar2",
+   "pts": [
+    [
+     73,
+     12
+    ],
+    [
+     77,
+     12
+    ],
+    [
+     77,
+     "12+(((64*dx+5*dx^2)/(1.12*(64*dx+5*dx^2)))-(0))*52.0"
+    ],
+    [
+     73,
+     "12+(((64*dx+5*dx^2)/(1.12*(64*dx+5*dx^2)))-(0))*52.0"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    67,
+    8
+   ],
+   "text": "dy",
+   "role": "hi",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    75,
+    8
+   ],
+   "text": "Δy",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "at": [
+    40,
+    75
+   ],
+   "text": "dy = tangent,  Δy = curve",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "tw",
+   "at": [
+    40,
+    75
+   ],
+   "text": "dy = Δy always? ✗ gap = 5dx²",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "zz",
+   "at": [
+    34,
+    68
+   ],
+   "text": "window zooms with dx",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Two changes",
+   "text": "For \\(y=5x^2+4x+1\\) at \\(x=6\\): the curve gives \\(\\Delta y\\) and the tangent gives \\(dy=f'(6)\\,dx=64\\,dx\\).",
+   "actions": [
+    {
+     "set": {
+      "dx": 1,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The gap",
+   "text": "\\(\\Delta y=64\\,dx+5\\,dx^2\\). For \\(dx=1\\) the gap is \\(5\\). Now make \\(dx\\) small.",
+   "actions": [
+    {
+     "set": {
+      "dx": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Very small dx",
+   "text": "At \\(dx=0.02\\): \\(dy=1.28\\), \\(\\Delta y=1.282\\). The gap is only \\(0.002\\), so the two lines look the same.",
+   "actions": [
+    {
+     "set": {
+      "dx": 0.02,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Close is not equal",
+   "text": "The gap \\(5\\,dx^2\\) is never zero while \\(dx\\ne0\\). So \\(dy\\approx\\Delta y\\), not \\(dy=\\Delta y\\).",
+   "actions": [
+    {
+     "set": {
+      "dx": 0.5,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "What is the gap \\(\\Delta y-dy\\) when \\(dx=0.02\\)?",
+   "answer": 0.002,
+   "hint": "Gap = 5 dx².",
+   "explain": "\\(5\\times0.0004=0.002\\).",
+   "tolerance": 0.0002,
+   "set": {
+    "dx": 0.1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Use dy",
+   "prompt": "Estimate \\(\\sqrt{37}\\) with differentials. Give 3 decimals.",
+   "answer": 6.083,
+   "hint": "Start from \\(\\sqrt{36}=6\\).",
+   "explain": "\\(dy=\\frac{1}{2\\sqrt{36}}(1)=\\frac1{12}\\), so \\(\\sqrt{37}\\approx6.083\\).",
+   "tolerance": 0.001,
+   "set": {
+    "dx": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "dx",
+   "value": "{{dx|=2}}",
+   "role": "hi"
+  },
+  {
+   "label": "dy",
+   "value": "{{64*dx|=4}}",
+   "role": "hi"
+  },
+  {
+   "label": "Δy",
+   "value": "{{64*dx+5*dx^2|=4}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "gap",
+   "value": "{{5*dx^2|=4}}",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Differential",
+   "tex": "dy=f'(x)\\,dx,\\qquad \\Delta y=f(x+dx)-f(x)",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "dy is the change along the tangent line.",
+  "For small dx, dy is a very good estimate of Δy."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Choose a nearby x where f(x) is easy, then add dy."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

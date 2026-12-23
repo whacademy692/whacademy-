@@ -1,0 +1,655 @@
+{
+ "id": "g12-math-c7-linecircle",
+ "title": "Secant, tangent or miss",
+ "summary": "Slide a line past the circle x² + y² = 16 and watch the distance d.",
+ "alt": "Secant, tangent or miss: Slide a line past the circle x² + y² = 16 and watch the distance d.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Slope m",
+   "min": -3,
+   "max": 3,
+   "step": 0.25,
+   "default": -0.5,
+   "group": "Values"
+  },
+  {
+   "id": "c",
+   "label": "Intercept c",
+   "min": -14,
+   "max": 14,
+   "step": 0.01,
+   "default": 1.5,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "second",
+   "label": "Show the second tangent side (−c)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Show"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "45+(-11.25)*3.2",
+    "36+(0)*3.2"
+   ],
+   "to": [
+    "45+(11.25)*3.2",
+    "36+(0)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "45+(0)*3.2",
+    "36+(-10)*3.2"
+   ],
+   "to": [
+    "45+(0)*3.2",
+    "36+(10)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx1",
+   "from": [
+    "45+(4)*3.2",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(4)*3.2",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx1",
+   "at": [
+    "45+(4)*3.2",
+    "36-2.8"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty1",
+   "from": [
+    "45-0.6",
+    "36+(4)*3.2"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(4)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny1",
+   "at": [
+    "45-3.4",
+    "36+(4)*3.2"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx2",
+   "from": [
+    "45+(-4)*3.2",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-4)*3.2",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx2",
+   "at": [
+    "45+(-4)*3.2",
+    "36-2.8"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty2",
+   "from": [
+    "45-0.6",
+    "36+(-4)*3.2"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-4)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny2",
+   "at": [
+    "45-3.4",
+    "36+(-4)*3.2"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx3",
+   "from": [
+    "45+(8)*3.2",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(8)*3.2",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx3",
+   "at": [
+    "45+(8)*3.2",
+    "36-2.8"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty3",
+   "from": [
+    "45-0.6",
+    "36+(8)*3.2"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(8)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny3",
+   "at": [
+    "45-3.4",
+    "36+(8)*3.2"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx4",
+   "from": [
+    "45+(-8)*3.2",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-8)*3.2",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx4",
+   "at": [
+    "45+(-8)*3.2",
+    "36-2.8"
+   ],
+   "text": "−8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty4",
+   "from": [
+    "45-0.6",
+    "36+(-8)*3.2"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-8)*3.2"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny4",
+   "at": [
+    "45-3.4",
+    "36+(-8)*3.2"
+   ],
+   "text": "−8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "cir",
+   "var": "q",
+   "x": "45+(if(abs(4*cos(q))<=11.25 && abs(4*sin(q))<=10, 4*cos(q), 0/0))*3.2",
+   "y": "36+(4*sin(q))*3.2",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "plot",
+   "id": "ln",
+   "var": "q",
+   "x": "45+(if(abs(q)<=11.25 && abs((m)*q+(c))<=10, q, 0/0))*3.2",
+   "y": "36+((m)*q+(c))*3.2",
+   "domain": [
+    -11.25,
+    11.25
+   ],
+   "samples": 600,
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "plot",
+   "id": "ln2",
+   "var": "q",
+   "x": "45+(if(abs(q)<=11.25 && abs((m)*q+(0-c))<=10, q, 0/0))*3.2",
+   "y": "36+((m)*q+(0-c))*3.2",
+   "domain": [
+    -11.25,
+    11.25
+   ],
+   "samples": 600,
+   "role": "hi",
+   "strokeWidth": 2,
+   "visible": "second>0.5",
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "perp",
+   "from": [
+    "45+(0)*3.2",
+    "36+(0)*3.2"
+   ],
+   "to": [
+    "45+((0-m*c/(1+m^2)))*3.2",
+    "36+((c/(1+m^2)))*3.2"
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "dash": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "45+((0-m*c/(1+m^2))+(sqrt(max(0,(16*(1+m^2)-c^2)))/(1+m^2)))*3.2",
+    "36+((c/(1+m^2))+m*(sqrt(max(0,(16*(1+m^2)-c^2)))/(1+m^2)))*3.2"
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front",
+   "visible": "(abs(c)/sqrt(1+m^2))<3.94"
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "45+((0-m*c/(1+m^2))-(sqrt(max(0,(16*(1+m^2)-c^2)))/(1+m^2)))*3.2",
+    "36+((c/(1+m^2))-m*(sqrt(max(0,(16*(1+m^2)-c^2)))/(1+m^2)))*3.2"
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front",
+   "visible": "(abs(c)/sqrt(1+m^2))<3.94"
+  },
+  {
+   "type": "point",
+   "id": "p3",
+   "at": [
+    "45+(0-16*m/c)*3.2",
+    "36+(16/c)*3.2"
+   ],
+   "role": "good",
+   "r": 9,
+   "layer": "front",
+   "visible": "abs((abs(c)/sqrt(1+m^2))-4)<0.06"
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    75
+   ],
+   "text": "secant, tangent or miss?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    75
+   ],
+   "text": "d < r : secant, 2 points",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && (abs(c)/sqrt(1+m^2))<3.94"
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    45,
+    75
+   ],
+   "text": "d = r : tangent, 1 point",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs((abs(c)/sqrt(1+m^2))-4)<0.06"
+  },
+  {
+   "type": "text",
+   "id": "b3",
+   "at": [
+    45,
+    75
+   ],
+   "text": "d > r : no common point",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && (abs(c)/sqrt(1+m^2))>4.06"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "The line",
+   "text": "The circle is \\(x^2+y^2=16\\) and the line is \\(y=mx+c\\). Is \\(x+2y-3=0\\) a tangent? Predict.",
+   "actions": [
+    {
+     "set": {
+      "m": -0.5,
+      "c": 1.5,
+      "second": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Measure d",
+   "text": "\\(d=\\dfrac{|c|}{\\sqrt{1+m^2}}=1.34<4\\). So the line is a **secant**, not a tangent.",
+   "actions": [
+    {
+     "set": {
+      "m": -0.5,
+      "c": 1.5,
+      "second": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Push it out",
+   "text": "Increase \\(c\\) until \\(d=4\\). Then \\(c=4\\sqrt{1+m^2}=4.47\\) and the two points merge.",
+   "actions": [
+    {
+     "set": {
+      "m": -0.5,
+      "c": 4.47,
+      "second": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Two answers",
+   "text": "There is a second tangent with the same slope, at \\(c=-4.47\\). Always write \\(\\pm\\).",
+   "actions": [
+    {
+     "set": {
+      "m": -0.5,
+      "c": 4.47,
+      "second": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Too far",
+   "text": "With \\(c=9\\), \\(d>4\\): the quadratic has no real root.",
+   "actions": [
+    {
+     "set": {
+      "m": -0.5,
+      "c": 9,
+      "second": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Make a tangent",
+   "prompt": "Keep \\(m=-0.5\\). Which positive \\(c\\) makes the line a tangent? Give 2 decimals.",
+   "answer": 4.47,
+   "hint": "c² = r²(1 + m²).",
+   "explain": "\\(c=4\\sqrt{1.25}=4.47\\).",
+   "tolerance": 0.02,
+   "set": {
+    "m": -0.5,
+    "c": 1.5,
+    "second": 0,
+    "hide": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Steeper line",
+   "prompt": "For \\(m=1\\), find the positive tangent value of \\(c\\). Give 2 decimals.",
+   "answer": 5.66,
+   "hint": "4√2.",
+   "explain": "\\(c=4\\sqrt2=5.66\\).",
+   "tolerance": 0.02,
+   "set": {
+    "m": 1,
+    "c": 1,
+    "second": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "d",
+   "value": "{{(abs(c)/sqrt(1+m^2))|=2}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "r",
+   "value": "4",
+   "role": "flow"
+  },
+  {
+   "label": "points",
+   "value": "2",
+   "role": "bad",
+   "when": "hide<0.5 && (abs(c)/sqrt(1+m^2))<3.94"
+  },
+  {
+   "label": "points",
+   "value": "1",
+   "role": "good",
+   "when": "hide<0.5 && abs((abs(c)/sqrt(1+m^2))-4)<0.06"
+  },
+  {
+   "label": "points",
+   "value": "0",
+   "role": "str",
+   "when": "hide<0.5 && (abs(c)/sqrt(1+m^2))>4.06"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Condition of tangency",
+   "tex": "c=\\pm r\\sqrt{1+m^2}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Compare d with r: less is a secant, equal is a tangent, more misses.",
+  "A given slope has two tangents."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "The quadratic has a repeated root exactly when the line touches."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

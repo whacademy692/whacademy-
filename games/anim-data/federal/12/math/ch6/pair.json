@@ -1,0 +1,915 @@
+{
+ "id": "g12-math-c6-pair",
+ "title": "Pair of lines explorer",
+ "summary": "Change a, h and b in ax² + 2hxy + by² = 0 and see which lines you get.",
+ "alt": "Pair of lines explorer: Change a, h and b in ax² + 2hxy + by² = 0 and see which lines you get.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Line",
+   "color": "#0E7C86",
+   "text": "A line or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second line",
+   "color": "#2E7D32",
+   "text": "Another line, or the correct value.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Key line or wrong idea",
+   "color": "#C0392B",
+   "text": "The line that moves, or a common wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 1,
+   "group": "Values",
+   "role": "flow"
+  },
+  {
+   "id": "h",
+   "label": "h (half of the xy coefficient)",
+   "min": -6,
+   "max": 6,
+   "step": 0.5,
+   "default": 0.5,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "b",
+   "label": "b",
+   "min": -5,
+   "max": 9,
+   "step": 1,
+   "default": -2,
+   "group": "Values",
+   "role": "good"
+  },
+  {
+   "id": "wrong",
+   "label": "Use the full xy coefficient",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "46.0+(-5)*7.6",
+    "37.0+(0)*7.6"
+   ],
+   "to": [
+    "46.0+(5)*7.6",
+    "37.0+(0)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "46.0+(0)*7.6",
+    "37.0+(-4)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6",
+    "37.0+(4)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx45",
+   "from": [
+    "46.0+(-5)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-5)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx45",
+   "at": [
+    "46.0+(-5)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx46",
+   "from": [
+    "46.0+(-4)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-4)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx46",
+   "at": [
+    "46.0+(-4)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx47",
+   "from": [
+    "46.0+(-3)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-3)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx47",
+   "at": [
+    "46.0+(-3)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx48",
+   "from": [
+    "46.0+(-2)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-2)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx48",
+   "at": [
+    "46.0+(-2)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx49",
+   "from": [
+    "46.0+(-1)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(-1)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx49",
+   "at": [
+    "46.0+(-1)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "−1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx51",
+   "from": [
+    "46.0+(1)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(1)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx51",
+   "at": [
+    "46.0+(1)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx52",
+   "from": [
+    "46.0+(2)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(2)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx52",
+   "at": [
+    "46.0+(2)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx53",
+   "from": [
+    "46.0+(3)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(3)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx53",
+   "at": [
+    "46.0+(3)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx54",
+   "from": [
+    "46.0+(4)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(4)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx54",
+   "at": [
+    "46.0+(4)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx55",
+   "from": [
+    "46.0+(5)*7.6",
+    "37.0+(0)*7.6-0.6"
+   ],
+   "to": [
+    "46.0+(5)*7.6",
+    "37.0+(0)*7.6+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx55",
+   "at": [
+    "46.0+(5)*7.6",
+    "37.0+(0)*7.6-2.6"
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty46",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(-4)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(-4)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny46",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(-4)*7.6"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty47",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(-3)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(-3)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny47",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(-3)*7.6"
+   ],
+   "text": "−3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty48",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(-2)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(-2)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny48",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(-2)*7.6"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty49",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(-1)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(-1)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny49",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(-1)*7.6"
+   ],
+   "text": "−1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty51",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(1)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(1)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny51",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(1)*7.6"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty52",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(2)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(2)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny52",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(2)*7.6"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty53",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(3)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(3)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny53",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(3)*7.6"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty54",
+   "from": [
+    "46.0+(0)*7.6-0.6",
+    "37.0+(4)*7.6"
+   ],
+   "to": [
+    "46.0+(0)*7.6+0.6",
+    "37.0+(4)*7.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny54",
+   "at": [
+    "46.0+(0)*7.6-2.8",
+    "37.0+(4)*7.6"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "l1",
+   "var": "q",
+   "x": "46.0+(if(((0)+q*(if(abs(b)>0, 1, 0))/max(0.000001, sqrt((if(abs(b)>0, 1, 0))^2+(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))^2)))>=-5 && ((0)+q*(if(abs(b)>0, 1, 0))/max(0.000001, sqrt((if(abs(b)>0, 1, 0))^2+(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))^2)))<=5 && ((0)+q*(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))/max(0.000001, sqrt((if(abs(b)>0, 1, 0))^2+(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))^2)))>=-4 && ((0)+q*(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))/max(0.000001, sqrt((if(abs(b)>0, 1, 0))^2+(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))^2)))<=4, (0)+q*(if(abs(b)>0, 1, 0))/max(0.000001, sqrt((if(abs(b)>0, 1, 0))^2+(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))^2)), 0/0))*7.6",
+   "y": "37.0+((0)+q*(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))/max(0.000001, sqrt((if(abs(b)>0, 1, 0))^2+(if(abs(b)>0, (0-h+sqrt(max((h^2-a*b),0)))/b, 1))^2)))*7.6",
+   "domain": [
+    -30,
+    30
+   ],
+   "samples": 900,
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "(h^2-a*b)>=0 && !(a==0 && b==0 && h==0)"
+  },
+  {
+   "type": "plot",
+   "id": "l2",
+   "var": "q",
+   "x": "46.0+(if(((0)+q*(if(abs(b)>0, 1, 0-2*h))/max(0.000001, sqrt((if(abs(b)>0, 1, 0-2*h))^2+(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))^2)))>=-5 && ((0)+q*(if(abs(b)>0, 1, 0-2*h))/max(0.000001, sqrt((if(abs(b)>0, 1, 0-2*h))^2+(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))^2)))<=5 && ((0)+q*(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))/max(0.000001, sqrt((if(abs(b)>0, 1, 0-2*h))^2+(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))^2)))>=-4 && ((0)+q*(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))/max(0.000001, sqrt((if(abs(b)>0, 1, 0-2*h))^2+(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))^2)))<=4, (0)+q*(if(abs(b)>0, 1, 0-2*h))/max(0.000001, sqrt((if(abs(b)>0, 1, 0-2*h))^2+(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))^2)), 0/0))*7.6",
+   "y": "37.0+((0)+q*(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))/max(0.000001, sqrt((if(abs(b)>0, 1, 0-2*h))^2+(if(abs(b)>0, (0-h-sqrt(max((h^2-a*b),0)))/b, a))^2)))*7.6",
+   "domain": [
+    -30,
+    30
+   ],
+   "samples": 900,
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "(h^2-a*b)>=0 && !(a==0 && b==0 && h==0)",
+   "dash": [
+    8,
+    4
+   ]
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    "46.0+(0)*7.6",
+    "37.0+(0)*7.6"
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "at": [
+    45,
+    76
+   ],
+   "text": "distinct, coincident or imaginary?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    45,
+    76
+   ],
+   "text": "h² > ab: two different lines",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && (h^2-a*b)>0"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    45,
+    76
+   ],
+   "text": "h² = ab: coincident lines",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && (h^2-a*b)==0 && !(a==0 && b==0 && h==0)"
+  },
+  {
+   "type": "text",
+   "id": "t3",
+   "at": [
+    45,
+    76
+   ],
+   "text": "h² < ab: imaginary lines",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && (h^2-a*b)<0"
+  },
+  {
+   "type": "text",
+   "id": "t4",
+   "at": [
+    45,
+    76
+   ],
+   "text": "0 = 0: whole plane, not a pair",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "(a==0 && b==0 && h==0)"
+  },
+  {
+   "type": "text",
+   "id": "t5",
+   "at": [
+    45,
+    76
+   ],
+   "text": "(2h)² − ab = {{4*h^2-a*b|=2}} is wrong ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "A joint equation",
+   "text": "\\(x^2+xy-2y^2=0\\) has \\(a=1\\), \\(2h=1\\), \\(b=-2\\). So \\(h=\\tfrac12\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "h": 0.5,
+      "b": -2,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Distinct lines",
+   "text": "\\(h^2-ab=2.25>0\\): the lines \\(x-y=0\\) and \\(x+2y=0\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "h": 0.5,
+      "b": -2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Coincident",
+   "text": "For \\(a=4\\), \\(h=-6\\), \\(b=9\\): \\(h^2-ab=0\\). The two lines merge.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "h": -6,
+      "b": 9,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Imaginary",
+   "text": "For \\(x^2+xy+y^2=0\\): \\(h^2-ab<0\\). Only the origin is real.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "h": 0.5,
+      "b": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Watch the h",
+   "text": "The test uses \\(h\\), not \\(2h\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "h": 0.5,
+      "b": -2,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "What is the nature of \\(4x^2-12xy+9y^2=0\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "distinct"
+    },
+    {
+     "id": "b",
+     "label": "coincident"
+    },
+    {
+     "id": "c",
+     "label": "imaginary"
+    }
+   ],
+   "answer": "b",
+   "hint": "h = −6.",
+   "explain": "\\(36-36=0\\): coincident.",
+   "set": {
+    "a": 4,
+    "h": -6,
+    "b": 9,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Your turn",
+   "prompt": "Give the positive \\(h\\) that makes \\(x^2+2hxy+4y^2=0\\) coincident.",
+   "answer": 2,
+   "hint": "h² = ab.",
+   "explain": "\\(h^2=4\\Rightarrow h=\\pm2\\).",
+   "tolerance": 0.001,
+   "set": {
+    "a": 1,
+    "h": 0,
+    "b": 4,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "equation",
+   "value": "{{a}}x² + ({{2*h}})xy + ({{b}})y² = 0",
+   "role": "flow"
+  },
+  {
+   "label": "2h",
+   "value": "{{2*h}}",
+   "role": "hi"
+  },
+  {
+   "label": "h² − ab",
+   "value": "{{(h^2-a*b)|=2}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Nature",
+   "tex": "h^2>ab\\ \\text{distinct},\\quad h^2=ab\\ \\text{coincident},\\quad h^2<ab\\ \\text{imaginary}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Every pair here passes through the origin.",
+  "h is half of the coefficient of xy."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Write a, h, b first. Then test h² against ab."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

@@ -1,0 +1,688 @@
+{
+ "id": "g12-math-c7-conecut",
+ "title": "Slice the double cone",
+ "summary": "Tilt and move a plane through a double cone and see all four conics.",
+ "alt": "Slice the double cone: Tilt and move a plane through a double cone and see all four conics.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "beta",
+   "label": "Tilt of the plane β (degrees)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "default": 0,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "hh",
+   "label": "Height of the plane",
+   "min": -2,
+   "max": 2,
+   "step": 0.1,
+   "default": 1,
+   "group": "Values"
+  },
+  {
+   "id": "turn",
+   "label": "Turn the model (degrees)",
+   "min": 0,
+   "max": 360,
+   "step": 5,
+   "default": 20,
+   "group": "View"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "um": "if(abs(beta-60)<0.6 || abs((((hh*cos(beta)/(0.8660254*cos(beta)-0.5*sin(beta)))*0.5/cos(beta))+(0-(hh*cos(beta)/(0.8660254*cos(beta)+0.5*sin(beta)))*0.5/cos(beta)))/2-(0-(hh*cos(beta)/(0.8660254*cos(beta)+0.5*sin(beta)))*0.5/cos(beta)))>3, (0-(hh*cos(beta)/(0.8660254*cos(beta)+0.5*sin(beta)))*0.5/cos(beta))+1.4*sign(hh), (((hh*cos(beta)/(0.8660254*cos(beta)-0.5*sin(beta)))*0.5/cos(beta))+(0-(hh*cos(beta)/(0.8660254*cos(beta)+0.5*sin(beta)))*0.5/cos(beta)))/2)"
+ },
+ "shapes": [
+  {
+   "type": "plot",
+   "id": "rimtop",
+   "var": "q",
+   "x": "24+7.0*((2.309*cos(q))*cos(turn)-(2.309*sin(q))*sin(turn))",
+   "y": "38+7.0*((4)*0.951+((2.309*cos(q))*sin(turn)+(2.309*sin(q))*cos(turn))*0.309)",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 240,
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "plot",
+   "id": "rimbot",
+   "var": "q",
+   "x": "24+7.0*((2.309*cos(q))*cos(turn)-(2.309*sin(q))*sin(turn))",
+   "y": "38+7.0*((-4)*0.951+((2.309*cos(q))*sin(turn)+(2.309*sin(q))*cos(turn))*0.309)",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 240,
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "gen0",
+   "from": [
+    "24+7.0*((0-2.309*cos(0))*cos(turn)-(0-2.309*sin(0))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(0))*sin(turn)+(0-2.309*sin(0))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(0))*cos(turn)-(2.309*sin(0))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(0))*sin(turn)+(2.309*sin(0))*cos(turn))*0.309)"
+   ],
+   "role": "str",
+   "strokeWidth": 0.8
+  },
+  {
+   "type": "segment",
+   "id": "gen1",
+   "from": [
+    "24+7.0*((0-2.309*cos(45))*cos(turn)-(0-2.309*sin(45))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(45))*sin(turn)+(0-2.309*sin(45))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(45))*cos(turn)-(2.309*sin(45))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(45))*sin(turn)+(2.309*sin(45))*cos(turn))*0.309)"
+   ],
+   "role": "str",
+   "strokeWidth": 0.8
+  },
+  {
+   "type": "segment",
+   "id": "gen2",
+   "from": [
+    "24+7.0*((0-2.309*cos(90))*cos(turn)-(0-2.309*sin(90))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(90))*sin(turn)+(0-2.309*sin(90))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(90))*cos(turn)-(2.309*sin(90))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(90))*sin(turn)+(2.309*sin(90))*cos(turn))*0.309)"
+   ],
+   "role": "str",
+   "strokeWidth": 0.8
+  },
+  {
+   "type": "segment",
+   "id": "gen3",
+   "from": [
+    "24+7.0*((0-2.309*cos(135))*cos(turn)-(0-2.309*sin(135))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(135))*sin(turn)+(0-2.309*sin(135))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(135))*cos(turn)-(2.309*sin(135))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(135))*sin(turn)+(2.309*sin(135))*cos(turn))*0.309)"
+   ],
+   "role": "str",
+   "strokeWidth": 0.8
+  },
+  {
+   "type": "segment",
+   "id": "gen4",
+   "from": [
+    "24+7.0*((0-2.309*cos(180))*cos(turn)-(0-2.309*sin(180))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(180))*sin(turn)+(0-2.309*sin(180))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(180))*cos(turn)-(2.309*sin(180))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(180))*sin(turn)+(2.309*sin(180))*cos(turn))*0.309)"
+   ],
+   "role": "str",
+   "strokeWidth": 0.8
+  },
+  {
+   "type": "segment",
+   "id": "gen5",
+   "from": [
+    "24+7.0*((0-2.309*cos(225))*cos(turn)-(0-2.309*sin(225))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(225))*sin(turn)+(0-2.309*sin(225))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(225))*cos(turn)-(2.309*sin(225))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(225))*sin(turn)+(2.309*sin(225))*cos(turn))*0.309)"
+   ],
+   "role": "str",
+   "strokeWidth": 0.8
+  },
+  {
+   "type": "segment",
+   "id": "gen6",
+   "from": [
+    "24+7.0*((0-2.309*cos(270))*cos(turn)-(0-2.309*sin(270))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(270))*sin(turn)+(0-2.309*sin(270))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(270))*cos(turn)-(2.309*sin(270))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(270))*sin(turn)+(2.309*sin(270))*cos(turn))*0.309)"
+   ],
+   "role": "str",
+   "strokeWidth": 0.8
+  },
+  {
+   "type": "segment",
+   "id": "gen7",
+   "from": [
+    "24+7.0*((0-2.309*cos(315))*cos(turn)-(0-2.309*sin(315))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(315))*sin(turn)+(0-2.309*sin(315))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(315))*cos(turn)-(2.309*sin(315))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(315))*sin(turn)+(2.309*sin(315))*cos(turn))*0.309)"
+   ],
+   "role": "str",
+   "strokeWidth": 0.8
+  },
+  {
+   "type": "polygon",
+   "id": "plane",
+   "pts": [
+    [
+     "24+7.0*((3*cos(beta))*cos(turn)-(2.8)*sin(turn))",
+     "38+7.0*((hh+3*sin(beta))*0.951+((3*cos(beta))*sin(turn)+(2.8)*cos(turn))*0.309)"
+    ],
+    [
+     "24+7.0*(((0-3)*cos(beta))*cos(turn)-(2.8)*sin(turn))",
+     "38+7.0*((hh+(0-3)*sin(beta))*0.951+(((0-3)*cos(beta))*sin(turn)+(2.8)*cos(turn))*0.309)"
+    ],
+    [
+     "24+7.0*(((0-3)*cos(beta))*cos(turn)-((0-2.8))*sin(turn))",
+     "38+7.0*((hh+(0-3)*sin(beta))*0.951+(((0-3)*cos(beta))*sin(turn)+((0-2.8))*cos(turn))*0.309)"
+    ],
+    [
+     "24+7.0*((3*cos(beta))*cos(turn)-((0-2.8))*sin(turn))",
+     "38+7.0*((hh+3*sin(beta))*0.951+((3*cos(beta))*sin(turn)+((0-2.8))*cos(turn))*0.309)"
+    ]
+   ],
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2
+  },
+  {
+   "type": "plot",
+   "id": "cut",
+   "var": "q",
+   "x": "24+7.0*((if(abs((hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta))))<=4.62, 0.5*cos(q)*(hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta))), 0/0))*cos(turn)-(0.5*sin(q)*(hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta))))*sin(turn))",
+   "y": "38+7.0*((0.866*(hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta))))*0.951+((if(abs((hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta))))<=4.62, 0.5*cos(q)*(hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta))), 0/0))*sin(turn)+(0.5*sin(q)*(hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta))))*cos(turn))*0.309)",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 600,
+   "role": "bad",
+   "strokeWidth": 4.5,
+   "visible": "abs(hh)>=0.05"
+  },
+  {
+   "type": "segment",
+   "id": "l1",
+   "from": [
+    "24+7.0*((0-2.309*cos(acos(min(1, 1.7320508/tan(beta)))))*cos(turn)-(0-1*2.309*sin(acos(min(1, 1.7320508/tan(beta)))))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(acos(min(1, 1.7320508/tan(beta)))))*sin(turn)+(0-1*2.309*sin(acos(min(1, 1.7320508/tan(beta)))))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(acos(min(1, 1.7320508/tan(beta)))))*cos(turn)-(1*2.309*sin(acos(min(1, 1.7320508/tan(beta)))))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(acos(min(1, 1.7320508/tan(beta)))))*sin(turn)+(1*2.309*sin(acos(min(1, 1.7320508/tan(beta)))))*cos(turn))*0.309)"
+   ],
+   "role": "bad",
+   "strokeWidth": 4.5,
+   "visible": "abs(hh)<0.05 && beta>59.5"
+  },
+  {
+   "type": "segment",
+   "id": "l2",
+   "from": [
+    "24+7.0*((0-2.309*cos(acos(min(1, 1.7320508/tan(beta)))))*cos(turn)-(0-(0-1)*2.309*sin(acos(min(1, 1.7320508/tan(beta)))))*sin(turn))",
+    "38+7.0*((0-4)*0.951+((0-2.309*cos(acos(min(1, 1.7320508/tan(beta)))))*sin(turn)+(0-(0-1)*2.309*sin(acos(min(1, 1.7320508/tan(beta)))))*cos(turn))*0.309)"
+   ],
+   "to": [
+    "24+7.0*((2.309*cos(acos(min(1, 1.7320508/tan(beta)))))*cos(turn)-((0-1)*2.309*sin(acos(min(1, 1.7320508/tan(beta)))))*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309*cos(acos(min(1, 1.7320508/tan(beta)))))*sin(turn)+((0-1)*2.309*sin(acos(min(1, 1.7320508/tan(beta)))))*cos(turn))*0.309)"
+   ],
+   "role": "bad",
+   "strokeWidth": 4.5,
+   "visible": "abs(hh)<0.05 && beta>59.5"
+  },
+  {
+   "type": "point",
+   "id": "apex",
+   "at": [
+    "24+7.0*((0)*cos(turn)-(0)*sin(turn))",
+    "38+7.0*((0)*0.951+((0)*sin(turn)+(0)*cos(turn))*0.309)"
+   ],
+   "role": "bad",
+   "r": 9,
+   "layer": "front",
+   "visible": "abs(hh)<0.05 && beta<59.5"
+  },
+  {
+   "type": "plot",
+   "id": "face",
+   "var": "q",
+   "x": "64+if(abs(((hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta)))*0.5*cos(q)/cos(beta))-um)*8<=15 && abs(((hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta)))*0.5*sin(q)))*8<=25, (((hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta)))*0.5*cos(q)/cos(beta))-um)*8, 0/0)",
+   "y": "38+((hh*cos(beta)/(0.8660254*cos(beta)-0.5*cos(q)*sin(beta)))*0.5*sin(q))*8",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 600,
+   "role": "bad",
+   "strokeWidth": 4.5,
+   "visible": "abs(hh)>=0.05"
+  },
+  {
+   "type": "segment",
+   "id": "f1",
+   "from": [
+    "64-18*(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta))/hypot(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta),1*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))",
+    "38-18*(1*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))/hypot(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta),1*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))"
+   ],
+   "to": [
+    "64+18*(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta))/hypot(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta),1*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))",
+    "38+18*(1*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))/hypot(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta),1*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))"
+   ],
+   "role": "bad",
+   "strokeWidth": 4.5,
+   "visible": "abs(hh)<0.05 && beta>59.5"
+  },
+  {
+   "type": "segment",
+   "id": "f2",
+   "from": [
+    "64-18*(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta))/hypot(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta),(0-1)*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))",
+    "38-18*((0-1)*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))/hypot(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta),(0-1)*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))"
+   ],
+   "to": [
+    "64+18*(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta))/hypot(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta),(0-1)*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))",
+    "38+18*((0-1)*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))/hypot(0.5*cos(acos(min(1, 1.7320508/tan(beta))))/cos(beta),(0-1)*0.5*sin(acos(min(1, 1.7320508/tan(beta)))))"
+   ],
+   "role": "bad",
+   "strokeWidth": 4.5,
+   "visible": "abs(hh)<0.05 && beta>59.5"
+  },
+  {
+   "type": "point",
+   "id": "fpt",
+   "at": [
+    64,
+    38
+   ],
+   "role": "bad",
+   "r": 9,
+   "layer": "front",
+   "visible": "abs(hh)<0.05 && beta<59.5"
+  },
+  {
+   "type": "text",
+   "id": "l3",
+   "at": [
+    24,
+    74
+   ],
+   "text": "the cone",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "l4",
+   "at": [
+    63,
+    66
+   ],
+   "text": "cut, face on",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q",
+   "at": [
+    45,
+    2
+   ],
+   "text": "Which curve is it?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "nm0",
+   "at": [
+    45,
+    2
+   ],
+   "text": "Circle",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs(hh)>=0.05 && beta<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nm1",
+   "at": [
+    45,
+    2
+   ],
+   "text": "Ellipse",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs(hh)>=0.05 && beta>=0.5 && beta<59.5"
+  },
+  {
+   "type": "text",
+   "id": "nm2",
+   "at": [
+    45,
+    2
+   ],
+   "text": "Parabola",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs(hh)>=0.05 && beta>=59.5 && beta<=60.5"
+  },
+  {
+   "type": "text",
+   "id": "nm3",
+   "at": [
+    45,
+    2
+   ],
+   "text": "Hyperbola",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs(hh)>=0.05 && beta>60.5"
+  },
+  {
+   "type": "text",
+   "id": "dg0",
+   "at": [
+    45,
+    2
+   ],
+   "text": "A single point (degenerate)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs(hh)<0.05 && beta<59.5"
+  },
+  {
+   "type": "text",
+   "id": "dg1",
+   "at": [
+    45,
+    2
+   ],
+   "text": "A single line (degenerate)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs(hh)<0.05 && beta>=59.5 && beta<=60.5"
+  },
+  {
+   "type": "text",
+   "id": "dg2",
+   "at": [
+    45,
+    2
+   ],
+   "text": "Two lines (degenerate)",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs(hh)<0.05 && beta>60.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "One surface",
+   "text": "A double cone and a flat cutting plane. The side of this cone makes \\(60^\\circ\\) with the floor. The thick red curve is the cut.",
+   "actions": [
+    {
+     "set": {
+      "beta": 0,
+      "hh": 1,
+      "turn": 20,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Tilt a little",
+   "text": "At \\(\\beta=30^\\circ\\) the curve is stretched and still closed. What is it called?",
+   "actions": [
+    {
+     "set": {
+      "beta": 30,
+      "hh": 1,
+      "turn": 20,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Parallel to the side",
+   "text": "At \\(\\beta=60^\\circ\\) the plane is parallel to a generator. The curve never closes: a **parabola**.",
+   "actions": [
+    {
+     "set": {
+      "beta": 60,
+      "hh": 1,
+      "turn": 20,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Both nappes",
+   "text": "At \\(\\beta=75^\\circ\\) the plane also meets the upper cone: a **hyperbola**. It does not need to be vertical.",
+   "actions": [
+    {
+     "set": {
+      "beta": 75,
+      "hh": 1,
+      "turn": 20,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Through the vertex",
+   "text": "Set the height to \\(0\\). The plane passes through the vertex and we get a degenerate conic: here two lines.",
+   "actions": [
+    {
+     "set": {
+      "beta": 75,
+      "hh": 0,
+      "turn": 20,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "The plane is parallel to the side of the cone. The cut is a",
+   "options": [
+    {
+     "id": "a",
+     "label": "circle"
+    },
+    {
+     "id": "b",
+     "label": "ellipse"
+    },
+    {
+     "id": "c",
+     "label": "parabola"
+    },
+    {
+     "id": "d",
+     "label": "hyperbola"
+    }
+   ],
+   "answer": "c",
+   "hint": "It never closes, and it has one branch.",
+   "explain": "Parallel to a generator gives a parabola.",
+   "set": {
+    "beta": 60,
+    "hh": 1,
+    "turn": 20,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Set the shape",
+   "prompt": "The eccentricity here is \\(\\sin\\beta/\\sin60^\\circ\\). For which tilt β is it 0.50? Answer in degrees.",
+   "answer": 25.66,
+   "hint": "Solve sin β = 0.433.",
+   "explain": "\\(\\sin\\beta=0.433\\Rightarrow\\beta\\approx25.7^\\circ\\).",
+   "tolerance": 1.0,
+   "set": {
+    "beta": 0,
+    "hh": 1,
+    "turn": 20,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "β",
+   "value": "{{beta|=0}}°",
+   "role": "hi"
+  },
+  {
+   "label": "e",
+   "value": "{{(sin(beta)/0.8660254)|=2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Eccentricity of the cut",
+   "tex": "e=\\frac{\\sin\\beta}{\\sin 60^\\circ}",
+   "text": "β is the tilt of the plane, 60° is the slope of the cone side."
+  }
+ ],
+ "takeaways": [
+  "All four conics come from one double cone.",
+  "A plane through the vertex gives a point, a line or two lines."
+ ],
+ "notes": [
+  {
+   "title": "Model",
+   "text": "ILLUSTRATIVE: the cone is shown up to a fixed height only; a real cone goes on for ever."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "24+7.0*((2.309)*cos(turn)-(0)*sin(turn))",
+    "38+7.0*((4)*0.951+((2.309)*sin(turn)+(0)*cos(turn))*0.309)"
+   ],
+   "role": "hi",
+   "label": "Drag to turn the cone",
+   "drag": {
+    "turn": "mod((px-24)*9, 360)"
+   }
+  }
+ ]
+}

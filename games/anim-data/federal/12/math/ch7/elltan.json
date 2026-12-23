@@ -1,0 +1,791 @@
+{
+ "id": "g12-math-c7-elltan",
+ "title": "Tangent to an ellipse: find the right formula",
+ "summary": "Move a line until it just touches and test c² = a²m² + b².",
+ "alt": "Tangent to an ellipse: find the right formula: Move a line until it just touches and test c² = a²m² + b².",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a",
+   "min": 2,
+   "max": 6,
+   "step": 0.5,
+   "default": 4,
+   "group": "Values"
+  },
+  {
+   "id": "b",
+   "label": "b",
+   "min": 1,
+   "max": 5,
+   "step": 0.5,
+   "default": 2,
+   "group": "Values"
+  },
+  {
+   "id": "m",
+   "label": "Slope m",
+   "min": -2,
+   "max": 2,
+   "step": 0.05,
+   "default": 0.85,
+   "group": "Values"
+  },
+  {
+   "id": "c",
+   "label": "Intercept c",
+   "min": -12,
+   "max": 12,
+   "step": 0.01,
+   "default": 6,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "wrong",
+   "label": "Try the misprinted formula",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "45+(-8.3125)*4.571429",
+    "36+(0)*4.571429"
+   ],
+   "to": [
+    "45+(8.3125)*4.571429",
+    "36+(0)*4.571429"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "45+(0)*4.571429",
+    "36+(-7)*4.571429"
+   ],
+   "to": [
+    "45+(0)*4.571429",
+    "36+(7)*4.571429"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx1",
+   "from": [
+    "45+(2)*4.571429",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(2)*4.571429",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx1",
+   "at": [
+    "45+(2)*4.571429",
+    "36-2.8"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty1",
+   "from": [
+    "45-0.6",
+    "36+(2)*4.571429"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(2)*4.571429"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny1",
+   "at": [
+    "45-3.4",
+    "36+(2)*4.571429"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx2",
+   "from": [
+    "45+(-2)*4.571429",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-2)*4.571429",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx2",
+   "at": [
+    "45+(-2)*4.571429",
+    "36-2.8"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty2",
+   "from": [
+    "45-0.6",
+    "36+(-2)*4.571429"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-2)*4.571429"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny2",
+   "at": [
+    "45-3.4",
+    "36+(-2)*4.571429"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx3",
+   "from": [
+    "45+(4)*4.571429",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(4)*4.571429",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx3",
+   "at": [
+    "45+(4)*4.571429",
+    "36-2.8"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty3",
+   "from": [
+    "45-0.6",
+    "36+(4)*4.571429"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(4)*4.571429"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny3",
+   "at": [
+    "45-3.4",
+    "36+(4)*4.571429"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx4",
+   "from": [
+    "45+(-4)*4.571429",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-4)*4.571429",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx4",
+   "at": [
+    "45+(-4)*4.571429",
+    "36-2.8"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty4",
+   "from": [
+    "45-0.6",
+    "36+(-4)*4.571429"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-4)*4.571429"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny4",
+   "at": [
+    "45-3.4",
+    "36+(-4)*4.571429"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx5",
+   "from": [
+    "45+(6)*4.571429",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(6)*4.571429",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx5",
+   "at": [
+    "45+(6)*4.571429",
+    "36-2.8"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty5",
+   "from": [
+    "45-0.6",
+    "36+(6)*4.571429"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(6)*4.571429"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny5",
+   "at": [
+    "45-3.4",
+    "36+(6)*4.571429"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx6",
+   "from": [
+    "45+(-6)*4.571429",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-6)*4.571429",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx6",
+   "at": [
+    "45+(-6)*4.571429",
+    "36-2.8"
+   ],
+   "text": "−6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty6",
+   "from": [
+    "45-0.6",
+    "36+(-6)*4.571429"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-6)*4.571429"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny6",
+   "at": [
+    "45-3.4",
+    "36+(-6)*4.571429"
+   ],
+   "text": "−6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "ell",
+   "var": "q",
+   "x": "45+(if(abs(a*cos(q))<=8.3125 && abs(b*sin(q))<=7, a*cos(q), 0/0))*4.571429",
+   "y": "36+(b*sin(q))*4.571429",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "plot",
+   "id": "ln",
+   "var": "q",
+   "x": "45+(if(abs(q)<=8.3125 && abs((m)*q+(c))<=7, q, 0/0))*4.571429",
+   "y": "36+((m)*q+(c))*4.571429",
+   "domain": [
+    -8.3125,
+    8.3125
+   ],
+   "samples": 600,
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "plot",
+   "id": "wl",
+   "var": "q",
+   "x": "45+(if(abs(q)<=8.3125 && abs((m)*q+(sqrt(max(0, b^2-m^2*a^2))))<=7, q, 0/0))*4.571429",
+   "y": "36+((m)*q+(sqrt(max(0, b^2-m^2*a^2))))*4.571429",
+   "domain": [
+    -8.3125,
+    8.3125
+   ],
+   "samples": 600,
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "wrong>0.5 && b^2>m^2*a^2",
+   "dash": [
+    7,
+    5
+   ]
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "45+(((0-a^2*m*c + a*b*sqrt(max(0,((a^2*m^2+b^2) - c^2))))/(b^2+a^2*m^2)))*4.571429",
+    "36+(m*((0-a^2*m*c + a*b*sqrt(max(0,((a^2*m^2+b^2) - c^2))))/(b^2+a^2*m^2))+c)*4.571429"
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front",
+   "visible": "(sqrt((a^2*m^2+b^2))-abs(c)>=0.04)"
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "45+(((0-a^2*m*c - a*b*sqrt(max(0,((a^2*m^2+b^2) - c^2))))/(b^2+a^2*m^2)))*4.571429",
+    "36+(m*((0-a^2*m*c - a*b*sqrt(max(0,((a^2*m^2+b^2) - c^2))))/(b^2+a^2*m^2))+c)*4.571429"
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front",
+   "visible": "(sqrt((a^2*m^2+b^2))-abs(c)>=0.04)"
+  },
+  {
+   "type": "point",
+   "id": "p3",
+   "at": [
+    "45+(0-a^2*m/c)*4.571429",
+    "36+(b^2/c)*4.571429"
+   ],
+   "role": "good",
+   "r": 9,
+   "layer": "front",
+   "visible": "abs(abs(c)-sqrt((a^2*m^2+b^2)))<0.04"
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    75
+   ],
+   "text": "does the line touch?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    75
+   ],
+   "text": "cuts: 2 points",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && (sqrt((a^2*m^2+b^2))-abs(c)>=0.04)"
+  },
+  {
+   "type": "text",
+   "id": "b2",
+   "at": [
+    45,
+    75
+   ],
+   "text": "touches: c² = a²m² + b²",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && abs(abs(c)-sqrt((a^2*m^2+b^2)))<0.04"
+  },
+  {
+   "type": "text",
+   "id": "b3",
+   "at": [
+    45,
+    75
+   ],
+   "text": "misses the ellipse",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && abs(c)-sqrt((a^2*m^2+b^2))>=0.04"
+  },
+  {
+   "type": "text",
+   "id": "bw",
+   "at": [
+    45,
+    75
+   ],
+   "text": "red: c² = b² − a²m² is wrong",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "The question",
+   "text": "For which \\(c\\) does \\(y=mx+c\\) touch \\(\\dfrac{x^2}{16}+\\dfrac{y^2}{4}=1\\)?",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "b": 2,
+      "m": 0.85,
+      "c": 6,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Flat line first",
+   "text": "At \\(m=0\\) the tangents are clearly \\(y=\\pm2=\\pm b\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "b": 2,
+      "m": 0,
+      "c": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Tilted line",
+   "text": "At \\(m=0.87\\): \\(c=\\sqrt{16(0.75)+4}=4\\). One point only.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "b": 2,
+      "m": 0.87,
+      "c": 4,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Bottom side",
+   "text": "The negative value \\(c=-4\\) touches the other side.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "b": 2,
+      "m": 0.87,
+      "c": -4,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Test the wrong one",
+   "text": "For \\(m=0.25\\) the form \\(\\sqrt{b^2-m^2a^2}\\) gives a line that **cuts** the ellipse. Ellipse **adds**.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "b": 2,
+      "m": 0.25,
+      "c": 2.24,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Your turn",
+   "prompt": "Find the positive \\(c\\) for a tangent of slope 0.5 to \\(\\dfrac{x^2}{2}+\\dfrac{y^2}{16}=1\\). (2 decimals)",
+   "answer": 4.06,
+   "hint": "c² = 2(0.25) + 16.",
+   "explain": "\\(c=\\sqrt{16.5}=4.06\\).",
+   "tolerance": 0.02,
+   "set": {
+    "a": 4,
+    "b": 2,
+    "m": 0.5,
+    "c": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Flat tangent",
+   "prompt": "For \\(a=4\\), \\(b=2\\), what is the positive tangent value of \\(c\\) when \\(m=0\\)?",
+   "answer": 2,
+   "hint": "Top of the ellipse.",
+   "explain": "\\(c=b=2\\).",
+   "tolerance": 0.001,
+   "set": {
+    "a": 4,
+    "b": 2,
+    "m": 0,
+    "c": 5,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "a²m² + b²",
+   "value": "{{(a^2*m^2+b^2)|=2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "c²",
+   "value": "{{c^2|=2}}",
+   "role": "hi"
+  },
+  {
+   "label": "points",
+   "value": "2",
+   "role": "bad",
+   "when": "hide<0.5 && (sqrt((a^2*m^2+b^2))-abs(c)>=0.04)"
+  },
+  {
+   "label": "points",
+   "value": "1",
+   "role": "good",
+   "when": "hide<0.5 && abs(abs(c)-sqrt((a^2*m^2+b^2)))<0.04"
+  },
+  {
+   "label": "points",
+   "value": "0",
+   "role": "str",
+   "when": "hide<0.5 && abs(c)-sqrt((a^2*m^2+b^2))>=0.04"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Condition",
+   "tex": "c=\\pm\\sqrt{a^2m^2+b^2}",
+   "text": "a² is the number under x², b² the number under y²."
+  }
+ ],
+ "takeaways": [
+  "Ellipse adds: c² = a²m² + b².",
+  "Every slope has two tangents."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Check your answer: the quadratic must have a repeated root."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

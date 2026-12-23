@@ -1,0 +1,689 @@
+{
+ "id": "g12-math-c2-balloon",
+ "title": "Balloon: related rates",
+ "summary": "Air enters at a steady 20 ft³/s. Does the radius grow steadily?",
+ "alt": "Balloon: related rates: Air enters at a steady 20 ft³/s. Does the radius grow steadily?",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "tm",
+   "label": "Time (press play)",
+   "type": "clock",
+   "min": 0,
+   "max": 15,
+   "step": 0.1,
+   "speed": 1.5,
+   "loop": "once",
+   "default": 0,
+   "group": "Time"
+  },
+  {
+   "id": "st",
+   "label": "Start at radius",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "r = 1 ft"
+    },
+    {
+     "value": 2,
+     "label": "r = 2 ft"
+    },
+    {
+     "value": 3,
+     "label": "r = 3 ft"
+    },
+    {
+     "value": 4,
+     "label": "r = 4 ft"
+    }
+   ],
+   "default": 1,
+   "group": "Jump"
+  },
+  {
+   "id": "wrong",
+   "label": "Claim: the radius grows steadily",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the rate (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "r": "min(5, cbrt(st^3 + 15*tm/pi))"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "bal",
+   "c": [
+    24,
+    46
+   ],
+   "r": "r*4.2",
+   "role": "flow",
+   "strokeWidth": 3,
+   "fill": "flow",
+   "fillOpacity": 0.18
+  },
+  {
+   "type": "circle",
+   "id": "gh",
+   "c": [
+    24,
+    46
+   ],
+   "r": "min(5.4, st + tm*5/(pi*st^2))*4.2",
+   "role": "bad",
+   "strokeWidth": 2,
+   "fill": false,
+   "dash": [
+    6,
+    6
+   ],
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "rad",
+   "from": [
+    24,
+    46
+   ],
+   "to": [
+    "24+r*4.2",
+    46
+   ],
+   "role": "hi",
+   "strokeWidth": 3
+  },
+  {
+   "type": "point",
+   "id": "cc",
+   "at": [
+    24,
+    46
+   ],
+   "role": "str",
+   "r": 5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "rl",
+   "at": [
+    "24+r*2.1",
+    50
+   ],
+   "text": "r",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "polygon",
+   "id": "pump",
+   "pts": [
+    [
+     18,
+     8
+    ],
+    [
+     30,
+     8
+    ],
+    [
+     30,
+     15
+    ],
+    [
+     18,
+     15
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "hose",
+   "from": [
+    24,
+    15
+   ],
+   "to": [
+    24,
+    "46-r*4.2"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "pl",
+   "at": [
+    24,
+    4
+   ],
+   "text": "pump: 20 ft³ per second",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "mx",
+   "from": [
+    "46+((0)-(0))*1.866667",
+    "12+((0)-(0))*4.615385"
+   ],
+   "to": [
+    "46+((15)-(0))*1.866667",
+    "12+((0)-(0))*4.615385"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "my",
+   "from": [
+    "46+((0)-(0))*1.866667",
+    "12+((0)-(0))*4.615385"
+   ],
+   "to": [
+    "46+((0)-(0))*1.866667",
+    "12+((5.2)-(0))*4.615385"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "mxt0",
+   "from": [
+    "46+((5)-(0))*1.866667",
+    "12+((0)-(0))*4.615385-0.7"
+   ],
+   "to": [
+    "46+((5)-(0))*1.866667",
+    "12+((0)-(0))*4.615385+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "mxn0",
+   "at": [
+    "46+((5)-(0))*1.866667",
+    "12+((0)-(0))*4.615385-3"
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "mxt1",
+   "from": [
+    "46+((10)-(0))*1.866667",
+    "12+((0)-(0))*4.615385-0.7"
+   ],
+   "to": [
+    "46+((10)-(0))*1.866667",
+    "12+((0)-(0))*4.615385+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "mxn1",
+   "at": [
+    "46+((10)-(0))*1.866667",
+    "12+((0)-(0))*4.615385-3"
+   ],
+   "text": "10",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "mxt2",
+   "from": [
+    "46+((15)-(0))*1.866667",
+    "12+((0)-(0))*4.615385-0.7"
+   ],
+   "to": [
+    "46+((15)-(0))*1.866667",
+    "12+((0)-(0))*4.615385+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "mxn2",
+   "at": [
+    "46+((15)-(0))*1.866667",
+    "12+((0)-(0))*4.615385-3"
+   ],
+   "text": "15",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "myt0",
+   "from": [
+    "46+((0)-(0))*1.866667-0.7",
+    "12+((1)-(0))*4.615385"
+   ],
+   "to": [
+    "46+((0)-(0))*1.866667+0.7",
+    "12+((1)-(0))*4.615385"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "myn0",
+   "at": [
+    "46+((0)-(0))*1.866667-3.4",
+    "12+((1)-(0))*4.615385"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "myt1",
+   "from": [
+    "46+((0)-(0))*1.866667-0.7",
+    "12+((3)-(0))*4.615385"
+   ],
+   "to": [
+    "46+((0)-(0))*1.866667+0.7",
+    "12+((3)-(0))*4.615385"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "myn1",
+   "at": [
+    "46+((0)-(0))*1.866667-3.4",
+    "12+((3)-(0))*4.615385"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "myt2",
+   "from": [
+    "46+((0)-(0))*1.866667-0.7",
+    "12+((5)-(0))*4.615385"
+   ],
+   "to": [
+    "46+((0)-(0))*1.866667+0.7",
+    "12+((5)-(0))*4.615385"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "myn2",
+   "at": [
+    "46+((0)-(0))*1.866667-3.4",
+    "12+((5)-(0))*4.615385"
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "mxl",
+   "at": [
+    "46+((15)-(0))*1.866667+4",
+    "12+((0)-(0))*4.615385"
+   ],
+   "text": "t",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "myl",
+   "at": [
+    "46+((0)-(0))*1.866667",
+    "12+((5.2)-(0))*4.615385+3"
+   ],
+   "text": "r",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "rt",
+   "var": "q",
+   "x": "46+((q)-(0))*1.866667",
+   "y": "12+((min(5, cbrt(st^3 + 15*q/pi)))-(0))*4.615385",
+   "domain": [
+    0,
+    15
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "mp",
+   "at": [
+    "46+((tm)-(0))*1.866667",
+    "12+((min(5, cbrt(st^3 + 15*tm/pi)))-(0))*4.615385"
+   ],
+   "role": "hi",
+   "r": 6,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "at": [
+    54,
+    76
+   ],
+   "text": "dr/dt = ?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    40,
+    76
+   ],
+   "text": "dr/dt = 5/(πr²): growth slows",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    40,
+    76
+   ],
+   "text": "steady r growth (red) is wrong",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "il",
+   "at": [
+    62,
+    66
+   ],
+   "text": "ILLUSTRATIVE",
+   "role": "hi",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "il2",
+   "at": [
+    62,
+    61
+   ],
+   "text": "time is sped up",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Steady air",
+   "text": "A pump gives \\(\\dfrac{dV}{dt}=20\\) ft³/s. Press play beside the time slider and watch the radius.",
+   "actions": [
+    {
+     "set": {
+      "tm": 0,
+      "st": 1,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Link the rates",
+   "text": "\\(V=\\dfrac43\\pi r^3\\Rightarrow\\dfrac{dV}{dt}=4\\pi r^2\\dfrac{dr}{dt}\\). So \\(\\dfrac{dr}{dt}=\\dfrac{5}{\\pi r^2}\\).",
+   "actions": [
+    {
+     "set": {
+      "tm": 0,
+      "st": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "At r = 3",
+   "text": "\\(\\dfrac{dr}{dt}=\\dfrac{5}{9\\pi}\\approx0.18\\) ft/s. At \\(r=1\\) it was \\(1.59\\) ft/s.",
+   "actions": [
+    {
+     "set": {
+      "tm": 0,
+      "st": 3,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The wrong idea",
+   "text": "The red circle grows at a steady radius rate. It soon runs ahead of the real balloon.",
+   "actions": [
+    {
+     "set": {
+      "tm": 6,
+      "st": 1,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Find \\(\\dfrac{dr}{dt}\\) when \\(r=3\\) ft.",
+   "answer": 0.177,
+   "hint": "Use 5/(πr²).",
+   "explain": "\\(\\frac{5}{9\\pi}\\approx0.18\\) ft/s.",
+   "tolerance": 0.005,
+   "set": {
+    "st": 3,
+    "tm": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Think",
+   "prompt": "When the balloon is bigger, the radius grows",
+   "options": [
+    {
+     "id": "a",
+     "label": "faster"
+    },
+    {
+     "id": "b",
+     "label": "more slowly"
+    },
+    {
+     "id": "c",
+     "label": "at the same rate"
+    }
+   ],
+   "answer": "b",
+   "hint": "The same air covers a bigger surface.",
+   "explain": "dr/dt is inversely proportional to r².",
+   "set": {
+    "st": 1,
+    "tm": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "r (ft)",
+   "value": "{{r|=2}}",
+   "role": "hi"
+  },
+  {
+   "label": "dr/dt (ft/s)",
+   "value": "{{5/(pi*r^2)|=3}}",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "V (ft³)",
+   "value": "{{4*pi*r^3/3|=1}}",
+   "role": "flow"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Related rates",
+   "tex": "\\frac{dV}{dt}=4\\pi r^2\\frac{dr}{dt}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "A steady volume rate does not give a steady radius rate.",
+  "Differentiate the linking equation first, then substitute."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Write units with the final rate."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

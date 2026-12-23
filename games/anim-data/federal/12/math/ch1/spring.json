@@ -1,0 +1,544 @@
+{
+ "id": "g12-math-c1-spring",
+ "title": "Spring draws the wave",
+ "summary": "A weight moves only up and down, yet its height against time draws a cosine wave.",
+ "world": {
+  "x": [
+   -3.4,
+   9.9
+  ],
+  "y": [
+   -3.3,
+   3.3
+  ],
+  "pad": 8
+ },
+ "roles": {
+  "wave": {
+   "label": "Graph of height",
+   "color": "#2563eb",
+   "text": "Height of the weight plotted against time.",
+   "legend": true
+  },
+  "mass": {
+   "label": "Weight",
+   "color": "#e11d48",
+   "text": "It only moves up and down.",
+   "legend": true
+  },
+  "guide": {
+   "label": "Same height",
+   "color": "#0d9488",
+   "text": "Joins the weight to the pen.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Amplitude a",
+   "min": 0.5,
+   "max": 1.5,
+   "step": 0.1,
+   "default": 1,
+   "role": "mass"
+  },
+  {
+   "id": "b",
+   "label": "Angular speed b",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5,
+   "default": 1,
+   "role": "wave"
+  },
+  {
+   "id": "t",
+   "label": "Time t (press play)",
+   "type": "clock",
+   "min": 0,
+   "max": 12.56,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1.2
+  },
+  {
+   "id": "all",
+   "label": "Show the whole curve",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: sideways",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "rv",
+   "label": "rv",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "to": [
+    8.1,
+    0
+   ],
+   "role": "ink",
+   "arrow": true,
+   "id": "x0",
+   "from": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "segment",
+   "to": [
+    0,
+    2.9
+   ],
+   "role": "ink",
+   "arrow": true,
+   "id": "x1",
+   "from": [
+    0,
+    -2.8
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    8.15,
+    0.45
+   ],
+   "text": "t",
+   "role": "ink",
+   "size": "s",
+   "id": "x2"
+  },
+  {
+   "type": "text",
+   "at": [
+    0.35,
+    2.85
+   ],
+   "text": "y",
+   "role": "ink",
+   "size": "s",
+   "id": "x3"
+  },
+  {
+   "type": "segment",
+   "to": [
+    1.885,
+    0.1
+   ],
+   "role": "ink",
+   "id": "x4",
+   "from": [
+    1.885,
+    -0.1
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    1.885,
+    -0.45
+   ],
+   "text": "π",
+   "role": "muted",
+   "size": "s",
+   "id": "x5"
+  },
+  {
+   "type": "segment",
+   "to": [
+    3.77,
+    0.1
+   ],
+   "role": "ink",
+   "id": "x6",
+   "from": [
+    3.77,
+    -0.1
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    3.77,
+    -0.45
+   ],
+   "text": "2π",
+   "role": "muted",
+   "size": "s",
+   "id": "x7"
+  },
+  {
+   "type": "segment",
+   "to": [
+    5.655,
+    0.1
+   ],
+   "role": "ink",
+   "id": "x8",
+   "from": [
+    5.655,
+    -0.1
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    5.655,
+    -0.45
+   ],
+   "text": "3π",
+   "role": "muted",
+   "size": "s",
+   "id": "x9"
+  },
+  {
+   "type": "segment",
+   "to": [
+    7.54,
+    0.1
+   ],
+   "role": "ink",
+   "id": "x10",
+   "from": [
+    7.54,
+    -0.1
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    7.54,
+    -0.45
+   ],
+   "text": "4π",
+   "role": "muted",
+   "size": "s",
+   "id": "x11"
+  },
+  {
+   "type": "segment",
+   "to": [
+    0.1,
+    1.6
+   ],
+   "role": "ink",
+   "id": "x12",
+   "from": [
+    -0.1,
+    1.6
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    -0.45,
+    1.6
+   ],
+   "text": "1",
+   "role": "muted",
+   "size": "s",
+   "id": "x13"
+  },
+  {
+   "type": "segment",
+   "to": [
+    0.1,
+    -1.6
+   ],
+   "role": "ink",
+   "id": "x14",
+   "from": [
+    -0.1,
+    -1.6
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    -0.45,
+    -1.6
+   ],
+   "text": "−1",
+   "role": "muted",
+   "size": "s",
+   "id": "x15"
+  },
+  {
+   "type": "segment",
+   "to": [
+    -1,
+    3
+   ],
+   "role": "ink",
+   "strokeWidth": 3,
+   "id": "x16",
+   "from": [
+    -3,
+    3
+   ]
+  },
+  {
+   "type": "plot",
+   "x": "-2+0.3*sin(360*7*s)",
+   "y": "3-s*(3-(1.6*a*cos(deg(b*t))))",
+   "var": "s",
+   "domain": [
+    0,
+    1
+   ],
+   "role": "mass",
+   "samples": 500,
+   "strokeWidth": 2.4,
+   "id": "x17"
+  },
+  {
+   "type": "point",
+   "at": [
+    -2,
+    "1.6*a*cos(deg(b*t))"
+   ],
+   "role": "mass",
+   "r": 12,
+   "id": "x18"
+  },
+  {
+   "type": "plot",
+   "fn": "1.6*a*cos(deg(b*x/0.6))",
+   "domain": [
+    0,
+    7.54
+   ],
+   "role": "wave",
+   "samples": 400,
+   "dash": true,
+   "visible": "all",
+   "strokeWidth": 2,
+   "id": "x19"
+  },
+  {
+   "type": "plot",
+   "x": "0.6*s",
+   "y": "1.6*a*cos(deg(b*s))",
+   "var": "s",
+   "domain": [
+    0,
+    "t"
+   ],
+   "role": "wave",
+   "samples": 500,
+   "strokeWidth": 3.4,
+   "id": "x20"
+  },
+  {
+   "type": "segment",
+   "to": [
+    "0.6*t",
+    "1.6*a*cos(deg(b*t))"
+   ],
+   "role": "guide",
+   "dash": true,
+   "id": "x21",
+   "from": [
+    -2,
+    "1.6*a*cos(deg(b*t))"
+   ]
+  },
+  {
+   "type": "point",
+   "at": [
+    "0.6*t",
+    "1.6*a*cos(deg(b*t))"
+   ],
+   "role": "wave",
+   "r": 6,
+   "id": "x22"
+  },
+  {
+   "type": "segment",
+   "to": [
+    -0.9,
+    -3.0
+   ],
+   "role": "mass",
+   "dash": true,
+   "arrow": "both",
+   "visible": "wrong",
+   "id": "x23",
+   "from": [
+    -3.1,
+    -3.0
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    1.3,
+    -3.0
+   ],
+   "text": "✗ not sideways",
+   "role": "mass",
+   "size": "s",
+   "visible": "wrong",
+   "id": "x24"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "t",
+   "value": "{{t|2}} s",
+   "role": "ink"
+  },
+  {
+   "label": "y",
+   "value": "{{a*cos(deg(b*t))|2}}",
+   "role": "mass"
+  },
+  {
+   "label": "Period",
+   "value": "{{2*pi/b|2}} s",
+   "role": "wave",
+   "when": "rv"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Height at time t",
+   "tex": "y(t)=a\\cos(bt)",
+   "text": "No friction here, so the wave never dies. This is an illustrative model."
+  },
+  {
+   "title": "Period",
+   "tex": "T=\\dfrac{2\\pi}{b}",
+   "text": "Time for one complete up and down."
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict first",
+   "text": "The weight goes only **up and down**. If \\(b\\) is doubled, what happens to one full wave? Decide before you press Next.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "t": 0,
+      "all": 0,
+      "wrong": 0,
+      "rv": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Watch it draw",
+   "text": "Press **play** on the time slider. The pen moves right as time passes, so the up and down motion becomes a wave. \\(y(0)=1,\\ y(\\pi/2)=0,\\ y(\\pi)=-1\\).",
+   "actions": [
+    {
+     "set": {
+      "b": 1,
+      "t": 3.14,
+      "rv": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Double b",
+   "text": "Now \\(b=2\\). The period is \\(2\\pi/2=\\pi\\approx 3.14\\) s: **half** of before.",
+   "actions": [
+    {
+     "set": {
+      "b": 2,
+      "t": 6.28,
+      "all": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A common wrong idea",
+   "text": "The wave is **not** the path of the weight. The weight never moves sideways. The sideways direction is **time**.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Double b",
+   "prompt": "If \\(b\\) is doubled, the period",
+   "options": [
+    {
+     "id": "a",
+     "label": "halves"
+    },
+    {
+     "id": "b",
+     "label": "doubles"
+    },
+    {
+     "id": "c",
+     "label": "stays the same"
+    },
+    {
+     "id": "d",
+     "label": "becomes four times"
+    }
+   ],
+   "answer": "a",
+   "hint": "Use \\(T=2\\pi/b\\).",
+   "explain": "A faster spring finishes each wave in half the time."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Set the period",
+   "prompt": "What value of \\(b\\) makes the period equal to \\(\\pi\\) seconds?",
+   "answer": 2,
+   "hint": "Solve \\(2\\pi/b=\\pi\\).",
+   "explain": "\\(b=2\\).",
+   "tolerance": 0.01
+  }
+ ],
+ "takeaways": [
+  "**Height against time** gives a cosine wave.",
+  "**Period = 2π ÷ b.** Bigger b means a faster wave.",
+  "The graph is not the path of the object."
+ ],
+ "autoGrid": false,
+ "uiDefaults": {
+  "angles": false
+ },
+ "challengeIntro": "Test yourself. Move the sliders if you need to check.",
+ "alt": "Spring draws the wave: A weight moves only up and down, yet its height against time draws a cosine wave."
+}

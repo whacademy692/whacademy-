@@ -1,0 +1,626 @@
+{
+ "id": "g12-math-c2-best-fence",
+ "title": "Best fence",
+ "summary": "A 1500 m² plot with one divider. Which width x needs the least fence?",
+ "alt": "Best fence: A 1500 m² plot with one divider. Which width x needs the least fence?",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   93
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Width x (m)",
+   "min": 20,
+   "max": 100,
+   "step": 0.5,
+   "default": 20,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "sq",
+   "label": "Claim: a square is best",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "showMin",
+   "label": "Show the least value",
+   "type": "toggle",
+   "default": 0,
+   "group": "Show"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the graph (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "w": "(sq>0.5 ? sqrt(1500) : x)",
+  "dep": "1500/w"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "plot",
+   "pts": [
+    [
+     "14+(0)*0.52",
+     "54+(0)*0.3224"
+    ],
+    [
+     "14+(w)*0.52",
+     "54+(0)*0.3224"
+    ],
+    [
+     "14+(w)*0.52",
+     "54+(dep)*0.3224"
+    ],
+    [
+     "14+(0)*0.52",
+     "54+(dep)*0.3224"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.14,
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "div",
+   "from": [
+    "14+(w/2)*0.52",
+    "54+(0)*0.3224"
+   ],
+   "to": [
+    "14+(w/2)*0.52",
+    "54+(dep)*0.3224"
+   ],
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "text",
+   "id": "wl",
+   "at": [
+    "14+(w/2)*0.52",
+    50
+   ],
+   "text": "x = {{w|=1}} m",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "dl",
+   "at": [
+    8,
+    "54+(dep/2)*0.3224"
+   ],
+   "text": "y",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ar",
+   "at": [
+    40,
+    83
+   ],
+   "text": "area stays 1500 m²",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    "14+((20)-(20))*0.75",
+    "8+((150)-(150))*0.261538"
+   ],
+   "to": [
+    "14+((100)-(20))*0.75",
+    "8+((150)-(150))*0.261538"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    "14+((20)-(20))*0.75",
+    "8+((150)-(150))*0.261538"
+   ],
+   "to": [
+    "14+((20)-(20))*0.75",
+    "8+((280)-(150))*0.261538"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axt0",
+   "from": [
+    "14+((40)-(20))*0.75",
+    "8+((150)-(150))*0.261538-0.7"
+   ],
+   "to": [
+    "14+((40)-(20))*0.75",
+    "8+((150)-(150))*0.261538+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "axn0",
+   "at": [
+    "14+((40)-(20))*0.75",
+    "8+((150)-(150))*0.261538-3"
+   ],
+   "text": "40",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axt1",
+   "from": [
+    "14+((60)-(20))*0.75",
+    "8+((150)-(150))*0.261538-0.7"
+   ],
+   "to": [
+    "14+((60)-(20))*0.75",
+    "8+((150)-(150))*0.261538+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "axn1",
+   "at": [
+    "14+((60)-(20))*0.75",
+    "8+((150)-(150))*0.261538-3"
+   ],
+   "text": "60",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axt2",
+   "from": [
+    "14+((80)-(20))*0.75",
+    "8+((150)-(150))*0.261538-0.7"
+   ],
+   "to": [
+    "14+((80)-(20))*0.75",
+    "8+((150)-(150))*0.261538+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "axn2",
+   "at": [
+    "14+((80)-(20))*0.75",
+    "8+((150)-(150))*0.261538-3"
+   ],
+   "text": "80",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axt3",
+   "from": [
+    "14+((100)-(20))*0.75",
+    "8+((150)-(150))*0.261538-0.7"
+   ],
+   "to": [
+    "14+((100)-(20))*0.75",
+    "8+((150)-(150))*0.261538+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "axn3",
+   "at": [
+    "14+((100)-(20))*0.75",
+    "8+((150)-(150))*0.261538-3"
+   ],
+   "text": "100",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ayt0",
+   "from": [
+    "14+((20)-(20))*0.75-0.7",
+    "8+((190)-(150))*0.261538"
+   ],
+   "to": [
+    "14+((20)-(20))*0.75+0.7",
+    "8+((190)-(150))*0.261538"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "ayn0",
+   "at": [
+    "14+((20)-(20))*0.75-3.4",
+    "8+((190)-(150))*0.261538"
+   ],
+   "text": "190",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ayt1",
+   "from": [
+    "14+((20)-(20))*0.75-0.7",
+    "8+((230)-(150))*0.261538"
+   ],
+   "to": [
+    "14+((20)-(20))*0.75+0.7",
+    "8+((230)-(150))*0.261538"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "ayn1",
+   "at": [
+    "14+((20)-(20))*0.75-3.4",
+    "8+((230)-(150))*0.261538"
+   ],
+   "text": "230",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ayt2",
+   "from": [
+    "14+((20)-(20))*0.75-0.7",
+    "8+((270)-(150))*0.261538"
+   ],
+   "to": [
+    "14+((20)-(20))*0.75+0.7",
+    "8+((270)-(150))*0.261538"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "ayn2",
+   "at": [
+    "14+((20)-(20))*0.75-3.4",
+    "8+((270)-(150))*0.261538"
+   ],
+   "text": "270",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "axl",
+   "at": [
+    "14+((100)-(20))*0.75+6.5",
+    "8+((150)-(150))*0.261538"
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ayl",
+   "at": [
+    "14+((20)-(20))*0.75",
+    "8+((280)-(150))*0.261538+3"
+   ],
+   "text": "L",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "L",
+   "var": "q",
+   "x": "14+((q)-(20))*0.75",
+   "y": "8+((2*q+4500/q)-(150))*0.261538",
+   "domain": [
+    20,
+    100
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "Lp",
+   "at": [
+    "14+((w)-(20))*0.75",
+    "8+((2*w+4500/w)-(150))*0.261538"
+   ],
+   "role": "hi",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "mn",
+   "from": [
+    "14+((20)-(20))*0.75",
+    "8+((2*sqrt(2250)+4500/sqrt(2250))-(150))*0.261538"
+   ],
+   "to": [
+    "14+((100)-(20))*0.75",
+    "8+((2*sqrt(2250)+4500/sqrt(2250))-(150))*0.261538"
+   ],
+   "role": "good",
+   "strokeWidth": 1.5,
+   "visible": "hide<0.5 && showMin>0.5",
+   "dash": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "text",
+   "id": "sqt",
+   "at": [
+    40,
+    90
+   ],
+   "text": "square: L = 193.6, not the least",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sq>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Fixed area",
+   "text": "The plot has \\(xy=1500\\). The fence has two sides of length \\(x\\) and three of length \\(y\\): \\(L=2x+3y\\).",
+   "actions": [
+    {
+     "set": {
+      "x": 20,
+      "sq": 0,
+      "showMin": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Try widths",
+   "text": "Drag \\(x\\). A very narrow and a very wide plot both waste fence.",
+   "actions": [
+    {
+     "set": {
+      "x": 60,
+      "sq": 0,
+      "showMin": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "One variable",
+   "text": "\\(L(x)=2x+\\dfrac{4500}{x}\\), so \\(L'(x)=2-\\dfrac{4500}{x^2}=0\\Rightarrow x=15\\sqrt{10}\\approx47.4\\).",
+   "actions": [
+    {
+     "set": {
+      "x": 47.5,
+      "sq": 0,
+      "showMin": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The square is not best",
+   "text": "A square \\(x=y=38.7\\) needs \\(193.6\\) m. The least is \\(189.7\\) m, because the divider adds a third \\(y\\) side.",
+   "actions": [
+    {
+     "set": {
+      "x": 20,
+      "sq": 1,
+      "showMin": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Which width \\(x\\) gives the least fence? (nearest 0.1 m)",
+   "answer": 47.4,
+   "hint": "Set L′(x) = 0.",
+   "explain": "\\(x=\\sqrt{2250}\\approx47.4\\).",
+   "tolerance": 1,
+   "set": {
+    "x": 20,
+    "sq": 0,
+    "showMin": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Least length",
+   "prompt": "What is the least length of fence, in metres?",
+   "answer": 189.7,
+   "hint": "Put the best x into L.",
+   "explain": "\\(L\\approx189.7\\).",
+   "tolerance": 0.2,
+   "set": {
+    "x": 47.5,
+    "sq": 0,
+    "showMin": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "x",
+   "value": "{{w|=1}}",
+   "role": "hi"
+  },
+  {
+   "label": "y",
+   "value": "{{dep|=1}}",
+   "role": "flow"
+  },
+  {
+   "label": "L",
+   "value": "{{2*w+4500/w|=1}}",
+   "role": "good"
+  },
+  {
+   "label": "L′(x)",
+   "value": "{{2-4500/w^2|=2}}",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Optimise",
+   "tex": "L(x)=2x+\\frac{4500}{x},\\qquad L'(x)=0",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Write the quantity in one variable before differentiating.",
+  "Check that the critical value really gives a minimum."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "State the dimensions and the units in the final answer."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "14+((w)-(20))*0.75",
+    "8+((2*w+4500/w)-(150))*0.261538"
+   ],
+   "role": "hi",
+   "label": "Drag x",
+   "visible": "sq<0.5",
+   "drag": {
+    "x": "20+(px-14)/0.75"
+   }
+  }
+ ]
+}

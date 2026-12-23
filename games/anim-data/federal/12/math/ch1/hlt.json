@@ -1,0 +1,396 @@
+{
+ "id": "g12-math-c1-hlt",
+ "title": "Laser line test",
+ "summary": "A function is one-one only if no horizontal line meets its graph twice.",
+ "world": {
+  "x": [
+   "if(fn==4,-5.6,-3.4)",
+   "if(fn==1,8.6,if(fn==4,5.6,3.4))"
+  ],
+  "y": [
+   -2.8,
+   5.6
+  ],
+  "pad": 8
+ },
+ "roles": {
+  "cv": {
+   "label": "The graph",
+   "color": "#2563eb",
+   "text": "The function being tested.",
+   "legend": true
+  },
+  "ln": {
+   "label": "Test line",
+   "color": "#e11d48",
+   "text": "The horizontal line y = k.",
+   "legend": true
+  },
+  "hit": {
+   "label": "Hits",
+   "color": "#d97706",
+   "text": "Where the line meets the graph.",
+   "legend": true
+  },
+  "vl": {
+   "label": "Vertical line",
+   "color": "#94a3b8",
+   "text": "Only tests whether it is a function.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "fn",
+   "label": "Choose a function",
+   "type": "choice",
+   "default": 2,
+   "options": [
+    {
+     "value": 1,
+     "label": "x − 3"
+    },
+    {
+     "value": 2,
+     "label": "x² − 1"
+    },
+    {
+     "value": 3,
+     "label": "x³"
+    },
+    {
+     "value": 4,
+     "label": "|x|"
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "label": "Height of the line k",
+   "min": -2,
+   "max": 5,
+   "step": 0.5,
+   "default": 2,
+   "role": "ln"
+  },
+  {
+   "id": "vert",
+   "label": "Show a vertical line",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "rv",
+   "label": "rv",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "axes",
+   "step": 1,
+   "role": "ink",
+   "id": "x0"
+  },
+  {
+   "type": "plot",
+   "fn": "x-3",
+   "domain": [
+    0.3,
+    8.4
+   ],
+   "role": "cv",
+   "samples": 400,
+   "visible": "fn==1",
+   "strokeWidth": 3.4,
+   "id": "x1"
+  },
+  {
+   "type": "plot",
+   "fn": "x^2-1",
+   "domain": [
+    -2.55,
+    2.55
+   ],
+   "role": "cv",
+   "samples": 400,
+   "visible": "fn==2",
+   "strokeWidth": 3.4,
+   "id": "x2"
+  },
+  {
+   "type": "plot",
+   "fn": "x^3",
+   "domain": [
+    -1.4,
+    1.76
+   ],
+   "role": "cv",
+   "samples": 400,
+   "visible": "fn==3",
+   "strokeWidth": 3.4,
+   "id": "x3"
+  },
+  {
+   "type": "plot",
+   "fn": "abs(x)",
+   "domain": [
+    -5.4,
+    5.4
+   ],
+   "role": "cv",
+   "samples": 400,
+   "visible": "fn==4",
+   "strokeWidth": 3.4,
+   "id": "x4"
+  },
+  {
+   "type": "plot",
+   "fn": "k",
+   "domain": [
+    "if(fn==4,-5.6,-3.4)",
+    "if(fn==1,8.6,if(fn==4,5.6,3.4))"
+   ],
+   "role": "ln",
+   "samples": 400,
+   "strokeWidth": 2.6,
+   "id": "x5"
+  },
+  {
+   "type": "point",
+   "at": [
+    "k+3",
+    "k"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "fn==1",
+   "id": "x6"
+  },
+  {
+   "type": "point",
+   "at": [
+    "sqrt(max(k+1,0))",
+    "k"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "fn==2 && k>=-1",
+   "id": "x7"
+  },
+  {
+   "type": "point",
+   "at": [
+    "-sqrt(max(k+1,0))",
+    "k"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "fn==2 && k>-1",
+   "id": "x8"
+  },
+  {
+   "type": "point",
+   "at": [
+    "cbrt(k)",
+    "k"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "fn==3",
+   "id": "x9"
+  },
+  {
+   "type": "point",
+   "at": [
+    "k",
+    "k"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "fn==4 && k>=0",
+   "id": "x10"
+  },
+  {
+   "type": "point",
+   "at": [
+    "-k",
+    "k"
+   ],
+   "role": "hit",
+   "r": 8,
+   "visible": "fn==4 && k>0",
+   "id": "x11"
+  },
+  {
+   "type": "segment",
+   "to": [
+    1,
+    5.4
+   ],
+   "role": "vl",
+   "dash": true,
+   "visible": "vert",
+   "strokeWidth": 3,
+   "id": "x12",
+   "from": [
+    1,
+    -2.6
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    2.3,
+    5.1
+   ],
+   "text": "vertical",
+   "role": "vl",
+   "size": "s",
+   "visible": "vert",
+   "id": "x13"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Hits on this line",
+   "value": "{{if(fn==2, if(k>-1,2,if(k<-1,0,1)), if(fn==4, if(k>0,2,if(k<0,0,1)), 1))|int}}",
+   "role": "hit",
+   "when": "rv"
+  },
+  {
+   "label": "Whole function",
+   "value": "one-one",
+   "role": "cv",
+   "when": "rv && (fn==1 || fn==3)"
+  },
+  {
+   "label": "Whole function",
+   "value": "not one-one",
+   "role": "ln",
+   "when": "rv && (fn==2 || fn==4)"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "One-one",
+   "tex": "f(x_1)=f(x_2)\\implies x_1=x_2",
+   "text": "Different inputs give different outputs."
+  },
+  {
+   "title": "Line test",
+   "tex": "y=k",
+   "text": "If even one horizontal line meets the graph twice, the function is not one-one."
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict first",
+   "text": "For \\(f(x)=x^2-1\\), how many times will the line \\(y=3\\) meet the graph?",
+   "actions": [
+    {
+     "set": {
+      "fn": 2,
+      "k": 3,
+      "vert": 0,
+      "rv": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Two hits",
+   "text": "Solve \\(x^2-1=3\\): \\(x=\\pm2\\). Two different inputs give the same output, so it is **not** one-one.",
+   "actions": [
+    {
+     "set": {
+      "rv": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Move the line",
+   "text": "At \\(k=-1\\) there is only one hit. One good line is **not enough**: the test needs **every** horizontal line.",
+   "actions": [
+    {
+     "set": {
+      "k": -1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Now try x − 3",
+   "text": "Every horizontal line meets this graph exactly once, so it is one-one.",
+   "actions": [
+    {
+     "set": {
+      "fn": 1,
+      "k": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Do not mix the tests",
+   "text": "A **vertical** line only checks whether the graph is a function. A **horizontal** line checks whether it is one-one.",
+   "actions": [
+    {
+     "set": {
+      "fn": 2,
+      "k": 3,
+      "vert": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Count the hits",
+   "prompt": "How many times does \\(y=3\\) meet \\(y=x^2-1\\)?",
+   "answer": 2,
+   "hint": "Solve \\(x^2=4\\).",
+   "explain": "Two: \\(x=-2\\) and \\(x=2\\).",
+   "tolerance": 0.01
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Exactly one hit",
+   "prompt": "Find the value of \\(k\\) for which \\(y=k\\) meets \\(y=x^2-1\\) only once.",
+   "answer": -1,
+   "hint": "Look at the lowest point of the curve.",
+   "explain": "The vertex is at \\((0,-1)\\), so \\(k=-1\\).",
+   "tolerance": 0.01
+  }
+ ],
+ "takeaways": [
+  "**Horizontal line test** checks one-one.",
+  "**Vertical line test** checks function.",
+  "x³ and x − 3 are one-one; x² and |x| are not."
+ ],
+ "autoGrid": false,
+ "uiDefaults": {
+  "angles": false
+ },
+ "challengeIntro": "Test yourself. Move the sliders if you need to check.",
+ "alt": "Laser line test: A function is one-one only if no horizontal line meets its graph twice."
+}

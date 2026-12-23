@@ -1,0 +1,572 @@
+{
+ "id": "g12-math-c2-open-box",
+ "title": "Open box with least material",
+ "summary": "A square-based open box holds 32000 cm³. Which base uses the least material?",
+ "alt": "Open box with least material: A square-based open box holds 32000 cm³. Which base uses the least material?",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   96
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Base edge x (cm)",
+   "min": 20,
+   "max": 70,
+   "step": 1,
+   "default": 20,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "view",
+   "label": "View",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "Iso"
+    },
+    {
+     "value": 2,
+     "label": "Front"
+    },
+    {
+     "value": 3,
+     "label": "Top"
+    }
+   ],
+   "default": 1,
+   "group": "View"
+  },
+  {
+   "id": "cube",
+   "label": "Claim: a cube is best",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the formula (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "b": "(cube>0.5 ? cbrt(32000) : x)",
+  "hh": "32000/b^2"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "base",
+   "pts": [
+    [
+     "40+((0)-(0))*0.41",
+     "18+((0)+(0))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((b)-(0))*0.41",
+     "18+((b)+(0))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((b)-(b))*0.41",
+     "18+((b)+(b))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((0)-(b))*0.41",
+     "18+((0)+(b))*0.205+(0)*0.45"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2,
+   "visible": "view==1"
+  },
+  {
+   "type": "polygon",
+   "id": "bk1",
+   "pts": [
+    [
+     "40+((0)-(b))*0.41",
+     "18+((0)+(b))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((b)-(b))*0.41",
+     "18+((b)+(b))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((b)-(b))*0.41",
+     "18+((b)+(b))*0.205+(hh)*0.45"
+    ],
+    [
+     "40+((0)-(b))*0.41",
+     "18+((0)+(b))*0.205+(hh)*0.45"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2,
+   "visible": "view==1"
+  },
+  {
+   "type": "polygon",
+   "id": "bk2",
+   "pts": [
+    [
+     "40+((b)-(0))*0.41",
+     "18+((b)+(0))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((b)-(b))*0.41",
+     "18+((b)+(b))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((b)-(b))*0.41",
+     "18+((b)+(b))*0.205+(hh)*0.45"
+    ],
+    [
+     "40+((b)-(0))*0.41",
+     "18+((b)+(0))*0.205+(hh)*0.45"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.45,
+   "strokeWidth": 2,
+   "visible": "view==1"
+  },
+  {
+   "type": "polygon",
+   "id": "fr1",
+   "pts": [
+    [
+     "40+((0)-(0))*0.41",
+     "18+((0)+(0))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((b)-(0))*0.41",
+     "18+((b)+(0))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((b)-(0))*0.41",
+     "18+((b)+(0))*0.205+(hh)*0.45"
+    ],
+    [
+     "40+((0)-(0))*0.41",
+     "18+((0)+(0))*0.205+(hh)*0.45"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2,
+   "visible": "view==1"
+  },
+  {
+   "type": "polygon",
+   "id": "fr2",
+   "pts": [
+    [
+     "40+((0)-(0))*0.41",
+     "18+((0)+(0))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((0)-(b))*0.41",
+     "18+((0)+(b))*0.205+(0)*0.45"
+    ],
+    [
+     "40+((0)-(b))*0.41",
+     "18+((0)+(b))*0.205+(hh)*0.45"
+    ],
+    [
+     "40+((0)-(0))*0.41",
+     "18+((0)+(0))*0.205+(hh)*0.45"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.18,
+   "strokeWidth": 2,
+   "visible": "view==1"
+  },
+  {
+   "type": "polygon",
+   "id": "ff",
+   "pts": [
+    [
+     "40+((0)-b/2)*0.65",
+     "18+(0)*0.65"
+    ],
+    [
+     "40+((b)-b/2)*0.65",
+     "18+(0)*0.65"
+    ],
+    [
+     "40+((b)-b/2)*0.65",
+     "18+(hh)*0.65"
+    ],
+    [
+     "40+((0)-b/2)*0.65",
+     "18+(hh)*0.65"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2,
+   "visible": "view==2"
+  },
+  {
+   "type": "polygon",
+   "id": "tt",
+   "pts": [
+    [
+     "40+((0)-b/2)*0.8",
+     "44+((0)-b/2)*0.8"
+    ],
+    [
+     "40+((b)-b/2)*0.8",
+     "44+((0)-b/2)*0.8"
+    ],
+    [
+     "40+((b)-b/2)*0.8",
+     "44+((b)-b/2)*0.8"
+    ],
+    [
+     "40+((0)-b/2)*0.8",
+     "44+((b)-b/2)*0.8"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2,
+   "visible": "view==3"
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    "40+b*0.275",
+    "12+b*0.1"
+   ],
+   "text": "x",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "view==1"
+  },
+  {
+   "type": "text",
+   "id": "lh",
+   "at": [
+    "40-b*0.41-4",
+    "18+b*0.205+hh*0.225"
+   ],
+   "text": "h",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "view==1"
+  },
+  {
+   "type": "text",
+   "id": "flb",
+   "at": [
+    40,
+    13
+   ],
+   "text": "x",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "view==2"
+  },
+  {
+   "type": "text",
+   "id": "flh",
+   "at": [
+    "40-b*0.325-4",
+    "18+hh*0.325"
+   ],
+   "text": "h",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "view==2"
+  },
+  {
+   "type": "text",
+   "id": "tlb",
+   "at": [
+    40,
+    "44-b*0.4-4"
+   ],
+   "text": "x",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "view==3"
+  },
+  {
+   "type": "text",
+   "id": "tlh",
+   "at": [
+    40,
+    "44+b*0.4+4"
+   ],
+   "text": "top view: open",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "view==3"
+  },
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    40,
+    92
+   ],
+   "text": "V = x²h = 32000 cm³",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q",
+   "at": [
+    40,
+    85
+   ],
+   "text": "best base x = ?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "s1",
+   "at": [
+    40,
+    85
+   ],
+   "text": "material S = x² + 128000/x",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && cube<0.5"
+  },
+  {
+   "type": "text",
+   "id": "s2",
+   "at": [
+    40,
+    85
+   ],
+   "text": "cube: S = 5040, not the least",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "cube>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Same volume",
+   "text": "Every box here holds \\(32000\\) cm³, so \\(h=\\dfrac{32000}{x^2}\\). The box has no lid.",
+   "actions": [
+    {
+     "set": {
+      "x": 20,
+      "view": 1,
+      "cube": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A wide box",
+   "text": "At \\(x=60\\) the box is low and wide. Compare the material with the tall thin box.",
+   "actions": [
+    {
+     "set": {
+      "x": 60,
+      "view": 1,
+      "cube": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The best base",
+   "text": "\\(S=x^2+\\dfrac{128000}{x}\\), \\(S'=2x-\\dfrac{128000}{x^2}=0\\Rightarrow x=40\\). Then \\(h=20\\) and \\(S=4800\\) cm².",
+   "actions": [
+    {
+     "set": {
+      "x": 40,
+      "view": 1,
+      "cube": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Not a cube",
+   "text": "A cube of the same volume needs about \\(5040\\) cm². An open box is best when \\(h\\) is half of \\(x\\).",
+   "actions": [
+    {
+     "set": {
+      "x": 20,
+      "view": 1,
+      "cube": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Which base edge \\(x\\) (cm) uses the least material?",
+   "answer": 40,
+   "hint": "Solve S′(x) = 0.",
+   "explain": "\\(x^3=64000\\Rightarrow x=40\\).",
+   "tolerance": 1,
+   "set": {
+    "x": 20,
+    "view": 1,
+    "cube": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Compute",
+   "prompt": "Find \\(S\\) (cm²) when \\(x=50\\).",
+   "answer": 5060,
+   "hint": "S = x² + 128000/x.",
+   "explain": "\\(2500+2560=5060\\).",
+   "tolerance": 0.5,
+   "set": {
+    "x": 50,
+    "view": 1,
+    "cube": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "x (cm)",
+   "value": "{{b|=1}}",
+   "role": "hi"
+  },
+  {
+   "label": "h (cm)",
+   "value": "{{hh|=1}}",
+   "role": "flow"
+  },
+  {
+   "label": "S (cm²)",
+   "value": "{{b^2+128000/b|int}}",
+   "role": "good"
+  },
+  {
+   "label": "V (cm³)",
+   "value": "32000",
+   "role": "flow"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Surface area",
+   "tex": "S=x^2+4xh=x^2+\\frac{128000}{x}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "A fixed volume can use very different amounts of material.",
+  "The open box of least area has h = x/2."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "An open box has one base and four sides."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

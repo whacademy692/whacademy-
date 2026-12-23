@@ -1,0 +1,856 @@
+{
+ "id": "g12-math-c7-hyper",
+ "title": "Difference of distances makes two branches",
+ "summary": "Move a point on a hyperbola: the difference of its focal distances never changes.",
+ "alt": "Difference of distances makes two branches: Move a point on a hyperbola: the difference of its focal distances never changes.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a (with the positive term)",
+   "min": 1,
+   "max": 5,
+   "step": 0.5,
+   "default": 3,
+   "group": "Values"
+  },
+  {
+   "id": "b",
+   "label": "b",
+   "min": 1,
+   "max": 5,
+   "step": 0.5,
+   "default": 4,
+   "group": "Values"
+  },
+  {
+   "id": "tp",
+   "label": "Position of P",
+   "min": -60,
+   "max": 60,
+   "step": 2,
+   "default": 40,
+   "group": "Values",
+   "role": "bad"
+  },
+  {
+   "id": "sd",
+   "label": "Branch",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "first"
+    },
+    {
+     "value": -1,
+     "label": "second"
+    }
+   ],
+   "default": 1,
+   "group": "Values"
+  },
+  {
+   "id": "vt",
+   "label": "Opens",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "left and right"
+    },
+    {
+     "value": 2,
+     "label": "up and down"
+    }
+   ],
+   "default": 1,
+   "group": "Values"
+  },
+  {
+   "id": "box",
+   "label": "Show the box and asymptotes",
+   "type": "toggle",
+   "default": 0,
+   "group": "Show"
+  },
+  {
+   "id": "wrong",
+   "label": "Swap a and b",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "cc": "sqrt(a^2+b^2)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "45+(-10.125)*3.555556",
+    "36+(0)*3.555556"
+   ],
+   "to": [
+    "45+(10.125)*3.555556",
+    "36+(0)*3.555556"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "45+(0)*3.555556",
+    "36+(-9)*3.555556"
+   ],
+   "to": [
+    "45+(0)*3.555556",
+    "36+(9)*3.555556"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx1",
+   "from": [
+    "45+(3)*3.555556",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(3)*3.555556",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx1",
+   "at": [
+    "45+(3)*3.555556",
+    "36-2.8"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty1",
+   "from": [
+    "45-0.6",
+    "36+(3)*3.555556"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(3)*3.555556"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny1",
+   "at": [
+    "45-3.4",
+    "36+(3)*3.555556"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx2",
+   "from": [
+    "45+(-3)*3.555556",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-3)*3.555556",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx2",
+   "at": [
+    "45+(-3)*3.555556",
+    "36-2.8"
+   ],
+   "text": "−3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty2",
+   "from": [
+    "45-0.6",
+    "36+(-3)*3.555556"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-3)*3.555556"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny2",
+   "at": [
+    "45-3.4",
+    "36+(-3)*3.555556"
+   ],
+   "text": "−3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx3",
+   "from": [
+    "45+(6)*3.555556",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(6)*3.555556",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx3",
+   "at": [
+    "45+(6)*3.555556",
+    "36-2.8"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty3",
+   "from": [
+    "45-0.6",
+    "36+(6)*3.555556"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(6)*3.555556"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny3",
+   "at": [
+    "45-3.4",
+    "36+(6)*3.555556"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx4",
+   "from": [
+    "45+(-6)*3.555556",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-6)*3.555556",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx4",
+   "at": [
+    "45+(-6)*3.555556",
+    "36-2.8"
+   ],
+   "text": "−6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty4",
+   "from": [
+    "45-0.6",
+    "36+(-6)*3.555556"
+   ],
+   "to": [
+    "45+0.6",
+    "36+(-6)*3.555556"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny4",
+   "at": [
+    "45-3.4",
+    "36+(-6)*3.555556"
+   ],
+   "text": "−6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx5",
+   "from": [
+    "45+(9)*3.555556",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(9)*3.555556",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx5",
+   "at": [
+    "45+(9)*3.555556",
+    "36-2.8"
+   ],
+   "text": "9",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx6",
+   "from": [
+    "45+(-9)*3.555556",
+    "36-0.6"
+   ],
+   "to": [
+    "45+(-9)*3.555556",
+    "36+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx6",
+   "at": [
+    "45+(-9)*3.555556",
+    "36-2.8"
+   ],
+   "text": "−9",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "h1",
+   "var": "q",
+   "x": "45+(if(abs(if(vt==1, (1)*a/cos(q), b*tan(q)))<=10.125 && abs(if(vt==1, b*tan(q), (1)*a/cos(q)))<=9, if(vt==1, (1)*a/cos(q), b*tan(q)), 0/0))*3.555556",
+   "y": "36+(if(vt==1, b*tan(q), (1)*a/cos(q)))*3.555556",
+   "domain": [
+    -78,
+    78
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "plot",
+   "id": "h2",
+   "var": "q",
+   "x": "45+(if(abs(if(vt==1, (0-1)*a/cos(q), b*tan(q)))<=10.125 && abs(if(vt==1, b*tan(q), (0-1)*a/cos(q)))<=9, if(vt==1, (0-1)*a/cos(q), b*tan(q)), 0/0))*3.555556",
+   "y": "36+(if(vt==1, b*tan(q), (0-1)*a/cos(q)))*3.555556",
+   "domain": [
+    -78,
+    78
+   ],
+   "samples": 360,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "plot",
+   "id": "as1",
+   "var": "q",
+   "x": "45+(if(abs(q)<=10.125 && abs((if(vt==1, b/a, a/b))*q+(0))<=9, q, 0/0))*3.555556",
+   "y": "36+((if(vt==1, b/a, a/b))*q+(0))*3.555556",
+   "domain": [
+    -10.125,
+    10.125
+   ],
+   "samples": 600,
+   "role": "str",
+   "strokeWidth": 1.8,
+   "visible": "box>0.5",
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "as2",
+   "var": "q",
+   "x": "45+(if(abs(q)<=10.125 && abs((0-(if(vt==1, b/a, a/b)))*q+(0))<=9, q, 0/0))*3.555556",
+   "y": "36+((0-(if(vt==1, b/a, a/b)))*q+(0))*3.555556",
+   "domain": [
+    -10.125,
+    10.125
+   ],
+   "samples": 600,
+   "role": "str",
+   "strokeWidth": 1.8,
+   "visible": "box>0.5",
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "polygon",
+   "id": "bx",
+   "pts": [
+    [
+     "45+(if(vt==1,a,b))*3.555556",
+     "36+(if(vt==1,b,a))*3.555556"
+    ],
+    [
+     "45+(0-if(vt==1,a,b))*3.555556",
+     "36+(if(vt==1,b,a))*3.555556"
+    ],
+    [
+     "45+(0-if(vt==1,a,b))*3.555556",
+     "36+(0-if(vt==1,b,a))*3.555556"
+    ],
+    [
+     "45+(if(vt==1,a,b))*3.555556",
+     "36+(0-if(vt==1,b,a))*3.555556"
+    ]
+   ],
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.1,
+   "strokeWidth": 1.5,
+   "visible": "box>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "r1",
+   "from": [
+    "45+(if(vt==1, 0-cc, 0))*3.555556",
+    "36+(if(vt==1, 0, 0-cc))*3.555556"
+   ],
+   "to": [
+    "45+(if(vt==1, (sd)*a/cos(tp), b*tan(tp)))*3.555556",
+    "36+(if(vt==1, b*tan(tp), (sd)*a/cos(tp)))*3.555556"
+   ],
+   "role": "hi",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "r2",
+   "from": [
+    "45+(if(vt==1, cc, 0))*3.555556",
+    "36+(if(vt==1, 0, cc))*3.555556"
+   ],
+   "to": [
+    "45+(if(vt==1, (sd)*a/cos(tp), b*tan(tp)))*3.555556",
+    "36+(if(vt==1, b*tan(tp), (sd)*a/cos(tp)))*3.555556"
+   ],
+   "role": "good",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "point",
+   "id": "F1",
+   "at": [
+    "45+(if(vt==1, 0-cc, 0))*3.555556",
+    "36+(if(vt==1, 0, 0-cc))*3.555556"
+   ],
+   "role": "str",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "F2",
+   "at": [
+    "45+(if(vt==1, cc, 0))*3.555556",
+    "36+(if(vt==1, 0, cc))*3.555556"
+   ],
+   "role": "str",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "Pp",
+   "at": [
+    "45+(if(vt==1, (sd)*a/cos(tp), b*tan(tp)))*3.555556",
+    "36+(if(vt==1, b*tan(tp), (sd)*a/cos(tp)))*3.555556"
+   ],
+   "role": "bad",
+   "r": 8,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    75
+   ],
+   "text": "|PF₁ − PF₂| stays the same",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    75
+   ],
+   "text": "a and b swapped: wrong vertices",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "plot",
+   "id": "wh",
+   "var": "q",
+   "x": "45+(if(abs(a*0+b/cos(q))<=10.125 && abs(a*tan(q))<=9, a*0+b/cos(q), 0/0))*3.555556",
+   "y": "36+(a*tan(q))*3.555556",
+   "domain": [
+    -78,
+    78
+   ],
+   "samples": 360,
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "wrong>0.5 && vt==1",
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "wh2",
+   "var": "q",
+   "x": "45+(if(abs(0-b/cos(q))<=10.125 && abs(a*tan(q))<=9, 0-b/cos(q), 0/0))*3.555556",
+   "y": "36+(a*tan(q))*3.555556",
+   "domain": [
+    -78,
+    78
+   ],
+   "samples": 360,
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "wrong>0.5 && vt==1",
+   "dash": [
+    6,
+    5
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Two branches",
+   "text": "Here \\(a=3\\), \\(b=4\\), so \\(c=\\sqrt{9+16}=5\\). P is on the right branch.",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 4,
+      "tp": 40,
+      "sd": 1,
+      "vt": 1,
+      "box": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The difference",
+   "text": "\\(|PF_1-PF_2|=6=2a\\). Move P, then change the branch: still \\(6\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 4,
+      "tp": -30,
+      "sd": -1,
+      "vt": 1,
+      "box": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Box and asymptotes",
+   "text": "The \\(2a\\times2b\\) rectangle gives the asymptotes \\(y=\\pm\\dfrac43x\\) as its diagonals.",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 4,
+      "tp": 40,
+      "sd": 1,
+      "vt": 1,
+      "box": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Predict",
+   "text": "In \\(\\dfrac{y^2}{4}-\\dfrac{x^2}{9}=1\\), what is \\(a\\)? Decide, then go on.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 3,
+      "tp": 40,
+      "sd": 1,
+      "vt": 1,
+      "box": 1,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Positive term",
+   "text": "\\(a\\) belongs to the **positive** term, even if it is smaller: \\(a=2\\), and the curve opens up and down.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 3,
+      "tp": 40,
+      "sd": 1,
+      "vt": 2,
+      "box": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Eccentricity",
+   "prompt": "Find \\(e\\) for \\(a=3\\), \\(b=4\\). (2 decimals)",
+   "answer": 1.67,
+   "hint": "e = c/a.",
+   "explain": "\\(\\frac53=1.67\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 3,
+    "b": 4,
+    "tp": 40,
+    "sd": 1,
+    "vt": 1,
+    "box": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Read a",
+   "prompt": "In \\(\\dfrac{y^2}{4}-\\dfrac{x^2}{9}=1\\), \\(a=\\)",
+   "answer": 2,
+   "hint": "Look at the positive term.",
+   "explain": "\\(a^2=4\\).",
+   "tolerance": 0.001,
+   "set": {
+    "a": 3,
+    "b": 4,
+    "vt": 2,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "PF₁",
+   "value": "{{if(sd>0, hypot((a/cos(tp))+sqrt(a^2+b^2), (b*tan(tp))), hypot((a/cos(tp))-sqrt(a^2+b^2), (b*tan(tp))))|=2}}",
+   "role": "hi",
+   "when": "vt==1"
+  },
+  {
+   "label": "PF₂",
+   "value": "{{if(sd>0, hypot((a/cos(tp))-sqrt(a^2+b^2), (b*tan(tp))), hypot((a/cos(tp))+sqrt(a^2+b^2), (b*tan(tp))))|=2}}",
+   "role": "good",
+   "when": "vt==1"
+  },
+  {
+   "label": "difference",
+   "value": "{{2*a|=2}}",
+   "role": "str",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "c",
+   "value": "{{cc|=2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "e",
+   "value": "{{cc/a|=2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "directrix at",
+   "value": "{{a^2/cc|=2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Hyperbola",
+   "tex": "c^2=a^2+b^2,\\quad |PF_1-PF_2|=2a",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "a goes with the positive term; it need not be the bigger one.",
+  "The diagonals of the box are the asymptotes."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Draw the box and asymptotes first, then the branches."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

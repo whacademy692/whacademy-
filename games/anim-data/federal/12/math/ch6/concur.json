@@ -1,0 +1,696 @@
+{
+ "id": "g12-math-c6-concur",
+ "title": "Concurrency slider",
+ "summary": "Turn one line until all three lines pass through one point.",
+ "alt": "Concurrency slider: Turn one line until all three lines pass through one point.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Line",
+   "color": "#0E7C86",
+   "text": "A line or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second line",
+   "color": "#2E7D32",
+   "text": "Another line, or the correct value.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Key line or wrong idea",
+   "color": "#C0392B",
+   "text": "The line that moves, or a common wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "k3",
+   "label": "3k (the slider shows three times k)",
+   "min": -15,
+   "max": 3,
+   "step": 1,
+   "default": 3,
+   "group": "Values",
+   "role": "bad"
+  },
+  {
+   "id": "wrong",
+   "label": "Claim: crossing lines are concurrent",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "35.666667+(-1)*10.333333",
+    "26.666667+(0)*10.333333"
+   ],
+   "to": [
+    "35.666667+(3)*10.333333",
+    "26.666667+(0)*10.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "35.666667+(0)*10.333333",
+    "26.666667+(-2)*10.333333"
+   ],
+   "to": [
+    "35.666667+(0)*10.333333",
+    "26.666667+(4)*10.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "tx49",
+   "from": [
+    "35.666667+(-1)*10.333333",
+    "26.666667+(0)*10.333333-0.6"
+   ],
+   "to": [
+    "35.666667+(-1)*10.333333",
+    "26.666667+(0)*10.333333+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx49",
+   "at": [
+    "35.666667+(-1)*10.333333",
+    "26.666667+(0)*10.333333-2.6"
+   ],
+   "text": "−1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx51",
+   "from": [
+    "35.666667+(1)*10.333333",
+    "26.666667+(0)*10.333333-0.6"
+   ],
+   "to": [
+    "35.666667+(1)*10.333333",
+    "26.666667+(0)*10.333333+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx51",
+   "at": [
+    "35.666667+(1)*10.333333",
+    "26.666667+(0)*10.333333-2.6"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx52",
+   "from": [
+    "35.666667+(2)*10.333333",
+    "26.666667+(0)*10.333333-0.6"
+   ],
+   "to": [
+    "35.666667+(2)*10.333333",
+    "26.666667+(0)*10.333333+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx52",
+   "at": [
+    "35.666667+(2)*10.333333",
+    "26.666667+(0)*10.333333-2.6"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tx53",
+   "from": [
+    "35.666667+(3)*10.333333",
+    "26.666667+(0)*10.333333-0.6"
+   ],
+   "to": [
+    "35.666667+(3)*10.333333",
+    "26.666667+(0)*10.333333+0.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "nx53",
+   "at": [
+    "35.666667+(3)*10.333333",
+    "26.666667+(0)*10.333333-2.6"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty48",
+   "from": [
+    "35.666667+(0)*10.333333-0.6",
+    "26.666667+(-2)*10.333333"
+   ],
+   "to": [
+    "35.666667+(0)*10.333333+0.6",
+    "26.666667+(-2)*10.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny48",
+   "at": [
+    "35.666667+(0)*10.333333-2.8",
+    "26.666667+(-2)*10.333333"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty49",
+   "from": [
+    "35.666667+(0)*10.333333-0.6",
+    "26.666667+(-1)*10.333333"
+   ],
+   "to": [
+    "35.666667+(0)*10.333333+0.6",
+    "26.666667+(-1)*10.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny49",
+   "at": [
+    "35.666667+(0)*10.333333-2.8",
+    "26.666667+(-1)*10.333333"
+   ],
+   "text": "−1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty51",
+   "from": [
+    "35.666667+(0)*10.333333-0.6",
+    "26.666667+(1)*10.333333"
+   ],
+   "to": [
+    "35.666667+(0)*10.333333+0.6",
+    "26.666667+(1)*10.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny51",
+   "at": [
+    "35.666667+(0)*10.333333-2.8",
+    "26.666667+(1)*10.333333"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty52",
+   "from": [
+    "35.666667+(0)*10.333333-0.6",
+    "26.666667+(2)*10.333333"
+   ],
+   "to": [
+    "35.666667+(0)*10.333333+0.6",
+    "26.666667+(2)*10.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny52",
+   "at": [
+    "35.666667+(0)*10.333333-2.8",
+    "26.666667+(2)*10.333333"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty53",
+   "from": [
+    "35.666667+(0)*10.333333-0.6",
+    "26.666667+(3)*10.333333"
+   ],
+   "to": [
+    "35.666667+(0)*10.333333+0.6",
+    "26.666667+(3)*10.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny53",
+   "at": [
+    "35.666667+(0)*10.333333-2.8",
+    "26.666667+(3)*10.333333"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ty54",
+   "from": [
+    "35.666667+(0)*10.333333-0.6",
+    "26.666667+(4)*10.333333"
+   ],
+   "to": [
+    "35.666667+(0)*10.333333+0.6",
+    "26.666667+(4)*10.333333"
+   ],
+   "role": "str",
+   "strokeWidth": 1.2
+  },
+  {
+   "type": "text",
+   "id": "ny54",
+   "at": [
+    "35.666667+(0)*10.333333-2.8",
+    "26.666667+(4)*10.333333"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    [
+     "35.666667+((5/6))*10.333333",
+     "26.666667+(0.5)*10.333333"
+    ],
+    [
+     "35.666667+(if(abs(3*(k3/3)-5)<0.000001, 0/0, (3*(k3/3)-3)/(3*(k3/3)-5)))*10.333333",
+     "26.666667+(3-3*(if(abs(3*(k3/3)-5)<0.000001, 0/0, (3*(k3/3)-3)/(3*(k3/3)-5))))*10.333333"
+    ],
+    [
+     "35.666667+((3+2*(k3/3))/(5+3*(k3/3)))*10.333333",
+     "26.666667+(3*((3+2*(k3/3))/(5+3*(k3/3)))-2)*10.333333"
+    ]
+   ],
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 2,
+   "visible": "wrong<0.5 && hide<0.5 && abs(k3+7)>0.01"
+  },
+  {
+   "type": "plot",
+   "id": "l1",
+   "var": "q",
+   "x": "35.666667+(if(((1)+q*(1)/max(0.000001, sqrt((1)^2+(-3)^2)))>=-1 && ((1)+q*(1)/max(0.000001, sqrt((1)^2+(-3)^2)))<=3 && ((0)+q*(-3)/max(0.000001, sqrt((1)^2+(-3)^2)))>=-2 && ((0)+q*(-3)/max(0.000001, sqrt((1)^2+(-3)^2)))<=4, (1)+q*(1)/max(0.000001, sqrt((1)^2+(-3)^2)), 0/0))*10.333333",
+   "y": "26.666667+((0)+q*(-3)/max(0.000001, sqrt((1)^2+(-3)^2)))*10.333333",
+   "domain": [
+    -30,
+    30
+   ],
+   "samples": 900,
+   "role": "flow",
+   "strokeWidth": 3
+  },
+  {
+   "type": "plot",
+   "id": "l3",
+   "var": "q",
+   "x": "35.666667+(if(((0)+q*(1)/max(0.000001, sqrt((1)^2+(3)^2)))>=-1 && ((0)+q*(1)/max(0.000001, sqrt((1)^2+(3)^2)))<=3 && ((-2)+q*(3)/max(0.000001, sqrt((1)^2+(3)^2)))>=-2 && ((-2)+q*(3)/max(0.000001, sqrt((1)^2+(3)^2)))<=4, (0)+q*(1)/max(0.000001, sqrt((1)^2+(3)^2)), 0/0))*10.333333",
+   "y": "26.666667+((-2)+q*(3)/max(0.000001, sqrt((1)^2+(3)^2)))*10.333333",
+   "domain": [
+    -30,
+    30
+   ],
+   "samples": 900,
+   "role": "good",
+   "strokeWidth": 3
+  },
+  {
+   "type": "plot",
+   "id": "l2",
+   "var": "q",
+   "x": "35.666667+(if(((0.6)+q*(0-(k3/3))/max(0.000001, sqrt((0-(k3/3))^2+(5)^2)))>=-1 && ((0.6)+q*(0-(k3/3))/max(0.000001, sqrt((0-(k3/3))^2+(5)^2)))<=3 && ((0)+q*(5)/max(0.000001, sqrt((0-(k3/3))^2+(5)^2)))>=-2 && ((0)+q*(5)/max(0.000001, sqrt((0-(k3/3))^2+(5)^2)))<=4, (0.6)+q*(0-(k3/3))/max(0.000001, sqrt((0-(k3/3))^2+(5)^2)), 0/0))*10.333333",
+   "y": "26.666667+((0)+q*(5)/max(0.000001, sqrt((0-(k3/3))^2+(5)^2)))*10.333333",
+   "domain": [
+    -30,
+    30
+   ],
+   "samples": 900,
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "point",
+   "id": "m",
+   "at": [
+    "35.666667+((5/6))*10.333333",
+    "26.666667+(0.5)*10.333333"
+   ],
+   "role": "str",
+   "r": 6,
+   "layer": "front"
+  },
+  {
+   "type": "circle",
+   "id": "same",
+   "c": [
+    "35.666667+((5/6))*10.333333",
+    "26.666667+(0.5)*10.333333"
+   ],
+   "r": 2,
+   "role": "hi",
+   "strokeWidth": 2.5,
+   "fill": false,
+   "layer": "front",
+   "visible": "abs(k3+7)<0.01"
+  },
+  {
+   "type": "point",
+   "id": "c1",
+   "at": [
+    "35.666667+(if(abs(3*(k3/3)-5)<0.000001, 0/0, (3*(k3/3)-3)/(3*(k3/3)-5)))*10.333333",
+    "26.666667+(3-3*(if(abs(3*(k3/3)-5)<0.000001, 0/0, (3*(k3/3)-3)/(3*(k3/3)-5))))*10.333333"
+   ],
+   "role": "hi",
+   "r": 7,
+   "layer": "front",
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "point",
+   "id": "c2",
+   "at": [
+    "35.666667+((3+2*(k3/3))/(5+3*(k3/3)))*10.333333",
+    "26.666667+(3*((3+2*(k3/3))/(5+3*(k3/3)))-2)*10.333333"
+   ],
+   "role": "hi",
+   "r": 7,
+   "layer": "front",
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "point",
+   "id": "c3",
+   "at": [
+    "35.666667+((5/6))*10.333333",
+    "26.666667+(0.5)*10.333333"
+   ],
+   "role": "hi",
+   "r": 7,
+   "layer": "front",
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "at": [
+    45,
+    76
+   ],
+   "text": "Which k gives one common point?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    45,
+    76
+   ],
+   "text": "D = 0: concurrent",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && abs(k3+7)<0.01"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    45,
+    76
+   ],
+   "text": "D ≠ 0: not concurrent",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5 && abs(k3+7)>0.01"
+  },
+  {
+   "type": "text",
+   "id": "t3",
+   "at": [
+    45,
+    76
+   ],
+   "text": "3 crossing points, not 1 ✗",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Three lines",
+   "text": "The lines are \\(3x+y-3=0\\), \\(5x+ky-3=0\\) (red) and \\(3x-y-2=0\\). Move the slider: the red line turns about \\((0.6,0)\\).",
+   "actions": [
+    {
+     "set": {
+      "k3": 3,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Crossing is not enough",
+   "text": "At \\(k=1\\) every pair of lines crosses, but at **three different points**.",
+   "actions": [
+    {
+     "set": {
+      "k3": 3,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The determinant",
+   "text": "With rows in the order shown, \\(D=3k+7\\). The lines are not all parallel, so they are concurrent only when \\(D=0\\).",
+   "actions": [
+    {
+     "set": {
+      "k3": 3,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "One point",
+   "text": "At \\(k=-\\dfrac73\\) we get \\(D=0\\): the small triangle shrinks to one point.",
+   "actions": [
+    {
+     "set": {
+      "k3": -7,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "For which \\(k\\) are the three lines concurrent? (decimals are fine, 3 places)",
+   "answer": -2.333,
+   "hint": "Solve 3k + 7 = 0.",
+   "explain": "\\(k=-\\dfrac73\\approx-2.333\\).",
+   "tolerance": 0.002,
+   "set": {
+    "k3": 3,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Your turn",
+   "prompt": "Find \\(D\\) when \\(k=-2\\).",
+   "answer": 1,
+   "hint": "D = 3k + 7.",
+   "explain": "\\(3(-2)+7=1\\).",
+   "tolerance": 0.001,
+   "set": {
+    "k3": -6,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "k",
+   "value": "{{k3}}/3",
+   "role": "bad"
+  },
+  {
+   "label": "k (decimal)",
+   "value": "{{k3/3|=3}}",
+   "role": "bad"
+  },
+  {
+   "label": "D = 3k + 7",
+   "value": "{{k3+7}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "triangle area",
+   "value": "{{abs((if(abs(3*(k3/3)-5)<0.000001, 0/0, (3*(k3/3)-3)/(3*(k3/3)-5)))*((3*((3+2*(k3/3))/(5+3*(k3/3)))-2)-(0.5))+((3+2*(k3/3))/(5+3*(k3/3)))*(0.5-(3-3*(if(abs(3*(k3/3)-5)<0.000001, 0/0, (3*(k3/3)-3)/(3*(k3/3)-5)))))+(5/6)*((3-3*(if(abs(3*(k3/3)-5)<0.000001, 0/0, (3*(k3/3)-3)/(3*(k3/3)-5))))-(3*((3+2*(k3/3))/(5+3*(k3/3)))-2)))/2|=3}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Concurrency",
+   "tex": "\\begin{vmatrix}a_1&b_1&c_1\\\\a_2&b_2&c_2\\\\a_3&b_3&c_3\\end{vmatrix}=0",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Concurrent lines meet at one and the same point.",
+  "Lines that cross in pairs need not be concurrent."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Write every line as ax + by + c = 0 before you form D."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

@@ -1,0 +1,1610 @@
+{
+ "id": "g12-math-c2-limit-explorer",
+ "title": "Limit explorer",
+ "summary": "Two runners approach a point from both sides. See what the graph is heading to.",
+ "alt": "Limit explorer: Two runners approach a point from both sides. See what the graph is heading to.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "fn",
+   "label": "Function",
+   "type": "choice",
+   "options": [
+    {
+     "value": 3,
+     "label": "F3: (16−x²)/(4+x)"
+    },
+    {
+     "value": 2,
+     "label": "F2: a jump at x = 5"
+    },
+    {
+     "value": 1,
+     "label": "F1: value moved at x = 2"
+    }
+   ],
+   "default": 3,
+   "group": "Values"
+  },
+  {
+   "id": "k",
+   "label": "Closer to the point (distance h = 10^−k)",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 0,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "a": "fn==1 ? 2 : (fn==2 ? 5 : 0-4)",
+  "h": "10^(0-k)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    "9+((-1)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((6)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    "9+((0)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(-1))*9.428571",
+    "8+((9)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "axt0",
+   "from": [
+    "9+((1)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((1)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "axn0",
+   "at": [
+    "9+((1)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "axt1",
+   "from": [
+    "9+((2)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((2)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "axn1",
+   "at": [
+    "9+((2)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "axt2",
+   "from": [
+    "9+((3)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((3)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "axn2",
+   "at": [
+    "9+((3)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "axt3",
+   "from": [
+    "9+((4)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((4)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "axn3",
+   "at": [
+    "9+((4)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "axt4",
+   "from": [
+    "9+((5)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((5)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "axn4",
+   "at": [
+    "9+((5)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "ayt0",
+   "from": [
+    "9+((0)-(-1))*9.428571-0.7",
+    "8+((2)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(-1))*9.428571+0.7",
+    "8+((2)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "ayn0",
+   "at": [
+    "9+((0)-(-1))*9.428571-3.4",
+    "8+((2)-(0))*6.222222"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "ayt1",
+   "from": [
+    "9+((0)-(-1))*9.428571-0.7",
+    "8+((4)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(-1))*9.428571+0.7",
+    "8+((4)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "ayn1",
+   "at": [
+    "9+((0)-(-1))*9.428571-3.4",
+    "8+((4)-(0))*6.222222"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "ayt2",
+   "from": [
+    "9+((0)-(-1))*9.428571-0.7",
+    "8+((6)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(-1))*9.428571+0.7",
+    "8+((6)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "ayn2",
+   "at": [
+    "9+((0)-(-1))*9.428571-3.4",
+    "8+((6)-(0))*6.222222"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "ayt3",
+   "from": [
+    "9+((0)-(-1))*9.428571-0.7",
+    "8+((8)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(-1))*9.428571+0.7",
+    "8+((8)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "ayn3",
+   "at": [
+    "9+((0)-(-1))*9.428571-3.4",
+    "8+((8)-(0))*6.222222"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "axl",
+   "at": [
+    "9+((6)-(-1))*9.428571+4",
+    "8+((0)-(0))*6.222222"
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "text",
+   "id": "ayl",
+   "at": [
+    "9+((0)-(-1))*9.428571",
+    "8+((9)-(0))*6.222222+3"
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "bx",
+   "from": [
+    "9+((0)-(0))*6.6",
+    "8+((0)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((10)-(0))*6.6",
+    "8+((0)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "by",
+   "from": [
+    "9+((0)-(0))*6.6",
+    "8+((0)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(0))*6.6",
+    "8+((9)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "bxt0",
+   "from": [
+    "9+((2)-(0))*6.6",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((2)-(0))*6.6",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "bxn0",
+   "at": [
+    "9+((2)-(0))*6.6",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "bxt1",
+   "from": [
+    "9+((4)-(0))*6.6",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((4)-(0))*6.6",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "bxn1",
+   "at": [
+    "9+((4)-(0))*6.6",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "bxt2",
+   "from": [
+    "9+((5)-(0))*6.6",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((5)-(0))*6.6",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "bxn2",
+   "at": [
+    "9+((5)-(0))*6.6",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "bxt3",
+   "from": [
+    "9+((6)-(0))*6.6",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((6)-(0))*6.6",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "bxn3",
+   "at": [
+    "9+((6)-(0))*6.6",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "bxt4",
+   "from": [
+    "9+((8)-(0))*6.6",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((8)-(0))*6.6",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "bxn4",
+   "at": [
+    "9+((8)-(0))*6.6",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "bxt5",
+   "from": [
+    "9+((10)-(0))*6.6",
+    "8+((0)-(0))*6.222222-0.7"
+   ],
+   "to": [
+    "9+((10)-(0))*6.6",
+    "8+((0)-(0))*6.222222+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "bxn5",
+   "at": [
+    "9+((10)-(0))*6.6",
+    "8+((0)-(0))*6.222222-3"
+   ],
+   "text": "10",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "byt0",
+   "from": [
+    "9+((0)-(0))*6.6-0.7",
+    "8+((2)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(0))*6.6+0.7",
+    "8+((2)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "byn0",
+   "at": [
+    "9+((0)-(0))*6.6-3.4",
+    "8+((2)-(0))*6.222222"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "byt1",
+   "from": [
+    "9+((0)-(0))*6.6-0.7",
+    "8+((4)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(0))*6.6+0.7",
+    "8+((4)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "byn1",
+   "at": [
+    "9+((0)-(0))*6.6-3.4",
+    "8+((4)-(0))*6.222222"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "byt2",
+   "from": [
+    "9+((0)-(0))*6.6-0.7",
+    "8+((6)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(0))*6.6+0.7",
+    "8+((6)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "byn2",
+   "at": [
+    "9+((0)-(0))*6.6-3.4",
+    "8+((6)-(0))*6.222222"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "byt3",
+   "from": [
+    "9+((0)-(0))*6.6-0.7",
+    "8+((8)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((0)-(0))*6.6+0.7",
+    "8+((8)-(0))*6.222222"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "byn3",
+   "at": [
+    "9+((0)-(0))*6.6-3.4",
+    "8+((8)-(0))*6.222222"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "bxl",
+   "at": [
+    "9+((10)-(0))*6.6+4",
+    "8+((0)-(0))*6.222222"
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "text",
+   "id": "byl",
+   "at": [
+    "9+((0)-(0))*6.6",
+    "8+((9)-(0))*6.222222+3"
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "cx",
+   "from": [
+    "12+((-7)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692"
+   ],
+   "to": [
+    "12+((0)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6,
+   "visible": "fn==3"
+  },
+  {
+   "type": "segment",
+   "id": "cy",
+   "from": [
+    "12+((0)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692"
+   ],
+   "to": [
+    "12+((0)-(-7))*8.857143",
+    "8+((13)-(0))*4.307692"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6,
+   "visible": "fn==3"
+  },
+  {
+   "type": "segment",
+   "id": "cxt0",
+   "from": [
+    "12+((-6)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692-0.7"
+   ],
+   "to": [
+    "12+((-6)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==3"
+  },
+  {
+   "type": "text",
+   "id": "cxn0",
+   "at": [
+    "12+((-6)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692-3"
+   ],
+   "text": "−6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==3"
+  },
+  {
+   "type": "segment",
+   "id": "cxt1",
+   "from": [
+    "12+((-4)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692-0.7"
+   ],
+   "to": [
+    "12+((-4)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==3"
+  },
+  {
+   "type": "text",
+   "id": "cxn1",
+   "at": [
+    "12+((-4)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692-3"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==3"
+  },
+  {
+   "type": "segment",
+   "id": "cxt2",
+   "from": [
+    "12+((-2)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692-0.7"
+   ],
+   "to": [
+    "12+((-2)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==3"
+  },
+  {
+   "type": "text",
+   "id": "cxn2",
+   "at": [
+    "12+((-2)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692-3"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==3"
+  },
+  {
+   "type": "segment",
+   "id": "cyt0",
+   "from": [
+    "12+((0)-(-7))*8.857143-0.7",
+    "8+((4)-(0))*4.307692"
+   ],
+   "to": [
+    "12+((0)-(-7))*8.857143+0.7",
+    "8+((4)-(0))*4.307692"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==3"
+  },
+  {
+   "type": "text",
+   "id": "cyn0",
+   "at": [
+    "12+((0)-(-7))*8.857143-3.4",
+    "8+((4)-(0))*4.307692"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==3"
+  },
+  {
+   "type": "segment",
+   "id": "cyt1",
+   "from": [
+    "12+((0)-(-7))*8.857143-0.7",
+    "8+((8)-(0))*4.307692"
+   ],
+   "to": [
+    "12+((0)-(-7))*8.857143+0.7",
+    "8+((8)-(0))*4.307692"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==3"
+  },
+  {
+   "type": "text",
+   "id": "cyn1",
+   "at": [
+    "12+((0)-(-7))*8.857143-3.4",
+    "8+((8)-(0))*4.307692"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==3"
+  },
+  {
+   "type": "segment",
+   "id": "cyt2",
+   "from": [
+    "12+((0)-(-7))*8.857143-0.7",
+    "8+((12)-(0))*4.307692"
+   ],
+   "to": [
+    "12+((0)-(-7))*8.857143+0.7",
+    "8+((12)-(0))*4.307692"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "visible": "fn==3"
+  },
+  {
+   "type": "text",
+   "id": "cyn2",
+   "at": [
+    "12+((0)-(-7))*8.857143-3.4",
+    "8+((12)-(0))*4.307692"
+   ],
+   "text": "12",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "visible": "fn==3"
+  },
+  {
+   "type": "text",
+   "id": "cxl",
+   "at": [
+    "12+((0)-(-7))*8.857143+4",
+    "8+((0)-(0))*4.307692"
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fn==3"
+  },
+  {
+   "type": "text",
+   "id": "cyl",
+   "at": [
+    "12+((0)-(-7))*8.857143",
+    "8+((13)-(0))*4.307692+3"
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "fn==3"
+  },
+  {
+   "type": "plot",
+   "id": "c1a",
+   "var": "q",
+   "x": "9+((q)-(-1))*9.428571",
+   "y": "8+((q+2)-(0))*6.222222",
+   "domain": [
+    -1,
+    1.97
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "plot",
+   "id": "c1b",
+   "var": "q",
+   "x": "9+((q)-(-1))*9.428571",
+   "y": "8+((q+2)-(0))*6.222222",
+   "domain": [
+    2.03,
+    6
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "fn==1"
+  },
+  {
+   "type": "circle",
+   "id": "h1",
+   "c": [
+    "9+((2)-(-1))*9.428571",
+    "8+((4)-(0))*6.222222"
+   ],
+   "r": 1.2,
+   "role": "flow",
+   "strokeWidth": 2.5,
+   "fill": false,
+   "layer": "front",
+   "visible": "fn==1"
+  },
+  {
+   "type": "point",
+   "id": "d1",
+   "at": [
+    "9+((2)-(-1))*9.428571",
+    "8+((6)-(0))*6.222222"
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front",
+   "visible": "fn==1"
+  },
+  {
+   "type": "plot",
+   "id": "c2a",
+   "var": "q",
+   "x": "9+((q)-(0))*6.6",
+   "y": "8+((q+2)-(0))*6.222222",
+   "domain": [
+    0,
+    5
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "plot",
+   "id": "c2b",
+   "var": "q",
+   "x": "9+((q)-(0))*6.6",
+   "y": "8+((10-q)-(0))*6.222222",
+   "domain": [
+    5.06,
+    10
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "fn==2"
+  },
+  {
+   "type": "point",
+   "id": "d2",
+   "at": [
+    "9+((5)-(0))*6.6",
+    "8+((7)-(0))*6.222222"
+   ],
+   "role": "flow",
+   "r": 6,
+   "layer": "front",
+   "visible": "fn==2"
+  },
+  {
+   "type": "circle",
+   "id": "h2",
+   "c": [
+    "9+((5)-(0))*6.6",
+    "8+((5)-(0))*6.222222"
+   ],
+   "r": 1.2,
+   "role": "flow",
+   "strokeWidth": 2.5,
+   "fill": false,
+   "layer": "front",
+   "visible": "fn==2"
+  },
+  {
+   "type": "plot",
+   "id": "c3a",
+   "var": "q",
+   "x": "12+((q)-(-7))*8.857143",
+   "y": "8+((4-q)-(0))*4.307692",
+   "domain": [
+    -7,
+    -4.09
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "fn==3"
+  },
+  {
+   "type": "plot",
+   "id": "c3b",
+   "var": "q",
+   "x": "12+((q)-(-7))*8.857143",
+   "y": "8+((4-q)-(0))*4.307692",
+   "domain": [
+    -3.91,
+    0
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "fn==3"
+  },
+  {
+   "type": "circle",
+   "id": "h3",
+   "c": [
+    "12+((-4)-(-7))*8.857143",
+    "8+((8)-(0))*4.307692"
+   ],
+   "r": 1.2,
+   "role": "flow",
+   "strokeWidth": 2.5,
+   "fill": false,
+   "layer": "front",
+   "visible": "fn==3"
+  },
+  {
+   "type": "point",
+   "id": "L1",
+   "at": [
+    "9+((a-h)-(-1))*9.428571",
+    "8+((a-h+2)-(0))*6.222222"
+   ],
+   "role": "hi",
+   "r": 6,
+   "layer": "front",
+   "visible": "fn==1"
+  },
+  {
+   "type": "point",
+   "id": "R1",
+   "at": [
+    "9+((a+h)-(-1))*9.428571",
+    "8+((a+h+2)-(0))*6.222222"
+   ],
+   "role": "good",
+   "r": 6,
+   "layer": "front",
+   "visible": "fn==1"
+  },
+  {
+   "type": "segment",
+   "id": "vl1",
+   "from": [
+    "9+((a-h)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((a-h)-(-1))*9.428571",
+    "8+((a-h+2)-(0))*6.222222"
+   ],
+   "role": "hi",
+   "strokeWidth": 1.5,
+   "visible": "fn==1",
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "vr1",
+   "from": [
+    "9+((a+h)-(-1))*9.428571",
+    "8+((0)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((a+h)-(-1))*9.428571",
+    "8+((a+h+2)-(0))*6.222222"
+   ],
+   "role": "good",
+   "strokeWidth": 1.5,
+   "visible": "fn==1",
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "point",
+   "id": "L2",
+   "at": [
+    "9+((a-h)-(0))*6.6",
+    "8+((a-h+2)-(0))*6.222222"
+   ],
+   "role": "hi",
+   "r": 6,
+   "layer": "front",
+   "visible": "fn==2"
+  },
+  {
+   "type": "point",
+   "id": "R2",
+   "at": [
+    "9+((a+h)-(0))*6.6",
+    "8+((10-(a+h))-(0))*6.222222"
+   ],
+   "role": "good",
+   "r": 6,
+   "layer": "front",
+   "visible": "fn==2"
+  },
+  {
+   "type": "segment",
+   "id": "vl2",
+   "from": [
+    "9+((a-h)-(0))*6.6",
+    "8+((0)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((a-h)-(0))*6.6",
+    "8+((a-h+2)-(0))*6.222222"
+   ],
+   "role": "hi",
+   "strokeWidth": 1.5,
+   "visible": "fn==2",
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "vr2",
+   "from": [
+    "9+((a+h)-(0))*6.6",
+    "8+((0)-(0))*6.222222"
+   ],
+   "to": [
+    "9+((a+h)-(0))*6.6",
+    "8+((10-(a+h))-(0))*6.222222"
+   ],
+   "role": "good",
+   "strokeWidth": 1.5,
+   "visible": "fn==2",
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "point",
+   "id": "L3",
+   "at": [
+    "12+((a-h)-(-7))*8.857143",
+    "8+((4-(a-h))-(0))*4.307692"
+   ],
+   "role": "hi",
+   "r": 6,
+   "layer": "front",
+   "visible": "fn==3"
+  },
+  {
+   "type": "point",
+   "id": "R3",
+   "at": [
+    "12+((a+h)-(-7))*8.857143",
+    "8+((4-(a+h))-(0))*4.307692"
+   ],
+   "role": "good",
+   "r": 6,
+   "layer": "front",
+   "visible": "fn==3"
+  },
+  {
+   "type": "segment",
+   "id": "vl3",
+   "from": [
+    "12+((a-h)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692"
+   ],
+   "to": [
+    "12+((a-h)-(-7))*8.857143",
+    "8+((4-(a-h))-(0))*4.307692"
+   ],
+   "role": "hi",
+   "strokeWidth": 1.5,
+   "visible": "fn==3",
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "vr3",
+   "from": [
+    "12+((a+h)-(-7))*8.857143",
+    "8+((0)-(0))*4.307692"
+   ],
+   "to": [
+    "12+((a+h)-(-7))*8.857143",
+    "8+((4-(a+h))-(0))*4.307692"
+   ],
+   "role": "good",
+   "strokeWidth": 1.5,
+   "visible": "fn==3",
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "ban",
+   "at": [
+    40,
+    75
+   ],
+   "text": "Where is the graph heading?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lim1",
+   "at": [
+    40,
+    75
+   ],
+   "text": "limit = 4   but   f(2) = 6",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && fn==1"
+  },
+  {
+   "type": "text",
+   "id": "lim2",
+   "at": [
+    40,
+    75
+   ],
+   "text": "left 7, right 5: no limit",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && fn==2"
+  },
+  {
+   "type": "text",
+   "id": "lim3",
+   "at": [
+    40,
+    75
+   ],
+   "text": "limit = 8 (no value at −4)",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && fn==3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Two runners",
+   "text": "A runner comes from the left at \\(x=a-h\\) and one from the right at \\(x=a+h\\). Here \\(a=-4\\) and the function has **no value** there. Where are they heading?",
+   "actions": [
+    {
+     "set": {
+      "fn": 3,
+      "k": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Come closer",
+   "text": "Move in to \\(h=0.1\\). The heights are \\(8.1\\) and \\(7.9\\). What number are both sides approaching?",
+   "actions": [
+    {
+     "set": {
+      "fn": 3,
+      "k": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The limit",
+   "text": "With \\(h=0.001\\) both heights are very close to \\(8\\). The limit is \\(8\\) although \\(f(-4)\\) does not exist.",
+   "actions": [
+    {
+     "set": {
+      "fn": 3,
+      "k": 3,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A jump",
+   "text": "Now F2. From the left the height goes to \\(7\\), from the right to \\(5\\). The two sides disagree, so there is **no limit**.",
+   "actions": [
+    {
+     "set": {
+      "fn": 2,
+      "k": 3,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Value is not limit",
+   "text": "F1: the value \\(f(2)=6\\) was moved, but the graph still heads to \\(4\\). The limit ignores the value at the point.",
+   "actions": [
+    {
+     "set": {
+      "fn": 1,
+      "k": 2,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "What is the limit of \\(\\frac{16-x^2}{4+x}\\) as \\(x\\to-4\\)?",
+   "answer": 8,
+   "hint": "Factorise the top.",
+   "explain": "\\(\\frac{(4-x)(4+x)}{4+x}=4-x\\to8\\).",
+   "tolerance": 0.001,
+   "set": {
+    "fn": 3,
+    "k": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Left side",
+   "prompt": "For F2, what is the left-hand limit at \\(x=5\\)?",
+   "answer": 7,
+   "hint": "Use \\(x+2\\).",
+   "explain": "\\(5+2=7\\).",
+   "tolerance": 0.001,
+   "set": {
+    "fn": 2,
+    "k": 1,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Right side",
+   "prompt": "For F2, what is the right-hand limit at \\(x=5\\)?",
+   "answer": 5,
+   "hint": "Use \\(10-x\\).",
+   "explain": "\\(10-5=5\\).",
+   "tolerance": 0.001,
+   "set": {
+    "fn": 2,
+    "k": 1,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "Does it exist?",
+   "prompt": "So what is the limit of F2 at \\(x=5\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "7"
+    },
+    {
+     "id": "b",
+     "label": "5"
+    },
+    {
+     "id": "c",
+     "label": "6, the average"
+    },
+    {
+     "id": "d",
+     "label": "There is no limit"
+    }
+   ],
+   "answer": "d",
+   "hint": "Both sides must agree.",
+   "explain": "The sides give 7 and 5, so the limit does not exist.",
+   "set": {
+    "fn": 2,
+    "k": 3,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "a − h",
+   "value": "{{a-h|=3}}",
+   "role": "hi"
+  },
+  {
+   "label": "f(a − h)",
+   "value": "{{a-h+2|=3}}",
+   "role": "hi",
+   "when": "fn<3"
+  },
+  {
+   "label": "f(a − h)",
+   "value": "{{4-(a-h)|=3}}",
+   "role": "hi",
+   "when": "fn==3"
+  },
+  {
+   "label": "a + h",
+   "value": "{{a+h|=3}}",
+   "role": "good"
+  },
+  {
+   "label": "f(a + h)",
+   "value": "{{a+h+2|=3}}",
+   "role": "good",
+   "when": "fn==1"
+  },
+  {
+   "label": "f(a + h)",
+   "value": "{{10-(a+h)|=3}}",
+   "role": "good",
+   "when": "fn==2"
+  },
+  {
+   "label": "f(a + h)",
+   "value": "{{4-(a+h)|=3}}",
+   "role": "good",
+   "when": "fn==3"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Existence",
+   "tex": "\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L",
+   "text": "Both one-sided limits must agree."
+  }
+ ],
+ "takeaways": [
+  "A limit is about values near the point, not at the point.",
+  "Different left and right values mean there is no limit."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "For 0/0, factorise and cancel before putting in the number."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}
