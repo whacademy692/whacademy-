@@ -1551,6 +1551,52 @@ window.WHA_CONTENT = {
       }
     },
     "12": {
+      "math": {
+        "name": "Mathematics",
+        "code": "MATH",
+        "chapters": [
+          {
+            "n": 1,
+            "unit": 1,
+            "title": "Functions and Graphs",
+            "notes": "https://whacademypk.com/notes/class-12/math/functions-and-graphs.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=12/math/functions_and_graphs"
+          },
+          {
+            "n": 2,
+            "unit": 2,
+            "title": "Limit, Continuity and Derivative",
+            "notes": "https://whacademypk.com/notes/class-12/math/limit-continuity-derivative.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=12/math/limit_continuity_and_derivative"
+          },
+          {
+            "n": 6,
+            "unit": 6,
+            "title": "Analytical Geometry",
+            "notes": "https://whacademypk.com/notes/class-12/math/analytical-geometry.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=12/math/analytical_geometry"
+          },
+          {
+            "n": 7,
+            "unit": 7,
+            "title": "Conic Section",
+            "notes": "https://whacademypk.com/notes/class-12/math/conic-section.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=12/math/conic_section"
+          },
+          {
+            "n": 8,
+            "unit": 8,
+            "title": "Inverse Trigonometric Functions and Their Graphs",
+            "notes": "https://whacademypk.com/notes/class-12/math/inverse-trigonometric-functions.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=12/math/inverse_trigonometric_functions"
+          }
+        ]
+      },
       "phys": {
         "name": "Physics",
         "code": "PHYS",

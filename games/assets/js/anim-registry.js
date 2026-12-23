@@ -36330,3 +36330,636 @@ window.WHA_ANIMS = {
     }
   }
 };
+
+/* Class 12 Maths (Federal) · Units 1, 2, 6, 7, 8 — merge-safe: keeps every other class, subject and chapter. */
+;(function () {
+  var R = window.WHA_ANIMS; if (!R) return;
+  var c = R.classes['12'] || (R.classes['12'] = {});
+  var s = c.math || (c.math = { name: 'Mathematics', code: 'MATH', chapters: [] });
+  var add = [
+  {
+    "n": 1,
+    "title": "Functions and Graphs",
+    "sections": [
+      {
+        "key": "theory",
+        "label": "Theory",
+        "title": "Unit 1 graph labs"
+      }
+    ],
+    "animations": [
+      {
+        "id": "g12-math-c1-intersect",
+        "title": "Where do they meet?",
+        "topic": "Intersection points",
+        "summary": "The solutions of two equations are the points where their graphs cross.",
+        "file": "anim-data/federal/12/math/ch1/intersect.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "✖️",
+        "section": "theory",
+        "group": "1.9 Intersection of graphs",
+        "label": "Where do they meet?",
+        "question": "The solutions of two equations are the points where their graphs cross."
+      },
+      {
+        "id": "g12-math-c1-growth",
+        "title": "Money that grows on itself",
+        "topic": "Exponential growth",
+        "summary": "Exponential growth doubles in equal times. A straight line cannot do that.",
+        "file": "anim-data/federal/12/math/ch1/growth.json",
+        "minutes": 5,
+        "level": "Starter",
+        "icon": "📈",
+        "section": "theory",
+        "group": "1.10 Exponential functions",
+        "label": "Money that grows on itself",
+        "question": "Exponential growth doubles in equal times. A straight line cannot do that."
+      },
+      {
+        "id": "g12-math-c1-spring",
+        "title": "Spring draws the wave",
+        "topic": "Transcendental functions",
+        "summary": "A weight moves only up and down, yet its height against time draws a cosine wave.",
+        "file": "anim-data/federal/12/math/ch1/spring.json",
+        "minutes": 4,
+        "level": "Starter",
+        "icon": "🌀",
+        "section": "theory",
+        "group": "1.11 Transcendental functions",
+        "label": "Spring draws the wave",
+        "question": "A weight moves only up and down, yet its height against time draws a cosine wave."
+      },
+      {
+        "id": "g12-math-c1-hlt",
+        "title": "Laser line test",
+        "topic": "One-one functions",
+        "summary": "A function is one-one only if no horizontal line meets its graph twice.",
+        "file": "anim-data/federal/12/math/ch1/hlt.json",
+        "minutes": 4,
+        "level": "Core",
+        "icon": "🔦",
+        "section": "theory",
+        "group": "1.12 One-one and inverse",
+        "label": "Laser line test",
+        "question": "A function is one-one only if no horizontal line meets its graph twice."
+      },
+      {
+        "id": "g12-math-c1-mirror",
+        "title": "Mirror y = x: the inverse",
+        "topic": "Inverse through graphs",
+        "summary": "Reflect a graph in the line y = x: the point (a, b) becomes (b, a).",
+        "file": "anim-data/federal/12/math/ch1/mirror.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🪞",
+        "section": "theory",
+        "group": "1.12 One-one and inverse",
+        "label": "Mirror y = x: the inverse",
+        "question": "Reflect a graph in the line y = x: the point (a, b) becomes (b, a)."
+      },
+      {
+        "id": "g12-math-c1-transform",
+        "title": "Shift and scale lab",
+        "topic": "Transformations",
+        "summary": "See what a, b, h and k do in y = a·f(b(x − h)) + k.",
+        "file": "anim-data/federal/12/math/ch1/transform.json",
+        "minutes": 6,
+        "level": "Challenge",
+        "icon": "🎛️",
+        "section": "theory",
+        "group": "1.13 Transformations",
+        "label": "Shift and scale lab",
+        "question": "See what a, b, h and k do in y = a·f(b(x − h)) + k."
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "title": "Limit, Continuity and Derivative",
+    "sections": [
+      {
+        "key": "theory",
+        "label": "Theory",
+        "title": "Ideas of the chapter"
+      },
+      {
+        "key": "examples",
+        "label": "Examples",
+        "title": "Solved book examples"
+      },
+      {
+        "key": "exercise",
+        "label": "Exercise",
+        "title": "Exercise questions"
+      }
+    ],
+    "animations": [
+      {
+        "id": "g12-math-c2-limit-explorer",
+        "title": "Limit explorer",
+        "topic": "2.1 Limits",
+        "summary": "Two runners approach a point from both sides. See what the graph is heading to.",
+        "file": "anim-data/federal/12/math/ch2/limit-explorer.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🎯",
+        "section": "theory",
+        "group": "2.1 Limits",
+        "label": "Limit explorer",
+        "question": "What is the limit of (16 − x²)/(4 + x) as x → −4, when the function has no value there?"
+      },
+      {
+        "id": "g12-math-c2-repair-hole",
+        "title": "Repair the hole",
+        "topic": "2.2 Continuity",
+        "summary": "The limit at x = 2 exists. Choose f(2) so that the function is continuous.",
+        "file": "anim-data/federal/12/math/ch2/repair-hole.json",
+        "minutes": 4,
+        "level": "Starter",
+        "icon": "🩹",
+        "section": "theory",
+        "group": "2.2 Continuity",
+        "label": "Repair the hole",
+        "question": "Which value of f(2) makes f(x) = (x + 3)/(x + 2) continuous at x = 2?"
+      },
+      {
+        "id": "g12-math-c2-secant-tangent",
+        "title": "Secant becomes tangent",
+        "topic": "2.3 Rate of change",
+        "summary": "Drag Q towards P on y = x². The secant slope tends to the tangent slope.",
+        "file": "anim-data/federal/12/math/ch2/secant-tangent.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "📐",
+        "section": "theory",
+        "group": "2.3 Rate of change",
+        "label": "Secant becomes tangent",
+        "question": "What happens to the secant slope on y = x² as Q moves to P?"
+      },
+      {
+        "id": "g12-math-c2-chain-gears",
+        "title": "Chain rule gears",
+        "topic": "2.11 Chain rule",
+        "summary": "Three wheels x, u and y show why the two rates are multiplied.",
+        "file": "anim-data/federal/12/math/ch2/chain-gears.json",
+        "minutes": 4,
+        "level": "Core",
+        "icon": "⚙️",
+        "section": "theory",
+        "group": "2.11 Chain rule",
+        "label": "Chain rule gears",
+        "question": "Find dy/dx at x = 1 for y = (x⁵ + 1)²."
+      },
+      {
+        "id": "g12-math-c2-dy-deltay",
+        "title": "dy versus Δy",
+        "topic": "2.15 Differentials",
+        "summary": "Compare the change along the tangent with the change along the curve for y = 5x² + 4x + 1.",
+        "file": "anim-data/federal/12/math/ch2/dy-deltay.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🔍",
+        "section": "theory",
+        "group": "2.15 Differentials",
+        "label": "dy versus Δy",
+        "question": "How different are dy and Δy for y = 5x² + 4x + 1?"
+      },
+      {
+        "id": "g12-math-c2-three-graphs",
+        "title": "f, f′ and f″ together",
+        "topic": "2.20 Concavity",
+        "summary": "One cursor moves over f and its first two derivatives.",
+        "file": "anim-data/federal/12/math/ch2/three-graphs.json",
+        "minutes": 6,
+        "level": "Challenge",
+        "icon": "📈",
+        "section": "theory",
+        "group": "2.20 Concavity",
+        "label": "f, f′ and f″ together",
+        "question": "How do f′ and f″ control the shape of f(x) = −x³ + 4.5x²?"
+      },
+      {
+        "id": "g12-math-c2-balloon",
+        "title": "Balloon: related rates",
+        "topic": "Related rates",
+        "summary": "Air enters at a steady 20 ft³/s. Does the radius grow steadily?",
+        "file": "anim-data/federal/12/math/ch2/balloon.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🎈",
+        "section": "examples",
+        "group": "Related rates",
+        "label": "Balloon (Example 51)",
+        "question": "Air enters a balloon at 20 ft³/s. How fast is the radius growing?"
+      },
+      {
+        "id": "g12-math-c2-best-fence",
+        "title": "Best fence",
+        "topic": "Optimisation",
+        "summary": "A 1500 m² plot with one divider. Which width x needs the least fence?",
+        "file": "anim-data/federal/12/math/ch2/best-fence.json",
+        "minutes": 5,
+        "level": "Challenge",
+        "icon": "🚧",
+        "section": "examples",
+        "group": "Optimisation",
+        "label": "Best fence (Example 53)",
+        "question": "A 1500 m² plot is fenced with one divider. Which dimensions need the least fence?"
+      },
+      {
+        "id": "g12-math-c2-open-box",
+        "title": "Open box with least material",
+        "topic": "Exercise 2.10",
+        "summary": "A square-based open box holds 32000 cm³. Which base uses the least material?",
+        "file": "anim-data/federal/12/math/ch2/open-box.json",
+        "minutes": 5,
+        "level": "Challenge",
+        "icon": "📦",
+        "section": "exercise",
+        "group": "Exercise 2.10",
+        "label": "Open box (Q14)",
+        "question": "An open square-based box holds 32000 cm³. Which dimensions use the least material?"
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "title": "Analytical Geometry",
+    "sections": [
+      {
+        "key": "theory",
+        "label": "Theory",
+        "title": "Ideas of the chapter"
+      },
+      {
+        "key": "examples",
+        "label": "Examples",
+        "title": "Examples and real life"
+      }
+    ],
+    "animations": [
+      {
+        "id": "g12-math-c6-concur",
+        "title": "Concurrency slider",
+        "topic": "6.2 Concurrency",
+        "summary": "Turn one line until all three lines pass through one point.",
+        "file": "anim-data/federal/12/math/ch6/concur.json",
+        "minutes": 4,
+        "level": "Starter",
+        "icon": "📍",
+        "section": "theory",
+        "group": "6.2 Concurrency",
+        "label": "Concurrency slider",
+        "question": "Which value of k makes three lines meet at one point?"
+      },
+      {
+        "id": "g12-math-c6-parallel",
+        "title": "The D = 0 trap",
+        "topic": "6.2 Concurrency",
+        "summary": "D = 0 does not always mean concurrent. Parallel lines also give D = 0.",
+        "file": "anim-data/federal/12/math/ch6/parallel.json",
+        "minutes": 3,
+        "level": "Core",
+        "icon": "⚠️",
+        "section": "theory",
+        "group": "6.2 Concurrency",
+        "label": "The D = 0 trap",
+        "question": "Does D = 0 always mean the lines are concurrent?"
+      },
+      {
+        "id": "g12-math-c6-centres",
+        "title": "Triangle centres",
+        "topic": "6.3 Triangle centres",
+        "summary": "Drag the corners and watch the four centres of a triangle.",
+        "file": "anim-data/federal/12/math/ch6/centres.json",
+        "minutes": 6,
+        "level": "Core",
+        "icon": "🔺",
+        "section": "theory",
+        "group": "6.3 Triangle centres",
+        "label": "Four centres of a triangle",
+        "question": "Where do medians, altitudes and bisectors meet?"
+      },
+      {
+        "id": "g12-math-c6-area",
+        "title": "Area from coordinates",
+        "topic": "6.4 Area",
+        "summary": "The determinant gives twice the area of a triangle, with a sign.",
+        "file": "anim-data/federal/12/math/ch6/area.json",
+        "minutes": 4,
+        "level": "Starter",
+        "icon": "📐",
+        "section": "theory",
+        "group": "6.4 Area",
+        "label": "Area from coordinates",
+        "question": "Why can the determinant be negative but not the area?"
+      },
+      {
+        "id": "g12-math-c6-pair",
+        "title": "Pair of lines explorer",
+        "topic": "6.5 Pair of lines",
+        "summary": "Change a, h and b in ax² + 2hxy + by² = 0 and see which lines you get.",
+        "file": "anim-data/federal/12/math/ch6/pair.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "✖️",
+        "section": "theory",
+        "group": "6.5 Pair of lines",
+        "label": "Pair of lines explorer",
+        "question": "When are the two lines distinct, coincident or imaginary?"
+      },
+      {
+        "id": "g12-math-c6-angle",
+        "title": "Angle between a pair",
+        "topic": "6.5 Pair of lines",
+        "summary": "The acute angle between the two lines of a homogeneous equation.",
+        "file": "anim-data/federal/12/math/ch6/angle.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "📏",
+        "section": "theory",
+        "group": "6.5 Pair of lines",
+        "label": "Angle between a pair",
+        "question": "How large is the angle between the two lines?"
+      },
+      {
+        "id": "g12-math-c6-perp",
+        "title": "Perpendicular pair",
+        "topic": "Examples",
+        "summary": "Turn a pair of lines through 90 degrees and read its joint equation.",
+        "file": "anim-data/federal/12/math/ch6/perp.json",
+        "minutes": 4,
+        "level": "Core",
+        "icon": "↩️",
+        "section": "examples",
+        "group": "Examples",
+        "label": "Perpendicular pair",
+        "question": "What is the joint equation of the perpendicular lines?"
+      },
+      {
+        "id": "g12-math-c6-roads",
+        "title": "Three roads junction",
+        "topic": "Real life",
+        "summary": "Choose c so that all three roads pass through one junction.",
+        "file": "anim-data/federal/12/math/ch6/roads.json",
+        "minutes": 4,
+        "level": "Challenge",
+        "icon": "🛣️",
+        "section": "examples",
+        "group": "Real life",
+        "label": "Three roads junction",
+        "question": "Which c sends all three roads through one point?"
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "title": "Conic Section",
+    "sections": [
+      {
+        "key": "theory",
+        "label": "Theory",
+        "title": "Ideas of the chapter"
+      },
+      {
+        "key": "examples",
+        "label": "Applications",
+        "title": "Conics in real life"
+      }
+    ],
+    "animations": [
+      {
+        "id": "g12-math-c7-conecut",
+        "title": "Slice the double cone",
+        "topic": "7.1 Conics",
+        "summary": "Tilt and move a plane through a double cone and see all four conics.",
+        "file": "anim-data/federal/12/math/ch7/conecut.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🔺",
+        "section": "theory",
+        "group": "7.1 Conics",
+        "label": "Slice the double cone (3D)",
+        "question": "Which curve do you get when a plane cuts a double cone?"
+      },
+      {
+        "id": "g12-math-c7-emorph",
+        "title": "One eccentricity slider, four conics",
+        "topic": "7.1 Conics",
+        "summary": "Change e from 0 to 2 with a fixed focus and see the shape change.",
+        "file": "anim-data/federal/12/math/ch7/emorph.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🎚️",
+        "section": "theory",
+        "group": "7.1 Conics",
+        "label": "One slider, four conics",
+        "question": "How does the eccentricity e change the shape of a conic?"
+      },
+      {
+        "id": "g12-math-c7-circle",
+        "title": "Build a circle from its equation",
+        "topic": "7.2 Circle",
+        "summary": "Move the centre and the radius and watch both equations change.",
+        "file": "anim-data/federal/12/math/ch7/circle.json",
+        "minutes": 4,
+        "level": "Starter",
+        "icon": "⭕",
+        "section": "theory",
+        "group": "7.2 Circle",
+        "label": "Build a circle",
+        "question": "How do the centre and radius appear in both equations of a circle?"
+      },
+      {
+        "id": "g12-math-c7-linecircle",
+        "title": "Secant, tangent or miss",
+        "topic": "7.3 Line and circle",
+        "summary": "Slide a line past the circle x² + y² = 16 and watch the distance d.",
+        "file": "anim-data/federal/12/math/ch7/linecircle.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "📏",
+        "section": "theory",
+        "group": "7.3 Line and circle",
+        "label": "Secant, tangent or miss",
+        "question": "When does the line y = mx + c touch the circle x² + y² = 16?"
+      },
+      {
+        "id": "g12-math-c7-parabola",
+        "title": "Focus and directrix draw the parabola",
+        "topic": "7.7 Parabola",
+        "summary": "A point keeps the same distance from the focus and the directrix.",
+        "file": "anim-data/federal/12/math/ch7/parabola.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🎯",
+        "section": "theory",
+        "group": "7.7 Parabola",
+        "label": "Focus and directrix",
+        "question": "How do a focus and a directrix draw a parabola?"
+      },
+      {
+        "id": "g12-math-c7-reflect",
+        "title": "Why a dish has a focus",
+        "topic": "7.8 Reflecting property",
+        "summary": "Parallel rays meet at the focus of a parabola. The ellipse and hyperbola have their own rule.",
+        "file": "anim-data/federal/12/math/ch7/reflect.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "📡",
+        "section": "theory",
+        "group": "7.8 Reflecting property",
+        "label": "Why a dish has a focus",
+        "question": "Where do rays go after they hit a parabola, an ellipse or a hyperbola?"
+      },
+      {
+        "id": "g12-math-c7-ellipse",
+        "title": "Two pins and a string",
+        "topic": "7.9 Ellipse",
+        "summary": "A string of fixed length around two pins draws an ellipse.",
+        "file": "anim-data/federal/12/math/ch7/ellipse.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🧵",
+        "section": "theory",
+        "group": "7.9 Ellipse",
+        "label": "Two pins and a string",
+        "question": "Why does a string around two pins draw an ellipse?"
+      },
+      {
+        "id": "g12-math-c7-elltan",
+        "title": "Tangent to an ellipse: find the right formula",
+        "topic": "7.10 Ellipse tangent",
+        "summary": "Move a line until it just touches and test c² = a²m² + b².",
+        "file": "anim-data/federal/12/math/ch7/elltan.json",
+        "minutes": 5,
+        "level": "Challenge",
+        "icon": "✏️",
+        "section": "theory",
+        "group": "7.10 Ellipse tangent",
+        "label": "Tangent to an ellipse",
+        "question": "For which c does the line y = mx + c touch an ellipse?"
+      },
+      {
+        "id": "g12-math-c7-hyper",
+        "title": "Difference of distances makes two branches",
+        "topic": "7.12 Hyperbola",
+        "summary": "Move a point on a hyperbola: the difference of its focal distances never changes.",
+        "file": "anim-data/federal/12/math/ch7/hyper.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "〰️",
+        "section": "theory",
+        "group": "7.12 Hyperbola",
+        "label": "Difference of distances",
+        "question": "What stays fixed when a point moves on a hyperbola?"
+      },
+      {
+        "id": "g12-math-c7-ball",
+        "title": "Catch the ball",
+        "topic": "Applications",
+        "summary": "A ball follows a parabola. Where must a 1.6 m man stand to catch it?",
+        "file": "anim-data/federal/12/math/ch7/ball.json",
+        "minutes": 5,
+        "level": "Challenge",
+        "icon": "⚾",
+        "section": "examples",
+        "group": "Applications",
+        "label": "Catch the ball",
+        "question": "A ball rises to 25 m and lands 80 m away. Can a 1.6 m man at 70 m catch it?"
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "title": "Inverse Trigonometric Functions and Their Graphs",
+    "sections": [
+      {
+        "key": "theory",
+        "label": "Theory",
+        "title": "Unit 8 theory labs"
+      },
+      {
+        "key": "real",
+        "label": "Real life",
+        "title": "Applications"
+      }
+    ],
+    "animations": [
+      {
+        "id": "g12-math-c8-machine",
+        "title": "Theory · The angle machine",
+        "topic": "8.1 Principal values",
+        "summary": "Feed a number into any of the six inverse functions and see which angle of the principal range comes out.",
+        "file": "anim-data/federal/12/math/ch8/machine.json",
+        "minutes": 6,
+        "level": "Starter",
+        "icon": "🎛️",
+        "section": "theory",
+        "group": "Theory labs",
+        "label": "The angle machine",
+        "question": "Feed a number into any of the six inverse functions and see which angle of the principal range comes out."
+      },
+      {
+        "id": "g12-math-c8-trap",
+        "title": "Theory · The bounce back trap",
+        "topic": "f⁻¹(f(x))",
+        "summary": "Why Sin⁻¹(sin x) is not always x: move the angle and watch the answer bounce back into the principal range.",
+        "file": "anim-data/federal/12/math/ch8/trap.json",
+        "minutes": 6,
+        "level": "Core",
+        "icon": "🪃",
+        "section": "theory",
+        "group": "Theory labs",
+        "label": "The bounce back trap",
+        "question": "Why Sin⁻¹(sin x) is not always x: move the angle and watch the answer bounce back into the principal range."
+      },
+      {
+        "id": "g12-math-c8-mirror",
+        "title": "Theory · Cut and mirror",
+        "topic": "8.2 Graphs",
+        "summary": "Take the principal piece of a trigonometric graph and fold it over the line y = x to build the inverse graph.",
+        "file": "anim-data/federal/12/math/ch8/mirror.json",
+        "minutes": 6,
+        "level": "Starter",
+        "icon": "🪞",
+        "section": "theory",
+        "group": "Theory labs",
+        "label": "Cut and mirror",
+        "question": "Take the principal piece of a trigonometric graph and fold it over the line y = x to build the inverse graph."
+      },
+      {
+        "id": "g12-math-c8-sum",
+        "title": "Theory · Stack two angles",
+        "topic": "Addition formulae",
+        "summary": "Add Tan⁻¹A and Tan⁻¹B on the circle and see when the addition formula needs π added or taken away.",
+        "file": "anim-data/federal/12/math/ch8/sum.json",
+        "minutes": 6,
+        "level": "Challenge",
+        "icon": "➕",
+        "section": "theory",
+        "group": "Theory labs",
+        "label": "Stack two angles",
+        "question": "Add Tan⁻¹A and Tan⁻¹B on the circle and see when the addition formula needs π added or taken away."
+      },
+      {
+        "id": "g12-math-c8-survey",
+        "title": "Real life · The surveyor",
+        "topic": "Real life problems",
+        "summary": "Find the angle of elevation of a tower from its height and your distance, using Tan⁻¹.",
+        "file": "anim-data/federal/12/math/ch8/survey.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "📐",
+        "section": "real",
+        "group": "Real life",
+        "label": "The surveyor",
+        "question": "Find the angle of elevation of a tower from its height and your distance, using Tan⁻¹."
+      }
+    ]
+  }
+];
+  var ns = add.map(function (x) { return x.n; });
+  s.chapters = s.chapters.filter(function (x) { return ns.indexOf(x.n) < 0; }).concat(add).sort(function (a, b) { return a.n - b.n; });
+})();
