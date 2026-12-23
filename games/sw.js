@@ -36,7 +36,7 @@
 // v206: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.1 to 2.4 (wide matrices have a phone layout).
 // v207: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.5, 2.6 and the Review Exercise (Unit 2 complete).
 // v213: teacher pen on every tab: small-icon mode, hide sidebar, whiteboard, rubbing eraser, text fonts/resize, Save PDF.
-const CACHE_VERSION = 'wha-v220';
+const CACHE_VERSION = 'wha-v222';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

@@ -19,7 +19,7 @@
   function isResult(data) { return !!(data && isPaper(data.paper)); }
   function cardNote() { return '<p class="bb-paper-card__meta">📝 Board pattern · 3 hours · auto-checked · solutions unlock after you submit</p>'; }
 
-  /* ---------- text: $math$ + [[argand:x,y,label;...]] animated figures ---------- */
+  /* ---------- text: $math$ + [[argand:...]] and [[plot:...]] animated figures ---------- */
   function figure(spec) {
     var pts = spec.split(';').map(function (p) { var a = p.split(','); return { x: Number(a[0]), y: Number(a[1]), l: a[2] || '' }; })
       .filter(function (p) { return isFinite(p.x) && isFinite(p.y); });
@@ -45,10 +45,45 @@
     return '<figure class="fbm-fig"><svg viewBox="0 0 320 320" role="img" aria-label="Argand diagram">' + g +
       '<path class="fbm-axis" d="M20 160H300M160 20V300"/><text class="fbm-ax" x="300" y="152" text-anchor="end">Re</text><text class="fbm-ax" x="168" y="28">Im</text>' + v + '</svg></figure>';
   }
+  /* [[plot:2;sin,a,b,c,d,label;...]] : y = d + a*sin(b*x + c*pi), x from 0 to (first number)*pi */
+  function plot(spec) {
+    var parts = spec.split(';'), span = Number(parts.shift()) || 2;
+    var fns = parts.map(function (p) { var a = p.split(','); return { f: a[0], a: Number(a[1]), b: Number(a[2]), c: Number(a[3]) || 0, d: Number(a[4]) || 0, l: a[5] || '' }; })
+      .filter(function (p) { return (p.f === 'sin' || p.f === 'cos') && isFinite(p.a) && isFinite(p.b); });
+    if (!fns.length) return '';
+    var top = Math.ceil(Math.max.apply(null, fns.map(function (p) { return Math.abs(p.d) + Math.abs(p.a); }).concat([1])) - 1e-9);
+    var W = 340, H = 230, L = 30, R = 12, T = 24, B = 26, X = span * Math.PI;
+    function px(x) { return L + (W - L - R) * x / X; }
+    function py(y) { return T + (H - T - B) * (top - y) / (2 * top); }
+    var g = '', i, step = top > 6 ? 2 : 1;
+    for (i = -top; i <= top; i++) {
+      g += '<path class="fbm-grid" d="M' + L + ' ' + py(i) + 'H' + (W - R) + '"/>';
+      if (i % step === 0) g += '<text class="fbm-tick" x="' + (L - 6) + '" y="' + (py(i) + 4) + '" text-anchor="end">' + i + '</text>';
+    }
+    var quarters = Math.round(span * 2), skip = quarters > 4 ? 2 : 1;
+    for (i = 1; i <= quarters; i++) {
+      var x = px(i * Math.PI / 2), lbl = i % 2 ? (i === 1 ? '' : i) + 'π/2' : (i === 2 ? '' : i / 2) + 'π';
+      g += '<path class="fbm-grid" d="M' + x + ' ' + T + 'V' + (H - B) + '"/>';
+      if (i % skip === 0) g += '<text class="fbm-tick" x="' + x + '" y="' + (H - 8) + '" text-anchor="middle">' + lbl + '</text>';
+    }
+    g += '<path class="fbm-axis" d="M' + L + ' ' + py(0) + 'H' + (W - R) + 'M' + L + ' ' + T + 'V' + (H - B) + '"/>';
+    var curves = fns.map(function (p, k) {
+      var d = '';
+      for (var j = 0; j <= 240; j++) {
+        var t = X * j / 240, y = p.d + p.a * Math[p.f](p.b * t + p.c * Math.PI);
+        d += (j ? 'L' : 'M') + px(t).toFixed(1) + ' ' + py(y).toFixed(1);
+      }
+      return '<path class="fbm-vec fbm-curve fbm-c' + (k % 3) + '" d="' + d + '" pathLength="1"/>' +
+        (p.l ? '<text class="fbm-lbl fbm-c' + (k % 3) + '-t" x="' + (L + 8 + k * 70) + '" y="' + (T - 8) + '">' + esc(p.l) + '</text>' : '');
+    }).join('');
+    return '<figure class="fbm-fig fbm-fig--plot"><svg viewBox="0 0 340 230" role="img" aria-label="Graph">' + g + curves + '</svg></figure>';
+  }
   function html(t) {
-    return String(t == null ? '' : t).split(/(\[\[argand:[^\]]*\]\])/).map(function (part) {
+    return String(t == null ? '' : t).split(/(\[\[(?:argand|plot):[^\]]*\]\])/).map(function (part) {
       var f = /^\[\[argand:([^\]]*)\]\]$/.exec(part);
       if (f) return figure(f[1]);
+      f = /^\[\[plot:([^\]]*)\]\]$/.exec(part);
+      if (f) return plot(f[1]);
       return window.MathText ? MathText.toHtml(part) : esc(part);
     }).join('');
   }

@@ -89,10 +89,51 @@
       '</article>';
   }
 
+  // Papers are listed chapter-wise (L2/L3: book-wise); tapping a name opens its papers.
+  const openGroups = new Set();
+  const TIER_ORDER = { easy: 0, medium: 1, hard: 2 };
+  function tierRank(p) {
+    const m = String(p.chapterRef || '').match(/-(easy|hard)$/);
+    return TIER_ORDER[m ? m[1] : 'medium'];
+  }
+  function groupPapers(levelKey, papers) {
+    const groups = new Map();
+    papers.forEach((p) => {
+      const base = String(p.chapterRef || p.subject || '').replace(/-(easy|hard)$/, '');
+      const key = levelKey + '|' + (p.subject || '') + '|' + base;
+      if (!groups.has(key)) {
+        const titled = String(p.title || '').match(/^Ch\s*(\d+)\s+(.*?)\s+-\s+/);
+        const slug = base.split('/').pop().replace(/^fbise-/, '').replace(/[-_]+/g, ' ')
+          .replace(/\b[a-z]/g, (c) => c.toUpperCase());
+        const full = /full.?book/i.test(base);
+        groups.set(key, {
+          key: key,
+          no: titled ? Number(titled[1]) : 999,
+          name: full ? (p.subject || 'Subject') + ' · Full book' : (titled ? 'Ch ' + titled[1] + ' · ' + titled[2] : (slug || p.subject || 'Papers')),
+          sub: p.subject || '',
+          papers: []
+        });
+      }
+      groups.get(key).papers.push(p);
+    });
+    const list = Array.from(groups.values());
+    list.forEach((g) => g.papers.sort((a, b) => tierRank(a) - tierRank(b) || String(a.title).localeCompare(String(b.title))));
+    return list.sort((a, b) => a.sub.localeCompare(b.sub) || a.no - b.no || a.name.localeCompare(b.name));
+  }
+  function chapterGroup(g) {
+    const done = g.papers.filter((p) => p.attempted).length;
+    return '' +
+      '<details class="bb-group" data-group="' + esc(g.key) + '"' + (openGroups.has(g.key) ? ' open' : '') + '>' +
+        '<summary class="bb-group__head"><span class="bb-group__name">' + esc(g.name) + '</span>' +
+          '<span class="bb-group__count">' + (done ? done + '/' + g.papers.length + ' done' : g.papers.length + (g.papers.length === 1 ? ' paper' : ' papers')) + '</span></summary>' +
+        '<div class="bb-group__body">' + g.papers.map(activePaperCard).join('') + '</div>' +
+      '</details>';
+  }
+
   function levelLane(levelKey, papers) {
     const meta = LEVEL_META[levelKey];
     const inner = papers.length
-      ? papers.map(activePaperCard).join('')
+      ? groupPapers(levelKey, papers).map(chapterGroup).join('')
       : '<div class="bb-empty-lane">No active paper for this level yet. Check back soon.</div>';
     return '' +
       '<section class="bb-lane bb-lane--' + meta.cls + '">' +
@@ -159,6 +200,11 @@
 
     Utils.qsa('.bb-open-btn', view).forEach((btn) => {
       btn.addEventListener('click', () => openPaper(btn.getAttribute('data-paper-id')));
+    });
+    Utils.qsa('.bb-group', view).forEach((d) => {
+      d.addEventListener('toggle', () => {
+        if (d.open) openGroups.add(d.getAttribute('data-group')); else openGroups.delete(d.getAttribute('data-group'));
+      });
     });
     const boardBtn = el('bb-open-board');
     if (boardBtn) boardBtn.addEventListener('click', loadBoard);
