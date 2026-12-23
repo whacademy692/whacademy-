@@ -1,0 +1,464 @@
+{
+ "id": "g12-math-c5-helix",
+ "title": "A turning path in three dimensions",
+ "summary": "Follow position, velocity and acceleration on the helix r = (cos t, sin t, 3t).",
+ "alt": "A turning path in three dimensions: Follow position, velocity and acceleration on the helix r = (cos t, sin t, 3t).",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "t",
+   "label": "Time t (press play)",
+   "type": "clock",
+   "min": 0,
+   "max": 12.57,
+   "step": 0.05,
+   "speed": 1.2,
+   "loop": "once",
+   "default": 0,
+   "group": "Time"
+  },
+  {
+   "id": "view",
+   "label": "View",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "Top"
+    },
+    {
+     "value": 2,
+     "label": "Front"
+    },
+    {
+     "value": 3,
+     "label": "3D"
+    }
+   ],
+   "default": 3,
+   "group": "View"
+  },
+  {
+   "id": "turn",
+   "label": "Turn the model (degrees)",
+   "min": 0,
+   "max": 360,
+   "step": 5,
+   "default": 30,
+   "group": "View"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "plot",
+   "id": "base",
+   "var": "q",
+   "x": "45+12*((cos(q))*cos(turn)-(sin(q))*sin(turn))",
+   "y": "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((cos(q))*sin(turn)+(sin(q))*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 300,
+   "role": "str",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "hel",
+   "var": "q",
+   "x": "45+12*((cos(q*57.29578))*cos(turn)-(sin(q*57.29578))*sin(turn))",
+   "y": "18+if(view==1, 26, 0)+12*((0.3*q)*cos(if(view==1, 90, if(view==2, 0, 20)))+((cos(q*57.29578))*sin(turn)+(sin(q*57.29578))*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))",
+   "domain": [
+    0,
+    12.566
+   ],
+   "samples": 600,
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "axz",
+   "from": [
+    "45+12*((0)*cos(turn)-(0)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((0)*sin(turn)+(0)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "to": [
+    "45+12*((0)*cos(turn)-(0)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((4.1)*cos(if(view==1, 90, if(view==2, 0, 20)))+((0)*sin(turn)+(0)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "role": "str",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    "45+12*((0)*cos(turn)-(0)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((0)*sin(turn)+(0)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "to": [
+    "45+12*((1.6)*cos(turn)-(0)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((1.6)*sin(turn)+(0)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "role": "str",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    "45+12*((0)*cos(turn)-(0)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((0)*sin(turn)+(0)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "to": [
+    "45+12*((0)*cos(turn)-(1.6)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((0)*sin(turn)+(1.6)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "role": "str",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "nx",
+   "at": [
+    "45+12*((1.95)*cos(turn)-(0)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((1.95)*sin(turn)+(0)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ny",
+   "at": [
+    "45+12*((0)*cos(turn)-(1.95)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((0)*sin(turn)+(1.95)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "vector",
+   "id": "rv",
+   "from": [
+    "45+12*((0)*cos(turn)-(0)*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0)*cos(if(view==1, 90, if(view==2, 0, 20)))+((0)*sin(turn)+(0)*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "to": [
+    "45+12*((cos(t*57.29578))*cos(turn)-(sin(t*57.29578))*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0.3*t)*cos(if(view==1, 90, if(view==2, 0, 20)))+((cos(t*57.29578))*sin(turn)+(sin(t*57.29578))*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "role": "str",
+   "strokeWidth": 2.5,
+   "layer": "front"
+  },
+  {
+   "type": "vector",
+   "id": "vv",
+   "from": [
+    "45+12*((cos(t*57.29578))*cos(turn)-(sin(t*57.29578))*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0.3*t)*cos(if(view==1, 90, if(view==2, 0, 20)))+((cos(t*57.29578))*sin(turn)+(sin(t*57.29578))*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "to": [
+    "45+12*((cos(t*57.29578)-sin(t*57.29578))*cos(turn)-(sin(t*57.29578)+cos(t*57.29578))*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0.3*t+0.3)*cos(if(view==1, 90, if(view==2, 0, 20)))+((cos(t*57.29578)-sin(t*57.29578))*sin(turn)+(sin(t*57.29578)+cos(t*57.29578))*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "role": "good",
+   "strokeWidth": 3.5,
+   "layer": "front"
+  },
+  {
+   "type": "vector",
+   "id": "av",
+   "from": [
+    "45+12*((cos(t*57.29578))*cos(turn)-(sin(t*57.29578))*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0.3*t)*cos(if(view==1, 90, if(view==2, 0, 20)))+((cos(t*57.29578))*sin(turn)+(sin(t*57.29578))*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "to": [
+    "45+12*((0.25*cos(t*57.29578))*cos(turn)-(0.25*sin(t*57.29578))*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0.3*t)*cos(if(view==1, 90, if(view==2, 0, 20)))+((0.25*cos(t*57.29578))*sin(turn)+(0.25*sin(t*57.29578))*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "dot",
+   "at": [
+    "45+12*((cos(t*57.29578))*cos(turn)-(sin(t*57.29578))*sin(turn))",
+    "18+if(view==1, 26, 0)+12*((0.3*t)*cos(if(view==1, 90, if(view==2, 0, 20)))+((cos(t*57.29578))*sin(turn)+(sin(t*57.29578))*cos(turn))*sin(if(view==1, 90, if(view==2, 0, 20))))"
+   ],
+   "role": "hi",
+   "r": 9,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "il",
+   "at": [
+    45,
+    1
+   ],
+   "text": "ILLUSTRATIVE",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "at": [
+    18,
+    76
+   ],
+   "text": "green v, red a",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "The path",
+   "text": "\\(\\vec r(t)=\\cos t\\,\\hat i+\\sin t\\,\\hat j+3t\\,\\hat k\\). At \\(t=0\\) the particle is at \\((1,0,0)\\) with velocity \\((0,1,3)\\).",
+   "actions": [
+    {
+     "set": {
+      "t": 0,
+      "view": 3,
+      "turn": 30,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "From above",
+   "text": "In the **top view** the path is a circle. The red acceleration always points to the axis.",
+   "actions": [
+    {
+     "set": {
+      "t": 1.55,
+      "view": 1,
+      "turn": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "From the front",
+   "text": "In the **front view** the height grows steadily.",
+   "actions": [
+    {
+     "set": {
+      "t": 3.15,
+      "view": 2,
+      "turn": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Predict",
+   "text": "Does the speed change as the particle climbs? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "t": 6.3,
+      "view": 3,
+      "turn": 30,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Constant speed",
+   "text": "\\(|\\vec v|=\\sqrt{\\sin^2t+\\cos^2t+9}=\\sqrt{10}\\approx3.16\\). The speed is constant although \\(\\vec v\\) keeps turning.",
+   "actions": [
+    {
+     "set": {
+      "t": 9.4,
+      "view": 3,
+      "turn": 30,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "As the particle climbs, its speed",
+   "options": [
+    {
+     "id": "a",
+     "label": "increases"
+    },
+    {
+     "id": "b",
+     "label": "stays the same"
+    },
+    {
+     "id": "c",
+     "label": "decreases"
+    }
+   ],
+   "answer": "b",
+   "hint": "Find the magnitude of v.",
+   "explain": "The speed is √10 at every time.",
+   "set": {
+    "t": 0,
+    "view": 3,
+    "turn": 30,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "One full turn",
+   "prompt": "After one full turn the particle is above its start. At what time t is this? (2 decimals)",
+   "answer": 6.28,
+   "hint": "One turn is 2π.",
+   "explain": "\\(t=2\\pi\\approx6.28\\).",
+   "tolerance": 0.05,
+   "set": {
+    "t": 0,
+    "view": 1,
+    "turn": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "t",
+   "value": "{{t|=2}}",
+   "role": "str"
+  },
+  {
+   "label": "r",
+   "value": "({{cos(t*57.29578)|=2}}, {{sin(t*57.29578)|=2}}, {{3*t|=2}})",
+   "role": "flow"
+  },
+  {
+   "label": "v",
+   "value": "({{0-sin(t*57.29578)|=2}}, {{cos(t*57.29578)|=2}}, 3)",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "a",
+   "value": "({{0-cos(t*57.29578)|=2}}, {{0-sin(t*57.29578)|=2}}, 0)",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "speed",
+   "value": "{{sqrt(10)|=3}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Derivatives",
+   "tex": "\\vec v=-\\sin t\\,\\hat i+\\cos t\\,\\hat j+3\\hat k,\\quad \\vec a=-\\cos t\\,\\hat i-\\sin t\\,\\hat j",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Differentiate each component separately.",
+  "Constant speed does not mean constant velocity."
+ ],
+ "notes": [
+  {
+   "title": "Model",
+   "text": "ILLUSTRATIVE: heights are drawn 10 times smaller than the real values, and the arrows are not to one common scale."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

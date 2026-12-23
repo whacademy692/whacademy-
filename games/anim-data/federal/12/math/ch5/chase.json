@@ -1,0 +1,664 @@
+{
+ "id": "g12-math-c5-chase",
+ "title": "Who catches whom?",
+ "summary": "One car starts faster, the other ends faster. Find when the second car passes.",
+ "alt": "Who catches whom?: One car starts faster, the other ends faster. Find when the second car passes.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "t",
+   "label": "Time t (press play)",
+   "type": "clock",
+   "min": 0,
+   "max": 40,
+   "step": 0.5,
+   "speed": 5,
+   "loop": "once",
+   "default": 0,
+   "group": "Time"
+  },
+  {
+   "id": "wrong",
+   "label": "They meet when speeds are equal",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "rd",
+   "from": [
+    6,
+    11
+   ],
+   "to": [
+    86,
+    11
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "rd2",
+   "from": [
+    6,
+    21
+   ],
+   "to": [
+    86,
+    21
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "point",
+   "id": "mm",
+   "at": [
+    "8+(if(t<=8, 1.5*t^2, 24*t-96))*0.075",
+    21
+   ],
+   "role": "flow",
+   "r": 10,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "cc",
+   "at": [
+    "8+(if(t<=20, 0.75*t^2, 30*t-300))*0.075",
+    11
+   ],
+   "role": "hi",
+   "r": 10,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lm",
+   "at": [
+    "8+(if(t<=8, 1.5*t^2, 24*t-96))*0.075",
+    25
+   ],
+   "text": "M",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lc",
+   "at": [
+    "8+(if(t<=20, 0.75*t^2, 30*t-300))*0.075",
+    6
+   ],
+   "text": "C",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gx",
+   "from": [
+    "16+((0)-(0))*1.45",
+    "38+((0)-(0))*0.875"
+   ],
+   "to": [
+    "16+((40)-(0))*1.45",
+    "38+((0)-(0))*0.875"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "gy",
+   "from": [
+    "16+((0)-(0))*1.45",
+    "38+((0)-(0))*0.875"
+   ],
+   "to": [
+    "16+((0)-(0))*1.45",
+    "38+((32)-(0))*0.875"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "gxt0",
+   "from": [
+    "16+((8)-(0))*1.45",
+    "38+((0)-(0))*0.875-0.7"
+   ],
+   "to": [
+    "16+((8)-(0))*1.45",
+    "38+((0)-(0))*0.875+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn0",
+   "at": [
+    "16+((8)-(0))*1.45",
+    "38+((0)-(0))*0.875-3"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt1",
+   "from": [
+    "16+((16)-(0))*1.45",
+    "38+((0)-(0))*0.875-0.7"
+   ],
+   "to": [
+    "16+((16)-(0))*1.45",
+    "38+((0)-(0))*0.875+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn1",
+   "at": [
+    "16+((16)-(0))*1.45",
+    "38+((0)-(0))*0.875-3"
+   ],
+   "text": "16",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt2",
+   "from": [
+    "16+((20)-(0))*1.45",
+    "38+((0)-(0))*0.875-0.7"
+   ],
+   "to": [
+    "16+((20)-(0))*1.45",
+    "38+((0)-(0))*0.875+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn2",
+   "at": [
+    "16+((20)-(0))*1.45",
+    "38+((0)-(0))*0.875-3"
+   ],
+   "text": "20",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt3",
+   "from": [
+    "16+((30)-(0))*1.45",
+    "38+((0)-(0))*0.875-0.7"
+   ],
+   "to": [
+    "16+((30)-(0))*1.45",
+    "38+((0)-(0))*0.875+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn3",
+   "at": [
+    "16+((30)-(0))*1.45",
+    "38+((0)-(0))*0.875-3"
+   ],
+   "text": "30",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt4",
+   "from": [
+    "16+((40)-(0))*1.45",
+    "38+((0)-(0))*0.875-0.7"
+   ],
+   "to": [
+    "16+((40)-(0))*1.45",
+    "38+((0)-(0))*0.875+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn4",
+   "at": [
+    "16+((40)-(0))*1.45",
+    "38+((0)-(0))*0.875-3"
+   ],
+   "text": "40",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt0",
+   "from": [
+    "16+((0)-(0))*1.45-0.7",
+    "38+((10)-(0))*0.875"
+   ],
+   "to": [
+    "16+((0)-(0))*1.45+0.7",
+    "38+((10)-(0))*0.875"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn0",
+   "at": [
+    "16+((0)-(0))*1.45-3.4",
+    "38+((10)-(0))*0.875"
+   ],
+   "text": "10",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt1",
+   "from": [
+    "16+((0)-(0))*1.45-0.7",
+    "38+((20)-(0))*0.875"
+   ],
+   "to": [
+    "16+((0)-(0))*1.45+0.7",
+    "38+((20)-(0))*0.875"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn1",
+   "at": [
+    "16+((0)-(0))*1.45-3.4",
+    "38+((20)-(0))*0.875"
+   ],
+   "text": "20",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt2",
+   "from": [
+    "16+((0)-(0))*1.45-0.7",
+    "38+((30)-(0))*0.875"
+   ],
+   "to": [
+    "16+((0)-(0))*1.45+0.7",
+    "38+((30)-(0))*0.875"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn2",
+   "at": [
+    "16+((0)-(0))*1.45-3.4",
+    "38+((30)-(0))*0.875"
+   ],
+   "text": "30",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "gxl",
+   "at": [
+    "16+((40)-(0))*1.45+4",
+    "38+((0)-(0))*0.875"
+   ],
+   "text": "t",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "gyl",
+   "at": [
+    "16+((0)-(0))*1.45",
+    "38+((32)-(0))*0.875+3"
+   ],
+   "text": "v",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "vm",
+   "var": "q",
+   "x": "16+((q)-(0))*1.45",
+   "y": "38+((if(q<=8, 3*q, 24))-(0))*0.875",
+   "domain": [
+    0,
+    40
+   ],
+   "samples": 400,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "plot",
+   "id": "vc",
+   "var": "q",
+   "x": "16+((q)-(0))*1.45",
+   "y": "38+((if(q<=20, 1.5*q, 30))-(0))*0.875",
+   "domain": [
+    0,
+    40
+   ],
+   "samples": 400,
+   "role": "hi",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "now",
+   "from": [
+    "16+((t)-(0))*1.45",
+    "38+((0)-(0))*0.875"
+   ],
+   "to": [
+    "16+((t)-(0))*1.45",
+    "38+((32)-(0))*0.875"
+   ],
+   "role": "str",
+   "strokeWidth": 1.5,
+   "dash": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    76
+   ],
+   "text": "M: teal, C: orange",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    76
+   ],
+   "text": "same speed is not the same place",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Two cars",
+   "text": "Both start together. M accelerates at \\(3\\) m/s² up to \\(24\\) m/s. C accelerates at \\(1.5\\) m/s² up to \\(30\\) m/s.",
+   "actions": [
+    {
+     "set": {
+      "t": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "After 8 s",
+   "text": "M is at \\(96\\) m and C is at \\(48\\) m.",
+   "actions": [
+    {
+     "set": {
+      "t": 8,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Equal speeds",
+   "text": "At \\(t=16\\) s both move at \\(24\\) m/s. The gap is largest here: \\(96\\) m. They do **not** meet.",
+   "actions": [
+    {
+     "set": {
+      "t": 16,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Predict",
+   "text": "C is now faster than M. When will C draw level? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "t": 20,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "They meet",
+   "text": "At \\(t=34\\) s both have gone \\(720\\) m.",
+   "actions": [
+    {
+     "set": {
+      "t": 34,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "At what time (s) does C pass M?",
+   "answer": 34,
+   "hint": "Solve 24t − 96 = 30t − 300.",
+   "explain": "\\(6t=204\\Rightarrow t=34\\) s.",
+   "tolerance": 0.5,
+   "set": {
+    "t": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Largest gap",
+   "prompt": "What is the largest distance (m) by which M leads C?",
+   "answer": 96,
+   "hint": "The gap is largest when the speeds are equal.",
+   "explain": "At \\(t=16\\): \\(288-192=96\\) m.",
+   "tolerance": 0.5,
+   "set": {
+    "t": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "t",
+   "value": "{{t|=1}} s",
+   "role": "str"
+  },
+  {
+   "label": "M: speed",
+   "value": "{{if(t<=8, 3*t, 24)|=1}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "C: speed",
+   "value": "{{if(t<=20, 1.5*t, 30)|=1}} m/s",
+   "role": "hi"
+  },
+  {
+   "label": "M: distance",
+   "value": "{{if(t<=8, 1.5*t^2, 24*t-96)|=1}} m",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "C: distance",
+   "value": "{{if(t<=20, 0.75*t^2, 30*t-300)|=1}} m",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "gap",
+   "value": "{{(if(t<=8, 1.5*t^2, 24*t-96))-(if(t<=20, 0.75*t^2, 30*t-300))|=1}} m",
+   "role": "str",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Distance",
+   "tex": "s=\\text{area under the }v\\text{-}t\\text{ graph}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Equal velocity means the gap stops growing.",
+  "Cars meet when their distances are equal."
+ ],
+ "notes": [
+  {
+   "title": "Model",
+   "text": "ILLUSTRATIVE: the cars are shown as points on two straight lanes."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

@@ -1572,6 +1572,30 @@ window.WHA_CONTENT = {
             "game": "https://whacademypk.com/games/chapter.html?ch=12/math/limit_continuity_and_derivative"
           },
           {
+            "n": 3,
+            "unit": 3,
+            "title": "Integration",
+            "notes": "https://whacademypk.com/notes/class-12/math/integration.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=12/math/integration"
+          },
+          {
+            "n": 4,
+            "unit": 4,
+            "title": "Differential Equations",
+            "notes": "https://whacademypk.com/notes/class-12/math/differential-equations.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=12/math/differential_equations"
+          },
+          {
+            "n": 5,
+            "unit": 5,
+            "title": "Kinematics of Motion in a Straight Line",
+            "notes": "https://whacademypk.com/notes/class-12/math/kinematics.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=12/math/kinematics"
+          },
+          {
             "n": 6,
             "unit": 6,
             "title": "Analytical Geometry",

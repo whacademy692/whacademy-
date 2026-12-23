@@ -1,0 +1,586 @@
+{
+ "id": "g12-math-c3-signed",
+ "title": "Signed area sweeper",
+ "summary": "Sweep the upper limit and see why an integral is not always the area.",
+ "alt": "Signed area sweeper: Sweep the upper limit and see why an integral is not always the area.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Area or correct",
+   "color": "#2E7D32",
+   "text": "The area we want, or the correct value.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "b",
+   "label": "b (upper limit)",
+   "min": 0,
+   "max": 3,
+   "step": 0.25,
+   "default": 1,
+   "group": "Values",
+   "role": "hi"
+  },
+  {
+   "id": "wrong",
+   "label": "Claim: area = integral",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    "10+((-0.4)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474"
+   ],
+   "to": [
+    "10+((3.4)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    "10+((0)-(-0.4))*18.947368",
+    "8+((-1.4)-(-1.4))*15.789474"
+   ],
+   "to": [
+    "10+((0)-(-0.4))*18.947368",
+    "8+((2.4)-(-1.4))*15.789474"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "axt0",
+   "from": [
+    "10+((1)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474-0.7"
+   ],
+   "to": [
+    "10+((1)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "axn0",
+   "at": [
+    "10+((1)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474-3"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axt1",
+   "from": [
+    "10+((2)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474-0.7"
+   ],
+   "to": [
+    "10+((2)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "axn1",
+   "at": [
+    "10+((2)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474-3"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axt2",
+   "from": [
+    "10+((3)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474-0.7"
+   ],
+   "to": [
+    "10+((3)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "axn2",
+   "at": [
+    "10+((3)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474-3"
+   ],
+   "text": "3",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ayt0",
+   "from": [
+    "10+((0)-(-0.4))*18.947368-0.7",
+    "8+((-1)-(-1.4))*15.789474"
+   ],
+   "to": [
+    "10+((0)-(-0.4))*18.947368+0.7",
+    "8+((-1)-(-1.4))*15.789474"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "ayn0",
+   "at": [
+    "10+((0)-(-0.4))*18.947368-3.4",
+    "8+((-1)-(-1.4))*15.789474"
+   ],
+   "text": "−1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ayt1",
+   "from": [
+    "10+((0)-(-0.4))*18.947368-0.7",
+    "8+((1)-(-1.4))*15.789474"
+   ],
+   "to": [
+    "10+((0)-(-0.4))*18.947368+0.7",
+    "8+((1)-(-1.4))*15.789474"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "ayn1",
+   "at": [
+    "10+((0)-(-0.4))*18.947368-3.4",
+    "8+((1)-(-1.4))*15.789474"
+   ],
+   "text": "1",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "ayt2",
+   "from": [
+    "10+((0)-(-0.4))*18.947368-0.7",
+    "8+((2)-(-1.4))*15.789474"
+   ],
+   "to": [
+    "10+((0)-(-0.4))*18.947368+0.7",
+    "8+((2)-(-1.4))*15.789474"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "ayn2",
+   "at": [
+    "10+((0)-(-0.4))*18.947368-3.4",
+    "8+((2)-(-1.4))*15.789474"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "axl",
+   "at": [
+    "10+((3.4)-(-0.4))*18.947368+4",
+    "8+((0)-(-1.4))*15.789474"
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ayl",
+   "at": [
+    "10+((0)-(-0.4))*18.947368",
+    "8+((2.4)-(-1.4))*15.789474+3"
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "polygon",
+   "id": "neg",
+   "pts": [
+    [
+     "10+((0)-(-0.4))*18.947368",
+     "8+((0)-(-1.4))*15.789474"
+    ],
+    [
+     "10+((0)-(-0.4))*18.947368",
+     "8+((-1)-(-1.4))*15.789474"
+    ],
+    [
+     "10+((min(b,1))-(-0.4))*18.947368",
+     "8+((min(b,1)-1)-(-1.4))*15.789474"
+    ],
+    [
+     "10+((min(b,1))-(-0.4))*18.947368",
+     "8+((0)-(-1.4))*15.789474"
+    ]
+   ],
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "b>0.01"
+  },
+  {
+   "type": "polygon",
+   "id": "pos",
+   "pts": [
+    [
+     "10+((1)-(-0.4))*18.947368",
+     "8+((0)-(-1.4))*15.789474"
+    ],
+    [
+     "10+((b)-(-0.4))*18.947368",
+     "8+((0)-(-1.4))*15.789474"
+    ],
+    [
+     "10+((b)-(-0.4))*18.947368",
+     "8+((b-1)-(-1.4))*15.789474"
+    ]
+   ],
+   "role": "good",
+   "fill": "good",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1,
+   "visible": "b>1.01"
+  },
+  {
+   "type": "plot",
+   "id": "ln",
+   "var": "q",
+   "x": "10+((q)-(-0.4))*18.947368",
+   "y": "8+((q-1)-(-1.4))*15.789474",
+   "domain": [
+    0,
+    3
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "lim",
+   "from": [
+    "10+((b)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474"
+   ],
+   "to": [
+    "10+((b)-(-0.4))*18.947368",
+    "8+((b-1)-(-1.4))*15.789474"
+   ],
+   "role": "hi",
+   "strokeWidth": 4
+  },
+  {
+   "type": "point",
+   "id": "pb",
+   "at": [
+    "10+((b)-(-0.4))*18.947368",
+    "8+((0)-(-1.4))*15.789474"
+   ],
+   "role": "hi",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "sm",
+   "at": [
+    "10+((0.3)-(-0.4))*18.947368",
+    "8+((-0.32)-(-1.4))*15.789474"
+   ],
+   "text": "−",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "b>0.6"
+  },
+  {
+   "type": "text",
+   "id": "sp",
+   "at": [
+    "10+((b-0.25)-(-0.4))*18.947368",
+    "8+(((b-1)*0.3)-(-1.4))*15.789474"
+   ],
+   "text": "+",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "b>1.9"
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "at": [
+    45,
+    76
+   ],
+   "text": "integral from 0 to b = ?",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    45,
+    76
+   ],
+   "text": "integral = {{b^2/2-b|=3}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    45,
+    76
+   ],
+   "text": "integral {{b^2/2-b|=3}} is not the area {{if(b<=1, b-b^2/2, 0.5+(b-1)^2/2)|=3}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Below the axis",
+   "text": "The line is \\(y=x-1\\). From 0 to 1 it lies below the x-axis. What is \\(\\int_0^1(x-1)\\,dx\\)?",
+   "actions": [
+    {
+     "set": {
+      "b": 1,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A negative value",
+   "text": "The integral is \\(-0.5\\), but the area is \\(0.5\\).",
+   "actions": [
+    {
+     "set": {
+      "b": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "They cancel",
+   "text": "At \\(b=2\\) the two triangles cancel: integral \\(0\\), area \\(1\\).",
+   "actions": [
+    {
+     "set": {
+      "b": 2,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Past the root",
+   "text": "At \\(b=3\\): integral \\(1.5\\), area \\(2.5\\).",
+   "actions": [
+    {
+     "set": {
+      "b": 3,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "What is \\(\\int_0^2(x-1)\\,dx\\)?",
+   "answer": 0,
+   "hint": "Compare the two triangles.",
+   "explain": "The red and green triangles are equal, so the value is 0.",
+   "tolerance": 0.01,
+   "set": {
+    "b": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Your turn",
+   "prompt": "Find the area (not the integral) from 0 to 3.",
+   "answer": 2.5,
+   "hint": "Add the two triangles as positive numbers.",
+   "explain": "0.5 + 2 = 2.5.",
+   "tolerance": 0.001,
+   "set": {
+    "b": 3,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "b",
+   "value": "{{b}}",
+   "role": "hi"
+  },
+  {
+   "label": "integral",
+   "value": "{{b^2/2-b|=3}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "total area",
+   "value": "{{if(b<=1, b-b^2/2, 0.5+(b-1)^2/2)|=3}}",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Area",
+   "tex": "\\text{Area}=\\int_0^1|x-1|\\,dx+\\int_1^b|x-1|\\,dx",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Parts below the x-axis count as negative in an integral.",
+  "For area, split at the roots and add positive values."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Find where y = 0 before you integrate for an area."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

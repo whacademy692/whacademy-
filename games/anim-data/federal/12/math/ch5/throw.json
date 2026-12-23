@@ -1,0 +1,706 @@
+{
+ "id": "g12-math-c5-throw",
+ "title": "Ball thrown from a tower",
+ "summary": "Change the speed and the height and watch velocity and acceleration.",
+ "alt": "Ball thrown from a tower: Change the speed and the height and watch velocity and acceleration.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "u",
+   "label": "Initial speed u (ft/s)",
+   "min": 32,
+   "max": 128,
+   "step": 8,
+   "default": 96,
+   "group": "Values",
+   "role": "good"
+  },
+  {
+   "id": "h0",
+   "label": "Tower height (ft)",
+   "min": 0,
+   "max": 176,
+   "step": 8,
+   "default": 176,
+   "group": "Values"
+  },
+  {
+   "id": "t",
+   "label": "Time t (press play)",
+   "type": "clock",
+   "min": 0,
+   "max": 10,
+   "step": 0.05,
+   "speed": 1.2,
+   "loop": "once",
+   "default": 0,
+   "group": "Time"
+  },
+  {
+   "id": "wrong",
+   "label": "Say a = 0 at the top",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "gx",
+   "from": [
+    "32+((0)-(0))*4.6",
+    "10+((0)-(0))*0.127273"
+   ],
+   "to": [
+    "32+((10)-(0))*4.6",
+    "10+((0)-(0))*0.127273"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "gy",
+   "from": [
+    "32+((0)-(0))*4.6",
+    "10+((0)-(0))*0.127273"
+   ],
+   "to": [
+    "32+((0)-(0))*4.6",
+    "10+((440)-(0))*0.127273"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "gxt0",
+   "from": [
+    "32+((2)-(0))*4.6",
+    "10+((0)-(0))*0.127273-0.7"
+   ],
+   "to": [
+    "32+((2)-(0))*4.6",
+    "10+((0)-(0))*0.127273+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn0",
+   "at": [
+    "32+((2)-(0))*4.6",
+    "10+((0)-(0))*0.127273-3"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt1",
+   "from": [
+    "32+((4)-(0))*4.6",
+    "10+((0)-(0))*0.127273-0.7"
+   ],
+   "to": [
+    "32+((4)-(0))*4.6",
+    "10+((0)-(0))*0.127273+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn1",
+   "at": [
+    "32+((4)-(0))*4.6",
+    "10+((0)-(0))*0.127273-3"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt2",
+   "from": [
+    "32+((6)-(0))*4.6",
+    "10+((0)-(0))*0.127273-0.7"
+   ],
+   "to": [
+    "32+((6)-(0))*4.6",
+    "10+((0)-(0))*0.127273+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn2",
+   "at": [
+    "32+((6)-(0))*4.6",
+    "10+((0)-(0))*0.127273-3"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt3",
+   "from": [
+    "32+((8)-(0))*4.6",
+    "10+((0)-(0))*0.127273-0.7"
+   ],
+   "to": [
+    "32+((8)-(0))*4.6",
+    "10+((0)-(0))*0.127273+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn3",
+   "at": [
+    "32+((8)-(0))*4.6",
+    "10+((0)-(0))*0.127273-3"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt4",
+   "from": [
+    "32+((10)-(0))*4.6",
+    "10+((0)-(0))*0.127273-0.7"
+   ],
+   "to": [
+    "32+((10)-(0))*4.6",
+    "10+((0)-(0))*0.127273+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn4",
+   "at": [
+    "32+((10)-(0))*4.6",
+    "10+((0)-(0))*0.127273-3"
+   ],
+   "text": "10",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt0",
+   "from": [
+    "32+((0)-(0))*4.6-0.7",
+    "10+((100)-(0))*0.127273"
+   ],
+   "to": [
+    "32+((0)-(0))*4.6+0.7",
+    "10+((100)-(0))*0.127273"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn0",
+   "at": [
+    "32+((0)-(0))*4.6-3.4",
+    "10+((100)-(0))*0.127273"
+   ],
+   "text": "100",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt1",
+   "from": [
+    "32+((0)-(0))*4.6-0.7",
+    "10+((200)-(0))*0.127273"
+   ],
+   "to": [
+    "32+((0)-(0))*4.6+0.7",
+    "10+((200)-(0))*0.127273"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn1",
+   "at": [
+    "32+((0)-(0))*4.6-3.4",
+    "10+((200)-(0))*0.127273"
+   ],
+   "text": "200",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt2",
+   "from": [
+    "32+((0)-(0))*4.6-0.7",
+    "10+((300)-(0))*0.127273"
+   ],
+   "to": [
+    "32+((0)-(0))*4.6+0.7",
+    "10+((300)-(0))*0.127273"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn2",
+   "at": [
+    "32+((0)-(0))*4.6-3.4",
+    "10+((300)-(0))*0.127273"
+   ],
+   "text": "300",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt3",
+   "from": [
+    "32+((0)-(0))*4.6-0.7",
+    "10+((400)-(0))*0.127273"
+   ],
+   "to": [
+    "32+((0)-(0))*4.6+0.7",
+    "10+((400)-(0))*0.127273"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn3",
+   "at": [
+    "32+((0)-(0))*4.6-3.4",
+    "10+((400)-(0))*0.127273"
+   ],
+   "text": "400",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "gxl",
+   "at": [
+    "32+((10)-(0))*4.6+4",
+    "10+((0)-(0))*0.127273"
+   ],
+   "text": "t",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "gyl",
+   "at": [
+    "32+((0)-(0))*4.6",
+    "10+((440)-(0))*0.127273+3"
+   ],
+   "text": "h",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "tower",
+   "from": [
+    9,
+    "10+((0)-(0))*0.127273"
+   ],
+   "to": [
+    9,
+    "10+((h0)-(0))*0.127273"
+   ],
+   "role": "str",
+   "strokeWidth": 9
+  },
+  {
+   "type": "segment",
+   "id": "floor",
+   "from": [
+    3,
+    "10+((0)-(0))*0.127273"
+   ],
+   "to": [
+    17,
+    "10+((0)-(0))*0.127273"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "plot",
+   "id": "path",
+   "var": "q",
+   "x": "32+((q)-(0))*4.6",
+   "y": "10+((if(h0+u*q-16*q^2>=0, h0+u*q-16*q^2, 0/0))-(0))*0.127273",
+   "domain": [
+    0,
+    10
+   ],
+   "samples": 500,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "point",
+   "id": "ball",
+   "at": [
+    14,
+    "10+((max(0, h0+u*t-16*t^2))-(0))*0.127273"
+   ],
+   "role": "hi",
+   "r": 9,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "onc",
+   "at": [
+    "32+((min(t,(u+sqrt(u^2+64*h0))/32))-(0))*4.6",
+    "10+((max(0, h0+u*t-16*t^2))-(0))*0.127273"
+   ],
+   "role": "hi",
+   "r": 6,
+   "layer": "front"
+  },
+  {
+   "type": "vector",
+   "id": "vel",
+   "from": [
+    14,
+    "10+((max(0, h0+u*t-16*t^2))-(0))*0.127273"
+   ],
+   "to": [
+    14,
+    "10+((max(0, h0+u*t-16*t^2))-(0))*0.127273+(u-32*t)*0.09*if(t<(u+sqrt(u^2+64*h0))/32,1,0)"
+   ],
+   "role": "good",
+   "strokeWidth": 3.5,
+   "layer": "front"
+  },
+  {
+   "type": "vector",
+   "id": "acc",
+   "from": [
+    20,
+    "10+((max(0, h0+u*t-16*t^2))-(0))*0.127273"
+   ],
+   "to": [
+    20,
+    "10+((max(0, h0+u*t-16*t^2))-(0))*0.127273-7"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "layer": "front",
+   "visible": "wrong<0.5 || abs(u-32*t)>8"
+  },
+  {
+   "type": "text",
+   "id": "al",
+   "at": [
+    21,
+    "10+((max(0, h0+u*t-16*t^2))-(0))*0.127273+3"
+   ],
+   "text": "a",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5 || abs(u-32*t)>8"
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    76
+   ],
+   "text": "green: velocity, red: acceleration",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    76
+   ],
+   "text": "wrong: a = 0 at the top",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "The throw",
+   "text": "From \\(176\\) ft a ball is thrown up at \\(96\\) ft/s. Height: \\(h=176+96t-16t^2\\).",
+   "actions": [
+    {
+     "set": {
+      "u": 96,
+      "h0": 176,
+      "t": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "The ball is at its highest point. What is its acceleration there? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "u": 96,
+      "h0": 176,
+      "t": 3,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Still falling speed",
+   "text": "At \\(t=3\\) s, \\(v=0\\) but \\(a=-32\\) ft/s². The greatest height is \\(320\\) ft.",
+   "actions": [
+    {
+     "set": {
+      "u": 96,
+      "h0": 176,
+      "t": 3,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The wrong idea",
+   "text": "If \\(a\\) were \\(0\\) at the top, the ball would stay there for ever.",
+   "actions": [
+    {
+     "set": {
+      "u": 96,
+      "h0": 176,
+      "t": 3,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Hits the ground",
+   "text": "At \\(t\\approx7.47\\) s it lands with \\(v\\approx-143.1\\) ft/s. Total distance \\(=144+320=464\\) ft.",
+   "actions": [
+    {
+     "set": {
+      "u": 96,
+      "h0": 176,
+      "t": 7.45,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Acceleration at the highest point, in ft/s² (with its sign)?",
+   "answer": -32,
+   "hint": "Gravity never switches off.",
+   "explain": "\\(a=-32\\) ft/s².",
+   "tolerance": 0.1,
+   "set": {
+    "u": 96,
+    "h0": 176,
+    "t": 3,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Aim for 320",
+   "prompt": "The tower is \\(176\\) ft. Which initial speed u gives a top height of \\(320\\) ft?",
+   "answer": 96,
+   "hint": "Top height = h0 + u²/64.",
+   "explain": "\\(u^2=64\\times144\\Rightarrow u=96\\).",
+   "tolerance": 0.5,
+   "set": {
+    "u": 48,
+    "h0": 176,
+    "t": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "height",
+   "value": "{{max(0, h0+u*t-16*t^2)|=1}} ft",
+   "role": "hi"
+  },
+  {
+   "label": "velocity",
+   "value": "{{u-32*t|=1}} ft/s",
+   "role": "good"
+  },
+  {
+   "label": "acceleration",
+   "value": "{{if(wrong>0.5 && abs(u-32*t)<=8, 0, 0-32)|=0}} ft/s²",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "top height",
+   "value": "{{h0+u^2/64|=1}} ft",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "lands at",
+   "value": "{{(u+sqrt(u^2+64*h0))/32|=2}} s",
+   "role": "str",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Motion under gravity (feet)",
+   "tex": "h=h_0+ut-16t^2,\\quad v=u-32t,\\quad a=-32",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "At the top v = 0 but a is still −32 ft/s².",
+  "Distance counts the way up and the way down."
+ ],
+ "notes": [
+  {
+   "title": "Model",
+   "text": "ILLUSTRATIVE: air resistance is ignored."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

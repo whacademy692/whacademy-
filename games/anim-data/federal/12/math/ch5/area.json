@@ -1,0 +1,660 @@
+{
+ "id": "g12-math-c5-area",
+ "title": "Signed area: displacement and distance",
+ "summary": "Run the clock on a velocity-time graph and compare the two totals.",
+ "alt": "Signed area: displacement and distance: Run the clock on a velocity-time graph and compare the two totals.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "text": "Axes and fixed parts of the question.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Curve",
+   "color": "#0E7C86",
+   "text": "The curve or shape we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Correct",
+   "color": "#2E7D32",
+   "text": "The correct value or idea.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "A common wrong idea or a break.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#E8A317",
+   "text": "The part to look at.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "t",
+   "label": "Time t (press play)",
+   "type": "clock",
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "speed": 1.5,
+   "loop": "once",
+   "default": 4,
+   "group": "Time"
+  },
+  {
+   "id": "wrong",
+   "label": "Take distance = displacement",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "ga",
+   "pts": [
+    [
+     "16+((0)-(0))*6.4",
+     "12+((0)-(-4))*5.6"
+    ],
+    [
+     "16+((0)-(0))*6.4",
+     "12+((6)-(-4))*5.6"
+    ],
+    [
+     "16+((min(t,6))-(0))*6.4",
+     "12+((6-min(t,6))-(-4))*5.6"
+    ],
+    [
+     "16+((min(t,6))-(0))*6.4",
+     "12+((0)-(-4))*5.6"
+    ]
+   ],
+   "role": "good",
+   "fill": "good",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2,
+   "visible": "t>0"
+  },
+  {
+   "type": "polygon",
+   "id": "ra",
+   "pts": [
+    [
+     "16+((6)-(0))*6.4",
+     "12+((0)-(-4))*5.6"
+    ],
+    [
+     "16+((t)-(0))*6.4",
+     "12+((6-t)-(-4))*5.6"
+    ],
+    [
+     "16+((t)-(0))*6.4",
+     "12+((0)-(-4))*5.6"
+    ]
+   ],
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2,
+   "visible": "t>6"
+  },
+  {
+   "type": "segment",
+   "id": "gx",
+   "from": [
+    "16+((0)-(0))*6.4",
+    "12+((0)-(-4))*5.6"
+   ],
+   "to": [
+    "16+((10)-(0))*6.4",
+    "12+((0)-(-4))*5.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "gy",
+   "from": [
+    "16+((0)-(0))*6.4",
+    "12+((-4)-(-4))*5.6"
+   ],
+   "to": [
+    "16+((0)-(0))*6.4",
+    "12+((6)-(-4))*5.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "gxt0",
+   "from": [
+    "16+((2)-(0))*6.4",
+    "12+((0)-(-4))*5.6-0.7"
+   ],
+   "to": [
+    "16+((2)-(0))*6.4",
+    "12+((0)-(-4))*5.6+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn0",
+   "at": [
+    "16+((2)-(0))*6.4",
+    "12+((0)-(-4))*5.6-3"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt1",
+   "from": [
+    "16+((4)-(0))*6.4",
+    "12+((0)-(-4))*5.6-0.7"
+   ],
+   "to": [
+    "16+((4)-(0))*6.4",
+    "12+((0)-(-4))*5.6+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn1",
+   "at": [
+    "16+((4)-(0))*6.4",
+    "12+((0)-(-4))*5.6-3"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt2",
+   "from": [
+    "16+((6)-(0))*6.4",
+    "12+((0)-(-4))*5.6-0.7"
+   ],
+   "to": [
+    "16+((6)-(0))*6.4",
+    "12+((0)-(-4))*5.6+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn2",
+   "at": [
+    "16+((6)-(0))*6.4",
+    "12+((0)-(-4))*5.6-3"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt3",
+   "from": [
+    "16+((8)-(0))*6.4",
+    "12+((0)-(-4))*5.6-0.7"
+   ],
+   "to": [
+    "16+((8)-(0))*6.4",
+    "12+((0)-(-4))*5.6+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn3",
+   "at": [
+    "16+((8)-(0))*6.4",
+    "12+((0)-(-4))*5.6-3"
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gxt4",
+   "from": [
+    "16+((10)-(0))*6.4",
+    "12+((0)-(-4))*5.6-0.7"
+   ],
+   "to": [
+    "16+((10)-(0))*6.4",
+    "12+((0)-(-4))*5.6+0.7"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gxn4",
+   "at": [
+    "16+((10)-(0))*6.4",
+    "12+((0)-(-4))*5.6-3"
+   ],
+   "text": "10",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt0",
+   "from": [
+    "16+((0)-(0))*6.4-0.7",
+    "12+((-4)-(-4))*5.6"
+   ],
+   "to": [
+    "16+((0)-(0))*6.4+0.7",
+    "12+((-4)-(-4))*5.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn0",
+   "at": [
+    "16+((0)-(0))*6.4-3.4",
+    "12+((-4)-(-4))*5.6"
+   ],
+   "text": "−4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt1",
+   "from": [
+    "16+((0)-(0))*6.4-0.7",
+    "12+((-2)-(-4))*5.6"
+   ],
+   "to": [
+    "16+((0)-(0))*6.4+0.7",
+    "12+((-2)-(-4))*5.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn1",
+   "at": [
+    "16+((0)-(0))*6.4-3.4",
+    "12+((-2)-(-4))*5.6"
+   ],
+   "text": "−2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt2",
+   "from": [
+    "16+((0)-(0))*6.4-0.7",
+    "12+((2)-(-4))*5.6"
+   ],
+   "to": [
+    "16+((0)-(0))*6.4+0.7",
+    "12+((2)-(-4))*5.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn2",
+   "at": [
+    "16+((0)-(0))*6.4-3.4",
+    "12+((2)-(-4))*5.6"
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt3",
+   "from": [
+    "16+((0)-(0))*6.4-0.7",
+    "12+((4)-(-4))*5.6"
+   ],
+   "to": [
+    "16+((0)-(0))*6.4+0.7",
+    "12+((4)-(-4))*5.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn3",
+   "at": [
+    "16+((0)-(0))*6.4-3.4",
+    "12+((4)-(-4))*5.6"
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "gyt4",
+   "from": [
+    "16+((0)-(0))*6.4-0.7",
+    "12+((6)-(-4))*5.6"
+   ],
+   "to": [
+    "16+((0)-(0))*6.4+0.7",
+    "12+((6)-(-4))*5.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "text",
+   "id": "gyn4",
+   "at": [
+    "16+((0)-(0))*6.4-3.4",
+    "12+((6)-(-4))*5.6"
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "gxl",
+   "at": [
+    "16+((10)-(0))*6.4+4",
+    "12+((0)-(-4))*5.6"
+   ],
+   "text": "t",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "gyl",
+   "at": [
+    "16+((0)-(0))*6.4",
+    "12+((6)-(-4))*5.6+3"
+   ],
+   "text": "v",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "ln",
+   "var": "q",
+   "x": "16+((q)-(0))*6.4",
+   "y": "12+((6-q)-(-4))*5.6",
+   "domain": [
+    0,
+    10
+   ],
+   "samples": 200,
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "point",
+   "id": "pp",
+   "at": [
+    "16+((t)-(0))*6.4",
+    "12+((6-t)-(-4))*5.6"
+   ],
+   "role": "str",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "b0",
+   "at": [
+    45,
+    76
+   ],
+   "text": "green: forward, red: backward",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "b1",
+   "at": [
+    45,
+    76
+   ],
+   "text": "distance is NOT just the net area",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "The graph",
+   "text": "A car has \\(v=6-t\\) m/s. The area under the line builds up as time runs.",
+   "actions": [
+    {
+     "set": {
+      "t": 4,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "It stops",
+   "text": "At \\(t=6\\) s the velocity is zero. Displacement and distance are both \\(18\\) m.",
+   "actions": [
+    {
+     "set": {
+      "t": 6,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Predict",
+   "text": "The car now moves backwards. What is the total **distance** after \\(10\\) s? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "t": 10,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Two totals",
+   "text": "Displacement \\(=18-8=10\\) m. Distance \\(=18+8=26\\) m.",
+   "actions": [
+    {
+     "set": {
+      "t": 10,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A common mistake",
+   "text": "Writing the distance as \\(10\\) m forgets that the car turned back.",
+   "actions": [
+    {
+     "set": {
+      "t": 10,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Total distance travelled from \\(t=0\\) to \\(t=10\\) (m)?",
+   "answer": 26,
+   "hint": "Add both areas as positive.",
+   "explain": "\\(18+8=26\\) m.",
+   "tolerance": 0.2,
+   "set": {
+    "t": 10,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Same displacement",
+   "prompt": "The displacement is \\(16\\) m at \\(t=4\\). At which **later** time is it \\(16\\) m again?",
+   "answer": 8,
+   "hint": "Solve 6t − t²/2 = 16.",
+   "explain": "\\(t^2-12t+32=0\\Rightarrow t=4,8\\).",
+   "tolerance": 0.05,
+   "set": {
+    "t": 4,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "t",
+   "value": "{{t|=1}} s",
+   "role": "str"
+  },
+  {
+   "label": "v",
+   "value": "{{6-t|=1}} m/s",
+   "role": "flow"
+  },
+  {
+   "label": "displacement",
+   "value": "{{6*t-t^2/2|=2}} m",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "distance",
+   "value": "{{if(wrong>0.5, 6*t-t^2/2, if(t<=6, 6*t-t^2/2, 18+(t-6)^2/2))|=2}} m",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Areas",
+   "tex": "\\text{displacement}=\\int v\\,dt,\\quad \\text{distance}=\\int |v|\\,dt",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Area below the time axis is negative displacement.",
+  "Split at v = 0 to find the distance."
+ ],
+ "notes": [
+  {
+   "title": "Exam tip",
+   "text": "Always check whether v changes sign in the given interval."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

@@ -986,6 +986,9 @@
         onDrop: function (label) { if (label && placed[label]) { delete placed[label]; repaint(); } }
       });
 
+      // Chips are rebuilt on every move, so typeset their maths again.
+      renderMathIn(tray);
+      renderMathIn(buckets);
       submit.disabled = Object.keys(placed).length !== payload.items.length;
     }
 

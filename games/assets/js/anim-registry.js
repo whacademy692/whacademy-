@@ -36963,3 +36963,253 @@ window.WHA_ANIMS = {
   var ns = add.map(function (x) { return x.n; });
   s.chapters = s.chapters.filter(function (x) { return ns.indexOf(x.n) < 0; }).concat(add).sort(function (a, b) { return a.n - b.n; });
 })();
+
+/* Class 12 Maths (Federal) · Unit 4 — merge-safe: keeps every other class, subject and chapter. */
+;(function () {
+  var R = window.WHA_ANIMS; if (!R) return;
+  var c = R.classes['12'] || (R.classes['12'] = {});
+  var s = c.math || (c.math = { name: 'Mathematics', code: 'MATH', chapters: [] });
+  var add = [{"n": 4, "title": "Differential Equations", "sections": [{"key": "theory", "label": "Theory", "title": "Ideas of the chapter"}, {"key": "apps", "label": "Applications", "title": "Differential equations in real life"}], "animations": [{"id": "g12-math-c4-family", "title": "One equation, many curves", "topic": "Ideas of the chapter", "summary": "One differential equation has a whole family of solution curves.", "file": "anim-data/federal/12/math/ch4/family.json", "minutes": 4, "level": "Starter", "icon": "🎯", "section": "theory", "group": "Ideas of the chapter", "label": "4.3 Solutions", "question": "Why does one differential equation have many solution curves?"}, {"id": "g12-math-c4-slopes", "title": "Follow the slopes", "topic": "Ideas of the chapter", "summary": "The solution curve follows the slope marks and passes through your start point.", "file": "anim-data/federal/12/math/ch4/slopes.json", "minutes": 4, "level": "Core", "icon": "🧭", "section": "theory", "group": "Ideas of the chapter", "label": "4.4 Initial value", "question": "Which solution of dy/dx = −x/y passes through (1, 3)?"}, {"id": "g12-math-c4-separate", "title": "Separate the variables", "topic": "Ideas of the chapter", "summary": "Move each factor to the x side or the y side, if the equation allows it.", "file": "anim-data/federal/12/math/ch4/separate.json", "minutes": 4, "level": "Starter", "icon": "🧩", "section": "theory", "group": "Ideas of the chapter", "label": "4.5 Separable", "question": "Can each equation be separated into an x side and a y side?"}, {"id": "g12-math-c4-ray", "title": "Same slope on a ray", "topic": "Ideas of the chapter", "summary": "In a homogeneous equation the slope depends only on u = y/x.", "file": "anim-data/federal/12/math/ch4/ray.json", "minutes": 4, "level": "Core", "icon": "📐", "section": "theory", "group": "Ideas of the chapter", "label": "4.6 Homogeneous", "question": "Why does y = ux work for a homogeneous equation?"}, {"id": "g12-math-c4-growth", "title": "Growth and decay", "topic": "Applications", "summary": "The rate of change is proportional to the amount present: an exponential curve.", "file": "anim-data/federal/12/math/ch4/growth.json", "minutes": 5, "level": "Core", "icon": "📈", "section": "apps", "group": "Applications", "label": "Exercise 4.4 Q1, Q3, Q4", "question": "How large is a city, a bacteria colony or a radium sample after a given time?"}, {"id": "g12-math-c4-cooling", "title": "Cooling cup", "topic": "Applications", "summary": "Newton's law of cooling: the rate is proportional to the difference from room temperature.", "file": "anim-data/federal/12/math/ch4/cooling.json", "minutes": 5, "level": "Core", "icon": "☕", "section": "apps", "group": "Applications", "label": "Example 17, Q2", "question": "When does a hot body cool down to a given temperature?"}, {"id": "g12-math-c4-ball", "title": "Throw the ball", "topic": "Applications", "summary": "A ball thrown upward: watch velocity, acceleration and the height–time graph.", "file": "anim-data/federal/12/math/ch4/ball.json", "minutes": 5, "level": "Challenge", "icon": "⚾", "section": "apps", "group": "Applications", "label": "Exercise 4.4 Q6", "question": "What are the velocity and height of a ball thrown upward at 40 m/s?"}]}];
+  var ns = add.map(function (x) { return x.n; });
+  s.chapters = s.chapters.filter(function (x) { return ns.indexOf(x.n) < 0; }).concat(add).sort(function (a, b) { return a.n - b.n; });
+})();
+
+/* Class 12 Maths (Federal) · Unit 3 — merge-safe: keeps every other class, subject and chapter. */
+;(function () {
+  var R = window.WHA_ANIMS; if (!R) return;
+  var c = R.classes['12'] || (R.classes['12'] = {});
+  var s = c.math || (c.math = { name: 'Mathematics', code: 'MATH', chapters: [] });
+  var add = [
+  {
+    "n": 3,
+    "title": "Integration",
+    "sections": [
+      {
+        "key": "theory",
+        "label": "Theory",
+        "title": "Ideas of the chapter"
+      },
+      {
+        "key": "examples",
+        "label": "Examples",
+        "title": "Examples and real life"
+      }
+    ],
+    "animations": [
+      {
+        "id": "g12-math-c3-rectangles",
+        "title": "Rectangles to area",
+        "topic": "3.6 Definite integral",
+        "summary": "More and thinner rectangles get closer to the area under a curve.",
+        "file": "anim-data/federal/12/math/ch3/rectangles.json",
+        "minutes": 4,
+        "level": "Starter",
+        "icon": "▮",
+        "section": "theory",
+        "group": "3.6 Definite integral",
+        "label": "Rectangles to area",
+        "question": "Do a few rectangles give the exact area?"
+      },
+      {
+        "id": "g12-math-c3-signed",
+        "title": "Signed area sweeper",
+        "topic": "3.6 Definite integral",
+        "summary": "Sweep the upper limit and see why an integral is not always the area.",
+        "file": "anim-data/federal/12/math/ch3/signed.json",
+        "minutes": 4,
+        "level": "Core",
+        "icon": "±",
+        "section": "theory",
+        "group": "3.6 Definite integral",
+        "label": "Signed area sweeper",
+        "question": "Why is an integral not always the area?"
+      },
+      {
+        "id": "g12-math-c3-accumulator",
+        "title": "Area accumulator",
+        "topic": "3.8 Fundamental theorem",
+        "summary": "The rate at which the area grows equals the height of the curve.",
+        "file": "anim-data/federal/12/math/ch3/accumulator.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "📈",
+        "section": "theory",
+        "group": "3.8 Fundamental theorem",
+        "label": "Area accumulator",
+        "question": "How fast does the area under a curve grow?"
+      },
+      {
+        "id": "g12-math-c3-between",
+        "title": "Top minus bottom strips",
+        "topic": "3.10 Area between curves",
+        "summary": "Each thin strip has height top minus bottom. Add them for the area between two curves.",
+        "file": "anim-data/federal/12/math/ch3/between.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "▤",
+        "section": "theory",
+        "group": "3.10 Area between curves",
+        "label": "Top minus bottom strips",
+        "question": "How do we find the area between two graphs?"
+      },
+      {
+        "id": "g12-math-c3-disc",
+        "title": "Spin the curve into discs",
+        "topic": "3.11 Volume of revolution",
+        "summary": "Turn a region about the x-axis and build the solid from thin discs.",
+        "file": "anim-data/federal/12/math/ch3/disc.json",
+        "minutes": 5,
+        "level": "Challenge",
+        "icon": "🛢️",
+        "section": "theory",
+        "group": "3.11 Volume of revolution",
+        "label": "Spin the curve into discs",
+        "question": "How can thin discs give the volume of a solid?"
+      },
+      {
+        "id": "g12-math-c3-trapezium",
+        "title": "Trapezium rule",
+        "topic": "3.13 Numerical integration",
+        "summary": "Straight chords replace the curve. More strips give a better estimate.",
+        "file": "anim-data/federal/12/math/ch3/trapezium.json",
+        "minutes": 4,
+        "level": "Core",
+        "icon": "📐",
+        "section": "theory",
+        "group": "3.13 Numerical integration",
+        "label": "Trapezium rule",
+        "question": "Is the trapezium estimate too big or too small?"
+      },
+      {
+        "id": "g12-math-c3-distance",
+        "title": "Distance and displacement",
+        "topic": "Examples",
+        "summary": "A particle turns back: displacement and distance are no longer equal.",
+        "file": "anim-data/federal/12/math/ch3/distance.json",
+        "minutes": 5,
+        "level": "Challenge",
+        "icon": "🚗",
+        "section": "examples",
+        "group": "Examples",
+        "label": "Distance versus displacement",
+        "question": "How far does a particle travel when it turns back?"
+      }
+    ]
+  }
+];
+  var ns = add.map(function (x) { return x.n; });
+  s.chapters = s.chapters.filter(function (x) { return ns.indexOf(x.n) < 0; }).concat(add).sort(function (a, b) { return a.n - b.n; });
+})();
+
+/* Class 12 Maths (Federal) · Unit 5 — merge-safe: keeps every other class, subject and chapter. */
+;(function () {
+  var R = window.WHA_ANIMS; if (!R) return;
+  var c = R.classes['12'] || (R.classes['12'] = {});
+  var s = c.math || (c.math = { name: 'Mathematics', code: 'MATH', chapters: [] });
+  var add = [
+  {
+    "n": 5,
+    "title": "Kinematics of Motion in a Straight Line",
+    "sections": [
+      {
+        "key": "theory",
+        "label": "Theory",
+        "title": "Ideas of the chapter"
+      },
+      {
+        "key": "examples",
+        "label": "Applications",
+        "title": "Motion in real life"
+      }
+    ],
+    "animations": [
+      {
+        "id": "g12-math-c5-chord",
+        "title": "From chord to tangent",
+        "topic": "5.3 Velocity",
+        "summary": "Shrink the time gap and watch the average velocity become the instantaneous velocity.",
+        "file": "anim-data/federal/12/math/ch5/chord.json",
+        "minutes": 4,
+        "level": "Starter",
+        "icon": "📈",
+        "section": "theory",
+        "group": "5.3 Velocity",
+        "label": "From chord to tangent",
+        "question": "How does average velocity become the velocity at one instant?"
+      },
+      {
+        "id": "g12-math-c5-area",
+        "title": "Signed area: displacement and distance",
+        "topic": "5.4 Graphs and area",
+        "summary": "Run the clock on a velocity-time graph and compare the two totals.",
+        "file": "anim-data/federal/12/math/ch5/area.json",
+        "minutes": 4,
+        "level": "Starter",
+        "icon": "🟩",
+        "section": "theory",
+        "group": "5.4 Graphs and area",
+        "label": "Signed area",
+        "question": "What is the difference between displacement and distance on a velocity-time graph?"
+      },
+      {
+        "id": "g12-math-c5-speed",
+        "title": "Speeding up or slowing down?",
+        "topic": "5.4 Speeding up",
+        "summary": "Compare the signs of velocity and acceleration along the motion.",
+        "file": "anim-data/federal/12/math/ch5/speed.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "⏩",
+        "section": "theory",
+        "group": "5.4 Speeding up",
+        "label": "Speeding up or slowing down",
+        "question": "When is a particle speeding up and when is it slowing down?"
+      },
+      {
+        "id": "g12-math-c5-chase",
+        "title": "Who catches whom?",
+        "topic": "5.5 Applications",
+        "summary": "One car starts faster, the other ends faster. Find when the second car passes.",
+        "file": "anim-data/federal/12/math/ch5/chase.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🚗",
+        "section": "examples",
+        "group": "5.5 Applications",
+        "label": "Who catches whom",
+        "question": "When does a slower starting car pass a faster starting one?"
+      },
+      {
+        "id": "g12-math-c5-throw",
+        "title": "Ball thrown from a tower",
+        "topic": "5.5 Vertical motion",
+        "summary": "Change the speed and the height and watch velocity and acceleration.",
+        "file": "anim-data/federal/12/math/ch5/throw.json",
+        "minutes": 5,
+        "level": "Core",
+        "icon": "🏀",
+        "section": "examples",
+        "group": "5.5 Vertical motion",
+        "label": "Ball thrown from a tower",
+        "question": "What is the acceleration of a ball at its highest point?"
+      },
+      {
+        "id": "g12-math-c5-helix",
+        "title": "A turning path in three dimensions",
+        "topic": "5.6 Vector functions",
+        "summary": "Follow position, velocity and acceleration on the helix r = (cos t, sin t, 3t).",
+        "file": "anim-data/federal/12/math/ch5/helix.json",
+        "minutes": 5,
+        "level": "Challenge",
+        "icon": "🌀",
+        "section": "theory",
+        "group": "5.6 Vector functions",
+        "label": "Helix in 3D",
+        "question": "How do position, velocity and acceleration look for a turning path?"
+      }
+    ]
+  }
+];
+  var ns = add.map(function (x) { return x.n; });
+  s.chapters = s.chapters.filter(function (x) { return ns.indexOf(x.n) < 0; }).concat(add).sort(function (a, b) { return a.n - b.n; });
+})();
