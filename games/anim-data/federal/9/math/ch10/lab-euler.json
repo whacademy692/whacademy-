@@ -1,0 +1,598 @@
+{
+ "id": "g9-math-c10-lab-euler",
+ "title": "Euler line detective",
+ "summary": "Find the one line through H, G and O.",
+ "alt": "Euler line detective: Find the one line through H, G and O.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Triangle sides and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Construction arcs",
+   "color": "#0E7C86",
+   "text": "The compass arcs.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Special line / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector or altitude, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The required point or line.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "ax",
+   "label": "A: x",
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "default": 1,
+   "hidden": true
+  },
+  {
+   "id": "ay",
+   "label": "A: y",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "default": 4,
+   "hidden": true
+  },
+  {
+   "id": "bx",
+   "label": "B: x",
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "by",
+   "label": "B: y",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "cx",
+   "label": "C: x",
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "default": 6,
+   "hidden": true
+  },
+  {
+   "id": "cy",
+   "label": "C: y",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "ln",
+   "label": "Draw the line",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "si",
+   "label": "Show in-centre I",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "ar": "((bx-ax)*(cy-ay)-(cx-ax)*(by-ay))/2",
+  "ok": "abs(ar)>0.5 ? 1 : 0",
+  "la": "hypot(bx-cx,by-cy)",
+  "lb": "hypot(cx-ax,cy-ay)",
+  "lc": "hypot(ax-bx,ay-by)",
+  "per": "max(la+lb+lc,0.01)",
+  "gx": "(ax+bx+cx)/3",
+  "gy": "(ay+by+cy)/3",
+  "ix": "(la*ax+lb*bx+lc*cx)/per",
+  "iy": "(la*ay+lb*by+lc*cy)/per",
+  "dd": "2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))",
+  "dds": "abs(dd)<0.01 ? 0.01 : dd",
+  "ox": "((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/dds",
+  "oy": "((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/dds",
+  "hx": "ax+bx+cx-2*ox",
+  "hy": "ay+by+cy-2*oy",
+  "a2": "la*la",
+  "b2": "lb*lb",
+  "c2": "lc*lc",
+  "mx": "max(a2,max(b2,c2))",
+  "diff": "mx-(a2+b2+c2-mx)",
+  "cosbig": "mx==a2 ? (b2+c2-a2)/max(2*lb*lc,0.0001) : (mx==b2 ? (a2+c2-b2)/max(2*la*lc,0.0001) : (a2+b2-c2)/max(2*la*lb,0.0001))",
+  "big": "acos(max(0-1,min(1,cosbig)))",
+  "hg": "hypot(hx-gx,hy-gy)",
+  "go": "hypot(gx-ox,gy-oy)",
+  "dl": "abs((ox-hx)*(iy-hy)-(oy-hy)*(ix-hx))/max(hypot(ox-hx,oy-hy),0.001)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    "10+10*(ax)",
+    "14+10*(ay)"
+   ],
+   "to": [
+    "10+10*(bx)",
+    "14+10*(by)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "bc",
+   "from": [
+    "10+10*(bx)",
+    "14+10*(by)"
+   ],
+   "to": [
+    "10+10*(cx)",
+    "14+10*(cy)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "ca",
+   "from": [
+    "10+10*(cx)",
+    "14+10*(cy)"
+   ],
+   "to": [
+    "10+10*(ax)",
+    "14+10*(ay)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "text",
+   "id": "nA",
+   "at": [
+    "10+10*(ax)",
+    "14+10*(ay+0.35)"
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nB",
+   "at": [
+    "10+10*(bx-0.3)",
+    "14+10*(by-0.3)"
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nC",
+   "at": [
+    "10+10*(cx+0.3)",
+    "14+10*(cy-0.3)"
+   ],
+   "text": "C",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "eu",
+   "from": [
+    "10+10*(hx)",
+    "14+10*(hy)"
+   ],
+   "to": [
+    "10+10*(ox)",
+    "14+10*(oy)"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.6,
+   "visible": "ln>0.5 && ok && hide<0.5 && hypot(hx-ox,hy-oy)>0.05 && hx>0-1.2 && hx<7.2 && hy>0-1.3 && hy<5.6 && ox>0-1.2 && ox<7.2 && oy>0-1.3 && oy<5.6"
+  },
+  {
+   "type": "point",
+   "id": "dH",
+   "at": [
+    "10+10*(hx)",
+    "14+10*(hy)"
+   ],
+   "r": 5,
+   "role": "hi",
+   "layer": "front",
+   "visible": "hide<0.5 && ok && hx>0-1.2 && hx<7.2 && hy>0-1.3 && hy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "tH",
+   "at": [
+    "10+10*(hx-0.32)",
+    "14+10*(hy+0.34)"
+   ],
+   "text": "H",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && ok && hx>0-1.2 && hx<7.2 && hy>0-1.3 && hy<5.6"
+  },
+  {
+   "type": "point",
+   "id": "dG",
+   "at": [
+    "10+10*(gx)",
+    "14+10*(gy)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "hide<0.5 && ok && gx>0-1.2 && gx<7.2 && gy>0-1.3 && gy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "tG",
+   "at": [
+    "10+10*(gx+0.3)",
+    "14+10*(gy+0.18)"
+   ],
+   "text": "G",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && ok && gx>0-1.2 && gx<7.2 && gy>0-1.3 && gy<5.6"
+  },
+  {
+   "type": "point",
+   "id": "dO",
+   "at": [
+    "10+10*(ox)",
+    "14+10*(oy)"
+   ],
+   "r": 5,
+   "role": "bad",
+   "layer": "front",
+   "visible": "hide<0.5 && ok && ox>0-1.2 && ox<7.2 && oy>0-1.3 && oy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "tO",
+   "at": [
+    "10+10*(ox+0.3)",
+    "14+10*(oy+0.18)"
+   ],
+   "text": "O",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && ok && ox>0-1.2 && ox<7.2 && oy>0-1.3 && oy<5.6"
+  },
+  {
+   "type": "point",
+   "id": "dI",
+   "at": [
+    "10+10*(ix)",
+    "14+10*(iy)"
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "si>0.5 && hide<0.5 && ok && ix>0-1.2 && ix<7.2 && iy>0-1.3 && iy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "tI",
+   "at": [
+    "10+10*(ix+0)",
+    "14+10*(iy+0.46)"
+   ],
+   "text": "I",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "si>0.5 && hide<0.5 && ok && ix>0-1.2 && ix<7.2 && iy>0-1.3 && iy<5.6"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Three points",
+   "text": "Here are \\(H\\), \\(G\\) and \\(O\\). Drag the corners and watch them.",
+   "actions": [
+    {
+     "set": {
+      "ax": 1,
+      "ay": 4,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "ln": 0,
+      "si": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The line",
+   "text": "Draw the line through \\(H\\) and \\(O\\). \\(G\\) sits on it every time: the **Euler line**.",
+   "actions": [
+    {
+     "set": {
+      "ax": 1,
+      "ay": 4,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "ln": 1,
+      "si": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Will the in-centre \\(I\\) also lie on this line?",
+   "actions": [
+    {
+     "set": {
+      "ax": 1,
+      "ay": 4,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "ln": 1,
+      "si": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "In-centre",
+   "text": "Usually **not**. It joins the line when the triangle is isosceles.",
+   "actions": [
+    {
+     "set": {
+      "ax": 1,
+      "ay": 4,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "ln": 1,
+      "si": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Isosceles",
+   "text": "Make \\(AB=AC\\): now all four points are in one line.",
+   "actions": [
+    {
+     "set": {
+      "ax": 3,
+      "ay": 4,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "ln": 1,
+      "si": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Ratio",
+   "prompt": "On the Euler line, HG ÷ GO is …",
+   "answer": 2,
+   "hint": "Compare the two pieces.",
+   "explain": "HG = 2 × GO.",
+   "tolerance": 0.01,
+   "set": {
+    "ax": 1,
+    "ay": 4,
+    "bx": 0,
+    "by": 0,
+    "cx": 6,
+    "cy": 0,
+    "ln": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Is I on it?",
+   "prompt": "In a scalene triangle, is the in-centre on the Euler line?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Usually not"
+    },
+    {
+     "id": "o1",
+     "label": "Always"
+    },
+    {
+     "id": "o2",
+     "label": "Only outside"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Try dragging.",
+   "explain": "It is on the line only when the triangle has two equal sides.",
+   "set": {
+    "ax": 1,
+    "ay": 4,
+    "bx": 0,
+    "by": 0,
+    "cx": 6,
+    "cy": 0,
+    "ln": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "HG",
+   "value": "{{hg|2}} cm",
+   "role": "hi",
+   "when": "ok && hide<0.5"
+  },
+  {
+   "label": "GO",
+   "value": "{{go|2}} cm",
+   "role": "bad",
+   "when": "ok && hide<0.5"
+  },
+  {
+   "label": "HG ÷ GO",
+   "value": "{{hg/max(go,0.001)|2}}",
+   "role": "good",
+   "when": "ok && hide<0.5 && go>0.03"
+  },
+  {
+   "label": "I from the line",
+   "value": "{{dl|2}} cm",
+   "role": "flow",
+   "when": "si && ok && go>0.03 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Euler",
+   "tex": "HG=2\\,GO",
+   "text": "Holds in every triangle that is not equilateral."
+  }
+ ],
+ "takeaways": [
+  "H, G and O are always collinear."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "10+10*(ax)",
+    "14+10*(ay)"
+   ],
+   "drag": {
+    "ax": "(px-10)/10",
+    "ay": "(py-14)/10"
+   },
+   "role": "good",
+   "label": "Drag corner A"
+  },
+  {
+   "at": [
+    "10+10*(bx)",
+    "14+10*(by)"
+   ],
+   "drag": {
+    "bx": "(px-10)/10",
+    "by": "(py-14)/10"
+   },
+   "role": "good",
+   "label": "Drag corner B"
+  },
+  {
+   "at": [
+    "10+10*(cx)",
+    "14+10*(cy)"
+   ],
+   "drag": {
+    "cx": "(px-10)/10",
+    "cy": "(py-14)/10"
+   },
+   "role": "good",
+   "label": "Drag corner C"
+  }
+ ]
+}

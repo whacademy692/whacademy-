@@ -1,0 +1,527 @@
+{
+ "id": "g9-math-c10-lab-angle",
+ "title": "Compass angle challenge",
+ "summary": "Pick two marks and bisect between them to build new angles.",
+ "alt": "Compass angle challenge: Pick two marks and bisect between them to build new angles.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Triangle sides and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Construction arcs",
+   "color": "#0E7C86",
+   "text": "The compass arcs.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Special line / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector or altitude, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The required point or line.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "m1",
+   "label": "First arm",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "0° (the ray OP)"
+    },
+    {
+     "value": 30,
+     "label": "30°"
+    },
+    {
+     "value": 60,
+     "label": "60°"
+    },
+    {
+     "value": 90,
+     "label": "90°"
+    },
+    {
+     "value": 120,
+     "label": "120°"
+    },
+    {
+     "value": 180,
+     "label": "180°"
+    }
+   ],
+   "default": 60
+  },
+  {
+   "id": "m2",
+   "label": "Second arm",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "0° (the ray OP)"
+    },
+    {
+     "value": 30,
+     "label": "30°"
+    },
+    {
+     "value": 60,
+     "label": "60°"
+    },
+    {
+     "value": 90,
+     "label": "90°"
+    },
+    {
+     "value": 120,
+     "label": "120°"
+    },
+    {
+     "value": 180,
+     "label": "180°"
+    }
+   ],
+   "default": 90
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "res": "(m1+m2)/2"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "op",
+   "from": [
+    40,
+    14
+   ],
+   "to": [
+    76,
+    14
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "op2",
+   "from": [
+    40,
+    14
+   ],
+   "to": [
+    4,
+    14
+   ],
+   "role": "muted",
+   "strokeWidth": 1.4,
+   "dash": true
+  },
+  {
+   "type": "arc",
+   "id": "half",
+   "c": [
+    40,
+    14
+   ],
+   "r": 26,
+   "from": 0,
+   "to": 180,
+   "role": "flow",
+   "strokeWidth": 1.8
+  },
+  {
+   "type": "segment",
+   "id": "r1",
+   "from": [
+    40,
+    14
+   ],
+   "to": [
+    "40+26*cos(m1)",
+    "14+26*sin(m1)"
+   ],
+   "role": "muted",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "r2",
+   "from": [
+    40,
+    14
+   ],
+   "to": [
+    "40+26*cos(m2)",
+    "14+26*sin(m2)"
+   ],
+   "role": "muted",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "bis",
+   "from": [
+    40,
+    14
+   ],
+   "to": [
+    "40+32*cos(res)",
+    "14+32*sin(res)"
+   ],
+   "role": "good",
+   "strokeWidth": 3.4,
+   "visible": "hide<0.5 && abs(m1-m2)>1"
+  },
+  {
+   "type": "arc",
+   "id": "ang",
+   "c": [
+    40,
+    14
+   ],
+   "r": 9,
+   "from": 0,
+   "to": "res",
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "hide<0.5 && abs(m1-m2)>1"
+  },
+  {
+   "type": "point",
+   "id": "d60",
+   "at": [
+    "40+26*cos(60)",
+    "14+26*sin(60)"
+   ],
+   "r": 3.5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "d120",
+   "at": [
+    "40+26*cos(120)",
+    "14+26*sin(120)"
+   ],
+   "r": 3.5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "d90",
+   "at": [
+    "40+26*cos(90)",
+    "14+26*sin(90)"
+   ],
+   "r": 3.5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "d30",
+   "at": [
+    "40+26*cos(30)",
+    "14+26*sin(30)"
+   ],
+   "r": 3.5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "l60",
+   "at": [
+    "40+31*cos(60)",
+    "14+31*sin(60)"
+   ],
+   "text": "60°",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "l120",
+   "at": [
+    "40+31*cos(120)",
+    "14+31*sin(120)"
+   ],
+   "text": "120°",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "l90",
+   "at": [
+    "40+36*cos(90)",
+    "14+36*sin(90)"
+   ],
+   "text": "90°",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "l30",
+   "at": [
+    "40+31*cos(30)",
+    "14+31*sin(30)"
+   ],
+   "text": "30°",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "o",
+   "at": [
+    40,
+    9
+   ],
+   "text": "O",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "p",
+   "at": [
+    76,
+    9
+   ],
+   "text": "P",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "res_",
+   "at": [
+    40,
+    62
+   ],
+   "text": "new angle {{res|1}}°",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && abs(m1-m2)>1"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Marks you can make",
+   "text": "With one radius you get \\(60^\\circ\\) and \\(120^\\circ\\). Bisecting gives more. Choose two arms; the green ray **bisects** the angle between them.",
+   "actions": [
+    {
+     "set": {
+      "m1": 0,
+      "m2": 120,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Make 75°",
+   "text": "Which two marks give \\(75^\\circ\\)? **Predict** before you choose.",
+   "actions": [
+    {
+     "set": {
+      "m1": 60,
+      "m2": 90,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "75°",
+   "text": "\\((60^\\circ+90^\\circ)\\div2=75^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "m1": 60,
+      "m2": 90,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "105°",
+   "text": "\\((90^\\circ+120^\\circ)\\div2=105^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "m1": 90,
+      "m2": 120,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "45°",
+   "text": "\\((0^\\circ+90^\\circ)\\div2=45^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "m1": 0,
+      "m2": 90,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "30°",
+   "text": "\\((0^\\circ+60^\\circ)\\div2=30^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "m1": 0,
+      "m2": 60,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "75°",
+   "prompt": "Which pair of marks gives 75° when bisected?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "60° and 90°"
+    },
+    {
+     "id": "o1",
+     "label": "60° and 120°"
+    },
+    {
+     "id": "o2",
+     "label": "0° and 90°"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Find the average.",
+   "explain": "(60 + 90) ÷ 2 = 75.",
+   "set": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Bisect",
+   "prompt": "Bisect between 90° and 120°. What angle do you get (degrees)?",
+   "answer": 105,
+   "hint": "Average the two.",
+   "explain": "105°.",
+   "tolerance": 0.01,
+   "set": {
+    "m1": 90,
+    "m2": 120,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Angle POQ",
+   "value": "{{res|1}}°",
+   "role": "good",
+   "when": "hide<0.5 && abs(m1-m2)>1"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Bisecting",
+   "tex": "\\text{new}=\\dfrac{m_1+m_2}{2}",
+   "text": "The bisector of the angle between two arms."
+  }
+ ],
+ "takeaways": [
+  "75° and 105° both come from the 90° line."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

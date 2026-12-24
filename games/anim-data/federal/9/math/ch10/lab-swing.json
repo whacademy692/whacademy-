@@ -1,0 +1,507 @@
+{
+ "id": "g9-math-c10-lab-swing",
+ "title": "Swing the side: 0, 1 or 2 triangles",
+ "summary": "Change the opposite side r and watch how many triangles appear.",
+ "alt": "Swing the side: 0, 1 or 2 triangles: Change the opposite side r and watch how many triangles appear.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   90
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 8
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Triangle sides and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Construction arcs",
+   "color": "#0E7C86",
+   "text": "The compass arcs.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Special line / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector or altitude, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The required point or line.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "s",
+   "label": "Adjacent side AB (cm)",
+   "min": 3,
+   "max": 8,
+   "step": 0.5,
+   "default": 8
+  },
+  {
+   "id": "th",
+   "label": "Angle A (degrees)",
+   "min": 20,
+   "max": 150,
+   "step": 5,
+   "default": 30
+  },
+  {
+   "id": "r",
+   "label": "Opposite side BC (cm)",
+   "min": 1,
+   "max": 10,
+   "step": 0.1,
+   "default": 5
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "h": "s*sin(th)",
+  "d": "r*r-(s*sin(th))*(s*sin(th))",
+  "q": "sqrt(max(d,0))",
+  "t1": "s*cos(th)+q",
+  "t2": "s*cos(th)-q",
+  "n": "th>=90 ? (r>s+0.001 ? 1 : 0) : (d<0-0.001 ? 0 : (d<0.001 ? 1 : (s*cos(th)-q>0.001 ? 2 : 1)))",
+  "ax": "th>=90 ? 46 : 14"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "base",
+   "from": [
+    "ax",
+    14
+   ],
+   "to": [
+    "ax+4.2*s",
+    14
+   ],
+   "role": "str",
+   "strokeWidth": 2.8
+  },
+  {
+   "type": "segment",
+   "id": "ray",
+   "from": [
+    "ax",
+    14
+   ],
+   "to": [
+    "ax+4.2*(th>60 ? 12 : 16)*cos(th)",
+    "14+4.2*(th>60 ? 12 : 16)*sin(th)"
+   ],
+   "role": "str",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "circle",
+   "id": "cr",
+   "c": [
+    "ax+4.2*s",
+    14
+   ],
+   "r": "4.2*r",
+   "role": "flow",
+   "strokeWidth": 1.6,
+   "fill": false,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "hl",
+   "from": [
+    "ax+4.2*s",
+    14
+   ],
+   "to": [
+    "ax+4.2*(s*cos(th))*cos(th)",
+    "14+4.2*(s*cos(th))*sin(th)"
+   ],
+   "role": "muted",
+   "strokeWidth": 1.6,
+   "visible": "th<90",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "c1",
+   "from": [
+    "ax+4.2*s",
+    14
+   ],
+   "to": [
+    "ax+4.2*(t1)*cos(th)",
+    "14+4.2*(t1)*sin(th)"
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "n>=1 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "c2",
+   "from": [
+    "ax+4.2*s",
+    14
+   ],
+   "to": [
+    "ax+4.2*(t2)*cos(th)",
+    "14+4.2*(t2)*sin(th)"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "n>=2 && hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "ax+4.2*(t1)*cos(th)",
+    "14+4.2*(t1)*sin(th)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "n>=1 && hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "ax+4.2*(t2)*cos(th)",
+    "14+4.2*(t2)*sin(th)"
+   ],
+   "r": 5,
+   "role": "bad",
+   "layer": "front",
+   "visible": "n>=2 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "at": [
+    "ax+4.2*(t1+0.55/1)*cos(th)",
+    "14+4.2*(t1+0.55/1)*sin(th)"
+   ],
+   "text": "C",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "n>=1 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "at": [
+    "ax+4.2*(t2-0.55)*cos(th)",
+    "14+4.2*(t2-0.55)*sin(th)"
+   ],
+   "text": "C'",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "n>=2 && hide<0.5 && t1-t2>1.2"
+  },
+  {
+   "type": "point",
+   "id": "pa",
+   "at": [
+    "ax",
+    14
+   ],
+   "r": 4,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "pb",
+   "at": [
+    "ax+4.2*s",
+    14
+   ],
+   "r": 4,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    "ax-2.5",
+    11
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    "ax+4.2*s+2.5",
+    11
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "cnt",
+   "at": [
+    40,
+    4
+   ],
+   "text": "triangles: {{n|0}}",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cq",
+   "at": [
+    40,
+    4
+   ],
+   "text": "triangles: ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Set up",
+   "text": "Side \\(AB=s\\) lies on the floor and a ray leaves \\(A\\) at angle \\(\\theta\\). The other side, of length \\(r\\), swings from \\(B\\). Every touch of the circle on the ray makes a triangle.",
+   "actions": [
+    {
+     "set": {
+      "s": 8,
+      "th": 30,
+      "r": 5,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Now \\(s=8\\), \\(\\theta=30^\\circ\\), \\(r=5\\). **How many** triangles?",
+   "actions": [
+    {
+     "set": {
+      "s": 8,
+      "th": 30,
+      "r": 5,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Two triangles",
+   "text": "Here \\(h=8\\sin30^\\circ=4\\) and \\(4<5<8\\), so there are **two**: \\(AC\\approx 9.93\\) or \\(3.93\\) cm.",
+   "actions": [
+    {
+     "set": {
+      "s": 8,
+      "th": 30,
+      "r": 5,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Just touching",
+   "text": "At \\(r=h=4\\) the arc only touches the ray: **one** right-angled triangle.",
+   "actions": [
+    {
+     "set": {
+      "s": 8,
+      "th": 30,
+      "r": 4,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Too short",
+   "text": "At \\(r=3<h\\) the arc never reaches the ray: **no** triangle.",
+   "actions": [
+    {
+     "set": {
+      "s": 8,
+      "th": 30,
+      "r": 3,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Long side",
+   "text": "At \\(r=9\\ge s\\) one cut falls behind \\(A\\), so there is only **one** triangle.",
+   "actions": [
+    {
+     "set": {
+      "s": 8,
+      "th": 30,
+      "r": 9,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Obtuse angle",
+   "text": "At \\(\\theta=120^\\circ\\) there is one triangle only when \\(r>s\\).",
+   "actions": [
+    {
+     "set": {
+      "s": 5,
+      "th": 120,
+      "r": 8,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "How many?",
+   "prompt": "s = 8 cm, θ = 30°, r = 5 cm. How many triangles?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "None"
+    },
+    {
+     "id": "o1",
+     "label": "One"
+    },
+    {
+     "id": "o2",
+     "label": "Two"
+    }
+   ],
+   "answer": "o2",
+   "hint": "Find h first.",
+   "explain": "h = 4 and 4 < 5 < 8, so two.",
+   "set": {
+    "s": 8,
+    "th": 30,
+    "r": 5,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Just one right triangle",
+   "prompt": "With s = 8 cm and θ = 30°, which r (cm) gives exactly one right-angled triangle?",
+   "answer": 4,
+   "hint": "r must equal h.",
+   "explain": "h = 8 × sin 30° = 4 cm.",
+   "tolerance": 0.05,
+   "set": {
+    "s": 8,
+    "th": 30
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "h = s sin θ",
+   "value": "{{h|2}} cm",
+   "role": "hi",
+   "when": "th<90"
+  },
+  {
+   "label": "AC (first)",
+   "value": "{{t1|2}} cm",
+   "role": "good",
+   "when": "n>=1 && hide<0.5"
+  },
+  {
+   "label": "AC (second)",
+   "value": "{{t2|2}} cm",
+   "role": "bad",
+   "when": "n>=2 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Count",
+   "tex": "h=s\\sin\\theta",
+   "text": "r<h: none, r=h: one, h<r<s: two, r>=s: one (acute angle)."
+  }
+ ],
+ "takeaways": [
+  "The angle must be opposite one of the given sides for the case to be ambiguous."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

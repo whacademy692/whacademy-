@@ -1,0 +1,428 @@
+{
+ "id": "g9-math-c10-lab-order",
+ "title": "Put the steps in order",
+ "summary": "Build an SAS triangle by choosing the next step each time.",
+ "alt": "Put the steps in order: Build an SAS triangle by choosing the next step each time.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Triangle sides and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Construction arcs",
+   "color": "#0E7C86",
+   "text": "The compass arcs.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Special line / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector or altitude, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The required point or line.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "st",
+   "label": "st",
+   "min": -1000,
+   "max": 1000,
+   "step": 0.001,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    14,
+    12
+   ],
+   "to": [
+    64,
+    12
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "st>=1"
+  },
+  {
+   "type": "text",
+   "id": "nA",
+   "at": [
+    11.0,
+    9.0
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=1"
+  },
+  {
+   "type": "text",
+   "id": "nB",
+   "at": [
+    67.0,
+    9.0
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=1"
+  },
+  {
+   "type": "segment",
+   "id": "ray",
+   "from": [
+    14,
+    12
+   ],
+   "to": [
+    41.5,
+    59.629999999999995
+   ],
+   "role": "muted",
+   "strokeWidth": 1.8,
+   "visible": "st>=2"
+  },
+  {
+   "type": "arc",
+   "id": "an",
+   "c": [
+    14,
+    12
+   ],
+   "r": 9,
+   "from": 0,
+   "to": 60,
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "st>=2"
+  },
+  {
+   "type": "text",
+   "id": "a60",
+   "at": [
+    27.5,
+    17.5
+   ],
+   "text": "60°",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=2"
+  },
+  {
+   "type": "arc",
+   "id": "cut",
+   "c": [
+    14,
+    12
+   ],
+   "r": 40,
+   "from": 50,
+   "to": 70,
+   "role": "flow",
+   "strokeWidth": 2.2,
+   "visible": "st>=3"
+  },
+  {
+   "type": "point",
+   "id": "c",
+   "at": [
+    34.0,
+    46.64101615137754
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "st>=3"
+  },
+  {
+   "type": "text",
+   "id": "nC",
+   "at": [
+    29.500000000000007,
+    47.64101615137754
+   ],
+   "text": "C",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=3"
+  },
+  {
+   "type": "segment",
+   "id": "cb",
+   "from": [
+    34.0,
+    46.64101615137754
+   ],
+   "to": [
+    64,
+    12
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "st>=4"
+  },
+  {
+   "type": "segment",
+   "id": "ac",
+   "from": [
+    14,
+    12
+   ],
+   "to": [
+    34.0,
+    46.64101615137754
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "visible": "st>=4"
+  },
+  {
+   "type": "text",
+   "id": "q",
+   "at": [
+    40,
+    66
+   ],
+   "text": "AB = 5 cm, AC = 4 cm, ∠A = 60°",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Step 1",
+   "text": "What do you draw **first**?",
+   "actions": [
+    {
+     "set": {
+      "st": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Step 2",
+   "text": "Good. \\(AB\\) is drawn. What is **next**?",
+   "actions": [
+    {
+     "set": {
+      "st": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s2",
+   "title": "Step 3",
+   "text": "The ray is ready. What is **next**?",
+   "actions": [
+    {
+     "set": {
+      "st": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s3",
+   "title": "Step 4",
+   "text": "\\(C\\) is marked. What is **last**?",
+   "actions": [
+    {
+     "set": {
+      "st": 3
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c4"
+  },
+  {
+   "id": "s4",
+   "title": "Finished",
+   "text": "\\(\\triangle ABC\\) is complete. Write these four steps in your exam.",
+   "actions": [
+    {
+     "set": {
+      "st": 4
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "First",
+   "prompt": "First step?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Join C to B"
+    },
+    {
+     "id": "o1",
+     "label": "Draw AB = 5 cm"
+    },
+    {
+     "id": "o2",
+     "label": "Cut AC = 4 cm"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Start with a given side.",
+   "explain": "Draw the side first.",
+   "set": {
+    "st": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Second",
+   "prompt": "Second step?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Make ∠A = 60° with a ray"
+    },
+    {
+     "id": "o1",
+     "label": "Join C to B"
+    },
+    {
+     "id": "o2",
+     "label": "Measure BC"
+    }
+   ],
+   "answer": "o0",
+   "hint": "The angle is at A.",
+   "explain": "Draw the ray at A.",
+   "set": {
+    "st": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Third",
+   "prompt": "Third step?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Draw a circle on AB"
+    },
+    {
+     "id": "o1",
+     "label": "Cut AC = 4 cm on the ray"
+    },
+    {
+     "id": "o2",
+     "label": "Bisect AB"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Where is C?",
+   "explain": "Mark C on the ray.",
+   "set": {
+    "st": 2
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "Last",
+   "prompt": "Last step?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Join C to B"
+    },
+    {
+     "id": "o1",
+     "label": "Erase the ray and arcs"
+    },
+    {
+     "id": "o2",
+     "label": "Draw a median"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Close the triangle.",
+   "explain": "Join C to B. Keep the arcs.",
+   "set": {
+    "st": 3
+   }
+  }
+ ],
+ "readouts": [],
+ "formulas": [
+  {
+   "title": "SAS",
+   "tex": "\\text{side}\\to\\text{angle}\\to\\text{side}\\to\\text{join}",
+   "text": "The order of an SAS construction."
+  }
+ ],
+ "takeaways": [
+  "Never rub out the construction arcs."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

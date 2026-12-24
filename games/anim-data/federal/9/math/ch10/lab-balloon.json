@@ -1,0 +1,373 @@
+{
+ "id": "g9-math-c10-lab-balloon",
+ "title": "In-circle balloon",
+ "summary": "Move the balloon. Where can it grow biggest?",
+ "alt": "In-circle balloon: Move the balloon. Where can it grow biggest?",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Triangle sides and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Construction arcs",
+   "color": "#0E7C86",
+   "text": "The compass arcs.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Special line / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector or altitude, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The required point or line.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "px_",
+   "label": "Balloon: x",
+   "min": 0,
+   "max": 4,
+   "step": 0.02,
+   "default": 2.4,
+   "hidden": true
+  },
+  {
+   "id": "py_",
+   "label": "Balloon: y",
+   "min": 0,
+   "max": 3,
+   "step": 0.02,
+   "default": 0.6,
+   "hidden": true
+  },
+  {
+   "id": "bi",
+   "label": "Show angle bisectors",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "d1": "max(py_,0)",
+  "d2": "max(px_,0)",
+  "d3": "max((12-3*px_-4*py_)/5,0)",
+  "rad": "min(d1,min(d2,d3))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    "12+14*(0)",
+    "8+14*(0)"
+   ],
+   "to": [
+    "12+14*(4)",
+    "8+14*(0)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "bc",
+   "from": [
+    "12+14*(4)",
+    "8+14*(0)"
+   ],
+   "to": [
+    "12+14*(0)",
+    "8+14*(3)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "ca",
+   "from": [
+    "12+14*(0)",
+    "8+14*(3)"
+   ],
+   "to": [
+    "12+14*(0)",
+    "8+14*(0)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "b1",
+   "from": [
+    "12+14*(0)",
+    "8+14*(0)"
+   ],
+   "to": [
+    "12+14*(1.7142857142857142)",
+    "8+14*(1.7142857142857142)"
+   ],
+   "role": "good",
+   "strokeWidth": 1.8,
+   "visible": "bi>0.5 && hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "b2",
+   "from": [
+    "12+14*(4)",
+    "8+14*(0)"
+   ],
+   "to": [
+    "12+14*(0)",
+    "8+14*(1.3333333333333333)"
+   ],
+   "role": "good",
+   "strokeWidth": 1.8,
+   "visible": "bi>0.5 && hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "b3",
+   "from": [
+    "12+14*(0)",
+    "8+14*(3)"
+   ],
+   "to": [
+    "12+14*(1.5)",
+    "8+14*(0)"
+   ],
+   "role": "good",
+   "strokeWidth": 1.8,
+   "visible": "bi>0.5 && hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "circle",
+   "id": "bal",
+   "c": [
+    "12+14*(px_)",
+    "8+14*(py_)"
+   ],
+   "r": "14*rad",
+   "role": "bad",
+   "strokeWidth": 3,
+   "fill": false,
+   "visible": "rad>0.01"
+  },
+  {
+   "type": "point",
+   "id": "pc",
+   "at": [
+    "12+14*(px_)",
+    "8+14*(py_)"
+   ],
+   "r": 4,
+   "role": "hi",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "rt",
+   "at": [
+    52,
+    64
+   ],
+   "text": "radius {{rad|2}} cm",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Blow it up",
+   "text": "Drag the dot. The balloon grows until it **first touches a side**.",
+   "actions": [
+    {
+     "set": {
+      "px_": 2.4,
+      "py_": 0.6,
+      "bi": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Where should the dot go to make the balloon **biggest**?",
+   "actions": [
+    {
+     "set": {
+      "px_": 2.4,
+      "py_": 0.6,
+      "bi": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Bisectors",
+   "text": "On a bisector the two sides are equally far. All three bisectors meet at \\(I\\).",
+   "actions": [
+    {
+     "set": {
+      "px_": 2,
+      "py_": 0.6,
+      "bi": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Biggest",
+   "text": "At the **in-centre** \\((1,1)\\) the balloon touches all three sides: radius \\(1\\) cm.",
+   "actions": [
+    {
+     "set": {
+      "px_": 1,
+      "py_": 1,
+      "bi": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Best spot",
+   "prompt": "Where is the balloon biggest?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "At the in-centre"
+    },
+    {
+     "id": "o1",
+     "label": "At the centroid"
+    },
+    {
+     "id": "o2",
+     "label": "At a corner"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Equal distance from all sides.",
+   "explain": "The in-centre.",
+   "set": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Radius",
+   "prompt": "Sides 3, 4 and 5 cm. Radius of the biggest balloon (cm)?",
+   "answer": 1,
+   "hint": "Move the dot to (1, 1).",
+   "explain": "The in-radius is 1 cm.",
+   "tolerance": 0.05,
+   "set": {}
+  }
+ ],
+ "readouts": [
+  {
+   "label": "to the 4 cm side",
+   "value": "{{d1|2}} cm",
+   "role": "flow"
+  },
+  {
+   "label": "to the 3 cm side",
+   "value": "{{d2|2}} cm",
+   "role": "flow"
+  },
+  {
+   "label": "to the 5 cm side",
+   "value": "{{d3|2}} cm",
+   "role": "flow"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "In-circle",
+   "tex": "r=\\text{distance from }I\\text{ to a side}",
+   "text": "The same for all three sides."
+  }
+ ],
+ "takeaways": [
+  "The in-circle is the largest circle that fits."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "12+14*(px_)",
+    "8+14*(py_)"
+   ],
+   "drag": {
+    "px_": "max(0,min(4,(px-12)/14))",
+    "py_": "max(0,min(3*(1-max(0,min(4,(px-12)/14))/4),(py-8)/14))"
+   },
+   "role": "hi",
+   "label": "Drag the balloon"
+  }
+ ]
+}

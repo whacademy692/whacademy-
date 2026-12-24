@@ -1,0 +1,421 @@
+{
+ "id": "g9-math-c10-lab-balance",
+ "title": "Balance the plate on a pencil",
+ "summary": "Find the one point where a triangle plate balances.",
+ "alt": "Balance the plate on a pencil: Find the one point where a triangle plate balances.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Triangle sides and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Construction arcs",
+   "color": "#0E7C86",
+   "text": "The compass arcs.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Special line / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector or altitude, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The required point or line.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "tx",
+   "label": "Pencil tip: x",
+   "min": 0,
+   "max": 5,
+   "step": 0.05,
+   "default": 3
+  },
+  {
+   "id": "ty",
+   "label": "Pencil tip: y",
+   "min": 0,
+   "max": 5,
+   "step": 0.05,
+   "default": 1
+  },
+  {
+   "id": "md",
+   "label": "Draw medians",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "dg": "hypot(tx-2,ty-2)",
+  "bal": "dg<=0.15 ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    "17+8*(0)",
+    "18+8*(0)"
+   ],
+   "to": [
+    "17+8*(6)",
+    "18+8*(0)"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bc",
+   "from": [
+    "17+8*(6)",
+    "18+8*(0)"
+   ],
+   "to": [
+    "17+8*(0)",
+    "18+8*(6)"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "ca",
+   "from": [
+    "17+8*(0)",
+    "18+8*(6)"
+   ],
+   "to": [
+    "17+8*(0)",
+    "18+8*(0)"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "m1",
+   "from": [
+    "17+8*(0)",
+    "18+8*(0)"
+   ],
+   "to": [
+    "17+8*(3)",
+    "18+8*(3)"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.2,
+   "visible": "md>0.5 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "m2",
+   "from": [
+    "17+8*(6)",
+    "18+8*(0)"
+   ],
+   "to": [
+    "17+8*(0)",
+    "18+8*(3)"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.2,
+   "visible": "md>0.5 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "m3",
+   "from": [
+    "17+8*(0)",
+    "18+8*(6)"
+   ],
+   "to": [
+    "17+8*(3)",
+    "18+8*(0)"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.2,
+   "visible": "md>0.5 && hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "tip",
+   "at": [
+    "17+8*(tx)",
+    "18+8*(ty)"
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front"
+  },
+  {
+   "type": "circle",
+   "id": "lv",
+   "c": [
+    54,
+    54
+   ],
+   "r": 8,
+   "role": "flow",
+   "strokeWidth": 2,
+   "fill": false
+  },
+  {
+   "type": "point",
+   "id": "lc",
+   "at": [
+    54,
+    54
+   ],
+   "r": 2,
+   "role": "muted",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "bub",
+   "at": [
+    "54+6*(tx-2)/max(dg,1)",
+    "54+6*(ty-2)/max(dg,1)"
+   ],
+   "r": 7,
+   "role": "flow",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lvt",
+   "at": [
+    54,
+    42
+   ],
+   "text": "spirit level",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ok",
+   "at": [
+    46,
+    68
+   ],
+   "text": "LEVEL!",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "bal>0.5"
+  },
+  {
+   "type": "text",
+   "id": "no",
+   "at": [
+    46,
+    68
+   ],
+   "text": "tips over",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "bal<0.5"
+  },
+  {
+   "type": "text",
+   "id": "il",
+   "at": [
+    60,
+    34
+   ],
+   "text": "ILLUSTRATIVE",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A flat plate",
+   "text": "Put the red pencil tip somewhere under the plate. The bubble of the spirit level runs to the higher side (illustrative, not to scale).",
+   "actions": [
+    {
+     "set": {
+      "tx": 3,
+      "ty": 1,
+      "md": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Which point will make the plate level?",
+   "actions": [
+    {
+     "set": {
+      "tx": 3,
+      "ty": 1,
+      "md": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Medians",
+   "text": "Draw the medians. Each one is a line on which the plate balances.",
+   "actions": [
+    {
+     "set": {
+      "tx": 2.5,
+      "ty": 2.5,
+      "md": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Centroid",
+   "text": "All three meet at \\(G(2,2)\\). The plate is **level**, and \\(G\\) cuts every median \\(2:1\\).",
+   "actions": [
+    {
+     "set": {
+      "tx": 2,
+      "ty": 2,
+      "md": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Balance point",
+   "prompt": "A uniform triangle plate balances at its …",
+   "options": [
+    {
+     "id": "o0",
+     "label": "centroid"
+    },
+    {
+     "id": "o1",
+     "label": "orthocentre"
+    },
+    {
+     "id": "o2",
+     "label": "circumcentre"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Think of medians.",
+   "explain": "The centroid.",
+   "set": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Ratio",
+   "prompt": "G divides each median from the vertex in the ratio 2 : …",
+   "answer": 1,
+   "hint": "Two parts and one part.",
+   "explain": "2 : 1.",
+   "tolerance": 0.01,
+   "set": {
+    "md": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Tip to G",
+   "value": "{{dg|2}} units",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Centroid",
+   "tex": "\\text{vertex}\\to G:G\\to\\text{side}=2:1",
+   "text": "Centre of gravity of a uniform flat triangle."
+  }
+ ],
+ "takeaways": [
+  "The centroid is the balance point."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "17+8*(tx)",
+    "18+8*(ty)"
+   ],
+   "drag": {
+    "tx": "(px-17)/8",
+    "ty": "(py-18)/8"
+   },
+   "role": "bad",
+   "label": "Drag the pencil tip"
+  }
+ ]
+}

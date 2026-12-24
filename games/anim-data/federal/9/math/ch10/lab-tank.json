@@ -1,0 +1,415 @@
+{
+ "id": "g9-math-c10-lab-tank",
+ "title": "Water tank for three villages",
+ "summary": "Place the tank so that all three pipes are equal.",
+ "alt": "Water tank for three villages: Place the tank so that all three pipes are equal.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Triangle sides and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Construction arcs",
+   "color": "#0E7C86",
+   "text": "The compass arcs.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Special line / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector or altitude, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The required point or line.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "tx",
+   "label": "Tank: x",
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "default": 1.5
+  },
+  {
+   "id": "ty",
+   "label": "Tank: y",
+   "min": 0,
+   "max": 8,
+   "step": 0.1,
+   "default": 2
+  },
+  {
+   "id": "rb",
+   "label": "Show right bisectors",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "la_": "hypot(tx,ty)",
+  "lb_": "hypot(tx-6,ty)",
+  "lc_": "hypot(tx,ty-8)",
+  "eq_": "(abs(la_-lb_)<0.15 && abs(la_-lc_)<0.15) ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "rb1",
+   "from": [
+    "20+7*(3)",
+    "7+7*(0)"
+   ],
+   "to": [
+    "20+7*(3)",
+    "7+7*(8)"
+   ],
+   "role": "good",
+   "strokeWidth": 1.8,
+   "visible": "rb>0.5 && hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "rb2",
+   "from": [
+    "20+7*(0)",
+    "7+7*(4)"
+   ],
+   "to": [
+    "20+7*(6)",
+    "7+7*(4)"
+   ],
+   "role": "good",
+   "strokeWidth": 1.8,
+   "visible": "rb>0.5 && hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "pa",
+   "from": [
+    "20+7*(tx)",
+    "7+7*(ty)"
+   ],
+   "to": [
+    "20+7*(0)",
+    "7+7*(0)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "pb",
+   "from": [
+    "20+7*(tx)",
+    "7+7*(ty)"
+   ],
+   "to": [
+    "20+7*(6)",
+    "7+7*(0)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "pc",
+   "from": [
+    "20+7*(tx)",
+    "7+7*(ty)"
+   ],
+   "to": [
+    "20+7*(0)",
+    "7+7*(8)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "point",
+   "id": "va",
+   "at": [
+    "20+7*(0)",
+    "7+7*(0)"
+   ],
+   "r": 6,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "vb",
+   "at": [
+    "20+7*(6)",
+    "7+7*(0)"
+   ],
+   "r": 6,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "vc",
+   "at": [
+    "20+7*(0)",
+    "7+7*(8)"
+   ],
+   "r": 6,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "na",
+   "at": [
+    "20+7*(-1)",
+    "7+7*(0)"
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nb",
+   "at": [
+    "20+7*(7)",
+    "7+7*(0)"
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nc",
+   "at": [
+    "20+7*(-1)",
+    "7+7*(8)"
+   ],
+   "text": "C",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "tk",
+   "at": [
+    "20+7*(tx)",
+    "7+7*(ty)"
+   ],
+   "r": 6,
+   "role": "bad",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    46,
+    67
+   ],
+   "text": "all equal!",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "eq_>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Three villages",
+   "text": "Villages \\(A(0,0)\\), \\(B(6,0)\\), \\(C(0,8)\\), in km. Drag the red tank.",
+   "actions": [
+    {
+     "set": {
+      "tx": 1.5,
+      "ty": 2,
+      "rb": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Where must the tank be so that all pipes are **equal**?",
+   "actions": [
+    {
+     "set": {
+      "tx": 1.5,
+      "ty": 2,
+      "rb": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Right bisectors",
+   "text": "Points equally far from \\(A\\) and \\(B\\) lie on the right bisector of \\(AB\\). Do the same for \\(AC\\).",
+   "actions": [
+    {
+     "set": {
+      "tx": 3,
+      "ty": 2,
+      "rb": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Solved",
+   "text": "The bisectors meet at \\((3,4)\\): each pipe is **5 km**. This is the circumcentre.",
+   "actions": [
+    {
+     "set": {
+      "tx": 3,
+      "ty": 4,
+      "rb": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Which centre?",
+   "prompt": "Equal distance from three villages means the tank is at the …",
+   "options": [
+    {
+     "id": "o0",
+     "label": "circumcentre"
+    },
+    {
+     "id": "o1",
+     "label": "in-centre"
+    },
+    {
+     "id": "o2",
+     "label": "centroid"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Equal distance from corners.",
+   "explain": "The circumcentre.",
+   "set": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Pipe length",
+   "prompt": "How long (km) is each pipe when the tank is at the circumcentre?",
+   "answer": 5,
+   "hint": "Half of the longest side.",
+   "explain": "BC = 10 km, so each pipe is 5 km.",
+   "tolerance": 0.05,
+   "set": {}
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Pipe to A",
+   "value": "{{la_|2}} km",
+   "role": "flow"
+  },
+  {
+   "label": "Pipe to B",
+   "value": "{{lb_|2}} km",
+   "role": "flow"
+  },
+  {
+   "label": "Pipe to C",
+   "value": "{{lc_|2}} km",
+   "role": "flow"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Circumcentre",
+   "tex": "OA=OB=OC",
+   "text": "Where the right bisectors meet."
+  }
+ ],
+ "takeaways": [
+  "In a right triangle the circumcentre is the mid-point of the longest side."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "20+7*(tx)",
+    "7+7*(ty)"
+   ],
+   "drag": {
+    "tx": "(px-20)/7",
+    "ty": "(py-7)/7"
+   },
+   "role": "bad",
+   "label": "Drag the tank"
+  }
+ ]
+}

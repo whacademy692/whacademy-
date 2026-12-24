@@ -1,0 +1,574 @@
+{
+ "id": "g9-math-c10-lab-centres",
+ "title": "Drag a corner: where do the centres go?",
+ "summary": "Drag the corners and see which centres leave the triangle.",
+ "alt": "Drag a corner: where do the centres go?: Drag the corners and see which centres leave the triangle.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Triangle sides and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Construction arcs",
+   "color": "#0E7C86",
+   "text": "The compass arcs.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Special line / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector or altitude, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The required point or line.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "ax",
+   "label": "A: x",
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "default": 1,
+   "hidden": true
+  },
+  {
+   "id": "ay",
+   "label": "A: y",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "default": 4,
+   "hidden": true
+  },
+  {
+   "id": "bx",
+   "label": "B: x",
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "by",
+   "label": "B: y",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "cx",
+   "label": "C: x",
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "default": 6,
+   "hidden": true
+  },
+  {
+   "id": "cy",
+   "label": "C: y",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "default": 0,
+   "hidden": true
+  },
+  {
+   "id": "si",
+   "label": "Show in-centre I",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "so",
+   "label": "Show circumcentre O",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "sh",
+   "label": "Show orthocentre H",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "sg",
+   "label": "Show centroid G",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "ar": "((bx-ax)*(cy-ay)-(cx-ax)*(by-ay))/2",
+  "ok": "abs(ar)>0.5 ? 1 : 0",
+  "la": "hypot(bx-cx,by-cy)",
+  "lb": "hypot(cx-ax,cy-ay)",
+  "lc": "hypot(ax-bx,ay-by)",
+  "per": "max(la+lb+lc,0.01)",
+  "gx": "(ax+bx+cx)/3",
+  "gy": "(ay+by+cy)/3",
+  "ix": "(la*ax+lb*bx+lc*cx)/per",
+  "iy": "(la*ay+lb*by+lc*cy)/per",
+  "dd": "2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))",
+  "dds": "abs(dd)<0.01 ? 0.01 : dd",
+  "ox": "((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/dds",
+  "oy": "((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/dds",
+  "hx": "ax+bx+cx-2*ox",
+  "hy": "ay+by+cy-2*oy",
+  "a2": "la*la",
+  "b2": "lb*lb",
+  "c2": "lc*lc",
+  "mx": "max(a2,max(b2,c2))",
+  "diff": "mx-(a2+b2+c2-mx)",
+  "cosbig": "mx==a2 ? (b2+c2-a2)/max(2*lb*lc,0.0001) : (mx==b2 ? (a2+c2-b2)/max(2*la*lc,0.0001) : (a2+b2-c2)/max(2*la*lb,0.0001))",
+  "big": "acos(max(0-1,min(1,cosbig)))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    "10+10*(ax)",
+    "14+10*(ay)"
+   ],
+   "to": [
+    "10+10*(bx)",
+    "14+10*(by)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "bc",
+   "from": [
+    "10+10*(bx)",
+    "14+10*(by)"
+   ],
+   "to": [
+    "10+10*(cx)",
+    "14+10*(cy)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "ca",
+   "from": [
+    "10+10*(cx)",
+    "14+10*(cy)"
+   ],
+   "to": [
+    "10+10*(ax)",
+    "14+10*(ay)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "text",
+   "id": "nA",
+   "at": [
+    "10+10*(ax)",
+    "14+10*(ay+0.35)"
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nB",
+   "at": [
+    "10+10*(bx-0.3)",
+    "14+10*(by-0.3)"
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nC",
+   "at": [
+    "10+10*(cx+0.3)",
+    "14+10*(cy-0.3)"
+   ],
+   "text": "C",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "dI",
+   "at": [
+    "10+10*(ix)",
+    "14+10*(iy)"
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "si && hide<0.5 && ok && ix>0-1.2 && ix<7.2 && iy>0-1.3 && iy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "tI",
+   "at": [
+    "10+10*(ix+0)",
+    "14+10*(iy+0.46)"
+   ],
+   "text": "I",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "si && hide<0.5 && ok && ix>0-1.2 && ix<7.2 && iy>0-1.3 && iy<5.6"
+  },
+  {
+   "type": "point",
+   "id": "dO",
+   "at": [
+    "10+10*(ox)",
+    "14+10*(oy)"
+   ],
+   "r": 5,
+   "role": "bad",
+   "layer": "front",
+   "visible": "so && hide<0.5 && ok && ox>0-1.2 && ox<7.2 && oy>0-1.3 && oy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "tO",
+   "at": [
+    "10+10*(ox+0.3)",
+    "14+10*(oy+0.18)"
+   ],
+   "text": "O",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "so && hide<0.5 && ok && ox>0-1.2 && ox<7.2 && oy>0-1.3 && oy<5.6"
+  },
+  {
+   "type": "point",
+   "id": "dH",
+   "at": [
+    "10+10*(hx)",
+    "14+10*(hy)"
+   ],
+   "r": 5,
+   "role": "hi",
+   "layer": "front",
+   "visible": "sh && hide<0.5 && ok && hx>0-1.2 && hx<7.2 && hy>0-1.3 && hy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "tH",
+   "at": [
+    "10+10*(hx-0.32)",
+    "14+10*(hy+0.34)"
+   ],
+   "text": "H",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sh && hide<0.5 && ok && hx>0-1.2 && hx<7.2 && hy>0-1.3 && hy<5.6"
+  },
+  {
+   "type": "point",
+   "id": "dG",
+   "at": [
+    "10+10*(gx)",
+    "14+10*(gy)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "sg && hide<0.5 && ok && gx>0-1.2 && gx<7.2 && gy>0-1.3 && gy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "tG",
+   "at": [
+    "10+10*(gx+0.3)",
+    "14+10*(gy+0.18)"
+   ],
+   "text": "G",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sg && hide<0.5 && ok && gx>0-1.2 && gx<7.2 && gy>0-1.3 && gy<5.6"
+  },
+  {
+   "type": "text",
+   "id": "bad",
+   "at": [
+    40,
+    67
+   ],
+   "text": "almost a straight line",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "ok<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Acute triangle",
+   "text": "Drag the green dots. In this **acute** triangle all four centres are inside.",
+   "actions": [
+    {
+     "set": {
+      "ax": 1,
+      "ay": 4,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "si": 1,
+      "so": 1,
+      "sh": 1,
+      "sg": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Angle \\(A\\) is going to pass \\(90^\\circ\\). **Predict** where \\(O\\) will go.",
+   "actions": [
+    {
+     "set": {
+      "ax": 2,
+      "ay": 2,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "si": 1,
+      "so": 1,
+      "sh": 1,
+      "sg": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Obtuse triangle",
+   "text": "Now \\(O\\) and \\(H\\) are **outside**. \\(I\\) and \\(G\\) never leave.",
+   "actions": [
+    {
+     "set": {
+      "ax": 2,
+      "ay": 2,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "si": 1,
+      "so": 1,
+      "sh": 1,
+      "sg": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Right angle",
+   "text": "With a right angle, \\(H\\) sits on that corner and \\(O\\) at the mid-point of the longest side.",
+   "actions": [
+    {
+     "set": {
+      "ax": 0,
+      "ay": 4,
+      "bx": 0,
+      "by": 0,
+      "cx": 6,
+      "cy": 0,
+      "si": 1,
+      "so": 1,
+      "sh": 1,
+      "sg": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Where does O go?",
+   "prompt": "The angle at A becomes obtuse. Where is the circumcentre?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Still inside"
+    },
+    {
+     "id": "o1",
+     "label": "Outside, beyond side BC"
+    },
+    {
+     "id": "o2",
+     "label": "On corner A"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Think of the right bisectors.",
+   "explain": "In an obtuse triangle O is outside, across the longest side.",
+   "set": {
+    "ax": 2,
+    "ay": 2,
+    "bx": 0,
+    "by": 0,
+    "cx": 6,
+    "cy": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "H on a corner",
+   "prompt": "To put H exactly on a corner, what angle (degrees) must that corner be?",
+   "answer": 90,
+   "hint": "Two altitudes become sides.",
+   "explain": "Make a right angle.",
+   "tolerance": 0.5,
+   "set": {
+    "ax": 0,
+    "ay": 4,
+    "bx": 0,
+    "by": 0,
+    "cx": 6,
+    "cy": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Largest angle",
+   "value": "{{big|1}}°",
+   "role": "hi",
+   "when": "ok"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Centres",
+   "tex": "I,\\;O,\\;H,\\;G",
+   "text": "I and G always inside; O and H can leave."
+  }
+ ],
+ "takeaways": [
+  "Only the in-centre and centroid are always inside."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "10+10*(ax)",
+    "14+10*(ay)"
+   ],
+   "drag": {
+    "ax": "(px-10)/10",
+    "ay": "(py-14)/10"
+   },
+   "role": "good",
+   "label": "Drag corner A"
+  },
+  {
+   "at": [
+    "10+10*(bx)",
+    "14+10*(by)"
+   ],
+   "drag": {
+    "bx": "(px-10)/10",
+    "by": "(py-14)/10"
+   },
+   "role": "good",
+   "label": "Drag corner B"
+  },
+  {
+   "at": [
+    "10+10*(cx)",
+    "14+10*(cy)"
+   ],
+   "drag": {
+    "cx": "(px-10)/10",
+    "cy": "(py-14)/10"
+   },
+   "role": "good",
+   "label": "Drag corner C"
+  }
+ ]
+}
