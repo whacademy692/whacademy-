@@ -1,0 +1,427 @@
+{
+ "id": "g9-math-c8-angle-l1-l2",
+ "title": "Angle from l1 to l2",
+ "summary": "Sweep anticlockwise from l1 to l2 and check it with the tan formula.",
+ "alt": "Angle from l1 to l2: Sweep anticlockwise from l1 to l2 and check it with the tan formula.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -7,
+   7
+  ],
+  "y": [
+   -6,
+   8
+  ],
+  "pad": 8
+ },
+ "roles": {
+  "line": {
+   "label": "Line",
+   "color": "#2563eb",
+   "text": "Line",
+   "legend": false
+  },
+  "two": {
+   "label": "Second line",
+   "color": "#e11d48",
+   "text": "Second line",
+   "legend": false
+  },
+  "ans": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  },
+  "help": {
+   "label": "Helper",
+   "color": "#059669",
+   "text": "Helper",
+   "legend": false
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "Wrong idea",
+   "legend": false
+  },
+  "ink2": {
+   "label": "Guide",
+   "color": "#64748b",
+   "text": "Guide",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m1",
+   "label": "Slope of l1",
+   "min": -4,
+   "max": 4,
+   "step": 0.25,
+   "default": 0.5,
+   "role": "line"
+  },
+  {
+   "id": "m2",
+   "label": "Slope of l2",
+   "min": -4,
+   "max": 4,
+   "step": 0.25,
+   "default": -1.5,
+   "role": "two"
+  },
+  {
+   "id": "swap",
+   "label": "Swap l1 and l2",
+   "type": "toggle",
+   "default": 0,
+   "role": "ans"
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: sweep clockwise",
+   "type": "toggle",
+   "default": 0,
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "a": "swap>0.5 ? m2 : m1",
+  "b": "swap>0.5 ? m1 : m2",
+  "t1": "atan(a)",
+  "th": "mod(atan(b)-atan(a),180)",
+  "den": "1+a*b",
+  "undef": "abs(den)<0.000001 ? 1 : 0",
+  "tn": "undef>0.5 ? 0 : (b-a)/den",
+  "u1": "(swap>0.5)?m2:m1"
+ },
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "g",
+   "step": 1,
+   "role": "grid",
+   "layer": "back",
+   "uiToggle": "grid"
+  },
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "xLabel": "x",
+   "yLabel": "y",
+   "layer": "back"
+  },
+  {
+   "type": "segment",
+   "id": "l1",
+   "from": [
+    -12,
+    "1-12*a"
+   ],
+   "to": [
+    12,
+    "1+12*a"
+   ],
+   "role": "line",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "l2",
+   "from": [
+    -12,
+    "1-12*b"
+   ],
+   "to": [
+    12,
+    "1+12*b"
+   ],
+   "role": "two",
+   "strokeWidth": 4
+  },
+  {
+   "type": "angle",
+   "id": "arc",
+   "at": [
+    0,
+    1
+   ],
+   "from": [
+    "2*cos(t1)",
+    "1+2*sin(t1)"
+   ],
+   "to": [
+    "2*cos(t1+th)",
+    "1+2*sin(t1+th)"
+   ],
+   "role": "ans",
+   "r": 36,
+   "fill": "ans",
+   "fillOpacity": 0.22,
+   "label": false,
+   "visible": "wrong<0.5 && th>0.01"
+  },
+  {
+   "type": "angle",
+   "id": "arcw",
+   "at": [
+    0,
+    1
+   ],
+   "from": [
+    "2*cos(t1)",
+    "1+2*sin(t1)"
+   ],
+   "to": [
+    "2*cos(t1+th-180)",
+    "1+2*sin(t1+th-180)"
+   ],
+   "role": "bad",
+   "r": 36,
+   "fill": "bad",
+   "fillOpacity": 0.22,
+   "label": false,
+   "visible": "wrong>0.5 && th>0.01"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    0,
+    1
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "at": [
+    -6,
+    7.3
+   ],
+   "text": "l1 slope {{a|2}}",
+   "role": "line",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dx": 22
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "at": [
+    3.4,
+    7.3
+   ],
+   "text": "l2 slope {{b|2}}",
+   "role": "two",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dx": 8
+  },
+  {
+   "type": "text",
+   "id": "wl",
+   "at": [
+    0,
+    -5.2
+   ],
+   "text": "wrong: clockwise gives {{180-th|2}}°",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Direction matters",
+   "text": "The angle **from** \\(l_1\\) **to** \\(l_2\\) is swept **anticlockwise**. \\(\\tan\\theta=\\frac{m_2-m_1}{1+m_1m_2}\\).",
+   "actions": [
+    {
+     "set": {
+      "m1": 0.5,
+      "m2": -1.5,
+      "swap": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Read a test value",
+   "text": "\\(m_1=0.5, m_2=-1.5\\): \\(\\tan\\theta=\\frac{-2}{0.25}=-8\\), so \\(\\theta\\approx97.13^\\circ\\). A negative tan means an obtuse angle.",
+   "actions": [
+    {
+     "set": {
+      "m1": 0.5,
+      "m2": -1.5,
+      "swap": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Swap the lines",
+   "text": "Now swap: the angle from the other line is \\(180^\\circ-97.13^\\circ=82.87^\\circ\\). Order changes the answer.",
+   "actions": [
+    {
+     "set": {
+      "m1": 0.5,
+      "m2": -1.5,
+      "swap": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Predict",
+   "text": "Take \\(m_1=-1, m_2=2\\). Acute or obtuse? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "m1": 0.5,
+      "m2": -1.5,
+      "swap": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Check",
+   "text": "\\(\\tan\\theta=\\frac{2-(-1)}{1+(-1)(2)}=-3\\), so \\(\\theta\\approx108.43^\\circ\\): obtuse.",
+   "actions": [
+    {
+     "set": {
+      "m1": -1,
+      "m2": 2,
+      "swap": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Acute or obtuse?",
+   "prompt": "m1 = 2 and m2 = −1. The angle from l1 to l2 is…",
+   "options": [
+    {
+     "id": "a",
+     "label": "acute"
+    },
+    {
+     "id": "o",
+     "label": "obtuse"
+    },
+    {
+     "id": "r",
+     "label": "a right angle"
+    }
+   ],
+   "answer": "a",
+   "hint": "Work out tan θ and look at its sign.",
+   "explain": "tan θ = (−3) ÷ (−1) = 3, so θ ≈ 71.57°.",
+   "set": {
+    "m1": 2,
+    "m2": -1,
+    "swap": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Make 45°",
+   "prompt": "With m1 = 0, which m2 gives an angle of 45° from l1 to l2?",
+   "answer": 1,
+   "tolerance": 0,
+   "hint": "tan 45° = 1.",
+   "explain": "m2 = 1.",
+   "set": {
+    "m1": 0,
+    "m2": 3,
+    "swap": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "After a swap",
+   "prompt": "The angle from l1 to l2 is 108.43°. What is it after swapping them?",
+   "answer": 71.57,
+   "tolerance": 0.01,
+   "hint": "180° − θ.",
+   "explain": "180 − 108.43 = 71.57°."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "m1 (first)",
+   "value": "{{a|2}}",
+   "role": "line"
+  },
+  {
+   "label": "m2 (second)",
+   "value": "{{b|2}}",
+   "role": "two"
+  },
+  {
+   "label": "tan θ",
+   "value": "{{tn|=3}}",
+   "role": "ans",
+   "when": "undef<0.5"
+  },
+  {
+   "label": "tan θ",
+   "value": "undefined",
+   "role": "ans",
+   "when": "undef>0.5"
+  },
+  {
+   "label": "θ",
+   "value": "{{th|=2}}°",
+   "role": "ans"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Angle from l1 to l2",
+   "tex": "\\tan\\theta=\\frac{m_2-m_1}{1+m_1m_2}"
+  }
+ ],
+ "takeaways": [
+  "Always sweep **anticlockwise** from \\(l_1\\).",
+  "If \\(1+m_1m_2=0\\) the lines are **perpendicular**."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Make m1 × m2 = −1 and watch tan θ become undefined."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}
