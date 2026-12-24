@@ -1,0 +1,518 @@
+{
+ "id": "g10-math-c9-perp-bisect",
+ "title": "Perpendicular from the centre",
+ "summary": "Slide a chord and watch the perpendicular from O always hit its midpoint.",
+ "alt": "Perpendicular from the centre: Slide a chord and watch the perpendicular from O always hit its midpoint.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Circle and frame",
+   "color": "#1F3A5F",
+   "text": "The circle and its radii.",
+   "legend": false
+  },
+  "flow": {
+   "label": "First chord / arc",
+   "color": "#0E7C86",
+   "text": "The chord or arc we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second chord / perpendicular",
+   "color": "#2E7D32",
+   "text": "The second chord or the perpendicular.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Bisector / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector, or a mistake to avoid.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "d",
+   "label": "Distance of chord from centre",
+   "min": 0,
+   "max": 9,
+   "step": 1,
+   "default": 6,
+   "role": "hi"
+  },
+  {
+   "id": "rot",
+   "label": "Turn the chord (degrees)",
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: half chord = r − d",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "h": "sqrt(100-d^2)",
+  "nx": "cos(rot-90)",
+  "ny": "sin(rot-90)",
+  "ux": "cos(rot)",
+  "uy": "sin(rot)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "ci",
+   "c": [
+    40,
+    42
+   ],
+   "r": 26,
+   "role": "str",
+   "fill": false,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    [
+     40,
+     42
+    ],
+    [
+     "40+2.6*((d)*nx+(0)*ux)",
+     "42+2.6*((d)*ny+(0)*uy)"
+    ],
+    [
+     "40+2.6*((d)*nx+(-h)*ux)",
+     "42+2.6*((d)*ny+(-h)*uy)"
+    ]
+   ],
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.16,
+   "strokeWidth": 2,
+   "visible": "d>0"
+  },
+  {
+   "type": "segment",
+   "id": "ch",
+   "from": [
+    "40+2.6*((d)*nx+(-h)*ux)",
+    "42+2.6*((d)*ny+(-h)*uy)"
+   ],
+   "to": [
+    "40+2.6*((d)*nx+(h)*ux)",
+    "42+2.6*((d)*ny+(h)*uy)"
+   ],
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "oc",
+   "from": [
+    40,
+    42
+   ],
+   "to": [
+    "40+2.6*((d)*nx+(0)*ux)",
+    "42+2.6*((d)*ny+(0)*uy)"
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "d>0"
+  },
+  {
+   "type": "segment",
+   "id": "oa",
+   "from": [
+    40,
+    42
+   ],
+   "to": [
+    "40+2.6*((d)*nx+(-h)*ux)",
+    "42+2.6*((d)*ny+(-h)*uy)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    40,
+    42
+   ],
+   "r": 5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "c",
+   "at": [
+    "40+2.6*((d)*nx+(0)*ux)",
+    "42+2.6*((d)*ny+(0)*uy)"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    "40+2.6*((d)*nx+(-h)*ux)",
+    "42+2.6*((d)*ny+(-h)*uy)"
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    "40+2.6*((d)*nx+(h)*ux)",
+    "42+2.6*((d)*ny+(h)*uy)"
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lo",
+   "at": [
+    36.5,
+    44.5
+   ],
+   "text": "O",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    "40+2.6*((d+1.1)*nx+(-h-1)*ux)",
+    "42+2.6*((d+1.1)*ny+(-h-1)*uy)"
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    "40+2.6*((d+1.1)*nx+(h+1)*ux)",
+    "42+2.6*((d+1.1)*ny+(h+1)*uy)"
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lc",
+   "at": [
+    "40+2.6*((d+1.4)*nx+(0)*ux)",
+    "42+2.6*((d+1.4)*ny+(0)*uy)"
+   ],
+   "text": "C",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "r1",
+   "at": [
+    40,
+    77
+   ],
+   "text": "AC = {{h|2}}  CB = {{h|2}}",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "q1",
+   "at": [
+    40,
+    77
+   ],
+   "text": "AC = ?",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "r2",
+   "at": [
+    40,
+    71
+   ],
+   "text": "chord AB = {{2*h|2}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "w1",
+   "at": [
+    40,
+    10
+   ],
+   "text": "✗ wrong: r − d = {{10-d|int}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "w2",
+   "at": [
+    40,
+    4
+   ],
+   "text": "{{d|int}}² + {{10-d|int}}² = {{d^2+(10-d)^2|int}}, not 100",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "p1",
+   "at": [
+    40,
+    7
+   ],
+   "text": "radius OA = 10, OC = {{d|int}}",
+   "role": "muted",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Set up",
+   "text": "The radius is \\(10\\) and the chord is \\(6\\) units from the centre. **Predict** the length \\(AC\\). Answer in **Try it**.",
+   "actions": [
+    {
+     "set": {
+      "d": 6,
+      "rot": 0,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Right triangle",
+   "text": "\\(OC\\perp AB\\), so \\(OA^2=OC^2+AC^2\\). Then \\(AC=\\sqrt{100-36}=8\\).",
+   "actions": [
+    {
+     "set": {
+      "d": 6,
+      "rot": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Bisection",
+   "text": "\\(AC=CB=8\\): the perpendicular from the centre **bisects** the chord, so \\(AB=16\\).",
+   "actions": [
+    {
+     "set": {
+      "d": 6,
+      "rot": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Turn it",
+   "text": "Turning the chord changes nothing. Only the distance from the centre matters.",
+   "actions": [
+    {
+     "set": {
+      "d": 6,
+      "rot": 60,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Through the centre",
+   "text": "At \\(d=0\\) the chord is a diameter of length \\(20\\).",
+   "actions": [
+    {
+     "set": {
+      "d": 0,
+      "rot": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Common mistake",
+   "text": "Half chord is **not** \\(r-d=4\\). Pythagoras gives \\(6^2+4^2=52\\), not \\(100\\).",
+   "actions": [
+    {
+     "set": {
+      "d": 6,
+      "rot": 0,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Half chord",
+   "prompt": "Radius 10, chord 6 units from the centre. Type \\(AC\\).",
+   "answer": 8,
+   "hint": "Use Pythagoras.",
+   "explain": "\\(\\sqrt{100-36}=8\\).",
+   "tolerance": 0,
+   "set": {
+    "d": 6,
+    "rot": 0,
+    "wr": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Chord of 12",
+   "prompt": "Radius 10. How far from the centre is a chord of length 12?",
+   "answer": 8,
+   "hint": "Half the chord is 6.",
+   "explain": "\\(\\sqrt{100-36}=8\\).",
+   "tolerance": 0.01,
+   "set": {
+    "d": 3,
+    "rot": 0,
+    "wr": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "OC (d)",
+   "value": "{{d|int}}",
+   "role": "good"
+  },
+  {
+   "label": "AC",
+   "value": "{{h|2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Angle OCA",
+   "value": "90°",
+   "role": "ink"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Right triangle",
+   "tex": "r^2=d^2+\\left(\\tfrac{c}{2}\\right)^2",
+   "text": "c is the chord length."
+  }
+ ],
+ "takeaways": [
+  "The perpendicular from the centre bisects the chord.",
+  "Half chord uses Pythagoras, never r − d."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

@@ -1,0 +1,705 @@
+{
+ "id": "g10-math-c9-three-points",
+ "title": "One circle through three points",
+ "summary": "Drag three points and see that the right bisectors fix exactly one centre.",
+ "alt": "One circle through three points: Drag three points and see that the right bisectors fix exactly one centre.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Circle and frame",
+   "color": "#1F3A5F",
+   "text": "The circle and its radii.",
+   "legend": false
+  },
+  "flow": {
+   "label": "First chord / arc",
+   "color": "#0E7C86",
+   "text": "The chord or arc we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second chord / perpendicular",
+   "color": "#2E7D32",
+   "text": "The second chord or the perpendicular.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Bisector / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector, or a mistake to avoid.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "ax",
+   "label": "A: x",
+   "min": -7,
+   "max": 7,
+   "step": 1,
+   "default": -4
+  },
+  {
+   "id": "ay",
+   "label": "A: y",
+   "min": -7,
+   "max": 7,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "id": "bx",
+   "label": "B: x",
+   "min": -7,
+   "max": 7,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "id": "by",
+   "label": "B: y",
+   "min": -7,
+   "max": 7,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "id": "cx",
+   "label": "C: x",
+   "min": -7,
+   "max": 7,
+   "step": 1,
+   "default": 0,
+   "role": "good"
+  },
+  {
+   "id": "cy",
+   "label": "C: y",
+   "min": -7,
+   "max": 7,
+   "step": 1,
+   "default": 6,
+   "role": "good"
+  },
+  {
+   "id": "two",
+   "label": "Two points only (remove C)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "D": "2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))",
+  "ok": "(abs(D)>0.001 && two<0.5) ? 1 : 0",
+  "Dd": "abs(D)>0.001 ? D : 1",
+  "ox": "((ax^2+ay^2)*(by-cy)+(bx^2+by^2)*(cy-ay)+(cx^2+cy^2)*(ay-by))/Dd",
+  "oy": "((ax^2+ay^2)*(cx-bx)+(bx^2+by^2)*(ax-cx)+(cx^2+cy^2)*(bx-ax))/Dd",
+  "r": "hypot(ax-ox,ay-oy)",
+  "X": "40+4*ox",
+  "Y": "42+4*oy",
+  "mx": "(ax+bx)/2",
+  "my": "(ay+by)/2",
+  "L": "max(0.001,hypot(bx-ax,by-ay))",
+  "ux": "-(by-ay)/L",
+  "uy": "(bx-ax)/L"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    "40+4*(ax)",
+    "42+4*(ay)"
+   ],
+   "to": [
+    "40+4*(bx)",
+    "42+4*(by)"
+   ],
+   "role": "flow",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "bc",
+   "from": [
+    "40+4*(bx)",
+    "42+4*(by)"
+   ],
+   "to": [
+    "40+4*(cx)",
+    "42+4*(cy)"
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "two<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "p1",
+   "from": [
+    "40+4*(mx)",
+    "42+4*(my)"
+   ],
+   "to": [
+    "X",
+    "Y"
+   ],
+   "role": "bad",
+   "strokeWidth": 2.4,
+   "visible": "ok>0.5 && hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "p2",
+   "from": [
+    "40+4*((bx+cx)/2)",
+    "42+4*((by+cy)/2)"
+   ],
+   "to": [
+    "X",
+    "Y"
+   ],
+   "role": "bad",
+   "strokeWidth": 2.4,
+   "visible": "ok>0.5 && hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "circle",
+   "id": "ci",
+   "c": [
+    "X",
+    "Y"
+   ],
+   "r": "4*r",
+   "role": "str",
+   "fill": false,
+   "strokeWidth": 2.4,
+   "visible": "ok>0.5 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "oa",
+   "from": [
+    "X",
+    "Y"
+   ],
+   "to": [
+    "40+4*(ax)",
+    "42+4*(ay)"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.4,
+   "visible": "ok>0.5 && hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    "X",
+    "Y"
+   ],
+   "r": 6,
+   "role": "hi",
+   "layer": "front",
+   "visible": "ok>0.5 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bis",
+   "from": [
+    "40+4*(mx-7*ux)",
+    "42+4*(my-7*uy)"
+   ],
+   "to": [
+    "40+4*(mx+7*ux)",
+    "42+4*(my+7*uy)"
+   ],
+   "role": "bad",
+   "strokeWidth": 2,
+   "visible": "two>0.5",
+   "dash": true
+  },
+  {
+   "type": "circle",
+   "id": "fam0",
+   "c": [
+    "40+4*(mx+(-4)*ux)",
+    "42+4*(my+(-4)*uy)"
+   ],
+   "r": "4*sqrt((L/2)^2+16)",
+   "role": "good",
+   "fill": false,
+   "strokeWidth": 2.4,
+   "visible": "two>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "fam1",
+   "c": [
+    "40+4*(mx+(0)*ux)",
+    "42+4*(my+(0)*uy)"
+   ],
+   "r": "4*sqrt((L/2)^2+0)",
+   "role": "hi",
+   "fill": false,
+   "strokeWidth": 2.4,
+   "visible": "two>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "fam2",
+   "c": [
+    "40+4*(mx+(4)*ux)",
+    "42+4*(my+(4)*uy)"
+   ],
+   "r": "4*sqrt((L/2)^2+16)",
+   "role": "flow",
+   "fill": false,
+   "strokeWidth": 2.4,
+   "visible": "two>0.5"
+  },
+  {
+   "type": "point",
+   "id": "A",
+   "at": [
+    "40+4*(ax)",
+    "42+4*(ay)"
+   ],
+   "r": 6,
+   "role": "flow",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "B",
+   "at": [
+    "40+4*(bx)",
+    "42+4*(by)"
+   ],
+   "r": 6,
+   "role": "flow",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "C",
+   "at": [
+    "40+4*(cx)",
+    "42+4*(cy)"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front",
+   "visible": "two<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lA",
+   "at": [
+    "40+4*(ax-0.9)",
+    "42+4*(ay-0.9)"
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lB",
+   "at": [
+    "40+4*(bx+0.9)",
+    "42+4*(by-0.9)"
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lC",
+   "at": [
+    "40+4*(cx+0.9)",
+    "42+4*(cy+0.8)"
+   ],
+   "text": "C",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "two<0.5"
+  },
+  {
+   "type": "text",
+   "id": "col",
+   "at": [
+    40,
+    77
+   ],
+   "text": "collinear: no circle",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "two<0.5 && abs(D)<0.001"
+  },
+  {
+   "type": "text",
+   "id": "fam",
+   "at": [
+    40,
+    77
+   ],
+   "text": "many circles through A and B",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "two>0.5"
+  },
+  {
+   "type": "text",
+   "id": "one",
+   "at": [
+    40,
+    77
+   ],
+   "text": "one circle only",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "ok>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "how",
+   "at": [
+    40,
+    77
+   ],
+   "text": "how many circles?",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5 && two<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Three points",
+   "text": "\\(A(-4,0)\\), \\(B(4,0)\\) and \\(C(0,6)\\) are not on one line. **Predict:** how many circles pass through all three? Answer in **Try it**.",
+   "actions": [
+    {
+     "set": {
+      "ax": -4,
+      "ay": 0,
+      "bx": 4,
+      "by": 0,
+      "cx": 0,
+      "cy": 6,
+      "two": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Right bisectors",
+   "text": "Every point on the right bisector of \\(AB\\) is equidistant from A and B. The bisectors of AB and BC cross at only one point O.",
+   "actions": [
+    {
+     "set": {
+      "ax": -4,
+      "ay": 0,
+      "bx": 4,
+      "by": 0,
+      "cx": 0,
+      "cy": 6,
+      "two": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "One circle",
+   "text": "Here \\(O=(0,1.67)\\) and \\(OA=OB=OC=4.33\\). So exactly **one** circle passes through A, B and C.",
+   "actions": [
+    {
+     "set": {
+      "ax": -4,
+      "ay": 0,
+      "bx": 4,
+      "by": 0,
+      "cx": 0,
+      "cy": 6,
+      "two": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Move C",
+   "text": "With \\(C(0,4)\\) the centre is \\((0,0)\\) and \\(r=4\\). Still one circle.",
+   "actions": [
+    {
+     "set": {
+      "ax": -4,
+      "ay": 0,
+      "bx": 4,
+      "by": 0,
+      "cx": 0,
+      "cy": 4,
+      "two": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Collinear points",
+   "text": "With \\(C(2,0)\\) the three points lie on one line. The bisectors are parallel, so there is **no circle**.",
+   "actions": [
+    {
+     "set": {
+      "ax": -4,
+      "ay": 0,
+      "bx": 4,
+      "by": 0,
+      "cx": 2,
+      "cy": 0,
+      "two": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Only two points",
+   "text": "Remove C. Any point of the bisector of AB can be a centre, so **infinitely many** circles pass through A and B.",
+   "actions": [
+    {
+     "set": {
+      "ax": -4,
+      "ay": 0,
+      "bx": 4,
+      "by": 0,
+      "cx": 0,
+      "cy": 6,
+      "two": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Your turn",
+   "text": "Drag the dots. Try to make the circle disappear.",
+   "actions": [
+    {
+     "set": {
+      "ax": -4,
+      "ay": 0,
+      "bx": 4,
+      "by": 0,
+      "cx": 0,
+      "cy": 6,
+      "two": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "How many circles?",
+   "prompt": "How many circles pass through three non-collinear points?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "None"
+    },
+    {
+     "id": "o1",
+     "label": "Exactly one"
+    },
+    {
+     "id": "o2",
+     "label": "Two"
+    },
+    {
+     "id": "o3",
+     "label": "Infinitely many"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Where can the centre be?",
+   "explain": "The two right bisectors meet at one point only.",
+   "set": {
+    "ax": -4,
+    "ay": 0,
+    "bx": 4,
+    "by": 0,
+    "cx": 0,
+    "cy": 6,
+    "two": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Radius",
+   "prompt": "\\(A(-4,0)\\), \\(B(4,0)\\), \\(C(0,4)\\). Type the radius of the circle.",
+   "answer": 4,
+   "hint": "The centre is at the origin.",
+   "explain": "\\(OA=OB=OC=4\\).",
+   "tolerance": 0.01,
+   "set": {
+    "ax": -4,
+    "ay": 0,
+    "bx": 4,
+    "by": 0,
+    "cx": 0,
+    "cy": 4,
+    "two": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Break the circle",
+   "prompt": "Keep A and B on the x-axis. What y-coordinate of C makes the circle disappear?",
+   "answer": 0,
+   "hint": "When are the three points collinear?",
+   "explain": "If C is on line AB, no circle can pass through all three.",
+   "tolerance": 0.01,
+   "set": {
+    "ax": -4,
+    "ay": 0,
+    "bx": 4,
+    "by": 0,
+    "cx": 0,
+    "cy": 6,
+    "two": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "OA = OB = OC",
+   "value": "{{r|2}}",
+   "role": "hi",
+   "when": "ok>0.5 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Theorem 9.1",
+   "tex": "OA=OB=OC=r",
+   "text": "One and only one circle passes through three non-collinear points."
+  }
+ ],
+ "takeaways": [
+  "Three non-collinear points: **one** circle.",
+  "Collinear points: no circle. Two points: infinitely many."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "40+4*(ax)",
+    "42+4*(ay)"
+   ],
+   "drag": {
+    "ax": "(px-40)/4",
+    "ay": "(py-42)/4"
+   },
+   "role": "flow",
+   "label": "Drag A"
+  },
+  {
+   "at": [
+    "40+4*(bx)",
+    "42+4*(by)"
+   ],
+   "drag": {
+    "bx": "(px-40)/4",
+    "by": "(py-42)/4"
+   },
+   "role": "flow",
+   "label": "Drag B"
+  },
+  {
+   "at": [
+    "40+4*(cx)",
+    "42+4*(cy)"
+   ],
+   "drag": {
+    "cx": "(px-40)/4",
+    "cy": "(py-42)/4"
+   },
+   "role": "good",
+   "label": "Drag C",
+   "visible": "two<0.5"
+  }
+ ]
+}

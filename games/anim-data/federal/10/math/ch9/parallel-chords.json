@@ -1,0 +1,449 @@
+{
+ "id": "g10-math-c9-parallel-chords",
+ "title": "Same side or opposite sides",
+ "summary": "Add the distances on opposite sides of the centre, subtract on the same side.",
+ "alt": "Same side or opposite sides: Add the distances on opposite sides of the centre, subtract on the same side.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Circle and frame",
+   "color": "#1F3A5F",
+   "text": "The circle and its radii.",
+   "legend": false
+  },
+  "flow": {
+   "label": "First chord / arc",
+   "color": "#0E7C86",
+   "text": "The chord or arc we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second chord / perpendicular",
+   "color": "#2E7D32",
+   "text": "The second chord or the perpendicular.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Bisector / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector, or a mistake to avoid.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "L1",
+   "label": "Chord 1 length",
+   "min": 2,
+   "max": 80,
+   "step": 2,
+   "default": 18,
+   "role": "flow"
+  },
+  {
+   "id": "L2",
+   "label": "Chord 2 length",
+   "min": 2,
+   "max": 80,
+   "step": 2,
+   "default": 80,
+   "role": "good"
+  },
+  {
+   "id": "sd",
+   "label": "Chord 2 is on",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "the same side"
+    },
+    {
+     "value": 1,
+     "label": "the opposite side"
+    }
+   ],
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "d1": "sqrt(1681-(L1/2)^2)",
+  "d2": "sqrt(1681-(L2/2)^2)",
+  "s": "sd<0.5 ? 1 : -1",
+  "gap": "sd<0.5 ? abs(d1-d2) : d1+d2",
+  "Y1": "42+0.65*d1",
+  "Y2": "42+0.65*s*d2"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "ci",
+   "c": [
+    40,
+    42
+   ],
+   "r": 26.65,
+   "role": "str",
+   "fill": false,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "c1",
+   "from": [
+    "40-0.325*L1",
+    "Y1"
+   ],
+   "to": [
+    "40+0.325*L1",
+    "Y1"
+   ],
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "c2",
+   "from": [
+    "40-0.325*L2",
+    "Y2"
+   ],
+   "to": [
+    "40+0.325*L2",
+    "Y2"
+   ],
+   "role": "good",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "pp",
+   "from": [
+    40,
+    "min(42,Y2)"
+   ],
+   "to": [
+    40,
+    "Y1"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    40,
+    42
+   ],
+   "r": 5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lo",
+   "at": [
+    36,
+    42
+   ],
+   "text": "O",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "g",
+   "from": [
+    72,
+    "Y2"
+   ],
+   "to": [
+    72,
+    "Y1"
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "arrow": "both"
+  },
+  {
+   "type": "segment",
+   "id": "g1",
+   "from": [
+    40,
+    "Y1"
+   ],
+   "to": [
+    73,
+    "Y1"
+   ],
+   "role": "hi",
+   "strokeWidth": 1,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "g2",
+   "from": [
+    40,
+    "Y2"
+   ],
+   "to": [
+    73,
+    "Y2"
+   ],
+   "role": "hi",
+   "strokeWidth": 1,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "id": "gv",
+   "at": [
+    40,
+    77
+   ],
+   "text": "gap = {{gap|2}}",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "gq",
+   "at": [
+    40,
+    77
+   ],
+   "text": "gap = ?",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "v1",
+   "at": [
+    40,
+    9
+   ],
+   "text": "d₁ = {{d1|2}}",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "v2",
+   "at": [
+    40,
+    3.5
+   ],
+   "text": "d₂ = {{d2|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "m1",
+   "at": [
+    14,
+    72
+   ],
+   "text": "subtract",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sd<0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "m2",
+   "at": [
+    14,
+    72
+   ],
+   "text": "add",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sd>0.5 && hide<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two parallel chords",
+   "text": "Radius \\(41\\), chords \\(18\\) and \\(80\\) on the **same side** of O. **Predict** the distance between them.",
+   "actions": [
+    {
+     "set": {
+      "L1": 18,
+      "L2": 80,
+      "sd": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Same side: subtract",
+   "text": "\\(d_1=\\sqrt{41^2-9^2}=40\\), \\(d_2=\\sqrt{41^2-40^2}=9\\). The gap is \\(40-9=31\\).",
+   "actions": [
+    {
+     "set": {
+      "L1": 18,
+      "L2": 80,
+      "sd": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Opposite sides: add",
+   "text": "Move chord 2 across the centre. Now the gap is \\(40+9=49\\).",
+   "actions": [
+    {
+     "set": {
+      "L1": 18,
+      "L2": 80,
+      "sd": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Draw a sketch",
+   "text": "In a question, decide the side first. If nothing is said, both cases can be possible.",
+   "actions": [
+    {
+     "set": {
+      "L1": 60,
+      "L2": 80,
+      "sd": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Same side",
+   "prompt": "Radius 41, chords 18 and 80 on the same side. Type the gap.",
+   "answer": 31,
+   "hint": "Find both distances, then subtract.",
+   "explain": "\\(40-9=31\\).",
+   "tolerance": 0.01,
+   "set": {
+    "L1": 18,
+    "L2": 80,
+    "sd": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Opposite sides",
+   "prompt": "The same chords on opposite sides. Type the gap.",
+   "answer": 49,
+   "hint": "Add the two distances.",
+   "explain": "\\(40+9=49\\).",
+   "tolerance": 0.01,
+   "set": {
+    "L1": 18,
+    "L2": 80,
+    "sd": 1,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "d₁",
+   "value": "{{d1|2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "d₂",
+   "value": "{{d2|2}}",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Gap",
+   "value": "{{gap|2}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Gap",
+   "tex": "d_1\\pm d_2",
+   "text": "Plus for opposite sides, minus for the same side."
+  }
+ ],
+ "takeaways": [
+  "Same side: subtract. Opposite sides: add."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

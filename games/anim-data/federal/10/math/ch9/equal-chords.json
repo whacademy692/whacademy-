@@ -1,0 +1,475 @@
+{
+ "id": "g10-math-c9-equal-chords",
+ "title": "Equal chords, equal distance",
+ "summary": "Change two chords and compare their distances from the centre.",
+ "alt": "Equal chords, equal distance: Change two chords and compare their distances from the centre.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Circle and frame",
+   "color": "#1F3A5F",
+   "text": "The circle and its radii.",
+   "legend": false
+  },
+  "flow": {
+   "label": "First chord / arc",
+   "color": "#0E7C86",
+   "text": "The chord or arc we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second chord / perpendicular",
+   "color": "#2E7D32",
+   "text": "The second chord or the perpendicular.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Bisector / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector, or a mistake to avoid.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "L1",
+   "label": "Chord 1 length",
+   "min": 2,
+   "max": 20,
+   "step": 2,
+   "default": 16,
+   "role": "flow"
+  },
+  {
+   "id": "L2",
+   "label": "Chord 2 length",
+   "min": 2,
+   "max": 20,
+   "step": 2,
+   "default": 16,
+   "role": "good"
+  },
+  {
+   "id": "rot",
+   "label": "Turn chord 2 (degrees)",
+   "min": 0,
+   "max": 360,
+   "step": 5,
+   "default": 120
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: longer chord is farther",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "d1": "sqrt(100-(L1/2)^2)",
+  "d2": "sqrt(100-(L2/2)^2)",
+  "ux": "cos(rot)",
+  "uy": "sin(rot)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "ci",
+   "c": [
+    40,
+    42
+   ],
+   "r": 26,
+   "role": "str",
+   "fill": false,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "c1",
+   "from": [
+    "40-1.3*L1",
+    "42-2.6*d1"
+   ],
+   "to": [
+    "40+1.3*L1",
+    "42-2.6*d1"
+   ],
+   "role": "flow",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "p1",
+   "from": [
+    40,
+    42
+   ],
+   "to": [
+    40,
+    "42-2.6*d1"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.4,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "c2",
+   "from": [
+    "40+2.6*((d2)*ux-(-L2/2)*uy)",
+    "42+2.6*((d2)*uy+(-L2/2)*ux)"
+   ],
+   "to": [
+    "40+2.6*((d2)*ux-(L2/2)*uy)",
+    "42+2.6*((d2)*uy+(L2/2)*ux)"
+   ],
+   "role": "good",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "p2",
+   "from": [
+    40,
+    42
+   ],
+   "to": [
+    "40+2.6*((d2)*ux-(0)*uy)",
+    "42+2.6*((d2)*uy+(0)*ux)"
+   ],
+   "role": "good",
+   "strokeWidth": 2.4,
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    40,
+    42
+   ],
+   "r": 5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lo",
+   "at": [
+    43.5,
+    43
+   ],
+   "text": "O",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "at": [
+    40,
+    "42-2.6*d1-3.4"
+   ],
+   "text": "chord 1",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "at": [
+    "40+2.6*((d2-2.4)*ux-(0)*uy)",
+    "42+2.6*((d2-2.4)*uy+(0)*ux)"
+   ],
+   "text": "chord 2",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    40,
+    77
+   ],
+   "text": "d₁ = d₂ : equal",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "abs(L1-L2)<0.5 && hide<0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ne",
+   "at": [
+    40,
+    77
+   ],
+   "text": "longer chord is nearer",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "abs(L1-L2)>0.5 && hide<0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "q",
+   "at": [
+    40,
+    77
+   ],
+   "text": "which is nearer to O?",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "w",
+   "at": [
+    40,
+    77
+   ],
+   "text": "✗ longer chord is NOT farther",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "v",
+   "at": [
+    40,
+    7
+   ],
+   "text": "d₁ = {{d1|2}}   d₂ = {{d2|2}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Equal chords",
+   "text": "Both chords are \\(16\\) long. Each is \\(\\sqrt{100-64}=6\\) from the centre.",
+   "actions": [
+    {
+     "set": {
+      "L1": 16,
+      "L2": 16,
+      "rot": 120,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Turn chord 2",
+   "text": "Turn it anywhere. The distance stays \\(6\\): **equal chords are equidistant**.",
+   "actions": [
+    {
+     "set": {
+      "L1": 16,
+      "L2": 16,
+      "rot": 150,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Now the chords are \\(16\\) and \\(12\\). **Predict** which one is nearer to O.",
+   "actions": [
+    {
+     "set": {
+      "L1": 16,
+      "L2": 12,
+      "rot": 120,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal",
+   "text": "\\(d_1=6\\) and \\(d_2=8\\). The **longer** chord is nearer to the centre.",
+   "actions": [
+    {
+     "set": {
+      "L1": 16,
+      "L2": 12,
+      "rot": 120,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Diameter",
+   "text": "The longest chord, \\(20\\), is at distance \\(0\\).",
+   "actions": [
+    {
+     "set": {
+      "L1": 20,
+      "L2": 12,
+      "rot": 120,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "A longer chord is not farther. It is nearer.",
+   "actions": [
+    {
+     "set": {
+      "L1": 16,
+      "L2": 12,
+      "rot": 120,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Which is nearer?",
+   "prompt": "Chords of length 16 and 12 in a circle of radius 10. Which is nearer the centre?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "The 16 chord"
+    },
+    {
+     "id": "o1",
+     "label": "The 12 chord"
+    },
+    {
+     "id": "o2",
+     "label": "Same distance"
+    }
+   ],
+   "answer": "o0",
+   "hint": "d² = r² − (half chord)².",
+   "explain": "Distances are 6 and 8.",
+   "set": {
+    "L1": 16,
+    "L2": 12,
+    "rot": 120,
+    "wr": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Place it",
+   "prompt": "Radius 10. What chord length is 8 units from the centre?",
+   "answer": 12,
+   "hint": "Half chord = √(100 − 64).",
+   "explain": "Half chord 6, chord 12.",
+   "tolerance": 0.01,
+   "set": {
+    "L1": 16,
+    "L2": 6,
+    "rot": 120,
+    "wr": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "d₁",
+   "value": "{{d1|2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "d₂",
+   "value": "{{d2|2}}",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Distance",
+   "tex": "d=\\sqrt{r^2-(c/2)^2}",
+   "text": "Here r = 10."
+  }
+ ],
+ "takeaways": [
+  "Equal chords ⇔ equal distances from the centre.",
+  "The longer chord is nearer the centre."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}
