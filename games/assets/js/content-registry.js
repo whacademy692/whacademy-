@@ -1335,6 +1335,62 @@ window.WHA_CONTENT = {
             "notes": "https://whacademypk.com/notes/class-10/math/algebraic-fractions.html",
             "quiz": null,
             "game": "https://whacademypk.com/games/chapter.html?ch=10/math/algebraic_fractions"
+          },
+          {
+            "n": 6,
+            "unit": 6,
+            "title": "Functions and Graphs",
+            "notes": "https://whacademypk.com/notes/class-10/math/functions-and-graphs.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/functions_and_graphs"
+          },
+          {
+            "n": 7,
+            "unit": 7,
+            "title": "Vectors in Plane",
+            "notes": "https://whacademypk.com/notes/class-10/math/vectors-in-plane.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/vectors_in_plane"
+          },
+          {
+            "n": 8,
+            "unit": 8,
+            "title": "Application of Trigonometry",
+            "notes": "https://whacademypk.com/notes/class-10/math/application-of-trigonometry.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/application_of_trigonometry"
+          },
+          {
+            "n": 9,
+            "unit": 9,
+            "title": "Chords and Arcs of a Circle",
+            "notes": "https://whacademypk.com/notes/class-10/math/chords-and-arcs-of-a-circle.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/chords_and_arcs_of_a_circle"
+          },
+          {
+            "n": 10,
+            "unit": 10,
+            "title": "Tangents and Angles of a Circle",
+            "notes": "https://whacademypk.com/notes/class-10/math/tangents-and-angles-of-a-circle.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/tangents_and_angles_of_a_circle"
+          },
+          {
+            "n": 11,
+            "unit": 11,
+            "title": "Practical Geometry of Circles",
+            "notes": "https://whacademypk.com/notes/class-10/math/practical-geometry-of-circles.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/practical_geometry_of_circles"
+          },
+          {
+            "n": 12,
+            "unit": 12,
+            "title": "Basic Statistics",
+            "notes": "https://whacademypk.com/notes/class-10/math/basic-statistics.html",
+            "quiz": null,
+            "game": "https://whacademypk.com/games/chapter.html?ch=10/math/basic_statistics"
           }
         ]
       },
