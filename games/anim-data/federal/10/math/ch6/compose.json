@@ -1,0 +1,570 @@
+{
+ "id": "g10-math-c6-compose",
+ "title": "Two machines: order matters",
+ "summary": "Send a number through g then f, swap them and compare.",
+ "alt": "Two machines: order matters: Send a number through g then f, swap them and compare.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Function f",
+   "color": "#0E7C86",
+   "text": "The function we are studying.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Second graph / wrong idea",
+   "color": "#C0392B",
+   "text": "The second graph, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Output / correct",
+   "color": "#2E7D32",
+   "text": "The output or the correct result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "xv",
+   "label": "Input x",
+   "min": -3,
+   "max": 5,
+   "step": 1,
+   "default": 3,
+   "role": "good"
+  },
+  {
+   "id": "sw",
+   "label": "Swap the order",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "mul",
+   "label": "Wrong idea: multiply instead",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "u": "sw<0.5 ? 2*xv-1 : xv*xv",
+  "v": "sw<0.5 ? (2*xv-1)^2 : 2*xv*xv-1",
+  "pr": "xv*xv*(2*xv-1)"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "b1",
+   "x": 13,
+   "y": 48,
+   "w": 17,
+   "h": 13,
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "rect",
+   "id": "b2",
+   "x": 42,
+   "y": 48,
+   "w": 17,
+   "h": 13,
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "g1",
+   "at": [
+    21.5,
+    57.5
+   ],
+   "text": "g",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sw<0.5"
+  },
+  {
+   "type": "text",
+   "id": "g1b",
+   "at": [
+    21.5,
+    52
+   ],
+   "text": "2x − 1",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sw<0.5"
+  },
+  {
+   "type": "text",
+   "id": "f1",
+   "at": [
+    50.5,
+    57.5
+   ],
+   "text": "f",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sw<0.5"
+  },
+  {
+   "type": "text",
+   "id": "f1b",
+   "at": [
+    50.5,
+    52
+   ],
+   "text": "x²",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sw<0.5"
+  },
+  {
+   "type": "text",
+   "id": "f2",
+   "at": [
+    21.5,
+    57.5
+   ],
+   "text": "f",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sw>0.5"
+  },
+  {
+   "type": "text",
+   "id": "f2b",
+   "at": [
+    21.5,
+    52
+   ],
+   "text": "x²",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sw>0.5"
+  },
+  {
+   "type": "text",
+   "id": "g2",
+   "at": [
+    50.5,
+    57.5
+   ],
+   "text": "g",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sw>0.5"
+  },
+  {
+   "type": "text",
+   "id": "g2b",
+   "at": [
+    50.5,
+    52
+   ],
+   "text": "2x − 1",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "sw>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "a0",
+   "from": [
+    3,
+    54.5
+   ],
+   "to": [
+    12,
+    54.5
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "a1",
+   "from": [
+    31,
+    54.5
+   ],
+   "to": [
+    41,
+    54.5
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "a2",
+   "from": [
+    60,
+    54.5
+   ],
+   "to": [
+    67,
+    54.5
+   ],
+   "role": "str",
+   "strokeWidth": 3,
+   "arrow": true
+  },
+  {
+   "type": "text",
+   "id": "n0",
+   "at": [
+    9,
+    66
+   ],
+   "text": "x = {{xv|int}}",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "at": [
+    36,
+    60
+   ],
+   "text": "{{u|int}}",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "at": [
+    62,
+    66
+   ],
+   "text": "{{v|int}}",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nq",
+   "at": [
+    62,
+    66
+   ],
+   "text": "?",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "nm1",
+   "at": [
+    39,
+    38
+   ],
+   "text": "fg(x) = f(g(x))",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "sw<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nm2",
+   "at": [
+    39,
+    38
+   ],
+   "text": "gf(x) = g(f(x))",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "sw>0.5"
+  },
+  {
+   "type": "text",
+   "id": "nm3",
+   "at": [
+    39,
+    30
+   ],
+   "text": "inner machine works first",
+   "role": "muted",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "w1",
+   "at": [
+    39,
+    18
+   ],
+   "text": "f(x) × g(x) = {{pr|int}}",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mul>0.5"
+  },
+  {
+   "type": "text",
+   "id": "w2",
+   "at": [
+    39,
+    11
+   ],
+   "text": "✗ this is NOT composition",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "mul>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "g works first",
+   "text": "\\(f(x)=x^2\\) and \\(g(x)=2x-1\\). In \\(fg(x)=f(g(x))\\) the number goes into **g first**: \\(g(3)=5\\).",
+   "actions": [
+    {
+     "set": {
+      "xv": 3,
+      "sw": 0,
+      "mul": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Then f",
+   "text": "\\(f(5)=25\\), so \\(fg(3)=25\\). In symbols \\(fg(x)=(2x-1)^2\\).",
+   "actions": [
+    {
+     "set": {
+      "xv": 3,
+      "sw": 0,
+      "mul": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Swap the machines. **Predict** \\(gf(3)\\).",
+   "actions": [
+    {
+     "set": {
+      "xv": 3,
+      "sw": 1,
+      "mul": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal: order matters",
+   "text": "\\(f(3)=9\\), then \\(g(9)=17\\). So \\(gf(3)=17\\), not 25. \\(gf(x)=2x^2-1\\).",
+   "actions": [
+    {
+     "set": {
+      "xv": 3,
+      "sw": 1,
+      "mul": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Where they agree",
+   "text": "At \\(x=1\\) both give \\(1\\). One lucky value does not make the two functions equal.",
+   "actions": [
+    {
+     "set": {
+      "xv": 1,
+      "sw": 0,
+      "mul": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Do not multiply",
+   "text": "\\(fg(3)\\) is not \\(f(3)\\times g(3)=45\\). Composition means one function **inside** the other.",
+   "actions": [
+    {
+     "set": {
+      "xv": 3,
+      "sw": 0,
+      "mul": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Swapped machines",
+   "prompt": "\\(f(x)=x^2\\), \\(g(x)=2x-1\\). Type \\(gf(3)\\).",
+   "answer": 17,
+   "hint": "f first, then g.",
+   "explain": "\\(g(9)=17\\).",
+   "tolerance": 0.01,
+   "set": {
+    "xv": 3,
+    "sw": 1,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Other order",
+   "prompt": "Type \\(fg(-2)\\).",
+   "answer": 25,
+   "hint": "g first: \\(g(-2)=-5\\).",
+   "explain": "\\((-5)^2=25\\).",
+   "tolerance": 0.01,
+   "set": {
+    "xv": -2,
+    "sw": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Same answer",
+   "prompt": "For which x is \\(fg(x)=gf(x)\\)? Solve \\((2x-1)^2=2x^2-1\\).",
+   "answer": 1,
+   "hint": "Expand and bring to one side.",
+   "explain": "\\(2x^2-4x+2=0\\), so \\(x=1\\).",
+   "tolerance": 0.01,
+   "set": {
+    "xv": 0,
+    "sw": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "After first machine",
+   "value": "{{u|int}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Final output",
+   "value": "{{v|int}}",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Composition",
+   "tex": "fg(x)=f(g(x))",
+   "text": "The inner function acts first."
+  }
+ ],
+ "takeaways": [
+  "Inner function first.",
+  "Usually \\(fg\\neq gf\\)."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

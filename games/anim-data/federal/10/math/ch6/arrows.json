@@ -1,0 +1,1037 @@
+{
+ "id": "g10-math-c6-arrows",
+ "title": "Arrow builder: name that function",
+ "summary": "Change the arrows and watch the labels: function, one-one, onto, into.",
+ "alt": "Arrow builder: name that function: Change the arrows and watch the labels: function, one-one, onto, into.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Function f",
+   "color": "#0E7C86",
+   "text": "The function we are studying.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Second graph / wrong idea",
+   "color": "#C0392B",
+   "text": "The second graph, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Output / correct",
+   "color": "#2E7D32",
+   "text": "The output or the correct result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "nb",
+   "label": "Elements in B",
+   "type": "choice",
+   "options": [
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 3,
+     "label": "3"
+    },
+    {
+     "value": 4,
+     "label": "4"
+    }
+   ],
+   "default": 3,
+   "group": "Sets"
+  },
+  {
+   "id": "a1",
+   "label": "a goes to",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "nothing"
+    },
+    {
+     "value": 1,
+     "label": "1"
+    },
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 3,
+     "label": "3"
+    },
+    {
+     "value": 4,
+     "label": "4"
+    }
+   ],
+   "default": 2,
+   "group": "Arrows"
+  },
+  {
+   "id": "a2",
+   "label": "b goes to",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "nothing"
+    },
+    {
+     "value": 1,
+     "label": "1"
+    },
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 3,
+     "label": "3"
+    },
+    {
+     "value": 4,
+     "label": "4"
+    }
+   ],
+   "default": 1,
+   "group": "Arrows"
+  },
+  {
+   "id": "a3",
+   "label": "c goes to",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "nothing"
+    },
+    {
+     "value": 1,
+     "label": "1"
+    },
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 3,
+     "label": "3"
+    },
+    {
+     "value": 4,
+     "label": "4"
+    }
+   ],
+   "default": 3,
+   "group": "Arrows"
+  },
+  {
+   "id": "ex",
+   "label": "Second arrow from a",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "none"
+    },
+    {
+     "value": 1,
+     "label": "1"
+    },
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 3,
+     "label": "3"
+    },
+    {
+     "value": 4,
+     "label": "4"
+    }
+   ],
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "ok1": "(a1>=1 && a1<=nb) ? 1 : 0",
+  "ok2": "(a2>=1 && a2<=nb) ? 1 : 0",
+  "ok3": "(a3>=1 && a3<=nb) ? 1 : 0",
+  "exok": "(ex>=1 && ex<=nb && ex!=a1) ? 1 : 0",
+  "fn": "(ok1>0.5 && ok2>0.5 && ok3>0.5 && exok<0.5) ? 1 : 0",
+  "oo": "(a1!=a2 && a1!=a3 && a2!=a3) ? 1 : 0",
+  "used": "((1<=nb && (a1==1 || a2==1 || a3==1)) ? 1 : 0) + ((2<=nb && (a1==2 || a2==2 || a3==2)) ? 1 : 0) + ((3<=nb && (a1==3 || a2==3 || a3==3)) ? 1 : 0) + ((4<=nb && (a1==4 || a2==4 || a3==4)) ? 1 : 0)",
+  "onto": "used==nb ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "ovA",
+   "x": 9,
+   "y": 10,
+   "w": 16,
+   "h": 46,
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.04,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "rect",
+   "id": "ovB",
+   "x": 53,
+   "y": 10,
+   "w": 16,
+   "h": 48,
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.04,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "nA",
+   "at": [
+    17,
+    61
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nB",
+   "at": [
+    61,
+    63
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ea0",
+   "at": [
+    14,
+    46
+   ],
+   "text": "a",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "da0",
+   "at": [
+    21,
+    46
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "ea1",
+   "at": [
+    14,
+    33
+   ],
+   "text": "b",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "da1",
+   "at": [
+    21,
+    33
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "ea2",
+   "at": [
+    14,
+    20
+   ],
+   "text": "c",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "point",
+   "id": "da2",
+   "at": [
+    21,
+    20
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "eb1",
+   "at": [
+    64,
+    50
+   ],
+   "text": "1",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "nb>=1"
+  },
+  {
+   "type": "point",
+   "id": "db1",
+   "at": [
+    57,
+    50
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "nb>=1"
+  },
+  {
+   "type": "text",
+   "id": "eb2",
+   "at": [
+    64,
+    39
+   ],
+   "text": "2",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "nb>=2"
+  },
+  {
+   "type": "point",
+   "id": "db2",
+   "at": [
+    57,
+    39
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "nb>=2"
+  },
+  {
+   "type": "text",
+   "id": "eb3",
+   "at": [
+    64,
+    28
+   ],
+   "text": "3",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "nb>=3"
+  },
+  {
+   "type": "point",
+   "id": "db3",
+   "at": [
+    57,
+    28
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "nb>=3"
+  },
+  {
+   "type": "text",
+   "id": "eb4",
+   "at": [
+    64,
+    17
+   ],
+   "text": "4",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "nb>=4"
+  },
+  {
+   "type": "point",
+   "id": "db4",
+   "at": [
+    57,
+    17
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "nb>=4"
+  },
+  {
+   "type": "segment",
+   "id": "ar11",
+   "from": [
+    21,
+    46
+   ],
+   "to": [
+    56,
+    50
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a1==1 && nb>=1",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar12",
+   "from": [
+    21,
+    46
+   ],
+   "to": [
+    56,
+    39
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a1==2 && nb>=2",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar13",
+   "from": [
+    21,
+    46
+   ],
+   "to": [
+    56,
+    28
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a1==3 && nb>=3",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar14",
+   "from": [
+    21,
+    46
+   ],
+   "to": [
+    56,
+    17
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a1==4 && nb>=4",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar21",
+   "from": [
+    21,
+    33
+   ],
+   "to": [
+    56,
+    50
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a2==1 && nb>=1",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar22",
+   "from": [
+    21,
+    33
+   ],
+   "to": [
+    56,
+    39
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a2==2 && nb>=2",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar23",
+   "from": [
+    21,
+    33
+   ],
+   "to": [
+    56,
+    28
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a2==3 && nb>=3",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar24",
+   "from": [
+    21,
+    33
+   ],
+   "to": [
+    56,
+    17
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a2==4 && nb>=4",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar31",
+   "from": [
+    21,
+    20
+   ],
+   "to": [
+    56,
+    50
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a3==1 && nb>=1",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar32",
+   "from": [
+    21,
+    20
+   ],
+   "to": [
+    56,
+    39
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a3==2 && nb>=2",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar33",
+   "from": [
+    21,
+    20
+   ],
+   "to": [
+    56,
+    28
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a3==3 && nb>=3",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "ar34",
+   "from": [
+    21,
+    20
+   ],
+   "to": [
+    56,
+    17
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "a3==4 && nb>=4",
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "x1",
+   "from": [
+    21,
+    46
+   ],
+   "to": [
+    56,
+    50
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "visible": "ex==1 && nb>=1 && ex!=a1",
+   "arrow": true,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "x2",
+   "from": [
+    21,
+    46
+   ],
+   "to": [
+    56,
+    39
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "visible": "ex==2 && nb>=2 && ex!=a1",
+   "arrow": true,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "x3",
+   "from": [
+    21,
+    46
+   ],
+   "to": [
+    56,
+    28
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "visible": "ex==3 && nb>=3 && ex!=a1",
+   "arrow": true,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "x4",
+   "from": [
+    21,
+    46
+   ],
+   "to": [
+    56,
+    17
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "visible": "ex==4 && nb>=4 && ex!=a1",
+   "arrow": true,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "id": "v1",
+   "at": [
+    39,
+    69
+   ],
+   "text": "Function",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "fn>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "v0",
+   "at": [
+    39,
+    69
+   ],
+   "text": "Not a function",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "fn<0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vq",
+   "at": [
+    39,
+    69
+   ],
+   "text": "What is it?",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "p1",
+   "at": [
+    26,
+    5
+   ],
+   "text": "one-one",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "fn>0.5 && oo>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "p2",
+   "at": [
+    26,
+    5
+   ],
+   "text": "not one-one",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "fn>0.5 && oo<0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "p3",
+   "at": [
+    55,
+    5
+   ],
+   "text": "onto",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "fn>0.5 && onto>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "p4",
+   "at": [
+    55,
+    5
+   ],
+   "text": "into",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "fn>0.5 && onto<0.5 && hide<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Arrows",
+   "text": "Every element of A sends an arrow into B. Here \\(a\\to2,\\ b\\to1,\\ c\\to3\\): no target is shared and every element of B is used, so it is **bijective** (one-one and onto).",
+   "actions": [
+    {
+     "set": {
+      "nb": 3,
+      "a1": 2,
+      "a2": 1,
+      "a3": 3,
+      "ex": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Onto but not one-one",
+   "text": "B has only two elements. \\(a\\) and \\(b\\) share \\(1\\), and both elements of B are used: **onto**.",
+   "actions": [
+    {
+     "set": {
+      "nb": 2,
+      "a1": 1,
+      "a2": 1,
+      "a3": 2,
+      "ex": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Injective (book name)",
+   "text": "B has four elements. No target is shared but \\(3\\) is unused: **one-one and into**, which the book calls **injective**.",
+   "actions": [
+    {
+     "set": {
+      "nb": 4,
+      "a1": 2,
+      "a2": 4,
+      "a3": 1,
+      "ex": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Into, not one-one",
+   "text": "Two arrows meet at \\(1\\) and \\(3\\) is unused. It is still a function.",
+   "actions": [
+    {
+     "set": {
+      "nb": 3,
+      "a1": 1,
+      "a2": 1,
+      "a3": 2,
+      "ex": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Predict",
+   "text": "**Predict:** \\(b\\) has no arrow. Is this a function? Answer in **Try it**.",
+   "actions": [
+    {
+     "set": {
+      "nb": 3,
+      "a1": 2,
+      "a2": 0,
+      "a3": 3,
+      "ex": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s5",
+   "title": "Reveal: not a function",
+   "text": "\\(b\\) has no image, so this is **not a function**. A second arrow from \\(a\\) also breaks the rule.",
+   "actions": [
+    {
+     "set": {
+      "nb": 3,
+      "a1": 2,
+      "a2": 0,
+      "a3": 3,
+      "ex": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Two arrows from one element",
+   "text": "\\(a\\) goes to both \\(2\\) and \\(3\\): **not a function**. Sharing a target is fine; splitting an input is not.",
+   "actions": [
+    {
+     "set": {
+      "nb": 3,
+      "a1": 2,
+      "a2": 1,
+      "a3": 3,
+      "ex": 3,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Missing arrow",
+   "prompt": "\\(a\\to2\\), \\(c\\to3\\) and \\(b\\) has no arrow. Is it a function from A to B?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Yes, a function"
+    },
+    {
+     "id": "o1",
+     "label": "No, not a function"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Every element of A needs exactly one arrow.",
+   "explain": "b has no image.",
+   "set": {
+    "nb": 3,
+    "a1": 2,
+    "a2": 0,
+    "a3": 3,
+    "ex": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Name it",
+   "prompt": "\\(a\\to1,\\ b\\to1,\\ c\\to2\\) with \\(B=\\{1,2\\}\\). What is it?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "One-one and into"
+    },
+    {
+     "id": "o1",
+     "label": "Onto but not one-one"
+    },
+    {
+     "id": "o2",
+     "label": "Bijective"
+    },
+    {
+     "id": "o3",
+     "label": "Not a function"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Is every element of B used? Is any shared?",
+   "explain": "Both elements of B are used and 1 is shared.",
+   "set": {
+    "nb": 2,
+    "a1": 1,
+    "a2": 1,
+    "a3": 2,
+    "ex": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Possible or not",
+   "prompt": "Can a function from 3 elements be onto a set of 4 elements?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Yes"
+    },
+    {
+     "id": "o1",
+     "label": "No"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Each input gives only one output.",
+   "explain": "Three inputs can reach at most three elements.",
+   "set": {
+    "nb": 4,
+    "a1": 1,
+    "a2": 2,
+    "a3": 3,
+    "ex": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Range size",
+   "value": "{{used|int}} of {{nb|int}}",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Bijective",
+   "tex": "\\text{bijective}=\\text{one-one}+\\text{onto}",
+   "text": "Book: injective means one-one and into."
+  }
+ ],
+ "takeaways": [
+  "First check it is a function, then ask about one-one and onto."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}
