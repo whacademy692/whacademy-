@@ -1,0 +1,595 @@
+{
+ "id": "g10-math-c9-arc-sector",
+ "title": "Arc, sector and segment lab",
+ "summary": "Change radius and angle; compare arc, sector and segment with their perimeters.",
+ "alt": "Arc, sector and segment lab: Change radius and angle; compare arc, sector and segment with their perimeters.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Circle and frame",
+   "color": "#1F3A5F",
+   "text": "The circle and its radii.",
+   "legend": false
+  },
+  "flow": {
+   "label": "First chord / arc",
+   "color": "#0E7C86",
+   "text": "The chord or arc we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second chord / perpendicular",
+   "color": "#2E7D32",
+   "text": "The second chord or the perpendicular.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Bisector / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector, or a mistake to avoid.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "Radius (cm)",
+   "type": "choice",
+   "options": [
+    {
+     "value": 7,
+     "label": "7"
+    },
+    {
+     "value": 14,
+     "label": "14"
+    },
+    {
+     "value": 21,
+     "label": "21"
+    }
+   ],
+   "default": 14
+  },
+  {
+   "id": "th",
+   "label": "Angle (degrees)",
+   "min": 30,
+   "max": 180,
+   "step": 30,
+   "default": 90
+  },
+  {
+   "id": "mo",
+   "label": "Show",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Arc"
+    },
+    {
+     "value": 1,
+     "label": "Sector"
+    },
+    {
+     "value": 2,
+     "label": "Segment"
+    }
+   ],
+   "default": 1
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "l": "th/360*2*22/7*r",
+  "A": "th/360*22/7*r^2",
+  "Tr": "0.5*r^2*sin(th)",
+  "Sg": "A-Tr",
+  "ch": "2*r*sin(th/2)",
+  "R": "8+r",
+  "a0": "90-th/2",
+  "a1": "90+th/2",
+  "per": "mo<0.5 ? l : (mo<1.5 ? l+2*r : l+ch)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "ci",
+   "c": [
+    40,
+    30
+   ],
+   "r": "R",
+   "role": "muted",
+   "fill": false,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "sector",
+   "id": "se",
+   "c": [
+    40,
+    30
+   ],
+   "r": "R",
+   "from": "a0",
+   "to": "a1",
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.2,
+   "strokeWidth": 2,
+   "visible": "mo>0.5 && mo<1.5"
+  },
+  {
+   "type": "polygon",
+   "id": "sg",
+   "pts": [
+    [
+     "40+R*cos(a0+th*0/16)",
+     "30+R*sin(a0+th*0/16)"
+    ],
+    [
+     "40+R*cos(a0+th*1/16)",
+     "30+R*sin(a0+th*1/16)"
+    ],
+    [
+     "40+R*cos(a0+th*2/16)",
+     "30+R*sin(a0+th*2/16)"
+    ],
+    [
+     "40+R*cos(a0+th*3/16)",
+     "30+R*sin(a0+th*3/16)"
+    ],
+    [
+     "40+R*cos(a0+th*4/16)",
+     "30+R*sin(a0+th*4/16)"
+    ],
+    [
+     "40+R*cos(a0+th*5/16)",
+     "30+R*sin(a0+th*5/16)"
+    ],
+    [
+     "40+R*cos(a0+th*6/16)",
+     "30+R*sin(a0+th*6/16)"
+    ],
+    [
+     "40+R*cos(a0+th*7/16)",
+     "30+R*sin(a0+th*7/16)"
+    ],
+    [
+     "40+R*cos(a0+th*8/16)",
+     "30+R*sin(a0+th*8/16)"
+    ],
+    [
+     "40+R*cos(a0+th*9/16)",
+     "30+R*sin(a0+th*9/16)"
+    ],
+    [
+     "40+R*cos(a0+th*10/16)",
+     "30+R*sin(a0+th*10/16)"
+    ],
+    [
+     "40+R*cos(a0+th*11/16)",
+     "30+R*sin(a0+th*11/16)"
+    ],
+    [
+     "40+R*cos(a0+th*12/16)",
+     "30+R*sin(a0+th*12/16)"
+    ],
+    [
+     "40+R*cos(a0+th*13/16)",
+     "30+R*sin(a0+th*13/16)"
+    ],
+    [
+     "40+R*cos(a0+th*14/16)",
+     "30+R*sin(a0+th*14/16)"
+    ],
+    [
+     "40+R*cos(a0+th*15/16)",
+     "30+R*sin(a0+th*15/16)"
+    ],
+    [
+     "40+R*cos(a0+th*16/16)",
+     "30+R*sin(a0+th*16/16)"
+    ]
+   ],
+   "role": "good",
+   "fill": "good",
+   "fillOpacity": 0.22,
+   "strokeWidth": 0,
+   "stroke": false,
+   "visible": "mo>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "r1",
+   "from": [
+    40,
+    30
+   ],
+   "to": [
+    "40+R*cos(a0)",
+    "30+R*sin(a0)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "r2",
+   "from": [
+    40,
+    30
+   ],
+   "to": [
+    "40+R*cos(a1)",
+    "30+R*sin(a1)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "arc",
+   "id": "ar",
+   "c": [
+    40,
+    30
+   ],
+   "r": "R",
+   "from": "a0",
+   "to": "a1",
+   "role": "hi",
+   "strokeWidth": 6
+  },
+  {
+   "type": "segment",
+   "id": "chd",
+   "from": [
+    "40+R*cos(a0)",
+    "30+R*sin(a0)"
+   ],
+   "to": [
+    "40+R*cos(a1)",
+    "30+R*sin(a1)"
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "mo>1.5"
+  },
+  {
+   "type": "segment",
+   "id": "p1",
+   "from": [
+    40,
+    30
+   ],
+   "to": [
+    "40+R*cos(a0)",
+    "30+R*sin(a0)"
+   ],
+   "role": "hi",
+   "strokeWidth": 5,
+   "visible": "mo>0.5 && mo<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "p2",
+   "from": [
+    40,
+    30
+   ],
+   "to": [
+    "40+R*cos(a1)",
+    "30+R*sin(a1)"
+   ],
+   "role": "hi",
+   "strokeWidth": 5,
+   "visible": "mo>0.5 && mo<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "p3",
+   "from": [
+    "40+R*cos(a0)",
+    "30+R*sin(a0)"
+   ],
+   "to": [
+    "40+R*cos(a1)",
+    "30+R*sin(a1)"
+   ],
+   "role": "hi",
+   "strokeWidth": 5,
+   "visible": "mo>1.5"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    40,
+    30
+   ],
+   "r": 5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lr",
+   "at": [
+    40,
+    25.5
+   ],
+   "text": "r = {{r|int}} cm, θ = {{th|int}}°",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "v0",
+   "at": [
+    40,
+    72
+   ],
+   "text": "arc = {{l|2}} cm",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mo<0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "v1",
+   "at": [
+    40,
+    72
+   ],
+   "text": "area = {{A|2}} cm²",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mo>0.5 && mo<1.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "v2",
+   "at": [
+    40,
+    72
+   ],
+   "text": "area = {{Sg|2}} cm²",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mo>1.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vq",
+   "at": [
+    40,
+    72
+   ],
+   "text": "area = ?",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "pe",
+   "at": [
+    40,
+    65
+   ],
+   "text": "yellow edge = {{per|2}} cm",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Arc",
+   "text": "An arc is the fraction \\(\\frac{\\theta}{360^\\circ}\\) of the circumference: \\(l=\\frac14\\times2\\times\\frac{22}{7}\\times14=22\\) cm.",
+   "actions": [
+    {
+     "set": {
+      "r": 14,
+      "th": 90,
+      "mo": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict** the area of this sector: \\(r=14\\), \\(\\theta=90^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "r": 14,
+      "th": 90,
+      "mo": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Sector",
+   "text": "Area \\(=\\frac14\\times\\frac{22}{7}\\times14^2=154\\) cm². Its perimeter is the arc **plus two radii**: \\(22+28=50\\) cm.",
+   "actions": [
+    {
+     "set": {
+      "r": 14,
+      "th": 90,
+      "mo": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Segment",
+   "text": "Segment = sector − triangle \\(=154-98=56\\) cm². Its perimeter is arc + chord \\(=41.80\\) cm.",
+   "actions": [
+    {
+     "set": {
+      "r": 14,
+      "th": 90,
+      "mo": 2,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Half circle",
+   "text": "At \\(180^\\circ\\) the sector is a semicircle. Perimeter \\(=\\pi r+2r\\).",
+   "actions": [
+    {
+     "set": {
+      "r": 14,
+      "th": 180,
+      "mo": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Sector area",
+   "prompt": "\\(r=14\\) cm, \\(\\theta=90^\\circ\\), \\(\\pi=\\frac{22}{7}\\). Type the sector area.",
+   "answer": 154,
+   "hint": "A quarter of πr².",
+   "explain": "\\(\\frac14\\times616=154\\).",
+   "tolerance": 0.01,
+   "set": {
+    "r": 14,
+    "th": 90,
+    "mo": 1,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Segment area",
+   "prompt": "Now type the area of the minor segment.",
+   "answer": 56,
+   "hint": "Sector minus triangle.",
+   "explain": "\\(154-98=56\\).",
+   "tolerance": 0.01,
+   "set": {
+    "r": 14,
+    "th": 90,
+    "mo": 2,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Arc",
+   "value": "{{l|2}} cm",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Sector area",
+   "value": "{{A|2}} cm²",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Triangle area",
+   "value": "{{Tr|2}} cm²",
+   "role": "str",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Segment area",
+   "value": "{{Sg|2}} cm²",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Chord",
+   "value": "{{ch|2}} cm",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Arc",
+   "tex": "l=\\frac{\\theta}{360^\\circ}\\times 2\\pi r",
+   "text": "Part of the circumference."
+  },
+  {
+   "title": "Sector",
+   "tex": "A=\\frac{\\theta}{360^\\circ}\\times\\pi r^2",
+   "text": "Part of the area."
+  }
+ ],
+ "takeaways": [
+  "Every measure is θ/360 of the circle.",
+  "A perimeter counts every edge."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

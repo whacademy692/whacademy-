@@ -1,0 +1,655 @@
+{
+ "id": "g10-math-c8-kite-shadow",
+ "title": "Heights and shadows lab",
+ "summary": "Turn a word problem into a right triangle: elevation and depression.",
+ "alt": "Heights and shadows lab: Turn a word problem into a right triangle: elevation and depression.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "Scene",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Tower and shadow"
+    },
+    {
+     "value": 1,
+     "label": "Cliff and boat"
+    }
+   ],
+   "default": 0
+  },
+  {
+   "id": "el",
+   "label": "Angle (degrees)",
+   "min": 10,
+   "max": 80,
+   "step": 1,
+   "default": 65
+  },
+  {
+   "id": "s",
+   "label": "Shadow (m)",
+   "min": 5,
+   "max": 50,
+   "step": 1,
+   "default": 20
+  },
+  {
+   "id": "hc",
+   "label": "Cliff height (m)",
+   "min": 20,
+   "max": 200,
+   "step": 5,
+   "default": 105
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: depression from the vertical",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "h": "s*tan(el)",
+  "k": "min(46/s, 50/h)",
+  "tx": "14+s*k",
+  "ty": "18+h*k",
+  "x2": "hc/tan(el)",
+  "k2": "min(52/x2, 46/hc)",
+  "bx": "14+x2*k2",
+  "cy": "18+hc*k2",
+  "d": "hc/sin(el)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "g",
+   "from": [
+    4,
+    18
+   ],
+   "to": [
+    76,
+    18
+   ],
+   "role": "str",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "tow",
+   "from": [
+    "tx",
+    18
+   ],
+   "to": [
+    "tx",
+    "ty"
+   ],
+   "role": "str",
+   "strokeWidth": 7,
+   "visible": "mode<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ray",
+   "from": [
+    14,
+    18
+   ],
+   "to": [
+    "tx",
+    "ty"
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "mode<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "shd",
+   "from": [
+    14,
+    18
+   ],
+   "to": [
+    "tx",
+    18
+   ],
+   "role": "good",
+   "strokeWidth": 5,
+   "visible": "mode<0.5"
+  },
+  {
+   "type": "point",
+   "id": "tip",
+   "at": [
+    14,
+    18
+   ],
+   "r": 5,
+   "role": "flow",
+   "layer": "front",
+   "visible": "mode<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ls",
+   "at": [
+    "(14+tx)/2",
+    12
+   ],
+   "text": "s = {{s|int}} m",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "mode<0.5"
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    13,
+    26
+   ],
+   "text": "{{el|int}}°",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "mode<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lh",
+   "at": [
+    39,
+    77
+   ],
+   "text": "h = {{h|2}} m",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mode<0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lhq",
+   "at": [
+    39,
+    77
+   ],
+   "text": "h = ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mode<0.5 && hide>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "cl",
+   "from": [
+    14,
+    18
+   ],
+   "to": [
+    14,
+    "cy"
+   ],
+   "role": "str",
+   "strokeWidth": 7,
+   "visible": "mode>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "hor",
+   "from": [
+    14,
+    "cy"
+   ],
+   "to": [
+    72,
+    "cy"
+   ],
+   "role": "muted",
+   "strokeWidth": 2,
+   "visible": "mode>0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "los",
+   "from": [
+    14,
+    "cy"
+   ],
+   "to": [
+    "bx",
+    18
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "mode>0.5"
+  },
+  {
+   "type": "point",
+   "id": "boat",
+   "at": [
+    "bx",
+    18
+   ],
+   "r": 7,
+   "role": "flow",
+   "layer": "front",
+   "visible": "mode>0.5"
+  },
+  {
+   "type": "angle",
+   "id": "dep",
+   "at": [
+    14,
+    "cy"
+   ],
+   "from": [
+    "bx",
+    18
+   ],
+   "to": [
+    72,
+    "cy"
+   ],
+   "r": 30,
+   "role": "good",
+   "visible": "mode>0.5 && wr<0.5",
+   "label": false
+  },
+  {
+   "type": "angle",
+   "id": "wdep",
+   "at": [
+    14,
+    "cy"
+   ],
+   "from": [
+    14,
+    18
+   ],
+   "to": [
+    "bx",
+    18
+   ],
+   "r": 30,
+   "role": "bad",
+   "visible": "mode>0.5 && wr>0.5",
+   "label": false
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    "bx",
+    12
+   ],
+   "text": "boat",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "mode>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lH",
+   "at": [
+    39,
+    6
+   ],
+   "text": "cliff H = {{hc|int}} m",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "mode>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ldp",
+   "at": [
+    39,
+    83
+   ],
+   "text": "depression = {{el|int}}°",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "mode>0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lw",
+   "at": [
+    39,
+    83
+   ],
+   "text": "✗ not from the vertical",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "mode>0.5 && wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "ld",
+   "at": [
+    39,
+    75
+   ],
+   "text": "d = {{d|2}} m",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mode>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ldq",
+   "at": [
+    39,
+    75
+   ],
+   "text": "d = ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mode>0.5 && hide>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Picture first",
+   "text": "The tower, its shadow and the sun ray make a right triangle. The angle of elevation is at the tip of the shadow.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "el": 45,
+      "s": 20,
+      "hc": 105,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "The elevation is now \\(65^\\circ\\) and the shadow \\(20\\) m. **Predict** the height.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "el": 65,
+      "s": 20,
+      "hc": 105,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "\\(\\tan65^\\circ=\\dfrac{h}{20}\\), so \\(h=20\\tan65^\\circ\\approx42.89\\) m.",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "el": 65,
+      "s": 20,
+      "hc": 105,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A low sun",
+   "text": "A smaller angle of elevation gives a longer shadow for the same object. Here the angle is only \\(25^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "mode": 0,
+      "el": 25,
+      "s": 40,
+      "hc": 105,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Angle of depression",
+   "text": "From the cliff top, depression is measured **down from the horizontal**. It equals the angle of elevation from the boat.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "el": 42,
+      "s": 20,
+      "hc": 105,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Line of sight",
+   "text": "\\(\\sin42^\\circ=\\dfrac{105}{d}\\), so \\(d=\\dfrac{105}{\\sin42^\\circ}\\approx156.92\\) m.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "el": 42,
+      "s": 20,
+      "hc": 105,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Wrong idea",
+   "text": "The angle between the cliff face and the line of sight is **not** the angle of depression.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "el": 42,
+      "s": 20,
+      "hc": 105,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Find the height",
+   "prompt": "Elevation \\(65^\\circ\\), shadow \\(20\\) m. Type the height in metres.",
+   "answer": 42.89,
+   "hint": "h = s × tan θ.",
+   "explain": "\\(20\\tan65^\\circ\\approx42.89\\).",
+   "tolerance": 0.5,
+   "set": {
+    "mode": 0,
+    "el": 65,
+    "s": 20,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Equal shadow",
+   "prompt": "At which angle of elevation is the shadow as long as the height?",
+   "answer": 45,
+   "hint": "When is tan θ equal to 1?",
+   "explain": "\\(\\tan45^\\circ=1\\).",
+   "tolerance": 0.5,
+   "set": {
+    "mode": 0,
+    "el": 20,
+    "s": 20,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Line of sight",
+   "prompt": "Cliff \\(105\\) m, depression \\(42^\\circ\\). Type the line of sight d in metres.",
+   "answer": 156.92,
+   "hint": "sin θ = H / d.",
+   "explain": "\\(105\\div\\sin42^\\circ\\approx156.92\\).",
+   "tolerance": 0.5,
+   "set": {
+    "mode": 1,
+    "el": 42,
+    "hc": 105,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Height",
+   "value": "{{h|2}} m",
+   "role": "bad",
+   "when": "mode<0.5 && hide<0.5"
+  },
+  {
+   "label": "Shadow",
+   "value": "{{s|int}} m",
+   "role": "good",
+   "when": "mode<0.5"
+  },
+  {
+   "label": "Line of sight",
+   "value": "{{d|2}} m",
+   "role": "bad",
+   "when": "mode>0.5 && hide<0.5"
+  },
+  {
+   "label": "Boat from foot",
+   "value": "{{x2|2}} m",
+   "role": "flow",
+   "when": "mode>0.5 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Heights",
+   "tex": "h=s\\tan\\theta",
+   "text": "θ is the angle of elevation."
+  },
+  {
+   "title": "Line of sight",
+   "tex": "d=\\dfrac{H}{\\sin\\theta}",
+   "text": "θ is the angle of depression."
+  }
+ ],
+ "takeaways": [
+  "Elevation and depression are measured from the horizontal."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

@@ -1,0 +1,498 @@
+{
+ "id": "g10-math-c8-ssa-swing",
+ "title": "The swinging side",
+ "summary": "Two sides and a non-included angle: none, one or two triangles.",
+ "alt": "The swinging side: Two sides and a non-included angle: none, one or two triangles.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "al",
+   "label": "Angle α (degrees)",
+   "min": 20,
+   "max": 140,
+   "step": 5,
+   "default": 30
+  },
+  {
+   "id": "b",
+   "label": "Side b",
+   "min": 6,
+   "max": 12,
+   "step": 0.5,
+   "default": 10
+  },
+  {
+   "id": "a",
+   "label": "Side a (swinging)",
+   "min": 2,
+   "max": 14,
+   "step": 0.5,
+   "default": 6
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: keep only the calculator angle",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "h": "b*sin(al)",
+  "disc": "a*a-(b*sin(al))*(b*sin(al))",
+  "rt": "sqrt(max(a*a-(b*sin(al))*(b*sin(al)),0))",
+  "u1": "b*cos(al)-rt",
+  "u2": "b*cos(al)+rt",
+  "v2": "(disc>-0.0001 && u2>0.0001) ? 1 : 0",
+  "v1": "(disc>0.0001 && u1>0.0001) ? 1 : 0",
+  "n": "v1+v2",
+  "Ax": "al>90 ? 44 : 9",
+  "Cx": "Ax+b*2.5*cos(al)",
+  "Cy": "18+b*2.5*sin(al)",
+  "B1": "Ax+u1*2.5",
+  "B2": "Ax+u2*2.5",
+  "th": "asin(min(1,b*sin(al)/a))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "base",
+   "from": [
+    "Ax",
+    18
+   ],
+   "to": [
+    76,
+    18
+   ],
+   "role": "str",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "sb",
+   "from": [
+    "Ax",
+    18
+   ],
+   "to": [
+    "Cx",
+    "Cy"
+   ],
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "arc",
+   "c": [
+    "Cx",
+    "Cy"
+   ],
+   "r": "a*2.5",
+   "role": "muted",
+   "fill": false,
+   "strokeWidth": 2.6,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "s2",
+   "from": [
+    "Cx",
+    "Cy"
+   ],
+   "to": [
+    "B2",
+    18
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "v2>0.5 && hide<0.5 && B2<=76"
+  },
+  {
+   "type": "segment",
+   "id": "s1",
+   "from": [
+    "Cx",
+    "Cy"
+   ],
+   "to": [
+    "B1",
+    18
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "v1>0.5 && hide<0.5 && B1<=76 && wr<0.5"
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "B2",
+    18
+   ],
+   "r": 7,
+   "role": "flow",
+   "layer": "front",
+   "visible": "v2>0.5 && hide<0.5 && B2<=76"
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "B1",
+    18
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front",
+   "visible": "v1>0.5 && hide<0.5 && B1<=76 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lA",
+   "at": [
+    "Ax",
+    12
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lC",
+   "at": [
+    "Cx",
+    "Cy+5"
+   ],
+   "text": "C",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    39,
+    76
+   ],
+   "text": "α = {{al|int}}°, b = {{b|1}}, a = {{a|1}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "cnt",
+   "at": [
+    39,
+    68
+   ],
+   "text": "triangles: {{n|int}}",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cq",
+   "at": [
+    39,
+    68
+   ],
+   "text": "how many triangles?",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "w",
+   "at": [
+    39,
+    3
+   ],
+   "text": "✗ second triangle lost",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5 && v1>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The hinge",
+   "text": "Angle \\(\\alpha\\) and side b are fixed. Side a swings from C. It must reach the base to close a triangle.",
+   "actions": [
+    {
+     "set": {
+      "al": 30,
+      "b": 10,
+      "a": 4,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Too short",
+   "text": "\\(h=b\\sin\\alpha=5\\). With \\(a=4<h\\) the arc misses the base: **no triangle**.",
+   "actions": [
+    {
+     "set": {
+      "al": 30,
+      "b": 10,
+      "a": 4,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Just touching",
+   "text": "With \\(a=5=h\\) there is exactly **one** right triangle.",
+   "actions": [
+    {
+     "set": {
+      "al": 30,
+      "b": 10,
+      "a": 5,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Predict",
+   "text": "Now \\(a=6\\). **Predict** the number of triangles.",
+   "actions": [
+    {
+     "set": {
+      "al": 30,
+      "b": 10,
+      "a": 6,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Reveal: two",
+   "text": "The arc cuts the base twice: \\(\\beta\\approx56.44^\\circ\\) or \\(123.56^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "al": 30,
+      "b": 10,
+      "a": 6,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Long side",
+   "text": "With \\(a\\ge b\\) only one crossing lies on the base ray.",
+   "actions": [
+    {
+     "set": {
+      "al": 30,
+      "b": 10,
+      "a": 12,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Wrong idea",
+   "text": "The calculator gives only \\(56.44^\\circ\\). Always test \\(180^\\circ-\\beta\\) too.",
+   "actions": [
+    {
+     "set": {
+      "al": 30,
+      "b": 10,
+      "a": 6,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Count them",
+   "prompt": "\\(\\alpha=30^\\circ,\\ b=10,\\ a=6\\). How many triangles?",
+   "answer": 2,
+   "hint": "Compare a with h = 5 and with b.",
+   "explain": "h < a < b gives two.",
+   "tolerance": 0.01,
+   "set": {
+    "al": 30,
+    "b": 10,
+    "a": 6,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Exactly one right triangle",
+   "prompt": "\\(\\alpha=30^\\circ,\\ b=10\\). Which value of a gives one right triangle?",
+   "answer": 5,
+   "hint": "a must equal the height.",
+   "explain": "\\(h=10\\sin30^\\circ=5\\).",
+   "tolerance": 0.01,
+   "set": {
+    "al": 30,
+    "b": 10,
+    "a": 9,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Too short",
+   "prompt": "\\(\\alpha=30^\\circ,\\ b=10,\\ a=4\\). How many triangles?",
+   "answer": 0,
+   "hint": "Is a smaller than h?",
+   "explain": "4 < 5, so none.",
+   "tolerance": 0.01,
+   "set": {
+    "al": 30,
+    "b": 10,
+    "a": 4,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "h = b sin α",
+   "value": "{{h|2}}",
+   "role": "muted"
+  },
+  {
+   "label": "Triangles",
+   "value": "{{n|int}}",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "β (acute)",
+   "value": "{{th|2}}°",
+   "role": "flow",
+   "when": "v2>0.5 && hide<0.5"
+  },
+  {
+   "label": "β (obtuse)",
+   "value": "{{180-th|2}}°",
+   "role": "bad",
+   "when": "v1>0.5 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Height test",
+   "tex": "h=b\\sin\\alpha",
+   "text": "Acute α: none if a < h; two if h < a < b."
+  }
+ ],
+ "takeaways": [
+  "Always check both β and 180° − β."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

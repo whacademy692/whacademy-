@@ -1,0 +1,528 @@
+{
+ "id": "g10-math-c8-unit-circle",
+ "title": "Walk the unit circle",
+ "summary": "Move the angle and watch cosine, sine and their signs.",
+ "alt": "Walk the unit circle: Move the angle and watch cosine, sine and their signs.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Angle θ (degrees)",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "default": 40
+  },
+  {
+   "id": "ghost",
+   "label": "Wrong idea: cosine is always positive",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "cv": "cos(th)",
+  "sv": "sin(th)",
+  "px": "39+26*cos(th)",
+  "py": "42+26*sin(th)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    7,
+    42
+   ],
+   "to": [
+    71,
+    42
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    39,
+    10
+   ],
+   "to": [
+    39,
+    74
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "circle",
+   "id": "uc",
+   "c": [
+    39,
+    42
+   ],
+   "r": 26,
+   "role": "flow",
+   "fill": false,
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "text",
+   "id": "xl",
+   "at": [
+    70,
+    37
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "yl",
+   "at": [
+    34,
+    73
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q1",
+   "at": [
+    55,
+    62
+   ],
+   "text": "all +",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q2",
+   "at": [
+    23,
+    62
+   ],
+   "text": "sin +",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q3",
+   "at": [
+    23,
+    22
+   ],
+   "text": "tan +",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "q4",
+   "at": [
+    55,
+    22
+   ],
+   "text": "cos +",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "rad",
+   "from": [
+    39,
+    42
+   ],
+   "to": [
+    "px",
+    "py"
+   ],
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "pv",
+   "from": [
+    "px",
+    "py"
+   ],
+   "to": [
+    "px",
+    42
+   ],
+   "role": "good",
+   "strokeWidth": 2.6,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "ph",
+   "from": [
+    39,
+    42
+   ],
+   "to": [
+    "px",
+    42
+   ],
+   "role": "hi",
+   "strokeWidth": 5
+  },
+  {
+   "type": "point",
+   "id": "p",
+   "at": [
+    "px",
+    "py"
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "gr",
+   "from": [
+    39,
+    42
+   ],
+   "to": [
+    "39+26*abs(cos(th))",
+    "py"
+   ],
+   "role": "bad",
+   "strokeWidth": 2,
+   "visible": "ghost>0.5 && cv<0",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "gp",
+   "at": [
+    "39+26*abs(cos(th))",
+    "py"
+   ],
+   "r": 6,
+   "role": "bad",
+   "layer": "front",
+   "visible": "ghost>0.5 && cv<0"
+  },
+  {
+   "type": "text",
+   "id": "gt",
+   "at": [
+    39,
+    86
+   ],
+   "text": "✗ cos is negative here",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "ghost>0.5 && cv<0"
+  },
+  {
+   "type": "text",
+   "id": "tv",
+   "at": [
+    20,
+    4
+   ],
+   "text": "cos = {{cv|2}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "sv",
+   "at": [
+    58,
+    4
+   ],
+   "text": "sin = {{sv|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "qv",
+   "at": [
+    39,
+    4
+   ],
+   "text": "?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A point on a circle",
+   "text": "The circle has radius 1. The point P at angle \\(\\theta\\) is \\((\\cos\\theta,\\sin\\theta)\\). Here \\(\\theta=40^\\circ\\): both are positive.",
+   "actions": [
+    {
+     "set": {
+      "th": 40,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict** the sign of \\(\\cos150^\\circ\\) before P moves. Answer in **Try it**.",
+   "actions": [
+    {
+     "set": {
+      "th": 150,
+      "ghost": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "P is on the left of the y-axis, so \\(x=\\cos150^\\circ\\approx-0.866\\). The sine is still \\(0.5\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 150,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Third quadrant",
+   "text": "At \\(220^\\circ\\) both x and y are negative, so their ratio \\(\\tan\\theta\\) is positive.",
+   "actions": [
+    {
+     "set": {
+      "th": 220,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Fourth quadrant",
+   "text": "At \\(310^\\circ\\) only the cosine is positive.",
+   "actions": [
+    {
+     "set": {
+      "th": 310,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "On the axes",
+   "text": "At \\(90^\\circ\\) we have \\(x=0\\), so \\(\\tan\\theta=\\dfrac{y}{x}\\) is **not defined**.",
+   "actions": [
+    {
+     "set": {
+      "th": 90,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Wrong idea",
+   "text": "Copying the point to the right side gives the wrong sign. The real P decides the sign.",
+   "actions": [
+    {
+     "set": {
+      "th": 140,
+      "ghost": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Sign of the cosine",
+   "prompt": "Is \\(\\cos150^\\circ\\) positive or negative?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Positive"
+    },
+    {
+     "id": "o1",
+     "label": "Negative"
+    }
+   ],
+   "answer": "o1",
+   "hint": "On which side of the y-axis is P?",
+   "explain": "x is negative in quadrant II.",
+   "set": {
+    "th": 150,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Find the angle",
+   "prompt": "Find θ with \\(\\sin\\theta=0.5\\) and a negative cosine.",
+   "answer": 150,
+   "hint": "Use the reference angle 30° in quadrant II.",
+   "explain": "\\(180^\\circ-30^\\circ=150^\\circ\\).",
+   "tolerance": 2,
+   "set": {
+    "th": 40,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "θ",
+   "value": "{{th|int}}°",
+   "role": "ink"
+  },
+  {
+   "label": "cos θ",
+   "value": "{{cv|3}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "sin θ",
+   "value": "{{sv|3}}",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "tan θ",
+   "value": "{{sv/cv|3}}",
+   "role": "bad",
+   "when": "abs(cv)>0.001 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Unit circle",
+   "tex": "P=(\\cos\\theta,\\ \\sin\\theta)",
+   "text": "x is the cosine, y is the sine."
+  }
+ ],
+ "takeaways": [
+  "The quadrant gives the sign.",
+  "tan θ is not defined where x = 0."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

@@ -1,0 +1,398 @@
+{
+ "id": "g10-math-c9-arch",
+ "title": "Rebuild an arch",
+ "summary": "Span and height fix the radius of the circle the arch belongs to.",
+ "alt": "Rebuild an arch: Span and height fix the radius of the circle the arch belongs to.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Circle and frame",
+   "color": "#1F3A5F",
+   "text": "The circle and its radii.",
+   "legend": false
+  },
+  "flow": {
+   "label": "First chord / arc",
+   "color": "#0E7C86",
+   "text": "The chord or arc we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second chord / perpendicular",
+   "color": "#2E7D32",
+   "text": "The second chord or the perpendicular.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Bisector / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector, or a mistake to avoid.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "c",
+   "label": "Span (width) of the arch",
+   "min": 8,
+   "max": 40,
+   "step": 2,
+   "default": 24,
+   "role": "flow"
+  },
+  {
+   "id": "h",
+   "label": "Height of the arch",
+   "min": 2,
+   "max": 20,
+   "step": 1,
+   "default": 8,
+   "role": "good"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "hh": "min(h,c/2)",
+  "r": "c^2/(8*hh)+hh/2",
+  "ang": "2*asin(min(1,c/(2*r)))",
+  "al": "ang/360*2*22/7*r",
+  "k": "min(3,56/c)",
+  "W": "k*c/2",
+  "Hh": "k*hh",
+  "R": "k*r",
+  "CY": "30+Hh-R",
+  "a0": "90-ang/2",
+  "a1": "90+ang/2"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "wa",
+   "x": 6,
+   "y": 22,
+   "w": 68,
+   "h": 7,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.14,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "arc",
+   "id": "ar",
+   "c": [
+    40,
+    "CY"
+   ],
+   "r": "R",
+   "from": "a0",
+   "to": "a1",
+   "role": "bad",
+   "strokeWidth": 7
+  },
+  {
+   "type": "segment",
+   "id": "sp",
+   "from": [
+    "40-W",
+    30
+   ],
+   "to": [
+    "40+W",
+    30
+   ],
+   "role": "flow",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "ht",
+   "from": [
+    40,
+    30
+   ],
+   "to": [
+    40,
+    "30+Hh"
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "arrow": "both"
+  },
+  {
+   "type": "segment",
+   "id": "r1",
+   "from": [
+    40,
+    "CY"
+   ],
+   "to": [
+    "40+W",
+    30
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "r2",
+   "from": [
+    40,
+    "CY"
+   ],
+   "to": [
+    40,
+    30
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "hide<0.5",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    40,
+    "CY"
+   ],
+   "r": 5,
+   "role": "hi",
+   "layer": "front",
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ls",
+   "at": [
+    40,
+    19
+   ],
+   "text": "span = {{c|int}}",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lh",
+   "at": [
+    47,
+    "30+Hh/2"
+   ],
+   "text": "{{hh|int}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "rv",
+   "at": [
+    40,
+    77
+   ],
+   "text": "radius = {{r|2}}",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rq",
+   "at": [
+    40,
+    77
+   ],
+   "text": "radius = ?",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "av",
+   "at": [
+    40,
+    70
+   ],
+   "text": "arch length ≈ {{al|2}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cap",
+   "at": [
+    40,
+    64
+   ],
+   "text": "height is limited to span ÷ 2",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "h>c/2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "An arch",
+   "text": "A bridge arch is part of a circle. Its span is \\(24\\) and its height is \\(8\\). **Predict** the radius.",
+   "actions": [
+    {
+     "set": {
+      "c": 24,
+      "h": 8,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Hidden centre",
+   "text": "\\(r^2=(r-h)^2+(c/2)^2\\), so \\(r=\\frac{c^2}{8h}+\\frac h2=13\\).",
+   "actions": [
+    {
+     "set": {
+      "c": 24,
+      "h": 8,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A flat arch",
+   "text": "A lower arch needs a bigger circle: here \\(r=10\\) for span \\(16\\) and height \\(4\\).",
+   "actions": [
+    {
+     "set": {
+      "c": 16,
+      "h": 4,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Semicircle",
+   "text": "When \\(h=c/2\\) the arch is a semicircle and \\(r=h=14\\).",
+   "actions": [
+    {
+     "set": {
+      "c": 28,
+      "h": 14,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Find the radius",
+   "prompt": "Span 24, height 8. Type the radius.",
+   "answer": 13,
+   "hint": "r² = (r − 8)² + 12².",
+   "explain": "\\(r=\\frac{576}{64}+4=13\\).",
+   "tolerance": 0.1,
+   "set": {
+    "c": 24,
+    "h": 8,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Another arch",
+   "prompt": "Span 16, height 4. Type the radius.",
+   "answer": 10,
+   "hint": "r = c²/(8h) + h/2.",
+   "explain": "\\(8+2=10\\).",
+   "tolerance": 0.1,
+   "set": {
+    "c": 16,
+    "h": 4,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Radius",
+   "value": "{{r|2}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Arc length",
+   "value": "{{al|2}}",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Radius of an arch",
+   "tex": "r=\\frac{c^2}{8h}+\\frac h2",
+   "text": "c is the span, h the height."
+  }
+ ],
+ "takeaways": [
+  "The centre lies on the right bisector of the span."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

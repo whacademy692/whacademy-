@@ -1,0 +1,506 @@
+{
+ "id": "g10-math-c8-reference-angle",
+ "title": "Mirror twins: θ and 180° − θ",
+ "summary": "Two points at the same height: equal sine, opposite cosine.",
+ "alt": "Mirror twins: θ and 180° − θ: Two points at the same height: equal sine, opposite cosine.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Angle θ (degrees)",
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "default": 35
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: measure from the y-axis",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "cv": "cos(th)",
+  "sv": "sin(th)",
+  "px": "39+28*cos(th)",
+  "py": "30+28*sin(th)",
+  "qx": "39-28*cos(th)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    5,
+    30
+   ],
+   "to": [
+    73,
+    30
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    39,
+    24
+   ],
+   "to": [
+    39,
+    64
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "arc",
+   "id": "semi",
+   "c": [
+    39,
+    30
+   ],
+   "r": 28,
+   "from": 0,
+   "to": 180,
+   "role": "flow",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "r1",
+   "from": [
+    39,
+    30
+   ],
+   "to": [
+    "px",
+    "py"
+   ],
+   "role": "good",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "r2",
+   "from": [
+    39,
+    30
+   ],
+   "to": [
+    "qx",
+    "py"
+   ],
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "lv",
+   "from": [
+    "qx",
+    "py"
+   ],
+   "to": [
+    "px",
+    "py"
+   ],
+   "role": "muted",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "d1",
+   "from": [
+    "px",
+    "py"
+   ],
+   "to": [
+    "px",
+    30
+   ],
+   "role": "good",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "d2",
+   "from": [
+    "qx",
+    "py"
+   ],
+   "to": [
+    "qx",
+    30
+   ],
+   "role": "bad",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "p",
+   "at": [
+    "px",
+    "py"
+   ],
+   "r": 7,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "q",
+   "at": [
+    "qx",
+    "py"
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front"
+  },
+  {
+   "type": "arc",
+   "id": "a1",
+   "c": [
+    39,
+    30
+   ],
+   "r": 8,
+   "from": 0,
+   "to": "th",
+   "role": "good",
+   "strokeWidth": 3
+  },
+  {
+   "type": "arc",
+   "id": "a2",
+   "c": [
+    39,
+    30
+   ],
+   "r": 8,
+   "from": "180-th",
+   "to": 180,
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "lp",
+   "at": [
+    60,
+    71
+   ],
+   "text": "P: angle {{th|int}}°",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lq",
+   "at": [
+    19,
+    71
+   ],
+   "text": "P′: {{180-th|int}}°",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "cp",
+   "at": [
+    59,
+    17
+   ],
+   "text": "({{cv|3}}, {{sv|3}})",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cq",
+   "at": [
+    19,
+    17
+   ],
+   "text": "({{0-cv|3}}, {{sv|3}})",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cq0",
+   "at": [
+    19,
+    17
+   ],
+   "text": "( ?, ? )",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "arc",
+   "id": "wa",
+   "c": [
+    39,
+    30
+   ],
+   "r": 14,
+   "from": 90,
+   "to": "180-th",
+   "role": "bad",
+   "strokeWidth": 3,
+   "dash": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wt",
+   "at": [
+    39,
+    7
+   ],
+   "text": "✗ not from the y-axis",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "nt",
+   "at": [
+    39,
+    7
+   ],
+   "text": "reference angle: to the x-axis",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wr<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Mirror twins",
+   "text": "P is at \\(\\theta=35^\\circ\\). Its twin P′ at \\(180^\\circ-\\theta=145^\\circ\\) is the mirror image in the y-axis.",
+   "actions": [
+    {
+     "set": {
+      "th": 35,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict** \\(\\cos145^\\circ\\). Answer in **Try it**.",
+   "actions": [
+    {
+     "set": {
+      "th": 35,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "Same height, opposite side: \\(\\sin145^\\circ=\\sin35^\\circ\\) and \\(\\cos145^\\circ=-\\cos35^\\circ\\approx-0.819\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 35,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Another pair",
+   "text": "At \\(\\theta=60^\\circ\\) the twin is \\(120^\\circ\\): again the same sine and the opposite cosine.",
+   "actions": [
+    {
+     "set": {
+      "th": 60,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Reference angle",
+   "text": "The reference angle is always measured to the **x-axis**. The red dashed arc to the y-axis is a mistake.",
+   "actions": [
+    {
+     "set": {
+      "th": 35,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Twin cosine",
+   "prompt": "\\(\\cos35^\\circ=0.819\\). Type \\(\\cos145^\\circ\\) (3 d.p.).",
+   "answer": -0.819,
+   "hint": "P′ is on the left.",
+   "explain": "\\(\\cos(180^\\circ-\\theta)=-\\cos\\theta\\).",
+   "tolerance": 0.01,
+   "set": {
+    "th": 35,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Which is equal?",
+   "prompt": "Which is equal to \\(\\sin130^\\circ\\)?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "\\(\\sin50^\\circ\\)"
+    },
+    {
+     "id": "o1",
+     "label": "\\(-\\sin50^\\circ\\)"
+    },
+    {
+     "id": "o2",
+     "label": "\\(\\cos50^\\circ\\)"
+    }
+   ],
+   "answer": "o0",
+   "hint": "130 = 180 − 50.",
+   "explain": "Supplementary angles have equal sines.",
+   "set": {
+    "th": 50,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "θ",
+   "value": "{{th|int}}°",
+   "role": "good"
+  },
+  {
+   "label": "180° − θ",
+   "value": "{{180-th|int}}°",
+   "role": "bad"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Supplementary angles",
+   "tex": "\\sin(180^\\circ-\\theta)=\\sin\\theta,\\ \\cos(180^\\circ-\\theta)=-\\cos\\theta",
+   "text": "tan also changes sign."
+  }
+ ],
+ "takeaways": [
+  "Reference angles are measured to the x-axis."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

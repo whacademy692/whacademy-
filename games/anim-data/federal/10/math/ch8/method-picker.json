@@ -1,0 +1,1763 @@
+{
+ "id": "g10-math-c8-method-picker",
+ "title": "Which rule? sorting game",
+ "summary": "Twelve triangle cards: choose SOH CAH TOA, Pythagoras, the sine law or the cosine law.",
+ "alt": "Which rule? sorting game: Twelve triangle cards: choose SOH CAH TOA, Pythagoras, the sine law or the cosine law.",
+ "autoGrid": false,
+ "defaultTab": "notes",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "card",
+   "label": "Card number",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 1
+  },
+  {
+   "id": "path",
+   "label": "Show the deciding reason",
+   "type": "toggle",
+   "default": 0,
+   "group": "Explore"
+  },
+  {
+   "id": "wr",
+   "label": "Why not the sine law for three sides?",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    39,
+    83
+   ],
+   "text": "Card {{card|int}} of 12: which rule first?",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "nts",
+   "at": [
+    39,
+    76
+   ],
+   "text": "sketch, not to scale",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "polygon",
+   "id": "tri0",
+   "pts": [
+    [
+     12,
+     66
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==1"
+  },
+  {
+   "type": "text",
+   "id": "s0_0",
+   "at": [
+    6.0,
+    49.0
+   ],
+   "text": "3",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==1"
+  },
+  {
+   "type": "text",
+   "id": "s0_1",
+   "at": [
+    40.0,
+    25
+   ],
+   "text": "4",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==1"
+  },
+  {
+   "type": "text",
+   "id": "s0_2",
+   "at": [
+    46.0,
+    49.0
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==1"
+  },
+  {
+   "type": "polyline",
+   "id": "ra0",
+   "pts": [
+    [
+     12,
+     34
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     16,
+     30
+    ]
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "card==1"
+  },
+  {
+   "type": "text",
+   "id": "w0",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Pythagoras",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==1 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri1",
+   "pts": [
+    [
+     12,
+     66
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==2"
+  },
+  {
+   "type": "text",
+   "id": "s1_0",
+   "at": [
+    6.0,
+    49.0
+   ],
+   "text": "12",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==2"
+  },
+  {
+   "type": "text",
+   "id": "s1_1",
+   "at": [
+    40.0,
+    25
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==2"
+  },
+  {
+   "type": "text",
+   "id": "g1_0",
+   "at": [
+    15,
+    57
+   ],
+   "text": "35°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==2"
+  },
+  {
+   "type": "polyline",
+   "id": "ra1",
+   "pts": [
+    [
+     12,
+     34
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     16,
+     30
+    ]
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "card==2"
+  },
+  {
+   "type": "text",
+   "id": "w1",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: SOH CAH TOA",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==2 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri2",
+   "pts": [
+    [
+     30,
+     66
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==3"
+  },
+  {
+   "type": "text",
+   "id": "s2_1",
+   "at": [
+    39.0,
+    25
+   ],
+   "text": "7",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==3"
+  },
+  {
+   "type": "text",
+   "id": "s2_2",
+   "at": [
+    55.0,
+    49.0
+   ],
+   "text": "9",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==3"
+  },
+  {
+   "type": "text",
+   "id": "g2_0",
+   "at": [
+    31,
+    57
+   ],
+   "text": "40°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==3"
+  },
+  {
+   "type": "text",
+   "id": "g2_1",
+   "at": [
+    21,
+    35
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==3"
+  },
+  {
+   "type": "text",
+   "id": "w2",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Law of sines",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==3 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri3",
+   "pts": [
+    [
+     30,
+     66
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==4"
+  },
+  {
+   "type": "text",
+   "id": "s3_0",
+   "at": [
+    14.0,
+    49.0
+   ],
+   "text": "5",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==4"
+  },
+  {
+   "type": "text",
+   "id": "s3_1",
+   "at": [
+    39.0,
+    25
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==4"
+  },
+  {
+   "type": "text",
+   "id": "s3_2",
+   "at": [
+    55.0,
+    49.0
+   ],
+   "text": "8",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==4"
+  },
+  {
+   "type": "text",
+   "id": "g3_0",
+   "at": [
+    31,
+    57
+   ],
+   "text": "60°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==4"
+  },
+  {
+   "type": "text",
+   "id": "w3",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Law of cosines",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==4 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri4",
+   "pts": [
+    [
+     30,
+     66
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==5"
+  },
+  {
+   "type": "text",
+   "id": "s4_0",
+   "at": [
+    14.0,
+    49.0
+   ],
+   "text": "6",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==5"
+  },
+  {
+   "type": "text",
+   "id": "s4_1",
+   "at": [
+    39.0,
+    25
+   ],
+   "text": "7",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==5"
+  },
+  {
+   "type": "text",
+   "id": "s4_2",
+   "at": [
+    55.0,
+    49.0
+   ],
+   "text": "5",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==5"
+  },
+  {
+   "type": "text",
+   "id": "g4_0",
+   "at": [
+    31,
+    57
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==5"
+  },
+  {
+   "type": "text",
+   "id": "w4",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Law of cosines",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==5 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri5",
+   "pts": [
+    [
+     30,
+     66
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==6"
+  },
+  {
+   "type": "text",
+   "id": "s5_0",
+   "at": [
+    14.0,
+    49.0
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==6"
+  },
+  {
+   "type": "text",
+   "id": "s5_1",
+   "at": [
+    39.0,
+    25
+   ],
+   "text": "10",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==6"
+  },
+  {
+   "type": "text",
+   "id": "g5_0",
+   "at": [
+    31,
+    57
+   ],
+   "text": "65°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==6"
+  },
+  {
+   "type": "text",
+   "id": "g5_2",
+   "at": [
+    56,
+    35
+   ],
+   "text": "45°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==6"
+  },
+  {
+   "type": "text",
+   "id": "w5",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Law of sines",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==6 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri6",
+   "pts": [
+    [
+     12,
+     66
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==7"
+  },
+  {
+   "type": "text",
+   "id": "s6_1",
+   "at": [
+    40.0,
+    25
+   ],
+   "text": "5",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==7"
+  },
+  {
+   "type": "text",
+   "id": "s6_2",
+   "at": [
+    46.0,
+    49.0
+   ],
+   "text": "9",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==7"
+  },
+  {
+   "type": "text",
+   "id": "g6_0",
+   "at": [
+    15,
+    57
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==7"
+  },
+  {
+   "type": "polyline",
+   "id": "ra6",
+   "pts": [
+    [
+     12,
+     34
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     16,
+     30
+    ]
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "card==7"
+  },
+  {
+   "type": "text",
+   "id": "w6",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: SOH CAH TOA",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==7 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri7",
+   "pts": [
+    [
+     12,
+     66
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==8"
+  },
+  {
+   "type": "text",
+   "id": "s7_0",
+   "at": [
+    6.0,
+    49.0
+   ],
+   "text": "13",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==8"
+  },
+  {
+   "type": "text",
+   "id": "s7_1",
+   "at": [
+    40.0,
+    25
+   ],
+   "text": "5",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==8"
+  },
+  {
+   "type": "text",
+   "id": "s7_2",
+   "at": [
+    46.0,
+    49.0
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==8"
+  },
+  {
+   "type": "polyline",
+   "id": "ra7",
+   "pts": [
+    [
+     12,
+     34
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     16,
+     30
+    ]
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "card==8"
+  },
+  {
+   "type": "text",
+   "id": "w7",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Pythagoras",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==8 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri8",
+   "pts": [
+    [
+     30,
+     66
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==9"
+  },
+  {
+   "type": "text",
+   "id": "s8_1",
+   "at": [
+    39.0,
+    25
+   ],
+   "text": "9",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==9"
+  },
+  {
+   "type": "text",
+   "id": "s8_2",
+   "at": [
+    55.0,
+    49.0
+   ],
+   "text": "6",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==9"
+  },
+  {
+   "type": "text",
+   "id": "g8_0",
+   "at": [
+    31,
+    57
+   ],
+   "text": "50°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==9"
+  },
+  {
+   "type": "text",
+   "id": "g8_1",
+   "at": [
+    21,
+    35
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==9"
+  },
+  {
+   "type": "text",
+   "id": "w8",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Law of sines",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==9 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri9",
+   "pts": [
+    [
+     30,
+     66
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==10"
+  },
+  {
+   "type": "text",
+   "id": "s9_0",
+   "at": [
+    14.0,
+    49.0
+   ],
+   "text": "8",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==10"
+  },
+  {
+   "type": "text",
+   "id": "s9_1",
+   "at": [
+    39.0,
+    25
+   ],
+   "text": "11",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==10"
+  },
+  {
+   "type": "text",
+   "id": "s9_2",
+   "at": [
+    55.0,
+    49.0
+   ],
+   "text": "13",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==10"
+  },
+  {
+   "type": "text",
+   "id": "g9_1",
+   "at": [
+    21,
+    35
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==10"
+  },
+  {
+   "type": "text",
+   "id": "w9",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Law of cosines",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==10 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri10",
+   "pts": [
+    [
+     30,
+     66
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==11"
+  },
+  {
+   "type": "text",
+   "id": "s10_0",
+   "at": [
+    14.0,
+    49.0
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==11"
+  },
+  {
+   "type": "text",
+   "id": "s10_1",
+   "at": [
+    39.0,
+    25
+   ],
+   "text": "4",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==11"
+  },
+  {
+   "type": "text",
+   "id": "s10_2",
+   "at": [
+    55.0,
+    49.0
+   ],
+   "text": "7",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==11"
+  },
+  {
+   "type": "text",
+   "id": "g10_2",
+   "at": [
+    56,
+    35
+   ],
+   "text": "110°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==11"
+  },
+  {
+   "type": "text",
+   "id": "w10",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Law of cosines",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==11 && path>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri11",
+   "pts": [
+    [
+     30,
+     66
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.07,
+   "strokeWidth": 2.4,
+   "visible": "card==12"
+  },
+  {
+   "type": "text",
+   "id": "s11_1",
+   "at": [
+    39.0,
+    25
+   ],
+   "text": "?",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==12"
+  },
+  {
+   "type": "text",
+   "id": "s11_2",
+   "at": [
+    55.0,
+    49.0
+   ],
+   "text": "12",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "card==12"
+  },
+  {
+   "type": "text",
+   "id": "g11_0",
+   "at": [
+    31,
+    57
+   ],
+   "text": "30°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==12"
+  },
+  {
+   "type": "text",
+   "id": "g11_1",
+   "at": [
+    21,
+    35
+   ],
+   "text": "80°",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "card==12"
+  },
+  {
+   "type": "text",
+   "id": "w11",
+   "at": [
+    39,
+    13
+   ],
+   "text": "use: Law of sines",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "card==12 && path>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wr1",
+   "at": [
+    39,
+    5
+   ],
+   "text": "sine law needs a side",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wr2",
+   "at": [
+    39,
+    0
+   ],
+   "text": "with its opposite angle",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Read the card",
+   "text": "Note what is **given** and what is **wanted** (marked ?). Is there a right angle?",
+   "actions": [
+    {
+     "set": {
+      "card": 1,
+      "path": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The chart",
+   "text": "Right angle: two sides only, use Pythagoras; a side and an angle, use SOH CAH TOA.",
+   "actions": [
+    {
+     "set": {
+      "card": 2,
+      "path": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "No right angle",
+   "text": "A side with its **opposite** angle: law of sines. Otherwise (SAS or SSS): law of cosines.",
+   "actions": [
+    {
+     "set": {
+      "card": 4,
+      "path": 1,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Why not sines?",
+   "text": "With three sides and no angle, the sine law has two unknowns.",
+   "actions": [
+    {
+     "set": {
+      "card": 5,
+      "path": 0,
+      "wr": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "Open **Try it** and sort all twelve cards.",
+   "actions": [
+    {
+     "set": {
+      "card": 1,
+      "path": 0,
+      "wr": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Card 1",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Right triangle, two sides known, third side wanted.",
+   "set": {
+    "card": 1,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Card 2",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Right triangle with an angle and one side.",
+   "set": {
+    "card": 2,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Card 3",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o2",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "A side with its opposite angle is known.",
+   "set": {
+    "card": 3,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "title": "Card 4",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o3",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Two sides and the included angle.",
+   "set": {
+    "card": 4,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c5",
+   "type": "choice",
+   "title": "Card 5",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o3",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Three sides, an angle wanted.",
+   "set": {
+    "card": 5,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c6",
+   "type": "choice",
+   "title": "Card 6",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o2",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "A side with its opposite angle is known.",
+   "set": {
+    "card": 6,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c7",
+   "type": "choice",
+   "title": "Card 7",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Right triangle, two sides, an angle wanted.",
+   "set": {
+    "card": 7,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c8",
+   "type": "choice",
+   "title": "Card 8",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Right triangle, two sides known.",
+   "set": {
+    "card": 8,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c9",
+   "type": "choice",
+   "title": "Card 9",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o2",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Two sides and an angle opposite one of them.",
+   "set": {
+    "card": 9,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c10",
+   "type": "choice",
+   "title": "Card 10",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o3",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Three sides known.",
+   "set": {
+    "card": 10,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c11",
+   "type": "choice",
+   "title": "Card 11",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o3",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Two sides and the included angle.",
+   "set": {
+    "card": 11,
+    "path": 0,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c12",
+   "type": "choice",
+   "title": "Card 12",
+   "prompt": "Which rule do you use first for this card?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "SOH CAH TOA"
+    },
+    {
+     "id": "o1",
+     "label": "Pythagoras"
+    },
+    {
+     "id": "o2",
+     "label": "Law of sines"
+    },
+    {
+     "id": "o3",
+     "label": "Law of cosines"
+    }
+   ],
+   "answer": "o2",
+   "hint": "Look for a right angle, then for a side with its opposite angle.",
+   "explain": "Two angles and a side.",
+   "set": {
+    "card": 12,
+    "path": 0,
+    "wr": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Card",
+   "value": "{{card|int}} of 12",
+   "role": "ink"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Decision chart",
+   "tex": "\\text{right angle?}\\to\\text{opposite pair?}",
+   "text": "Then choose the rule."
+  }
+ ],
+ "takeaways": [
+  "Side with its opposite angle: sines. Otherwise: cosines."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

@@ -1,0 +1,557 @@
+{
+ "id": "g10-math-c8-pyramid-3d",
+ "title": "Edge to base angle",
+ "summary": "Find the angle between a slant edge of a square pyramid and its base.",
+ "alt": "Edge to base angle: Find the angle between a slant edge of a square pyramid and its base.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Base side",
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "id": "h",
+   "label": "Height AO",
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "default": 6
+  },
+  {
+   "id": "rot",
+   "label": "Turn (degrees)",
+   "min": 0,
+   "max": 80,
+   "step": 5,
+   "default": 25
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: use half the side",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "ob": "a/sqrt(2)",
+  "ab": "sqrt(h*h+a*a/2)",
+  "ang": "atan(h*sqrt(2)/a)",
+  "wang": "atan(2*h/a)",
+  "c": "cos(rot)",
+  "s": "sin(rot)",
+  "k": "min(52/(a*1.45), 56/(h+a*0.6))",
+  "Y0": "16+k*a*0.32"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "be",
+   "from": [
+    "39+k*((a/2)*c-(0-a/2)*s)",
+    "Y0+k*((0)+((a/2)*s+(0-a/2)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((0-a/2)*c-(0-a/2)*s)",
+    "Y0+k*((0)+((0-a/2)*s+(0-a/2)*c)*0.42)"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "bc",
+   "from": [
+    "39+k*((a/2)*c-(0-a/2)*s)",
+    "Y0+k*((0)+((a/2)*s+(0-a/2)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((a/2)*c-(a/2)*s)",
+    "Y0+k*((0)+((a/2)*s+(a/2)*c)*0.42)"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "cd",
+   "from": [
+    "39+k*((a/2)*c-(a/2)*s)",
+    "Y0+k*((0)+((a/2)*s+(a/2)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((0-a/2)*c-(a/2)*s)",
+    "Y0+k*((0)+((0-a/2)*s+(a/2)*c)*0.42)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "de",
+   "from": [
+    "39+k*((0-a/2)*c-(a/2)*s)",
+    "Y0+k*((0)+((0-a/2)*s+(a/2)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((0-a/2)*c-(0-a/2)*s)",
+    "Y0+k*((0)+((0-a/2)*s+(0-a/2)*c)*0.42)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "ac",
+   "from": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((h)+((0)*s+(0)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((a/2)*c-(a/2)*s)",
+    "Y0+k*((0)+((a/2)*s+(a/2)*c)*0.42)"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "ad",
+   "from": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((h)+((0)*s+(0)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((0-a/2)*c-(a/2)*s)",
+    "Y0+k*((0)+((0-a/2)*s+(a/2)*c)*0.42)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "ae",
+   "from": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((h)+((0)*s+(0)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((0-a/2)*c-(0-a/2)*s)",
+    "Y0+k*((0)+((0-a/2)*s+(0-a/2)*c)*0.42)"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((h)+((0)*s+(0)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((a/2)*c-(0-a/2)*s)",
+    "Y0+k*((0)+((a/2)*s+(0-a/2)*c)*0.42)"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "ao",
+   "from": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((h)+((0)*s+(0)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((0)+((0)*s+(0)*c)*0.42)"
+   ],
+   "role": "good",
+   "strokeWidth": 2.6,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "ob",
+   "from": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((0)+((0)*s+(0)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((a/2)*c-(0-a/2)*s)",
+    "Y0+k*((0)+((a/2)*s+(0-a/2)*c)*0.42)"
+   ],
+   "role": "hi",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "om",
+   "from": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((0)+((0)*s+(0)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((a/2)*c-(0)*s)",
+    "Y0+k*((0)+((a/2)*s+(0)*c)*0.42)"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "wr>0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "am",
+   "from": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((h)+((0)*s+(0)*c)*0.42)"
+   ],
+   "to": [
+    "39+k*((a/2)*c-(0)*s)",
+    "Y0+k*((0)+((a/2)*s+(0)*c)*0.42)"
+   ],
+   "role": "bad",
+   "strokeWidth": 2,
+   "visible": "wr>0.5",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "pO",
+   "at": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((0)+((0)*s+(0)*c)*0.42)"
+   ],
+   "r": 4,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "lA",
+   "at": [
+    "39+k*((0)*c-(0)*s)",
+    "Y0+k*((h)+((0)*s+(0)*c)*0.42)+4"
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lB",
+   "at": [
+    "39+k*((a/2)*c-(0-a/2)*s)+3",
+    "Y0+k*((0)+((a/2)*s+(0-a/2)*c)*0.42)-2"
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lO",
+   "at": [
+    "39+k*((0)*c-(0)*s)-4",
+    "Y0+k*((0)+((0)*s+(0)*c)*0.42)"
+   ],
+   "text": "O",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    39,
+    83
+   ],
+   "text": "side = {{a|int}}, height = {{h|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "av",
+   "at": [
+    39,
+    3
+   ],
+   "text": "angle at B = {{ang|2}}°",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "aq",
+   "at": [
+    39,
+    3
+   ],
+   "text": "angle at B = ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "w",
+   "at": [
+    39,
+    76
+   ],
+   "text": "✗ half side gives {{wang|2}}°",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Edge and its shadow",
+   "text": "The edge AB rises from the base. Its shadow on the base is OB, from the centre O.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "h": 6,
+      "rot": 25,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Half the diagonal",
+   "text": "\\(OB\\) is half the diagonal of the square: \\(\\dfrac{4}{\\sqrt2}\\approx2.83\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "h": 6,
+      "rot": 25,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict** the angle between AB and the base.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "h": 6,
+      "rot": 25,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal",
+   "text": "\\(\\tan\\angle ABO=\\dfrac{AO}{OB}=\\dfrac{6}{2.83}\\), so the angle is about \\(64.76^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "h": 6,
+      "rot": 25,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "Using half the **side** gives \\(71.57^\\circ\\). That is the angle of a face, not of the edge.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "h": 6,
+      "rot": 25,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Change the shape",
+   "text": "A taller pyramid has a steeper edge.",
+   "actions": [
+    {
+     "set": {
+      "a": 4,
+      "h": 10,
+      "rot": 25,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Edge angle",
+   "prompt": "Side \\(4\\), height \\(6\\). Type the angle between the edge and the base.",
+   "answer": 64.76,
+   "hint": "OB is half the diagonal.",
+   "explain": "\\(\\tan^{-1}(6/2.83)\\).",
+   "tolerance": 1,
+   "set": {
+    "a": 4,
+    "h": 6,
+    "hide": 1,
+    "wr": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Find OB",
+   "prompt": "Base side \\(10\\). Type OB (2 d.p.).",
+   "answer": 7.07,
+   "hint": "Half of 10√2.",
+   "explain": "\\(10\\div\\sqrt2\\).",
+   "tolerance": 0.02,
+   "set": {
+    "a": 10,
+    "h": 6,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "OB",
+   "value": "{{ob|2}}",
+   "role": "hi"
+  },
+  {
+   "label": "AB",
+   "value": "{{ab|2}}",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Angle",
+   "value": "{{ang|2}}°",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Edge angle",
+   "tex": "\\tan\\theta=\\dfrac{AO}{OB},\\ OB=\\dfrac{s}{\\sqrt2}",
+   "text": "s is the base side."
+  }
+ ],
+ "takeaways": [
+  "Use half the diagonal, not half the side."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

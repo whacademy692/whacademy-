@@ -1,0 +1,498 @@
+{
+ "id": "g10-math-c9-chord-arc-angle",
+ "title": "Chords, arcs and angles",
+ "summary": "Change central angles and see what stays equal and what doubles.",
+ "alt": "Chords, arcs and angles: Change central angles and see what stays equal and what doubles.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Circle and frame",
+   "color": "#1F3A5F",
+   "text": "The circle and its radii.",
+   "legend": false
+  },
+  "flow": {
+   "label": "First chord / arc",
+   "color": "#0E7C86",
+   "text": "The chord or arc we study.",
+   "legend": true
+  },
+  "good": {
+   "label": "Second chord / perpendicular",
+   "color": "#2E7D32",
+   "text": "The second chord or the perpendicular.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Bisector / wrong idea",
+   "color": "#C0392B",
+   "text": "A bisector, or a mistake to avoid.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Angle 1 (degrees)",
+   "min": 10,
+   "max": 180,
+   "step": 10,
+   "default": 60,
+   "role": "flow"
+  },
+  {
+   "id": "ph",
+   "label": "Angle 2 (degrees)",
+   "min": 10,
+   "max": 180,
+   "step": 10,
+   "default": 60,
+   "role": "good"
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: double angle, double chord",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "c1": "20*sin(th/2)",
+  "c2": "20*sin(ph/2)",
+  "a1": "th/360*2*10*22/7",
+  "a2": "ph/360*2*10*22/7"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "ci",
+   "c": [
+    40,
+    42
+   ],
+   "r": 26,
+   "role": "str",
+   "fill": false,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "arc",
+   "id": "k1",
+   "c": [
+    40,
+    42
+   ],
+   "r": 26,
+   "from": "90-th/2",
+   "to": "90+th/2",
+   "role": "flow",
+   "strokeWidth": 5
+  },
+  {
+   "type": "arc",
+   "id": "k2",
+   "c": [
+    40,
+    42
+   ],
+   "r": 26,
+   "from": "270-ph/2",
+   "to": "270+ph/2",
+   "role": "good",
+   "strokeWidth": 5
+  },
+  {
+   "type": "segment",
+   "id": "r1",
+   "from": [
+    40,
+    42
+   ],
+   "to": [
+    "40+26*cos(90-th/2)",
+    "42+26*sin(90-th/2)"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "r2",
+   "from": [
+    40,
+    42
+   ],
+   "to": [
+    "40+26*cos(90+th/2)",
+    "42+26*sin(90+th/2)"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "r3",
+   "from": [
+    40,
+    42
+   ],
+   "to": [
+    "40+26*cos(270-ph/2)",
+    "42+26*sin(270-ph/2)"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "r4",
+   "from": [
+    40,
+    42
+   ],
+   "to": [
+    "40+26*cos(270+ph/2)",
+    "42+26*sin(270+ph/2)"
+   ],
+   "role": "str",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "h1",
+   "from": [
+    "40+26*cos(90-th/2)",
+    "42+26*sin(90-th/2)"
+   ],
+   "to": [
+    "40+26*cos(90+th/2)",
+    "42+26*sin(90+th/2)"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "h2",
+   "from": [
+    "40+26*cos(270-ph/2)",
+    "42+26*sin(270-ph/2)"
+   ],
+   "to": [
+    "40+26*cos(270+ph/2)",
+    "42+26*sin(270+ph/2)"
+   ],
+   "role": "good",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    40,
+    42
+   ],
+   "r": 5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "a1",
+   "at": [
+    40,
+    48.5
+   ],
+   "text": "{{th|int}}°",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "a2",
+   "at": [
+    40,
+    35.5
+   ],
+   "text": "{{ph|int}}°",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "v1",
+   "at": [
+    40,
+    77
+   ],
+   "text": "chord {{c1|2}}  arc {{a1|2}}",
+   "role": "flow",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vq",
+   "at": [
+    40,
+    77
+   ],
+   "text": "chord 1 = ?",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "v2",
+   "at": [
+    40,
+    9
+   ],
+   "text": "chord {{c2|2}}  arc {{a2|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && wr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "w1",
+   "at": [
+    40,
+    9
+   ],
+   "text": "✗ chord is not 2 × {{c2|2}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  },
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    40,
+    3.5
+   ],
+   "text": "equal angles: equal chords and arcs",
+   "role": "good",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "abs(th-ph)<0.5 && hide<0.5 && wr<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Equal angles",
+   "text": "Both central angles are \\(60^\\circ\\). The chords are \\(10\\) and the arcs are \\(10.48\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 60,
+      "ph": 60,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "The chord at \\(60^\\circ\\) is \\(10\\). **Predict** the chord at \\(120^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 120,
+      "ph": 60,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "At \\(120^\\circ\\) the chord is \\(17.32\\), not \\(20\\). The **arc** does double, from \\(10.48\\) to \\(20.95\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 120,
+      "ph": 60,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Wrong idea",
+   "text": "A chord of \\(20\\) is a diameter. It only fits at \\(180^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 120,
+      "ph": 60,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Diameter",
+   "text": "At \\(180^\\circ\\) the chord is \\(20\\): the diameter.",
+   "actions": [
+    {
+     "set": {
+      "th": 180,
+      "ph": 60,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Chord at 120°",
+   "prompt": "Radius 10. The chord at 60° is 10. Type the chord at 120°.",
+   "answer": 17.32,
+   "hint": "It is 2 × 10 × sin 60°.",
+   "explain": "\\(20\\sin60^\\circ\\approx17.32\\).",
+   "tolerance": 0.05,
+   "set": {
+    "th": 120,
+    "ph": 60,
+    "wr": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "What doubles?",
+   "prompt": "When the central angle doubles, what else doubles?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "The chord"
+    },
+    {
+     "id": "o1",
+     "label": "The arc"
+    },
+    {
+     "id": "o2",
+     "label": "Both"
+    },
+    {
+     "id": "o3",
+     "label": "Neither"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Arc length is a fraction of the circumference.",
+   "explain": "Arc length is proportional to the angle; chord length is not.",
+   "set": {
+    "th": 60,
+    "ph": 60,
+    "wr": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Chord 1",
+   "value": "{{c1|2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Arc 1",
+   "value": "{{a1|2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Chord 2",
+   "value": "{{c2|2}}",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Arc 2",
+   "value": "{{a2|2}}",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Arc length",
+   "tex": "l=\\frac{\\theta}{360^\\circ}\\times 2\\pi r",
+   "text": "Here r = 10 and π = 22/7."
+  }
+ ],
+ "takeaways": [
+  "Equal angles ⇔ equal chords ⇔ equal arcs.",
+  "Doubling the angle doubles the arc, not the chord."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

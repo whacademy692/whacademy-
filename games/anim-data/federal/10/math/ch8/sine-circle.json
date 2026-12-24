@@ -1,0 +1,515 @@
+{
+ "id": "g10-math-c8-sine-circle",
+ "title": "a / sin α is a diameter",
+ "summary": "Move A round the circle: the sine-law ratio stays equal to 2R.",
+ "alt": "a / sin α is a diameter: Move A round the circle: the sine-law ratio stays equal to 2R.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "pos",
+   "label": "Move A round the circle",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "default": 90
+  },
+  {
+   "id": "dia",
+   "label": "Show the diameter BD",
+   "type": "toggle",
+   "default": 0,
+   "group": "Explore"
+  },
+  {
+   "id": "wr",
+   "label": "Claim: α changes as A moves",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "maj": "(pos>210 && pos<330) ? 0 : 1",
+  "al": "(pos>210 && pos<330) ? 120 : 60",
+  "ax": "39+26*cos(pos)",
+  "ay": "42+26*sin(pos)",
+  "ok": "(abs(pos-210)>6 && abs(pos-330)>6) ? 1 : 0",
+  "bx": 16.483339501604597,
+  "by": 28.999999999999996,
+  "cx": 61.516660498395396,
+  "cy": 28.99999999999999,
+  "dx": 61.51666049839541,
+  "dy": 55.0
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c",
+   "c": [
+    39,
+    42
+   ],
+   "r": 26,
+   "role": "flow",
+   "fill": false,
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "bc",
+   "from": [
+    "bx",
+    "by"
+   ],
+   "to": [
+    "cx",
+    "cy"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    "ax",
+    "ay"
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ac",
+   "from": [
+    "ax",
+    "ay"
+   ],
+   "to": [
+    "cx",
+    "cy"
+   ],
+   "role": "str",
+   "strokeWidth": 2.6,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bd",
+   "from": [
+    "bx",
+    "by"
+   ],
+   "to": [
+    "dx",
+    "dy"
+   ],
+   "role": "good",
+   "strokeWidth": 2.6,
+   "visible": "dia>0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "cd",
+   "from": [
+    "cx",
+    "cy"
+   ],
+   "to": [
+    "dx",
+    "dy"
+   ],
+   "role": "good",
+   "strokeWidth": 2,
+   "visible": "dia>0.5",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "A",
+   "at": [
+    "ax",
+    "ay"
+   ],
+   "r": 8,
+   "role": "hi",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "B",
+   "at": [
+    "bx",
+    "by"
+   ],
+   "r": 5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "C",
+   "at": [
+    "cx",
+    "cy"
+   ],
+   "r": 5,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "D",
+   "at": [
+    "dx",
+    "dy"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "dia>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lB",
+   "at": [
+    13,
+    27
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lC",
+   "at": [
+    65,
+    27
+   ],
+   "text": "C",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lD",
+   "at": [
+    65,
+    57
+   ],
+   "text": "D",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "dia>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lA",
+   "at": [
+    "39+31.5*cos(pos)",
+    "42+31.5*sin(pos)"
+   ],
+   "text": "A",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "ok>0.5 && abs(pos-30)>12"
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    39,
+    23
+   ],
+   "text": "a = 8.66",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "r",
+   "at": [
+    39,
+    80
+   ],
+   "text": "a / sin α = 10.00",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rq",
+   "at": [
+    39,
+    80
+   ],
+   "text": "a / sin α = ?",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "av",
+   "at": [
+    39,
+    5
+   ],
+   "text": "α = {{al|int}}°",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "w",
+   "at": [
+    39,
+    73
+   ],
+   "text": "✗ same α on this arc",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A fixed chord",
+   "text": "BC is fixed and the circle has radius \\(R=5\\). The angle at A is \\(\\alpha=60^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "pos": 90,
+      "dia": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Move A",
+   "text": "Drag the slider: A moves along the same arc and \\(\\alpha\\) does **not** change.",
+   "actions": [
+    {
+     "set": {
+      "pos": 140,
+      "dia": 0,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict** the value of \\(\\dfrac{a}{\\sin\\alpha}\\).",
+   "actions": [
+    {
+     "set": {
+      "pos": 90,
+      "dia": 0,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal",
+   "text": "\\(\\dfrac{8.66}{\\sin60^\\circ}=10=2R\\).",
+   "actions": [
+    {
+     "set": {
+      "pos": 90,
+      "dia": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Why",
+   "text": "BD is a diameter, so \\(\\angle BCD=90^\\circ\\) and \\(\\angle D=\\alpha\\). Then \\(\\sin\\alpha=\\dfrac{a}{2R}\\).",
+   "actions": [
+    {
+     "set": {
+      "pos": 90,
+      "dia": 1,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Other arc",
+   "text": "Below BC the angle is \\(180^\\circ-\\alpha=120^\\circ\\), whose sine is the same. The ratio stays \\(10\\).",
+   "actions": [
+    {
+     "set": {
+      "pos": 270,
+      "dia": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "The ratio",
+   "prompt": "\\(R=5\\). Type \\(a\\div\\sin\\alpha\\).",
+   "answer": 10,
+   "hint": "It equals the diameter.",
+   "explain": "\\(2R=10\\).",
+   "tolerance": 0.05,
+   "set": {
+    "pos": 90,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Other arc",
+   "prompt": "A is on the small arc below BC. Type α in degrees.",
+   "answer": 120,
+   "hint": "It is 180° − 60°.",
+   "explain": "Opposite angles of a cyclic quadrilateral add to 180°.",
+   "tolerance": 0.01,
+   "set": {
+    "pos": 270,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "a",
+   "value": "8.66",
+   "role": "bad"
+  },
+  {
+   "label": "α",
+   "value": "{{al|int}}°",
+   "role": "ink"
+  },
+  {
+   "label": "a / sin α",
+   "value": "10.00",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Law of sines",
+   "tex": "\\dfrac{a}{\\sin\\alpha}=2R",
+   "text": "R is the circum-radius."
+  }
+ ],
+ "takeaways": [
+  "Angles on the same arc are equal."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

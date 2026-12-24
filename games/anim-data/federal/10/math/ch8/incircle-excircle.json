@@ -1,0 +1,582 @@
+{
+ "id": "g10-math-c8-incircle-excircle",
+ "title": "Four circles of one triangle",
+ "summary": "See r, R and the three escribed radii for any triangle.",
+ "alt": "Four circles of one triangle: See r, R and the three escribed radii for any triangle.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Side a = BC",
+   "min": 3,
+   "max": 12,
+   "step": 0.5,
+   "default": 8
+  },
+  {
+   "id": "b",
+   "label": "Side b = CA",
+   "min": 3,
+   "max": 12,
+   "step": 0.5,
+   "default": 9
+  },
+  {
+   "id": "c",
+   "label": "Side c = AB",
+   "min": 3,
+   "max": 12,
+   "step": 0.5,
+   "default": 11
+  },
+  {
+   "id": "w",
+   "label": "Circle",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "inscribed r"
+    },
+    {
+     "value": 1,
+     "label": "circumscribed R"
+    },
+    {
+     "value": 2,
+     "label": "escribed r₁"
+    },
+    {
+     "value": 3,
+     "label": "escribed r₂"
+    },
+    {
+     "value": 4,
+     "label": "escribed r₃"
+    }
+   ],
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "S": "(a+b+c)/2",
+  "dq": "max(((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c),0)",
+  "D": "sqrt(dq)",
+  "ok": "(a+b>c+0.01 && b+c>a+0.01 && a+c>b+0.01 && D>=0.5) ? 1 : 0",
+  "xa": "(a*a+c*c-b*b)/(2*a)",
+  "ya": "ok>0.5 ? sqrt(max(c*c-xa*xa,0.0001)) : 1",
+  "D1": "max(D,0.5)",
+  "wa": "w==2 ? 0-a : a",
+  "wb": "w==3 ? 0-b : b",
+  "wc": "w==4 ? 0-c : c",
+  "ox": "w==1 ? a/2 : (wa*xa+wc*a)/(wa+wb+wc)",
+  "oy": "w==1 ? (xa*xa+ya*ya-a*xa)/(2*ya) : wa*ya/(wa+wb+wc)",
+  "r": "D1/S",
+  "Rr": "a*b*c/(4*D1)",
+  "r1": "D1/max(S-a,0.01)",
+  "r2": "D1/max(S-b,0.01)",
+  "r3": "D1/max(S-c,0.01)",
+  "rad": "w==0 ? r : (w==1 ? Rr : (w==2 ? r1 : (w==3 ? r2 : r3)))",
+  "x0": "min(min(0,xa),ox-rad)",
+  "x1": "max(max(a,xa),ox+rad)",
+  "y0": "min(0,oy-rad)",
+  "y1": "max(ya,oy+rad)",
+  "k": "min(64/(x1-x0), 58/(y1-y0))",
+  "Xm": "39-k*(x0+x1)/2",
+  "Ym": "40-k*(y0+y1)/2"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    [
+     "Xm",
+     "Ym"
+    ],
+    [
+     "Xm+k*a",
+     "Ym"
+    ],
+    [
+     "Xm+k*xa",
+     "Ym+k*ya"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2.4,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "cir",
+   "c": [
+    "Xm+k*ox",
+    "Ym+k*oy"
+   ],
+   "r": "k*rad",
+   "role": "flow",
+   "fill": false,
+   "strokeWidth": 2.6,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    "Xm+k*ox",
+    "Ym+k*oy"
+   ],
+   "r": 5,
+   "role": "bad",
+   "layer": "front",
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "h",
+   "at": [
+    39,
+    83
+   ],
+   "text": "a = {{a|1}}, b = {{b|1}}, c = {{c|1}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "no",
+   "at": [
+    39,
+    40
+   ],
+   "text": "not a triangle",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vA",
+   "at": [
+    "Xm+k*xa",
+    "Ym+k*ya+3.5"
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "vB",
+   "at": [
+    "Xm-3",
+    "Ym-2"
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "vC",
+   "at": [
+    "Xm+k*a+3",
+    "Ym-2"
+   ],
+   "text": "C",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "n0",
+   "at": [
+    39,
+    4
+   ],
+   "text": "r = {{r|2}}",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "w==0 && hide<0.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "at": [
+    39,
+    4
+   ],
+   "text": "R = {{Rr|2}}",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "w==1 && hide<0.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "at": [
+    39,
+    4
+   ],
+   "text": "r₁ = {{r1|2}}",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "w==2 && hide<0.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "at": [
+    39,
+    4
+   ],
+   "text": "r₂ = {{r2|2}}",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "w==3 && hide<0.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "n4",
+   "at": [
+    39,
+    4
+   ],
+   "text": "r₃ = {{r3|2}}",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "w==4 && hide<0.5 && ok>0.5"
+  },
+  {
+   "type": "text",
+   "id": "nq",
+   "at": [
+    39,
+    4
+   ],
+   "text": "radius = ?",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Inscribed circle",
+   "text": "The inscribed circle touches all three sides: \\(r=\\dfrac{\\Delta}{S}\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 9,
+      "c": 11,
+      "w": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Circumscribed circle",
+   "text": "This circle passes through all three vertices: \\(R=\\dfrac{abc}{4\\Delta}\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 9,
+      "c": 11,
+      "w": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Escribed circle",
+   "text": "\\(r_1=\\dfrac{\\Delta}{S-a}\\). It touches side a and the other two sides produced.",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 9,
+      "c": 11,
+      "w": 2,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Predict",
+   "text": "Which escribed circle is the biggest here? Answer in **Try it**.",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 9,
+      "c": 11,
+      "w": 2,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Reveal",
+   "text": "The biggest is opposite the longest side, \\(c=11\\): \\(S-c\\) is the smallest.",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 9,
+      "c": 11,
+      "w": 4,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A right triangle",
+   "text": "For \\(3,4,5\\): \\(r=1\\) and \\(R=2.5\\), half of the hypotenuse.",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 4,
+      "c": 5,
+      "w": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Equilateral",
+   "text": "When all sides are equal, \\(R=2r\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 8,
+      "c": 8,
+      "w": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "In-radius",
+   "prompt": "Sides \\(8, 9, 11\\). Type r (2 d.p.).",
+   "answer": 2.54,
+   "hint": "r = Δ ÷ S with S = 14.",
+   "explain": "\\(35.50\\div14\\approx2.54\\).",
+   "tolerance": 0.02,
+   "set": {
+    "a": 8,
+    "b": 9,
+    "c": 11,
+    "w": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Biggest escribed circle",
+   "prompt": "Sides \\(a=8,\\ b=9,\\ c=11\\). Which escribed radius is biggest?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "\\(r_1\\)"
+    },
+    {
+     "id": "o1",
+     "label": "\\(r_2\\)"
+    },
+    {
+     "id": "o2",
+     "label": "\\(r_3\\)"
+    }
+   ],
+   "answer": "o2",
+   "hint": "Which S − side is smallest?",
+   "explain": "\\(r_3\\) is opposite the longest side.",
+   "set": {
+    "a": 8,
+    "b": 9,
+    "c": 11,
+    "w": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "R = 2r",
+   "prompt": "Which triangle has \\(R=2r\\)?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "3, 4, 5"
+    },
+    {
+     "id": "o1",
+     "label": "8, 9, 11"
+    },
+    {
+     "id": "o2",
+     "label": "equilateral"
+    }
+   ],
+   "answer": "o2",
+   "hint": "Try all three.",
+   "explain": "Only the equilateral triangle.",
+   "set": {
+    "w": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Δ",
+   "value": "{{D|2}}",
+   "role": "str",
+   "when": "ok>0.5"
+  },
+  {
+   "label": "r",
+   "value": "{{r|2}}",
+   "role": "flow",
+   "when": "ok>0.5 && hide<0.5"
+  },
+  {
+   "label": "R",
+   "value": "{{Rr|2}}",
+   "role": "flow",
+   "when": "ok>0.5 && hide<0.5"
+  },
+  {
+   "label": "r₁, r₂, r₃",
+   "value": "{{r1|2}}, {{r2|2}}, {{r3|2}}",
+   "role": "good",
+   "when": "ok>0.5 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Radii",
+   "tex": "r=\\dfrac{\\Delta}{S},\\ R=\\dfrac{abc}{4\\Delta},\\ r_1=\\dfrac{\\Delta}{S-a}",
+   "text": "S is half the perimeter."
+  }
+ ],
+ "takeaways": [
+  "The biggest escribed circle is opposite the longest side."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}
