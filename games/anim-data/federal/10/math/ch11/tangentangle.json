@@ -1,0 +1,450 @@
+{
+ "id": "g10-math-c11-tangentangle",
+ "title": "Tangents at a chosen angle",
+ "summary": "Turn the radius and see the angle between the two tangents.",
+ "alt": "Tangents at a chosen angle: Turn the radius and see the angle between the two tangents.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -30,
+   94
+  ],
+  "y": [
+   16,
+   68
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Given",
+   "color": "#1F3A5F",
+   "text": "Circles and given lines.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Construction",
+   "color": "#0E7C86",
+   "text": "Helper lines.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Answer / wrong idea",
+   "color": "#C0392B",
+   "text": "The required line, or a mistake.",
+   "legend": true
+  },
+  "good": {
+   "label": "Points",
+   "color": "#2E7D32",
+   "text": "Important points.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The part to notice.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Angle APC (°)",
+   "min": 20,
+   "max": 120,
+   "step": 5,
+   "default": 30
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "db": "3*cos(th/2)/sin(th/2)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c",
+   "c": [
+    60,
+    42
+   ],
+   "r": 15.6,
+   "role": "str",
+   "strokeWidth": 2.6,
+   "fill": false
+  },
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    60,
+    "42+15.6"
+   ],
+   "to": [
+    60,
+    "42-15.6"
+   ],
+   "role": "str",
+   "strokeWidth": 1.8
+  },
+  {
+   "type": "segment",
+   "id": "pc",
+   "from": [
+    60,
+    42
+   ],
+   "to": [
+    "60+15.6*cos(90+th)",
+    "42+15.6*sin(90+th)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "bx",
+   "from": [
+    60,
+    "42-15.6"
+   ],
+   "to": [
+    "60-15.6/(sin(th/2)/cos(th/2))",
+    "42-15.6"
+   ],
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "cd",
+   "from": [
+    "60+15.6*cos(90+th)",
+    "42+15.6*sin(90+th)"
+   ],
+   "to": [
+    "60-15.6/(sin(th/2)/cos(th/2))",
+    "42-15.6"
+   ],
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "arc",
+   "id": "a1",
+   "c": [
+    60,
+    42
+   ],
+   "r": 6,
+   "from": 90,
+   "to": "90+th",
+   "role": "hi",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "arc",
+   "id": "a2",
+   "c": [
+    "60-15.6/(sin(th/2)/cos(th/2))",
+    "42-15.6"
+   ],
+   "r": 7,
+   "from": 0,
+   "to": "th",
+   "role": "hi",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "point",
+   "id": "p",
+   "at": [
+    60,
+    42
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    60,
+    "42+15.6"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    60,
+    "42-15.6"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "cc",
+   "at": [
+    "60+15.6*cos(90+th)",
+    "42+15.6*sin(90+th)"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "d",
+   "at": [
+    "60-15.6/(sin(th/2)/cos(th/2))",
+    "42-15.6"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "pl",
+   "at": [
+    64,
+    42
+   ],
+   "text": "P",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "al",
+   "at": [
+    60,
+    62
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "bl",
+   "at": [
+    60,
+    22
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "cl",
+   "at": [
+    "60+19.6*cos(90+th)",
+    "42+19.6*sin(90+th)"
+   ],
+   "text": "C",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "dl",
+   "at": [
+    "60-15.6/(sin(th/2)/cos(th/2))",
+    "42-20"
+   ],
+   "text": "D",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Set up",
+   "text": "Circle of radius 3 cm, diameter \\(AB\\), tangent at \\(B\\). Make angle \\(APC\\) at the centre and draw the tangent at \\(C\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 30,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "If angle \\(APC=45^\\circ\\), what is angle \\(BDC\\) between the tangents?",
+   "actions": [
+    {
+     "set": {
+      "th": 45,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "Angle \\(BDC\\) equals angle \\(APC\\). Both are \\(180^\\circ\\) minus angle \\(BPC\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 45,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Right angle",
+   "text": "At \\(90^\\circ\\), \\(PBDC\\) is a square.",
+   "actions": [
+    {
+     "set": {
+      "th": 90,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "For tangents at \\(30^\\circ\\), make angle \\(APC=30^\\circ\\), **not** \\(150^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 30,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Angle",
+   "prompt": "Angle \\(APC=45^\\circ\\). Angle \\(BDC\\)?",
+   "answer": 45,
+   "hint": "Quadrilateral PBDC.",
+   "explain": "\\(360-90-90-135=45^\\circ\\).",
+   "tolerance": 0.01,
+   "set": {
+    "th": 45,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Square",
+   "prompt": "For \\(\\theta=90^\\circ\\), \\(DB\\) in cm?",
+   "answer": 3,
+   "hint": "PBDC is a square.",
+   "explain": "\\(DB=3\\).",
+   "tolerance": 0.01,
+   "set": {
+    "th": 90
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "For 30°",
+   "prompt": "For tangents meeting at \\(30^\\circ\\), angle \\(APC\\) is:",
+   "options": [
+    {
+     "id": "o0",
+     "label": "30°"
+    },
+    {
+     "id": "o1",
+     "label": "150°"
+    },
+    {
+     "id": "o2",
+     "label": "60°"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Compare the two angles.",
+   "explain": "Same as the tangent angle.",
+   "set": {}
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Angle BPC",
+   "value": "{{180-th|0}}°",
+   "role": "str"
+  },
+  {
+   "label": "Angle BDC",
+   "value": "{{th|0}}°",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "DB",
+   "value": "{{db|2}} cm",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Angle rule",
+   "tex": "\\angle BDC=\\angle APC",
+   "text": "θ is the chosen angle."
+  }
+ ],
+ "takeaways": [
+  "Angle between tangents = 180° minus angle between radii."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

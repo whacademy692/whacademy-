@@ -1,0 +1,521 @@
+{
+ "id": "g10-math-c11-outsidepoint",
+ "title": "Tangents from a point",
+ "summary": "The circle on OP as diameter finds the two points of contact.",
+ "alt": "Tangents from a point: The circle on OP as diameter finds the two points of contact.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -10,
+   90
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Given",
+   "color": "#1F3A5F",
+   "text": "Circles and given lines.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Construction",
+   "color": "#0E7C86",
+   "text": "Helper lines.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Answer / wrong idea",
+   "color": "#C0392B",
+   "text": "The required line, or a mistake.",
+   "legend": true
+  },
+  "good": {
+   "label": "Points",
+   "color": "#2E7D32",
+   "text": "Important points.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The part to notice.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "d",
+   "label": "OP (cm)",
+   "min": 2,
+   "max": 9,
+   "step": 0.1,
+   "default": 8
+  },
+  {
+   "id": "st",
+   "label": "Stage",
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "default": 3,
+   "hidden": true
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "L": "sqrt(max(d*d-9,0))",
+  "apb": "2*asin(min(3/d,1))"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c",
+   "c": [
+    14,
+    35
+   ],
+   "r": 21,
+   "role": "str",
+   "strokeWidth": 2.6,
+   "fill": false
+  },
+  {
+   "type": "segment",
+   "id": "op",
+   "from": [
+    14,
+    35
+   ],
+   "to": [
+    "14+7*d",
+    35
+   ],
+   "role": "str",
+   "strokeWidth": 1.8
+  },
+  {
+   "type": "circle",
+   "id": "h",
+   "c": [
+    "14+3.5*d",
+    35
+   ],
+   "r": "3.5*d",
+   "role": "flow",
+   "strokeWidth": 2,
+   "fill": false,
+   "visible": "st>=1 && d>3",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "m",
+   "at": [
+    "14+3.5*d",
+    35
+   ],
+   "r": 4,
+   "role": "flow",
+   "layer": "front",
+   "visible": "st>=1 && d>3"
+  },
+  {
+   "type": "segment",
+   "id": "pa",
+   "from": [
+    "14+7*d",
+    35
+   ],
+   "to": [
+    "14+7*9/max(d,3)",
+    "35+7*3*sqrt(max(d*d-9,0))/max(d,3)"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.2,
+   "visible": "st>=3 && d>3"
+  },
+  {
+   "type": "segment",
+   "id": "pb",
+   "from": [
+    "14+7*d",
+    35
+   ],
+   "to": [
+    "14+7*9/max(d,3)",
+    "35-7*3*sqrt(max(d*d-9,0))/max(d,3)"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.2,
+   "visible": "st>=3 && d>3"
+  },
+  {
+   "type": "segment",
+   "id": "oa",
+   "from": [
+    14,
+    35
+   ],
+   "to": [
+    "14+7*9/max(d,3)",
+    "35+7*3*sqrt(max(d*d-9,0))/max(d,3)"
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "visible": "st>=3 && d>3"
+  },
+  {
+   "type": "segment",
+   "id": "ob",
+   "from": [
+    14,
+    35
+   ],
+   "to": [
+    "14+7*9/max(d,3)",
+    "35-7*3*sqrt(max(d*d-9,0))/max(d,3)"
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "visible": "st>=3 && d>3"
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    "14+7*9/max(d,3)",
+    "35+7*3*sqrt(max(d*d-9,0))/max(d,3)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "st>=2 && d>3"
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    "14+7*9/max(d,3)",
+    "35-7*3*sqrt(max(d*d-9,0))/max(d,3)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "st>=2 && d>3"
+  },
+  {
+   "type": "text",
+   "id": "al",
+   "at": [
+    "14+7*9/max(d,3)",
+    "35+7*3*sqrt(max(d*d-9,0))/max(d,3)+4"
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=2 && d>3"
+  },
+  {
+   "type": "text",
+   "id": "bl",
+   "at": [
+    "14+7*9/max(d,3)",
+    "35-7*3*sqrt(max(d*d-9,0))/max(d,3)-4"
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=2 && d>3"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    14,
+    35
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "p",
+   "at": [
+    "14+7*d",
+    35
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "ol",
+   "at": [
+    10,
+    32
+   ],
+   "text": "O",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "pl",
+   "at": [
+    "14+7*d",
+    31
+   ],
+   "text": "P",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "one",
+   "at": [
+    40,
+    65
+   ],
+   "text": "P on circle: 1 tangent",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "abs(d-3)<0.05"
+  },
+  {
+   "type": "text",
+   "id": "none",
+   "at": [
+    40,
+    65
+   ],
+   "text": "P inside: no tangent",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "d<2.95"
+  },
+  {
+   "type": "segment",
+   "id": "on",
+   "from": [
+    35,
+    14
+   ],
+   "to": [
+    35,
+    56
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "abs(d-3)<0.05"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The problem",
+   "text": "Circle of radius 3 cm and a point \\(P\\) outside. Drawing by eye is not accurate.",
+   "actions": [
+    {
+     "set": {
+      "d": 8,
+      "st": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Circle on OP",
+   "text": "Bisect \\(OP\\) and draw the circle with \\(OP\\) as diameter.",
+   "actions": [
+    {
+     "set": {
+      "d": 8,
+      "st": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Contact points",
+   "text": "It cuts the given circle at \\(A\\) and \\(B\\). Angle \\(OAP\\) is in a semicircle, so it is \\(90^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "d": 8,
+      "st": 2,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Predict",
+   "text": "For \\(OP=5\\) cm, **predict** the length \\(PA\\).",
+   "actions": [
+    {
+     "set": {
+      "d": 5,
+      "st": 2,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Tangents",
+   "text": "Join \\(PA\\) and \\(PB\\). They are equal.",
+   "actions": [
+    {
+     "set": {
+      "d": 8,
+      "st": 3,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Move P",
+   "text": "Bring \\(P\\) on to the circle: one tangent. Inside: none.",
+   "actions": [
+    {
+     "set": {
+      "d": 3,
+      "st": 3,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Tangent length",
+   "prompt": "Radius 3 cm, \\(OP=5\\) cm. \\(PA\\) in cm?",
+   "answer": 4,
+   "hint": "Right triangle OAP.",
+   "explain": "\\(\\sqrt{25-9}=4\\).",
+   "tolerance": 0.01,
+   "set": {
+    "d": 5,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Sixty degrees",
+   "prompt": "For what \\(OP\\) (cm) is angle \\(APB=60^\\circ\\)?",
+   "answer": 6,
+   "hint": "sin 30° = 3 / OP.",
+   "explain": "\\(OP=6\\).",
+   "tolerance": 0.1,
+   "set": {
+    "d": 6
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Inside",
+   "prompt": "How many tangents from a point inside a circle?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "0"
+    },
+    {
+     "id": "o1",
+     "label": "1"
+    },
+    {
+     "id": "o2",
+     "label": "2"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Try d = 2.",
+   "explain": "None.",
+   "set": {}
+  }
+ ],
+ "readouts": [
+  {
+   "label": "PA = PB",
+   "value": "{{L|2}} cm",
+   "role": "bad",
+   "when": "d>=3 && hide<0.5"
+  },
+  {
+   "label": "Angle APB",
+   "value": "{{apb|1}}°",
+   "role": "hi",
+   "when": "d>=3 && hide<0.5"
+  },
+  {
+   "label": "OP",
+   "value": "{{d|1}} cm",
+   "role": "str"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Tangent length",
+   "tex": "PA=\\sqrt{OP^2-r^2}",
+   "text": "Right angle at A."
+  }
+ ],
+ "takeaways": [
+  "Two tangents from an outside point are **equal**."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

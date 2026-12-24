@@ -1,0 +1,608 @@
+{
+ "id": "g10-math-c11-threepoints",
+ "title": "Three points, one circle",
+ "summary": "Move point B and watch the only circle through A, B and C.",
+ "alt": "Three points, one circle: Move point B and watch the only circle through A, B and C.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Given",
+   "color": "#1F3A5F",
+   "text": "Circles and given lines.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Construction",
+   "color": "#0E7C86",
+   "text": "Helper lines.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Answer / wrong idea",
+   "color": "#C0392B",
+   "text": "The required line, or a mistake.",
+   "legend": true
+  },
+  "good": {
+   "label": "Points",
+   "color": "#2E7D32",
+   "text": "Important points.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The part to notice.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "bx",
+   "label": "B across (cm)",
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "default": 4.6
+  },
+  {
+   "id": "by",
+   "label": "B up (cm)",
+   "min": 0,
+   "max": 4,
+   "step": 0.1,
+   "default": 3.2
+  },
+  {
+   "id": "st",
+   "label": "Stage",
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "default": 3,
+   "hidden": true
+  },
+  {
+   "id": "wr",
+   "label": "Use angle bisectors (wrong)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "cy": "(bx*bx+by*by-6*bx)/(2*max(by,0.05))",
+  "R": "hypot(3,cy)",
+  "a": "hypot(6-bx,by)",
+  "c": "hypot(bx,by)",
+  "ix": "(a*0+6*bx+c*6)/(a+6+c)",
+  "iy": "6*by/(a+6+c)",
+  "ri": "hypot(ix,iy)",
+  "ab": "acos(clamp(((0-bx)*(6-bx)+by*by)/max(c*a,0.001),-1,1))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    16,
+    25
+   ],
+   "to": [
+    "16+8*(bx)",
+    "25+8*(by)"
+   ],
+   "role": "str",
+   "strokeWidth": 2.2
+  },
+  {
+   "type": "segment",
+   "id": "bc",
+   "from": [
+    "16+8*(bx)",
+    "25+8*(by)"
+   ],
+   "to": [
+    64,
+    25
+   ],
+   "role": "str",
+   "strokeWidth": 2.2
+  },
+  {
+   "type": "segment",
+   "id": "ca",
+   "from": [
+    64,
+    25
+   ],
+   "to": [
+    16,
+    25
+   ],
+   "role": "str",
+   "strokeWidth": 2.2
+  },
+  {
+   "type": "segment",
+   "id": "bs1",
+   "from": [
+    40,
+    6
+   ],
+   "to": [
+    40,
+    62
+   ],
+   "role": "flow",
+   "strokeWidth": 2,
+   "visible": "st>=2 && by>0.04 && wr<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "bs2",
+   "from": [
+    "16+8*((bx+6)/2)",
+    "25+8*(by/2)"
+   ],
+   "to": [
+    40,
+    "25+8*(cy)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2,
+   "visible": "st>=2 && by>0.04 && wr<0.5",
+   "dash": true
+  },
+  {
+   "type": "circle",
+   "id": "cc",
+   "c": [
+    40,
+    "25+8*(cy)"
+   ],
+   "r": "8*R",
+   "role": "bad",
+   "strokeWidth": 3,
+   "fill": false,
+   "visible": "st>=3 && by>0.04 && wr<0.5 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "oa",
+   "from": [
+    40,
+    "25+8*(cy)"
+   ],
+   "to": [
+    16,
+    25
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "visible": "st>=3 && by>0.04 && wr<0.5 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ob",
+   "from": [
+    40,
+    "25+8*(cy)"
+   ],
+   "to": [
+    "16+8*(bx)",
+    "25+8*(by)"
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "visible": "st>=3 && by>0.04 && wr<0.5 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "oc",
+   "from": [
+    40,
+    "25+8*(cy)"
+   ],
+   "to": [
+    64,
+    25
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "visible": "st>=3 && by>0.04 && wr<0.5 && hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    40,
+    "25+8*(cy)"
+   ],
+   "r": 5,
+   "role": "bad",
+   "layer": "front",
+   "visible": "st>=2 && by>0.04 && wr<0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ol",
+   "at": [
+    43,
+    "25+8*(cy)-2"
+   ],
+   "text": "O",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=2 && by>0.04 && wr<0.5 && hide<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ic",
+   "c": [
+    "16+8*(ix)",
+    "25+8*(iy)"
+   ],
+   "r": "8*ri",
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "fill": false,
+   "visible": "wr>0.5 && by>0.04"
+  },
+  {
+   "type": "point",
+   "id": "io",
+   "at": [
+    "16+8*(ix)",
+    "25+8*(iy)"
+   ],
+   "r": 5,
+   "role": "bad",
+   "layer": "front",
+   "visible": "wr>0.5 && by>0.04"
+  },
+  {
+   "type": "text",
+   "id": "wm",
+   "at": [
+    40,
+    16
+   ],
+   "text": "misses B and C",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5 && by>0.04 && abs(bx-3)>0.05"
+  },
+  {
+   "type": "text",
+   "id": "col",
+   "at": [
+    40,
+    45
+   ],
+   "text": "collinear: no circle",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "by<0.05"
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    16,
+    25
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "c",
+   "at": [
+    64,
+    25
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    "16+8*(bx)",
+    "25+8*(by)"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "al",
+   "at": [
+    12,
+    22
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "cl",
+   "at": [
+    68,
+    22
+   ],
+   "text": "C",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "bl",
+   "at": [
+    "16+8*(bx)",
+    "25+8*(by)+4"
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Three points",
+   "text": "Take three points **not on one line**. Where is a point equally far from all three?",
+   "actions": [
+    {
+     "set": {
+      "bx": 4.6,
+      "by": 3.2,
+      "st": 0,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Join them",
+   "text": "Join them to make a triangle.",
+   "actions": [
+    {
+     "set": {
+      "bx": 4.6,
+      "by": 3.2,
+      "st": 1,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Right bisectors",
+   "text": "Every point on the right bisector of \\(AC\\) is equally far from \\(A\\) and \\(C\\). Do the same for \\(BC\\). **Predict** the centre.",
+   "actions": [
+    {
+     "set": {
+      "bx": 4.6,
+      "by": 3.2,
+      "st": 2,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The circle",
+   "text": "The two bisectors meet at \\(O\\). \\(OA=OB=OC\\), so one circle passes through all three.",
+   "actions": [
+    {
+     "set": {
+      "bx": 4.6,
+      "by": 3.2,
+      "st": 3,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s4",
+   "title": "Right angle case",
+   "text": "At \\(B(3,3)\\) the angle \\(B\\) is \\(90^\\circ\\) and \\(O\\) lies **on** \\(AC\\).",
+   "actions": [
+    {
+     "set": {
+      "bx": 3,
+      "by": 3,
+      "st": 3,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "Angle bisectors meet at the incentre. A circle centred there does **not** pass through all corners.",
+   "actions": [
+    {
+     "set": {
+      "bx": 4.6,
+      "by": 3.2,
+      "st": 3,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s6",
+   "title": "No circle",
+   "text": "If \\(B\\) comes down on \\(AC\\), the bisectors are parallel. There is **no** circle.",
+   "actions": [
+    {
+     "set": {
+      "bx": 4.6,
+      "by": 0,
+      "st": 3,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Radius",
+   "prompt": "\\(A(0,0)\\), \\(B(3,3)\\), \\(C(6,0)\\). Radius in cm?",
+   "answer": 3,
+   "hint": "The centre is the middle of AC.",
+   "explain": "\\(AC=6\\) is a diameter, so \\(R=3\\).",
+   "tolerance": 0.01,
+   "set": {
+    "bx": 3,
+    "by": 3,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Angle at B",
+   "prompt": "When \\(O\\) lies on \\(AC\\), how many degrees is angle \\(B\\)?",
+   "answer": 90,
+   "hint": "AC is then a diameter.",
+   "explain": "Angle in a semicircle is \\(90^\\circ\\).",
+   "tolerance": 1,
+   "set": {
+    "bx": 3,
+    "by": 3
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Which lines?",
+   "prompt": "Which lines meet at the centre of the circle through the corners?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Angle bisectors"
+    },
+    {
+     "id": "o1",
+     "label": "Right bisectors of the sides"
+    },
+    {
+     "id": "o2",
+     "label": "Medians"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Equal distance from two points.",
+   "explain": "Right bisectors of the sides.",
+   "set": {}
+  }
+ ],
+ "readouts": [
+  {
+   "label": "OA = OB = OC",
+   "value": "{{R|2}} cm",
+   "role": "bad",
+   "when": "by>0.04 && hide<0.5"
+  },
+  {
+   "label": "Angle B",
+   "value": "{{ab|1}}°",
+   "role": "hi"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Centre",
+   "tex": "OA=OB=OC",
+   "text": "O lies on the right bisector of every side."
+  }
+ ],
+ "takeaways": [
+  "Three non-collinear points fix **exactly one** circle."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ],
+ "handles": [
+  {
+   "at": [
+    "16+8*(bx)",
+    "25+8*(by)"
+   ],
+   "drag": {
+    "bx": "(px-16)/8",
+    "by": "(py-25)/8"
+   },
+   "role": "good",
+   "label": "Drag point B"
+  }
+ ]
+}
