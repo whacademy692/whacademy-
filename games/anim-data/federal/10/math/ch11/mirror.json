@@ -1,0 +1,417 @@
+{
+ "id": "g10-math-c11-mirror",
+ "title": "Mirror on a wire",
+ "summary": "Use tangent and radius at right angles to find the hook height.",
+ "alt": "Mirror on a wire: Use tangent and radius at right angles to find the hook height.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Given",
+   "color": "#1F3A5F",
+   "text": "Circles and given lines.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Construction",
+   "color": "#0E7C86",
+   "text": "Helper lines.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Answer / wrong idea",
+   "color": "#C0392B",
+   "text": "The required line, or a mistake.",
+   "legend": true
+  },
+  "good": {
+   "label": "Points",
+   "color": "#2E7D32",
+   "text": "Important points.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The part to notice.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "Mirror radius (cm)",
+   "min": 10,
+   "max": 24,
+   "step": 1,
+   "default": 20
+  },
+  {
+   "id": "w",
+   "label": "Wire length (cm)",
+   "min": 20,
+   "max": 60,
+   "step": 0.2,
+   "default": 30
+  },
+  {
+   "id": "st",
+   "label": "Stage",
+   "min": 0,
+   "max": 2,
+   "step": 1,
+   "default": 2,
+   "hidden": true
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "hw": "w/2",
+  "oh": "hypot(r,w/2)",
+  "ht": "oh-r"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "m",
+   "c": [
+    40,
+    28
+   ],
+   "r": "r",
+   "role": "str",
+   "strokeWidth": 3,
+   "fill": false
+  },
+  {
+   "type": "segment",
+   "id": "w1",
+   "from": [
+    40,
+    "28+oh"
+   ],
+   "to": [
+    "40-r*sqrt(max(1-(r/oh)*(r/oh),0))",
+    "28+r*r/oh"
+   ],
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "w2",
+   "from": [
+    40,
+    "28+oh"
+   ],
+   "to": [
+    "40+r*sqrt(max(1-(r/oh)*(r/oh),0))",
+    "28+r*r/oh"
+   ],
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "r1",
+   "from": [
+    40,
+    28
+   ],
+   "to": [
+    "40-r*sqrt(max(1-(r/oh)*(r/oh),0))",
+    "28+r*r/oh"
+   ],
+   "role": "flow",
+   "strokeWidth": 2,
+   "visible": "st>=1"
+  },
+  {
+   "type": "segment",
+   "id": "r2",
+   "from": [
+    40,
+    28
+   ],
+   "to": [
+    "40+r*sqrt(max(1-(r/oh)*(r/oh),0))",
+    "28+r*r/oh"
+   ],
+   "role": "flow",
+   "strokeWidth": 2,
+   "visible": "st>=1"
+  },
+  {
+   "type": "segment",
+   "id": "oh",
+   "from": [
+    40,
+    28
+   ],
+   "to": [
+    40,
+    "28+oh"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.4,
+   "visible": "st>=2",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    40,
+    28
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "h",
+   "at": [
+    40,
+    "28+oh"
+   ],
+   "r": 6,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    "40-r*sqrt(max(1-(r/oh)*(r/oh),0))",
+    "28+r*r/oh"
+   ],
+   "r": 4,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    "40+r*sqrt(max(1-(r/oh)*(r/oh),0))",
+    "28+r*r/oh"
+   ],
+   "r": 4,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "ol",
+   "at": [
+    40,
+    24
+   ],
+   "text": "O",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "hl",
+   "at": [
+    40,
+    "32+oh"
+   ],
+   "text": "H",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "ql",
+   "at": [
+    40,
+    4
+   ],
+   "text": "height = {{ht|2}} cm",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "qq",
+   "at": [
+    40,
+    4
+   ],
+   "text": "height = ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The mirror",
+   "text": "Radius 20 cm, hook \\(H\\), and a 30 cm wire made of **two tangent parts** of 15 cm.",
+   "actions": [
+    {
+     "set": {
+      "r": 20,
+      "w": 30,
+      "st": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Right angles",
+   "text": "A radius to the contact point is perpendicular to the tangent.",
+   "actions": [
+    {
+     "set": {
+      "r": 20,
+      "w": 30,
+      "st": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict** the height of the hook above the top of the mirror.",
+   "actions": [
+    {
+     "set": {
+      "r": 20,
+      "w": 30,
+      "st": 2,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Solve",
+   "text": "\\(OH=\\sqrt{20^2+15^2}=25\\), so the height is \\(25-20=5\\) cm. It is **not** 15 cm.",
+   "actions": [
+    {
+     "set": {
+      "r": 20,
+      "w": 30,
+      "st": 2,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Longer wire",
+   "text": "A longer wire lifts the hook.",
+   "actions": [
+    {
+     "set": {
+      "r": 20,
+      "w": 39.2,
+      "st": 2,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Height",
+   "prompt": "\\(r=20\\), wire 30. Height in cm?",
+   "answer": 5,
+   "hint": "OH² = 20² + 15²",
+   "explain": "\\(25-20=5\\).",
+   "tolerance": 0.01,
+   "set": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Wire for 8 cm",
+   "prompt": "\\(r=20\\). What wire length gives height 8 cm?",
+   "answer": 39.19,
+   "hint": "OH = 28.",
+   "explain": "\\(2\\sqrt{28^2-20^2}=39.19\\).",
+   "tolerance": 1,
+   "set": {
+    "w": 39.2
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "One wire part",
+   "value": "{{hw|1}} cm",
+   "role": "bad"
+  },
+  {
+   "label": "OH",
+   "value": "{{oh|2}} cm",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Height",
+   "tex": "h=\\sqrt{r^2+(\\tfrac{w}{2})^2}-r",
+   "text": "w is the total wire."
+  }
+ ],
+ "takeaways": [
+  "Tangent ⟂ radius gives a right triangle."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

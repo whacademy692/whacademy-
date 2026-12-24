@@ -1,0 +1,440 @@
+{
+ "id": "g10-math-c11-intersecting",
+ "title": "Is it really a tangent?",
+ "summary": "Compare the printed steps with the exact method for cutting circles.",
+ "alt": "Is it really a tangent?: Compare the printed steps with the exact method for cutting circles.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Given",
+   "color": "#1F3A5F",
+   "text": "Circles and given lines.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Construction",
+   "color": "#0E7C86",
+   "text": "Helper lines.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Answer / wrong idea",
+   "color": "#C0392B",
+   "text": "The required line, or a mistake.",
+   "legend": true
+  },
+  "good": {
+   "label": "Points",
+   "color": "#2E7D32",
+   "text": "Important points.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The part to notice.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "d",
+   "label": "Distance AB (cm)",
+   "min": 2.5,
+   "max": 5.5,
+   "step": 0.1,
+   "default": 4
+  },
+  {
+   "id": "bk",
+   "label": "Book steps line",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "ex",
+   "label": "Exact method line",
+   "type": "toggle",
+   "default": 1
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "x": "(d*d+9-6.25)/(2*d)",
+  "ey": "sqrt(max(x*(d-x),0))",
+  "q": "ey",
+  "a1": "(9+x*x+ey*ey-q*q)/(2*hypot(x,ey))",
+  "h1": "sqrt(max(9-a1*a1,0))",
+  "ux": "x/hypot(x,ey)",
+  "uy": "ey/hypot(x,ey)",
+  "gx": "a1*ux-h1*uy",
+  "gy": "a1*uy+h1*ux",
+  "ex2": "d-x",
+  "l2": "hypot(ex2,ey)",
+  "a2": "(6.25+l2*l2-q*q)/(2*l2)",
+  "h2": "sqrt(max(6.25-a2*a2,0))",
+  "vx": "(x-d)/l2",
+  "vy": "ey/l2",
+  "hx": "d+a2*vx+h2*vy",
+  "hy": "a2*vy-h2*vx",
+  "miss": "3-abs((hx-gx)*gy-(hy-gy)*gx)/hypot(hx-gx,hy-gy)"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "a",
+   "c": [
+    22,
+    26
+   ],
+   "r": 21,
+   "role": "str",
+   "strokeWidth": 2.6,
+   "fill": false
+  },
+  {
+   "type": "circle",
+   "id": "b",
+   "c": [
+    "22+7*d",
+    26
+   ],
+   "r": 17.5,
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "fill": false
+  },
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    22,
+    26
+   ],
+   "to": [
+    "22+7*d",
+    26
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "bkl",
+   "from": [
+    "(22+7*gx)+-2.5*((22+7*hx)-(22+7*gx))",
+    "(26+7*gy)+-2.5*((26+7*hy)-(26+7*gy))"
+   ],
+   "to": [
+    "(22+7*gx)+3.5*((22+7*hx)-(22+7*gx))",
+    "(26+7*gy)+3.5*((26+7*hy)-(26+7*gy))"
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "visible": "bk>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "exl",
+   "from": [
+    "(22+7*3*((0.5)/d))+-0.45*((22+7*d+7*2.5*((0.5)/d))-(22+7*3*((0.5)/d)))",
+    "(26+7*3*sqrt(max(1-(0.5/d)*(0.5/d),0)))+-0.45*((26+7*2.5*sqrt(max(1-(0.5/d)*(0.5/d),0)))-(26+7*3*sqrt(max(1-(0.5/d)*(0.5/d),0))))"
+   ],
+   "to": [
+    "(22+7*3*((0.5)/d))+1.45*((22+7*d+7*2.5*((0.5)/d))-(22+7*3*((0.5)/d)))",
+    "(26+7*3*sqrt(max(1-(0.5/d)*(0.5/d),0)))+1.45*((26+7*2.5*sqrt(max(1-(0.5/d)*(0.5/d),0)))-(26+7*3*sqrt(max(1-(0.5/d)*(0.5/d),0))))"
+   ],
+   "role": "good",
+   "strokeWidth": 2.6,
+   "visible": "ex>0.5"
+  },
+  {
+   "type": "point",
+   "id": "g",
+   "at": [
+    "22+7*gx",
+    "26+7*gy"
+   ],
+   "r": 4,
+   "role": "bad",
+   "layer": "front",
+   "visible": "bk>0.5"
+  },
+  {
+   "type": "point",
+   "id": "h",
+   "at": [
+    "22+7*hx",
+    "26+7*hy"
+   ],
+   "r": 4,
+   "role": "bad",
+   "layer": "front",
+   "visible": "bk>0.5"
+  },
+  {
+   "type": "point",
+   "id": "pa",
+   "at": [
+    22,
+    26
+   ],
+   "r": 4,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "pb",
+   "at": [
+    "22+7*d",
+    26
+   ],
+   "r": 4,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "al",
+   "at": [
+    22,
+    22
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "bl",
+   "at": [
+    "22+7*d",
+    22
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "bad",
+   "at": [
+    40,
+    60
+   ],
+   "text": "book line CUTS the circle",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "bk>0.5 && miss>0.01 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ok",
+   "at": [
+    40,
+    60
+   ],
+   "text": "book line almost touches",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "bk>0.5 && miss<=0.01 && hide<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two methods",
+   "text": "Circles of radii 3 and 2.5 cm that cut each other. One line comes from the printed steps, one from the **difference of radii** method.",
+   "actions": [
+    {
+     "set": {
+      "d": 4,
+      "bk": 1,
+      "ex": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Which line is an exact tangent for every distance?",
+   "actions": [
+    {
+     "set": {
+      "d": 4,
+      "bk": 1,
+      "ex": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Check closely",
+   "text": "At \\(d=2.5\\) the book line clearly cuts the big circle.",
+   "actions": [
+    {
+     "set": {
+      "d": 2.5,
+      "bk": 1,
+      "ex": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "It hides well",
+   "text": "At \\(d=4\\) the error is only about 0.01 cm, so it **looks** right.",
+   "actions": [
+    {
+     "set": {
+      "d": 4,
+      "bk": 1,
+      "ex": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Special case",
+   "text": "Only near \\(d=5.5\\) (touching) is the miss zero.",
+   "actions": [
+    {
+     "set": {
+      "d": 5.5,
+      "bk": 1,
+      "ex": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Which is exact?",
+   "prompt": "Which method gives a true tangent for every \\(d\\)?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Book steps"
+    },
+    {
+     "id": "o1",
+     "label": "Difference of radii"
+    },
+    {
+     "id": "o2",
+     "label": "Both"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Move d and watch.",
+   "explain": "The difference of radii method.",
+   "set": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "The miss",
+   "prompt": "\\(d=2.5\\) cm. By how many cm does the book line miss? (2 decimals)",
+   "answer": 0.93,
+   "hint": "Read the value.",
+   "explain": "About 0.93 cm.",
+   "tolerance": 0.02,
+   "set": {
+    "d": 2.5
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Zero miss",
+   "prompt": "At which \\(d\\) (cm) is the miss zero?",
+   "answer": 5.5,
+   "hint": "Circles just touch.",
+   "explain": "\\(d=R+r=5.5\\).",
+   "tolerance": 0.05,
+   "set": {
+    "d": 5.5
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Book line miss",
+   "value": "{{miss|3}} cm",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Exact line miss",
+   "value": "0.000 cm",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Exact method",
+   "tex": "r_{helper}=R-r",
+   "text": "Same as direct common tangents."
+  }
+ ],
+ "takeaways": [
+  "A line that **looks** tangent may not be one."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

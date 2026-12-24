@@ -1,0 +1,441 @@
+{
+ "id": "g10-math-c11-commontangents",
+ "title": "How many common tangents?",
+ "summary": "Slide one circle towards the other and count.",
+ "alt": "How many common tangents?: Slide one circle towards the other and count.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Given",
+   "color": "#1F3A5F",
+   "text": "Circles and given lines.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Construction",
+   "color": "#0E7C86",
+   "text": "Helper lines.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Answer / wrong idea",
+   "color": "#C0392B",
+   "text": "The required line, or a mistake.",
+   "legend": true
+  },
+  "good": {
+   "label": "Points",
+   "color": "#2E7D32",
+   "text": "Important points.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The part to notice.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "d",
+   "label": "Distance AB (cm)",
+   "min": 0,
+   "max": 8,
+   "step": 0.1,
+   "default": 7
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "n": "abs(d-5)<0.05 ? 3 : (d>5 ? 4 : (abs(d-1)<0.05 ? 1 : (d>1 ? 2 : 0)))",
+  "ld": "sqrt(max(d*d-1,0))",
+  "lt": "sqrt(max(d*d-25,0))"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "a",
+   "c": [
+    24,
+    35
+   ],
+   "r": 15,
+   "role": "str",
+   "strokeWidth": 2.6,
+   "fill": false
+  },
+  {
+   "type": "circle",
+   "id": "b",
+   "c": [
+    "24+5*d",
+    35
+   ],
+   "r": 10,
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "fill": false
+  },
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    24,
+    35
+   ],
+   "to": [
+    "24+5*d",
+    35
+   ],
+   "role": "str",
+   "strokeWidth": 1.4,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "d1",
+   "from": [
+    "(24+15*(1/max(d,1)))-0.35*((24+5*d+1*10*(1/max(d,1)))-(24+15*(1/max(d,1))))",
+    "(35+15*(1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0))))-0.35*((35+1*10*(1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0))))-(35+15*(1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0)))))"
+   ],
+   "to": [
+    "(24+5*d+1*10*(1/max(d,1)))+0.35*((24+5*d+1*10*(1/max(d,1)))-(24+15*(1/max(d,1))))",
+    "(35+1*10*(1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0))))+0.35*((35+1*10*(1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0))))-(35+15*(1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0)))))"
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "visible": "d>1.05 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "d2",
+   "from": [
+    "(24+15*(1/max(d,1)))-0.35*((24+5*d+1*10*(1/max(d,1)))-(24+15*(1/max(d,1))))",
+    "(35+15*(-1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0))))-0.35*((35+1*10*(-1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0))))-(35+15*(-1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0)))))"
+   ],
+   "to": [
+    "(24+5*d+1*10*(1/max(d,1)))+0.35*((24+5*d+1*10*(1/max(d,1)))-(24+15*(1/max(d,1))))",
+    "(35+1*10*(-1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0))))+0.35*((35+1*10*(-1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0))))-(35+15*(-1*sqrt(max(1-(1/max(d,1))*(1/max(d,1)),0)))))"
+   ],
+   "role": "bad",
+   "strokeWidth": 2.6,
+   "visible": "d>1.05 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "t1",
+   "from": [
+    "(24+15*(5/max(d,5)))-0.35*((24+5*d+-1*10*(5/max(d,5)))-(24+15*(5/max(d,5))))",
+    "(35+15*(1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0))))-0.35*((35+-1*10*(1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0))))-(35+15*(1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0)))))"
+   ],
+   "to": [
+    "(24+5*d+-1*10*(5/max(d,5)))+0.35*((24+5*d+-1*10*(5/max(d,5)))-(24+15*(5/max(d,5))))",
+    "(35+-1*10*(1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0))))+0.35*((35+-1*10*(1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0))))-(35+15*(1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0)))))"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.6,
+   "visible": "d>5.05 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "t2",
+   "from": [
+    "(24+15*(5/max(d,5)))-0.35*((24+5*d+-1*10*(5/max(d,5)))-(24+15*(5/max(d,5))))",
+    "(35+15*(-1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0))))-0.35*((35+-1*10*(-1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0))))-(35+15*(-1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0)))))"
+   ],
+   "to": [
+    "(24+5*d+-1*10*(5/max(d,5)))+0.35*((24+5*d+-1*10*(5/max(d,5)))-(24+15*(5/max(d,5))))",
+    "(35+-1*10*(-1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0))))+0.35*((35+-1*10*(-1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0))))-(35+15*(-1*sqrt(max(1-(5/max(d,5))*(5/max(d,5)),0)))))"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.6,
+   "visible": "d>5.05 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "one5",
+   "from": [
+    39,
+    14
+   ],
+   "to": [
+    39,
+    56
+   ],
+   "role": "hi",
+   "strokeWidth": 2.8,
+   "visible": "abs(d-5)<0.05 && hide<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "one1",
+   "from": [
+    39,
+    16
+   ],
+   "to": [
+    39,
+    54
+   ],
+   "role": "bad",
+   "strokeWidth": 2.8,
+   "visible": "abs(d-1)<0.05 && hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "pa",
+   "at": [
+    24,
+    35
+   ],
+   "r": 4,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "pb",
+   "at": [
+    "24+5*d",
+    35
+   ],
+   "r": 4,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "al",
+   "at": [
+    24,
+    31
+   ],
+   "text": "A",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "bl",
+   "at": [
+    "24+5*d",
+    39
+   ],
+   "text": "B",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "cnt",
+   "at": [
+    40,
+    66
+   ],
+   "text": "tangents: {{n|0}}",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cq",
+   "at": [
+    40,
+    66
+   ],
+   "text": "tangents: ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Far apart",
+   "text": "Radii 3 cm and 2 cm, far apart: **2 direct** (red) and **2 transverse** (amber).",
+   "actions": [
+    {
+     "set": {
+      "d": 7,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "At \\(d=5\\) the circles touch outside. **Predict** the number of common tangents.",
+   "actions": [
+    {
+     "set": {
+      "d": 5,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Touching outside",
+   "text": "The two transverse tangents merge into one: **3** tangents.",
+   "actions": [
+    {
+     "set": {
+      "d": 5,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Cutting",
+   "text": "For \\(1<d<5\\) only the two direct tangents remain.",
+   "actions": [
+    {
+     "set": {
+      "d": 3,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Touching inside",
+   "text": "At \\(d=1\\) there is **1** tangent.",
+   "actions": [
+    {
+     "set": {
+      "d": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  },
+  {
+   "id": "s5",
+   "title": "Inside",
+   "text": "Below \\(d=1\\) one circle is inside the other: **none**.",
+   "actions": [
+    {
+     "set": {
+      "d": 0.5,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "At d = 5",
+   "prompt": "Radii 3 and 2 cm, \\(d=5\\) cm. How many common tangents?",
+   "answer": 3,
+   "hint": "They touch once.",
+   "explain": "2 direct and 1 at the contact point.",
+   "tolerance": 0.01,
+   "set": {
+    "d": 5,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Length",
+   "prompt": "\\(d=7\\): length of a direct common tangent (cm)?",
+   "answer": 6.93,
+   "hint": "√(d² − (R−r)²)",
+   "explain": "\\(\\sqrt{48}=6.93\\).",
+   "tolerance": 0.02,
+   "set": {
+    "d": 7
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Exactly one",
+   "prompt": "Which \\(d\\) (cm) gives exactly one tangent?",
+   "answer": 1,
+   "hint": "Touching inside.",
+   "explain": "\\(d=R-r=1\\).",
+   "tolerance": 0.05,
+   "set": {
+    "d": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Direct length",
+   "value": "{{ld|2}} cm",
+   "role": "bad",
+   "when": "d>=1 && hide<0.5"
+  },
+  {
+   "label": "Transverse length",
+   "value": "{{lt|2}} cm",
+   "role": "hi",
+   "when": "d>=5 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Lengths",
+   "tex": "\\sqrt{d^2-(R-r)^2},\\;\\sqrt{d^2-(R+r)^2}",
+   "text": "Direct, then transverse."
+  }
+ ],
+ "takeaways": [
+  "4, 3, 2, 1, 0 tangents, by distance."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

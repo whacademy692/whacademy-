@@ -1,0 +1,470 @@
+{
+ "id": "g10-math-c11-belt",
+ "title": "Belt on two pulleys",
+ "summary": "Split a belt into two tangents and two arcs.",
+ "alt": "Belt on two pulleys: Split a belt into two tangents and two arcs.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Given",
+   "color": "#1F3A5F",
+   "text": "Circles and given lines.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Construction",
+   "color": "#0E7C86",
+   "text": "Helper lines.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Answer / wrong idea",
+   "color": "#C0392B",
+   "text": "The required line, or a mistake.",
+   "legend": true
+  },
+  "good": {
+   "label": "Points",
+   "color": "#2E7D32",
+   "text": "Important points.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The part to notice.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "R",
+   "label": "Big radius (in)",
+   "min": 8,
+   "max": 16,
+   "step": 1,
+   "default": 14
+  },
+  {
+   "id": "r",
+   "label": "Small radius (in)",
+   "min": 4,
+   "max": 8,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "id": "d",
+   "label": "Distance of centres (in)",
+   "min": 24,
+   "max": 40,
+   "step": 2,
+   "default": 28
+  },
+  {
+   "id": "st",
+   "label": "Stage",
+   "min": 0,
+   "max": 2,
+   "step": 1,
+   "default": 2,
+   "hidden": true
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "al": "acos(clamp((R-r)/d,-1,1))",
+  "Ls": "sqrt(max(d*d-(R-r)*(R-r),0))",
+  "AB": "(360-2*al)/360*2*pi*R",
+  "AS": "2*al/360*2*pi*r",
+  "Lt": "2*Ls+AB+AS"
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "p1",
+   "c": [
+    18,
+    36
+   ],
+   "r": "0.9*r",
+   "role": "str",
+   "strokeWidth": 1.6,
+   "fill": false
+  },
+  {
+   "type": "circle",
+   "id": "p2",
+   "c": [
+    "18+0.9*d",
+    36
+   ],
+   "r": "0.9*R",
+   "role": "str",
+   "strokeWidth": 1.6,
+   "fill": false
+  },
+  {
+   "type": "segment",
+   "id": "cl",
+   "from": [
+    18,
+    36
+   ],
+   "to": [
+    "18+0.9*d",
+    36
+   ],
+   "role": "flow",
+   "strokeWidth": 1.6,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "s1",
+   "from": [
+    "18+0.9*r*(0-(R-r)/d)",
+    "36+1*0.9*r*sqrt(max(1-((R-r)/d)*((R-r)/d),0))"
+   ],
+   "to": [
+    "18+0.9*d+0.9*R*(0-(R-r)/d)",
+    "36+1*0.9*R*sqrt(max(1-((R-r)/d)*((R-r)/d),0))"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.4,
+   "visible": "st>=1"
+  },
+  {
+   "type": "segment",
+   "id": "s2",
+   "from": [
+    "18+0.9*r*(0-(R-r)/d)",
+    "36+-1*0.9*r*sqrt(max(1-((R-r)/d)*((R-r)/d),0))"
+   ],
+   "to": [
+    "18+0.9*d+0.9*R*(0-(R-r)/d)",
+    "36+-1*0.9*R*sqrt(max(1-((R-r)/d)*((R-r)/d),0))"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.4,
+   "visible": "st>=1"
+  },
+  {
+   "type": "arc",
+   "id": "w1",
+   "c": [
+    18,
+    36
+   ],
+   "r": "0.9*r",
+   "from": "al",
+   "to": "360-al",
+   "role": "hi",
+   "strokeWidth": 3.6,
+   "visible": "st>=2"
+  },
+  {
+   "type": "arc",
+   "id": "w2",
+   "c": [
+    "18+0.9*d",
+    36
+   ],
+   "r": "0.9*R",
+   "from": "0-al",
+   "to": "al",
+   "role": "flow",
+   "strokeWidth": 3.6,
+   "visible": "st>=2"
+  },
+  {
+   "type": "segment",
+   "id": "r1",
+   "from": [
+    18,
+    36
+   ],
+   "to": [
+    "18+0.9*r*(0-(R-r)/d)",
+    "36+1*0.9*r*sqrt(max(1-((R-r)/d)*((R-r)/d),0))"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "segment",
+   "id": "r2",
+   "from": [
+    "18+0.9*d",
+    36
+   ],
+   "to": [
+    "18+0.9*d+0.9*R*(0-(R-r)/d)",
+    "36+1*0.9*R*sqrt(max(1-((R-r)/d)*((R-r)/d),0))"
+   ],
+   "role": "str",
+   "strokeWidth": 1.4
+  },
+  {
+   "type": "point",
+   "id": "da",
+   "at": [
+    18,
+    36
+   ],
+   "r": 4,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "db",
+   "at": [
+    "18+0.9*d",
+    36
+   ],
+   "r": 4,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "at": [
+    18,
+    32
+   ],
+   "text": "r",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "at": [
+    "18+0.9*d",
+    32
+   ],
+   "text": "R",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "tot",
+   "at": [
+    40,
+    66
+   ],
+   "text": "length {{Lt|2}} in",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "st>=2 && hide<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two pulleys",
+   "text": "Radii 14 in and 7 in, centres 28 in apart. The belt has straight parts and curved parts.",
+   "actions": [
+    {
+     "set": {
+      "R": 14,
+      "r": 7,
+      "d": 28,
+      "st": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Straight parts",
+   "text": "Each straight part is a **common tangent**: \\(\\sqrt{d^2-(R-r)^2}\\).",
+   "actions": [
+    {
+     "set": {
+      "R": 14,
+      "r": 7,
+      "d": 28,
+      "st": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Predict the wrap",
+   "text": "Is more or less than half of the **big** pulley touched by the belt?",
+   "actions": [
+    {
+     "set": {
+      "R": 14,
+      "r": 7,
+      "d": 28,
+      "st": 1,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "Arcs",
+   "text": "The big pulley is wrapped \\(360^\\circ-2\\alpha\\approx 208.96^\\circ\\), the small one \\(2\\alpha\\approx151.04^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "R": 14,
+      "r": 7,
+      "d": 28,
+      "st": 2,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Total",
+   "text": "Add the four pieces.",
+   "actions": [
+    {
+     "set": {
+      "R": 14,
+      "r": 7,
+      "d": 28,
+      "st": 2,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Straight part",
+   "prompt": "\\(R=14, r=7, d=28\\). One straight part (in)?",
+   "answer": 27.11,
+   "hint": "√(28² − 7²)",
+   "explain": "\\(\\sqrt{735}=27.11\\).",
+   "tolerance": 0.05,
+   "set": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Big wrap",
+   "prompt": "The belt covers ... of the big pulley.",
+   "options": [
+    {
+     "id": "o0",
+     "label": "more than half"
+    },
+    {
+     "id": "o1",
+     "label": "exactly half"
+    },
+    {
+     "id": "o2",
+     "label": "less than half"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Look at where the belt leaves.",
+   "explain": "More than half.",
+   "set": {
+    "st": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Total",
+   "prompt": "Total length of the belt (in)?",
+   "answer": 123.73,
+   "hint": "2 straight + 2 arcs.",
+   "explain": "\\(123.7\\) in.",
+   "tolerance": 0.2,
+   "set": {
+    "st": 2,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Straight part",
+   "value": "{{Ls|2}} in",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Big arc",
+   "value": "{{AB|2}} in",
+   "role": "flow",
+   "when": "st>=2 && hide<0.5"
+  },
+  {
+   "label": "Small arc",
+   "value": "{{AS|2}} in",
+   "role": "hi",
+   "when": "st>=2 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Belt",
+   "tex": "L=2\\sqrt{d^2-(R-r)^2}+\\text{big arc}+\\text{small arc}",
+   "text": "Open belt, thickness ignored."
+  }
+ ],
+ "takeaways": [
+  "The big pulley has **more** than half wrapped."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

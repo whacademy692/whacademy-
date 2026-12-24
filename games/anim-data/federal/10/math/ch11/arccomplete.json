@@ -1,0 +1,535 @@
+{
+ "id": "g10-math-c11-arccomplete",
+ "title": "Complete the circle from an arc",
+ "summary": "Step equal chords round and complete a circle without its centre.",
+ "alt": "Complete the circle from an arc: Step equal chords round and complete a circle without its centre.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   70
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Given",
+   "color": "#1F3A5F",
+   "text": "Circles and given lines.",
+   "legend": true
+  },
+  "flow": {
+   "label": "Construction",
+   "color": "#0E7C86",
+   "text": "Helper lines.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Answer / wrong idea",
+   "color": "#C0392B",
+   "text": "The required line, or a mistake.",
+   "legend": true
+  },
+  "good": {
+   "label": "Points",
+   "color": "#2E7D32",
+   "text": "Important points.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The part to notice.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Angle of one chord at centre (°)",
+   "min": 30,
+   "max": 90,
+   "step": 5,
+   "default": 50
+  },
+  {
+   "id": "n",
+   "label": "Chords stepped",
+   "min": 0,
+   "max": 7,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "id": "full",
+   "label": "Show the true circle",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "ia": "180-th",
+  "ck": "6*sin(th/2)"
+ },
+ "shapes": [
+  {
+   "type": "arc",
+   "id": "given",
+   "c": [
+    40,
+    35
+   ],
+   "r": 24,
+   "from": 25,
+   "to": 155,
+   "role": "str",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "all",
+   "c": [
+    40,
+    35
+   ],
+   "r": 24,
+   "role": "bad",
+   "strokeWidth": 2,
+   "fill": false,
+   "visible": "full>0.5",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "p0",
+   "at": [
+    "40+24*cos(155)",
+    "35+24*sin(155)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "ch1",
+   "from": [
+    "40+24*cos(155-(0)*th)",
+    "35+24*sin(155-(0)*th)"
+   ],
+   "to": [
+    "40+24*cos(155-1*th)",
+    "35+24*sin(155-1*th)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "n>=1"
+  },
+  {
+   "type": "point",
+   "id": "p1",
+   "at": [
+    "40+24*cos(155-1*th)",
+    "35+24*sin(155-1*th)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "n>=1"
+  },
+  {
+   "type": "segment",
+   "id": "ch2",
+   "from": [
+    "40+24*cos(155-(1)*th)",
+    "35+24*sin(155-(1)*th)"
+   ],
+   "to": [
+    "40+24*cos(155-2*th)",
+    "35+24*sin(155-2*th)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "n>=2"
+  },
+  {
+   "type": "point",
+   "id": "p2",
+   "at": [
+    "40+24*cos(155-2*th)",
+    "35+24*sin(155-2*th)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "n>=2"
+  },
+  {
+   "type": "segment",
+   "id": "ch3",
+   "from": [
+    "40+24*cos(155-(2)*th)",
+    "35+24*sin(155-(2)*th)"
+   ],
+   "to": [
+    "40+24*cos(155-3*th)",
+    "35+24*sin(155-3*th)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "n>=3"
+  },
+  {
+   "type": "point",
+   "id": "p3",
+   "at": [
+    "40+24*cos(155-3*th)",
+    "35+24*sin(155-3*th)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "n>=3"
+  },
+  {
+   "type": "segment",
+   "id": "ch4",
+   "from": [
+    "40+24*cos(155-(3)*th)",
+    "35+24*sin(155-(3)*th)"
+   ],
+   "to": [
+    "40+24*cos(155-4*th)",
+    "35+24*sin(155-4*th)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "n>=4"
+  },
+  {
+   "type": "point",
+   "id": "p4",
+   "at": [
+    "40+24*cos(155-4*th)",
+    "35+24*sin(155-4*th)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "n>=4"
+  },
+  {
+   "type": "segment",
+   "id": "ch5",
+   "from": [
+    "40+24*cos(155-(4)*th)",
+    "35+24*sin(155-(4)*th)"
+   ],
+   "to": [
+    "40+24*cos(155-5*th)",
+    "35+24*sin(155-5*th)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "n>=5"
+  },
+  {
+   "type": "point",
+   "id": "p5",
+   "at": [
+    "40+24*cos(155-5*th)",
+    "35+24*sin(155-5*th)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "n>=5"
+  },
+  {
+   "type": "segment",
+   "id": "ch6",
+   "from": [
+    "40+24*cos(155-(5)*th)",
+    "35+24*sin(155-(5)*th)"
+   ],
+   "to": [
+    "40+24*cos(155-6*th)",
+    "35+24*sin(155-6*th)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "n>=6"
+  },
+  {
+   "type": "point",
+   "id": "p6",
+   "at": [
+    "40+24*cos(155-6*th)",
+    "35+24*sin(155-6*th)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "n>=6"
+  },
+  {
+   "type": "segment",
+   "id": "ch7",
+   "from": [
+    "40+24*cos(155-(6)*th)",
+    "35+24*sin(155-(6)*th)"
+   ],
+   "to": [
+    "40+24*cos(155-7*th)",
+    "35+24*sin(155-7*th)"
+   ],
+   "role": "flow",
+   "strokeWidth": 2.6,
+   "visible": "n>=7"
+  },
+  {
+   "type": "point",
+   "id": "p7",
+   "at": [
+    "40+24*cos(155-7*th)",
+    "35+24*sin(155-7*th)"
+   ],
+   "r": 5,
+   "role": "good",
+   "layer": "front",
+   "visible": "n>=7"
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    40,
+    66
+   ],
+   "text": "given arc",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "in",
+   "at": [
+    40,
+    35
+   ],
+   "text": "angle {{ia|0}}°",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "iq",
+   "at": [
+    40,
+    35
+   ],
+   "text": "angle = ?",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Only an arc",
+   "text": "We have an arc but **no centre**. Take equal chords on it.",
+   "actions": [
+    {
+     "set": {
+      "th": 50,
+      "n": 0,
+      "full": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Each chord makes \\(50^\\circ\\) at the hidden centre. **Predict** the interior angle between two neighbouring chords.",
+   "actions": [
+    {
+     "set": {
+      "th": 50,
+      "n": 1,
+      "full": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Step round",
+   "text": "Keep the same chord and the same interior angle. Each new point lands on the same circle.",
+   "actions": [
+    {
+     "set": {
+      "th": 50,
+      "n": 4,
+      "full": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Complete",
+   "text": "Keep stepping to go round.",
+   "actions": [
+    {
+     "set": {
+      "th": 50,
+      "n": 7,
+      "full": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A special case",
+   "text": "For a \\(60^\\circ\\) chord the chord equals the radius and the interior angle is \\(120^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 60,
+      "n": 6,
+      "full": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s5",
+   "title": "Not always 120",
+   "text": "For a \\(90^\\circ\\) chord the angle is \\(90^\\circ\\), not \\(120^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 90,
+      "n": 4,
+      "full": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c3"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Interior angle",
+   "prompt": "Each chord subtends \\(50^\\circ\\) at the centre. Interior angle between chords?",
+   "answer": 130,
+   "hint": "180 minus the central angle.",
+   "explain": "\\(180-50=130^\\circ\\).",
+   "tolerance": 2,
+   "set": {
+    "th": 50,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Chord",
+   "prompt": "Radius 3 cm. Chord (cm) for which the angle is \\(120^\\circ\\)?",
+   "answer": 3,
+   "hint": "The triangle is equilateral.",
+   "explain": "Chord = radius = 3 cm.",
+   "tolerance": 0.01,
+   "set": {
+    "th": 60
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Always 120?",
+   "prompt": "Is the interior angle always \\(120^\\circ\\)?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Yes"
+    },
+    {
+     "id": "o1",
+     "label": "No"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Change the chord.",
+   "explain": "It depends on the chord length.",
+   "set": {}
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Chord",
+   "value": "{{ck|2}} cm",
+   "role": "flow"
+  },
+  {
+   "label": "Interior angle",
+   "value": "{{ia|0}}°",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Interior angle",
+   "tex": "\\angle = 180^\\circ-\\theta",
+   "text": "θ is the angle of one chord at the centre."
+  }
+ ],
+ "takeaways": [
+  "Equal chords need **equal** interior angles."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}
