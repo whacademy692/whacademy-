@@ -1140,77 +1140,77 @@ window.WHA_CONTENT = {
             "title": "Real Numbers",
             "notes": "https://whacademypk.com/notes/class-9/math/real-numbers.html",
             "quiz": "https://docs.google.com/forms/d/e/1FAIpQLSc-8mmxuY52AGGXgbmxxsSBGCEa2vA5U6iEc6OgVjg6kQ1OYw/viewform?usp=header",
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/real_numbers"
           },
           {
             "n": 2,
             "title": "Logarithms",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/logarithms.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/logarithms"
           },
           {
             "n": 3,
             "title": "Sets and Relations",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/sets-and-relations.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/sets_and_relations"
           },
           {
             "n": 4,
             "title": "Factorization and Algebraic Manipulation",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/factorization-and-algebraic-manipulation.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/factorization_and_algebraic_manipulation"
           },
           {
             "n": 5,
             "title": "Linear Equations and Inequalities",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/linear-equations-and-inequalities.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/linear_equations_and_inequalities"
           },
           {
             "n": 6,
             "title": "Trigonometry and Bearing",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/trigonometry-and-bearing.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/trigonometry_and_bearing"
           },
           {
             "n": 7,
             "title": "Coordinate Geometry",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/coordinate-geometry.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/coordinate_geometry"
           },
           {
             "n": 8,
             "title": "Geometry of Straight Lines",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/geometry-of-straight-lines.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/geometry_of_straight_lines"
           },
           {
             "n": 9,
             "title": "Geometry and Polygons",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/geometry-and-polygons.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/geometry_and_polygons"
           },
           {
             "n": 10,
             "title": "Practical Geometry",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/practical-geometry.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/practical_geometry"
           },
           {
             "n": 11,
             "title": "Basic Statistics",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/math/basic-statistics.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/math/basic_statistics"
           }
         ]
       },
