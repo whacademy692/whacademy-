@@ -1,0 +1,1049 @@
+{
+ "id": "g10-math-c6-vlt",
+ "title": "Vertical line scanner",
+ "summary": "A line sweeps across six graphs and counts the hits.",
+ "alt": "Vertical line scanner: A line sweeps across six graphs and counts the hits.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Function f",
+   "color": "#0E7C86",
+   "text": "The function we are studying.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Second graph / wrong idea",
+   "color": "#C0392B",
+   "text": "The second graph, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Output / correct",
+   "color": "#2E7D32",
+   "text": "The output or the correct result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "g",
+   "label": "Graph",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Parabola"
+    },
+    {
+     "value": 1,
+     "label": "Ellipse"
+    },
+    {
+     "value": 2,
+     "label": "Cubic"
+    },
+    {
+     "value": 3,
+     "label": "Straight line"
+    },
+    {
+     "value": 4,
+     "label": "Sideways parabola"
+    },
+    {
+     "value": 5,
+     "label": "V shape"
+    }
+   ],
+   "default": 0
+  },
+  {
+   "id": "k",
+   "label": "Line at x",
+   "min": -4,
+   "max": 4,
+   "step": 0.1,
+   "default": 1.5,
+   "role": "hi"
+  },
+  {
+   "id": "hz",
+   "label": "Horizontal line (tests one-one)",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "h1": "g==0 ? k*k/2-2 : (g==1 ? (abs(k)<=3 ? 2*sqrt(max(0,1-k*k/9)) : 99) : (g==2 ? k*k*k/8 : (g==3 ? k/2+1 : (g==4 ? (k>=0 ? sqrt(k) : 99) : abs(k)-1))))",
+  "h2": "g==1 ? (abs(k)<3 ? 0-h1 : 99) : (g==4 ? (k>0 ? 0-h1 : 99) : 99)",
+  "cnt": "(abs(h1)<=4 ? 1 : 0) + (abs(h2)<=4 ? 1 : 0)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "axgx0",
+   "from": [
+    7.0,
+    5.0
+   ],
+   "to": [
+    7.0,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axtx0",
+   "at": [
+    7.0,
+    34.0
+   ],
+   "text": "-4",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgx1",
+   "from": [
+    14.5,
+    5.0
+   ],
+   "to": [
+    14.5,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axtx1",
+   "at": [
+    14.5,
+    34.0
+   ],
+   "text": "-3",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgx2",
+   "from": [
+    22.0,
+    5.0
+   ],
+   "to": [
+    22.0,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axtx2",
+   "at": [
+    22.0,
+    34.0
+   ],
+   "text": "-2",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgx3",
+   "from": [
+    29.5,
+    5.0
+   ],
+   "to": [
+    29.5,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axtx3",
+   "at": [
+    29.5,
+    34.0
+   ],
+   "text": "-1",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgx4",
+   "from": [
+    37.0,
+    5.0
+   ],
+   "to": [
+    37.0,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "segment",
+   "id": "axgx5",
+   "from": [
+    44.5,
+    5.0
+   ],
+   "to": [
+    44.5,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axtx5",
+   "at": [
+    44.5,
+    34.0
+   ],
+   "text": "1",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgx6",
+   "from": [
+    52.0,
+    5.0
+   ],
+   "to": [
+    52.0,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axtx6",
+   "at": [
+    52.0,
+    34.0
+   ],
+   "text": "2",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgx7",
+   "from": [
+    59.5,
+    5.0
+   ],
+   "to": [
+    59.5,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axtx7",
+   "at": [
+    59.5,
+    34.0
+   ],
+   "text": "3",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgx8",
+   "from": [
+    67.0,
+    5.0
+   ],
+   "to": [
+    67.0,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axtx8",
+   "at": [
+    67.0,
+    34.0
+   ],
+   "text": "4",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgy0",
+   "from": [
+    7.0,
+    5.0
+   ],
+   "to": [
+    67.0,
+    5.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axty0",
+   "at": [
+    33.5,
+    5.0
+   ],
+   "text": "-4",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgy1",
+   "from": [
+    7.0,
+    13.0
+   ],
+   "to": [
+    67.0,
+    13.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axty1",
+   "at": [
+    33.5,
+    13.0
+   ],
+   "text": "-3",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgy2",
+   "from": [
+    7.0,
+    21.0
+   ],
+   "to": [
+    67.0,
+    21.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axty2",
+   "at": [
+    33.5,
+    21.0
+   ],
+   "text": "-2",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgy3",
+   "from": [
+    7.0,
+    29.0
+   ],
+   "to": [
+    67.0,
+    29.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axty3",
+   "at": [
+    33.5,
+    29.0
+   ],
+   "text": "-1",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgy4",
+   "from": [
+    7.0,
+    37.0
+   ],
+   "to": [
+    67.0,
+    37.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "segment",
+   "id": "axgy5",
+   "from": [
+    7.0,
+    45.0
+   ],
+   "to": [
+    67.0,
+    45.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axty5",
+   "at": [
+    33.5,
+    45.0
+   ],
+   "text": "1",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgy6",
+   "from": [
+    7.0,
+    53.0
+   ],
+   "to": [
+    67.0,
+    53.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axty6",
+   "at": [
+    33.5,
+    53.0
+   ],
+   "text": "2",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgy7",
+   "from": [
+    7.0,
+    61.0
+   ],
+   "to": [
+    67.0,
+    61.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axty7",
+   "at": [
+    33.5,
+    61.0
+   ],
+   "text": "3",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axgy8",
+   "from": [
+    7.0,
+    69.0
+   ],
+   "to": [
+    67.0,
+    69.0
+   ],
+   "role": "muted",
+   "strokeWidth": 1,
+   "layer": "back",
+   "opacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "axty8",
+   "at": [
+    33.5,
+    69.0
+   ],
+   "text": "4",
+   "role": "muted",
+   "size": "s",
+   "bold": false,
+   "keep": true
+  },
+  {
+   "type": "segment",
+   "id": "axx",
+   "from": [
+    7.0,
+    37.0
+   ],
+   "to": [
+    67.0,
+    37.0
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "segment",
+   "id": "axy",
+   "from": [
+    37.0,
+    5.0
+   ],
+   "to": [
+    37.0,
+    69.0
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "text",
+   "id": "axlx",
+   "at": [
+    66.5,
+    40.6
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "axly",
+   "at": [
+    37.0,
+    73.6
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "plot",
+   "id": "c0",
+   "var": "t",
+   "x": "7+((t)-(-4))*7.5",
+   "y": "(((t)*(t)/2-2)>4.04 || ((t)*(t)/2-2)<-4.04) ? sqrt(0-1) : 5+(((t)*(t)/2-2)-(-4))*8.0",
+   "domain": [
+    -3.5,
+    3.5
+   ],
+   "samples": 300,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "g==0"
+  },
+  {
+   "type": "plot",
+   "id": "c1a",
+   "var": "t",
+   "x": "7+((t)-(-4))*7.5",
+   "y": "((2*sqrt(max(0,1-(t)*(t)/9)))>4.04 || (2*sqrt(max(0,1-(t)*(t)/9)))<-4.04) ? sqrt(0-1) : 5+((2*sqrt(max(0,1-(t)*(t)/9)))-(-4))*8.0",
+   "domain": [
+    -3,
+    3
+   ],
+   "samples": 300,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "g==1"
+  },
+  {
+   "type": "plot",
+   "id": "c1b",
+   "var": "t",
+   "x": "7+((t)-(-4))*7.5",
+   "y": "((0-2*sqrt(max(0,1-(t)*(t)/9)))>4.04 || (0-2*sqrt(max(0,1-(t)*(t)/9)))<-4.04) ? sqrt(0-1) : 5+((0-2*sqrt(max(0,1-(t)*(t)/9)))-(-4))*8.0",
+   "domain": [
+    -3,
+    3
+   ],
+   "samples": 300,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "g==1"
+  },
+  {
+   "type": "plot",
+   "id": "c2",
+   "var": "t",
+   "x": "7+((t)-(-4))*7.5",
+   "y": "(((t)^3/8)>4.04 || ((t)^3/8)<-4.04) ? sqrt(0-1) : 5+(((t)^3/8)-(-4))*8.0",
+   "domain": [
+    -3.2,
+    3.2
+   ],
+   "samples": 300,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "g==2"
+  },
+  {
+   "type": "plot",
+   "id": "c3",
+   "var": "t",
+   "x": "7+((t)-(-4))*7.5",
+   "y": "(((t)/2+1)>4.04 || ((t)/2+1)<-4.04) ? sqrt(0-1) : 5+(((t)/2+1)-(-4))*8.0",
+   "domain": [
+    -4,
+    4
+   ],
+   "samples": 300,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "g==3"
+  },
+  {
+   "type": "plot",
+   "id": "c4a",
+   "var": "t",
+   "x": "7+((t)-(-4))*7.5",
+   "y": "((sqrt((t)))>4.04 || (sqrt((t)))<-4.04) ? sqrt(0-1) : 5+((sqrt((t)))-(-4))*8.0",
+   "domain": [
+    0,
+    4
+   ],
+   "samples": 300,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "g==4"
+  },
+  {
+   "type": "plot",
+   "id": "c4b",
+   "var": "t",
+   "x": "7+((t)-(-4))*7.5",
+   "y": "((0-sqrt((t)))>4.04 || (0-sqrt((t)))<-4.04) ? sqrt(0-1) : 5+((0-sqrt((t)))-(-4))*8.0",
+   "domain": [
+    0,
+    4
+   ],
+   "samples": 300,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "g==4"
+  },
+  {
+   "type": "plot",
+   "id": "c5",
+   "var": "t",
+   "x": "7+((t)-(-4))*7.5",
+   "y": "((abs((t))-1)>4.04 || (abs((t))-1)<-4.04) ? sqrt(0-1) : 5+((abs((t))-1)-(-4))*8.0",
+   "domain": [
+    -4,
+    4
+   ],
+   "samples": 300,
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "g==5"
+  },
+  {
+   "type": "segment",
+   "id": "vl",
+   "from": [
+    "7+((k)-(-4))*7.5",
+    "5+((0-4)-(-4))*8.0"
+   ],
+   "to": [
+    "7+((k)-(-4))*7.5",
+    "5+((4)-(-4))*8.0"
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "hz<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "hl",
+   "from": [
+    "7+((0-4)-(-4))*7.5",
+    "5+((1)-(-4))*8.0"
+   ],
+   "to": [
+    "7+((4)-(-4))*7.5",
+    "5+((1)-(-4))*8.0"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "visible": "hz>0.5",
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "d1",
+   "at": [
+    "7+((k)-(-4))*7.5",
+    "5+((h1)-(-4))*8.0"
+   ],
+   "r": 7,
+   "role": "hi",
+   "layer": "front",
+   "visible": "abs(h1)<=4 && hide<0.5 && hz<0.5"
+  },
+  {
+   "type": "point",
+   "id": "d2",
+   "at": [
+    "7+((k)-(-4))*7.5",
+    "5+((h2)-(-4))*8.0"
+   ],
+   "r": 7,
+   "role": "hi",
+   "layer": "front",
+   "visible": "abs(h2)<=4 && hide<0.5 && hz<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The test",
+   "text": "Slide a vertical line across the graph. A **function** is met **at most once** by every such line.",
+   "actions": [
+    {
+     "set": {
+      "g": 0,
+      "k": 1.5,
+      "hz": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Vote first",
+   "text": "Here is an ellipse. **Vote** in Try it before the line shows its hits.",
+   "actions": [
+    {
+     "set": {
+      "g": 1,
+      "k": 0,
+      "hz": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Two hits",
+   "text": "At \\(x=0\\) the line meets the ellipse at \\(y=2\\) and \\(y=-2\\): one input, two outputs. **Not a function**.",
+   "actions": [
+    {
+     "set": {
+      "g": 1,
+      "k": 0,
+      "hz": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Cubic and line",
+   "text": "A cubic and a slanting line are met once by every vertical line: both are functions.",
+   "actions": [
+    {
+     "set": {
+      "g": 2,
+      "k": -2,
+      "hz": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Sideways parabola",
+   "text": "\\(y^2=x\\): at \\(x=4\\) there are two points, \\(y=2\\) and \\(y=-2\\). Not a function.",
+   "actions": [
+    {
+     "set": {
+      "g": 4,
+      "k": 4,
+      "hz": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "V shape",
+   "text": "The V has a sharp corner but every vertical line still meets it once. It **is** a function.",
+   "actions": [
+    {
+     "set": {
+      "g": 5,
+      "k": -2,
+      "hz": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "A different test",
+   "text": "A horizontal line checks **one-one**, not \"function\". The parabola meets \\(y=1\\) twice, so it is not one-one.",
+   "actions": [
+    {
+     "set": {
+      "g": 0,
+      "k": 1.5,
+      "hz": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Vote",
+   "prompt": "Is the ellipse the graph of a function of x?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Function"
+    },
+    {
+     "id": "o1",
+     "label": "Not a function"
+    }
+   ],
+   "answer": "o1",
+   "hint": "Imagine the line in the middle.",
+   "explain": "It is met twice there.",
+   "set": {
+    "g": 1,
+    "k": 0,
+    "hide": 1,
+    "hz": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Count the hits",
+   "prompt": "Sideways parabola \\(y^2=x\\): how many points at \\(x=4\\)?",
+   "answer": 2,
+   "hint": "Which y squared give 4?",
+   "explain": "\\(y=2\\) and \\(y=-2\\).",
+   "tolerance": 0.01,
+   "set": {
+    "g": 4,
+    "k": 4,
+    "hide": 1,
+    "hz": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "V shape",
+   "prompt": "Is \\(y=|x|-1\\) a function?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "Yes"
+    },
+    {
+     "id": "o1",
+     "label": "No"
+    }
+   ],
+   "answer": "o0",
+   "hint": "Count the hits of any vertical line.",
+   "explain": "Each x gives one y.",
+   "set": {
+    "g": 5,
+    "k": 2,
+    "hide": 1,
+    "hz": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Hits at this x",
+   "value": "{{cnt|int}}",
+   "role": "hi",
+   "when": "hide<0.5 && hz<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Vertical line test",
+   "tex": "\\text{at most one point}",
+   "text": "Two or more hits: not a function."
+  }
+ ],
+ "takeaways": [
+  "Two hits on one vertical line means **not** a function."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

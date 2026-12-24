@@ -1,0 +1,519 @@
+{
+ "id": "g10-math-c6-machine",
+ "title": "Function machine",
+ "summary": "Feed a number in, watch exactly one number come out, then find a hidden rule.",
+ "alt": "Function machine: Feed a number in, watch exactly one number come out, then find a hidden rule.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Frame",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Function f",
+   "color": "#0E7C86",
+   "text": "The function we are studying.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Second graph / wrong idea",
+   "color": "#C0392B",
+   "text": "The second graph, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Output / correct",
+   "color": "#2E7D32",
+   "text": "The output or the correct result.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "xv",
+   "label": "Input x",
+   "min": -5,
+   "max": 5,
+   "step": 1,
+   "default": 3,
+   "role": "good"
+  },
+  {
+   "id": "rule",
+   "label": "Rule",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "2x + 1"
+    },
+    {
+     "value": 1,
+     "label": "x²"
+    },
+    {
+     "value": 2,
+     "label": "|x|"
+    },
+    {
+     "value": 3,
+     "label": "always 5"
+    }
+   ],
+   "default": 0
+  },
+  {
+   "id": "mys",
+   "label": "Hide the rule",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "yv": "rule==0 ? 2*xv+1 : (rule==1 ? xv*xv : (rule==2 ? abs(xv) : 5))"
+ },
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "mb",
+   "x": 24,
+   "y": 42,
+   "w": 30,
+   "h": 18,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "mt",
+   "at": [
+    39,
+    55
+   ],
+   "text": "Function f",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "r0",
+   "at": [
+    39,
+    47
+   ],
+   "text": "2x + 1",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "rule==0 && mys<0.5"
+  },
+  {
+   "type": "text",
+   "id": "r1",
+   "at": [
+    39,
+    47
+   ],
+   "text": "x²",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "rule==1 && mys<0.5"
+  },
+  {
+   "type": "text",
+   "id": "r2",
+   "at": [
+    39,
+    47
+   ],
+   "text": "|x|",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "rule==2 && mys<0.5"
+  },
+  {
+   "type": "text",
+   "id": "r3",
+   "at": [
+    39,
+    47
+   ],
+   "text": "5",
+   "role": "flow",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "rule==3 && mys<0.5"
+  },
+  {
+   "type": "text",
+   "id": "rq",
+   "at": [
+    39,
+    47
+   ],
+   "text": "rule = ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "mys>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ain",
+   "from": [
+    8,
+    49
+   ],
+   "to": [
+    23,
+    49
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "arrow": true
+  },
+  {
+   "type": "segment",
+   "id": "aout",
+   "from": [
+    55,
+    49
+   ],
+   "to": [
+    70,
+    49
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "arrow": true
+  },
+  {
+   "type": "text",
+   "id": "tin",
+   "at": [
+    14,
+    54
+   ],
+   "text": "in {{xv|int}}",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "tout",
+   "at": [
+    63,
+    41
+   ],
+   "text": "out {{yv|int}}",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "toq",
+   "at": [
+    63,
+    41
+   ],
+   "text": "out ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "pair",
+   "at": [
+    39,
+    30
+   ],
+   "text": "({{xv|int}}, {{yv|int}})",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cap",
+   "at": [
+    39,
+    22
+   ],
+   "text": "one input → one output",
+   "role": "muted",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "cap2",
+   "at": [
+    39,
+    35
+   ],
+   "text": "ordered pair",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Feed the machine",
+   "text": "The rule is \\(f(x)=2x+1\\). Put in \\(3\\): the machine doubles it and adds 1, so \\(f(3)=7\\). The ordered pair is \\((3,7)\\).",
+   "actions": [
+    {
+     "set": {
+      "xv": 3,
+      "rule": 0,
+      "mys": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "A negative input",
+   "text": "Use brackets: \\(f(-2)=2(-2)+1=-3\\).",
+   "actions": [
+    {
+     "set": {
+      "xv": -2,
+      "rule": 0,
+      "mys": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "**Predict** \\(f(4)\\) before the machine shows it. Then open **Try it**.",
+   "actions": [
+    {
+     "set": {
+      "xv": 4,
+      "rule": 0,
+      "mys": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s3",
+   "title": "Reveal",
+   "text": "\\(f(4)=9\\). The letter in the brackets is only a place holder: put the number wherever you see \\(x\\).",
+   "actions": [
+    {
+     "set": {
+      "xv": 4,
+      "rule": 0,
+      "mys": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Two inputs, one output",
+   "text": "Now \\(f(x)=x^2\\). Both \\(-3\\) and \\(3\\) give \\(9\\). That is **allowed**: f is still a function (but not one-one).",
+   "actions": [
+    {
+     "set": {
+      "xv": -3,
+      "rule": 1,
+      "mys": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "What is not allowed",
+   "text": "One input can never give two outputs. If \\(2\\) came out as both \\(4\\) and \\(7\\), it would be a relation, not a function.",
+   "actions": [
+    {
+     "set": {
+      "xv": 2,
+      "rule": 1,
+      "mys": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Mystery rule",
+   "text": "The rule is hidden. Move the input, collect outputs and find the pattern.",
+   "actions": [
+    {
+     "set": {
+      "xv": 0,
+      "rule": 2,
+      "mys": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict the output",
+   "prompt": "\\(f(x)=2x+1\\). Type \\(f(4)\\).",
+   "answer": 9,
+   "hint": "Double, then add 1.",
+   "explain": "\\(2(4)+1=9\\).",
+   "tolerance": 0.01,
+   "set": {
+    "xv": 4,
+    "rule": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Square rule",
+   "prompt": "\\(f(x)=x^2\\). Type \\(f(-3)\\).",
+   "answer": 9,
+   "hint": "\\((-3)^2\\).",
+   "explain": "A negative number squared is positive.",
+   "tolerance": 0.01,
+   "set": {
+    "xv": -3,
+    "rule": 1,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Find the rule",
+   "prompt": "With the rule hidden: inputs \\(-3,0,3\\) give \\(3,0,3\\). Which rule is it?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "\\(2x+1\\)"
+    },
+    {
+     "id": "o1",
+     "label": "\\(x^2\\)"
+    },
+    {
+     "id": "o2",
+     "label": "\\(|x|\\)"
+    },
+    {
+     "id": "o3",
+     "label": "\\(5\\)"
+    }
+   ],
+   "answer": "o2",
+   "hint": "The output is never negative and equals the size of x.",
+   "explain": "That is the modulus \\(|x|\\).",
+   "set": {
+    "xv": -3,
+    "rule": 2,
+    "mys": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Input",
+   "value": "{{xv|int}}",
+   "role": "good"
+  },
+  {
+   "label": "Output",
+   "value": "{{yv|int}}",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Function value",
+   "tex": "y=f(x)",
+   "text": "Put x into the rule."
+  }
+ ],
+ "takeaways": [
+  "One input gives **exactly one** output.",
+  "Two inputs may share an output."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

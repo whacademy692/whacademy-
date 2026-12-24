@@ -1,0 +1,556 @@
+{
+ "id": "g10-math-c7-arrow",
+ "title": "Build a vector: size and direction",
+ "summary": "A vector needs a size and a direction. See how one without the other is not enough.",
+ "alt": "Build a vector: size and direction: A vector needs a size and a direction. See how one without the other is not enough.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -7,
+   7
+  ],
+  "y": [
+   -7,
+   7
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, points and helper text.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Given vector",
+   "color": "#0E7C86",
+   "text": "The vectors you start with.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The resultant or the correct answer.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Opposite or wrong",
+   "color": "#C0392B",
+   "text": "A negative vector or a wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Helper",
+   "color": "#E8A317",
+   "text": "Components, guides and highlights.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "len",
+   "label": "Length",
+   "min": 1,
+   "max": 6,
+   "step": 0.5,
+   "default": 5
+  },
+  {
+   "id": "ang",
+   "label": "Angle from the x-axis (degrees)",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "default": 53
+  },
+  {
+   "id": "dirn",
+   "label": "Direction on",
+   "type": "toggle",
+   "default": 1,
+   "group": "Options"
+  },
+  {
+   "id": "claim",
+   "label": "Claim: same distance, same place",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "gr",
+   "step": 1,
+   "major": 5,
+   "layer": "back",
+   "uiToggle": "grid",
+   "role": "grid"
+  },
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    -7,
+    0
+   ],
+   "to": [
+    7,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    0,
+    -7
+   ],
+   "to": [
+    0,
+    7
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "text",
+   "id": "xn",
+   "at": [
+    6.7,
+    -0.75
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "yn",
+   "at": [
+    -0.6,
+    6.6
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm6",
+   "at": [
+    -6,
+    -0.75
+   ],
+   "text": "-6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx2",
+   "at": [
+    2,
+    -0.75
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx4",
+   "at": [
+    4,
+    -0.75
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tym6",
+   "at": [
+    -0.65,
+    -6
+   ],
+   "text": "-6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tym4",
+   "at": [
+    -0.65,
+    -4
+   ],
+   "text": "-4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tym2",
+   "at": [
+    -0.65,
+    -2
+   ],
+   "text": "-2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty2",
+   "at": [
+    -0.65,
+    2
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty4",
+   "at": [
+    -0.65,
+    4
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "plot",
+   "id": "ring",
+   "var": "q",
+   "x": "len*cos(q)",
+   "y": "len*sin(q)",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 120,
+   "role": "hi",
+   "strokeWidth": 2,
+   "dash": [
+    6,
+    5
+   ],
+   "visible": "dirn<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "len*cos(ang)",
+    "len*sin(ang)"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "dirn>0.5",
+   "label": {
+    "text": "v",
+    "off": 14,
+    "align": false,
+    "bg": true,
+    "away": [
+     0,
+     -7
+    ]
+   }
+  },
+  {
+   "type": "point",
+   "id": "tip",
+   "at": [
+    "len*cos(ang)",
+    "len*sin(ang)"
+   ],
+   "role": "flow",
+   "r": 6,
+   "layer": "front",
+   "visible": "dirn>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "v2",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "len*cos(ang+110)",
+    "len*sin(ang+110)"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "claim>0.5",
+   "label": {
+    "text": "same length",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    0,
+    0
+   ],
+   "role": "str",
+   "r": 5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "q",
+   "at": [
+    3.6,
+    -6.6
+   ],
+   "text": "where is the walker?",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "bg": true,
+   "visible": "dirn<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "An arrow",
+   "text": "An arrow from O has a **size** (its length) and a **direction** (its angle).",
+   "actions": [
+    {
+     "set": {
+      "len": 5,
+      "ang": 53,
+      "dirn": 1,
+      "claim": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Only the size is given: \\(5\\) km. How many places can the walker reach? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "len": 5,
+      "ang": 53,
+      "dirn": 0,
+      "claim": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A whole circle",
+   "text": "Infinitely many: every point of the circle of radius \\(5\\). A size alone is a **scalar**.",
+   "actions": [
+    {
+     "set": {
+      "len": 5,
+      "ang": 53,
+      "dirn": 0,
+      "claim": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Add the direction",
+   "text": "At \\(53^\\circ\\) the head is about \\((3,4)\\). Now there is only one place.",
+   "actions": [
+    {
+     "set": {
+      "len": 5,
+      "ang": 53,
+      "dirn": 1,
+      "claim": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A wrong idea",
+   "text": "Two walkers both walk the same distance. They are **not** at the same place, because their directions differ.",
+   "actions": [
+    {
+     "set": {
+      "len": 5,
+      "ang": 53,
+      "dirn": 1,
+      "claim": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A walker is told only \\(5\\) km. How many end points are possible?",
+   "options": [
+    {
+     "id": "a",
+     "label": "one"
+    },
+    {
+     "id": "b",
+     "label": "two"
+    },
+    {
+     "id": "c",
+     "label": "infinitely many"
+    }
+   ],
+   "answer": "c",
+   "hint": "Think of every direction.",
+   "explain": "Every point of a circle of radius 5.",
+   "set": {
+    "len": 5,
+    "dirn": 0,
+    "claim": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Reach the point",
+   "prompt": "You must reach \\((-4,0)\\). What angle (degrees) do you need?",
+   "answer": 180,
+   "tolerance": 3,
+   "hint": "It lies on the negative x-axis.",
+   "explain": "Length 4 at \\(180^\\circ\\).",
+   "set": {
+    "len": 4,
+    "ang": 0,
+    "dirn": 1,
+    "claim": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "length",
+   "value": "{{len|=1}}",
+   "role": "flow"
+  },
+  {
+   "label": "angle",
+   "value": "{{ang|int}}°",
+   "role": "flow",
+   "when": "dirn>0.5"
+  },
+  {
+   "label": "[x, y]",
+   "value": "[{{len*cos(ang)|=2}}, {{len*sin(ang)|=2}}]",
+   "role": "good",
+   "when": "dirn>0.5 && hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Components",
+   "tex": "[x,\\,y]=[L\\cos\\theta,\\;L\\sin\\theta]",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "A vector has size and direction.",
+  "A size alone is a scalar."
+ ],
+ "notes": [],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "(len*cos(ang))*(1+0.8/max(hypot(len*cos(ang),len*sin(ang)),0.001))",
+    "(len*sin(ang))*(1+0.8/max(hypot(len*cos(ang),len*sin(ang)),0.001))"
+   ],
+   "drag": {
+    "ang": "mod(atan2(py, px), 360)",
+    "len": "hypot(px, py)-0.8"
+   },
+   "label": "Drag the dot beyond the arrow head",
+   "role": "hi",
+   "visible": "dirn>0.5"
+  }
+ ]
+}
