@@ -1,0 +1,556 @@
+{
+ "id": "g10-math-c7-river",
+ "title": "River and crosswind",
+ "summary": "The actual velocity is your own velocity plus the current or the wind.",
+ "alt": "River and crosswind: The actual velocity is your own velocity plus the current or the wind.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -9,
+   9
+  ],
+  "y": [
+   -2,
+   11
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, points and helper text.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Given vector",
+   "color": "#0E7C86",
+   "text": "The vectors you start with.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The resultant or the correct answer.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Opposite or wrong",
+   "color": "#C0392B",
+   "text": "A negative vector or a wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Helper",
+   "color": "#E8A317",
+   "text": "Components, guides and highlights.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "Scene",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "Swimmer"
+    },
+    {
+     "value": 2,
+     "label": "Plane"
+    }
+   ]
+  },
+  {
+   "id": "s",
+   "label": "Swimming speed (m/s)",
+   "min": 2,
+   "max": 8,
+   "step": 0.5,
+   "default": 6
+  },
+  {
+   "id": "c",
+   "label": "Current to the west (m/s)",
+   "min": 0,
+   "max": 4,
+   "step": 0.5,
+   "default": 1.5
+  },
+  {
+   "id": "hd",
+   "label": "Heading east of north (degrees)",
+   "min": -40,
+   "max": 40,
+   "step": 0.01,
+   "default": 0
+  },
+  {
+   "id": "w",
+   "label": "Wind to the east (km/h)",
+   "min": 0,
+   "max": 80,
+   "step": 5,
+   "default": 50
+  },
+  {
+   "id": "go",
+   "label": "Cross",
+   "min": 0,
+   "max": 1,
+   "step": 0.02,
+   "default": 1
+  },
+  {
+   "id": "wrong",
+   "label": "Just add the speeds",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "rv",
+   "pts": [
+    [
+     -8,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     -8,
+     9
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.07,
+   "stroke": false,
+   "layer": "back",
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "b0",
+   "from": [
+    -8,
+    0
+   ],
+   "to": [
+    8,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "b1",
+   "from": [
+    -8,
+    9
+   ],
+   "to": [
+    8,
+    9
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "mode<1.5"
+  },
+  {
+   "type": "segment",
+   "id": "nth",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    0,
+    9
+   ],
+   "role": "hi",
+   "strokeWidth": 1.5,
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "text",
+   "id": "nl",
+   "at": [
+    0.1,
+    9.9
+   ],
+   "text": "N",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "vector",
+   "id": "own",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "(if(mode<1.5, s*sin(hd), 0))*if(mode<1.5, 1, 0.04)",
+    "(if(mode<1.5, s*cos(hd), 150))*if(mode<1.5, 1, 0.04)"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "label": {
+    "text": "own",
+    "off": 18,
+    "align": false,
+    "bg": true,
+    "away": [
+     -8,
+     0
+    ]
+   }
+  },
+  {
+   "type": "vector",
+   "id": "cur",
+   "from": [
+    "(if(mode<1.5, s*sin(hd), 0))*if(mode<1.5, 1, 0.04)",
+    "(if(mode<1.5, s*cos(hd), 150))*if(mode<1.5, 1, 0.04)"
+   ],
+   "to": [
+    "(if(mode<1.5, s*sin(hd)-c, w))*if(mode<1.5, 1, 0.04)",
+    "(if(mode<1.5, s*cos(hd), 150))*if(mode<1.5, 1, 0.04)"
+   ],
+   "role": "hi",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "if(mode<1.5, c, w)>0",
+   "label": {
+    "text": "{{if mode<1.5 | current | wind}}",
+    "off": 16,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "res",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "(if(mode<1.5, s*sin(hd)-c, w))*if(mode<1.5, 1, 0.04)",
+    "(if(mode<1.5, s*cos(hd), 150))*if(mode<1.5, 1, 0.04)"
+   ],
+   "role": "good",
+   "strokeWidth": 5,
+   "layer": "front",
+   "visible": "hide<0.5",
+   "label": {
+    "text": "actual",
+    "off": 18,
+    "align": false,
+    "bg": true,
+    "away": [
+     8,
+     0
+    ]
+   }
+  },
+  {
+   "type": "point",
+   "id": "sw",
+   "at": [
+    "go*9*(if(mode<1.5, s*sin(hd)-c, w))/(if(mode<1.5, s*cos(hd), 150))",
+    "go*9"
+   ],
+   "role": "bad",
+   "r": 8,
+   "layer": "front",
+   "visible": "mode<1.5 && hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    0,
+    0
+   ],
+   "role": "str",
+   "r": 5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "il",
+   "at": [
+    0,
+    -1.4
+   ],
+   "text": "ILLUSTRATIVE",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Swimming north",
+   "text": "The swimmer heads straight north at \\(6\\) m/s. The current pushes west at \\(1.5\\) m/s.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "s": 6,
+      "c": 1.5,
+      "hd": 0,
+      "w": 50,
+      "go": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Where does he land: at the north point, east of it or west of it?",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "s": 6,
+      "c": 1.5,
+      "hd": 0,
+      "w": 50,
+      "go": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "He drifts",
+   "text": "He moves along the green arrow: \\(6.18\\) m/s at \\(14.0^\\circ\\) west of north.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "s": 6,
+      "c": 1.5,
+      "hd": 0,
+      "w": 50,
+      "go": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Aim upstream",
+   "text": "Heading \\(14.48^\\circ\\) east of north, he goes straight across at \\(5.81\\) m/s.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "s": 6,
+      "c": 1.5,
+      "hd": 14.48,
+      "w": 50,
+      "go": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A wrong idea",
+   "text": "\\(6+1.5=7.5\\) is not the speed when the current is sideways.",
+   "actions": [
+    {
+     "set": {
+      "mode": 1,
+      "s": 6,
+      "c": 1.5,
+      "hd": 0,
+      "w": 50,
+      "go": 1,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A plane",
+   "text": "North at \\(150\\) km/h with a \\(50\\) km/h wind to the east: ground speed \\(158.11\\) km/h, bearing \\(018.4^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "mode": 2,
+      "s": 6,
+      "c": 1.5,
+      "hd": 0,
+      "w": 50,
+      "go": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Heading north with a current to the west, he lands",
+   "options": [
+    {
+     "id": "a",
+     "label": "east of the north point"
+    },
+    {
+     "id": "b",
+     "label": "exactly north"
+    },
+    {
+     "id": "c",
+     "label": "west of the north point"
+    }
+   ],
+   "answer": "c",
+   "hint": "The current pushes him.",
+   "explain": "He drifts west.",
+   "set": {
+    "mode": 1,
+    "s": 6,
+    "c": 1.5,
+    "hd": 0,
+    "go": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Cross straight",
+   "prompt": "At what heading (degrees east of north) does he go straight across? (\\(s=6\\), current \\(1.5\\))",
+   "answer": 14.5,
+   "tolerance": 1,
+   "hint": "sin h = c / s.",
+   "explain": "\\(\\sin h=0.25\\Rightarrow h\\approx14.5^\\circ\\).",
+   "set": {
+    "mode": 1,
+    "s": 6,
+    "c": 1.5,
+    "hd": 0,
+    "go": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "speed",
+   "value": "{{hypot(if(mode<1.5, s*sin(hd)-c, w), if(mode<1.5, s*cos(hd), 150))|=2}} {{if mode<1.5 | m/s | km/h}}",
+   "role": "good",
+   "when": "hide<0.5 && wrong<0.5"
+  },
+  {
+   "label": "speeds added",
+   "value": "{{if(mode<1.5, s+c, 150+w)|=1}}",
+   "role": "bad",
+   "when": "wrong>0.5"
+  },
+  {
+   "label": "angle from north",
+   "value": "{{abs(atan((if(mode<1.5, s*sin(hd)-c, w))/(if(mode<1.5, s*cos(hd), 150))))|=1}}°",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "side",
+   "value": "west",
+   "role": "hi",
+   "when": "hide<0.5 && (if(mode<1.5, s*sin(hd)-c, w))<0-0.01"
+  },
+  {
+   "label": "side",
+   "value": "east",
+   "role": "hi",
+   "when": "hide<0.5 && (if(mode<1.5, s*sin(hd)-c, w))>0.01"
+  },
+  {
+   "label": "side",
+   "value": "straight",
+   "role": "hi",
+   "when": "hide<0.5 && abs(if(mode<1.5, s*sin(hd)-c, w))<=0.01"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Actual velocity",
+   "tex": "\\vec v=\\vec v_{own}+\\vec v_{current}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Add velocities as vectors, not as numbers."
+ ],
+ "notes": [
+  {
+   "title": "Drawing scale",
+   "text": "For the plane, 1 square stands for 25 km/h."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

@@ -1,0 +1,707 @@
+{
+ "id": "g10-math-c7-ratio",
+ "title": "Cut the segment",
+ "summary": "Find the point that divides AB in the ratio m : n.",
+ "alt": "Cut the segment: Find the point that divides AB in the ratio m : n.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -9,
+   9
+  ],
+  "y": [
+   -5,
+   9
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, points and helper text.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Given vector",
+   "color": "#0E7C86",
+   "text": "The vectors you start with.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The resultant or the correct answer.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Opposite or wrong",
+   "color": "#C0392B",
+   "text": "A negative vector or a wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Helper",
+   "color": "#E8A317",
+   "text": "Components, guides and highlights.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "mm",
+   "label": "m",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "default": 1
+  },
+  {
+   "id": "nn",
+   "label": "n",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "default": 2
+  },
+  {
+   "id": "wrong",
+   "label": "Use (ma + nb) / (m + n)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "gr",
+   "step": 1,
+   "major": 5,
+   "layer": "back",
+   "uiToggle": "grid",
+   "role": "grid"
+  },
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    -8,
+    0
+   ],
+   "to": [
+    8,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    0,
+    -4
+   ],
+   "to": [
+    0,
+    8
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "text",
+   "id": "xn",
+   "at": [
+    7.7,
+    -0.75
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "yn",
+   "at": [
+    -0.6,
+    7.6
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm6",
+   "at": [
+    -6,
+    -0.75
+   ],
+   "text": "-6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm4",
+   "at": [
+    -4,
+    -0.75
+   ],
+   "text": "-4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm2",
+   "at": [
+    -2,
+    -0.75
+   ],
+   "text": "-2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx2",
+   "at": [
+    2,
+    -0.75
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx4",
+   "at": [
+    4,
+    -0.75
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx6",
+   "at": [
+    6,
+    -0.75
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tym2",
+   "at": [
+    -0.65,
+    -2
+   ],
+   "text": "-2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty2",
+   "at": [
+    -0.65,
+    2
+   ],
+   "text": "2",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty4",
+   "at": [
+    -0.65,
+    4
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty6",
+   "at": [
+    -0.65,
+    6
+   ],
+   "text": "6",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    -6,
+    -1
+   ],
+   "to": [
+    6,
+    5
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "point",
+   "id": "k1",
+   "at": [
+    "0-6+12*1/(mm+nn)",
+    "0-1+6*1/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "1<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "k2",
+   "at": [
+    "0-6+12*2/(mm+nn)",
+    "0-1+6*2/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "2<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "k3",
+   "at": [
+    "0-6+12*3/(mm+nn)",
+    "0-1+6*3/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "3<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "k4",
+   "at": [
+    "0-6+12*4/(mm+nn)",
+    "0-1+6*4/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "4<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "k5",
+   "at": [
+    "0-6+12*5/(mm+nn)",
+    "0-1+6*5/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "5<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "k6",
+   "at": [
+    "0-6+12*6/(mm+nn)",
+    "0-1+6*6/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "6<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "k7",
+   "at": [
+    "0-6+12*7/(mm+nn)",
+    "0-1+6*7/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "7<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "k8",
+   "at": [
+    "0-6+12*8/(mm+nn)",
+    "0-1+6*8/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "8<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "k9",
+   "at": [
+    "0-6+12*9/(mm+nn)",
+    "0-1+6*9/(mm+nn)"
+   ],
+   "role": "str",
+   "r": 3,
+   "layer": "front",
+   "visible": "9<mm+nn-0.5"
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    -6,
+    -1
+   ],
+   "role": "str",
+   "r": 6,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    6,
+    5
+   ],
+   "role": "str",
+   "r": 6,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    -6.6,
+    -1.8
+   ],
+   "text": "A(−6, −1)",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    6,
+    5.9
+   ],
+   "text": "B(6, 5)",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "point",
+   "id": "p",
+   "at": [
+    "(mm*6+nn*(0-6))/(mm+nn)",
+    "(mm*5+nn*(0-1))/(mm+nn)"
+   ],
+   "role": "good",
+   "r": 8,
+   "layer": "front",
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "lp",
+   "at": [
+    "(mm*6+nn*(0-6))/(mm+nn)+0.2",
+    "(mm*5+nn*(0-1))/(mm+nn)+1.1"
+   ],
+   "text": "P",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "bg": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "w",
+   "at": [
+    "(mm*(0-6)+nn*6)/(mm+nn)",
+    "(mm*(0-1)+nn*5)/(mm+nn)"
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front",
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "lw",
+   "at": [
+    "(mm*(0-6)+nn*6)/(mm+nn)+0.3",
+    "(mm*(0-1)+nn*5)/(mm+nn)-1.1"
+   ],
+   "text": "wrong",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Equal parts",
+   "text": "\\(A(-6,-1)\\), \\(B(6,5)\\). The dots cut AB into \\(m+n\\) equal parts.",
+   "actions": [
+    {
+     "set": {
+      "mm": 1,
+      "nn": 2,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Where is P for \\(1:2\\)? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "mm": 1,
+      "nn": 2,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Answer",
+   "text": "\\(\\vec p=\\dfrac{1\\vec b+2\\vec a}{3}\\), so \\(P=(-2,1)\\).",
+   "actions": [
+    {
+     "set": {
+      "mm": 1,
+      "nn": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Ratio 3 : 1",
+   "text": "\\(\\vec p=\\dfrac{3\\vec b+1\\vec a}{4}\\), so \\(P=(3,3.5)\\).",
+   "actions": [
+    {
+     "set": {
+      "mm": 3,
+      "nn": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Midpoint",
+   "text": "For \\(1:1\\), \\(P=(0,2)\\).",
+   "actions": [
+    {
+     "set": {
+      "mm": 1,
+      "nn": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A wrong idea",
+   "text": "If \\(m\\) multiplies \\(\\vec a\\), you land on the other side of the midpoint.",
+   "actions": [
+    {
+     "set": {
+      "mm": 1,
+      "nn": 2,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "P divides AB in \\(1:2\\). P is",
+   "options": [
+    {
+     "id": "a",
+     "label": "(−2, 1)"
+    },
+    {
+     "id": "b",
+     "label": "(2, 3)"
+    },
+    {
+     "id": "c",
+     "label": "(0, 2)"
+    }
+   ],
+   "answer": "a",
+   "hint": "One part from A.",
+   "explain": "\\(P=(-2,1)\\).",
+   "set": {
+    "mm": 1,
+    "nn": 2,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Put P there",
+   "prompt": "Which ratio \\(m:n\\) puts P at \\((3,3.5)\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "1 : 3"
+    },
+    {
+     "id": "b",
+     "label": "3 : 1"
+    },
+    {
+     "id": "c",
+     "label": "2 : 1"
+    }
+   ],
+   "answer": "b",
+   "hint": "P is three quarters of the way.",
+   "explain": "\\(3:1\\).",
+   "set": {
+    "mm": 1,
+    "nn": 1,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "m : n",
+   "value": "{{mm|int}} : {{nn|int}}",
+   "role": "str"
+  },
+  {
+   "label": "P",
+   "value": "({{(mm*6+nn*(0-6))/(mm+nn)|=2}}, {{(mm*5+nn*(0-1))/(mm+nn)|=2}})",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "wrong point",
+   "value": "({{(mm*(0-6)+nn*6)/(mm+nn)|=2}}, {{(mm*(0-1)+nn*5)/(mm+nn)|=2}})",
+   "role": "bad",
+   "when": "wrong>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Ratio formula",
+   "tex": "\\vec p=\\dfrac{m\\vec b+n\\vec a}{m+n}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "m multiplies b, the far end.",
+  "The midpoint is the ratio 1 : 1."
+ ],
+ "notes": [],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

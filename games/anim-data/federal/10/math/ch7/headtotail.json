@@ -1,0 +1,657 @@
+{
+ "id": "g10-math-c7-headtotail",
+ "title": "Head to tail and parallelogram",
+ "summary": "Add two vectors by joining head to tail; the order does not matter.",
+ "alt": "Head to tail and parallelogram: Add two vectors by joining head to tail; the order does not matter.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -3,
+   13
+  ],
+  "y": [
+   -3,
+   13
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, points and helper text.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Given vector",
+   "color": "#0E7C86",
+   "text": "The vectors you start with.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The resultant or the correct answer.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Opposite or wrong",
+   "color": "#C0392B",
+   "text": "A negative vector or a wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Helper",
+   "color": "#E8A317",
+   "text": "Components, guides and highlights.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "px1",
+   "label": "p: x",
+   "min": -2,
+   "max": 6,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "id": "py1",
+   "label": "p: y",
+   "min": -2,
+   "max": 6,
+   "step": 1,
+   "default": 1
+  },
+  {
+   "id": "qx",
+   "label": "q: x",
+   "min": -2,
+   "max": 6,
+   "step": 1,
+   "default": 1
+  },
+  {
+   "id": "qy",
+   "label": "q: y",
+   "min": -2,
+   "max": 6,
+   "step": 1,
+   "default": 3
+  },
+  {
+   "id": "sl",
+   "label": "Slide q to the head of p",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 1
+  },
+  {
+   "id": "view",
+   "label": "View",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "Triangle"
+    },
+    {
+     "value": 2,
+     "label": "Parallelogram"
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "label": "Swap the order",
+   "type": "toggle",
+   "default": 0,
+   "group": "Options"
+  },
+  {
+   "id": "wrong",
+   "label": "Join the two tips",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "gr",
+   "step": 1,
+   "major": 5,
+   "layer": "back",
+   "uiToggle": "grid",
+   "role": "grid"
+  },
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    -3,
+    0
+   ],
+   "to": [
+    13,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    0,
+    -3
+   ],
+   "to": [
+    0,
+    13
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "text",
+   "id": "xn",
+   "at": [
+    12.7,
+    -0.75
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "yn",
+   "at": [
+    -0.6,
+    12.6
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx4",
+   "at": [
+    4,
+    -0.75
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx8",
+   "at": [
+    8,
+    -0.75
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty4",
+   "at": [
+    -0.65,
+    4
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty8",
+   "at": [
+    -0.65,
+    8
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "vector",
+   "id": "p",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "px1",
+    "py1"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "label": {
+    "text": "p",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "q",
+   "from": [
+    "sl*px1",
+    "sl*py1"
+   ],
+   "to": [
+    "sl*px1+qx",
+    "sl*py1+qy"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "swap<0.5",
+   "label": {
+    "text": "q",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "q0",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "qx",
+    "qy"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "swap>0.5 || view>1.5",
+   "label": {
+    "text": "q",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "p2",
+   "from": [
+    "qx",
+    "qy"
+   ],
+   "to": [
+    "px1+qx",
+    "py1+qy"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "swap>0.5 || view>1.5",
+   "label": {
+    "text": "p",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "r",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "px1+qx",
+    "py1+qy"
+   ],
+   "role": "good",
+   "strokeWidth": 5,
+   "layer": "front",
+   "visible": "hide<0.5 && sl>0.95",
+   "label": {
+    "text": "p+q",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "tips",
+   "from": [
+    "px1",
+    "py1"
+   ],
+   "to": [
+    "qx",
+    "qy"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "wrong>0.5",
+   "label": {
+    "text": "q − p",
+    "off": 20,
+    "align": false,
+    "bg": true,
+    "away": [
+     0,
+     0
+    ],
+    "t": 0.8
+   }
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    0,
+    0
+   ],
+   "role": "str",
+   "r": 5,
+   "layer": "front"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two vectors",
+   "text": "\\(\\vec p=[4,1]\\) and \\(\\vec q=[1,3]\\), both from O.",
+   "actions": [
+    {
+     "set": {
+      "px1": 4,
+      "py1": 1,
+      "qx": 1,
+      "qy": 3,
+      "sl": 0,
+      "view": 1,
+      "swap": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Slide \\(\\vec q\\) to the head of \\(\\vec p\\). Where will you end? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "px1": 4,
+      "py1": 1,
+      "qx": 1,
+      "qy": 3,
+      "sl": 0,
+      "view": 1,
+      "swap": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Head to tail",
+   "text": "\\(\\vec q\\) slides without turning. You end at \\((5,4)\\), so \\(\\vec p+\\vec q=[5,4]\\).",
+   "actions": [
+    {
+     "set": {
+      "px1": 4,
+      "py1": 1,
+      "qx": 1,
+      "qy": 3,
+      "sl": 1,
+      "view": 1,
+      "swap": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Other order",
+   "text": "Do \\(\\vec q\\) first, then \\(\\vec p\\): the same end point.",
+   "actions": [
+    {
+     "set": {
+      "px1": 4,
+      "py1": 1,
+      "qx": 1,
+      "qy": 3,
+      "sl": 1,
+      "view": 1,
+      "swap": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Parallelogram",
+   "text": "Both routes together make a parallelogram. The diagonal from O is the sum.",
+   "actions": [
+    {
+     "set": {
+      "px1": 4,
+      "py1": 1,
+      "qx": 1,
+      "qy": 3,
+      "sl": 1,
+      "view": 2,
+      "swap": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A wrong idea",
+   "text": "The arrow from tip to tip is \\(\\vec q-\\vec p\\), not the sum.",
+   "actions": [
+    {
+     "set": {
+      "px1": 4,
+      "py1": 1,
+      "qx": 1,
+      "qy": 3,
+      "sl": 1,
+      "view": 1,
+      "swap": 0,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "\\([4,1]+[1,3]\\) ends at",
+   "options": [
+    {
+     "id": "a",
+     "label": "(5, 4)"
+    },
+    {
+     "id": "b",
+     "label": "(4, 3)"
+    },
+    {
+     "id": "c",
+     "label": "(3, −2)"
+    }
+   ],
+   "answer": "a",
+   "hint": "Add the parts.",
+   "explain": "\\([5,4]\\).",
+   "set": {
+    "px1": 4,
+    "py1": 1,
+    "qx": 1,
+    "qy": 3,
+    "sl": 0,
+    "view": 1,
+    "swap": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Longest sum",
+   "prompt": "When is \\(|\\vec p+\\vec q|=|\\vec p|+|\\vec q|\\)?",
+   "options": [
+    {
+     "id": "a",
+     "label": "same direction"
+    },
+    {
+     "id": "b",
+     "label": "at 90°"
+    },
+    {
+     "id": "c",
+     "label": "opposite directions"
+    }
+   ],
+   "answer": "a",
+   "hint": "Try q = [8, 2] style vectors.",
+   "explain": "Only when they point the same way.",
+   "set": {
+    "px1": 4,
+    "py1": 1,
+    "sl": 1,
+    "view": 1,
+    "swap": 0,
+    "wrong": 0,
+    "hide": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "p+q",
+   "value": "[{{px1+qx|int}}, {{py1+qy|int}}]",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "|p|+|q|",
+   "value": "{{hypot(px1,py1)+hypot(qx,qy)|=2}}",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "|p+q|",
+   "value": "{{hypot(px1+qx,py1+qy)|=2}}",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Sum",
+   "tex": "[x_1,y_1]+[x_2,y_2]=[x_1+x_2,\\;y_1+y_2]",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Join head to tail.",
+  "Lengths do not simply add."
+ ],
+ "notes": [],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "(px1)*(1+0.9/max(hypot(px1,py1),0.001))",
+    "(py1)*(1+0.9/max(hypot(px1,py1),0.001))"
+   ],
+   "drag": {
+    "px1": "(px*max(hypot(px,py)-0.9,0)/max(hypot(px,py),0.001))",
+    "py1": "(py*max(hypot(px,py)-0.9,0)/max(hypot(px,py),0.001))"
+   },
+   "label": "Drag the dot beyond the head of p",
+   "role": "hi"
+  },
+  {
+   "at": [
+    "(sl*px1+qx)*(1+0.9/max(hypot(sl*px1+qx,sl*py1+qy),0.001))",
+    "(sl*py1+qy)*(1+0.9/max(hypot(sl*px1+qx,sl*py1+qy),0.001))"
+   ],
+   "drag": {
+    "qx": "(px*max(hypot(px,py)-0.9,0)/max(hypot(px,py),0.001))-sl*px1",
+    "qy": "(py*max(hypot(px,py)-0.9,0)/max(hypot(px,py),0.001))-sl*py1"
+   },
+   "label": "Drag the dot beyond the head of q",
+   "role": "hi",
+   "visible": "swap<0.5"
+  }
+ ]
+}

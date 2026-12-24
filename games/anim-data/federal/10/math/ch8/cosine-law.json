@@ -1,0 +1,555 @@
+{
+ "id": "g10-math-c8-cosine-law",
+ "title": "Pythagoras with a correction",
+ "summary": "Open the hinge and watch the correction term change sign.",
+ "alt": "Pythagoras with a correction: Open the hinge and watch the correction term change sign.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Side a",
+   "min": 3,
+   "max": 12,
+   "step": 0.5,
+   "default": 8
+  },
+  {
+   "id": "b",
+   "label": "Side b",
+   "min": 3,
+   "max": 12,
+   "step": 0.5,
+   "default": 6
+  },
+  {
+   "id": "g",
+   "label": "Angle γ (degrees)",
+   "min": 20,
+   "max": 160,
+   "step": 1,
+   "default": 90
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: (a² + b²) cos γ",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "s2": "a*a+b*b",
+  "corr": "0-2*a*b*cos(g)",
+  "c2": "a*a+b*b-2*a*b*cos(g)",
+  "cc": "sqrt(c2)",
+  "m": "40/max(s2,c2)",
+  "Bx": "38+a*2.2",
+  "Ax": "38+b*2.2*cos(g)",
+  "Ay": "47+b*2.2*sin(g)"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    [
+     38,
+     47
+    ],
+    [
+     "Bx",
+     47
+    ],
+    [
+     "Ax",
+     "Ay"
+    ]
+   ],
+   "role": "str",
+   "fill": "str",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "cside",
+   "from": [
+    "Bx",
+    47
+   ],
+   "to": [
+    "Ax",
+    "Ay"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "text",
+   "id": "lC",
+   "at": [
+    36,
+    43
+   ],
+   "text": "C",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lB",
+   "at": [
+    "Bx+3",
+    47
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "lA",
+   "at": [
+    "Ax",
+    "Ay+4"
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "h",
+   "at": [
+    39,
+    82
+   ],
+   "text": "a = {{a|1}},  b = {{b|1}},  γ = {{g|int}}°",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "at": [
+    13,
+    33
+   ],
+   "text": "a² + b²",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "rect",
+   "id": "r1",
+   "x": 26,
+   "y": 30,
+   "w": "s2*m",
+   "h": 6,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "v1",
+   "at": [
+    "26+s2*m+6",
+    33
+   ],
+   "text": "{{s2|1}}",
+   "role": "flow",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "at": [
+    13,
+    23
+   ],
+   "text": "correction",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "rect",
+   "id": "r2n",
+   "x": 26,
+   "y": 20,
+   "w": "abs(corr)*m",
+   "h": 6,
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2.4,
+   "visible": "corr<0 && abs(corr)>0.01"
+  },
+  {
+   "type": "rect",
+   "id": "r2p",
+   "x": 26,
+   "y": 20,
+   "w": "abs(corr)*m",
+   "h": 6,
+   "role": "good",
+   "fill": "good",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2.4,
+   "visible": "corr>0 && abs(corr)>0.01"
+  },
+  {
+   "type": "text",
+   "id": "v2",
+   "at": [
+    "26+abs(corr)*m+6",
+    23
+   ],
+   "text": "{{corr|1}}",
+   "role": "ink",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "at": [
+    13,
+    13
+   ],
+   "text": "c²",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "rect",
+   "id": "r3",
+   "x": 26,
+   "y": 10,
+   "w": "c2*m",
+   "h": 6,
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.25,
+   "strokeWidth": 2.4,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "v3",
+   "at": [
+    "26+c2*m+6",
+    13
+   ],
+   "text": "{{c2|1}}",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cv",
+   "at": [
+    39,
+    3
+   ],
+   "text": "c = {{cc|2}}",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "cq",
+   "at": [
+    39,
+    3
+   ],
+   "text": "c = ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wv",
+   "at": [
+    39,
+    75
+   ],
+   "text": "✗ (a²+b²) cos γ = {{s2*cos(g)|1}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "At 90°",
+   "text": "With \\(\\gamma=90^\\circ\\) the correction is zero: \\(c^2=a^2+b^2=100\\), so \\(c=10\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 6,
+      "g": 90,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Close the hinge to \\(60^\\circ\\). **Predict** c.",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 6,
+      "g": 60,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: acute",
+   "text": "\\(c^2=100-96\\cos60^\\circ=52\\), so \\(c\\approx7.21\\). The correction is taken **away**.",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 6,
+      "g": 60,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Obtuse",
+   "text": "At \\(120^\\circ\\) the cosine is negative, so the correction is **added**: \\(c^2=148\\), \\(c\\approx12.17\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 6,
+      "g": 120,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Change the sides",
+   "text": "The same rule works for every pair of sides.",
+   "actions": [
+    {
+     "set": {
+      "a": 11,
+      "b": 5,
+      "g": 75,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "Do not write \\((a^2+b^2)\\cos\\gamma\\). The cosine multiplies only \\(2ab\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 8,
+      "b": 6,
+      "g": 60,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Third side",
+   "prompt": "\\(a=8,\\ b=6,\\ \\gamma=60^\\circ\\). Type c (2 d.p.).",
+   "answer": 7.21,
+   "hint": "c² = 64 + 36 − 96 cos 60°.",
+   "explain": "\\(c=\\sqrt{52}\\).",
+   "tolerance": 0.01,
+   "set": {
+    "a": 8,
+    "b": 6,
+    "g": 60,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Longer than Pythagoras",
+   "prompt": "For which angle is \\(c^2>a^2+b^2\\)?",
+   "options": [
+    {
+     "id": "o0",
+     "label": "\\(60^\\circ\\)"
+    },
+    {
+     "id": "o1",
+     "label": "\\(90^\\circ\\)"
+    },
+    {
+     "id": "o2",
+     "label": "\\(120^\\circ\\)"
+    }
+   ],
+   "answer": "o2",
+   "hint": "When is −2ab cos γ positive?",
+   "explain": "Only an obtuse angle has a negative cosine.",
+   "set": {
+    "g": 90,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "a² + b²",
+   "value": "{{s2|2}}",
+   "role": "flow"
+  },
+  {
+   "label": "−2ab cos γ",
+   "value": "{{corr|2}}",
+   "role": "muted",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "c²",
+   "value": "{{c2|2}}",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "c",
+   "value": "{{cc|2}}",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Law of cosines",
+   "tex": "c^2=a^2+b^2-2ab\\cos\\gamma",
+   "text": "γ is opposite c."
+  }
+ ],
+ "takeaways": [
+  "Acute γ: subtract. Obtuse γ: add."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

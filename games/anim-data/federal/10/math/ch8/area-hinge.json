@@ -1,0 +1,518 @@
+{
+ "id": "g10-math-c8-area-hinge",
+ "title": "Area of a hinge",
+ "summary": "Open the angle between two sides and watch the area follow sin γ.",
+ "alt": "Area of a hinge: Open the angle between two sides and watch the area follow sin γ.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Side a",
+   "min": 2,
+   "max": 20,
+   "step": 1,
+   "default": 10
+  },
+  {
+   "id": "b",
+   "label": "Side b",
+   "min": 2,
+   "max": 20,
+   "step": 1,
+   "default": 8
+  },
+  {
+   "id": "g",
+   "label": "Angle γ (degrees)",
+   "min": 1,
+   "max": 179,
+   "step": 1,
+   "default": 30
+  },
+  {
+   "id": "pg",
+   "label": "Show the parallelogram",
+   "type": "toggle",
+   "default": 0,
+   "group": "Explore"
+  },
+  {
+   "id": "wr",
+   "label": "Claim: bigger angle, bigger area",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "D": "0.5*a*b*sin(g)",
+  "k": "28/max(a,b)",
+  "Bx": "39+a*k",
+  "Ax": "39+b*k*cos(g)",
+  "Ay": "46+b*k*sin(g)",
+  "gx": "10+g*62/180",
+  "gy": "8+22*sin(g)"
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "par",
+   "pts": [
+    [
+     39,
+     46
+    ],
+    [
+     "Bx",
+     46
+    ],
+    [
+     "Ax+a*k",
+     "Ay"
+    ],
+    [
+     "Ax",
+     "Ay"
+    ]
+   ],
+   "role": "muted",
+   "fill": "muted",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2.4,
+   "visible": "pg>0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    [
+     39,
+     46
+    ],
+    [
+     "Bx",
+     46
+    ],
+    [
+     "Ax",
+     "Ay"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.2,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "lC",
+   "at": [
+    35,
+    47
+   ],
+   "text": "C",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "h",
+   "at": [
+    39,
+    83
+   ],
+   "text": "a = {{a|int}}, b = {{b|int}}, γ = {{g|int}}°",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "dv",
+   "at": [
+    39,
+    38
+   ],
+   "text": "Δ = {{D|2}}",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && pg<0.5"
+  },
+  {
+   "type": "text",
+   "id": "dq",
+   "at": [
+    39,
+    38
+   ],
+   "text": "Δ = ?",
+   "role": "good",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "pv",
+   "at": [
+    39,
+    38
+   ],
+   "text": "parallelogram = {{2*D|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5 && pg>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "gx",
+   "from": [
+    10,
+    8
+   ],
+   "to": [
+    72,
+    8
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "gy",
+   "from": [
+    10,
+    8
+   ],
+   "to": [
+    10,
+    32
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "plot",
+   "id": "cur",
+   "var": "t",
+   "x": "10+t*62/180",
+   "y": "8+22*sin(t)",
+   "domain": [
+    0,
+    180
+   ],
+   "samples": 120,
+   "role": "flow",
+   "strokeWidth": 3,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "point",
+   "id": "pt",
+   "at": [
+    "gx",
+    "gy"
+   ],
+   "r": 7,
+   "role": "hi",
+   "layer": "front",
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "x0",
+   "at": [
+    10,
+    3
+   ],
+   "text": "0°",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "x9",
+   "at": [
+    41,
+    3
+   ],
+   "text": "90°",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "x1",
+   "at": [
+    72,
+    3
+   ],
+   "text": "180°",
+   "role": "muted",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "gl",
+   "at": [
+    5,
+    32
+   ],
+   "text": "Δ",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "w",
+   "at": [
+    62,
+    35
+   ],
+   "text": "✗ falls after 90°",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A hinge",
+   "text": "\\(\\Delta=\\tfrac12ab\\sin\\gamma\\). For \\(a=10,\\ b=8,\\ \\gamma=30^\\circ\\) the area is \\(20\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 10,
+      "b": 8,
+      "g": 30,
+      "pg": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "**Predict** the angle that gives the largest area.",
+   "actions": [
+    {
+     "set": {
+      "a": 10,
+      "b": 8,
+      "g": 30,
+      "pg": 0,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "text": "The area is largest at \\(90^\\circ\\), where \\(\\sin\\gamma=1\\): \\(\\Delta=40\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 10,
+      "b": 8,
+      "g": 90,
+      "pg": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Past 90°",
+   "text": "At \\(150^\\circ\\) the area is \\(20\\) again, the same as at \\(30^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 10,
+      "b": 8,
+      "g": 150,
+      "pg": 0,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Parallelogram",
+   "text": "Two copies of the triangle make a parallelogram: area \\(ab\\sin\\gamma\\). For \\(12, 15, 135^\\circ\\) it is \\(127.28\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 12,
+      "b": 15,
+      "g": 135,
+      "pg": 1,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Largest area",
+   "prompt": "Which γ gives the largest area?",
+   "answer": 90,
+   "hint": "When is sin γ largest?",
+   "explain": "\\(\\sin90^\\circ=1\\).",
+   "tolerance": 1,
+   "set": {
+    "g": 30,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "First angle",
+   "prompt": "Sides \\(10\\) and \\(4\\). Type the acute angle that gives area \\(10\\).",
+   "answer": 30,
+   "hint": "½·10·4·sin γ = 10.",
+   "explain": "\\(\\sin\\gamma=0.5\\).",
+   "tolerance": 1,
+   "set": {
+    "a": 10,
+    "b": 4,
+    "g": 90,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Second angle",
+   "prompt": "Now type the obtuse angle that gives the same area.",
+   "answer": 150,
+   "hint": "180° minus the first.",
+   "explain": "Supplementary angles have equal sines.",
+   "tolerance": 1,
+   "set": {
+    "a": 10,
+    "b": 4,
+    "g": 90,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "γ",
+   "value": "{{g|int}}°",
+   "role": "ink"
+  },
+  {
+   "label": "Δ",
+   "value": "{{D|2}}",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Area",
+   "tex": "\\Delta=\\tfrac12 ab\\sin\\gamma",
+   "text": "γ is between a and b."
+  }
+ ],
+ "takeaways": [
+  "Largest area at 90°.",
+  "γ and 180° − γ give equal areas."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

@@ -1,0 +1,471 @@
+{
+ "id": "g10-math-c8-boats-two-sides",
+ "title": "Add or subtract?",
+ "summary": "Two boats seen from one plane: same side or opposite sides.",
+ "alt": "Add or subtract?: Two boats seen from one plane: same side or opposite sides.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "a1",
+   "label": "Depression to boat 1",
+   "min": 10,
+   "max": 80,
+   "step": 1,
+   "default": 25
+  },
+  {
+   "id": "a2",
+   "label": "Depression to boat 2",
+   "min": 10,
+   "max": 80,
+   "step": 1,
+   "default": 50
+  },
+  {
+   "id": "side",
+   "label": "Boats are on",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "opposite sides"
+    },
+    {
+     "value": 1,
+     "label": "the same side"
+    }
+   ],
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: always add",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "x1": "1500/tan(a1)",
+  "x2": "1500/tan(a2)",
+  "k": "min(32/max(x1,x2), 46/1500)",
+  "px": 39,
+  "py": "18+1500*k",
+  "u1": "39-x1*k",
+  "u2": "side<0.5 ? 39+x2*k : 39-x2*k",
+  "gap": "side<0.5 ? x1+x2 : abs(x1-x2)",
+  "sum": "x1+x2"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "g",
+   "from": [
+    3,
+    18
+   ],
+   "to": [
+    75,
+    18
+   ],
+   "role": "str",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "segment",
+   "id": "ht",
+   "from": [
+    39,
+    18
+   ],
+   "to": [
+    39,
+    "py"
+   ],
+   "role": "muted",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "l1",
+   "from": [
+    39,
+    "py"
+   ],
+   "to": [
+    "u1",
+    18
+   ],
+   "role": "good",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "l2",
+   "from": [
+    39,
+    "py"
+   ],
+   "to": [
+    "u2",
+    18
+   ],
+   "role": "bad",
+   "strokeWidth": 3
+  },
+  {
+   "type": "point",
+   "id": "pl",
+   "at": [
+    39,
+    "py"
+   ],
+   "r": 7,
+   "role": "str",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "b1",
+   "at": [
+    "u1",
+    18
+   ],
+   "r": 7,
+   "role": "good",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "b2",
+   "at": [
+    "u2",
+    18
+   ],
+   "r": 7,
+   "role": "bad",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "plt",
+   "at": [
+    39,
+    "py+7"
+   ],
+   "text": "plane: 1500 m up",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    19,
+    9
+   ],
+   "text": "x₁ = {{x1|2}}",
+   "role": "good",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    59,
+    9
+   ],
+   "text": "x₂ = {{x2|2}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "o0",
+   "at": [
+    39,
+    82
+   ],
+   "text": "opposite sides: ADD",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "side<0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "o1",
+   "at": [
+    39,
+    82
+   ],
+   "text": "same side: SUBTRACT",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "side>0.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "gq",
+   "at": [
+    39,
+    1
+   ],
+   "text": "gap = ?",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "gv",
+   "at": [
+    39,
+    1
+   ],
+   "text": "gap = {{gap|2}} m",
+   "role": "hi",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "w",
+   "at": [
+    39,
+    74
+   ],
+   "text": "✗ x₁ + x₂ = {{sum|2}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5 && side>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two right triangles",
+   "text": "Each boat gives its own right triangle with the same height, \\(1500\\) m. So \\(x=\\dfrac{1500}{\\tan\\theta}\\).",
+   "actions": [
+    {
+     "set": {
+      "a1": 25,
+      "a2": 50,
+      "side": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "The boats are on **opposite** sides. **Predict** the distance between them.",
+   "actions": [
+    {
+     "set": {
+      "a1": 25,
+      "a2": 50,
+      "side": 0,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Reveal: add",
+   "text": "\\(x_1+x_2=3216.76+1258.65=4475.41\\) m.",
+   "actions": [
+    {
+     "set": {
+      "a1": 25,
+      "a2": 50,
+      "side": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Same side",
+   "text": "Now both boats are on one side: the gap is the difference, \\(3216.76-1258.65=1958.11\\) m.",
+   "actions": [
+    {
+     "set": {
+      "a1": 25,
+      "a2": 50,
+      "side": 1,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Wrong idea",
+   "text": "Adding on the same side gives a gap longer than the farther boat’s whole distance. Draw first, then decide.",
+   "actions": [
+    {
+     "set": {
+      "a1": 25,
+      "a2": 50,
+      "side": 1,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Opposite sides",
+   "prompt": "Depressions \\(25^\\circ\\) and \\(50^\\circ\\), opposite sides. Type the gap in metres.",
+   "answer": 4475.41,
+   "hint": "Find each x, then add.",
+   "explain": "\\(3216.76+1258.65\\).",
+   "tolerance": 5,
+   "set": {
+    "a1": 25,
+    "a2": 50,
+    "side": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Same side",
+   "prompt": "The same angles, same side. Type the gap in metres.",
+   "answer": 1958.11,
+   "hint": "Subtract.",
+   "explain": "\\(3216.76-1258.65\\).",
+   "tolerance": 5,
+   "set": {
+    "a1": 25,
+    "a2": 50,
+    "side": 1,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "x₁",
+   "value": "{{x1|2}} m",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "x₂",
+   "value": "{{x2|2}} m",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Gap",
+   "value": "{{gap|2}} m",
+   "role": "hi",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Horizontal distance",
+   "tex": "x=\\dfrac{h}{\\tan\\theta}",
+   "text": "θ is the angle of depression."
+  }
+ ],
+ "takeaways": [
+  "Opposite sides: add. Same side: subtract."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

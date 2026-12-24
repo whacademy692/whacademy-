@@ -1,0 +1,791 @@
+{
+ "id": "g10-math-c8-cuboid-3d",
+ "title": "Pull the triangle out of the box",
+ "summary": "Turn a box, then lay its right triangles flat.",
+ "alt": "Pull the triangle out of the box: Turn a box, then lay its right triangles flat.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   0,
+   78
+  ],
+  "y": [
+   0,
+   82
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "str": {
+   "label": "Triangle and axes",
+   "color": "#1F3A5F",
+   "text": "Axes, boxes and names.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Circle or working line",
+   "color": "#0E7C86",
+   "text": "The line or circle being studied.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Unknown / wrong idea",
+   "color": "#C0392B",
+   "text": "The unknown part, or a mistake to avoid.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result / correct",
+   "color": "#2E7D32",
+   "text": "A result or the correct idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Look here",
+   "color": "#E8A317",
+   "text": "The point or value to watch.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "l",
+   "label": "Length l",
+   "min": 3,
+   "max": 25,
+   "step": 1,
+   "default": 16
+  },
+  {
+   "id": "w",
+   "label": "Width w",
+   "min": 3,
+   "max": 25,
+   "step": 1,
+   "default": 16
+  },
+  {
+   "id": "h",
+   "label": "Height h",
+   "min": 3,
+   "max": 25,
+   "step": 1,
+   "default": 12
+  },
+  {
+   "id": "rot",
+   "label": "Turn the box (degrees)",
+   "min": 0,
+   "max": 80,
+   "step": 5,
+   "default": 30
+  },
+  {
+   "id": "pull",
+   "label": "View",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "the box"
+    },
+    {
+     "value": 1,
+     "label": "base triangle flat"
+    },
+    {
+     "value": 2,
+     "label": "upright triangle flat"
+    }
+   ],
+   "default": 0
+  },
+  {
+   "id": "wr",
+   "label": "Wrong idea: trust the drawn angle",
+   "type": "toggle",
+   "default": 0,
+   "group": "Break it"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict first)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {
+  "d": "sqrt(l*l+w*w)",
+  "Dg": "sqrt(l*l+w*w+h*h)",
+  "ang": "atan(h/sqrt(l*l+w*w))",
+  "c": "cos(rot)",
+  "s": "sin(rot)",
+  "k": "min(60/(l*c+w*s), 56/(h+(w*c+l*s)*0.45))",
+  "X0": "39-k*(l*c+w*s)/2",
+  "Y0": "16+k*l*s*0.45",
+  "f": "min(58/d, 46/l, 46/w)",
+  "f2": "min(58/d, 46/h)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "eAB",
+   "from": [
+    "X0+k*((0)*c+(0)*s)",
+    "Y0+k*((0)+((0)*c-(0)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((l)*c+(0)*s)",
+    "Y0+k*((0)+((0)*c-(l)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eBC",
+   "from": [
+    "X0+k*((l)*c+(0)*s)",
+    "Y0+k*((0)+((0)*c-(l)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((l)*c+(w)*s)",
+    "Y0+k*((0)+((w)*c-(l)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eCD",
+   "from": [
+    "X0+k*((l)*c+(w)*s)",
+    "Y0+k*((0)+((w)*c-(l)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((0)+((w)*c-(0)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "eDA",
+   "from": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((0)+((w)*c-(0)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(0)*s)",
+    "Y0+k*((0)+((0)*c-(0)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "eEF",
+   "from": [
+    "X0+k*((0)*c+(0)*s)",
+    "Y0+k*((h)+((0)*c-(0)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((l)*c+(0)*s)",
+    "Y0+k*((h)+((0)*c-(l)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eFG",
+   "from": [
+    "X0+k*((l)*c+(0)*s)",
+    "Y0+k*((h)+((0)*c-(l)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((l)*c+(w)*s)",
+    "Y0+k*((h)+((w)*c-(l)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eGH",
+   "from": [
+    "X0+k*((l)*c+(w)*s)",
+    "Y0+k*((h)+((w)*c-(l)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((h)+((w)*c-(0)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eHE",
+   "from": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((h)+((w)*c-(0)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(0)*s)",
+    "Y0+k*((h)+((0)*c-(0)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eAE",
+   "from": [
+    "X0+k*((0)*c+(0)*s)",
+    "Y0+k*((0)+((0)*c-(0)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(0)*s)",
+    "Y0+k*((h)+((0)*c-(0)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eBF",
+   "from": [
+    "X0+k*((l)*c+(0)*s)",
+    "Y0+k*((0)+((0)*c-(l)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((l)*c+(0)*s)",
+    "Y0+k*((h)+((0)*c-(l)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eCG",
+   "from": [
+    "X0+k*((l)*c+(w)*s)",
+    "Y0+k*((0)+((w)*c-(l)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((l)*c+(w)*s)",
+    "Y0+k*((h)+((w)*c-(l)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "eDH",
+   "from": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((0)+((w)*c-(0)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((h)+((w)*c-(0)*s)*0.45)"
+   ],
+   "role": "str",
+   "strokeWidth": 2,
+   "visible": "pull<0.5",
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "id": "bd",
+   "from": [
+    "X0+k*((l)*c+(0)*s)",
+    "Y0+k*((0)+((0)*c-(l)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((0)+((w)*c-(0)*s)*0.45)"
+   ],
+   "role": "hi",
+   "strokeWidth": 3,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "dh",
+   "from": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((0)+((w)*c-(0)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((h)+((w)*c-(0)*s)*0.45)"
+   ],
+   "role": "good",
+   "strokeWidth": 3,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "bh",
+   "from": [
+    "X0+k*((l)*c+(0)*s)",
+    "Y0+k*((0)+((0)*c-(l)*s)*0.45)"
+   ],
+   "to": [
+    "X0+k*((0)*c+(w)*s)",
+    "Y0+k*((h)+((w)*c-(0)*s)*0.45)"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vA",
+   "at": [
+    "X0+k*((0)*c+(0)*s)+(-2.5)",
+    "Y0+k*((0)+((0)*c-(0)*s)*0.45)+(-3)"
+   ],
+   "text": "A",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vB",
+   "at": [
+    "X0+k*((l)*c+(0)*s)+(2.5)",
+    "Y0+k*((0)+((0)*c-(l)*s)*0.45)+(-3)"
+   ],
+   "text": "B",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vD",
+   "at": [
+    "X0+k*((0)*c+(w)*s)+(-3)",
+    "Y0+k*((0)+((w)*c-(0)*s)*0.45)+(2)"
+   ],
+   "text": "D",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "text",
+   "id": "vH",
+   "at": [
+    "X0+k*((0)*c+(w)*s)+(-3)",
+    "Y0+k*((h)+((w)*c-(0)*s)*0.45)+(3)"
+   ],
+   "text": "H",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "pull<0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "t1",
+   "pts": [
+    [
+     "39-f*l/2",
+     "20"
+    ],
+    [
+     "39+f*l/2",
+     "20"
+    ],
+    [
+     "39-f*l/2",
+     "20+f*w"
+    ]
+   ],
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2.4,
+   "visible": "pull>0.5 && pull<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t1a",
+   "at": [
+    39,
+    14
+   ],
+   "text": "l = {{l|int}}",
+   "role": "str",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pull>0.5 && pull<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t1b",
+   "at": [
+    39,
+    9
+   ],
+   "text": "w = {{w|int}}, right angle at A",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "pull>0.5 && pull<1.5"
+  },
+  {
+   "type": "text",
+   "id": "t1c",
+   "at": [
+    58,
+    56
+   ],
+   "text": "BD = {{d|2}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pull>0.5 && pull<1.5 && hide<0.5"
+  },
+  {
+   "type": "polygon",
+   "id": "t2",
+   "pts": [
+    [
+     "39-f2*d/2",
+     "20"
+    ],
+    [
+     "39+f2*d/2",
+     "20"
+    ],
+    [
+     "39-f2*d/2",
+     "20+f2*h"
+    ]
+   ],
+   "role": "bad",
+   "fill": "bad",
+   "fillOpacity": 0.1,
+   "strokeWidth": 2.4,
+   "visible": "pull>1.5"
+  },
+  {
+   "type": "text",
+   "id": "t2a",
+   "at": [
+    39,
+    14
+   ],
+   "text": "BD = {{d|2}}",
+   "role": "hi",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pull>1.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t2b",
+   "at": [
+    39,
+    9
+   ],
+   "text": "DH = {{h|int}}, right angle at D",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "visible": "pull>1.5"
+  },
+  {
+   "type": "text",
+   "id": "t2c",
+   "at": [
+    58,
+    62
+   ],
+   "text": "BH = {{Dg|2}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "pull>1.5 && hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "hd",
+   "at": [
+    39,
+    83
+   ],
+   "text": "l = {{l|int}}, w = {{w|int}}, h = {{h|int}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "keep": true
+  },
+  {
+   "type": "text",
+   "id": "av",
+   "at": [
+    39,
+    2
+   ],
+   "text": "∠DBH = {{ang|2}}°",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide<0.5"
+  },
+  {
+   "type": "text",
+   "id": "aq",
+   "at": [
+    39,
+    2
+   ],
+   "text": "∠DBH = ?",
+   "role": "bad",
+   "size": "l",
+   "bold": true,
+   "keep": true,
+   "visible": "hide>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wt",
+   "at": [
+    39,
+    9
+   ],
+   "text": "✗ right angle looks skewed",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "visible": "wr>0.5 && pull<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Inside the box",
+   "text": "BH is the space diagonal. To reach it we need two right triangles inside the box.",
+   "actions": [
+    {
+     "set": {
+      "l": 16,
+      "w": 16,
+      "h": 12,
+      "rot": 30,
+      "pull": 0,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "First triangle",
+   "text": "Lay the base triangle flat: \\(BD=\\sqrt{l^2+w^2}=\\sqrt{16^2+16^2}\\approx22.63\\).",
+   "actions": [
+    {
+     "set": {
+      "l": 16,
+      "w": 16,
+      "h": 12,
+      "rot": 30,
+      "pull": 1,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Second triangle",
+   "text": "Triangle BDH stands upright with the right angle at D: \\(BH=\\sqrt{BD^2+h^2}\\approx25.61\\).",
+   "actions": [
+    {
+     "set": {
+      "l": 16,
+      "w": 16,
+      "h": 12,
+      "rot": 30,
+      "pull": 2,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Predict",
+   "text": "Now \\(l=16,\\ w=12,\\ h=15\\). **Predict** angle DBH.",
+   "actions": [
+    {
+     "set": {
+      "l": 16,
+      "w": 12,
+      "h": 15,
+      "rot": 30,
+      "pull": 0,
+      "wr": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s4",
+   "title": "Reveal",
+   "text": "\\(BD=20\\), so \\(\\tan\\angle DBH=\\dfrac{15}{20}\\) and the angle is about \\(36.87^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "l": 16,
+      "w": 12,
+      "h": 15,
+      "rot": 30,
+      "pull": 2,
+      "wr": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Wrong idea",
+   "text": "In the flat drawing the right angle at D does not look like \\(90^\\circ\\). Trust the geometry, not the drawing.",
+   "actions": [
+    {
+     "set": {
+      "l": 16,
+      "w": 12,
+      "h": 15,
+      "rot": 60,
+      "pull": 0,
+      "wr": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Space diagonal",
+   "prompt": "A \\(16\\times16\\times12\\) box. Type BH (2 d.p.).",
+   "answer": 25.61,
+   "hint": "√(16² + 16² + 12²).",
+   "explain": "\\(\\sqrt{656}\\approx25.61\\).",
+   "tolerance": 0.02,
+   "set": {
+    "l": 16,
+    "w": 16,
+    "h": 12,
+    "pull": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "The angle",
+   "prompt": "\\(l=16,\\ w=12,\\ h=15\\). Type angle DBH in degrees.",
+   "answer": 36.87,
+   "hint": "First find BD.",
+   "explain": "\\(\\tan^{-1}(15/20)\\).",
+   "tolerance": 1,
+   "set": {
+    "l": 16,
+    "w": 12,
+    "h": 15,
+    "pull": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "BD",
+   "value": "{{d|2}}",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "BH",
+   "value": "{{Dg|2}}",
+   "role": "bad",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "∠DBH",
+   "value": "{{ang|2}}°",
+   "role": "bad",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Space diagonal",
+   "tex": "BH=\\sqrt{l^2+w^2+h^2}",
+   "text": "Two right triangles in turn."
+  }
+ ],
+ "takeaways": [
+  "Find a right triangle inside the solid first."
+ ],
+ "notes": [
+  {
+   "title": "How to use this lab",
+   "text": "Press Play or Next for the lesson. Then move the sliders yourself and open **Try it** for the challenges."
+  }
+ ]
+}

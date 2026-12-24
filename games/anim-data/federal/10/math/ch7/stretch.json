@@ -1,0 +1,504 @@
+{
+ "id": "g10-math-c7-stretch",
+ "title": "Stretch and flip",
+ "summary": "Multiplying by a number changes the length; a negative number reverses the direction.",
+ "alt": "Stretch and flip: Multiplying by a number changes the length; a negative number reverses the direction.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -11,
+   13
+  ],
+  "y": [
+   -8,
+   8
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, points and helper text.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Given vector",
+   "color": "#0E7C86",
+   "text": "The vectors you start with.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The resultant or the correct answer.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Opposite or wrong",
+   "color": "#C0392B",
+   "text": "A negative vector or a wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Helper",
+   "color": "#E8A317",
+   "text": "Components, guides and highlights.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "lam",
+   "label": "Scalar λ",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "default": 1
+  },
+  {
+   "id": "wrong",
+   "label": "Claim: negative keeps the direction",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "gr",
+   "step": 1,
+   "major": 5,
+   "layer": "back",
+   "uiToggle": "grid",
+   "role": "grid"
+  },
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    -10,
+    0
+   ],
+   "to": [
+    10,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    0,
+    -7
+   ],
+   "to": [
+    0,
+    7
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "text",
+   "id": "xn",
+   "at": [
+    9.7,
+    -0.75
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "yn",
+   "at": [
+    -0.6,
+    6.6
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm8",
+   "at": [
+    -8,
+    -0.75
+   ],
+   "text": "-8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx8",
+   "at": [
+    8,
+    -0.75
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "segment",
+   "id": "ln",
+   "from": [
+    -10,
+    "-20/3"
+   ],
+   "to": [
+    10,
+    "20/3"
+   ],
+   "role": "hi",
+   "strokeWidth": 1.5,
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "vector",
+   "id": "a",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    3,
+    2
+   ],
+   "role": "str",
+   "strokeWidth": 6,
+   "layer": "front",
+   "label": {
+    "text": "a",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "la",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "3*lam",
+    "2*lam"
+   ],
+   "role": "flow",
+   "strokeWidth": 3,
+   "layer": "front",
+   "visible": "lam>0",
+   "label": {
+    "text": "λa",
+    "off": 16,
+    "align": false,
+    "bg": true,
+    "away": [
+     0,
+     7
+    ]
+   }
+  },
+  {
+   "type": "vector",
+   "id": "ln2",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "3*lam",
+    "2*lam"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "lam<0",
+   "label": {
+    "text": "λa",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "w",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "3*abs(lam)",
+    "2*abs(lam)"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "layer": "front",
+   "visible": "wrong>0.5 && lam<0",
+   "dash": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    0,
+    0
+   ],
+   "role": "str",
+   "r": 5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "z",
+   "at": [
+    4,
+    -6.4
+   ],
+   "text": "zero vector",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "bg": true,
+   "visible": "abs(lam)<0.1"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "One vector",
+   "text": "\\(\\vec a=[3,2]\\). Move \\(\\lambda\\) and watch the arrow.",
+   "actions": [
+    {
+     "set": {
+      "lam": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Twice as long",
+   "text": "\\(2\\vec a=[6,4]\\). Same direction, double length.",
+   "actions": [
+    {
+     "set": {
+      "lam": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Where does \\(-1.5\\,\\vec a\\) point? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "lam": -1.5,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "It flips",
+   "text": "\\(-1.5\\,\\vec a=[-4.5,-3]\\): the direction is **reversed** and the length is \\(1.5\\) times.",
+   "actions": [
+    {
+     "set": {
+      "lam": -1.5,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Through zero",
+   "text": "At \\(\\lambda=0\\) you get the zero vector.",
+   "actions": [
+    {
+     "set": {
+      "lam": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A wrong idea",
+   "text": "The dashed red arrow says a negative scalar keeps the direction. It does not.",
+   "actions": [
+    {
+     "set": {
+      "lam": -2,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "\\(-1.5\\,\\vec a\\) for \\(\\vec a=[3,2]\\) is",
+   "options": [
+    {
+     "id": "a",
+     "label": "[4.5, 3]"
+    },
+    {
+     "id": "b",
+     "label": "[−4.5, −3]"
+    },
+    {
+     "id": "c",
+     "label": "[1.5, 0.5]"
+    }
+   ],
+   "answer": "b",
+   "hint": "Multiply both parts.",
+   "explain": "\\([-4.5,-3]\\).",
+   "set": {
+    "lam": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Set the arrow",
+   "prompt": "Which \\(\\lambda\\) gives \\([-6,-4]\\)?",
+   "answer": -2,
+   "tolerance": 0.01,
+   "hint": "3λ = −6.",
+   "explain": "\\(\\lambda=-2\\).",
+   "set": {
+    "lam": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "λ",
+   "value": "{{lam|=1}}",
+   "role": "str"
+  },
+  {
+   "label": "λa",
+   "value": "[{{3*lam|=1}}, {{2*lam|=1}}]",
+   "role": "flow",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "length",
+   "value": "{{abs(lam)*sqrt(13)|=2}}",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "direction",
+   "value": "same",
+   "role": "hi",
+   "when": "hide<0.5 && lam>0"
+  },
+  {
+   "label": "direction",
+   "value": "opposite",
+   "role": "bad",
+   "when": "hide<0.5 && lam<0"
+  },
+  {
+   "label": "direction",
+   "value": "zero",
+   "role": "str",
+   "when": "hide<0.5 && lam==0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Scalar multiple",
+   "tex": "\\lambda[x,y]=[\\lambda x,\\lambda y],\\quad |\\lambda\\vec a|=|\\lambda|\\,|\\vec a|",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "The sign of λ decides the direction.",
+  "The size of λ decides the length."
+ ],
+ "notes": [],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "3*lam+if(lam<0,-1,1)*0.83",
+    "2*lam+if(lam<0,-1,1)*0.55"
+   ],
+   "drag": {
+    "lam": "(px*3+py*2)/13-if(px*3+py*2<0,-1,1)*0.277"
+   },
+   "label": "Drag the dot beyond the head of λa",
+   "role": "hi"
+  }
+ ]
+}

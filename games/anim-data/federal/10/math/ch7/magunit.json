@@ -1,0 +1,594 @@
+{
+ "id": "g10-math-c7-magunit",
+ "title": "Length and unit vector",
+ "summary": "The magnitude is the hypotenuse; the unit vector keeps the direction with length 1.",
+ "alt": "Length and unit vector: The magnitude is the hypotenuse; the unit vector keeps the direction with length 1.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -14,
+   14
+  ],
+  "y": [
+   -14,
+   14
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, points and helper text.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Given vector",
+   "color": "#0E7C86",
+   "text": "The vectors you start with.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The resultant or the correct answer.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Opposite or wrong",
+   "color": "#C0392B",
+   "text": "A negative vector or a wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Helper",
+   "color": "#E8A317",
+   "text": "Components, guides and highlights.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "x",
+   "min": -12,
+   "max": 12,
+   "step": 1,
+   "default": -5
+  },
+  {
+   "id": "y",
+   "label": "y",
+   "min": -12,
+   "max": 12,
+   "step": 1,
+   "default": 12
+  },
+  {
+   "id": "shrink",
+   "label": "Show the unit vector",
+   "type": "toggle",
+   "default": 0,
+   "group": "Options"
+  },
+  {
+   "id": "wrong",
+   "label": "Use |u| = x + y",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "gr",
+   "step": 1,
+   "major": 5,
+   "layer": "back",
+   "uiToggle": "grid",
+   "role": "grid"
+  },
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    -13,
+    0
+   ],
+   "to": [
+    13,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    0,
+    -13
+   ],
+   "to": [
+    0,
+    13
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "text",
+   "id": "xn",
+   "at": [
+    12.7,
+    -0.75
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "yn",
+   "at": [
+    -0.6,
+    12.6
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm12",
+   "at": [
+    -12,
+    -0.75
+   ],
+   "text": "-12",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm8",
+   "at": [
+    -8,
+    -0.75
+   ],
+   "text": "-8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm4",
+   "at": [
+    -4,
+    -0.75
+   ],
+   "text": "-4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx4",
+   "at": [
+    4,
+    -0.75
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx8",
+   "at": [
+    8,
+    -0.75
+   ],
+   "text": "8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tym12",
+   "at": [
+    -0.65,
+    -12
+   ],
+   "text": "-12",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tym8",
+   "at": [
+    -0.65,
+    -8
+   ],
+   "text": "-8",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tym4",
+   "at": [
+    -0.65,
+    -4
+   ],
+   "text": "-4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty4",
+   "at": [
+    -0.65,
+    4
+   ],
+   "text": "4",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "segment",
+   "id": "legx",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "x",
+    0
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "legy",
+   "from": [
+    "x",
+    0
+   ],
+   "to": [
+    "x",
+    "y"
+   ],
+   "role": "hi",
+   "strokeWidth": 2,
+   "dash": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "unit",
+   "var": "q",
+   "x": "cos(q)",
+   "y": "sin(q)",
+   "domain": [
+    0,
+    360
+   ],
+   "samples": 60,
+   "role": "hi",
+   "strokeWidth": 1.5,
+   "visible": "shrink>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "u",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "x",
+    "y"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "abs(x)+abs(y)>0",
+   "label": {
+    "text": "u",
+    "off": 14,
+    "align": false,
+    "bg": true,
+    "away": [
+     "x",
+     0
+    ]
+   }
+  },
+  {
+   "type": "vector",
+   "id": "uh",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "if(hypot(x, y)>0, x/hypot(x, y), 0)",
+    "if(hypot(x, y)>0, y/hypot(x, y), 0)"
+   ],
+   "role": "good",
+   "strokeWidth": 5,
+   "layer": "front",
+   "visible": "shrink>0.5 && abs(x)+abs(y)>0"
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    0,
+    0
+   ],
+   "role": "str",
+   "r": 5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "z",
+   "at": [
+    0,
+    2
+   ],
+   "text": "no unit vector for [0, 0]",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "bg": true,
+   "visible": "abs(x)+abs(y)<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Right triangle",
+   "text": "\\(\\vec u=[-5,12]\\). The two dashed legs are \\(5\\) and \\(12\\).",
+   "actions": [
+    {
+     "set": {
+      "x": -5,
+      "y": 12,
+      "shrink": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "What is the length of \\([6,8]\\)? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "x": 6,
+      "y": 8,
+      "shrink": 0,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Pythagoras",
+   "text": "\\(|[6,8]|=\\sqrt{36+64}=10\\).",
+   "actions": [
+    {
+     "set": {
+      "x": 6,
+      "y": 8,
+      "shrink": 0,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Unit vector",
+   "text": "Divide by the length. \\(\\hat u=\\left[-\\dfrac5{13},\\dfrac{12}{13}\\right]\\): same direction, length \\(1\\).",
+   "actions": [
+    {
+     "set": {
+      "x": -5,
+      "y": 12,
+      "shrink": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A wrong idea",
+   "text": "\\(x+y=7\\) is not the length. The ruler reads \\(13\\).",
+   "actions": [
+    {
+     "set": {
+      "x": -5,
+      "y": 12,
+      "shrink": 0,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Find \\(|[6,8]|\\).",
+   "answer": 10,
+   "tolerance": 0.01,
+   "hint": "Square, add, take the root.",
+   "explain": "\\(\\sqrt{100}=10\\).",
+   "set": {
+    "x": 6,
+    "y": 8,
+    "shrink": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Length 13, x negative",
+   "prompt": "Which vector has length \\(13\\) and a negative x part?",
+   "options": [
+    {
+     "id": "a",
+     "label": "[−12, 5]"
+    },
+    {
+     "id": "b",
+     "label": "[−6, 7]"
+    },
+    {
+     "id": "c",
+     "label": "[12, 5]"
+    }
+   ],
+   "answer": "a",
+   "hint": "Check x² + y² = 169.",
+   "explain": "\\(144+25=169\\).",
+   "set": {
+    "shrink": 0,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "u",
+   "value": "[{{x|int}}, {{y|int}}]",
+   "role": "flow"
+  },
+  {
+   "label": "|u|",
+   "value": "{{if(wrong>0.5, x+y, hypot(x, y))|=2}}",
+   "role": "good",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "ruler",
+   "value": "{{hypot(x, y)|=2}}",
+   "role": "bad",
+   "when": "wrong>0.5"
+  },
+  {
+   "label": "unit vector",
+   "value": "[{{if(hypot(x, y)>0, x/hypot(x, y), 0)|=3}}, {{if(hypot(x, y)>0, y/hypot(x, y), 0)|=3}}]",
+   "role": "good",
+   "when": "shrink>0.5 && hide<0.5 && abs(x)+abs(y)>0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Magnitude",
+   "tex": "|\\vec u|=\\sqrt{x^2+y^2}",
+   "text": ""
+  },
+  {
+   "title": "Unit vector",
+   "tex": "\\hat u=\\dfrac{\\vec u}{|\\vec u|}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Magnitude is never negative.",
+  "A unit vector has length 1."
+ ],
+ "notes": [],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "(x)*(1+1.6/max(hypot(x,y),0.001))",
+    "(y)*(1+1.6/max(hypot(x,y),0.001))"
+   ],
+   "drag": {
+    "x": "(px*max(hypot(px,py)-1.6,0)/max(hypot(px,py),0.001))",
+    "y": "(py*max(hypot(px,py)-1.6,0)/max(hypot(px,py),0.001))"
+   },
+   "label": "Drag the dot beyond the head of u",
+   "role": "hi"
+  }
+ ]
+}

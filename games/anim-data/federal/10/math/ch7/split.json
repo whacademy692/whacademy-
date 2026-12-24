@@ -1,0 +1,493 @@
+{
+ "id": "g10-math-c7-split",
+ "title": "Split the arrow and fix the quadrant",
+ "summary": "Resolve a force into components and find its direction in the correct quadrant.",
+ "alt": "Split the arrow and fix the quadrant: Resolve a force into components and find its direction in the correct quadrant.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -12,
+   12
+  ],
+  "y": [
+   -13,
+   12
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, points and helper text.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Given vector",
+   "color": "#0E7C86",
+   "text": "The vectors you start with.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The resultant or the correct answer.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Opposite or wrong",
+   "color": "#C0392B",
+   "text": "A negative vector or a wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Helper",
+   "color": "#E8A317",
+   "text": "Components, guides and highlights.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "F",
+   "label": "Size F (N)",
+   "min": 5,
+   "max": 50,
+   "step": 5,
+   "default": 40
+  },
+  {
+   "id": "th",
+   "label": "Angle θ (degrees)",
+   "min": 0,
+   "max": 359,
+   "step": 1,
+   "default": 150
+  },
+  {
+   "id": "mode",
+   "label": "Start from",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "Size and angle"
+    },
+    {
+     "value": 2,
+     "label": "Components"
+    }
+   ]
+  },
+  {
+   "id": "wrong",
+   "label": "Swap sin and cos",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    -11,
+    0
+   ],
+   "to": [
+    11,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    0,
+    -11
+   ],
+   "to": [
+    0,
+    11
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "text",
+   "id": "xn",
+   "at": [
+    10.6,
+    -0.9
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "yn",
+   "at": [
+    -0.9,
+    10.6
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "vector",
+   "id": "cx",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "(if(mode>1.5, 0-13.43, F*cos(th)))*0.2",
+    0
+   ],
+   "role": "hi",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "wrong<0.5",
+   "label": {
+    "text": "Fx",
+    "off": 14,
+    "align": false,
+    "bg": true,
+    "away": [
+     0,
+     "(if(mode>1.5, 41.21, F*sin(th)))*0.2"
+    ]
+   }
+  },
+  {
+   "type": "vector",
+   "id": "cy",
+   "from": [
+    "(if(mode>1.5, 0-13.43, F*cos(th)))*0.2",
+    0
+   ],
+   "to": [
+    "(if(mode>1.5, 0-13.43, F*cos(th)))*0.2",
+    "(if(mode>1.5, 41.21, F*sin(th)))*0.2"
+   ],
+   "role": "hi",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "wrong<0.5",
+   "label": {
+    "text": "Fy",
+    "off": 14,
+    "align": false,
+    "bg": true,
+    "away": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "vector",
+   "id": "wx",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "(F*sin(th))*0.2",
+    0
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "wy",
+   "from": [
+    "(F*sin(th))*0.2",
+    0
+   ],
+   "to": [
+    "(F*sin(th))*0.2",
+    "(F*cos(th))*0.2"
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "f",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "(if(mode>1.5, 0-13.43, F*cos(th)))*0.2",
+    "(if(mode>1.5, 41.21, F*sin(th)))*0.2"
+   ],
+   "role": "flow",
+   "strokeWidth": 4.5,
+   "layer": "front",
+   "label": {
+    "text": "F",
+    "off": 14,
+    "align": false,
+    "bg": true,
+    "away": [
+     "(if(mode>1.5, 0-13.43, F*cos(th)))*0.2",
+     0
+    ]
+   }
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    0,
+    0
+   ],
+   "role": "str",
+   "r": 5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "w",
+   "at": [
+    0,
+    -11.8
+   ],
+   "text": "the pieces miss the head of F",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A force",
+   "text": "\\(F=40\\) N at \\(150^\\circ\\). Predict: is \\(F_x\\) positive or negative?",
+   "actions": [
+    {
+     "set": {
+      "F": 40,
+      "th": 150,
+      "mode": 1,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Components",
+   "text": "\\(F_x=40\\cos150^\\circ=-34.64\\), \\(F_y=40\\sin150^\\circ=20\\).",
+   "actions": [
+    {
+     "set": {
+      "F": 40,
+      "th": 150,
+      "mode": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "At 45°",
+   "text": "For \\(30\\) N at \\(45^\\circ\\) both parts are \\(21.21\\) N.",
+   "actions": [
+    {
+     "set": {
+      "F": 30,
+      "th": 45,
+      "mode": 1,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A wrong idea",
+   "text": "If you swap sin and cos, the pieces no longer reach the head of \\(F\\).",
+   "actions": [
+    {
+     "set": {
+      "F": 40,
+      "th": 150,
+      "mode": 1,
+      "wrong": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Back to the angle",
+   "text": "Components \\([-13.43,\\,41.21]\\): the calculator gives \\(-71.95^\\circ\\). This is quadrant II, so add the correction.",
+   "actions": [
+    {
+     "set": {
+      "F": 40,
+      "th": 150,
+      "mode": 2,
+      "wrong": 0,
+      "hide": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Correct angle",
+   "text": "\\(\\theta=180^\\circ-71.95^\\circ=108.05^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "F": 40,
+      "th": 150,
+      "mode": 2,
+      "wrong": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At \\(150^\\circ\\), \\(F_x\\) is",
+   "options": [
+    {
+     "id": "a",
+     "label": "positive"
+    },
+    {
+     "id": "b",
+     "label": "negative"
+    },
+    {
+     "id": "c",
+     "label": "zero"
+    }
+   ],
+   "answer": "b",
+   "hint": "Which side of the y-axis?",
+   "explain": "The arrow points left.",
+   "set": {
+    "F": 40,
+    "th": 150,
+    "mode": 1,
+    "wrong": 0,
+    "hide": 1
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Fix the quadrant",
+   "prompt": "\\(\\vec F=[-13.43,\\,41.21]\\). Give its direction angle in degrees. (The calculator value \\(-71.95\\) is not the answer.)",
+   "answer": 108.05,
+   "tolerance": 1,
+   "hint": "Quadrant II: 180 − α.",
+   "explain": "\\(180-71.95=108.05^\\circ\\).",
+   "set": {
+    "mode": 2,
+    "wrong": 0,
+    "hide": 1
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Fx",
+   "value": "{{if(mode>1.5, 0-13.43, F*cos(th))|=2}} N",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "Fy",
+   "value": "{{if(mode>1.5, 41.21, F*sin(th))|=2}} N",
+   "role": "hi",
+   "when": "hide<0.5"
+  },
+  {
+   "label": "calculator",
+   "value": "{{atan((if(mode>1.5, 41.21, F*sin(th)))/(if(mode>1.5, 0-13.43, F*cos(th))))|=2}}°",
+   "role": "bad",
+   "when": "mode>1.5"
+  },
+  {
+   "label": "direction",
+   "value": "{{mod(atan2(if(mode>1.5, 41.21, F*sin(th)), if(mode>1.5, 0-13.43, F*cos(th))), 360)|=2}}°",
+   "role": "good",
+   "when": "hide<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Components",
+   "tex": "F_x=F\\cos\\theta,\\quad F_y=F\\sin\\theta",
+   "text": ""
+  },
+  {
+   "title": "Quadrant",
+   "tex": "\\alpha=\\tan^{-1}\\left|\\dfrac{F_y}{F_x}\\right|",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Cos goes with x, sin goes with y.",
+  "Always check the quadrant."
+ ],
+ "notes": [
+  {
+   "title": "Drawing scale",
+   "text": "1 square on the drawing stands for 5 N."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

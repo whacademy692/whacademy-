@@ -1,0 +1,602 @@
+{
+ "id": "g10-math-c7-hunt",
+ "title": "Vector treasure hunt",
+ "summary": "Follow the clues, add the vectors and find the single vector that takes you home.",
+ "alt": "Vector treasure hunt: Follow the clues, add the vectors and find the single vector that takes you home.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -7,
+   8
+  ],
+  "y": [
+   -4,
+   8
+  ],
+  "pad": 5
+ },
+ "roles": {
+  "str": {
+   "label": "Axes and structure",
+   "color": "#1F3A5F",
+   "text": "Axes, points and helper text.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Given vector",
+   "color": "#0E7C86",
+   "text": "The vectors you start with.",
+   "legend": true
+  },
+  "good": {
+   "label": "Result",
+   "color": "#2E7D32",
+   "text": "The resultant or the correct answer.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Opposite or wrong",
+   "color": "#C0392B",
+   "text": "A negative vector or a wrong idea.",
+   "legend": true
+  },
+  "hi": {
+   "label": "Helper",
+   "color": "#E8A317",
+   "text": "Components, guides and highlights.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "leg",
+   "label": "Clues walked",
+   "min": 0,
+   "max": 4,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "id": "ghost",
+   "label": "Ignore the minus sign",
+   "type": "toggle",
+   "default": 0,
+   "group": "Wrong idea"
+  },
+  {
+   "id": "hide",
+   "label": "Hide the answer (predict)",
+   "type": "toggle",
+   "default": 0,
+   "group": "Predict"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "gr",
+   "step": 1,
+   "major": 5,
+   "layer": "back",
+   "uiToggle": "grid",
+   "role": "grid"
+  },
+  {
+   "type": "segment",
+   "id": "ax",
+   "from": [
+    -6,
+    0
+   ],
+   "to": [
+    7,
+    0
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "ay",
+   "from": [
+    0,
+    -3
+   ],
+   "to": [
+    0,
+    7
+   ],
+   "role": "str",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "text",
+   "id": "xn",
+   "at": [
+    6.7,
+    -0.75
+   ],
+   "text": "x",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "yn",
+   "at": [
+    -0.6,
+    6.6
+   ],
+   "text": "y",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "txm5",
+   "at": [
+    -5,
+    -0.75
+   ],
+   "text": "-5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "tx5",
+   "at": [
+    5,
+    -0.75
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "ty5",
+   "at": [
+    -0.65,
+    5
+   ],
+   "text": "5",
+   "role": "str",
+   "size": "s",
+   "bold": false,
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "vector",
+   "id": "g1",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    3,
+    2
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "leg>0.5 && ghost<0.5",
+   "label": {
+    "text": "1",
+    "off": 16,
+    "align": false,
+    "bg": true,
+    "away": [
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "type": "point",
+   "id": "q1",
+   "at": [
+    3,
+    2
+   ],
+   "role": "flow",
+   "r": 5,
+   "layer": "front",
+   "visible": "leg>0.5 && ghost<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "g2",
+   "from": [
+    3,
+    2
+   ],
+   "to": [
+    1,
+    4
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "leg>1.5 && ghost<0.5",
+   "label": {
+    "text": "2",
+    "off": 16,
+    "align": false,
+    "bg": true,
+    "away": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "type": "point",
+   "id": "q2",
+   "at": [
+    1,
+    4
+   ],
+   "role": "flow",
+   "r": 5,
+   "layer": "front",
+   "visible": "leg>1.5 && ghost<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "g3",
+   "from": [
+    1,
+    4
+   ],
+   "to": [
+    -3,
+    3
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "leg>2.5 && ghost<0.5",
+   "label": {
+    "text": "3",
+    "off": 16,
+    "align": false,
+    "bg": true,
+    "away": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "point",
+   "id": "q3",
+   "at": [
+    -3,
+    3
+   ],
+   "role": "flow",
+   "r": 5,
+   "layer": "front",
+   "visible": "leg>2.5 && ghost<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "gh1",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    3,
+    2
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "ghost>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "gh2",
+   "from": [
+    3,
+    2
+   ],
+   "to": [
+    1,
+    4
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "ghost>0.5"
+  },
+  {
+   "type": "vector",
+   "id": "gh3",
+   "from": [
+    1,
+    4
+   ],
+   "to": [
+    5,
+    5
+   ],
+   "role": "bad",
+   "strokeWidth": 3.5,
+   "layer": "front",
+   "visible": "ghost>0.5",
+   "label": {
+    "text": "ignored the minus",
+    "off": 14,
+    "align": false,
+    "bg": true
+   }
+  },
+  {
+   "type": "vector",
+   "id": "home",
+   "from": [
+    -3,
+    3
+   ],
+   "to": [
+    0,
+    0
+   ],
+   "role": "good",
+   "strokeWidth": 4,
+   "layer": "front",
+   "visible": "leg>3.5 && ghost<0.5",
+   "dash": [
+    7,
+    5
+   ],
+   "label": {
+    "text": "home",
+    "off": 14,
+    "align": false,
+    "bg": true,
+    "away": [
+     0,
+     7
+    ]
+   }
+  },
+  {
+   "type": "point",
+   "id": "st",
+   "at": [
+    0,
+    0
+   ],
+   "role": "str",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "sl_",
+   "at": [
+    0.9,
+    -0.9
+   ],
+   "text": "start",
+   "role": "str",
+   "size": "s",
+   "bold": true,
+   "keep": true,
+   "bg": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Clue 1",
+   "text": "Walk \\([3,2]\\) from the start. Predict where you stand.",
+   "actions": [
+    {
+     "set": {
+      "leg": 0,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Clue 2",
+   "text": "You are at \\((3,2)\\). Now walk \\(2\\times[-1,1]\\).",
+   "actions": [
+    {
+     "set": {
+      "leg": 1,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Clue 3",
+   "text": "You are at \\((1,4)\\). Now walk \\(-[4,1]\\).",
+   "actions": [
+    {
+     "set": {
+      "leg": 2,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The treasure",
+   "text": "You are at \\((-3,3)\\).",
+   "actions": [
+    {
+     "set": {
+      "leg": 3,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Way home",
+   "text": "Home \\(=-(\\text{sum})=[3,-3]\\), a distance of \\(3\\sqrt2\\approx4.24\\).",
+   "actions": [
+    {
+     "set": {
+      "leg": 4,
+      "ghost": 0,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A wrong idea",
+   "text": "If you ignore the minus sign you finish at \\((5,5)\\), far from the treasure.",
+   "actions": [
+    {
+     "set": {
+      "leg": 3,
+      "ghost": 1,
+      "hide": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Clue 2",
+   "prompt": "From \\((3,2)\\) walk \\(2\\times[-1,1]\\). You reach",
+   "options": [
+    {
+     "id": "a",
+     "label": "(1, 4)"
+    },
+    {
+     "id": "b",
+     "label": "(2, 3)"
+    },
+    {
+     "id": "c",
+     "label": "(5, 0)"
+    }
+   ],
+   "answer": "a",
+   "hint": "Double the vector first.",
+   "explain": "\\((3-2,\\,2+2)=(1,4)\\).",
+   "set": {
+    "leg": 1,
+    "ghost": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Vector home",
+   "prompt": "From \\((-3,3)\\) the vector home is",
+   "options": [
+    {
+     "id": "a",
+     "label": "[−3, 3]"
+    },
+    {
+     "id": "b",
+     "label": "[3, −3]"
+    },
+    {
+     "id": "c",
+     "label": "[3, 3]"
+    }
+   ],
+   "answer": "b",
+   "hint": "Origin minus where you are.",
+   "explain": "\\([3,-3]\\).",
+   "set": {
+    "leg": 3,
+    "ghost": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "How far?",
+   "prompt": "How far is the treasure from the start? (2 decimals)",
+   "answer": 4.24,
+   "tolerance": 0.05,
+   "hint": "√(9 + 9).",
+   "explain": "\\(\\sqrt{18}\\approx4.24\\).",
+   "set": {
+    "leg": 3,
+    "ghost": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "position",
+   "value": "({{if(leg<0.5, 0, if(leg<1.5, 3, if(leg<2.5, 1, -3)))|int}}, {{if(leg<0.5, 0, if(leg<1.5, 2, if(leg<2.5, 4, 3)))|int}})",
+   "role": "flow",
+   "when": "ghost<0.5"
+  },
+  {
+   "label": "legs used",
+   "value": "{{min(leg, 3)|int}} of 3",
+   "role": "str"
+  },
+  {
+   "label": "wrong end",
+   "value": "(5, 5)",
+   "role": "bad",
+   "when": "ghost>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Running sum",
+   "tex": "\\text{position}=\\text{sum of the clue vectors},\\quad \\text{home}=-\\text{sum}",
+   "text": ""
+  }
+ ],
+ "takeaways": [
+  "Do the scalar multiple before you walk.",
+  "The way home is the negative of the total."
+ ],
+ "notes": [],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}
