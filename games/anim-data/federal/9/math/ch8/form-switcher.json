@@ -1,0 +1,585 @@
+{
+ "id": "g9-math-c8-form-switcher",
+ "title": "One line, six names",
+ "summary": "Change a, b, c and see every form of the same straight line.",
+ "alt": "One line, six names: Change a, b, c and see every form of the same straight line.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -10,
+   10
+  ],
+  "y": [
+   -9,
+   10
+  ],
+  "pad": 8
+ },
+ "roles": {
+  "line": {
+   "label": "Line",
+   "color": "#2563eb",
+   "text": "Line",
+   "legend": false
+  },
+  "two": {
+   "label": "Second line",
+   "color": "#e11d48",
+   "text": "Second line",
+   "legend": false
+  },
+  "ans": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  },
+  "help": {
+   "label": "Helper",
+   "color": "#059669",
+   "text": "Helper",
+   "legend": false
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "Wrong idea",
+   "legend": false
+  },
+  "ink2": {
+   "label": "Guide",
+   "color": "#64748b",
+   "text": "Guide",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 6,
+   "role": "line"
+  },
+  {
+   "id": "b",
+   "label": "b",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": -5,
+   "role": "line"
+  },
+  {
+   "id": "c",
+   "label": "c",
+   "min": -15,
+   "max": 15,
+   "step": 1,
+   "default": 15,
+   "role": "line"
+  },
+  {
+   "id": "form",
+   "label": "Form to highlight",
+   "type": "choice",
+   "role": "ans",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "Slope-intercept"
+    },
+    {
+     "value": 2,
+     "label": "Point-slope"
+    },
+    {
+     "value": 3,
+     "label": "Two-point"
+    },
+    {
+     "value": 4,
+     "label": "Intercepts"
+    },
+    {
+     "value": 5,
+     "label": "Symmetric"
+    },
+    {
+     "value": 6,
+     "label": "Normal"
+    }
+   ]
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: 'slope = a/b'",
+   "type": "toggle",
+   "default": 0,
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "ok": "(a!=0 || b!=0) ? 1 : 0",
+  "n2": "ok>0.5 ? a*a+b*b : 1",
+  "n": "sqrt(n2)",
+  "fx": "0-a*c/n2",
+  "fy": "0-b*c/n2",
+  "ux": "0-b/n",
+  "uy": "a/n",
+  "sb": "b!=0 ? 1 : 0",
+  "sa": "a!=0 ? 1 : 0",
+  "m": "sb>0.5 ? 0-a/b : 0",
+  "ci": "sb>0.5 ? 0-c/b : 0",
+  "xin": "sa>0.5 ? 0-c/a : 0",
+  "two": "(sa>0.5 && sb>0.5 && c!=0) ? 1 : 0",
+  "pp": "abs(c)/n",
+  "x1": "sb>0.5 ? 0 : xin",
+  "y1": "ci",
+  "x2": "sb>0.5 ? 3 : xin",
+  "y2": "sb>0.5 ? ci+3*m : 3",
+  "inc": "sb>0.5 ? mod(atan(m),180) : 90"
+ },
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "g",
+   "step": 1,
+   "role": "grid",
+   "layer": "back",
+   "uiToggle": "grid"
+  },
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "xLabel": "x",
+   "yLabel": "y",
+   "layer": "back"
+  },
+  {
+   "type": "segment",
+   "id": "ln",
+   "from": [
+    "fx-30*ux",
+    "fy-30*uy"
+   ],
+   "to": [
+    "fx+30*ux",
+    "fy+30*uy"
+   ],
+   "role": "line",
+   "strokeWidth": 4,
+   "visible": "ok>0.5"
+  },
+  {
+   "type": "point",
+   "id": "yi",
+   "at": [
+    0,
+    "ci"
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front",
+   "visible": "sb>0.5 && (form==1 || form==4) && abs(ci)<=9"
+  },
+  {
+   "type": "point",
+   "id": "xi",
+   "at": [
+    "xin",
+    0
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front",
+   "visible": "sa>0.5 && form==4 && abs(xin)<=9.5"
+  },
+  {
+   "type": "point",
+   "id": "P1",
+   "at": [
+    "x1",
+    "y1"
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front",
+   "visible": "ok>0.5 && (form==2 || form==3 || form==5) && abs(y1)<=9 && abs(x1)<=9.5"
+  },
+  {
+   "type": "point",
+   "id": "P2",
+   "at": [
+    "x2",
+    "y2"
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front",
+   "visible": "ok>0.5 && form==3 && abs(y2)<=9 && abs(x2)<=9.5"
+  },
+  {
+   "type": "segment",
+   "id": "nr",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "fx",
+    "fy"
+   ],
+   "role": "help",
+   "strokeWidth": 4,
+   "visible": "ok>0.5 && form==6 && c!=0"
+  },
+  {
+   "type": "point",
+   "id": "F",
+   "at": [
+    "fx",
+    "fy"
+   ],
+   "role": "help",
+   "r": 5.5,
+   "layer": "front",
+   "visible": "ok>0.5 && form==6"
+  },
+  {
+   "type": "angle",
+   "id": "arc",
+   "at": [
+    "x1",
+    "y1"
+   ],
+   "from": [
+    "x1+3",
+    "y1"
+   ],
+   "to": [
+    "x1+3*cos(inc)",
+    "y1+3*sin(inc)"
+   ],
+   "role": "ans",
+   "r": 26,
+   "label": false,
+   "visible": "ok>0.5 && form==5 && inc>0 && abs(y1)<=8"
+  },
+  {
+   "type": "segment",
+   "id": "wr",
+   "from": [
+    "-20",
+    "ci+20*m"
+   ],
+   "to": [
+    "20",
+    "ci-20*m"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "dash": true,
+   "visible": "wrong>0.5 && sb>0.5 && sa>0.5"
+  },
+  {
+   "type": "text",
+   "id": "no",
+   "at": [
+    0,
+    8.8
+   ],
+   "text": "a and b cannot both be 0",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "ok<0.5"
+  },
+  {
+   "type": "text",
+   "id": "wl",
+   "at": [
+    0,
+    -8
+   ],
+   "text": "slope a/b fails the point test",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5 && sb>0.5 && sa>0.5"
+  },
+  {
+   "type": "text",
+   "id": "nf",
+   "at": [
+    0,
+    -8
+   ],
+   "text": "no intercept form for this line",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "form==4 && two<0.5 && ok>0.5 && wrong<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nv",
+   "at": [
+    0,
+    8.8
+   ],
+   "text": "vertical: no slope form",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "ok>0.5 && sb<0.5 && (form==1 || form==2)"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "General form",
+   "text": "Start with \\(6x-5y+15=0\\). Six different-looking equations will all draw **this same line**. First predict its slope.",
+   "actions": [
+    {
+     "set": {
+      "a": 6,
+      "b": -5,
+      "c": 15,
+      "form": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Slope-intercept",
+   "text": "\\(y=1.2x+3\\): slope \\(-\\frac{a}{b}=1.2\\), y-intercept \\(-\\frac{c}{b}=3\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 6,
+      "b": -5,
+      "c": 15,
+      "form": 1,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Point-slope and two-point",
+   "text": "Using \\((0,3)\\): \\(y-3=1.2(x-0)\\). A second point \\((3,6.6)\\) gives the two-point form.",
+   "actions": [
+    {
+     "set": {
+      "a": 6,
+      "b": -5,
+      "c": 15,
+      "form": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Intercepts",
+   "text": "x-intercept \\(-\\frac{c}{a}=-2.5\\), y-intercept 3: \\(\\frac{x}{-2.5}+\\frac{y}{3}=1\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 6,
+      "b": -5,
+      "c": 15,
+      "form": 4,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Symmetric and normal",
+   "text": "The inclination is about \\(50.19^\\circ\\). The perpendicular from the origin has length \\(p=\\frac{15}{\\sqrt{61}}\\approx1.921\\).",
+   "actions": [
+    {
+     "set": {
+      "a": 6,
+      "b": -5,
+      "c": 15,
+      "form": 6,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Through the origin",
+   "text": "With \\(c=0\\) the line goes through the origin, and the **two-intercept form does not exist**.",
+   "actions": [
+    {
+     "set": {
+      "a": 6,
+      "b": -5,
+      "c": 0,
+      "form": 4,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict the slope",
+   "prompt": "For 6x − 5y + 15 = 0, what is the slope?",
+   "answer": 1.2,
+   "tolerance": 0.001,
+   "hint": "m = −a/b.",
+   "explain": "−6/(−5) = 1.2.",
+   "set": {
+    "a": 6,
+    "b": -5,
+    "c": 15
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Through the origin",
+   "prompt": "Set c = 0. Which form can no longer be written?",
+   "options": [
+    {
+     "id": "i",
+     "label": "Two-intercept form"
+    },
+    {
+     "id": "s",
+     "label": "Slope-intercept form"
+    },
+    {
+     "id": "g",
+     "label": "General form"
+    },
+    {
+     "id": "p",
+     "label": "Point-slope form"
+    }
+   ],
+   "answer": "i",
+   "hint": "Both intercepts are 0.",
+   "explain": "x/a + y/b = 1 needs non-zero intercepts.",
+   "set": {
+    "c": 0,
+    "form": 4
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Distance p",
+   "prompt": "For 3x + 4y − 10 = 0, what is p?",
+   "answer": 2,
+   "tolerance": 0.001,
+   "hint": "p = |c| / √(a² + b²).",
+   "explain": "10 / 5 = 2.",
+   "set": {
+    "a": 3,
+    "b": 4,
+    "c": -10,
+    "form": 6
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "General",
+   "value": "{{a|int}}x {{b|+}}y {{c|+}} = 0",
+   "role": "line"
+  },
+  {
+   "label": "Slope-intercept",
+   "value": "y = {{m|3}}x {{ci|+3}}",
+   "role": "ans",
+   "when": "sb>0.5"
+  },
+  {
+   "label": "Slope-intercept",
+   "value": "none (vertical)",
+   "role": "ans",
+   "when": "sb<0.5 && ok>0.5"
+  },
+  {
+   "label": "Point",
+   "value": "({{x1|2}}, {{y1|2}})",
+   "role": "ans",
+   "when": "ok>0.5"
+  },
+  {
+   "label": "x-intercept",
+   "value": "{{xin|3}}",
+   "role": "help",
+   "when": "sa>0.5"
+  },
+  {
+   "label": "y-intercept",
+   "value": "{{ci|3}}",
+   "role": "help",
+   "when": "sb>0.5"
+  },
+  {
+   "label": "Inclination",
+   "value": "{{inc|2}}°",
+   "role": "two",
+   "when": "ok>0.5"
+  },
+  {
+   "label": "p",
+   "value": "{{pp|3}}",
+   "role": "help",
+   "when": "ok>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Slope and intercepts",
+   "tex": "m=-\\frac{a}{b},\\; y_{int}=-\\frac{c}{b},\\; x_{int}=-\\frac{c}{a}"
+  },
+  {
+   "title": "Normal form distance",
+   "tex": "p=\\frac{|c|}{\\sqrt{a^2+b^2}}"
+  }
+ ],
+ "takeaways": [
+  "Different equations can be the **same line**.",
+  "Slope is \\(-\\frac{a}{b}\\), never \\(+\\frac{a}{b}\\)."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Set b = 0 and see which forms disappear."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}

@@ -1,0 +1,562 @@
+{
+ "id": "g9-math-c8-fare-line",
+ "title": "Fare and plan builder",
+ "summary": "Two cost lines: rate is the slope, the fixed charge is the intercept.",
+ "alt": "Fare and plan builder: Two cost lines: rate is the slope, the fixed charge is the intercept.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -45,
+   215
+  ],
+  "y": [
+   -24,
+   168
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "line": {
+   "label": "Line",
+   "color": "#2563eb",
+   "text": "Line",
+   "legend": false
+  },
+  "two": {
+   "label": "Second line",
+   "color": "#e11d48",
+   "text": "Second line",
+   "legend": false
+  },
+  "ans": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  },
+  "help": {
+   "label": "Helper",
+   "color": "#059669",
+   "text": "Helper",
+   "legend": false
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "Wrong idea",
+   "legend": false
+  },
+  "ink2": {
+   "label": "Guide",
+   "color": "#64748b",
+   "text": "Guide",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "f1",
+   "label": "Plan 1 fixed (Rs.)",
+   "min": 0,
+   "max": 5000,
+   "step": 100,
+   "default": 200,
+   "role": "line"
+  },
+  {
+   "id": "r1",
+   "label": "Plan 1 rate (Rs./unit)",
+   "min": 1,
+   "max": 200,
+   "step": 1,
+   "default": 5,
+   "role": "line"
+  },
+  {
+   "id": "f2",
+   "label": "Plan 2 fixed (Rs.)",
+   "min": 0,
+   "max": 5000,
+   "step": 100,
+   "default": 0,
+   "role": "two"
+  },
+  {
+   "id": "r2",
+   "label": "Plan 2 rate (Rs./unit)",
+   "min": 1,
+   "max": 200,
+   "step": 1,
+   "default": 8,
+   "role": "two"
+  },
+  {
+   "id": "u",
+   "label": "Units used",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "default": 30,
+   "role": "ans"
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: swap rate and fixed",
+   "type": "toggle",
+   "default": 0,
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "c1": "f1+r1*u",
+  "c2": "f2+r2*u",
+  "ym": "max(f1+r1*200, f2+r2*200)",
+  "s": "140/ym",
+  "has": "r1!=r2 ? 1 : 0",
+  "xb": "has>0.5 ? (f1-f2)/(r2-r1) : -1",
+  "yb": "f1+r1*xb",
+  "vis": "(has>0.5 && xb>=0 && xb<=200) ? 1 : 0",
+  "cheap": "c1<c2 ? 1 : (c2<c1 ? 2 : 0)",
+  "w0": "r1+f1*200",
+  "wm": "ym"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "gx",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    210,
+    0
+   ],
+   "role": "ink2",
+   "strokeWidth": 2,
+   "arrow": "end"
+  },
+  {
+   "type": "segment",
+   "id": "gy",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    0,
+    155
+   ],
+   "role": "ink2",
+   "strokeWidth": 2,
+   "arrow": "end"
+  },
+  {
+   "type": "text",
+   "id": "gxl",
+   "at": [
+    196,
+    11
+   ],
+   "text": "units",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "gyl",
+   "at": [
+    14,
+    162
+   ],
+   "text": "cost (Rs.)",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "k100",
+   "at": [
+    100,
+    0
+   ],
+   "text": "100",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": false,
+   "dy": 15
+  },
+  {
+   "type": "text",
+   "id": "k200",
+   "at": [
+    200,
+    0
+   ],
+   "text": "200",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": false,
+   "dy": 15
+  },
+  {
+   "type": "text",
+   "id": "kym",
+   "at": [
+    0,
+    140
+   ],
+   "text": "{{ym|int}}",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": false,
+   "dx": -26
+  },
+  {
+   "type": "segment",
+   "id": "p1",
+   "from": [
+    0,
+    "f1*s"
+   ],
+   "to": [
+    200,
+    "(f1+r1*200)*s"
+   ],
+   "role": "line",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "p2",
+   "from": [
+    0,
+    "f2*s"
+   ],
+   "to": [
+    200,
+    "(f2+r2*200)*s"
+   ],
+   "role": "two",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "mk",
+   "from": [
+    "u",
+    0
+   ],
+   "to": [
+    "u",
+    "max(c1,c2)*s"
+   ],
+   "role": "ans",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "point",
+   "id": "m1",
+   "at": [
+    "u",
+    "c1*s"
+   ],
+   "role": "line",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "m2",
+   "at": [
+    "u",
+    "c2*s"
+   ],
+   "role": "two",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "be",
+   "at": [
+    "xb",
+    "yb*s"
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front",
+   "visible": "vis>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "wr",
+   "from": [
+    0,
+    "min(r1,ym)*s"
+   ],
+   "to": [
+    "min(200,(ym-r1)/max(f1,1))",
+    "min(ym, r1+f1*200)*s"
+   ],
+   "role": "bad",
+   "strokeWidth": 3,
+   "dash": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "wl",
+   "at": [
+    105,
+    160
+   ],
+   "text": "swapped line misses the start",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two plans",
+   "text": "Plan 1: Rs. 200 fixed plus Rs. 5 per unit. Plan 2: Rs. 8 per unit, nothing fixed. Predict which is cheaper for 30 units.",
+   "actions": [
+    {
+     "set": {
+      "f1": 200,
+      "r1": 5,
+      "f2": 0,
+      "r2": 8,
+      "u": 30,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "At 30 units",
+   "text": "Plan 1 costs \\(200+5(30)=350\\). Plan 2 costs \\(8(30)=240\\). Plan 2 is cheaper here.",
+   "actions": [
+    {
+     "set": {
+      "f1": 200,
+      "r1": 5,
+      "f2": 0,
+      "r2": 8,
+      "u": 30,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Break-even",
+   "text": "The lines cross where \\(200+5x=8x\\), so \\(x\\approx66.67\\). Beyond that Plan 1 is cheaper.",
+   "actions": [
+    {
+     "set": {
+      "f1": 200,
+      "r1": 5,
+      "f2": 0,
+      "r2": 8,
+      "u": 67,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The truck",
+   "text": "A truck costs \\(y=200x+5000\\). For 180 km that is \\(36000+5000=41000\\) rupees.",
+   "actions": [
+    {
+     "set": {
+      "f1": 5000,
+      "r1": 200,
+      "f2": 0,
+      "r2": 100,
+      "u": 180,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "Change the two plans until they break even at exactly 100 units.",
+   "actions": [
+    {
+     "set": {
+      "f1": 200,
+      "r1": 5,
+      "f2": 0,
+      "r2": 8,
+      "u": 100,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "until": "abs(xb-100)<0.001",
+   "untilHint": "Make f1 − f2 equal to 100 × (r2 − r1)."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Cheaper at 30",
+   "prompt": "Plan 1: 200 + 5x. Plan 2: 8x. Which is cheaper at x = 30?",
+   "options": [
+    {
+     "id": "1",
+     "label": "Plan 1"
+    },
+    {
+     "id": "2",
+     "label": "Plan 2"
+    },
+    {
+     "id": "s",
+     "label": "Same cost"
+    }
+   ],
+   "answer": "2",
+   "hint": "Work out both costs.",
+   "explain": "350 against 240.",
+   "set": {
+    "f1": 200,
+    "r1": 5,
+    "f2": 0,
+    "r2": 8,
+    "u": 30
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Break-even",
+   "prompt": "At how many units do 200 + 5x and 8x cost the same?",
+   "answer": 66.67,
+   "tolerance": 0.01,
+   "hint": "Set them equal.",
+   "explain": "3x = 200, so x ≈ 66.67."
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Truck cost",
+   "prompt": "y = 200x + 5000. What is the cost for 180 km (rupees)?",
+   "answer": 41000,
+   "tolerance": 0,
+   "hint": "Substitute x = 180.",
+   "explain": "36000 + 5000."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Plan 1 cost",
+   "value": "Rs. {{c1|int}}",
+   "role": "line"
+  },
+  {
+   "label": "Plan 2 cost",
+   "value": "Rs. {{c2|int}}",
+   "role": "two"
+  },
+  {
+   "label": "Cheaper",
+   "value": "Plan 1",
+   "role": "line",
+   "when": "cheap==1"
+  },
+  {
+   "label": "Cheaper",
+   "value": "Plan 2",
+   "role": "two",
+   "when": "cheap==2"
+  },
+  {
+   "label": "Cheaper",
+   "value": "same",
+   "role": "ans",
+   "when": "cheap==0"
+  },
+  {
+   "label": "Break-even",
+   "value": "{{xb|2}} units",
+   "role": "ans",
+   "when": "has>0.5 && xb>=0"
+  },
+  {
+   "label": "Break-even",
+   "value": "none",
+   "role": "ans",
+   "when": "has<0.5 || xb<0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Cost line",
+   "tex": "\\text{cost}=\\text{rate}\\times x+\\text{fixed}"
+  },
+  {
+   "title": "Break-even",
+   "tex": "x=\\frac{f_1-f_2}{r_2-r_1}"
+  }
+ ],
+ "takeaways": [
+  "**Slope** is the rate; **y-intercept** is the fixed charge.",
+  "Where the lines cross, both plans cost the same."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Make the two rates equal: the lines are parallel and never meet."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "Default plans",
+   "values": {
+    "f1": 200,
+    "r1": 5,
+    "f2": 0,
+    "r2": 8,
+    "u": 30
+   }
+  },
+  {
+   "name": "Truck",
+   "values": {
+    "f1": 5000,
+    "r1": 200,
+    "f2": 0,
+    "r2": 100,
+    "u": 180
+   }
+  }
+ ]
+}

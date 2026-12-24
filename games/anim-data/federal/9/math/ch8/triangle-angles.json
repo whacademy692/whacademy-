@@ -1,0 +1,636 @@
+{
+ "id": "g9-math-c8-triangle-angles",
+ "title": "Triangle angle lab",
+ "summary": "Drag the corners: slopes, the three interior angles and their sum of 180°.",
+ "alt": "Triangle angle lab: Drag the corners: slopes, the three interior angles and their sum of 180°.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -6,
+   10
+  ],
+  "y": [
+   -4,
+   11
+  ],
+  "pad": 10
+ },
+ "roles": {
+  "line": {
+   "label": "Line",
+   "color": "#2563eb",
+   "text": "Line",
+   "legend": false
+  },
+  "two": {
+   "label": "Second line",
+   "color": "#e11d48",
+   "text": "Second line",
+   "legend": false
+  },
+  "ans": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  },
+  "help": {
+   "label": "Helper",
+   "color": "#059669",
+   "text": "Helper",
+   "legend": false
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "Wrong idea",
+   "legend": false
+  },
+  "ink2": {
+   "label": "Guide",
+   "color": "#64748b",
+   "text": "Guide",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "Ax",
+   "label": "A x",
+   "min": -5,
+   "max": 9,
+   "step": 1,
+   "default": -2,
+   "role": "line"
+  },
+  {
+   "id": "Ay",
+   "label": "A y",
+   "min": -3,
+   "max": 10,
+   "step": 1,
+   "default": 0,
+   "role": "line"
+  },
+  {
+   "id": "Bx",
+   "label": "B x",
+   "min": -5,
+   "max": 9,
+   "step": 1,
+   "default": 3,
+   "role": "line"
+  },
+  {
+   "id": "By",
+   "label": "B y",
+   "min": -3,
+   "max": 10,
+   "step": 1,
+   "default": 0,
+   "role": "line"
+  },
+  {
+   "id": "Cx",
+   "label": "C x",
+   "min": -5,
+   "max": 9,
+   "step": 1,
+   "default": 6,
+   "role": "line"
+  },
+  {
+   "id": "Cy",
+   "label": "C y",
+   "min": -3,
+   "max": 10,
+   "step": 1,
+   "default": 5,
+   "role": "line"
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: 'formula = inside angle'",
+   "type": "toggle",
+   "default": 0,
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "area2": "(Bx-Ax)*(Cy-Ay)-(Cx-Ax)*(By-Ay)",
+  "dAB": "Bx-Ax",
+  "mAB": "dAB!=0 ? (By-Ay)/dAB : 0",
+  "dBC": "Cx-Bx",
+  "mBC": "dBC!=0 ? (Cy-By)/dBC : 0",
+  "dCA": "Ax-Cx",
+  "mCA": "dCA!=0 ? (Ay-Cy)/dCA : 0",
+  "angA": "area2==0 ? 0 : acos(clamp(((Bx-Ax)*(Cx-Ax)+(By-Ay)*(Cy-Ay))/(hypot(Bx-Ax,By-Ay)*hypot(Cx-Ax,Cy-Ay)),-1,1))",
+  "angB": "area2==0 ? 0 : acos(clamp(((Ax-Bx)*(Cx-Bx)+(Ay-By)*(Cy-By))/(hypot(Ax-Bx,Ay-By)*hypot(Cx-Bx,Cy-By)),-1,1))",
+  "angC": "area2==0 ? 0 : acos(clamp(((Ax-Cx)*(Bx-Cx)+(Ay-Cy)*(By-Cy))/(hypot(Ax-Cx,Ay-Cy)*hypot(Bx-Cx,By-Cy)),-1,1))",
+  "right": "(area2!=0 && (abs(angA-90)<0.01 || abs(angB-90)<0.01 || abs(angC-90)<0.01)) ? 1 : 0",
+  "obt": "(area2!=0 && max(angA,angB,angC)>90.01) ? 1 : 0"
+ },
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "g",
+   "step": 1,
+   "role": "grid",
+   "layer": "back",
+   "uiToggle": "grid"
+  },
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "xLabel": "x",
+   "yLabel": "y",
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    [
+     "Ax",
+     "Ay"
+    ],
+    [
+     "Bx",
+     "By"
+    ],
+    [
+     "Cx",
+     "Cy"
+    ]
+   ],
+   "role": "line",
+   "fill": "line",
+   "fillOpacity": 0.1,
+   "strokeWidth": 3
+  },
+  {
+   "type": "angle",
+   "id": "gA",
+   "at": [
+    "Ax",
+    "Ay"
+   ],
+   "from": [
+    "Bx",
+    "By"
+   ],
+   "to": [
+    "Cx",
+    "Cy"
+   ],
+   "role": "ans",
+   "r": 26,
+   "fill": "ans",
+   "fillOpacity": 0.2,
+   "label": false,
+   "visible": "area2!=0"
+  },
+  {
+   "type": "angle",
+   "id": "gB",
+   "at": [
+    "Bx",
+    "By"
+   ],
+   "from": [
+    "Ax",
+    "Ay"
+   ],
+   "to": [
+    "Cx",
+    "Cy"
+   ],
+   "role": "ans",
+   "r": 26,
+   "fill": "ans",
+   "fillOpacity": 0.2,
+   "label": false,
+   "visible": "area2!=0"
+  },
+  {
+   "type": "angle",
+   "id": "gC",
+   "at": [
+    "Cx",
+    "Cy"
+   ],
+   "from": [
+    "Ax",
+    "Ay"
+   ],
+   "to": [
+    "Bx",
+    "By"
+   ],
+   "role": "ans",
+   "r": 26,
+   "fill": "ans",
+   "fillOpacity": 0.2,
+   "label": false,
+   "visible": "area2!=0"
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    "Ax",
+    "Ay"
+   ],
+   "text": "A",
+   "role": "line",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dx": -16,
+   "dy": 14
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    "Bx",
+    "By"
+   ],
+   "text": "B",
+   "role": "line",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dx": 16,
+   "dy": 14
+  },
+  {
+   "type": "text",
+   "id": "lc",
+   "at": [
+    "Cx",
+    "Cy"
+   ],
+   "text": "C",
+   "role": "line",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dx": 16,
+   "dy": -14
+  },
+  {
+   "type": "text",
+   "id": "col",
+   "at": [
+    2,
+    10.3
+   ],
+   "text": "points in one line: no triangle",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "area2==0"
+  },
+  {
+   "type": "text",
+   "id": "wl",
+   "at": [
+    2,
+    -3.4
+   ],
+   "text": "tan formula gives the acute angle",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Three slopes",
+   "text": "Triangle \\(A(-2,0), B(3,0), C(6,5)\\). Find the slope of each side, then each interior angle. Predict: which angle is largest?",
+   "actions": [
+    {
+     "set": {
+      "Ax": -2,
+      "Ay": 0,
+      "Bx": 3,
+      "By": 0,
+      "Cx": 6,
+      "Cy": 5,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "The angles",
+   "text": "\\(A\\approx32.0^\\circ\\), \\(B\\approx121.0^\\circ\\), \\(C\\approx27.0^\\circ\\). Their sum is \\(180^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "Ax": -2,
+      "Ay": 0,
+      "Bx": 3,
+      "By": 0,
+      "Cx": 6,
+      "Cy": 5,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Careful with obtuse angles",
+   "text": "At \\(B\\) a quick tan formula gives the acute angle \\(59.0^\\circ\\). The inside angle is \\(180^\\circ-59.0^\\circ=121.0^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "Ax": -2,
+      "Ay": 0,
+      "Bx": 3,
+      "By": 0,
+      "Cx": 6,
+      "Cy": 5,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Another triangle",
+   "text": "\\((-4,2), (8,5), (1,9)\\) gives about \\(40.4^\\circ, 43.8^\\circ, 95.8^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "Ax": -4,
+      "Ay": 2,
+      "Bx": 8,
+      "By": 5,
+      "Cx": 1,
+      "Cy": 9,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Build a right triangle",
+   "text": "Drag a corner until one angle is exactly \\(90^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "Ax": -2,
+      "Ay": 0,
+      "Bx": 3,
+      "By": 0,
+      "Cx": 6,
+      "Cy": 5,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "until": "right>0.5",
+   "untilHint": "Make one angle 90° (slopes multiply to −1)."
+  },
+  {
+   "id": "s5",
+   "title": "Build an obtuse triangle",
+   "text": "Now make one angle bigger than \\(90^\\circ\\).",
+   "actions": [
+    {
+     "set": {
+      "Ax": -2,
+      "Ay": 0,
+      "Bx": 3,
+      "By": 0,
+      "Cx": 6,
+      "Cy": 5,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ],
+   "until": "obt>0.5",
+   "untilHint": "Make one angle more than 90°."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Largest angle",
+   "prompt": "For A(−2, 0), B(3, 0), C(6, 5), which angle is largest?",
+   "options": [
+    {
+     "id": "A",
+     "label": "Angle A"
+    },
+    {
+     "id": "B",
+     "label": "Angle B"
+    },
+    {
+     "id": "C",
+     "label": "Angle C"
+    }
+   ],
+   "answer": "B",
+   "hint": "Sketch it: which corner is opened widest?",
+   "explain": "B ≈ 121°.",
+   "set": {
+    "Ax": -2,
+    "Ay": 0,
+    "Bx": 3,
+    "By": 0,
+    "Cx": 6,
+    "Cy": 5
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Third angle",
+   "prompt": "Two angles of a triangle are 40.4° and 43.8°. What is the third?",
+   "answer": 95.8,
+   "tolerance": 0.05,
+   "hint": "The sum is 180°.",
+   "explain": "180 − 84.2 = 95.8°."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Slope AB",
+   "value": "{{mAB|3}}",
+   "role": "line",
+   "when": "dAB!=0"
+  },
+  {
+   "label": "Slope AB",
+   "value": "undefined",
+   "role": "line",
+   "when": "dAB==0"
+  },
+  {
+   "label": "Slope BC",
+   "value": "{{mBC|3}}",
+   "role": "line",
+   "when": "dBC!=0"
+  },
+  {
+   "label": "Slope BC",
+   "value": "undefined",
+   "role": "line",
+   "when": "dBC==0"
+  },
+  {
+   "label": "Slope CA",
+   "value": "{{mCA|3}}",
+   "role": "line",
+   "when": "dCA!=0"
+  },
+  {
+   "label": "Slope CA",
+   "value": "undefined",
+   "role": "line",
+   "when": "dCA==0"
+  },
+  {
+   "label": "∠A",
+   "value": "{{angA|=1}}°",
+   "role": "ans"
+  },
+  {
+   "label": "∠B",
+   "value": "{{angB|=1}}°",
+   "role": "ans"
+  },
+  {
+   "label": "∠C",
+   "value": "{{angC|=1}}°",
+   "role": "ans"
+  },
+  {
+   "label": "Sum",
+   "value": "{{angA+angB+angC|=1}}°",
+   "role": "help",
+   "when": "area2!=0"
+  },
+  {
+   "label": "Formula at A",
+   "value": "{{min(angA,180-angA)|=1}}°",
+   "role": "bad",
+   "when": "wrong>0.5"
+  },
+  {
+   "label": "Formula at B",
+   "value": "{{min(angB,180-angB)|=1}}°",
+   "role": "bad",
+   "when": "wrong>0.5"
+  },
+  {
+   "label": "Formula at C",
+   "value": "{{min(angC,180-angC)|=1}}°",
+   "role": "bad",
+   "when": "wrong>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Between two sides",
+   "tex": "\\tan\\theta=\\left|\\frac{m_2-m_1}{1+m_1m_2}\\right|"
+  },
+  {
+   "title": "Check",
+   "tex": "A+B+C=180^\\circ"
+  }
+ ],
+ "takeaways": [
+  "The formula with modulus gives the **acute** angle.",
+  "For an obtuse corner use \\(180^\\circ\\) minus it, and check the sum."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Drag the three corners; they snap to whole numbers."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "Ax",
+    "Ay"
+   ],
+   "drag": {
+    "Ax": "round(px)",
+    "Ay": "round(py)"
+   },
+   "role": "line",
+   "label": "Drag corner A"
+  },
+  {
+   "at": [
+    "Bx",
+    "By"
+   ],
+   "drag": {
+    "Bx": "round(px)",
+    "By": "round(py)"
+   },
+   "role": "line",
+   "label": "Drag corner B"
+  },
+  {
+   "at": [
+    "Cx",
+    "Cy"
+   ],
+   "drag": {
+    "Cx": "round(px)",
+    "Cy": "round(py)"
+   },
+   "role": "line",
+   "label": "Drag corner C"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Triangle 1",
+   "values": {
+    "Ax": -2,
+    "Ay": 0,
+    "Bx": 3,
+    "By": 0,
+    "Cx": 6,
+    "Cy": 5
+   }
+  },
+  {
+   "name": "Triangle 2",
+   "values": {
+    "Ax": -4,
+    "Ay": 2,
+    "Bx": 8,
+    "By": 5,
+    "Cx": 1,
+    "Cy": 9
+   }
+  }
+ ]
+}

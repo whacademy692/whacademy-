@@ -1,0 +1,460 @@
+{
+ "id": "g9-math-c8-slope-explorer",
+ "title": "Slope explorer",
+ "summary": "Turn a line and watch inclination, rise over run and the slope together.",
+ "alt": "Slope explorer: Turn a line and watch inclination, rise over run and the slope together.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -7,
+   7
+  ],
+  "y": [
+   -7,
+   7
+  ],
+  "pad": 8
+ },
+ "roles": {
+  "line": {
+   "label": "Line",
+   "color": "#2563eb",
+   "text": "Line",
+   "legend": false
+  },
+  "two": {
+   "label": "Second line",
+   "color": "#e11d48",
+   "text": "Second line",
+   "legend": false
+  },
+  "ans": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  },
+  "help": {
+   "label": "Helper",
+   "color": "#059669",
+   "text": "Helper",
+   "legend": false
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "Wrong idea",
+   "legend": false
+  },
+  "ink2": {
+   "label": "Guide",
+   "color": "#64748b",
+   "text": "Guide",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Inclination θ",
+   "min": 0,
+   "max": 179,
+   "step": 1,
+   "default": 45,
+   "role": "ans",
+   "unit": "°"
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: run ÷ rise",
+   "type": "toggle",
+   "default": 0,
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "m": "th==90 ? 0 : tan(th)",
+  "vert": "th==90 ? 1 : 0",
+  "rise": "4*m",
+  "fits": "(vert<0.5 && abs(rise)<=6 && th!=0) ? 1 : 0",
+  "pos": "(th>0 && th<90) ? 1 : 0",
+  "neg": "th>90 ? 1 : 0",
+  "ux": "cos(th)",
+  "uy": "sin(th)"
+ },
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "g",
+   "step": 1,
+   "role": "grid",
+   "layer": "back",
+   "uiToggle": "grid"
+  },
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 1,
+   "xLabel": "x",
+   "yLabel": "y",
+   "layer": "back"
+  },
+  {
+   "type": "segment",
+   "id": "lp",
+   "from": [
+    "-12*ux",
+    "-12*uy"
+   ],
+   "to": [
+    "12*ux",
+    "12*uy"
+   ],
+   "role": "help",
+   "strokeWidth": 4,
+   "visible": "pos>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ln",
+   "from": [
+    "-12*ux",
+    "-12*uy"
+   ],
+   "to": [
+    "12*ux",
+    "12*uy"
+   ],
+   "role": "bad",
+   "strokeWidth": 4,
+   "visible": "neg>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "lz",
+   "from": [
+    -12,
+    0
+   ],
+   "to": [
+    12,
+    0
+   ],
+   "role": "ans",
+   "strokeWidth": 4,
+   "visible": "th==0"
+  },
+  {
+   "type": "segment",
+   "id": "lv",
+   "from": [
+    0,
+    -12
+   ],
+   "to": [
+    0,
+    12
+   ],
+   "role": "line",
+   "strokeWidth": 4,
+   "visible": "vert>0.5"
+  },
+  {
+   "type": "angle",
+   "id": "arc",
+   "at": [
+    0,
+    0
+   ],
+   "from": [
+    3,
+    0
+   ],
+   "to": [
+    "3*ux",
+    "3*uy"
+   ],
+   "role": "ans",
+   "r": 34,
+   "fill": "ans",
+   "fillOpacity": 0.18,
+   "label": false,
+   "visible": "th>0"
+  },
+  {
+   "type": "segment",
+   "id": "run",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    4,
+    0
+   ],
+   "role": "ink2",
+   "strokeWidth": 2.5,
+   "dash": true,
+   "visible": "fits>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "ris",
+   "from": [
+    4,
+    0
+   ],
+   "to": [
+    4,
+    "rise"
+   ],
+   "role": "ink2",
+   "strokeWidth": 2.5,
+   "dash": true,
+   "visible": "fits>0.5"
+  },
+  {
+   "type": "text",
+   "id": "runl",
+   "at": [
+    2,
+    0
+   ],
+   "text": "run 4",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dy": 16,
+   "visible": "fits>0.5 && m>0"
+  },
+  {
+   "type": "text",
+   "id": "runl2",
+   "at": [
+    2,
+    0
+   ],
+   "text": "run 4",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dy": -14,
+   "visible": "fits>0.5 && m<0"
+  },
+  {
+   "type": "text",
+   "id": "risl",
+   "at": [
+    4,
+    "rise/2"
+   ],
+   "text": "rise {{rise|2}}",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dx": 44,
+   "dy": -12,
+   "visible": "fits>0.5"
+  },
+  {
+   "type": "text",
+   "id": "off",
+   "at": [
+    0,
+    -6.2
+   ],
+   "text": "rise is off screen",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "vert<0.5 && abs(rise)>6"
+  },
+  {
+   "type": "text",
+   "id": "und",
+   "at": [
+    0,
+    -6.2
+   ],
+   "text": "vertical: slope undefined",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "vert>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Inclination",
+   "text": "The angle \\(\\theta\\) is measured **anticlockwise** from the positive x-axis. The slope is \\(m=\\tan\\theta\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 45,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Rise over run",
+   "text": "At \\(\\theta=30^\\circ\\): run 4, rise \\(\\approx2.309\\), so \\(m\\approx0.577\\). At \\(45^\\circ\\) rise equals run and \\(m=1\\).",
+   "actions": [
+    {
+     "set": {
+      "th": 30,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Predict the **sign** of the slope at \\(120^\\circ\\) before pressing Next.",
+   "actions": [
+    {
+     "set": {
+      "th": 45,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Obtuse means negative",
+   "text": "At \\(\\theta=120^\\circ\\), \\(m=\\tan120^\\circ\\approx-1.732\\). The line falls from left to right.",
+   "actions": [
+    {
+     "set": {
+      "th": 120,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Vertical line",
+   "text": "At \\(90^\\circ\\) the run is zero, and division by zero is not allowed: the slope is **undefined**, not 0.",
+   "actions": [
+    {
+     "set": {
+      "th": 90,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Make m = 1",
+   "prompt": "Which inclination (in degrees) gives slope 1?",
+   "answer": 45,
+   "tolerance": 0,
+   "hint": "tan of which angle is 1?",
+   "explain": "tan 45° = 1.",
+   "set": {
+    "th": 10
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Make m = −1",
+   "prompt": "Which inclination gives slope −1?",
+   "answer": 135,
+   "tolerance": 0,
+   "hint": "180° − 45°.",
+   "explain": "tan 135° = −1.",
+   "set": {
+    "th": 10
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Undefined slope",
+   "prompt": "At which inclination is the slope undefined?",
+   "answer": 90,
+   "tolerance": 0,
+   "hint": "Where is the run zero?",
+   "explain": "A vertical line: θ = 90°.",
+   "set": {
+    "th": 30
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "θ",
+   "value": "{{th|int}}°",
+   "role": "ans"
+  },
+  {
+   "label": "m = tan θ",
+   "value": "{{m|=3}}",
+   "role": "help",
+   "when": "vert<0.5"
+  },
+  {
+   "label": "m",
+   "value": "undefined",
+   "role": "line",
+   "when": "vert>0.5"
+  },
+  {
+   "label": "Wrong: run ÷ rise",
+   "value": "{{4/rise|=3}}",
+   "role": "bad",
+   "when": "wrong>0.5 && vert<0.5 && th>0"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Slope from inclination",
+   "tex": "m=\\tan\\theta,\\quad 0^\\circ\\le\\theta<180^\\circ"
+  }
+ ],
+ "takeaways": [
+  "Acute \\(\\theta\\): \\(m>0\\). Obtuse \\(\\theta\\): \\(m<0\\).",
+  "Horizontal: \\(m=0\\). Vertical: \\(m\\) **undefined**."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Drag the round handle to turn the line."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "5.6*cos(th)",
+    "5.6*sin(th)"
+   ],
+   "drag": {
+    "th": "mod(round(atan2(py,px)),180)"
+   },
+   "role": "ans",
+   "label": "Drag to turn the line"
+  }
+ ]
+}

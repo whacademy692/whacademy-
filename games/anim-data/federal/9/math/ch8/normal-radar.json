@@ -1,0 +1,431 @@
+{
+ "id": "g9-math-c8-normal-radar",
+ "title": "Perpendicular radar",
+ "summary": "The normal form: a perpendicular of length p at angle α fixes one line.",
+ "alt": "Perpendicular radar: The normal form: a perpendicular of length p at angle α fixes one line.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -13,
+   13
+  ],
+  "y": [
+   -13,
+   13
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "line": {
+   "label": "Line",
+   "color": "#2563eb",
+   "text": "Line",
+   "legend": false
+  },
+  "two": {
+   "label": "Second line",
+   "color": "#e11d48",
+   "text": "Second line",
+   "legend": false
+  },
+  "ans": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  },
+  "help": {
+   "label": "Helper",
+   "color": "#059669",
+   "text": "Helper",
+   "legend": false
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "Wrong idea",
+   "legend": false
+  },
+  "ink2": {
+   "label": "Guide",
+   "color": "#64748b",
+   "text": "Guide",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "al",
+   "label": "Angle α",
+   "min": 0,
+   "max": 359,
+   "step": 1,
+   "default": 60,
+   "role": "ans",
+   "unit": "°"
+  },
+  {
+   "id": "p",
+   "label": "Length p",
+   "min": 1,
+   "max": 6,
+   "step": 0.5,
+   "default": 4,
+   "role": "help"
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: 'α is the line's angle'",
+   "type": "toggle",
+   "default": 0,
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "cx": "p*cos(al)",
+  "cy": "p*sin(al)",
+  "dx": "0-sin(al)",
+  "dy": "cos(al)",
+  "hasx": "abs(cos(al))>0.000001 ? 1 : 0",
+  "hasy": "abs(sin(al))>0.000001 ? 1 : 0",
+  "xi": "hasx>0.5 ? p/cos(al) : 0",
+  "yi": "hasy>0.5 ? p/sin(al) : 0",
+  "incl": "mod(al+90,180)",
+  "ca": "round(cos(al),3)",
+  "sa": "round(sin(al),3)"
+ },
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "g",
+   "step": 2,
+   "role": "grid",
+   "layer": "back",
+   "uiToggle": "grid"
+  },
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "xLabel": "x",
+   "yLabel": "y",
+   "layer": "back"
+  },
+  {
+   "type": "circle",
+   "id": "circ",
+   "c": [
+    0,
+    0
+   ],
+   "r": "p",
+   "role": "ink2",
+   "dash": true,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "ln",
+   "from": [
+    "cx-30*dx",
+    "cy-30*dy"
+   ],
+   "to": [
+    "cx+30*dx",
+    "cy+30*dy"
+   ],
+   "role": "line",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "arm",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    "cx",
+    "cy"
+   ],
+   "role": "help",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "angle",
+   "id": "arc",
+   "at": [
+    0,
+    0
+   ],
+   "from": [
+    3,
+    0
+   ],
+   "to": [
+    "3*cos(al)",
+    "3*sin(al)"
+   ],
+   "role": "ans",
+   "r": 24,
+   "label": false,
+   "visible": "al>0 && al<=180"
+  },
+  {
+   "type": "point",
+   "id": "C",
+   "at": [
+    "cx",
+    "cy"
+   ],
+   "role": "help",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "X",
+   "at": [
+    "xi",
+    0
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front",
+   "visible": "hasx>0.5 && abs(xi)<=12.5"
+  },
+  {
+   "type": "point",
+   "id": "Y",
+   "at": [
+    0,
+    "yi"
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front",
+   "visible": "hasy>0.5 && abs(yi)<=12.5"
+  },
+  {
+   "type": "text",
+   "id": "wl",
+   "at": [
+    0,
+    -11.8
+   ],
+   "text": "line's inclination is {{incl|int}}°, not α",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The radar arm",
+   "text": "From the origin draw a perpendicular of length \\(p\\) at angle \\(\\alpha\\). The line at its end, at right angles to it, is \\(x\\cos\\alpha+y\\sin\\alpha=p\\).",
+   "actions": [
+    {
+     "set": {
+      "al": 60,
+      "p": 4,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "A test value",
+   "text": "With \\(\\alpha=60^\\circ, p=6\\): \\(0.5x+0.866y=6\\). The x-intercept is 12 and the y-intercept is about 6.93.",
+   "actions": [
+    {
+     "set": {
+      "al": 60,
+      "p": 6,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "text": "Predict the line for \\(\\alpha=90^\\circ, p=3\\) before pressing Next.",
+   "actions": [
+    {
+     "set": {
+      "al": 60,
+      "p": 6,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Straight up",
+   "text": "At \\(\\alpha=90^\\circ\\), \\(\\cos90^\\circ=0\\) and \\(\\sin90^\\circ=1\\): the line is \\(y=3\\).",
+   "actions": [
+    {
+     "set": {
+      "al": 90,
+      "p": 3,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Obtuse direction",
+   "text": "With \\(\\alpha=120^\\circ, p=5\\): x-intercept \\(-10\\), y-intercept about 5.77. Remember \\(p\\) stays positive; the angle carries the signs.",
+   "actions": [
+    {
+     "set": {
+      "al": 120,
+      "p": 5,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "α = 90°, p = 3. Which line is it?",
+   "options": [
+    {
+     "id": "a",
+     "label": "y = 3"
+    },
+    {
+     "id": "b",
+     "label": "x = 3"
+    },
+    {
+     "id": "c",
+     "label": "y = −3"
+    },
+    {
+     "id": "d",
+     "label": "x + y = 3"
+    }
+   ],
+   "answer": "a",
+   "hint": "The arm points straight up.",
+   "explain": "cos 90° = 0, sin 90° = 1, so y = 3."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Make x = −4: angle",
+   "prompt": "The line x = −4 has p = 4. What is α in degrees?",
+   "answer": 180,
+   "tolerance": 0,
+   "hint": "Which way must the arm point?",
+   "explain": "It points left: α = 180°.",
+   "set": {
+    "al": 60,
+    "p": 4
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "x-intercept",
+   "prompt": "For α = 120° and p = 5, what is the x-intercept?",
+   "answer": -10,
+   "tolerance": 0.01,
+   "hint": "x = p ÷ cos α.",
+   "explain": "5 ÷ (−0.5) = −10.",
+   "set": {
+    "al": 120,
+    "p": 5
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "α",
+   "value": "{{al|int}}°",
+   "role": "ans"
+  },
+  {
+   "label": "p",
+   "value": "{{p|1}}",
+   "role": "help"
+  },
+  {
+   "label": "Equation",
+   "value": "{{ca|3}}x {{sa|+3}}y = {{p|1}}",
+   "role": "line"
+  },
+  {
+   "label": "x-intercept",
+   "value": "{{xi|2}}",
+   "role": "ans",
+   "when": "hasx>0.5"
+  },
+  {
+   "label": "x-intercept",
+   "value": "none",
+   "role": "ans",
+   "when": "hasx<0.5"
+  },
+  {
+   "label": "y-intercept",
+   "value": "{{yi|2}}",
+   "role": "ans",
+   "when": "hasy>0.5"
+  },
+  {
+   "label": "y-intercept",
+   "value": "none",
+   "role": "ans",
+   "when": "hasy<0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Normal form",
+   "tex": "x\\cos\\alpha+y\\sin\\alpha=p,\\quad p\\ge0"
+  }
+ ],
+ "takeaways": [
+  "\\(p\\) is a **distance**, so it is never negative.",
+  "\\(\\alpha\\) is the angle of the **perpendicular**, not of the line."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Drag the green point: its direction sets α and its distance sets p."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "handles": [
+  {
+   "at": [
+    "p*cos(al)",
+    "p*sin(al)"
+   ],
+   "drag": {
+    "al": "mod(round(atan2(py,px)),360)",
+    "p": "clamp(round(2*sqrt(px*px+py*py))/2,1,6)"
+   },
+   "role": "help",
+   "label": "Drag the foot of the perpendicular"
+  }
+ ]
+}

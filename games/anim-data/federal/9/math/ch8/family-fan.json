@@ -1,0 +1,497 @@
+{
+ "id": "g9-math-c8-family-fan",
+ "title": "Family of lines",
+ "summary": "One slider k spins the line L1 + k·L2 = 0 about a fixed point.",
+ "alt": "Family of lines: One slider k spins the line L1 + k·L2 = 0 about a fixed point.",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -6,
+   10
+  ],
+  "y": [
+   -9,
+   7
+  ],
+  "pad": 8
+ },
+ "roles": {
+  "line": {
+   "label": "Line",
+   "color": "#2563eb",
+   "text": "Line",
+   "legend": false
+  },
+  "two": {
+   "label": "Second line",
+   "color": "#e11d48",
+   "text": "Second line",
+   "legend": false
+  },
+  "ans": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  },
+  "help": {
+   "label": "Helper",
+   "color": "#059669",
+   "text": "Helper",
+   "legend": false
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "Wrong idea",
+   "legend": false
+  },
+  "ink2": {
+   "label": "Guide",
+   "color": "#64748b",
+   "text": "Guide",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "k",
+   "label": "k",
+   "min": -20,
+   "max": 20,
+   "step": 0.5,
+   "default": 0,
+   "role": "ans"
+  },
+  {
+   "id": "trail",
+   "label": "Show a few members",
+   "type": "toggle",
+   "default": 0,
+   "role": "ink2"
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: 'some k gives l2'",
+   "type": "toggle",
+   "default": 0,
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "A": "1+k",
+  "B": "2-k",
+  "C": "0-3*k",
+  "n": "sqrt((1+k)*(1+k)+(2-k)*(2-k))",
+  "ux": "(k-2)/n",
+  "uy": "(k+1)/n",
+  "vert": "k==2 ? 1 : 0",
+  "sl": "vert>0.5 ? 0 : 0-(1+k)/(2-k)"
+ },
+ "shapes": [
+  {
+   "type": "grid",
+   "id": "g",
+   "step": 1,
+   "role": "grid",
+   "layer": "back",
+   "uiToggle": "grid"
+  },
+  {
+   "type": "axes",
+   "id": "ax",
+   "step": 2,
+   "xLabel": "x",
+   "yLabel": "y",
+   "layer": "back"
+  },
+  {
+   "type": "segment",
+   "id": "l1",
+   "from": [
+    -12,
+    6
+   ],
+   "to": [
+    16,
+    -8
+   ],
+   "role": "line",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "l2",
+   "from": [
+    -8,
+    -11
+   ],
+   "to": [
+    14,
+    11
+   ],
+   "role": "two",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "tr0",
+   "from": [
+    "2-30*(-0.92848)",
+    "-1-30*(-0.37139)"
+   ],
+   "to": [
+    "2+30*(-0.92848)",
+    "-1+30*(-0.37139)"
+   ],
+   "role": "ink2",
+   "strokeWidth": 1.5,
+   "visible": "trail>0.5",
+   "opacity": 0.6
+  },
+  {
+   "type": "segment",
+   "id": "tr1",
+   "from": [
+    "2-30*(-1.00000)",
+    "-1-30*(0.00000)"
+   ],
+   "to": [
+    "2+30*(-1.00000)",
+    "-1+30*(0.00000)"
+   ],
+   "role": "ink2",
+   "strokeWidth": 1.5,
+   "visible": "trail>0.5",
+   "opacity": 0.6
+  },
+  {
+   "type": "segment",
+   "id": "tr2",
+   "from": [
+    "2-30*(-0.44721)",
+    "-1-30*(0.89443)"
+   ],
+   "to": [
+    "2+30*(-0.44721)",
+    "-1+30*(0.89443)"
+   ],
+   "role": "ink2",
+   "strokeWidth": 1.5,
+   "visible": "trail>0.5",
+   "opacity": 0.6
+  },
+  {
+   "type": "segment",
+   "id": "tr3",
+   "from": [
+    "2-30*(0.00000)",
+    "-1-30*(1.00000)"
+   ],
+   "to": [
+    "2+30*(0.00000)",
+    "-1+30*(1.00000)"
+   ],
+   "role": "ink2",
+   "strokeWidth": 1.5,
+   "visible": "trail>0.5",
+   "opacity": 0.6
+  },
+  {
+   "type": "segment",
+   "id": "tr4",
+   "from": [
+    "2-30*(0.44721)",
+    "-1-30*(0.89443)"
+   ],
+   "to": [
+    "2+30*(0.44721)",
+    "-1+30*(0.89443)"
+   ],
+   "role": "ink2",
+   "strokeWidth": 1.5,
+   "visible": "trail>0.5",
+   "opacity": 0.6
+  },
+  {
+   "type": "segment",
+   "id": "fam",
+   "from": [
+    "2-30*ux",
+    "-1-30*uy"
+   ],
+   "to": [
+    "2+30*ux",
+    "-1+30*uy"
+   ],
+   "role": "ans",
+   "strokeWidth": 4.5
+  },
+  {
+   "type": "point",
+   "id": "P",
+   "at": [
+    2,
+    -1
+   ],
+   "role": "ans",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "Pl",
+   "at": [
+    2,
+    -1
+   ],
+   "text": "P(2, −1)",
+   "role": "ans",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dx": 46,
+   "dy": 12
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    -4.2,
+    3.4
+   ],
+   "text": "l1: x + 2y = 0",
+   "role": "line",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dy": -10
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    6.6,
+    3.6
+   ],
+   "text": "l2: x − y − 3 = 0",
+   "role": "two",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "dx": -6,
+   "dy": -8
+  },
+  {
+   "type": "text",
+   "id": "wl",
+   "at": [
+    2,
+    -7.8
+   ],
+   "text": "large k only comes close to l2",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "One family",
+   "text": "\\(l_1:x+2y=0\\) and \\(l_2:x-y-3=0\\) meet at \\(P(2,-1)\\). Every line \\((x+2y)+k(x-y-3)=0\\) passes through \\(P\\). At \\(k=0\\) you get \\(l_1\\).",
+   "actions": [
+    {
+     "set": {
+      "k": 0,
+      "trail": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "k = 1",
+   "text": "\\(k=1\\) gives \\(2x+y-3=0\\), which also passes through \\((1,1)\\). \\(P\\) has not moved.",
+   "actions": [
+    {
+     "set": {
+      "k": 1,
+      "trail": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Horizontal and vertical",
+   "text": "\\(k=-1\\) removes \\(x\\): \\(3y+3=0\\). \\(k=2\\) removes \\(y\\): \\(3x-6=0\\).",
+   "actions": [
+    {
+     "set": {
+      "k": -1,
+      "trail": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Parallel to another line",
+   "text": "To be parallel to \\(3x-4y+7=0\\) (slope \\(\\frac34\\)) take \\(k=-10\\): \\(-9x+12y+30=0\\).",
+   "actions": [
+    {
+     "set": {
+      "k": -10,
+      "trail": 0,
+      "wrong": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Never l2",
+   "text": "As \\(k\\) grows the line approaches \\(l_2\\) but never equals it, because \\(l_1\\) is always added in.",
+   "actions": [
+    {
+     "set": {
+      "k": 20,
+      "trail": 0,
+      "wrong": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Through (1, 1)",
+   "prompt": "Which k gives the member through (1, 1)?",
+   "answer": 1,
+   "tolerance": 0,
+   "hint": "Put x = 1, y = 1 into (x + 2y) + k(x − y − 3) = 0.",
+   "explain": "3 − 3k = 0, so k = 1.",
+   "set": {
+    "k": 5
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Horizontal member",
+   "prompt": "Which k gives the horizontal line?",
+   "answer": -1,
+   "tolerance": 0,
+   "hint": "The x coefficient 1 + k must vanish.",
+   "explain": "k = −1.",
+   "set": {
+    "k": 5
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Vertical member",
+   "prompt": "Which k gives the vertical line?",
+   "answer": 2,
+   "tolerance": 0,
+   "hint": "The y coefficient 2 − k must vanish.",
+   "explain": "k = 2.",
+   "set": {
+    "k": 0
+   }
+  },
+  {
+   "id": "c4",
+   "type": "number",
+   "title": "Parallel to 3x − 4y + 7 = 0",
+   "prompt": "Which k makes the family line parallel to 3x − 4y + 7 = 0?",
+   "answer": -10,
+   "tolerance": 0,
+   "hint": "Set −(1 + k)/(2 − k) equal to 3/4.",
+   "explain": "k = −10.",
+   "set": {
+    "k": 0
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "k",
+   "value": "{{k|1}}",
+   "role": "ans"
+  },
+  {
+   "label": "Equation",
+   "value": "{{A|1}}x {{B|+1}}y {{C|+1}} = 0",
+   "role": "ans"
+  },
+  {
+   "label": "Slope",
+   "value": "{{sl|=3}}",
+   "role": "line",
+   "when": "vert<0.5"
+  },
+  {
+   "label": "Slope",
+   "value": "vertical",
+   "role": "line",
+   "when": "vert>0.5"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Family of lines",
+   "tex": "(x+2y)+k(x-y-3)=0"
+  },
+  {
+   "title": "Collected",
+   "tex": "(1+k)x+(2-k)y-3k=0"
+  }
+ ],
+ "takeaways": [
+  "Every member passes through the **same point**.",
+  "\\(k\\) changes the direction, not the point."
+ ],
+ "notes": [
+  {
+   "title": "Try this",
+   "text": "Switch on the members toggle to see several lines of the family at once."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps.",
+ "presets": [
+  {
+   "name": "k = 1",
+   "values": {
+    "k": 1
+   }
+  },
+  {
+   "name": "Horizontal",
+   "values": {
+    "k": -1
+   }
+  },
+  {
+   "name": "Vertical",
+   "values": {
+    "k": 2
+   }
+  }
+ ]
+}

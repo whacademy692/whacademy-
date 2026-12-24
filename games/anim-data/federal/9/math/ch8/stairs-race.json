@@ -1,0 +1,529 @@
+{
+ "id": "g9-math-c8-stairs-race",
+ "title": "Race to the top",
+ "summary": "Stairs and an escalator: which falling line reaches zero first?",
+ "alt": "Race to the top: Stairs and an escalator: which falling line reaches zero first?",
+ "autoGrid": false,
+ "defaultTab": "values",
+ "world": {
+  "x": [
+   -15,
+   19
+  ],
+  "y": [
+   -4,
+   18
+  ],
+  "pad": 8
+ },
+ "roles": {
+  "line": {
+   "label": "Line",
+   "color": "#2563eb",
+   "text": "Line",
+   "legend": false
+  },
+  "two": {
+   "label": "Second line",
+   "color": "#e11d48",
+   "text": "Second line",
+   "legend": false
+  },
+  "ans": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  },
+  "help": {
+   "label": "Helper",
+   "color": "#059669",
+   "text": "Helper",
+   "legend": false
+  },
+  "bad": {
+   "label": "Wrong idea",
+   "color": "#C0392B",
+   "text": "Wrong idea",
+   "legend": false
+  },
+  "ink2": {
+   "label": "Guide",
+   "color": "#64748b",
+   "text": "Guide",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "t",
+   "label": "Time t",
+   "type": "clock",
+   "min": 0,
+   "max": 16,
+   "step": 0.25,
+   "default": 0,
+   "speed": 2,
+   "loop": "once",
+   "unit": "s",
+   "role": "ans"
+  },
+  {
+   "id": "wrong",
+   "label": "Wrong idea: 'the graph is the path walked'",
+   "type": "toggle",
+   "default": 0,
+   "role": "bad"
+  }
+ ],
+ "derived": {
+  "ds": "max(0, 28-1.75*t)",
+  "de": "max(0, 28-2*t)"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "floor",
+   "from": [
+    -13,
+    0
+   ],
+   "to": [
+    -2,
+    0
+   ],
+   "role": "ink2",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "st",
+   "from": [
+    -13,
+    0
+   ],
+   "to": [
+    -7,
+    14
+   ],
+   "role": "line",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "es",
+   "from": [
+    -8,
+    0
+   ],
+   "to": [
+    -2,
+    14
+   ],
+   "role": "two",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "id": "topl",
+   "from": [
+    -13,
+    14
+   ],
+   "to": [
+    -1,
+    14
+   ],
+   "role": "ink2",
+   "strokeWidth": 2,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "id": "top",
+   "at": [
+    -7,
+    15.6
+   ],
+   "text": "top floor: 28 ft",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "point",
+   "id": "ps",
+   "at": [
+    "-13+6*(28-ds)/28",
+    "14*(28-ds)/28"
+   ],
+   "role": "line",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "pe",
+   "at": [
+    "-8+6*(28-de)/28",
+    "14*(28-de)/28"
+   ],
+   "role": "two",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "ls",
+   "at": [
+    -11.5,
+    -2
+   ],
+   "text": "stairs",
+   "role": "line",
+   "size": "s",
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "le",
+   "at": [
+    -5,
+    -2
+   ],
+   "text": "escalator",
+   "role": "two",
+   "size": "s",
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "segment",
+   "id": "gx",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    17.6,
+    0
+   ],
+   "role": "ink2",
+   "strokeWidth": 2,
+   "arrow": "end"
+  },
+  {
+   "type": "segment",
+   "id": "gy",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    0,
+    15.6
+   ],
+   "role": "ink2",
+   "strokeWidth": 2,
+   "arrow": "end"
+  },
+  {
+   "type": "text",
+   "id": "gxl",
+   "at": [
+    17.6,
+    2
+   ],
+   "text": "t (s)",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "gyl",
+   "at": [
+    3.6,
+    16.4
+   ],
+   "text": "height left (ft)",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": true
+  },
+  {
+   "type": "text",
+   "id": "k14",
+   "at": [
+    0,
+    14
+   ],
+   "text": "28",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": false,
+   "dx": -14
+  },
+  {
+   "type": "text",
+   "id": "k16",
+   "at": [
+    16,
+    -0.2
+   ],
+   "text": "16",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": false,
+   "dy": 16
+  },
+  {
+   "type": "text",
+   "id": "k8",
+   "at": [
+    8,
+    -0.2
+   ],
+   "text": "8",
+   "role": "ink",
+   "size": "s",
+   "keep": true,
+   "bg": false,
+   "dy": 16
+  },
+  {
+   "type": "segment",
+   "id": "ls_g",
+   "from": [
+    0,
+    14
+   ],
+   "to": [
+    "t",
+    "ds/2"
+   ],
+   "role": "line",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "le_g",
+   "from": [
+    0,
+    14
+   ],
+   "to": [
+    "min(t,14)",
+    "de/2"
+   ],
+   "role": "two",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "le_flat",
+   "from": [
+    14,
+    0
+   ],
+   "to": [
+    "max(14,t)",
+    0
+   ],
+   "role": "two",
+   "strokeWidth": 3,
+   "visible": "t>14"
+  },
+  {
+   "type": "point",
+   "id": "gs",
+   "at": [
+    "t",
+    "ds/2"
+   ],
+   "role": "line",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "ge",
+   "at": [
+    "t",
+    "de/2"
+   ],
+   "role": "two",
+   "r": 5.5,
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "w1",
+   "at": [
+    8.5,
+    12.5
+   ],
+   "text": "No! The line is height left,",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  },
+  {
+   "type": "text",
+   "id": "w2",
+   "at": [
+    8.5,
+    10.6
+   ],
+   "text": "nobody walks down it.",
+   "role": "bad",
+   "size": "s",
+   "keep": true,
+   "bg": true,
+   "visible": "wrong>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The story",
+   "text": "Two students climb **28 ft**. One takes the stairs, \\(d=28-1.75t\\); one takes the escalator, \\(d=28-2t\\). Here \\(d\\) is the height **still left**. Predict: how many seconds earlier will the escalator arrive?",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "After 8 seconds",
+   "text": "At \\(t=8\\): stairs \\(d=28-14=14\\) ft left, escalator \\(d=28-16=12\\) ft left. The escalator is ahead.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "t": 8
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Escalator arrives",
+   "text": "Set \\(d=0\\): \\(28-2t=0\\) gives \\(t=14\\) s. The steeper falling line reaches zero first.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "t": 14
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Stairs arrive",
+   "text": "\\(28-1.75t=0\\) gives \\(t=16\\) s. So the escalator saves **2 seconds**.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "t": 16
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "Press play beside the time slider, or drag it. Then switch on the wrong idea and see why the graph is not a picture of the walk.",
+   "actions": [
+    {
+     "set": {
+      "wrong": 0,
+      "t": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Seconds saved",
+   "prompt": "How many seconds does the escalator save?",
+   "answer": 2,
+   "tolerance": 0,
+   "hint": "Find t when d = 0 for each.",
+   "explain": "16 − 14 = 2 s."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Read the graph",
+   "prompt": "At which t (seconds) is 10 ft left on the escalator?",
+   "answer": 9,
+   "tolerance": 0,
+   "hint": "Solve 10 = 28 − 2t.",
+   "explain": "2t = 18, so t = 9.",
+   "set": {
+    "t": 9
+   }
+  }
+ ],
+ "readouts": [
+  {
+   "label": "t",
+   "value": "{{t|=2}} s",
+   "role": "ans"
+  },
+  {
+   "label": "Stairs: left",
+   "value": "{{ds|=2}} ft",
+   "role": "line"
+  },
+  {
+   "label": "Escalator: left",
+   "value": "{{de|=2}} ft",
+   "role": "two"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Stairs",
+   "tex": "d=28-1.75t"
+  },
+  {
+   "title": "Escalator",
+   "tex": "d=28-2t"
+  }
+ ],
+ "takeaways": [
+  "A **negative slope** means the quantity is decreasing.",
+  "The **steeper** falling line reaches zero first."
+ ],
+ "notes": [
+  {
+   "title": "Note",
+   "text": "The graph shows height left against time. It is not the shape of the stairs."
+  }
+ ],
+ "challengeIntro": "Test yourself. Each challenge sets up the picture for you where it helps."
+}
