@@ -1,0 +1,407 @@
+{
+ "id": "g9-math-c1-th-flip",
+ "title": "Why the sign turns round",
+ "summary": "Multiply both sides of an inequality by c and watch the two points swap places when c is negative.",
+ "alt": "Two number lines showing points a and b, and the points ac and bc.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   -13.4,
+   16.4
+  ],
+  "y": [
+   -5.4,
+   11.4
+  ],
+  "ratio": 0.9,
+  "pad": 8
+ },
+ "roles": {
+  "pa": {
+   "label": "a and ac",
+   "color": "#2563eb",
+   "text": "The first number.",
+   "legend": true
+  },
+  "pb": {
+   "label": "b and bc",
+   "color": "#c0392b",
+   "text": "The second number.",
+   "legend": true
+  },
+  "res": {
+   "label": "Result",
+   "color": "#2e7d32",
+   "text": "The new statement.",
+   "legend": false
+  },
+  "bad": {
+   "label": "Mistake",
+   "color": "#b45309",
+   "text": "Sign not turned.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "a",
+   "min": -4,
+   "max": 4,
+   "step": 1,
+   "default": 2,
+   "role": "pa"
+  },
+  {
+   "id": "b",
+   "label": "b",
+   "min": -4,
+   "max": 4,
+   "step": 1,
+   "default": 3,
+   "role": "pb"
+  },
+  {
+   "id": "c",
+   "label": "Multiplier  c",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "default": 1
+  },
+  {
+   "id": "show",
+   "label": "Show the result",
+   "type": "toggle",
+   "default": false
+  },
+  {
+   "id": "wrong",
+   "label": "Show the common mistake",
+   "type": "toggle",
+   "default": false
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "numberline",
+   "id": "nlt",
+   "y": 6.6,
+   "step": 4,
+   "role": "ink",
+   "to": 12.6,
+   "from": -12.6
+  },
+  {
+   "type": "numberline",
+   "id": "nlu",
+   "y": 0.7,
+   "step": 4,
+   "role": "ink",
+   "to": 12.6,
+   "from": -12.6
+  },
+  {
+   "type": "point",
+   "id": "pa",
+   "at": [
+    "a",
+    6.6
+   ],
+   "role": "pa",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "pb",
+   "at": [
+    "b",
+    6.6
+   ],
+   "role": "pb",
+   "r": 7,
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "qa",
+   "at": [
+    "a*c",
+    0.7
+   ],
+   "role": "pa",
+   "r": 7,
+   "layer": "front",
+   "visible": "show"
+  },
+  {
+   "type": "point",
+   "id": "qb",
+   "at": [
+    "b*c",
+    0.7
+   ],
+   "role": "pb",
+   "r": 7,
+   "layer": "front",
+   "visible": "show"
+  },
+  {
+   "type": "text",
+   "id": "lt",
+   "at": [
+    0,
+    10.4
+   ],
+   "text": "{{a}} < {{b}}",
+   "role": "ink",
+   "size": "xl",
+   "bold": true,
+   "visible": "a<b"
+  },
+  {
+   "type": "text",
+   "id": "gt",
+   "at": [
+    0,
+    10.4
+   ],
+   "text": "{{a}} > {{b}}",
+   "role": "ink",
+   "size": "xl",
+   "bold": true,
+   "visible": "a>b"
+  },
+  {
+   "type": "text",
+   "id": "eq",
+   "at": [
+    0,
+    10.4
+   ],
+   "text": "{{a}} = {{b}}",
+   "role": "ink",
+   "size": "xl",
+   "bold": true,
+   "visible": "a==b"
+  },
+  {
+   "type": "text",
+   "id": "m",
+   "at": [
+    0,
+    3.9
+   ],
+   "text": "multiply both by c = {{c}}",
+   "role": "ink",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "lt2",
+   "at": [
+    0,
+    -2.4
+   ],
+   "text": "{{a*c}} < {{b*c}}",
+   "role": "res",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && a*c<b*c"
+  },
+  {
+   "type": "text",
+   "id": "gt2",
+   "at": [
+    0,
+    -2.4
+   ],
+   "text": "{{a*c}} > {{b*c}}",
+   "role": "res",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && a*c>b*c"
+  },
+  {
+   "type": "text",
+   "id": "eq2",
+   "at": [
+    0,
+    -2.4
+   ],
+   "text": "{{a*c}} = {{b*c}}",
+   "role": "res",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && a*c==b*c"
+  },
+  {
+   "type": "text",
+   "id": "wr",
+   "at": [
+    0,
+    -4.4
+   ],
+   "text": "Keeping the old sign here is WRONG",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "visible": "wrong && (c<0 || c==0) && a!=b"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Start",
+   "narration": "On a number line the smaller number is on the left: \\( 2<3 \\).",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 3,
+      "c": 1,
+      "show": false,
+      "wrong": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Times a positive",
+   "narration": "With \\( c=2 \\): \\( 4<6 \\). Blue is still on the left.",
+   "actions": [
+    {
+     "set": {
+      "c": 2,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Predict",
+   "narration": "Now \\( c=-1 \\). Which side will blue be on?",
+   "actions": [
+    {
+     "set": {
+      "c": -1,
+      "show": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "They swap",
+   "narration": "\\( -2>-3 \\). The points mirror through 0, so the sign must turn round.",
+   "actions": [
+    {
+     "set": {
+      "c": -1,
+      "show": true,
+      "wrong": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Times zero",
+   "narration": "With \\( c=0 \\) both become 0: the inequality is lost.",
+   "actions": [
+    {
+     "set": {
+      "c": 0,
+      "show": true,
+      "wrong": false
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Positive",
+   "prompt": "Start with \\( 2<3 \\) and multiply by 2.",
+   "answer": "a",
+   "hint": "A positive multiplier keeps the order.",
+   "explain": "\\( 4<6 \\).",
+   "options": [
+    {
+     "id": "a",
+     "label": "4 < 6"
+    },
+    {
+     "id": "b",
+     "label": "4 > 6"
+    }
+   ],
+   "set": {
+    "a": 2,
+    "b": 3,
+    "c": 2,
+    "show": false
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Negative",
+   "prompt": "Start with \\( 2<3 \\) and multiply by \\( -1 \\).",
+   "answer": "b",
+   "hint": "Which of −2 and −3 is further right?",
+   "explain": "\\( -2>-3 \\).",
+   "options": [
+    {
+     "id": "a",
+     "label": "−2 < −3"
+    },
+    {
+     "id": "b",
+     "label": "−2 > −3"
+    }
+   ],
+   "set": {
+    "a": 2,
+    "b": 3,
+    "c": -1,
+    "show": false
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Product",
+   "prompt": "If \\( a=2 \\) and \\( c=-3 \\), what is \\( ac \\)?",
+   "answer": -6,
+   "hint": "Multiply.",
+   "explain": "\\( 2\\times(-3)=-6 \\).",
+   "set": {
+    "a": 2,
+    "c": -3,
+    "show": false
+   }
+  }
+ ],
+ "intro": "Do not just memorise the rule. Watch what multiplying by a negative does.",
+ "takeaways": [
+  "Positive multiplier: the sign stays.",
+  "Negative multiplier: the sign turns round.",
+  "Multiplying by 0 gives 0 = 0."
+ ],
+ "notes": [],
+ "challengeIntro": "Now you try. Each question uses the picture above."
+}

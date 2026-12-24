@@ -1,0 +1,378 @@
+{
+ "id": "g9-math-c1-th-sqrt-line",
+ "title": "Put a square root on the number line",
+ "summary": "Choose the two legs of a right triangle and swing the slanted side down to the line.",
+ "alt": "A right triangle with legs a and b on a number line; its hypotenuse is swung onto the line.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   -0.7,
+   8.7
+  ],
+  "y": [
+   -1.2,
+   5.4
+  ],
+  "ratio": 0.72,
+  "pad": 8
+ },
+ "roles": {
+  "leg": {
+   "label": "Base a",
+   "color": "#c0392b",
+   "text": "The side along the line.",
+   "legend": true
+  },
+  "one": {
+   "label": "Height b",
+   "color": "#2563eb",
+   "text": "The side standing up.",
+   "legend": true
+  },
+  "hyp": {
+   "label": "Slanted side",
+   "color": "#2e7d32",
+   "text": "√(a²+b²), swung onto the line.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Mistake",
+   "color": "#b45309",
+   "text": "a + b is not the answer.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Base  a",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 1,
+   "role": "leg"
+  },
+  {
+   "id": "b",
+   "label": "Height  b",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 1,
+   "role": "one"
+  },
+  {
+   "id": "show",
+   "label": "Swing it down",
+   "type": "toggle",
+   "default": false
+  },
+  {
+   "id": "wrong",
+   "label": "Show the mistake √(a²+b²) = a+b",
+   "type": "toggle",
+   "default": false
+  }
+ ],
+ "derived": {
+  "h": "sqrt(a*a+b*b)",
+  "O": [
+   0,
+   0
+  ],
+  "A": [
+   "a",
+   0
+  ],
+  "B": [
+   "a",
+   "b"
+  ],
+  "P": [
+   "h",
+   0
+  ]
+ },
+ "shapes": [
+  {
+   "type": "numberline",
+   "id": "nl",
+   "y": 0,
+   "step": 1,
+   "role": "ink",
+   "to": 8.4,
+   "from": -0.4
+  },
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    "O",
+    "A",
+    "B"
+   ],
+   "role": "hyp",
+   "fill": "hyp",
+   "fillOpacity": 0.1,
+   "stroke": false,
+   "layer": "back"
+  },
+  {
+   "type": "segment",
+   "id": "oa",
+   "to": "A",
+   "role": "leg",
+   "strokeWidth": 4,
+   "from": "O"
+  },
+  {
+   "type": "segment",
+   "id": "ab",
+   "to": "B",
+   "role": "one",
+   "strokeWidth": 4,
+   "from": "A"
+  },
+  {
+   "type": "segment",
+   "id": "ob",
+   "to": "B",
+   "role": "hyp",
+   "strokeWidth": 4,
+   "from": "O"
+  },
+  {
+   "type": "arc",
+   "id": "sw",
+   "c": "O",
+   "r": "h",
+   "to": "atan2(b,a)",
+   "role": "hyp",
+   "strokeWidth": 3,
+   "dash": true,
+   "visible": "show",
+   "from": 0
+  },
+  {
+   "type": "point",
+   "id": "pp",
+   "at": "P",
+   "role": "hyp",
+   "r": 7,
+   "layer": "front",
+   "visible": "show"
+  },
+  {
+   "type": "point",
+   "id": "bad",
+   "at": [
+    "a+b",
+    0
+   ],
+   "role": "bad",
+   "r": 7,
+   "layer": "front",
+   "visible": "wrong"
+  },
+  {
+   "type": "text",
+   "id": "badt",
+   "at": [
+    "a+b",
+    0.65
+   ],
+   "text": "a+b = {{a+b|int}} ✗",
+   "role": "bad",
+   "size": "s",
+   "bold": true,
+   "visible": "wrong"
+  },
+  {
+   "type": "text",
+   "id": "hyt",
+   "at": [
+    4.0,
+    4.9
+   ],
+   "text": "√({{a|int}}² + {{b|int}}²) = √{{a*a+b*b|int}}",
+   "role": "hyp",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "ans",
+   "at": [
+    4.0,
+    4.2
+   ],
+   "text": "≈ {{h|3}}",
+   "role": "hyp",
+   "size": "l",
+   "bold": true,
+   "visible": "show"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two legs",
+   "narration": "Draw the base \\( a \\) along the number line and stand the height \\( b \\) at its end.",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "show": false,
+      "wrong": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "narration": "The slanted side is \\( \\sqrt{1^2+1^2}=\\sqrt2 \\). Where will it land on the line?",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "show": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Swing it down",
+   "narration": "Put the compass at 0 and swing the slanted side onto the line: \\( \\sqrt2\\approx1.414 \\).",
+   "actions": [
+    {
+     "set": {
+      "a": 1,
+      "b": 1,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Legs 2 and 2",
+   "narration": "\\( \\sqrt{2^2+2^2}=\\sqrt8\\approx2.828 \\). This is the point needed in Exercise 1.1.",
+   "actions": [
+    {
+     "set": {
+      "a": 2,
+      "b": 2,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A whole number",
+   "narration": "With legs 3 and 4 you get \\( \\sqrt{25}=5 \\). It is **not** \\( 3+4=7 \\).",
+   "actions": [
+    {
+     "set": {
+      "a": 3,
+      "b": 4,
+      "show": true,
+      "wrong": true
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Legs 3 and 4",
+   "prompt": "Legs are 3 and 4. Where does the slanted side land?",
+   "answer": 5,
+   "hint": "Square, add, then take the root.",
+   "explain": "\\( \\sqrt{9+16}=5 \\).",
+   "set": {
+    "a": 3,
+    "b": 4,
+    "show": false,
+    "wrong": false
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Which legs?",
+   "prompt": "Which legs give \\( \\sqrt8 \\)?",
+   "answer": "b",
+   "hint": "The squares of the legs must add to 8.",
+   "explain": "\\( 2^2+2^2=8 \\).",
+   "options": [
+    {
+     "id": "a",
+     "label": "1 and 7"
+    },
+    {
+     "id": "b",
+     "label": "2 and 2"
+    },
+    {
+     "id": "c",
+     "label": "4 and 4"
+    },
+    {
+     "id": "d",
+     "label": "3 and 1"
+    }
+   ],
+   "set": {
+    "show": false
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Between",
+   "prompt": "Between which integers is \\( \\sqrt{13} \\) (legs 2 and 3)?",
+   "answer": "b",
+   "hint": "9 < 13 < 16.",
+   "explain": "\\( \\sqrt{13}\\approx3.606 \\).",
+   "options": [
+    {
+     "id": "a",
+     "label": "2 and 3"
+    },
+    {
+     "id": "b",
+     "label": "3 and 4"
+    },
+    {
+     "id": "c",
+     "label": "4 and 5"
+    }
+   ],
+   "set": {
+    "a": 2,
+    "b": 3,
+    "show": false
+   }
+  }
+ ],
+ "intro": "A square root can be drawn exactly, even when its decimal never ends.",
+ "takeaways": [
+  "√(a²+b²) is the slanted side of a right triangle with legs a and b.",
+  "The square root of a sum is not the sum of the roots."
+ ],
+ "notes": [],
+ "challengeIntro": "Now you try. Each question uses the picture above."
+}

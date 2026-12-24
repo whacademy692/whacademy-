@@ -1,0 +1,351 @@
+{
+ "id": "g9-math-c1-th-decimals",
+ "title": "Make your own decimal",
+ "summary": "Choose p and q and watch the digits of p/q stop or repeat.",
+ "alt": "The first eleven decimal digits of a fraction, with the repeating block shaded.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   14.0
+  ],
+  "y": [
+   0.3,
+   6.5
+  ],
+  "ratio": 0.5,
+  "pad": 6
+ },
+ "roles": {
+  "rat": {
+   "label": "Stops",
+   "color": "#2e7d32",
+   "text": "A terminating decimal.",
+   "legend": true
+  },
+  "pat": {
+   "label": "Repeating block",
+   "color": "#2563eb",
+   "text": "The digits that repeat.",
+   "legend": true
+  }
+ },
+ "params": [
+  {
+   "id": "p",
+   "label": "Top  p",
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "id": "q",
+   "label": "Bottom  q",
+   "min": 2,
+   "max": 15,
+   "step": 1,
+   "default": 8
+  },
+  {
+   "id": "show",
+   "label": "Reveal the pattern",
+   "type": "toggle",
+   "default": false
+  }
+ ],
+ "derived": {
+  "g": "gcd(p,q)",
+  "d": "q/g",
+  "s": "gcd(d,1000)",
+  "r": "d/s",
+  "P": "r==1 ? 0 : (r==3 || r==9 ? 1 : (r==11 ? 2 : 6))",
+  "k": "s==1 ? 0 : (s==2 || s==5 || s==10 ? 1 : (s==4 ? 2 : 3))"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "nm",
+   "at": [
+    6.6,
+    5.7
+   ],
+   "text": "{{p|int}} ÷ {{q|int}}",
+   "role": "ink",
+   "size": "xl",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "ip",
+   "at": [
+    0.65,
+    3.6
+   ],
+   "text": "{{floor(p/q)|int}} .",
+   "role": "ink",
+   "size": "xl",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "id": "blk",
+   "count": "show && P>0 ? floor((11-k)/P) : 0",
+   "as": "j",
+   "layer": "back",
+   "template": {
+    "type": "rect",
+    "id": "b",
+    "x": "1.65+0.85*(k+P*j)",
+    "y": 3.0,
+    "w": "0.85*P",
+    "h": 1.2,
+    "role": "pat",
+    "fill": "pat",
+    "fillOpacity": 0.2,
+    "strokeWidth": 2,
+    "layer": "back",
+    "stroke": false,
+    "opacity": "mod(j,2)==0 ? 1 : 0.5"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "dig",
+   "count": 11,
+   "as": "i",
+   "template": {
+    "type": "text",
+    "at": [
+     "2.05+0.85*i",
+     3.6
+    ],
+    "text": "{{mod(floor(p*10^(i+1)/q),10)|int}}",
+    "role": "ink",
+    "size": "xl",
+    "bold": true
+   }
+  },
+  {
+   "type": "text",
+   "id": "dots",
+   "at": [
+    11.65,
+    3.45
+   ],
+   "text": "…",
+   "role": "ink",
+   "size": "xl",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "endl",
+   "to": [
+    "1.65+0.85*k",
+    4.25
+   ],
+   "role": "rat",
+   "strokeWidth": 3,
+   "from": [
+    "1.65+0.85*k",
+    2.95
+   ],
+   "visible": "show && P==0"
+  },
+  {
+   "type": "text",
+   "id": "v1",
+   "at": [
+    6.6,
+    1.9
+   ],
+   "text": "The digits stop: only zeros follow",
+   "role": "rat",
+   "size": "m",
+   "bold": true,
+   "visible": "show && P==0"
+  },
+  {
+   "type": "text",
+   "id": "v2",
+   "at": [
+    6.6,
+    1.9
+   ],
+   "text": "A block of {{P|int}} digit(s) repeats",
+   "role": "pat",
+   "size": "m",
+   "bold": true,
+   "visible": "show && P>0"
+  },
+  {
+   "type": "text",
+   "id": "v3",
+   "at": [
+    6.6,
+    0.9
+   ],
+   "text": "Either way, p/q is RATIONAL",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "visible": "show"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Divide",
+   "narration": "A fraction \\( \\frac pq \\) is a division. Move the sliders and read the digits.",
+   "actions": [
+    {
+     "set": {
+      "p": 7,
+      "q": 8,
+      "show": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "narration": "Will \\( 7\\div8 \\) stop or repeat? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "p": 7,
+      "q": 8,
+      "show": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "It stops",
+   "narration": "\\( \\frac78=0.875 \\). After three digits only zeros follow.",
+   "actions": [
+    {
+     "set": {
+      "p": 7,
+      "q": 8,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "It repeats",
+   "narration": "\\( \\frac13=0.333\\ldots \\): one digit repeats for ever.",
+   "actions": [
+    {
+     "set": {
+      "p": 1,
+      "q": 3,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A longer block",
+   "narration": "\\( \\frac{2}{11}=0.1818\\ldots \\): the block is two digits long.",
+   "actions": [
+    {
+     "set": {
+      "p": 2,
+      "q": 11,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Six digits",
+   "narration": "\\( \\frac17=0.142857142857\\ldots \\): the block is six digits long. A fraction can never give a decimal that neither stops nor repeats.",
+   "actions": [
+    {
+     "set": {
+      "p": 1,
+      "q": 7,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Block length",
+   "prompt": "How many digits are in the repeating block of \\( \\frac{2}{11} \\)?",
+   "answer": 2,
+   "hint": "Look at where the digits start again.",
+   "explain": "\\( 0.\\overline{18} \\): two digits.",
+   "set": {
+    "p": 2,
+    "q": 11,
+    "show": false
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Block length",
+   "prompt": "How many digits are in the repeating block of \\( \\frac17 \\)?",
+   "answer": 6,
+   "hint": "Read until the first digit comes back.",
+   "explain": "\\( 0.\\overline{142857} \\): six digits.",
+   "set": {
+    "p": 1,
+    "q": 7,
+    "show": false
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Stop or repeat?",
+   "prompt": "What does \\( \\frac{7}{8} \\) do?",
+   "answer": "a",
+   "hint": "8 = 2 × 2 × 2.",
+   "explain": "\\( \\frac78=0.875 \\).",
+   "options": [
+    {
+     "id": "a",
+     "label": "It stops"
+    },
+    {
+     "id": "b",
+     "label": "It repeats"
+    }
+   ],
+   "set": {
+    "p": 7,
+    "q": 8,
+    "show": false
+   }
+  }
+ ],
+ "intro": "Every fraction of integers gives a decimal that stops or repeats. Check it yourself.",
+ "takeaways": [
+  "In lowest terms: only 2s and 5s in the denominator means the decimal stops.",
+  "Any other prime factor means a repeating block.",
+  "Stopping and repeating decimals are rational."
+ ],
+ "notes": [],
+ "challengeIntro": "Now you try. Each question uses the picture above."
+}

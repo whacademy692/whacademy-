@@ -1,0 +1,544 @@
+{
+ "id": "g9-math-c1-th-interval",
+ "title": "Draw an interval",
+ "summary": "Set the ends, choose filled or hollow circles and test whether a number belongs.",
+ "alt": "A number line with a shaded interval and a test point.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   -10.4,
+   13.4
+  ],
+  "y": [
+   -3,
+   6
+  ],
+  "ratio": 0.56,
+  "pad": 8
+ },
+ "roles": {
+  "iv": {
+   "label": "Interval",
+   "color": "#0e7c86",
+   "text": "The numbers that satisfy it.",
+   "legend": true
+  },
+  "yes": {
+   "label": "Inside",
+   "color": "#2e7d32",
+   "text": "The test number belongs.",
+   "legend": false
+  },
+  "no": {
+   "label": "Outside",
+   "color": "#c0392b",
+   "text": "The test number does not belong.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ray",
+   "label": "Shape",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Between two ends"
+    },
+    {
+     "value": 1,
+     "label": "To the right"
+    },
+    {
+     "value": 2,
+     "label": "To the left"
+    }
+   ]
+  },
+  {
+   "id": "lo",
+   "label": "Left end",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": -2
+  },
+  {
+   "id": "hi",
+   "label": "Right end",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "default": 1
+  },
+  {
+   "id": "loI",
+   "label": "Include left end",
+   "type": "toggle",
+   "default": true
+  },
+  {
+   "id": "hiI",
+   "label": "Include right end",
+   "type": "toggle",
+   "default": false
+  },
+  {
+   "id": "z",
+   "label": "Test number  x",
+   "min": -9,
+   "max": 9,
+   "step": 0.01,
+   "default": 0
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "numberline",
+   "id": "nl",
+   "y": 0,
+   "step": 2,
+   "role": "ink",
+   "to": 9.8,
+   "from": -9.8
+  },
+  {
+   "type": "segment",
+   "id": "s0",
+   "to": [
+    "hi",
+    0
+   ],
+   "role": "iv",
+   "strokeWidth": 8,
+   "from": [
+    "lo",
+    0
+   ],
+   "visible": "ray==0 && lo<hi"
+  },
+  {
+   "type": "segment",
+   "id": "s1",
+   "to": [
+    9.8,
+    0
+   ],
+   "role": "iv",
+   "strokeWidth": 8,
+   "from": [
+    "lo",
+    0
+   ],
+   "visible": "ray==1"
+  },
+  {
+   "type": "segment",
+   "id": "s2",
+   "to": [
+    "hi",
+    0
+   ],
+   "role": "iv",
+   "strokeWidth": 8,
+   "from": [
+    -9.8,
+    0
+   ],
+   "visible": "ray==2"
+  },
+  {
+   "type": "point",
+   "id": "lf",
+   "at": [
+    "lo",
+    0
+   ],
+   "role": "iv",
+   "r": 8,
+   "layer": "front",
+   "visible": "ray!=2 && loI"
+  },
+  {
+   "type": "circle",
+   "id": "lh",
+   "c": [
+    "lo",
+    0
+   ],
+   "r": 0.42,
+   "role": "iv",
+   "fill": "surface",
+   "fillOpacity": 1,
+   "strokeWidth": 3,
+   "visible": "ray!=2 && !loI",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "hf",
+   "at": [
+    "hi",
+    0
+   ],
+   "role": "iv",
+   "r": 8,
+   "layer": "front",
+   "visible": "ray!=1 && hiI"
+  },
+  {
+   "type": "circle",
+   "id": "hh",
+   "c": [
+    "hi",
+    0
+   ],
+   "r": 0.42,
+   "role": "iv",
+   "fill": "surface",
+   "fillOpacity": 1,
+   "strokeWidth": 3,
+   "visible": "ray!=1 && !hiI",
+   "layer": "front"
+  },
+  {
+   "type": "point",
+   "id": "ty",
+   "at": [
+    "z",
+    1.3
+   ],
+   "role": "yes",
+   "r": 7,
+   "layer": "front",
+   "visible": "(ray==0 ? ((loI ? z>=lo : z>lo) && (hiI ? z<=hi : z<hi)) : (ray==1 ? (loI ? z>=lo : z>lo) : (hiI ? z<=hi : z<hi)))"
+  },
+  {
+   "type": "point",
+   "id": "tn",
+   "at": [
+    "z",
+    1.3
+   ],
+   "role": "no",
+   "r": 7,
+   "layer": "front",
+   "visible": "!(ray==0 ? ((loI ? z>=lo : z>lo) && (hiI ? z<=hi : z<hi)) : (ray==1 ? (loI ? z>=lo : z>lo) : (hiI ? z<=hi : z<hi)))"
+  },
+  {
+   "type": "text",
+   "id": "yes",
+   "at": [
+    0,
+    3
+   ],
+   "text": "x = {{z|2}} belongs",
+   "role": "yes",
+   "size": "l",
+   "bold": true,
+   "visible": "(ray==0 ? ((loI ? z>=lo : z>lo) && (hiI ? z<=hi : z<hi)) : (ray==1 ? (loI ? z>=lo : z>lo) : (hiI ? z<=hi : z<hi)))"
+  },
+  {
+   "type": "text",
+   "id": "no",
+   "at": [
+    0,
+    3
+   ],
+   "text": "x = {{z|2}} does not belong",
+   "role": "no",
+   "size": "l",
+   "bold": true,
+   "visible": "!(ray==0 ? ((loI ? z>=lo : z>lo) && (hiI ? z<=hi : z<hi)) : (ray==1 ? (loI ? z>=lo : z>lo) : (hiI ? z<=hi : z<hi)))"
+  },
+  {
+   "type": "text",
+   "id": "f0",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "{{lo|int}} ≤ x ≤ {{hi|int}}",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==0 && loI && hiI && lo<=hi"
+  },
+  {
+   "type": "text",
+   "id": "f1",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "{{lo|int}} ≤ x < {{hi|int}}",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==0 && loI && !hiI && lo<hi"
+  },
+  {
+   "type": "text",
+   "id": "f2",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "{{lo|int}} < x ≤ {{hi|int}}",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==0 && !loI && hiI && lo<hi"
+  },
+  {
+   "type": "text",
+   "id": "f3",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "{{lo|int}} < x < {{hi|int}}",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==0 && !loI && !hiI && lo<hi"
+  },
+  {
+   "type": "text",
+   "id": "f4",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "x ≥ {{lo|int}}",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==1 && loI"
+  },
+  {
+   "type": "text",
+   "id": "f5",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "x > {{lo|int}}",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==1 && !loI"
+  },
+  {
+   "type": "text",
+   "id": "f6",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "x ≤ {{hi|int}}",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==2 && hiI"
+  },
+  {
+   "type": "text",
+   "id": "f7",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "x < {{hi|int}}",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==2 && !hiI"
+  },
+  {
+   "type": "text",
+   "id": "f8",
+   "at": [
+    0,
+    4.8
+   ],
+   "text": "no number fits",
+   "role": "iv",
+   "size": "xl",
+   "bold": true,
+   "visible": "ray==0 && (lo>hi || (lo==hi && !(loI && hiI)))"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two ends",
+   "narration": "This is \\( -2\\le x<1 \\): filled at \\( -2 \\), hollow at 1.",
+   "actions": [
+    {
+     "set": {
+      "ray": 0,
+      "lo": -2,
+      "hi": 1,
+      "loI": true,
+      "hiI": false,
+      "z": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "narration": "Is \\( x=1 \\) in the set? Decide first.",
+   "actions": [
+    {
+     "set": {
+      "z": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The hollow end",
+   "narration": "\\( x=1 \\) does **not** belong: \\( 1<1 \\) is false.",
+   "actions": [
+    {
+     "set": {
+      "z": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Very close",
+   "narration": "\\( x=0.99 \\) does belong. You can get as close to 1 as you like.",
+   "actions": [
+    {
+     "set": {
+      "z": 0.99
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The filled end",
+   "narration": "\\( x=-2 \\) belongs, because \\( \\le \\) includes the end.",
+   "actions": [
+    {
+     "set": {
+      "z": -2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A ray",
+   "narration": "With one end only, the shading goes on for ever. Here \\( x>0 \\).",
+   "actions": [
+    {
+     "set": {
+      "ray": 1,
+      "lo": 0,
+      "loI": false,
+      "z": 5
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Hollow end",
+   "prompt": "For \\( -2\\le x<1 \\), does 1 belong?",
+   "answer": "b",
+   "hint": "Look at the sign next to 1.",
+   "explain": "1 is not included.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes"
+    },
+    {
+     "id": "b",
+     "label": "No"
+    }
+   ],
+   "set": {
+    "ray": 0,
+    "lo": -2,
+    "hi": 1,
+    "loI": true,
+    "hiI": false,
+    "z": 0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Filled end",
+   "prompt": "For \\( -2\\le x<1 \\), does \\( -2 \\) belong?",
+   "answer": "a",
+   "hint": "The sign is ≤.",
+   "explain": "\\( -2 \\) is included.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes"
+    },
+    {
+     "id": "b",
+     "label": "No"
+    }
+   ],
+   "set": {
+    "ray": 0,
+    "lo": -2,
+    "hi": 1,
+    "loI": true,
+    "hiI": false,
+    "z": 0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Count",
+   "prompt": "How many integers satisfy \\( -2\\le x<1 \\)?",
+   "answer": 3,
+   "hint": "List them.",
+   "explain": "They are −2, −1 and 0.",
+   "set": {
+    "ray": 0,
+    "lo": -2,
+    "hi": 1,
+    "loI": true,
+    "hiI": false
+   }
+  }
+ ],
+ "intro": "Filled circle: the end is in. Hollow circle: the end is out.",
+ "takeaways": [
+  "≤ and ≥ use a filled circle.",
+  "< and > use a hollow circle.",
+  "A ray has an arrow and no second end."
+ ],
+ "notes": [],
+ "challengeIntro": "Now you try. Each question uses the picture above."
+}

@@ -1,0 +1,423 @@
+{
+ "id": "g9-math-c1-th-mn",
+ "title": "What does b^(m/n) mean?",
+ "summary": "Take the n-th root first, then the power m. A negative m gives the reciprocal.",
+ "alt": "Three boxes: the base, its root, and the root raised to the power m.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   15
+  ],
+  "y": [
+   0,
+   9
+  ],
+  "ratio": 0.7,
+  "pad": 6
+ },
+ "roles": {
+  "root": {
+   "label": "Root (n)",
+   "color": "#2563eb",
+   "text": "The bottom number gives the root.",
+   "legend": true
+  },
+  "pw": {
+   "label": "Power (m)",
+   "color": "#2e7d32",
+   "text": "The top number gives the power.",
+   "legend": true
+  },
+  "bad": {
+   "label": "Mistake",
+   "color": "#c0392b",
+   "text": "b × m/n is not the meaning.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "b",
+   "label": "Base  b",
+   "type": "choice",
+   "default": 8,
+   "options": [
+    {
+     "value": 4,
+     "label": "4"
+    },
+    {
+     "value": 8,
+     "label": "8"
+    },
+    {
+     "value": 9,
+     "label": "9"
+    },
+    {
+     "value": 16,
+     "label": "16"
+    },
+    {
+     "value": 25,
+     "label": "25"
+    },
+    {
+     "value": 27,
+     "label": "27"
+    },
+    {
+     "value": 32,
+     "label": "32"
+    },
+    {
+     "value": 36,
+     "label": "36"
+    },
+    {
+     "value": 64,
+     "label": "64"
+    }
+   ]
+  },
+  {
+   "id": "n",
+   "label": "Root  n",
+   "type": "choice",
+   "default": 3,
+   "options": [
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 3,
+     "label": "3"
+    },
+    {
+     "value": 4,
+     "label": "4"
+    },
+    {
+     "value": 5,
+     "label": "5"
+    },
+    {
+     "value": 6,
+     "label": "6"
+    }
+   ]
+  },
+  {
+   "id": "m",
+   "label": "Power  m",
+   "min": -3,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "role": "pw"
+  },
+  {
+   "id": "show",
+   "label": "Show the steps",
+   "type": "toggle",
+   "default": false
+  },
+  {
+   "id": "wrong",
+   "label": "Show the mistake",
+   "type": "toggle",
+   "default": false
+  }
+ ],
+ "derived": {
+  "r": "round(b^(1/n))"
+ },
+ "shapes": [
+  {
+   "type": "text",
+   "id": "h",
+   "at": [
+    6.5,
+    8.2
+   ],
+   "text": "{{b|int}} to the power {{m|int}}/{{n|int}}",
+   "role": "ink",
+   "size": "xl",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "b1",
+   "x": 0.5,
+   "y": 5.4,
+   "w": 12,
+   "h": 1.6,
+   "role": "root",
+   "fill": "root",
+   "fillOpacity": 0.08,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    6.5,
+    6.2
+   ],
+   "text": "1) root: {{n|int}}-th root of {{b|int}} = {{r|int}}",
+   "role": "root",
+   "size": "m",
+   "bold": true,
+   "visible": "show && abs(round(b^(1/n))^n-b)<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "b2",
+   "x": 0.5,
+   "y": 3.4,
+   "w": 12,
+   "h": 1.6,
+   "role": "pw",
+   "fill": "pw",
+   "fillOpacity": 0.08,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    6.5,
+    4.2
+   ],
+   "text": "2) power: {{r|int}} to the power {{abs(m)|int}} = {{r^abs(m)|int}}",
+   "role": "pw",
+   "size": "m",
+   "bold": true,
+   "visible": "show && abs(round(b^(1/n))^n-b)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "t3",
+   "at": [
+    6.5,
+    2.4
+   ],
+   "text": "3) negative: take 1 over it",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "visible": "show && m<0 && abs(round(b^(1/n))^n-b)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "ap",
+   "at": [
+    6.5,
+    1.3
+   ],
+   "text": "value = {{r^abs(m)|int}}",
+   "role": "ink",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && m>=0 && abs(round(b^(1/n))^n-b)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "an",
+   "at": [
+    6.5,
+    1.3
+   ],
+   "text": "value = 1/{{r^abs(m)|int}}",
+   "role": "ink",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && m<0 && abs(round(b^(1/n))^n-b)<0.5"
+  },
+  {
+   "type": "text",
+   "id": "nw",
+   "at": [
+    6.5,
+    4.2
+   ],
+   "text": "No whole-number root: try another n",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "visible": "!(abs(round(b^(1/n))^n-b)<0.5)"
+  },
+  {
+   "type": "text",
+   "id": "wr",
+   "at": [
+    6.5,
+    0.35
+   ],
+   "text": "NOT {{b|int}} × {{m|int}} ÷ {{n|int}}",
+   "role": "bad",
+   "size": "m",
+   "bold": true,
+   "visible": "wrong"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Two jobs",
+   "narration": "In \\( b^{m/n} \\) the bottom number \\( n \\) means **root** and the top number \\( m \\) means **power**.",
+   "actions": [
+    {
+     "set": {
+      "b": 8,
+      "n": 3,
+      "m": 2,
+      "show": false,
+      "wrong": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "narration": "What is \\( 8^{2/3} \\)? Guess first.",
+   "actions": [
+    {
+     "set": {
+      "b": 8,
+      "n": 3,
+      "m": 2,
+      "show": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Root, then power",
+   "narration": "Cube root of 8 is 2. Then \\( 2^2=4 \\).",
+   "actions": [
+    {
+     "set": {
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Another",
+   "narration": "\\( 36^{3/2} \\): square root 6, then \\( 6^3=216 \\).",
+   "actions": [
+    {
+     "set": {
+      "b": 36,
+      "n": 2,
+      "m": 3,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Negative power",
+   "narration": "\\( 16^{-3/4} \\): fourth root 2, cube 8, then the reciprocal \\( \\frac18 \\).",
+   "actions": [
+    {
+     "set": {
+      "b": 16,
+      "n": 4,
+      "m": -3,
+      "show": true,
+      "wrong": true
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Evaluate",
+   "prompt": "Find \\( 8^{2/3} \\).",
+   "answer": 4,
+   "hint": "Cube root first.",
+   "explain": "\\( 2^2=4 \\).",
+   "set": {
+    "b": 8,
+    "n": 3,
+    "m": 2,
+    "show": false,
+    "wrong": false
+   }
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Evaluate",
+   "prompt": "Find \\( 36^{3/2} \\).",
+   "answer": 216,
+   "hint": "Square root first.",
+   "explain": "\\( 6^3=216 \\).",
+   "set": {
+    "b": 36,
+    "n": 2,
+    "m": 3,
+    "show": false
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Negative",
+   "prompt": "What is \\( 16^{-3/4} \\)?",
+   "answer": "b",
+   "hint": "A negative power is a reciprocal.",
+   "explain": "\\( \\frac{1}{(\\sqrt[4]{16})^3}=\\frac18 \\).",
+   "options": [
+    {
+     "id": "a",
+     "label": "−8"
+    },
+    {
+     "id": "b",
+     "label": "1/8"
+    },
+    {
+     "id": "c",
+     "label": "−12"
+    },
+    {
+     "id": "d",
+     "label": "8"
+    }
+   ],
+   "set": {
+    "b": 16,
+    "n": 4,
+    "m": -3,
+    "show": false
+   }
+  }
+ ],
+ "intro": "Read the fraction in the exponent: bottom is the root, top is the power.",
+ "takeaways": [
+  "b^(m/n) = (n-th root of b)^m for b > 0.",
+  "A negative exponent means reciprocal, not a negative number."
+ ],
+ "notes": [],
+ "challengeIntro": "Now you try. Each question uses the picture above."
+}

@@ -1,0 +1,683 @@
+{
+ "id": "g9-math-c1-th-sort",
+ "title": "Sort a number into its sets",
+ "summary": "Pick a number, predict its smallest set, then reveal it inside the nested boxes.",
+ "alt": "Nested boxes: natural inside whole inside integers inside rational numbers, with irrational numbers beside them.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   15
+  ],
+  "y": [
+   0,
+   9.8
+  ],
+  "ratio": 0.76,
+  "pad": 6
+ },
+ "roles": {
+  "q": {
+   "label": "Rational Q",
+   "color": "#0e7c86",
+   "text": "Can be written p/q.",
+   "legend": true
+  },
+  "z": {
+   "label": "Integers Z",
+   "color": "#2563eb",
+   "text": "Whole numbers and their negatives.",
+   "legend": false
+  },
+  "w": {
+   "label": "Whole W",
+   "color": "#b45309",
+   "text": "0, 1, 2, …",
+   "legend": false
+  },
+  "nn": {
+   "label": "Natural N",
+   "color": "#2e7d32",
+   "text": "1, 2, 3, …",
+   "legend": false
+  },
+  "irr": {
+   "label": "Irrational Q′",
+   "color": "#c0392b",
+   "text": "Cannot be written p/q.",
+   "legend": true
+  },
+  "hit": {
+   "label": "Your number",
+   "color": "#1f3a5f",
+   "text": "The number being sorted.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "k",
+   "label": "Number",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "7"
+    },
+    {
+     "value": 1,
+     "label": "0"
+    },
+    {
+     "value": 2,
+     "label": "−5"
+    },
+    {
+     "value": 3,
+     "label": "9/11"
+    },
+    {
+     "value": 4,
+     "label": "√49"
+    },
+    {
+     "value": 5,
+     "label": "√7"
+    },
+    {
+     "value": 6,
+     "label": "π"
+    },
+    {
+     "value": 7,
+     "label": "22/7"
+    }
+   ]
+  },
+  {
+   "id": "show",
+   "label": "Reveal the answer",
+   "type": "toggle",
+   "default": false
+  },
+  {
+   "id": "wrong",
+   "label": "Show the common mistake",
+   "type": "toggle",
+   "default": false
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "R",
+   "x": 0.15,
+   "y": 0.2,
+   "w": 12.7,
+   "h": 7.45,
+   "role": "ink",
+   "fill": "ink",
+   "fillOpacity": 0.02,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "rect",
+   "id": "Q",
+   "x": 0.45,
+   "y": 0.45,
+   "w": 7.9,
+   "h": 6.6,
+   "role": "q",
+   "fill": "q",
+   "fillOpacity": 0.08,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "rect",
+   "id": "Z",
+   "x": 0.8,
+   "y": 0.75,
+   "w": 6.6,
+   "h": 4.9,
+   "role": "z",
+   "fill": "z",
+   "fillOpacity": 0.08,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "rect",
+   "id": "W",
+   "x": 1.15,
+   "y": 1.05,
+   "w": 5.3,
+   "h": 3.3,
+   "role": "w",
+   "fill": "w",
+   "fillOpacity": 0.08,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "rect",
+   "id": "N",
+   "x": 1.5,
+   "y": 1.35,
+   "w": 3.9,
+   "h": 1.75,
+   "role": "nn",
+   "fill": "nn",
+   "fillOpacity": 0.14,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "rect",
+   "id": "I",
+   "x": 8.7,
+   "y": 0.45,
+   "w": 3.85,
+   "h": 6.6,
+   "role": "irr",
+   "fill": "irr",
+   "fillOpacity": 0.08,
+   "strokeWidth": 2,
+   "layer": "back"
+  },
+  {
+   "type": "text",
+   "id": "lR",
+   "at": [
+    6.5,
+    8.15
+   ],
+   "text": "R = all real numbers",
+   "role": "ink",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "lQ",
+   "at": [
+    1.4,
+    6.55
+   ],
+   "text": "Q",
+   "role": "q",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "lZ",
+   "at": [
+    1.55,
+    5.15
+   ],
+   "text": "Z",
+   "role": "z",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "lW",
+   "at": [
+    1.85,
+    3.85
+   ],
+   "text": "W",
+   "role": "w",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "lN",
+   "at": [
+    2.2,
+    2.5
+   ],
+   "text": "N",
+   "role": "nn",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "lI",
+   "at": [
+    10.6,
+    6.4
+   ],
+   "text": "Q′",
+   "role": "irr",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "ask0",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "Where does 7 belong?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "visible": "k==0"
+  },
+  {
+   "type": "text",
+   "id": "ask1",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "Where does 0 belong?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "visible": "k==1"
+  },
+  {
+   "type": "text",
+   "id": "ask2",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "Where does −5 belong?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "visible": "k==2"
+  },
+  {
+   "type": "text",
+   "id": "ask3",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "Where does 9/11 belong?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "visible": "k==3"
+  },
+  {
+   "type": "text",
+   "id": "ask4",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "Where does √49 belong?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "visible": "k==4"
+  },
+  {
+   "type": "text",
+   "id": "ask5",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "Where does √7 belong?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "visible": "k==5"
+  },
+  {
+   "type": "text",
+   "id": "ask6",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "Where does π belong?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "visible": "k==6"
+  },
+  {
+   "type": "text",
+   "id": "ask7",
+   "at": [
+    6.5,
+    9.2
+   ],
+   "text": "Where does 22/7 belong?",
+   "role": "ink",
+   "size": "l",
+   "bold": true,
+   "visible": "k==7"
+  },
+  {
+   "type": "text",
+   "id": "tk0_0",
+   "at": [
+    3.9,
+    2.35
+   ],
+   "text": "7",
+   "role": "hit",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && (k==0 ? 0 : (k==1 ? 1 : (k==2 ? 2 : (k==3 ? 3 : (k==4 ? 0 : (k==7 ? 3 : 4))))))==0 && k==0"
+  },
+  {
+   "type": "text",
+   "id": "tk0_4",
+   "at": [
+    3.9,
+    2.35
+   ],
+   "text": "√49",
+   "role": "hit",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && (k==0 ? 0 : (k==1 ? 1 : (k==2 ? 2 : (k==3 ? 3 : (k==4 ? 0 : (k==7 ? 3 : 4))))))==0 && k==4"
+  },
+  {
+   "type": "text",
+   "id": "tk1_1",
+   "at": [
+    3.7,
+    3.65
+   ],
+   "text": "0",
+   "role": "hit",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && (k==0 ? 0 : (k==1 ? 1 : (k==2 ? 2 : (k==3 ? 3 : (k==4 ? 0 : (k==7 ? 3 : 4))))))==1 && k==1"
+  },
+  {
+   "type": "text",
+   "id": "tk2_2",
+   "at": [
+    3.9,
+    4.95
+   ],
+   "text": "−5",
+   "role": "hit",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && (k==0 ? 0 : (k==1 ? 1 : (k==2 ? 2 : (k==3 ? 3 : (k==4 ? 0 : (k==7 ? 3 : 4))))))==2 && k==2"
+  },
+  {
+   "type": "text",
+   "id": "tk3_3",
+   "at": [
+    4.2,
+    6.35
+   ],
+   "text": "9/11",
+   "role": "hit",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && (k==0 ? 0 : (k==1 ? 1 : (k==2 ? 2 : (k==3 ? 3 : (k==4 ? 0 : (k==7 ? 3 : 4))))))==3 && k==3"
+  },
+  {
+   "type": "text",
+   "id": "tk3_7",
+   "at": [
+    4.2,
+    6.35
+   ],
+   "text": "22/7",
+   "role": "hit",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && (k==0 ? 0 : (k==1 ? 1 : (k==2 ? 2 : (k==3 ? 3 : (k==4 ? 0 : (k==7 ? 3 : 4))))))==3 && k==7"
+  },
+  {
+   "type": "text",
+   "id": "tk4_5",
+   "at": [
+    10.55,
+    3.6
+   ],
+   "text": "√7",
+   "role": "hit",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && (k==0 ? 0 : (k==1 ? 1 : (k==2 ? 2 : (k==3 ? 3 : (k==4 ? 0 : (k==7 ? 3 : 4))))))==4 && k==5"
+  },
+  {
+   "type": "text",
+   "id": "tk4_6",
+   "at": [
+    10.55,
+    3.6
+   ],
+   "text": "π",
+   "role": "hit",
+   "size": "xl",
+   "bold": true,
+   "visible": "show && (k==0 ? 0 : (k==1 ? 1 : (k==2 ? 2 : (k==3 ? 3 : (k==4 ? 0 : (k==7 ? 3 : 4))))))==4 && k==6"
+  },
+  {
+   "type": "text",
+   "id": "wr",
+   "at": [
+    10.6,
+    2.2
+   ],
+   "text": "√49 here? ✗",
+   "role": "irr",
+   "size": "s",
+   "bold": true,
+   "visible": "wrong && k==4"
+  },
+  {
+   "type": "text",
+   "id": "wr2",
+   "at": [
+    10.6,
+    1.3
+   ],
+   "text": "√49 = 7",
+   "role": "irr",
+   "size": "s",
+   "bold": true,
+   "visible": "wrong && k==4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The boxes",
+   "narration": "Each box sits inside a bigger one: \\( N \\subset W \\subset Z \\subset Q \\). Irrational numbers \\( Q' \\) have their own box.",
+   "actions": [
+    {
+     "set": {
+      "k": 0,
+      "show": false,
+      "wrong": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "narration": "Look at the number **7**. Which is the **smallest** box that holds it? Decide before you go on.",
+   "actions": [
+    {
+     "set": {
+      "k": 0,
+      "show": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Reveal",
+   "narration": "7 is a counting number, so it sits in \\( N \\). It is also in W, Z, Q and R.",
+   "actions": [
+    {
+     "set": {
+      "k": 0,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "A square root",
+   "narration": "\\( \\sqrt{49}=7 \\), so it is a natural number. A root sign does not make a number irrational.",
+   "actions": [
+    {
+     "set": {
+      "k": 4,
+      "show": true,
+      "wrong": true
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A real irrational",
+   "narration": "\\( \\sqrt{7}=2.6457\\ldots \\) never stops and never repeats. It is in \\( Q' \\).",
+   "actions": [
+    {
+     "set": {
+      "k": 5,
+      "show": true,
+      "wrong": false
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Pi and 22/7",
+   "narration": "\\( \\pi \\) is irrational. \\( \\frac{22}{7} \\) is only close to \\( \\pi \\): it is a fraction, so it is rational. Pick other numbers and test yourself.",
+   "actions": [
+    {
+     "set": {
+      "k": 7,
+      "show": true
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Smallest set",
+   "prompt": "What is the smallest set containing \\( -5 \\)?",
+   "answer": "c",
+   "hint": "It is negative and has no fraction part.",
+   "explain": "\\( -5 \\) is an integer but not a whole number.",
+   "options": [
+    {
+     "id": "a",
+     "label": "N"
+    },
+    {
+     "id": "b",
+     "label": "W"
+    },
+    {
+     "id": "c",
+     "label": "Z"
+    },
+    {
+     "id": "d",
+     "label": "Q"
+    }
+   ],
+   "set": {
+    "k": 2,
+    "show": false
+   }
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Zero",
+   "prompt": "What is the smallest set containing 0?",
+   "answer": "b",
+   "hint": "Natural numbers start at 1.",
+   "explain": "0 is a whole number.",
+   "options": [
+    {
+     "id": "a",
+     "label": "N"
+    },
+    {
+     "id": "b",
+     "label": "W"
+    },
+    {
+     "id": "c",
+     "label": "Z"
+    },
+    {
+     "id": "d",
+     "label": "Q"
+    }
+   ],
+   "set": {
+    "k": 1,
+    "show": false
+   }
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "title": "Trap",
+   "prompt": "Is \\( \\sqrt{49} \\) rational or irrational?",
+   "answer": "a",
+   "hint": "Work out the root.",
+   "explain": "\\( \\sqrt{49}=7=\\frac71 \\).",
+   "options": [
+    {
+     "id": "a",
+     "label": "Rational"
+    },
+    {
+     "id": "b",
+     "label": "Irrational"
+    }
+   ],
+   "set": {
+    "k": 4,
+    "show": false
+   }
+  }
+ ],
+ "intro": "A number can belong to many sets at once. Find the smallest one first.",
+ "takeaways": [
+  "Every natural number is whole, an integer, rational and real.",
+  "A number is irrational only if it cannot be written p/q.",
+  "√49 is rational; √7 is irrational."
+ ],
+ "notes": [],
+ "challengeIntro": "Now you try. Each question uses the picture above."
+}
