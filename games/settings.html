@@ -24,6 +24,11 @@
        the [hidden] attribute — force hidden to win so the wizard shows one step
        at a time. */
     [hidden] { display: none !important; }
+    .wha-eye-wrap { position:relative; }
+    .wha-eye-wrap input { padding-right:44px !important; }
+    .wha-eye-btn { position:absolute; top:50%; right:8px; transform:translateY(-50%); width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:transparent; border:0; cursor:pointer; color:#64748b; padding:0; border-radius:6px; }
+    .wha-eye-btn:hover { color:#334155; background:rgba(100,116,139,.1); }
+    .wha-eye-btn svg { width:19px; height:19px; pointer-events:none; }
   </style>
     <link rel="stylesheet" href="/assets/brand.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -107,7 +112,7 @@
               <div id="pin-step-1" class="stack">
                 <div class="field">
                   <label class="field__label" for="pin-current">Current PIN</label>
-                  <input class="input input--pin" id="pin-current" name="currentPin" type="password" inputmode="numeric" autocomplete="current-password" minlength="4" maxlength="8">
+                  <input class="input input--pin" id="pin-current" data-eye name="currentPin" type="password" autocomplete="current-password" minlength="4" maxlength="16">
                 </div>
                 <button type="button" class="btn btn--primary" id="pin-send-code-btn" style="align-self:flex-start;">Send code to my email</button>
               </div>
@@ -126,12 +131,13 @@
               <div id="pin-step-3" class="stack" hidden>
                 <div class="field">
                   <label class="field__label" for="pin-new">New PIN</label>
-                  <input class="input input--pin" id="pin-new" name="newPin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="8">
+                  <input class="input input--pin" id="pin-new" data-eye name="newPin" type="password" autocomplete="new-password" minlength="8" maxlength="16">
                 </div>
                 <div class="field">
                   <label class="field__label" for="pin-confirm">Confirm new PIN</label>
-                  <input class="input input--pin" id="pin-confirm" name="confirmPin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="8">
+                  <input class="input input--pin" id="pin-confirm" data-eye name="confirmPin" type="password" autocomplete="new-password" minlength="8" maxlength="16">
                 </div>
+                <p class="text-body-sm">8 to 16 characters, with a letter, a number and a special character (like @ or #).</p>
                 <button type="button" class="btn btn--primary" id="pin-change-btn" style="align-self:flex-start;">Change PIN</button>
               </div>
             </form>
@@ -168,6 +174,28 @@
   <script src="assets/js/router.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/profile.js"></script>
+  <script>
+      // show/hide PIN toggle (eye) on every data-eye field
+      (function(){
+        var EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+        var EYEOFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+        document.querySelectorAll('input[data-eye]').forEach(function(inp){
+          if(inp.parentNode.classList.contains('wha-eye-wrap')) return;
+          var wrap=document.createElement('div'); wrap.className='wha-eye-wrap';
+          inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+          var btn=document.createElement('button'); btn.type='button'; btn.className='wha-eye-btn';
+          btn.setAttribute('aria-label','Show PIN'); btn.innerHTML=EYE;
+          btn.addEventListener('click', function(){
+            var show = inp.type==='password';
+            inp.type = show ? 'text' : 'password';
+            btn.innerHTML = show ? EYEOFF : EYE;
+            btn.setAttribute('aria-label', show ? 'Hide PIN' : 'Show PIN');
+            inp.focus();
+          });
+          wrap.appendChild(btn);
+        });
+      })();
+  </script>
   <script src="assets/js/requests.js"></script>
 </body>
 </html>
