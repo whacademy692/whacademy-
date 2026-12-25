@@ -37,7 +37,7 @@
 // v207: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.5, 2.6 and the Review Exercise (Unit 2 complete).
 // v213: teacher pen on every tab: small-icon mode, hide sidebar, whiteboard, rubbing eraser, text fonts/resize, Save PDF.
 // v232: PIN set/reset sends the one-time proof token (backend v12.37).
-const CACHE_VERSION = 'wha-v234';
+const CACHE_VERSION = 'wha-v236';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
