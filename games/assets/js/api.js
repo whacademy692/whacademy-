@@ -170,7 +170,8 @@ const Api = (() => {
     // Public by necessity — a student who forgot their PIN has no session.
     // The backend refuses this unless otp/verify has just succeeded for this
     // Student ID with the PasswordReset purpose (Auth.resetPin).
-    resetPin: (studentId, pin, confirmPin) => request('auth/resetPin', { studentId, pin, confirmPin }),
+    // proofToken is what otp/verify returned on THIS device (backend v12.37).
+    resetPin: (studentId, pin, confirmPin, proofToken) => request('auth/resetPin', { studentId, pin, confirmPin, proofToken }),
     // Change PIN (signed in), 2 steps. Step 1 verifies the current PIN and
     // emails a code; step 2 confirms the code and sets the new PIN. studentId
     // is taken from the session server-side.
@@ -190,7 +191,7 @@ const Api = (() => {
   };
 
   const registration = {
-    complete: (studentId, pin, confirmPin) => request('registration/complete', { studentId, pin, confirmPin })
+    complete: (studentId, pin, confirmPin, proofToken) => request('registration/complete', { studentId, pin, confirmPin, proofToken })
   };
 
   const dashboard = {

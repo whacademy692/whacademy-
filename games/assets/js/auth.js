@@ -241,7 +241,9 @@ const Auth = (() => {
       // studentId+purpose; sending no purpose made the backend look for a
       // 'Registration' row, so a valid PIN-reset code was always rejected as
       // "No verification code was found."
-      await Api.otp.verify(registrationContext.studentId, otpCode, registrationContext.purpose);
+      const verified = await Api.otp.verify(registrationContext.studentId, otpCode, registrationContext.purpose);
+      // One-time proof that THIS device typed the code; needed to set the PIN.
+      registrationContext.proofToken = verified && verified.proofToken;
 
       if (registrationContext.purpose === 'PasswordReset') {
         Notifications.success('Verified. Choose your new PIN.');
@@ -255,7 +257,8 @@ const Auth = (() => {
       await Api.registration.complete(
         registrationContext.studentId,
         registrationContext.pendingPin,
-        registrationContext.pendingPin
+        registrationContext.pendingPin,
+        registrationContext.proofToken
       );
       registrationContext.pendingPin = null;
       Notifications.success('Your account is ready. Please log in.');
@@ -377,7 +380,7 @@ const Auth = (() => {
 
     setButtonLoading(submitBtn, true);
     try {
-      await Api.auth.resetPin(registrationContext.studentId, pin, confirmPin);
+      await Api.auth.resetPin(registrationContext.studentId, pin, confirmPin, registrationContext.proofToken);
       form.reset();
       registrationContext = { studentId: null, purpose: null, pendingPin: null };
       Notifications.success('Your PIN has been reset. Please log in with your new PIN.');

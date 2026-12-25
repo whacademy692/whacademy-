@@ -156,6 +156,7 @@
     const changeBtn = Utils.qs('#pin-change-btn');
     const note = Utils.qs('#pin-code-note');
     const studentId = Storage.getStudentId();
+    let proofToken = null; // returned by otp/verify, needed to set the new PIN
 
     const show = (el) => { if (el) el.hidden = false; };
     const hide = (el) => { if (el) el.hidden = true; };
@@ -192,7 +193,8 @@
         if (!otpCode) { Notifications.error('Please enter the code from your email.'); return; }
         verifyBtn.disabled = true;
         Api.otp.verify(studentId, otpCode, 'PasswordReset')
-          .then(() => {
+          .then((res) => {
+            proofToken = res && res.proofToken;
             hide(step2); show(step3);
             Notifications.success('Code verified — now set your new PIN.');
           })
@@ -210,9 +212,9 @@
         if (!newPin || !confirmPin) { Notifications.error('Please fill in both new-PIN fields.'); return; }
         if (newPin !== confirmPin) { Notifications.error('New PIN and confirmation do not match.'); return; }
         changeBtn.disabled = true;
-        Api.auth.resetPin(studentId, newPin, confirmPin)
+        Api.auth.resetPin(studentId, newPin, confirmPin, proofToken)
           .then(() => {
-            Notifications.success('Your PIN has been changed. A confirmation email is on its way.');
+            Notifications.success('Your PIN has been changed. Please log in again with your new PIN.');
             form.reset();
             hide(step3); show(step1);
           })
