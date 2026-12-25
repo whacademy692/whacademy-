@@ -152,5 +152,19 @@ footer a{color:#a5b4fc}
   if(el&&isSafe){el.setAttribute('href',CHAPTER_GAME_URL);}
 })();
 </script>
+<script>
+/* Hide a diagram whose image is not uploaded yet (and its section when none load). */
+(function(){
+  document.querySelectorAll('.diagrams').forEach(function(box){
+    function check(){ var all=box.querySelectorAll('figure.diagram'); if(Array.prototype.every.call(all,function(f){return f.hidden;})){ (box.closest('section')||box).style.display='none'; } }
+    box.querySelectorAll('figure.diagram img').forEach(function(img){
+      function hide(){ var f=img.closest('figure'); f.hidden=true; f.style.display='none'; check(); }
+      img.addEventListener('error',hide);
+      if(img.complete && img.naturalWidth===0) hide();
+      img.loading='eager';
+    });
+  });
+})();
+</script>
 </body>
 </html>
