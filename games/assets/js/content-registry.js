@@ -1223,63 +1223,63 @@ window.WHA_CONTENT = {
             "title": "Physical Quantities and Measurement",
             "notes": "https://whacademypk.com/notes/class-9/physics/physical-quantities.html",
             "quiz": "https://docs.google.com/forms/d/e/1FAIpQLSfBt0paULNKkVOWg7kI9WWwh9ZlR2HH6QXUoVdxjty6fcRFyA/viewform?usp=header",
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/physical_quantities_and_measurement"
           },
           {
             "n": 2,
             "title": "Kinematics",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/physics/kinematics.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/kinematics"
           },
           {
             "n": 3,
             "title": "Dynamics - I",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/physics/dynamics-1.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/dynamics_1"
           },
           {
             "n": 4,
             "title": "Dynamics - II",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/physics/dynamics-2.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/dynamics_2"
           },
           {
             "n": 5,
             "title": "Pressure and Deformation in Solids",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/physics/pressure-and-deformation.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/pressure_and_deformation"
           },
           {
             "n": 6,
             "title": "Work and Energy",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/physics/work-and-energy.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/work_and_energy"
           },
           {
             "n": 7,
             "title": "Density and Temperature",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/physics/density-and-temperature.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/density_and_temperature"
           },
           {
             "n": 8,
             "title": "Magnetism",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/physics/magnetism.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/magnetism"
           },
           {
             "n": 9,
             "title": "Nature of Science and Physics",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-9/physics/nature-of-science-and-physics.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=9/phys/nature_of_science_and_physics"
           },
           {
             "n": 10,
