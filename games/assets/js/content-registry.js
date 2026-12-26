@@ -1895,3 +1895,105 @@ window.WHA_CONTENT = {
     }
   }
 };
+
+;(function () {
+  var c = window.WHA_CONTENT.classes['10'];
+  c.phys = { name: 'Physics', code: 'PHYS', chapters: [
+ {
+  "n": 1,
+  "unit": 10,
+  "title": "Heat Capacity and Modes of Heat Transfer",
+  "notes": "https://whacademypk.com/notes/class-10/physics/heat-capacity-and-heat-transfer.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/heat_transfer"
+ },
+ {
+  "n": 2,
+  "unit": 11,
+  "title": "Thermal Transformations",
+  "notes": "https://whacademypk.com/notes/class-10/physics/thermal-transformations.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/thermal_transformations"
+ },
+ {
+  "n": 3,
+  "unit": 12,
+  "title": "Waves",
+  "notes": "https://whacademypk.com/notes/class-10/physics/waves.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/waves"
+ },
+ {
+  "n": 4,
+  "unit": 13,
+  "title": "Sound",
+  "notes": "https://whacademypk.com/notes/class-10/physics/sound.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/sound"
+ },
+ {
+  "n": 5,
+  "unit": 14,
+  "title": "Optics",
+  "notes": "https://whacademypk.com/notes/class-10/physics/optics.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/optics"
+ },
+ {
+  "n": 6,
+  "unit": 15,
+  "title": "Electrostatics",
+  "notes": "https://whacademypk.com/notes/class-10/physics/electrostatics.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/electrostatics"
+ },
+ {
+  "n": 7,
+  "unit": 16,
+  "title": "Current Electricity",
+  "notes": "https://whacademypk.com/notes/class-10/physics/current-electricity.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/current_electricity"
+ },
+ {
+  "n": 8,
+  "unit": 17,
+  "title": "Electric Circuits",
+  "notes": "https://whacademypk.com/notes/class-10/physics/electric-circuits.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/electric_circuits"
+ },
+ {
+  "n": 9,
+  "unit": 18,
+  "title": "Electronics",
+  "notes": "https://whacademypk.com/notes/class-10/physics/electronics.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/electronics"
+ },
+ {
+  "n": 10,
+  "unit": 19,
+  "title": "Electromagnetism",
+  "notes": "https://whacademypk.com/notes/class-10/physics/electromagnetism.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/electromagnetism"
+ },
+ {
+  "n": 11,
+  "unit": 20,
+  "title": "Electromagnetic Waves",
+  "notes": "https://whacademypk.com/notes/class-10/physics/electromagnetic-waves.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/electromagnetic_waves"
+ },
+ {
+  "n": 12,
+  "unit": 21,
+  "title": "Nuclear Physics",
+  "notes": "https://whacademypk.com/notes/class-10/physics/nuclear-physics.html",
+  "quiz": null,
+  "game": "https://whacademypk.com/games/chapter.html?ch=10/phys/nuclear_physics"
+ }
+] };
+})();

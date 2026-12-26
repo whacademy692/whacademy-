@@ -37,7 +37,7 @@
 // v207: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.5, 2.6 and the Review Exercise (Unit 2 complete).
 // v213: teacher pen on every tab: small-icon mode, hide sidebar, whiteboard, rubbing eraser, text fonts/resize, Save PDF.
 // v232: PIN set/reset sends the one-time proof token (backend v12.37).
-const CACHE_VERSION = 'wha-v237';
+const CACHE_VERSION = 'wha-v239';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -72,7 +72,7 @@ const STATIC_ASSETS = [
   'assets/css/pages/requests.css', 'assets/js/requests.js',
   'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',
   'assets/js/anim-expr.js', 'assets/js/anim-engine.js', 'assets/js/anim-shapes.js', 'assets/js/anim-ui.js',
-  'assets/js/anim-controls.js', 'assets/js/anim-scenes.js', 'assets/js/anim-fluid.js', 'assets/js/anim-solid.js', 'assets/js/anim-wave.js', 'assets/js/anim-electro.js', 'assets/js/anim-measure.js', 'assets/css/pages/anim-scenes.css',
+  'assets/js/anim-controls.js', 'assets/js/anim-scenes.js', 'assets/js/anim-fluid.js', 'assets/js/anim-solid.js', 'assets/js/anim-heat.js', 'assets/js/anim-field.js', 'assets/js/anim-house.js', 'assets/js/anim-wave.js', 'assets/js/anim-electro.js', 'assets/js/anim-measure.js', 'assets/css/pages/anim-scenes.css',
   'assets/css/pages/boss-battle.css', 'assets/js/boss-battle.js', 'assets/js/badges.js',
   'assets/css/pages/boss-steps.css', 'assets/css/pages/boss-badges.css', 'assets/js/katex-render.js',
   'assets/css/pages/boss-kpk-exam.css', 'assets/js/boss-kpk-exam.js',

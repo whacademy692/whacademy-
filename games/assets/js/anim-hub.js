@@ -455,6 +455,9 @@
     allRows = entitledRows(profile);
     readHash();
     render();
+    // scroll to the returned chapter
+    var back = openCh && openCh.key && document.querySelector('#anim-grid .anim-chapterhead');
+    if (back) window.scrollTo(0, Math.max(0, back.closest('.subject-group').getBoundingClientRect().top + window.pageYOffset - 72));
     var input = Utils.qs('#anim-search');
     if (input) input.addEventListener('input', Utils.debounce(function (e) { query = e.target.value || ''; render(); }, 200));
     var search = Utils.qs('#anim-searchwrap');
