@@ -1,0 +1,339 @@
+{
+ "id": "g9-phys-c4-cannon",
+ "title": "Launch a satellite",
+ "summary": "An orbit is falling while missing the Earth. Speed decides the path.",
+ "alt": "An orbit is falling while missing the Earth. Speed decides the path.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   -17,
+   15
+  ],
+  "y": [
+   -22,
+   12
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "Launch speed",
+   "type": "number",
+   "min": 6,
+   "max": 11.5,
+   "step": 0.01,
+   "default": 7,
+   "unit": "km/s"
+  },
+  {
+   "id": "s",
+   "label": "Part of the path",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "unit": ""
+  }
+ ],
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "earth",
+   "c": [
+    0,
+    0
+   ],
+   "r": 6.371,
+   "role": "dist",
+   "strokeWidth": 2,
+   "fill": "dist",
+   "fillOpacity": 0.35
+  },
+  {
+   "type": "text",
+   "id": "et",
+   "at": [
+    0,
+    0
+   ],
+   "text": "Earth",
+   "role": "dist",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "path",
+   "x": "(6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/(1+(6771000*(v*1000)^2/3.986e14-1)*cos(u))*sin(u)",
+   "y": "(6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/(1+(6771000*(v*1000)^2/3.986e14-1)*cos(u))*cos(u)",
+   "var": "u",
+   "domain": [
+    0,
+    "s*(if(((6771000*(v*1000)^2/3.986e14-1)<0 && 6.771*(1+(6771000*(v*1000)^2/3.986e14-1))/(1-(6771000*(v*1000)^2/3.986e14-1))<6.371),acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/6.371-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),if((6771000*(v*1000)^2/3.986e14-1)>=1,acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/30-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),360)))"
+   ],
+   "role": "no",
+   "strokeWidth": 3,
+   "visible": "s>0.005",
+   "samples": 360
+  },
+  {
+   "type": "circle",
+   "id": "sat",
+   "c": [
+    "(6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/(1+(6771000*(v*1000)^2/3.986e14-1)*cos(s*(if(((6771000*(v*1000)^2/3.986e14-1)<0 && 6.771*(1+(6771000*(v*1000)^2/3.986e14-1))/(1-(6771000*(v*1000)^2/3.986e14-1))<6.371),acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/6.371-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),if((6771000*(v*1000)^2/3.986e14-1)>=1,acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/30-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),360)))))*sin(s*(if(((6771000*(v*1000)^2/3.986e14-1)<0 && 6.771*(1+(6771000*(v*1000)^2/3.986e14-1))/(1-(6771000*(v*1000)^2/3.986e14-1))<6.371),acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/6.371-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),if((6771000*(v*1000)^2/3.986e14-1)>=1,acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/30-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),360))))",
+    "(6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/(1+(6771000*(v*1000)^2/3.986e14-1)*cos(s*(if(((6771000*(v*1000)^2/3.986e14-1)<0 && 6.771*(1+(6771000*(v*1000)^2/3.986e14-1))/(1-(6771000*(v*1000)^2/3.986e14-1))<6.371),acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/6.371-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),if((6771000*(v*1000)^2/3.986e14-1)>=1,acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/30-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),360)))))*cos(s*(if(((6771000*(v*1000)^2/3.986e14-1)<0 && 6.771*(1+(6771000*(v*1000)^2/3.986e14-1))/(1-(6771000*(v*1000)^2/3.986e14-1))<6.371),acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/6.371-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),if((6771000*(v*1000)^2/3.986e14-1)>=1,acos(clamp(((6.771*(1+(6771000*(v*1000)^2/3.986e14-1)))/30-1)/(6771000*(v*1000)^2/3.986e14-1),-1,1)),360))))"
+   ],
+   "r": 0.55,
+   "role": "amb",
+   "strokeWidth": 2,
+   "fill": "amb",
+   "fillOpacity": 1
+  },
+  {
+   "type": "text",
+   "id": "o1",
+   "at": [
+    -1,
+    10.5
+   ],
+   "text": "falls back to Earth",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "((6771000*(v*1000)^2/3.986e14-1)<0 && 6.771*(1+(6771000*(v*1000)^2/3.986e14-1))/(1-(6771000*(v*1000)^2/3.986e14-1))<6.371)"
+  },
+  {
+   "type": "text",
+   "id": "o2",
+   "at": [
+    -1,
+    10.5
+   ],
+   "text": "circular orbit",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "abs(v-7.67)<=0.05"
+  },
+  {
+   "type": "text",
+   "id": "o3",
+   "at": [
+    -1,
+    10.5
+   ],
+   "text": "oval orbit",
+   "role": "dist",
+   "size": "m",
+   "bold": true,
+   "visible": "abs(v-7.67)>0.05 && (6771000*(v*1000)^2/3.986e14-1)<1 && !((6771000*(v*1000)^2/3.986e14-1)<0 && 6.771*(1+(6771000*(v*1000)^2/3.986e14-1))/(1-(6771000*(v*1000)^2/3.986e14-1))<6.371)"
+  },
+  {
+   "type": "text",
+   "id": "o4",
+   "at": [
+    -1,
+    10.5
+   ],
+   "text": "escapes",
+   "role": "no",
+   "size": "m",
+   "bold": true,
+   "visible": "(6771000*(v*1000)^2/3.986e14-1)>=1"
+  },
+  {
+   "type": "text",
+   "id": "il",
+   "at": [
+    -1,
+    -20.5
+   ],
+   "text": "launched 400 km up, no air",
+   "role": "soft",
+   "size": "s",
+   "bold": false
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "A satellite is launched sideways 400 km above the Earth at **7.0 km/s**. What happens?",
+   "actions": [
+    {
+     "set": {
+      "v": 7,
+      "s": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Too slow",
+   "text": "At 7.0 km/s the path curves too sharply and meets the ground.",
+   "actions": [
+    {
+     "set": {
+      "v": 7,
+      "s": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "s": 1
+     },
+     "at": 300,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Circle",
+   "text": "At **7.67 km/s** the fall exactly follows the curve of the Earth: a circular orbit.",
+   "actions": [
+    {
+     "set": {
+      "v": 7.67,
+      "s": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "s": 1
+     },
+     "at": 300,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Escape",
+   "text": "At 10.85 km/s or more the satellite does not return.",
+   "actions": [
+    {
+     "set": {
+      "v": 11,
+      "s": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "s": 1
+     },
+     "at": 300,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "Find the launch speed for a circular orbit (2 decimals).",
+   "actions": [
+    {
+     "set": {
+      "v": 8.5,
+      "s": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At 7.0 km/s the satellite:",
+   "options": [
+    {
+     "id": "a",
+     "label": "falls back"
+    },
+    {
+     "id": "b",
+     "label": "moves in a circle"
+    },
+    {
+     "id": "c",
+     "label": "escapes"
+    }
+   ],
+   "answer": "a",
+   "explain": "It is slower than the circular speed of 7.67 km/s.",
+   "hint": "Think about it, then check."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Speed (km/s) for a circular orbit at this height?",
+   "answer": 7.67,
+   "explain": "v = √(GM/r) = 7.67 km/s.",
+   "hint": "Move the slider until it says circular.",
+   "unit": "km/s",
+   "tolerance": 0.05
+  }
+ ],
+ "takeaways": [
+  "Below the circular speed it falls, above the escape speed it leaves."
+ ],
+ "readouts": [],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}

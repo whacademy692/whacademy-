@@ -1,0 +1,661 @@
+{
+ "id": "g9-phys-c2-speedo",
+ "title": "Average and instantaneous speed",
+ "summary": "Move the time slider and read the speed at that instant.",
+ "alt": "Move the time slider and read the speed at that instant.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   48
+  ],
+  "ratio": 1.6667,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes / frame",
+   "legend": false
+  },
+  "flow": {
+   "label": "Motion / path",
+   "color": "#0e7c86",
+   "text": "Motion / path",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct / start",
+   "color": "#2e7d32",
+   "text": "Correct / start",
+   "legend": false
+  },
+  "no": {
+   "label": "Arrow / warning",
+   "color": "#c0392b",
+   "text": "Arrow / warning",
+   "legend": false
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "tm",
+   "label": "Time",
+   "type": "number",
+   "min": 0,
+   "max": 60,
+   "step": 5,
+   "default": 30,
+   "unit": "min"
+  },
+  {
+   "id": "av",
+   "label": "Average line",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Hide"
+    },
+    {
+     "value": 1,
+     "label": "Show"
+    }
+   ],
+   "default": 0
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ggx1",
+   "from": [
+    20.333333333333336,
+    8
+   ],
+   "to": [
+    20.333333333333336,
+    38
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gtx1",
+   "at": [
+    20.333333333333336,
+    5.6
+   ],
+   "text": "10",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggx2",
+   "from": [
+    30.666666666666668,
+    8
+   ],
+   "to": [
+    30.666666666666668,
+    38
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gtx2",
+   "at": [
+    30.666666666666668,
+    5.6
+   ],
+   "text": "20",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggx3",
+   "from": [
+    41.0,
+    8
+   ],
+   "to": [
+    41.0,
+    38
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gtx3",
+   "at": [
+    41.0,
+    5.6
+   ],
+   "text": "30",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggx4",
+   "from": [
+    51.333333333333336,
+    8
+   ],
+   "to": [
+    51.333333333333336,
+    38
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gtx4",
+   "at": [
+    51.333333333333336,
+    5.6
+   ],
+   "text": "40",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggx5",
+   "from": [
+    61.66666666666667,
+    8
+   ],
+   "to": [
+    61.66666666666667,
+    38
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gtx5",
+   "at": [
+    61.66666666666667,
+    5.6
+   ],
+   "text": "50",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggx6",
+   "from": [
+    72.0,
+    8
+   ],
+   "to": [
+    72.0,
+    38
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gtx6",
+   "at": [
+    72.0,
+    5.6
+   ],
+   "text": "60",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggy1",
+   "from": [
+    10,
+    14.0
+   ],
+   "to": [
+    72,
+    14.0
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gty1",
+   "at": [
+    6.4,
+    14.0
+   ],
+   "text": "20",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggy2",
+   "from": [
+    10,
+    20.0
+   ],
+   "to": [
+    72,
+    20.0
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gty2",
+   "at": [
+    6.4,
+    20.0
+   ],
+   "text": "40",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggy3",
+   "from": [
+    10,
+    26.0
+   ],
+   "to": [
+    72,
+    26.0
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gty3",
+   "at": [
+    6.4,
+    26.0
+   ],
+   "text": "60",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggy4",
+   "from": [
+    10,
+    32.0
+   ],
+   "to": [
+    72,
+    32.0
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gty4",
+   "at": [
+    6.4,
+    32.0
+   ],
+   "text": "80",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "ggy5",
+   "from": [
+    10,
+    38.0
+   ],
+   "to": [
+    72,
+    38.0
+   ],
+   "role": "grid",
+   "strokeWidth": 1
+  },
+  {
+   "type": "text",
+   "id": "gty5",
+   "at": [
+    6.4,
+    38.0
+   ],
+   "text": "100",
+   "role": "ink",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "gax",
+   "from": [
+    10,
+    8
+   ],
+   "to": [
+    74,
+    8
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "id": "gay",
+   "from": [
+    10,
+    8
+   ],
+   "to": [
+    10,
+    40
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "text",
+   "id": "gxl",
+   "at": [
+    67,
+    2
+   ],
+   "text": "time (min)",
+   "role": "ink",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "gyl",
+   "at": [
+    17,
+    42.5
+   ],
+   "text": "speed (km/h)",
+   "role": "ink",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "c0",
+   "from": [
+    "10+(0)*1.033333",
+    "8+(0)*0.300000"
+   ],
+   "to": [
+    "10+(10)*1.033333",
+    "8+(80)*0.300000"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "c1",
+   "from": [
+    "10+(10)*1.033333",
+    "8+(80)*0.300000"
+   ],
+   "to": [
+    "10+(20)*1.033333",
+    "8+(90)*0.300000"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "c2",
+   "from": [
+    "10+(20)*1.033333",
+    "8+(90)*0.300000"
+   ],
+   "to": [
+    "10+(30)*1.033333",
+    "8+(30)*0.300000"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "c3",
+   "from": [
+    "10+(30)*1.033333",
+    "8+(30)*0.300000"
+   ],
+   "to": [
+    "10+(40)*1.033333",
+    "8+(85)*0.300000"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "c4",
+   "from": [
+    "10+(40)*1.033333",
+    "8+(85)*0.300000"
+   ],
+   "to": [
+    "10+(50)*1.033333",
+    "8+(100)*0.300000"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "c5",
+   "from": [
+    "10+(50)*1.033333",
+    "8+(100)*0.300000"
+   ],
+   "to": [
+    "10+(60)*1.033333",
+    "8+(0)*0.300000"
+   ],
+   "role": "flow",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "segment",
+   "id": "cur",
+   "from": [
+    "10+(tm)*1.033333",
+    8
+   ],
+   "to": [
+    "10+(tm)*1.033333",
+    "8+0.3*(80*max(0,1-abs(tm-10)/10)+90*max(0,1-abs(tm-20)/10)+30*max(0,1-abs(tm-30)/10)+85*max(0,1-abs(tm-40)/10)+100*max(0,1-abs(tm-50)/10))"
+   ],
+   "role": "no",
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "dot",
+   "c": [
+    "10+(tm)*1.033333",
+    "8+0.3*(80*max(0,1-abs(tm-10)/10)+90*max(0,1-abs(tm-20)/10)+30*max(0,1-abs(tm-30)/10)+85*max(0,1-abs(tm-40)/10)+100*max(0,1-abs(tm-50)/10))"
+   ],
+   "r": 1.3,
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "avg",
+   "from": [
+    10,
+    "8+(64.17)*0.300000"
+   ],
+   "to": [
+    72,
+    "8+(64.17)*0.300000"
+   ],
+   "role": "hi",
+   "strokeWidth": 2.5,
+   "visible": "av>0.5"
+  },
+  {
+   "type": "text",
+   "id": "avl",
+   "at": [
+    30,
+    "8+0.3*64.17+2.6"
+   ],
+   "text": "average ≈ 64",
+   "role": "hi",
+   "size": "s",
+   "bold": true,
+   "visible": "av>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A one-hour trip",
+   "text": "The graph shows the speed of a car during one hour. The dot is the **speedometer reading** at one instant.",
+   "actions": [
+    {
+     "set": {
+      "tm": 0,
+      "av": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "tm": 60
+     },
+     "at": 200,
+     "dur": 6000
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Read the graph before moving the slider.",
+   "actions": [
+    {
+     "set": {
+      "tm": 10
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Instantaneous speed",
+   "text": "At 30 minutes the car is doing **30 km/h**.",
+   "actions": [
+    {
+     "tween": {
+      "tm": 30
+     },
+     "at": 200,
+     "dur": 1500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Average speed",
+   "text": "The average speed is total distance ÷ total time, here about **64 km/h** for the hour.",
+   "actions": [
+    {
+     "set": {
+      "av": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "What is the speedometer reading at 30 minutes?",
+   "answer": 30,
+   "unit": "km/h",
+   "hint": "Go up from 30 on the time axis.",
+   "explain": "The graph is at 30 km/h there."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "At what time does the car show 100 km/h?",
+   "answer": 50,
+   "unit": "min",
+   "hint": "Find the highest point.",
+   "explain": "The peak is at 50 minutes."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Time (min)",
+   "value": "{{tm|0}}",
+   "role": "flow"
+  },
+  {
+   "label": "Speed now (km/h)",
+   "value": "{{80*max(0,1-abs(tm-10)/10)+90*max(0,1-abs(tm-20)/10)+30*max(0,1-abs(tm-30)/10)+85*max(0,1-abs(tm-40)/10)+100*max(0,1-abs(tm-50)/10)|0}}",
+   "role": "no"
+  }
+ ],
+ "takeaways": [
+  "A speedometer shows instantaneous speed.",
+  "Average speed uses the whole journey."
+ ]
+}

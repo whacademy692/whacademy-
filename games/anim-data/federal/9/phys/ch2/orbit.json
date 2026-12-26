@@ -1,0 +1,292 @@
+{
+ "id": "g9-phys-c2-orbit",
+ "title": "Same speed, new velocity",
+ "summary": "Move a satellite round its orbit and watch the velocity arrow turn.",
+ "alt": "Move a satellite round its orbit and watch the velocity arrow turn.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   70
+  ],
+  "y": [
+   0,
+   64
+  ],
+  "ratio": 1.0938,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes / frame",
+   "legend": false
+  },
+  "flow": {
+   "label": "Motion / path",
+   "color": "#0e7c86",
+   "text": "Motion / path",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct / start",
+   "color": "#2e7d32",
+   "text": "Correct / start",
+   "legend": false
+  },
+  "no": {
+   "label": "Arrow / warning",
+   "color": "#c0392b",
+   "text": "Arrow / warning",
+   "legend": false
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "th",
+   "label": "Position on orbit",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "step": 15,
+   "default": 0,
+   "unit": "°"
+  },
+  {
+   "id": "sa",
+   "label": "Acceleration arrow",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Hide"
+    },
+    {
+     "value": 1,
+     "label": "Show"
+    }
+   ],
+   "default": 0
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "orb",
+   "c": [
+    35,
+    32
+   ],
+   "r": 18,
+   "role": "grid",
+   "strokeWidth": 2,
+   "fill": false
+  },
+  {
+   "type": "circle",
+   "id": "earth",
+   "c": [
+    35,
+    32
+   ],
+   "r": 5,
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.6,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "el",
+   "at": [
+    35,
+    23.5
+   ],
+   "text": "Earth",
+   "role": "ok",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "vector",
+   "id": "vel",
+   "from": [
+    "35+18*cos(th)",
+    "32+18*sin(th)"
+   ],
+   "to": [
+    "35+18*cos(th)-11*sin(th)",
+    "32+18*sin(th)+11*cos(th)"
+   ],
+   "role": "no",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "vector",
+   "id": "acc",
+   "from": [
+    "35+18*cos(th)",
+    "32+18*sin(th)"
+   ],
+   "to": [
+    "35+10*cos(th)",
+    "32+10*sin(th)"
+   ],
+   "role": "hi",
+   "strokeWidth": 3.5,
+   "visible": "sa>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "sat",
+   "c": [
+    "35+18*cos(th)",
+    "32+18*sin(th)"
+   ],
+   "r": 2.2,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "k1",
+   "at": [
+    17,
+    61
+   ],
+   "text": "red = velocity",
+   "role": "no",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "k2",
+   "at": [
+    23,
+    56.5
+   ],
+   "text": "orange = acceleration",
+   "role": "hi",
+   "size": "s",
+   "bold": true,
+   "visible": "sa>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "The satellite goes anticlockwise. At the top of the orbit (90°), which way is the velocity?",
+   "actions": [
+    {
+     "set": {
+      "th": 0,
+      "sa": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Go round",
+   "text": "The arrow is always along the **tangent**. Its length (speed) stays the same but its **direction changes**.",
+   "actions": [
+    {
+     "tween": {
+      "th": 360
+     },
+     "at": 200,
+     "dur": 7000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "So it accelerates",
+   "text": "The velocity keeps changing, so there is an acceleration. It points to the **centre**.",
+   "actions": [
+    {
+     "set": {
+      "sa": 1,
+      "th": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 180
+     },
+     "at": 200,
+     "dur": 4000
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict first",
+   "prompt": "Velocity direction at 90°?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Up"
+    },
+    {
+     "id": "b",
+     "label": "Down"
+    },
+    {
+     "id": "c",
+     "label": "Left"
+    },
+    {
+     "id": "d",
+     "label": "Right"
+    }
+   ],
+   "answer": "c",
+   "hint": "Anticlockwise: from the top, where does it head next?",
+   "explain": "At the top the satellite moves to the left."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "At what angle does the velocity point straight down?",
+   "answer": 180,
+   "unit": "°",
+   "hint": "Think of the leftmost point.",
+   "explain": "At 180° (far left) the satellite moves down."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Angle (°)",
+   "value": "{{th|0}}",
+   "role": "flow"
+  },
+  {
+   "label": "Speed",
+   "value": "constant",
+   "role": "ok"
+  }
+ ],
+ "takeaways": [
+  "Uniform circular motion: speed constant, velocity changing."
+ ]
+}

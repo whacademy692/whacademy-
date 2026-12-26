@@ -1,0 +1,416 @@
+{
+ "id": "g9-phys-c2-relative",
+ "title": "Who is moving?",
+ "summary": "The same passenger is at rest for one observer and moving for another.",
+ "alt": "The same passenger is at rest for one observer and moving for another.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   46
+  ],
+  "ratio": 1.7391,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes / frame",
+   "legend": false
+  },
+  "flow": {
+   "label": "Motion / path",
+   "color": "#0e7c86",
+   "text": "Motion / path",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct / start",
+   "color": "#2e7d32",
+   "text": "Correct / start",
+   "legend": false
+  },
+  "no": {
+   "label": "Arrow / warning",
+   "color": "#c0392b",
+   "text": "Arrow / warning",
+   "legend": false
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "Bus speed",
+   "type": "number",
+   "min": 0,
+   "max": 20,
+   "step": 5,
+   "default": 10,
+   "unit": "m/s"
+  },
+  {
+   "id": "fr",
+   "label": "View",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Road"
+    },
+    {
+     "value": 1,
+     "label": "Bus"
+    }
+   ],
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "Time",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 0,
+   "unit": "s"
+  },
+  {
+   "id": "vw",
+   "label": "vw",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "hidden": true
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "road",
+   "from": [
+    2,
+    14
+   ],
+   "to": [
+    78,
+    14
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "polygon",
+   "id": "bus",
+   "pts": [
+    [
+     "8+vw*0+(1-fr)*v*t*0.9",
+     15
+    ],
+    [
+     "34+(1-fr)*v*t*0.9",
+     15
+    ],
+    [
+     "34+(1-fr)*v*t*0.9",
+     27
+    ],
+    [
+     "8+(1-fr)*v*t*0.9",
+     27
+    ]
+   ],
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.35,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "circle",
+   "id": "wa",
+   "c": [
+    "13+(1-fr)*v*t*0.9",
+    14.6
+   ],
+   "r": 2.2,
+   "role": "ink",
+   "fill": "ink",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "wb",
+   "c": [
+    "29+(1-fr)*v*t*0.9",
+    14.6
+   ],
+   "r": 2.2,
+   "role": "ink",
+   "fill": "ink",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "pa",
+   "c": [
+    "22+(1-fr)*v*t*0.9",
+    21.5
+   ],
+   "r": 2,
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    "22+(1-fr)*v*t*0.9",
+    30
+   ],
+   "text": "passenger A",
+   "role": "flow",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "trunk",
+   "from": [
+    "62-fr*v*t*0.9",
+    14
+   ],
+   "to": [
+    "62-fr*v*t*0.9",
+    22
+   ],
+   "role": "ok",
+   "strokeWidth": 5
+  },
+  {
+   "type": "circle",
+   "id": "leaf",
+   "c": [
+    "62-fr*v*t*0.9",
+    26
+   ],
+   "r": 4.5,
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.5,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "lt",
+   "at": [
+    "62-fr*v*t*0.9",
+    33.5
+   ],
+   "text": "tree",
+   "role": "ok",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "circle",
+   "id": "ob",
+   "c": [
+    "50-fr*v*t*0.9",
+    20
+   ],
+   "r": 1.8,
+   "role": "no",
+   "fill": "no",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "obb",
+   "from": [
+    "50-fr*v*t*0.9",
+    14
+   ],
+   "to": [
+    "50-fr*v*t*0.9",
+    18.2
+   ],
+   "role": "no",
+   "strokeWidth": 4
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    "50-fr*v*t*0.9",
+    9
+   ],
+   "text": "observer B",
+   "role": "no",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "view1",
+   "at": [
+    40,
+    43
+   ],
+   "text": "Seen from the ROAD",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "visible": "fr<0.5"
+  },
+  {
+   "type": "text",
+   "id": "view2",
+   "at": [
+    40,
+    43
+   ],
+   "text": "Seen from inside the BUS",
+   "role": "ink",
+   "size": "m",
+   "bold": true,
+   "visible": "fr>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "From the road",
+   "text": "Stand with observer B. The bus moves to the right and the tree stays still, so passenger A is **in motion**.",
+   "actions": [
+    {
+     "set": {
+      "fr": 0,
+      "v": 10,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 3
+     },
+     "at": 200,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Now you sit inside the bus. Answer before you go on.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "From the bus",
+   "text": "Seen from the bus, A does not move (**rest**), and the tree and B move backwards with the same speed.",
+   "actions": [
+    {
+     "set": {
+      "fr": 1,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 3
+     },
+     "at": 200,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Relative",
+   "text": "Rest and motion are **relative**: always say \"for which observer\".",
+   "actions": []
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict first",
+   "prompt": "In the bus view, is passenger A moving?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes, very fast"
+    },
+    {
+     "id": "b",
+     "label": "No, A is at rest"
+    },
+    {
+     "id": "c",
+     "label": "Only the wheels move"
+    },
+    {
+     "id": "d",
+     "label": "We cannot say"
+    }
+   ],
+   "answer": "b",
+   "hint": "Does A change position compared with the bus?",
+   "explain": "A keeps the same place in the bus, so A is at rest for this observer."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "What bus speed makes observer B also see A at rest?",
+   "answer": 0,
+   "unit": "m/s",
+   "hint": "B stands on the road.",
+   "explain": "Only when the bus is not moving does A stay in the same place for B."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Time (s)",
+   "value": "{{t|1}}",
+   "role": "flow"
+  },
+  {
+   "label": "Shift (m)",
+   "value": "{{v*t|0}}",
+   "role": "hi"
+  }
+ ],
+ "takeaways": [
+  "Rest and motion depend on the observer."
+ ]
+}

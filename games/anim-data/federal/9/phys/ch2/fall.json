@@ -1,0 +1,357 @@
+{
+ "id": "g9-phys-c2-fall",
+ "title": "Coin and paper",
+ "summary": "Drop a coin and a paper with air and without air.",
+ "alt": "Drop a coin and a paper with air and without air.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   70
+  ],
+  "y": [
+   0,
+   66
+  ],
+  "ratio": 1.0606,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes / frame",
+   "legend": false
+  },
+  "flow": {
+   "label": "Motion / path",
+   "color": "#0e7c86",
+   "text": "Motion / path",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct / start",
+   "color": "#2e7d32",
+   "text": "Correct / start",
+   "legend": false
+  },
+  "no": {
+   "label": "Arrow / warning",
+   "color": "#c0392b",
+   "text": "Arrow / warning",
+   "legend": false
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "air",
+   "label": "Air",
+   "type": "choice",
+   "options": [
+    {
+     "value": 1,
+     "label": "On"
+    },
+    {
+     "value": 0,
+     "label": "Off (vacuum)"
+    }
+   ],
+   "default": 1
+  },
+  {
+   "id": "ht",
+   "label": "Height",
+   "type": "number",
+   "min": 1,
+   "max": 2,
+   "step": 0.5,
+   "default": 1.5,
+   "unit": "m"
+  },
+  {
+   "id": "tm",
+   "label": "Time",
+   "type": "number",
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "default": 0,
+   "unit": "s"
+  }
+ ],
+ "derived": {
+  "pd": "if(air>0.5,min(ht,0.5*tm),min(ht,4.9*tm*tm))"
+ },
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "L",
+   "from": [
+    14,
+    8
+   ],
+   "to": [
+    14,
+    60
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "R",
+   "from": [
+    56,
+    8
+   ],
+   "to": [
+    56,
+    60
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "B",
+   "from": [
+    14,
+    8
+   ],
+   "to": [
+    56,
+    8
+   ],
+   "role": "wall",
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "coin",
+   "c": [
+    26,
+    "55-if(4.9*tm*tm<ht,4.9*tm*tm,ht)*22"
+   ],
+   "r": 2.2,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "polygon",
+   "id": "paper",
+   "pts": [
+    [
+     40,
+     "55-pd*22"
+    ],
+    [
+     49,
+     "55-pd*22"
+    ],
+    [
+     49,
+     "56.4-pd*22"
+    ],
+    [
+     40,
+     "56.4-pd*22"
+    ]
+   ],
+   "role": "flow",
+   "fill": "flow",
+   "fillOpacity": 0.8,
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "c",
+   "at": [
+    26,
+    62
+   ],
+   "text": "coin",
+   "role": "hi",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "p",
+   "at": [
+    45,
+    62
+   ],
+   "text": "paper",
+   "role": "flow",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "air1",
+   "at": [
+    35,
+    3
+   ],
+   "text": "AIR ON (illustration for paper)",
+   "role": "no",
+   "size": "s",
+   "bold": false,
+   "visible": "air>0.5"
+  },
+  {
+   "type": "text",
+   "id": "air0",
+   "at": [
+    35,
+    3
+   ],
+   "text": "AIR PUMPED OUT (vacuum)",
+   "role": "ok",
+   "size": "s",
+   "bold": false,
+   "visible": "air<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "There is **air** in the tube. Which lands first?",
+   "actions": [
+    {
+     "set": {
+      "tm": 0,
+      "air": 1,
+      "ht": 1.5
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "With air",
+   "text": "The coin lands first. Air resistance slows the flat paper a lot.",
+   "actions": [
+    {
+     "tween": {
+      "tm": 3
+     },
+     "at": 200,
+     "dur": 3500
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Pump the air out",
+   "text": "Now there is no air resistance.",
+   "actions": [
+    {
+     "set": {
+      "tm": 0,
+      "air": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  },
+  {
+   "id": "s3",
+   "title": "They tie",
+   "text": "Both fall with g = 9.8 m/s² and land together. Mass does not matter.",
+   "actions": [
+    {
+     "tween": {
+      "tm": 0.6
+     },
+     "at": 200,
+     "dur": 1800
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict first",
+   "prompt": "With air, which lands first?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The paper"
+    },
+    {
+     "id": "b",
+     "label": "The coin"
+    },
+    {
+     "id": "c",
+     "label": "Both together"
+    },
+    {
+     "id": "d",
+     "label": "Neither"
+    }
+   ],
+   "answer": "b",
+   "hint": "Which one feels more air resistance for its weight?",
+   "explain": "The paper is slowed by the air."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict first",
+   "prompt": "Without air, which lands first?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The paper"
+    },
+    {
+     "id": "b",
+     "label": "The coin"
+    },
+    {
+     "id": "c",
+     "label": "Both together"
+    },
+    {
+     "id": "d",
+     "label": "Neither"
+    }
+   ],
+   "answer": "c",
+   "hint": "g is the same for all.",
+   "explain": "In vacuum they fall together."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Time (s)",
+   "value": "{{tm|=2}}",
+   "role": "flow"
+  },
+  {
+   "label": "Coin speed (m/s)",
+   "value": "{{9.8*min(tm,sqrt(ht/4.9))|=1}}",
+   "role": "hi"
+  }
+ ],
+ "takeaways": [
+  "Without air resistance all bodies fall together."
+ ]
+}
