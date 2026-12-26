@@ -1,0 +1,317 @@
+{
+ "id": "g10-phys-c7-wire3d",
+ "title": "Build a wire: R = ρL / A",
+ "summary": "Choose the metal, length, area and temperature rise, and see the resistance of the wire.",
+ "alt": "A wire drawn as a bar that gets longer and thicker with the controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   13
+  ],
+  "y": [
+   0,
+   10
+  ],
+  "ratio": 1.3,
+  "pad": 6
+ },
+ "roles": {
+  "wire": {
+   "label": "Wire",
+   "color": "#475569",
+   "text": "Wires, components and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Electrons",
+   "color": "#0e7c86",
+   "text": "Electrons moving from minus to plus.",
+   "legend": true
+  },
+  "cur": {
+   "label": "Current",
+   "color": "#dc2626",
+   "text": "Current and ammeter reading.",
+   "legend": true
+  },
+  "volt": {
+   "label": "Voltage",
+   "color": "#7c3aed",
+   "text": "Potential difference.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Warning",
+   "color": "#e11d48",
+   "text": "Wrong or dangerous.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "mat",
+   "label": "Metal",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Copper"
+    },
+    {
+     "value": 1,
+     "label": "Aluminium"
+    },
+    {
+     "value": 2,
+     "label": "Tungsten"
+    },
+    {
+     "value": 3,
+     "label": "Iron"
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "label": "Length (m)",
+   "type": "number",
+   "min": 1,
+   "max": 10,
+   "step": 0.5,
+   "default": 2,
+   "role": "warm"
+  },
+  {
+   "id": "A",
+   "label": "Area (mm²)",
+   "type": "number",
+   "min": 0.1,
+   "max": 2,
+   "step": 0.1,
+   "default": 0.4,
+   "role": "warm"
+  },
+  {
+   "id": "dT",
+   "label": "Temperature rise (°C)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 10,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "stretch",
+   "label": "Stretch to twice the length (same volume)",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "rect",
+   "id": "re146",
+   "role": "warm",
+   "x": "6.5-0.21*L*(1+stretch)-1",
+   "y": "6-(0.15+0.5*A/(1+stretch))",
+   "w": "0.42*L*(1+stretch)+2",
+   "h": "2*(0.15+0.5*A/(1+stretch))",
+   "strokeWidth": 2,
+   "fill": "warm",
+   "fillOpacity": 0.55
+  },
+  {
+   "type": "segment",
+   "id": "se147",
+   "role": "wire",
+   "from": [
+    "6.5-0.21*L*(1+stretch)-1",
+    3.4
+   ],
+   "to": [
+    "6.5+0.21*L*(1+stretch)+1",
+    3.4
+   ],
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "te148",
+   "role": "wire",
+   "at": [
+    6.5,
+    2.7
+   ],
+   "text": "length = {{L*(1+stretch)|1}} m",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te149",
+   "role": "wire",
+   "at": [
+    6.5,
+    8.3
+   ],
+   "text": "area = {{A/(1+stretch)|2}} mm²",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te150",
+   "role": "cur",
+   "at": [
+    6.5,
+    1.2
+   ],
+   "text": "R = {{(if(mat<0.5,1.72,if(mat<1.5,2.65,if(mat<2.5,5.52,9.71))))*0.00000001*(1+(if(mat<1.5,0.0039,if(mat<2.5,0.0045,0.0065)))*dT)*L*(1+stretch)/(A/(1+stretch)*0.000001)|4}} Ω",
+   "size": "l",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Start",
+   "text": "A copper wire 2 m long with area 0.4 mm² has a resistance of 0.0860 Ω.",
+   "actions": [
+    {
+     "set": {
+      "mat": 0,
+      "L": 2,
+      "A": 0.4,
+      "dT": 0,
+      "stretch": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Double the length",
+   "text": "The resistance doubles.",
+   "actions": [
+    {
+     "set": {
+      "L": 4
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Double the area",
+   "text": "The resistance halves.",
+   "actions": [
+    {
+     "set": {
+      "A": 0.8
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Stretch it",
+   "text": "Same volume: twice the length and half the area, so the resistance is four times. The resistivity does not change.",
+   "actions": [
+    {
+     "set": {
+      "L": 2,
+      "A": 0.4,
+      "stretch": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Heat it",
+   "text": "For a metal, resistance rises with temperature.",
+   "actions": [
+    {
+     "set": {
+      "stretch": 0,
+      "dT": 100
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Resistance of a wire",
+   "tex": "R=\\dfrac{\\rho L}{A}",
+   "text": "ρ is the resistivity."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "resistance (Ω)",
+   "value": "{{(if(mat<0.5,1.72,if(mat<1.5,2.65,if(mat<2.5,5.52,9.71))))*0.00000001*(1+(if(mat<1.5,0.0039,if(mat<2.5,0.0045,0.0065)))*dT)*L*(1+stretch)/(A/(1+stretch)*0.000001)|4}}",
+   "role": "cur"
+  },
+  {
+   "label": "resistivity at 20 °C (×10⁻⁸ Ω m)",
+   "value": "{{if(mat<0.5,1.72,if(mat<1.5,2.65,if(mat<2.5,5.52,9.71)))|2}}",
+   "role": "warm"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Copper, length 5 m, no temperature rise. What area (mm²) gives R = 0.172 Ω?",
+   "answer": 0.5,
+   "tolerance": 0.01,
+   "unit": "mm²",
+   "hint": "A = ρL / R.",
+   "explain": "A = 1.72×10⁻⁸ × 5 ÷ 0.172 = 5×10⁻⁷ m² = 0.5 mm²."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A 0.0860 Ω wire is stretched to twice its length. What is the new resistance?",
+   "answer": 0.344,
+   "tolerance": 0.002,
+   "unit": "Ω",
+   "hint": "Length doubles and area halves.",
+   "explain": "4 × 0.0860 = 0.344 Ω."
+  }
+ ],
+ "takeaways": [
+  "R grows with length and falls with area.",
+  "Resistivity depends on material and temperature, not on size."
+ ]
+}

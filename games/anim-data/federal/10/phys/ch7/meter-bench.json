@@ -1,0 +1,770 @@
+{
+ "id": "g10-phys-c7-meter-bench",
+ "title": "Connect the meters: right and wrong",
+ "summary": "Join the ammeter and the voltmeter correctly, then wrongly, and see what each connection does.",
+ "alt": "A circuit with a cell, rheostat, 5 ohm resistor, ammeter and voltmeter.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   13
+  ],
+  "y": [
+   0,
+   13
+  ],
+  "ratio": 1.0,
+  "pad": 6
+ },
+ "roles": {
+  "wire": {
+   "label": "Wire",
+   "color": "#475569",
+   "text": "Wires, components and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Electrons",
+   "color": "#0e7c86",
+   "text": "Electrons moving from minus to plus.",
+   "legend": true
+  },
+  "cur": {
+   "label": "Current",
+   "color": "#dc2626",
+   "text": "Current and ammeter reading.",
+   "legend": true
+  },
+  "volt": {
+   "label": "Voltage",
+   "color": "#7c3aed",
+   "text": "Potential difference.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Warning",
+   "color": "#e11d48",
+   "text": "Wrong or dangerous.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "am",
+   "label": "Ammeter",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "In series"
+    },
+    {
+     "value": 1,
+     "label": "Across R"
+    }
+   ]
+  },
+  {
+   "id": "vm",
+   "label": "Voltmeter",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Across R"
+    },
+    {
+     "value": 1,
+     "label": "Inside the loop"
+    }
+   ]
+  },
+  {
+   "id": "Rh",
+   "label": "Rheostat (Ω)",
+   "type": "number",
+   "min": 0,
+   "max": 40,
+   "step": 5,
+   "default": 20,
+   "role": "warm"
+  },
+  {
+   "id": "tt",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "polyline",
+   "id": "po107",
+   "role": "wire",
+   "pts": [
+    [
+     5.3,
+     11
+    ],
+    [
+     1.2,
+     11
+    ],
+    [
+     1.2,
+     8.45
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "po108",
+   "role": "wire",
+   "pts": [
+    [
+     1.2,
+     7.15
+    ],
+    [
+     1.2,
+     5
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "se109",
+   "role": "wire",
+   "from": [
+    1.2,
+    8.45
+   ],
+   "to": [
+    1.2,
+    7.15
+   ],
+   "strokeWidth": 3,
+   "visible": "am>0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "po110",
+   "role": "wire",
+   "pts": [
+    [
+     6.1,
+     11
+    ],
+    [
+     10.2,
+     11
+    ],
+    [
+     10.2,
+     9
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "po111",
+   "role": "wire",
+   "pts": [
+    [
+     10.2,
+     7
+    ],
+    [
+     10.2,
+     5
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "re112",
+   "role": "wire",
+   "x": 9.85,
+   "y": 7,
+   "w": 0.7,
+   "h": 2,
+   "strokeWidth": 3
+  },
+  {
+   "type": "vector",
+   "id": "ve113",
+   "role": "wire",
+   "from": [
+    9.1,
+    7.1
+   ],
+   "to": [
+    11.299999999999999,
+    9
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "te114",
+   "role": "wire",
+   "at": [
+    8.5,
+    8.5
+   ],
+   "text": "rheostat",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "se115",
+   "role": "wire",
+   "from": [
+    1.2,
+    5
+   ],
+   "to": [
+    2.55,
+    5
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "se116",
+   "role": "wire",
+   "from": [
+    3.85,
+    5
+   ],
+   "to": [
+    6,
+    5
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "se117",
+   "role": "wire",
+   "from": [
+    2.55,
+    5
+   ],
+   "to": [
+    3.85,
+    5
+   ],
+   "strokeWidth": 3,
+   "visible": "vm<0.5"
+  },
+  {
+   "type": "rect",
+   "id": "re118",
+   "role": "wire",
+   "x": 6,
+   "y": 4.65,
+   "w": 2,
+   "h": 0.7,
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "te119",
+   "role": "wire",
+   "at": [
+    7,
+    5.95
+   ],
+   "text": "5 Ω",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "id": "po120",
+   "role": "wire",
+   "pts": [
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     2.4
+    ],
+    [
+     6.35,
+     2.4
+    ]
+   ],
+   "strokeWidth": 3,
+   "visible": "vm<0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "po121",
+   "role": "wire",
+   "pts": [
+    [
+     7.65,
+     2.4
+    ],
+    [
+     9,
+     2.4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "strokeWidth": 3,
+   "visible": "vm<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ci122",
+   "role": "wire",
+   "c": [
+    5,
+    5
+   ],
+   "r": 0.14,
+   "strokeWidth": 6,
+   "visible": "vm<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ci123",
+   "role": "wire",
+   "c": [
+    9,
+    5
+   ],
+   "r": 0.14,
+   "strokeWidth": 6,
+   "visible": "vm<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ci124",
+   "role": "volt",
+   "c": [
+    7,
+    2.4
+   ],
+   "r": 0.65,
+   "strokeWidth": 3,
+   "visible": "vm<0.5"
+  },
+  {
+   "type": "text",
+   "id": "te125",
+   "role": "volt",
+   "at": [
+    7,
+    2.4
+   ],
+   "text": "V",
+   "size": "l",
+   "bold": true,
+   "visible": "vm<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ci126",
+   "role": "volt",
+   "c": [
+    3.2,
+    5
+   ],
+   "r": 0.65,
+   "strokeWidth": 3,
+   "visible": "vm>0.5"
+  },
+  {
+   "type": "text",
+   "id": "te127",
+   "role": "volt",
+   "at": [
+    3.2,
+    5
+   ],
+   "text": "V",
+   "size": "l",
+   "bold": true,
+   "visible": "vm>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ci128",
+   "role": "cur",
+   "c": [
+    1.2,
+    7.8
+   ],
+   "r": 0.65,
+   "strokeWidth": 3,
+   "visible": "am<0.5"
+  },
+  {
+   "type": "text",
+   "id": "te129",
+   "role": "cur",
+   "at": [
+    1.2,
+    7.8
+   ],
+   "text": "A",
+   "size": "l",
+   "bold": true,
+   "visible": "am<0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "po130",
+   "role": "wire",
+   "pts": [
+    [
+     4.4,
+     5
+    ],
+    [
+     4.4,
+     6.8
+    ],
+    [
+     6.35,
+     6.8
+    ]
+   ],
+   "strokeWidth": 3,
+   "visible": "am>0.5"
+  },
+  {
+   "type": "polyline",
+   "id": "po131",
+   "role": "wire",
+   "pts": [
+    [
+     7.65,
+     6.8
+    ],
+    [
+     9.4,
+     6.8
+    ],
+    [
+     9.4,
+     5
+    ]
+   ],
+   "strokeWidth": 3,
+   "visible": "am>0.5"
+  },
+  {
+   "type": "circle",
+   "id": "ci132",
+   "role": "cur",
+   "c": [
+    7,
+    6.8
+   ],
+   "r": 0.65,
+   "strokeWidth": 3,
+   "visible": "am>0.5"
+  },
+  {
+   "type": "text",
+   "id": "te133",
+   "role": "cur",
+   "at": [
+    7,
+    6.8
+   ],
+   "text": "A",
+   "size": "l",
+   "bold": true,
+   "visible": "am>0.5"
+  },
+  {
+   "type": "segment",
+   "id": "se134",
+   "role": "wire",
+   "from": [
+    5.5,
+    10.3
+   ],
+   "to": [
+    5.5,
+    11.7
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "se135",
+   "role": "wire",
+   "from": [
+    5.9,
+    10.65
+   ],
+   "to": [
+    5.9,
+    11.35
+   ],
+   "strokeWidth": 8
+  },
+  {
+   "type": "text",
+   "id": "te136",
+   "role": "cur",
+   "at": [
+    4.9,
+    11.75
+   ],
+   "text": "+",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te137",
+   "role": "wire",
+   "at": [
+    6.5,
+    11.75
+   ],
+   "text": "−",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te138",
+   "role": "volt",
+   "at": [
+    5.7,
+    12.4
+   ],
+   "text": "3 V",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te139",
+   "role": "cur",
+   "at": [
+    4.5,
+    9.8
+   ],
+   "text": "A reads {{if(vm>0.5, 0, if(am>0.5, if(Rh>0, 3/max(Rh,1), 0), 3/(5+Rh)))|2}} A",
+   "size": "l",
+   "bold": true,
+   "visible": "!(am>0.5 && vm<0.5 && Rh<1)"
+  },
+  {
+   "type": "text",
+   "id": "te140",
+   "role": "no",
+   "at": [
+    4.5,
+    9.8
+   ],
+   "text": "A: off scale!",
+   "size": "l",
+   "bold": true,
+   "visible": "am>0.5 && vm<0.5 && Rh<1"
+  },
+  {
+   "type": "text",
+   "id": "te141",
+   "role": "volt",
+   "at": [
+    4.5,
+    8.9
+   ],
+   "text": "V reads {{if(vm>0.5, 3, if(am>0.5, 0, 15/(5+Rh)))|2}} V",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te142",
+   "role": "ok",
+   "at": [
+    6,
+    0.8
+   ],
+   "text": "correct connections",
+   "size": "l",
+   "bold": true,
+   "visible": "am<0.5 && vm<0.5"
+  },
+  {
+   "type": "text",
+   "id": "te143",
+   "role": "no",
+   "at": [
+    6,
+    0.8
+   ],
+   "text": "voltmeter stops the current",
+   "size": "l",
+   "bold": true,
+   "visible": "vm>0.5"
+  },
+  {
+   "type": "text",
+   "id": "te144",
+   "role": "no",
+   "at": [
+    6,
+    0.8
+   ],
+   "text": "ammeter bypasses R",
+   "size": "l",
+   "bold": true,
+   "visible": "am>0.5 && vm<0.5 && Rh>0"
+  },
+  {
+   "type": "text",
+   "id": "te145",
+   "role": "no",
+   "at": [
+    6,
+    0.8
+   ],
+   "text": "SHORT CIRCUIT: open the key",
+   "size": "l",
+   "bold": true,
+   "visible": "am>0.5 && vm<0.5 && Rh<1"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Correct circuit",
+   "text": "Ammeter in series, voltmeter across R. V divided by I gives 5 Ω.",
+   "actions": [
+    {
+     "set": {
+      "am": 0,
+      "vm": 0,
+      "Rh": 20
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Change the rheostat",
+   "text": "At 10 Ω the current rises to 0.20 A and the p.d. to 1.00 V. The ratio stays 5 Ω.",
+   "actions": [
+    {
+     "set": {
+      "Rh": 10
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Voltmeter in the loop",
+   "text": "A voltmeter has a very large resistance, so the current falls to zero and it reads the full 3 V.",
+   "actions": [
+    {
+     "set": {
+      "vm": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Ammeter across R",
+   "text": "An ammeter has almost no resistance. The current goes round R, so R gets no p.d. With the rheostat at zero this is a short circuit.",
+   "actions": [
+    {
+     "set": {
+      "vm": 0,
+      "am": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [],
+ "readouts": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Correct circuit, rheostat at 10 Ω. What does the ammeter read?",
+   "answer": 0.2,
+   "tolerance": 0.005,
+   "unit": "A",
+   "hint": "Total resistance is 5 + 10.",
+   "explain": "3 ÷ 15 = 0.20 A."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Correct circuit, rheostat at 25 Ω. What does the voltmeter read?",
+   "answer": 0.5,
+   "tolerance": 0.01,
+   "unit": "V",
+   "hint": "Find the current first.",
+   "explain": "I = 3 ÷ 30 = 0.10 A, so V = 0.10 × 5 = 0.50 V."
+  }
+ ],
+ "takeaways": [
+  "Ammeter in series: very small resistance.",
+  "Voltmeter in parallel: very large resistance."
+ ]
+}

@@ -1,0 +1,620 @@
+{
+ "id": "g10-phys-c7-ohm-lab",
+ "title": "Ohm’s law on a working circuit",
+ "summary": "Set the source voltage and resistance. The ammeter in series and the voltmeter in parallel follow V = IR, and the point moves on the V–I graph.",
+ "alt": "A circuit with cell, resistor, ammeter and voltmeter, and a graph of voltage against current.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   13
+  ],
+  "y": [
+   0,
+   16
+  ],
+  "ratio": 0.8125,
+  "pad": 6
+ },
+ "roles": {
+  "wire": {
+   "label": "Wire",
+   "color": "#475569",
+   "text": "Wires, components and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Electrons",
+   "color": "#0e7c86",
+   "text": "Electrons moving from minus to plus.",
+   "legend": true
+  },
+  "cur": {
+   "label": "Current",
+   "color": "#dc2626",
+   "text": "Current and ammeter reading.",
+   "legend": true
+  },
+  "volt": {
+   "label": "Voltage",
+   "color": "#7c3aed",
+   "text": "Potential difference.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Warning",
+   "color": "#e11d48",
+   "text": "Wrong or dangerous.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "V",
+   "label": "Source voltage V (V)",
+   "type": "number",
+   "min": 0,
+   "max": 12,
+   "step": 0.5,
+   "default": 4,
+   "role": "volt"
+  },
+  {
+   "id": "R",
+   "label": "Resistance R (Ω)",
+   "type": "number",
+   "min": 2,
+   "max": 20,
+   "step": 1,
+   "default": 4,
+   "role": "warm"
+  },
+  {
+   "id": "tt",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "polyline",
+   "id": "po31",
+   "role": "wire",
+   "pts": [
+    [
+     5.3,
+     15
+    ],
+    [
+     1.2,
+     15
+    ],
+    [
+     1.2,
+     11.2
+    ],
+    [
+     4.7,
+     11.2
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "po32",
+   "role": "wire",
+   "pts": [
+    [
+     6.7,
+     11.2
+    ],
+    [
+     10.2,
+     11.2
+    ],
+    [
+     10.2,
+     12.45
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "po33",
+   "role": "wire",
+   "pts": [
+    [
+     10.2,
+     13.75
+    ],
+    [
+     10.2,
+     15
+    ],
+    [
+     6.1,
+     15
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "po34",
+   "role": "wire",
+   "pts": [
+    [
+     3,
+     11.2
+    ],
+    [
+     3,
+     9.1
+    ],
+    [
+     5.05,
+     9.1
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "po35",
+   "role": "wire",
+   "pts": [
+    [
+     6.35,
+     9.1
+    ],
+    [
+     8.4,
+     9.1
+    ],
+    [
+     8.4,
+     11.2
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "ci36",
+   "role": "wire",
+   "c": [
+    3,
+    11.2
+   ],
+   "r": 0.14,
+   "strokeWidth": 6
+  },
+  {
+   "type": "circle",
+   "id": "ci37",
+   "role": "wire",
+   "c": [
+    8.4,
+    11.2
+   ],
+   "r": 0.14,
+   "strokeWidth": 6
+  },
+  {
+   "type": "repeat",
+   "id": "re38",
+   "role": "flow",
+   "count": 28,
+   "template": {
+    "type": "point",
+    "id": "dot37",
+    "at": [
+     "if(mod(i*0.9143+(V/R*1.5*tt),25.6000)<9.0,1.2+mod(i*0.9143+(V/R*1.5*tt),25.6000),if(mod(i*0.9143+(V/R*1.5*tt),25.6000)<12.8,10.2,if(mod(i*0.9143+(V/R*1.5*tt),25.6000)<21.8,10.2-(mod(i*0.9143+(V/R*1.5*tt),25.6000)-12.8),1.2)))",
+     "if(mod(i*0.9143+(V/R*1.5*tt),25.6000)<9.0,15,if(mod(i*0.9143+(V/R*1.5*tt),25.6000)<12.8,15-(mod(i*0.9143+(V/R*1.5*tt),25.6000)-9.0),if(mod(i*0.9143+(V/R*1.5*tt),25.6000)<21.8,11.2,11.2+(mod(i*0.9143+(V/R*1.5*tt),25.6000)-21.8))))"
+    ],
+    "r": 4,
+    "role": "flow"
+   },
+   "as": "i"
+  },
+  {
+   "type": "segment",
+   "id": "se39",
+   "role": "wire",
+   "from": [
+    5.5,
+    14.3
+   ],
+   "to": [
+    5.5,
+    15.7
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "se40",
+   "role": "wire",
+   "from": [
+    5.9,
+    14.65
+   ],
+   "to": [
+    5.9,
+    15.35
+   ],
+   "strokeWidth": 8
+  },
+  {
+   "type": "text",
+   "id": "te41",
+   "role": "cur",
+   "at": [
+    4.9,
+    15.75
+   ],
+   "text": "+",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te42",
+   "role": "wire",
+   "at": [
+    6.5,
+    15.75
+   ],
+   "text": "−",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "id": "re43",
+   "role": "wire",
+   "x": 4.7,
+   "y": 10.85,
+   "w": 2,
+   "h": 0.7,
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "te44",
+   "role": "wire",
+   "at": [
+    5.7,
+    10.35
+   ],
+   "text": "R",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "ci45",
+   "role": "cur",
+   "c": [
+    10.2,
+    13.1
+   ],
+   "r": 0.65,
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "te46",
+   "role": "cur",
+   "at": [
+    10.2,
+    13.1
+   ],
+   "text": "A",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "ci47",
+   "role": "volt",
+   "c": [
+    5.7,
+    9.1
+   ],
+   "r": 0.65,
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "id": "te48",
+   "role": "volt",
+   "at": [
+    5.7,
+    9.1
+   ],
+   "text": "V",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te49",
+   "role": "cur",
+   "at": [
+    5.4,
+    13.75
+   ],
+   "text": "I = {{V/R|2}} A",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te50",
+   "role": "volt",
+   "at": [
+    5.4,
+    12.45
+   ],
+   "text": "p.d. = {{V|1}} V",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "se51",
+   "role": "wire",
+   "from": [
+    2,
+    1.2
+   ],
+   "to": [
+    11.4,
+    1.2
+   ],
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "se52",
+   "role": "wire",
+   "from": [
+    2,
+    1.2
+   ],
+   "to": [
+    2,
+    7.4
+   ],
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "te53",
+   "role": "wire",
+   "at": [
+    10.6,
+    0.5
+   ],
+   "text": "current (A)",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te54",
+   "role": "wire",
+   "at": [
+    4.2,
+    7.6
+   ],
+   "text": "voltage (V)",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te55",
+   "role": "wire",
+   "at": [
+    1.2,
+    7.2
+   ],
+   "text": "12",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te56",
+   "role": "wire",
+   "at": [
+    1.3,
+    4.2
+   ],
+   "text": "6",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te57",
+   "role": "wire",
+   "at": [
+    8,
+    0.5
+   ],
+   "text": "4",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te58",
+   "role": "wire",
+   "at": [
+    5,
+    0.5
+   ],
+   "text": "2",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "pl59",
+   "role": "volt",
+   "fn": "1.2+(x-2)/1.5*R*0.5",
+   "domain": [
+    2,
+    "2+1.5*min(6, 12/R)"
+   ],
+   "strokeWidth": 4
+  },
+  {
+   "type": "point",
+   "id": "po60",
+   "role": "warm",
+   "at": [
+    "2+1.5*min(6,V/R)",
+    "1.2+0.5*V"
+   ],
+   "r": 8
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Read the circuit",
+   "text": "The ammeter is in series with R. The voltmeter is across R. Now V = 4 V and R = 4 Ω.",
+   "actions": [
+    {
+     "set": {
+      "V": 4,
+      "R": 4
+     },
+     "at": 0
+    },
+    {
+     "startClock": "tt",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "Predict the current when V becomes 8 V with the same R. Then look.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Double V",
+   "text": "The current doubles from 1 A to 2 A. The point stays on the same straight line.",
+   "actions": [
+    {
+     "set": {
+      "V": 8
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Change R",
+   "text": "A larger resistance makes the line steeper on this graph and the current smaller.",
+   "actions": [
+    {
+     "set": {
+      "R": 12,
+      "V": 6
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Ohm’s law",
+   "tex": "V = IR",
+   "text": "Constant temperature."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "ammeter (A)",
+   "value": "{{V/R|2}}",
+   "role": "cur"
+  },
+  {
+   "label": "voltmeter (V)",
+   "value": "{{V|1}}",
+   "role": "volt"
+  },
+  {
+   "label": "V ÷ I (Ω)",
+   "value": "{{R|0}}",
+   "role": "warm"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "V = 8 V and R = 4 Ω. What does the ammeter read?",
+   "answer": 2,
+   "tolerance": 0.02,
+   "unit": "A",
+   "hint": "I = V / R.",
+   "explain": "I = 8 ÷ 4 = 2 A."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "R = 12 Ω. What voltage gives a current of 0.50 A?",
+   "answer": 6,
+   "tolerance": 0.1,
+   "unit": "V",
+   "hint": "V = IR.",
+   "explain": "V = 0.50 × 12 = 6 V."
+  }
+ ],
+ "takeaways": [
+  "V = IR holds when temperature stays constant.",
+  "On a V against I graph the slope is the resistance."
+ ]
+}
