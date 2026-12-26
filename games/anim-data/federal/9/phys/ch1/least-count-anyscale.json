@@ -1,0 +1,340 @@
+{
+ "id": "g9-phys-c1-least-count-anyscale",
+ "title": "Find the least count of any scale",
+ "summary": "LC from two numbered marks.",
+ "alt": "Find the least count of any scale: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ins",
+   "label": "Scale",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "Rule (0 to 1 cm)"
+    },
+    {
+     "value": 1,
+     "label": "Cylinder (40 to 50 cm³)"
+    },
+    {
+     "value": 2,
+     "label": "Stopwatch (5 to 10 s)"
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "label": "Small parts between the two marks",
+   "type": "choice",
+   "default": 10,
+   "role": "warm",
+   "options": [
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 5,
+     "label": "5"
+    },
+    {
+     "value": 10,
+     "label": "10"
+    }
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "from": [
+    2,
+    6
+   ],
+   "to": [
+    14,
+    6
+   ],
+   "role": "wall",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "from": [
+    2,
+    6
+   ],
+   "to": [
+    2,
+    8.4
+   ],
+   "role": "main",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "segment",
+   "from": [
+    14,
+    6
+   ],
+   "to": [
+    14,
+    8.4
+   ],
+   "role": "main",
+   "strokeWidth": 2.5
+  },
+  {
+   "type": "text",
+   "at": [
+    2,
+    5.2
+   ],
+   "text": "{{lo|int}}",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    5.2
+   ],
+   "text": "{{hi|int}}",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "repeat",
+   "count": "parts+1",
+   "template": {
+    "type": "segment",
+    "from": [
+     "2+i*12/parts",
+     6
+    ],
+    "to": [
+     "2+i*12/parts",
+     7.4
+    ],
+    "role": "warm",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11
+   ],
+   "text": "count the GAPS, not the lines",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    4
+   ],
+   "text": "{{parts|int}} gaps between {{lo|int}} and {{hi|int}}",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    2
+   ],
+   "text": "L.C. = ({{hi|int}} − {{lo|int}}) ÷ {{parts|int}} = {{lc|=2}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Find two numbered marks next to each other.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Rule: 0 and 1 cm with 10 gaps: L.C. = 0.1 cm.",
+   "actions": [
+    {
+     "set": {
+      "ins": 0,
+      "parts": 10
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Cylinder: 40 and 50 cm³ with 10 gaps: L.C. = 1 cm³.",
+   "actions": [
+    {
+     "set": {
+      "ins": 1,
+      "parts": 10
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Stopwatch: 5 and 10 s with 5 gaps: L.C. = 1 s.",
+   "actions": [
+    {
+     "set": {
+      "ins": 2,
+      "parts": 5
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "**Wrong:** counting lines instead of gaps. **Do this:** count the spaces between the marks.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "**Wrong:** using the numbered gap as the least count. **Do this:** divide it by the number of parts.",
+   "actions": []
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "**Wrong:** forgetting the unit. **Do this:** L.C. has the same unit as the scale.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Interval",
+   "value": "{{hi-lo|int}}",
+   "role": "main"
+  },
+  {
+   "label": "Divisions",
+   "value": "{{parts|int}}",
+   "role": "main"
+  },
+  {
+   "label": "Least count",
+   "value": "{{lc|=2}}",
+   "role": "ans"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "0 to 1 cm is divided into 5 equal parts. Least count in cm?",
+   "answer": 0.2,
+   "hint": "1 ÷ 5.",
+   "explain": "1 cm ÷ 5 = 0.2 cm.",
+   "tolerance": 0.001,
+   "unit": "cm"
+  }
+ ],
+ "takeaways": [
+  "L.C. = difference of two numbered marks ÷ number of parts between them."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "lo": "if(ins==0,0,if(ins==1,40,5))",
+  "hi": "if(ins==0,1,if(ins==1,50,10))",
+  "lc": "(hi-lo)/parts"
+ }
+}

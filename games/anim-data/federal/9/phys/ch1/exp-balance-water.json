@@ -1,0 +1,312 @@
+{
+ "id": "g9-phys-c1-exp-balance-water",
+ "title": "Mass of water by taring",
+ "summary": "Subtract the container.",
+ "alt": "Mass of water by taring: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "Water poured (cm³)",
+   "type": "number",
+   "min": 0,
+   "max": 50,
+   "step": 5,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "spill",
+   "label": "Water spilled on outside",
+   "type": "toggle",
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "drops",
+   "label": "Drops left in cylinder",
+   "type": "toggle",
+   "default": 0,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "cylinder",
+   "x": 1.6,
+   "y": 2,
+   "w": 2.6,
+   "h": 8,
+   "vmax": 100,
+   "level": "50-v"
+  },
+  {
+   "type": "text",
+   "at": [
+    2.9,
+    11.2
+   ],
+   "text": "cylinder",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "from": [
+    5,
+    8
+   ],
+   "to": [
+    7.2,
+    6.5
+   ],
+   "role": "water",
+   "strokeWidth": 3
+  },
+  {
+   "type": "balance",
+   "x": 7,
+   "y": 3,
+   "w": 8.4,
+   "tilt": 0,
+   "right": "round(full*10)/10",
+   "left": "beaker",
+   "raised": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    11.2,
+    1.9
+   ],
+   "text": "balance reads {{full|=2}} g",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.8
+   ],
+   "text": "water = {{full|=2}} − 96.40 = {{got|=2}} g",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Weigh the clean, dry, empty beaker.",
+   "actions": [
+    {
+     "tween": {
+      "v": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Measure 50 cm³ water in a measuring cylinder (eye level, bottom of the meniscus).",
+   "actions": [
+    {
+     "tween": {
+      "v": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Pour it all into the beaker. Wipe the outside.",
+   "actions": [
+    {
+     "tween": {
+      "v": 50
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Weigh again. Mass of water = second reading − first reading.",
+   "actions": []
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Forgetting to subtract the beaker. **What happens:** 146 g instead of 50 g. **Do this:** subtract the empty mass.",
+   "actions": [
+    {
+     "tween": {
+      "v": 50
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Water drops outside the beaker or on the pan. **What happens:** too big. **Do this:** wipe dry.",
+   "actions": [
+    {
+     "set": {
+      "spill": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Drops left in the cylinder. **What happens:** too small. **Do this:** drain fully.",
+   "actions": [
+    {
+     "set": {
+      "spill": 0,
+      "drops": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Empty beaker",
+   "value": "96.40 g",
+   "role": "main"
+  },
+  {
+   "label": "With water",
+   "value": "{{full|=2}} g",
+   "role": "main"
+  },
+  {
+   "label": "Mass of water",
+   "value": "{{got|=2}} g",
+   "role": "ans"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Predict the mass of 50 cm³ of water (g).",
+   "answer": 49.8,
+   "hint": "About 1 g for each cm³.",
+   "explain": "0.996 × 50 = 49.8 g.",
+   "tolerance": 0.5,
+   "unit": "g"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "What is the mass of 30 cm³ of this water (g)?",
+   "answer": 29.88,
+   "hint": "Multiply by 0.996.",
+   "explain": "0.996 × 30 = 29.88 g.",
+   "tolerance": 0.15,
+   "unit": "g"
+  }
+ ],
+ "takeaways": [
+  "Mass of water = (beaker + water) − (empty beaker).",
+  "Wipe the outside before weighing."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "water": "0.996*v-if(drops,0.6,0)",
+  "full": "96.4+water+if(spill,1.5,0)",
+  "got": "full-96.4"
+ }
+}

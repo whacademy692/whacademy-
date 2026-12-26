@@ -1,0 +1,331 @@
+{
+ "id": "g9-phys-c1-exp-screw-wire",
+ "title": "Wire diameter with a screw gauge",
+ "summary": "Ratchet, half-mm mark, positive zero error.",
+ "alt": "Wire diameter with a screw gauge: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "wire",
+   "label": "Wire: gap between anvil and spindle (mm)",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.01,
+   "default": 0,
+   "role": "warm",
+   "unit": "mm"
+  },
+  {
+   "id": "drive",
+   "label": "Turn by",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "Ratchet"
+    },
+    {
+     "value": 1,
+     "label": "Thimble (too hard)"
+    }
+   ]
+  },
+  {
+   "id": "ze",
+   "label": "Zero error of this gauge (mm)",
+   "type": "number",
+   "min": -0.05,
+   "max": 0.05,
+   "step": 0.01,
+   "default": 0.03,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "sgauge",
+   "x": 1,
+   "y": 8.2,
+   "w": 14,
+   "gap": "gap*2.5",
+   "ze": 0,
+   "obj": "wire"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11.4
+   ],
+   "text": "screw gauge with a copper wire",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "szoom",
+   "x": 2,
+   "y": 3.4,
+   "w": 12,
+   "hund": "obs*100",
+   "hit": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.8
+   ],
+   "text": "{{main|=1}} + {{div|int}} × 0.01 = {{obs|=2}} mm",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Pitch = distance moved in one full turn = 0.5 mm. L.C. = pitch ÷ 50 = 0.01 mm.",
+   "actions": [
+    {
+     "tween": {
+      "wire": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Turn the ratchet until anvil and spindle meet (it clicks). Note the zero error: here +0.03 mm.",
+   "actions": [
+    {
+     "tween": {
+      "wire": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Hold the wire straight between anvil and spindle. Turn by the RATCHET until it clicks.",
+   "actions": [
+    {
+     "tween": {
+      "wire": 1.25
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Main reading: last mark visible on the sleeve (include the 0.5 mm mark if it is visible).",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Circular reading: the thimble division on the datum line.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "Observed = main + circular × L.C.",
+   "actions": []
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "Repeat at three places, turning the wire by 90° each time. Subtract zero error from the mean.",
+   "actions": []
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Turning the thimble tightly instead of the ratchet. **What happens:** diameter too small. **Do this:** use the ratchet and stop at the click.",
+   "actions": [
+    {
+     "set": {
+      "drive": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "wire": 1.25
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Missing the half-millimetre mark. **What happens:** exactly 0.50 mm too small. **Do this:** look for the lower half mark before reading.",
+   "actions": [
+    {
+     "set": {
+      "drive": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Reading circular 28 as 0.028 mm or 2.8 mm. **What happens:** 10 times wrong. **Do this:** 28 × 0.01 = 0.28 mm.",
+   "actions": []
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** Measuring a bent part or a kink. **What happens:** wrong diameter. **Do this:** straighten it and take several places.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Main scale",
+   "value": "{{main|=1}} mm",
+   "role": "main"
+  },
+  {
+   "label": "Division",
+   "value": "{{div|int}}",
+   "role": "main"
+  },
+  {
+   "label": "Observed",
+   "value": "{{obs|=2}} mm",
+   "role": "warm"
+  },
+  {
+   "label": "Corrected",
+   "value": "{{cor|=2}} mm",
+   "role": "ans"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Sleeve shows 1.0 mm and thimble division 28 is on the datum line. Observed reading in mm?",
+   "answer": 1.28,
+   "hint": "Main scale + division × 0.01.",
+   "explain": "1.0 + 28 × 0.01 = 1.28 mm.",
+   "tolerance": 0.001,
+   "unit": "mm"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Observed 1.28 mm, zero error +0.03 mm. Correct diameter in mm?",
+   "answer": 1.25,
+   "hint": "Observed − zero error.",
+   "explain": "1.28 − 0.03 = 1.25 mm.",
+   "tolerance": 0.001,
+   "unit": "mm"
+  }
+ ],
+ "takeaways": [
+  "Turn with the ratchet, not the thimble.",
+  "Least count = 0.5 mm ÷ 50 = 0.01 mm.",
+  "Correct = observed − zero error."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "gap": "if(drive,max(0,wire-0.06),wire)",
+  "obs": "round((gap+ze)*100)/100",
+  "main": "floor(obs*2+0.0001)/2",
+  "div": "round((obs-main)*100)",
+  "cor": "obs-ze"
+ },
+ "scene3d": "me-screw"
+}

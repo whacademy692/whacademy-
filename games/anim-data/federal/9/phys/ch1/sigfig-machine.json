@@ -1,0 +1,343 @@
+{
+ "id": "g9-phys-c1-sigfig-machine",
+ "title": "Significant figures and rounding machine",
+ "summary": "Zero rules; round once.",
+ "alt": "Significant figures and rounding machine: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ch",
+   "label": "Number",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "0.00290"
+    },
+    {
+     "value": 1,
+     "label": "210.0"
+    },
+    {
+     "value": 2,
+     "label": "29000"
+    },
+    {
+     "value": 3,
+     "label": "0.00650"
+    },
+    {
+     "value": 4,
+     "label": "7847"
+    },
+    {
+     "value": 5,
+     "label": "0.0849"
+    }
+   ]
+  },
+  {
+   "id": "n",
+   "label": "Keep how many significant figures",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 2,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "rect",
+   "x": 2,
+   "y": 7,
+   "w": 12,
+   "h": 3,
+   "role": "main",
+   "fillOpacity": 0.08
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    8.5
+   ],
+   "text": "{{if ch==0|0.00290|}}{{if ch==1|210.0|}}{{if ch==2|29000|}}{{if ch==3|0.00650|}}{{if ch==4|7847|}}{{if ch==5|0.0849|}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    6
+   ],
+   "text": "significant figures: {{sf|int}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    4.4
+   ],
+   "text": "keep {{n|int}}: {{rv|8}}",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    2.6
+   ],
+   "text": "leading zeros never count",
+   "role": "no",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    1.2
+   ],
+   "text": "zeros between or after the point count",
+   "role": "ok",
+   "size": "s"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "0.00290: the leading zeros do not count, the last zero does. 3 significant figures.",
+   "actions": [
+    {
+     "set": {
+      "ch": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "210.0 has 4 significant figures.",
+   "actions": [
+    {
+     "set": {
+      "ch": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "29000 written like this is taken as 2 significant figures.",
+   "actions": [
+    {
+     "set": {
+      "ch": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "7847 to 3 significant figures: look at the 4th digit (7), round up to 7850.",
+   "actions": [
+    {
+     "set": {
+      "ch": 4
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "n": 3
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "0.0849 to 1 significant figure is 0.08.",
+   "actions": [
+    {
+     "set": {
+      "ch": 5
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "n": 1
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "**Wrong:** rounding twice (7847 → 7850 → 7900). **Do this:** round once from the original number.",
+   "actions": []
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "**Wrong:** counting leading zeros. **Do this:** start counting at the first non-zero digit.",
+   "actions": []
+  },
+  {
+   "id": "s8",
+   "title": "Step 8",
+   "text": "**Wrong:** dropping the final zero in 0.00650. **Do this:** keep it, it shows the precision.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Significant figures",
+   "value": "{{sf|int}}",
+   "role": "ans"
+  },
+  {
+   "label": "Rounded",
+   "value": "{{rv|8}}",
+   "role": "main"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "How many significant figures in 0.00650?",
+   "answer": 3,
+   "hint": "Leading zeros do not count; the final zero does.",
+   "explain": "6, 5 and 0: three.",
+   "tolerance": 0,
+   "unit": ""
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Round 7847 to 3 significant figures.",
+   "answer": 7850,
+   "hint": "Look only at the 4th digit.",
+   "explain": "7 ≥ 5, so 784 becomes 785 → 7850.",
+   "tolerance": 0,
+   "unit": ""
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Round 0.0849 to 2 decimal places.",
+   "answer": 0.08,
+   "hint": "Look at the third decimal only.",
+   "explain": "0.0849 → the third decimal is 4, so 0.08.",
+   "tolerance": 0.0001,
+   "unit": ""
+  }
+ ],
+ "takeaways": [
+  "Round once, using only the next digit.",
+  "Leading zeros are not significant."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "val": "if(ch==0,0.0029,if(ch==1,210,if(ch==2,29000,if(ch==3,0.0065,if(ch==4,7847,0.0849)))))",
+  "sf": "if(ch==0,3,if(ch==1,4,if(ch==2,2,if(ch==3,3,if(ch==4,4,3)))))",
+  "u": "pow(10,floor(log(val)+0.000001)-n+1)",
+  "rv": "round(val/u)*u"
+ }
+}

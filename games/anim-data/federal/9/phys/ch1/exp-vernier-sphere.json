@@ -1,0 +1,341 @@
+{
+ "id": "g9-phys-c1-exp-vernier-sphere",
+ "title": "Sphere diameter with vernier (positive zero error)",
+ "summary": "Full routine and sign of zero error. Fixes \"add the zero error\".",
+ "alt": "Sphere diameter with vernier (positive zero error): animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "open",
+   "label": "Jaw opening (mm)",
+   "type": "number",
+   "min": 0,
+   "max": 40,
+   "step": 0.1,
+   "default": 0,
+   "role": "warm",
+   "unit": "mm"
+  },
+  {
+   "id": "ze",
+   "label": "Zero error of this vernier (mm)",
+   "type": "number",
+   "min": -0.3,
+   "max": 0.3,
+   "step": 0.1,
+   "default": 0.2,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "vernier",
+   "x": 1,
+   "y": 8.2,
+   "w": 14,
+   "open": "open",
+   "ze": "ze",
+   "obj": "sphere"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11.6
+   ],
+   "text": "whole vernier: outside jaws hold the sphere",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vzoom",
+   "x": 3,
+   "y": 1,
+   "w": 10,
+   "tenths": "obs*10",
+   "hit": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.35
+   ],
+   "text": "MSR {{msr|int}} + {{vc|int}} × 0.1 = {{obs|=1}} mm",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "L.C. = 1 MSD − 1 VSD = 1 mm − 0.9 mm = 0.1 mm.",
+   "actions": [
+    {
+     "tween": {
+      "open": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Close the jaws fully. See where the vernier zero is. Here it is right of the main zero and division 2 coincides: zero error = +0.2 mm.",
+   "actions": [
+    {
+     "tween": {
+      "open": 25.4
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Open the jaws, hold the sphere gently between the OUTSIDE jaws and tighten the lock screw.",
+   "actions": [
+    {
+     "tween": {
+      "open": 25.4
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Main scale reading (MSR): the last mm mark passed by the vernier zero.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Vernier coincidence (VC): the vernier line that exactly meets a main-scale line.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "Observed reading = MSR + VC × L.C.",
+   "actions": []
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "Turn the sphere and repeat. Take the mean, then subtract the zero error.",
+   "actions": []
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Adding a positive zero error. **What happens:** 25.8 mm instead of 25.4 mm. **Do this:** corrected = observed − (zero error).",
+   "actions": [
+    {
+     "tween": {
+      "open": 25.4
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Reading MSR at the vernier box edge or at the 10 mark. **What happens:** error of several mm. **Do this:** look at the vernier zero.",
+   "actions": [
+    {
+     "tween": {
+      "open": 25.4
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Writing VC itself as the decimal: 25 + 6 = 31 mm. **What happens:** very large error. **Do this:** multiply VC by L.C.",
+   "actions": [
+    {
+     "tween": {
+      "open": 25.2
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** Squeezing the sphere very hard. **What happens:** reading too small. **Do this:** close gently.",
+   "actions": [
+    {
+     "tween": {
+      "open": 25.4
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Mistake 5",
+   "text": "**Wrong:** Measuring only once. **What happens:** random error stays. **Do this:** measure in different directions and average.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "MSR",
+   "value": "{{msr|int}} mm",
+   "role": "main"
+  },
+  {
+   "label": "VC",
+   "value": "{{vc|int}}",
+   "role": "main"
+  },
+  {
+   "label": "Observed",
+   "value": "{{obs|=1}} mm",
+   "role": "warm"
+  },
+  {
+   "label": "Corrected = observed − zero error",
+   "value": "{{cor|=1}} mm",
+   "role": "ans"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Jaws closed: the vernier zero is to the right and line 2 coincides. Zero error in mm (with sign)?",
+   "answer": 0.2,
+   "hint": "Right of zero means positive.",
+   "explain": "+2 × 0.1 = +0.2 mm.",
+   "tolerance": 0.001,
+   "unit": "mm"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "MSR 25 mm and line 6 coincides. Observed reading in mm?",
+   "answer": 25.6,
+   "hint": "MSR + VC × 0.1.",
+   "explain": "25 + 6 × 0.1 = 25.6 mm.",
+   "tolerance": 0.001,
+   "unit": "mm"
+  },
+  {
+   "id": "c3",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Mean observed diameter is 25.6 mm and zero error is +0.2 mm. Correct diameter in mm?",
+   "answer": 25.4,
+   "hint": "Subtract the zero error with its sign.",
+   "explain": "25.6 − (+0.2) = 25.4 mm.",
+   "tolerance": 0.001,
+   "unit": "mm"
+  }
+ ],
+ "takeaways": [
+  "Check the zero first, jaws closed.",
+  "Reading = MSR + VC × 0.1 mm.",
+  "Correct = observed − zero error (with its sign)."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "obs": "round((open+ze)*10)/10",
+  "msr": "floor(obs+0.001)",
+  "vc": "mod(round(obs*10),10)",
+  "cor": "obs-ze"
+ },
+ "scene3d": "me-vernier"
+}

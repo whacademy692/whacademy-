@@ -1,0 +1,328 @@
+{
+ "id": "g9-phys-c1-exp-screw-paper",
+ "title": "One sheet of paper from fifty",
+ "summary": "Negative zero error and measuring many to find one.",
+ "alt": "One sheet of paper from fifty: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "n",
+   "label": "Number of sheets",
+   "type": "number",
+   "min": 1,
+   "max": 50,
+   "step": 1,
+   "default": 50,
+   "role": "warm"
+  },
+  {
+   "id": "press",
+   "label": "Stack pressed (no air)",
+   "type": "toggle",
+   "default": 1,
+   "role": "warm"
+  },
+  {
+   "id": "shut",
+   "label": "Gauge",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "Closed on the stack"
+    },
+    {
+     "value": 1,
+     "label": "Empty and closed (zero check)"
+    }
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "type": "sgauge",
+   "x": 1,
+   "y": 8.2,
+   "w": 14,
+   "gap": "gap*2.6",
+   "ze": 0,
+   "obj": "paper"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11.4
+   ],
+   "text": "{{if shut|zero check: nothing between the faces|sheets held in the screw gauge}}",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "szoom",
+   "x": 2,
+   "y": 3.4,
+   "w": 12,
+   "hund": "round(obs*100)+if(obs<0,0,0)",
+   "hit": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.8
+   ],
+   "text": "{{if shut|zero error = −0.02 mm (division 48)|one sheet = corrected ÷ sheets}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Check the zero: the thimble zero has passed the datum line and division 48 is on it, so zero error = −0.02 mm.",
+   "actions": [
+    {
+     "set": {
+      "shut": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Count 50 sheets. Press them together so there is no air.",
+   "actions": [
+    {
+     "set": {
+      "shut": 0,
+      "press": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "n": 50
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Close the gauge on the stack with the ratchet and read.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Repeat at three corners.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Correct the mean: observed − (−0.02) = observed + 0.02.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "Thickness of one sheet = corrected stack thickness ÷ 50.",
+   "actions": []
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Subtracting 0.02 again for a negative error. **What happens:** 5.16 mm instead of 5.20 mm. **Do this:** corrected = observed − zero error, keep the sign.",
+   "actions": [
+    {
+     "tween": {
+      "n": 50
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Writing negative error as −0.48 mm. **What happens:** very wrong. **Do this:** −(50 − 48) × L.C.",
+   "actions": [
+    {
+     "set": {
+      "press": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Measuring a single sheet once. **What happens:** large percentage error. **Do this:** measure many and divide.",
+   "actions": [
+    {
+     "set": {
+      "press": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** Loose stack. **What happens:** too big. **Do this:** press the sheets first.",
+   "actions": [
+    {
+     "tween": {
+      "n": 1
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Observed",
+   "value": "{{obs|=2}} mm",
+   "role": "warm"
+  },
+  {
+   "label": "Corrected = observed + 0.02",
+   "value": "{{cor|=2}} mm",
+   "role": "main"
+  },
+  {
+   "label": "One sheet",
+   "value": "{{one|=3}} mm",
+   "role": "ans"
+  },
+  {
+   "label": "Doubt per sheet",
+   "value": "± {{0.01/n|=4}} mm",
+   "role": "main"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The stack of 50 sheets, corrected, is 5.20 mm. Thickness of one sheet in mm?",
+   "answer": 0.104,
+   "hint": "Divide by 50.",
+   "explain": "5.20 ÷ 50 = 0.104 mm.",
+   "tolerance": 0.0005,
+   "unit": "mm"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "How thick is a stack of 100 such sheets (mm)?",
+   "answer": 10.4,
+   "hint": "Multiply by 100.",
+   "explain": "100 × 0.104 = 10.40 mm.",
+   "tolerance": 0.01,
+   "unit": "mm"
+  }
+ ],
+ "takeaways": [
+  "Measure many, then divide.",
+  "Negative zero error: add it back (observed − (−0.02))."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "stack": "n*0.104+if(press,0,0.4*n/50)",
+  "gap": "if(shut,0,stack)",
+  "obs": "round((gap-0.02)*100)/100",
+  "cor": "obs+0.02",
+  "one": "cor/n",
+  "shown": "mod(round(obs*100),50)"
+ },
+ "scene3d": "me-paper"
+}

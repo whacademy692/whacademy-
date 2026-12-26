@@ -1,0 +1,408 @@
+{
+ "id": "g9-phys-c1-exp-pendulum",
+ "title": "Time period of a pendulum",
+ "summary": "One oscillation, counting from zero, timing many.",
+ "alt": "Time period of a pendulum: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "L",
+   "label": "Length L (m)",
+   "type": "number",
+   "min": 0.25,
+   "max": 1,
+   "step": 0.05,
+   "default": 1,
+   "role": "warm",
+   "unit": "m"
+  },
+  {
+   "id": "th",
+   "label": "Release angle (degrees)",
+   "type": "number",
+   "min": 2,
+   "max": 30,
+   "step": 1,
+   "default": 8,
+   "role": "warm"
+  },
+  {
+   "id": "N",
+   "label": "Oscillations counted N",
+   "type": "number",
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "default": 10,
+   "role": "warm"
+  },
+  {
+   "id": "t",
+   "label": "Stopwatch time (s)",
+   "type": "clock",
+   "min": 0,
+   "max": 60,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "role": "ans"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "from": [
+    2.5,
+    11
+   ],
+   "to": [
+    7.5,
+    11
+   ],
+   "role": "wall",
+   "strokeWidth": 4
+  },
+  {
+   "type": "segment",
+   "from": [
+    5,
+    11
+   ],
+   "to": [
+    "bx",
+    "by"
+   ],
+   "role": "wall",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "circle",
+   "c": [
+    "bx",
+    "by"
+   ],
+   "r": 0.45,
+   "role": "warm",
+   "fillOpacity": 0.85
+  },
+  {
+   "type": "segment",
+   "from": [
+    5,
+    11
+   ],
+   "to": [
+    5,
+    2.6
+   ],
+   "role": "ghost",
+   "strokeWidth": 1,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "at": [
+    5,
+    1.9
+   ],
+   "text": "mean position",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    2,
+    8
+   ],
+   "text": "L = {{L|=2}} m",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "watch",
+   "x": 12,
+   "y": 6.5,
+   "r": 2.6,
+   "t": "t"
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    2.6
+   ],
+   "text": "swings: {{N|int}}, time: {{tN|=1}} s",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    1.3
+   ],
+   "text": "T = t ÷ N = {{T|=2}} s",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Length L = from the point of support to the centre of the bob = 100.0 cm.",
+   "actions": [
+    {
+     "tween": {
+      "L": 1
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Pull the bob a small angle (less than about 10°) and release without pushing.",
+   "actions": [
+    {
+     "tween": {
+      "th": 8
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Start the stopwatch when the bob passes the mean position O, counting \"zero\". Count 1 each time it passes O again in the same direction.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Stop at the count of 10.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Repeat three times. Period T = mean time ÷ 10.",
+   "actions": [
+    {
+     "tween": {
+      "N": 10
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Counting \"one\" at the instant of starting. **What happens:** T about 10 % too small. **Do this:** start on zero.",
+   "actions": [
+    {
+     "tween": {
+      "N": 10
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Counting every pass through the middle. **What happens:** T about half. **Do this:** count only same-direction passes.",
+   "actions": []
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Timing one oscillation only. **What happens:** big random error. **Do this:** time 10 and divide.",
+   "actions": [
+    {
+     "tween": {
+      "N": 1
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** Measuring L to the top of the bob. **What happens:** wrong L. **Do this:** string + radius of bob.",
+   "actions": [
+    {
+     "tween": {
+      "L": 1
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Mistake 5",
+   "text": "**Wrong:** Large swing or circular motion. **What happens:** T changes. **Do this:** small swing in one vertical plane.",
+   "actions": [
+    {
+     "tween": {
+      "th": 30
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "t for N swings",
+   "value": "{{tN|=1}} s",
+   "role": "main"
+  },
+  {
+   "label": "T = t/N",
+   "value": "{{T|=2}} s",
+   "role": "ans"
+  },
+  {
+   "label": "Doubt in T (hand 0.2 s)",
+   "value": "± {{0.2/N|=2}} s",
+   "role": "no"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Does a heavier bob change the time period?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes, it swings faster"
+    },
+    {
+     "id": "b",
+     "label": "Yes, it swings slower"
+    },
+    {
+     "id": "c",
+     "label": "No"
+    }
+   ],
+   "answer": "c",
+   "hint": "Mass is not in the time period.",
+   "explain": "T depends on length (and g), not on the mass of the bob."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "20 oscillations take 40.2 s. Time period T in s?",
+   "answer": 2.01,
+   "hint": "Divide by 20.",
+   "explain": "40.2 ÷ 20 = 2.01 s.",
+   "tolerance": 0.005,
+   "unit": "s"
+  }
+ ],
+ "takeaways": [
+  "One oscillation = to and fro back to the start.",
+  "Time many swings and divide.",
+  "Longer pendulum, longer period."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale.",
+  "Press play on the stopwatch. The simulator uses T = 2π√(L/g) with a small angle correction (beyond Class 9)."
+ ],
+ "derived": {
+  "T": "2*3.14159*sqrt(L/9.8)*(1+pow(th*3.14159/180,2)/16)",
+  "a": "th*cos(360*t/T)",
+  "bx": "5+L*7*sin(a)",
+  "by": "11-L*7*cos(a)",
+  "tN": "N*T"
+ }
+}

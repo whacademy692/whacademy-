@@ -1,0 +1,418 @@
+{
+ "id": "g9-phys-c1-exp-tape-table",
+ "title": "Tape a table and find its area",
+ "summary": "Straight tight tape; area unit and significant figures.",
+ "alt": "Tape a table and find its area: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "side",
+   "label": "Measure which side?",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "Length"
+    },
+    {
+     "value": 1,
+     "label": "Width"
+    }
+   ]
+  },
+  {
+   "id": "sag",
+   "label": "Tape sag (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 8,
+   "step": 1,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "slant",
+   "label": "Tape slant (degrees)",
+   "type": "number",
+   "min": 0,
+   "max": 15,
+   "step": 1,
+   "default": 0,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "rect",
+   "x": 2,
+   "y": 5.5,
+   "w": 12,
+   "h": 5,
+   "role": "body",
+   "fillOpacity": 0.2
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11.2
+   ],
+   "text": "table (top view): 121.5 cm × 60.2 cm",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "from": [
+    2,
+    "6.6"
+   ],
+   "to": [
+    "if(side,2+slant*0.12,14)",
+    "if(side,10.5,6.6+slant*0.2)"
+   ],
+   "role": "warm",
+   "strokeWidth": 4
+  },
+  {
+   "type": "circle",
+   "c": [
+    2,
+    6.6
+   ],
+   "r": 0.22,
+   "role": "no",
+   "fillOpacity": 0.9
+  },
+  {
+   "type": "text",
+   "at": [
+    3.4,
+    6
+   ],
+   "text": "hook",
+   "role": "no",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    8
+   ],
+   "text": "{{if side|width|length}} read = {{read|=1}} cm",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "pts": [
+    [
+     2,
+     3.6
+    ],
+    [
+     "5",
+     "3.6-sag*0.22"
+    ],
+    [
+     8,
+     "3.6-sag*0.28"
+    ],
+    [
+     "11",
+     "3.6-sag*0.22"
+    ],
+    [
+     14,
+     3.6
+    ]
+   ],
+   "role": "warm",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "from": [
+    2,
+    3.6
+   ],
+   "to": [
+    14,
+    3.6
+   ],
+   "role": "ghost",
+   "strokeWidth": 1,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    4.5
+   ],
+   "text": "side view of the tape: {{if sag>0|sagging!|tight and straight}}",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.9
+   ],
+   "text": "area = 121.5 × 60.2 = 7314 cm² = 0.731 m²",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Hook the metal end on one edge of the table.",
+   "actions": [
+    {
+     "set": {
+      "side": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "sag": 0,
+      "slant": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Pull the tape straight and tight, parallel to the long side. Lock it.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Read the mark at the far edge with the eye straight above it.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Measure the length at three places (left side, middle, right side).",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Do the same for the width.",
+   "actions": [
+    {
+     "set": {
+      "side": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "Area = mean length × mean width.",
+   "actions": [
+    {
+     "set": {
+      "side": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Tape sagging or curved. **What happens:** length too big. **Do this:** pull the tape straight and tight.",
+   "actions": [
+    {
+     "set": {
+      "side": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "sag": 8,
+      "slant": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Tape slanted across the table. **What happens:** length too big. **Do this:** keep parallel to the side.",
+   "actions": [
+    {
+     "tween": {
+      "sag": 0,
+      "slant": 15
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Area written in cm. **What happens:** wrong unit. **Do this:** write cm² or m².",
+   "actions": [
+    {
+     "tween": {
+      "slant": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** 1 m² taken as 100 cm². **What happens:** 100 times wrong. **Do this:** 1 m² = 10⁴ cm².",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Reading",
+   "value": "{{read|=1}} cm",
+   "role": "ans"
+  },
+  {
+   "label": "True value",
+   "value": "{{tv|=1}} cm",
+   "role": "main"
+  },
+  {
+   "label": "Error",
+   "value": "{{read-tv|=1}} cm",
+   "role": "no"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Mean length 121.5 cm and mean width 60.2 cm. Area in cm² (3 significant figures)?",
+   "answer": 7310,
+   "hint": "Multiply, then round to 3 figures.",
+   "explain": "121.5 × 60.2 = 7314.3 ≈ 7310 cm² = 7.31 × 10³ cm².",
+   "tolerance": 20,
+   "unit": "cm²"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Write 7310 cm² in m².",
+   "answer": 0.731,
+   "hint": "1 m² = 10⁴ cm².",
+   "explain": "7310 ÷ 10 000 = 0.731 m².",
+   "tolerance": 0.002,
+   "unit": "m²"
+  }
+ ],
+ "takeaways": [
+  "Pull the tape tight, straight and parallel to the side.",
+  "Area = length × width, unit cm² or m².",
+  "1 m² = 10⁴ cm²."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "tv": "121.5-61.3*side",
+  "read": "tv/cos(slant)+8*sag*sag/(3*tv)"
+ }
+}

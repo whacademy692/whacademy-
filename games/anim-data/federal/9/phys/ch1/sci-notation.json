@@ -1,0 +1,346 @@
+{
+ "id": "g9-phys-c1-sci-notation",
+ "title": "Hop the decimal point",
+ "summary": "Exponent sign and size.",
+ "alt": "Hop the decimal point: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "ch",
+   "label": "Number",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "149530000000"
+    },
+    {
+     "value": 1,
+     "label": "0.0008"
+    },
+    {
+     "value": 2,
+     "label": "0.00985 × 10⁷"
+    }
+   ]
+  },
+  {
+   "id": "p",
+   "label": "Hop the point: exponent n",
+   "type": "number",
+   "min": -6,
+   "max": 12,
+   "step": 1,
+   "default": 0,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "rect",
+   "x": 1.5,
+   "y": 6,
+   "w": 13,
+   "h": 3,
+   "role": "main",
+   "fillOpacity": 0.08
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    7.5
+   ],
+   "text": "M = {{m|8}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    10.4
+   ],
+   "text": "value = M × 10ⁿ never changes",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    5
+   ],
+   "text": "n = {{p|int}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    3.4
+   ],
+   "text": "{{if good|✔ correct: 1 ≤ M < 10|✘ not yet: M must be from 1 to below 10}}",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "from": [
+    4,
+    1.8
+   ],
+   "to": [
+    12,
+    1.8
+   ],
+   "role": "ghost",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    4,
+    1
+   ],
+   "text": "n smaller",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    1
+   ],
+   "text": "n bigger",
+   "role": "main",
+   "size": "s"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Start with the number 149530000000. The exponent is 0, so M is the whole number.",
+   "actions": [
+    {
+     "set": {
+      "ch": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "p": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Hop the point 4 places left: M is still too big.",
+   "actions": [
+    {
+     "tween": {
+      "p": 4
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Hop to 8 places. Getting closer.",
+   "actions": [
+    {
+     "tween": {
+      "p": 8
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "At **n = 11**, M = 1.4953: correct scientific notation.",
+   "actions": [
+    {
+     "tween": {
+      "p": 11
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "For a small number, 0.0008, the point moves right and n is negative: 8 × 10⁻⁴.",
+   "actions": [
+    {
+     "set": {
+      "ch": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "p": -4
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "**Wrong:** M = 14.953 with n = 10. **Do this:** M must be less than 10.",
+   "actions": []
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "**Wrong:** positive power for a small number. **Do this:** small numbers have negative n.",
+   "actions": []
+  },
+  {
+   "id": "s8",
+   "title": "Step 8",
+   "text": "**Wrong:** counting the zeros. **Do this:** count the places the point moves.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Mantissa M",
+   "value": "{{m|8}}",
+   "role": "ans"
+  },
+  {
+   "label": "Exponent n",
+   "value": "{{p|int}}",
+   "role": "main"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "0.00985 × 10⁷ in scientific notation is 9.85 × 10 to the power…?",
+   "answer": 4,
+   "hint": "0.00985 = 9.85 × 10⁻³.",
+   "explain": "9.85 × 10⁻³ × 10⁷ = 9.85 × 10⁴.",
+   "tolerance": 0,
+   "unit": ""
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "149530000000 = 1.4953 × 10ⁿ. Find n.",
+   "answer": 11,
+   "hint": "Count the places the point moves.",
+   "explain": "The point moves 11 places, so n = 11.",
+   "tolerance": 0,
+   "unit": ""
+  }
+ ],
+ "takeaways": [
+  "1 ≤ M < 10.",
+  "Big number: positive n. Small number: negative n."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "val": "if(ch==0,149530000000,if(ch==1,0.0008,98500))",
+  "m": "val/pow(10,p)",
+  "good": "(m>=1) && (m<10)"
+ }
+}

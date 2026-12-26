@@ -1,0 +1,343 @@
+{
+ "id": "g9-phys-c1-error-detective",
+ "title": "Which error is it?",
+ "summary": "Systematic versus random; does averaging help.",
+ "alt": "Which error is it?: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "sc",
+   "label": "Scene",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "Zero error of 0.2 mm"
+    },
+    {
+     "value": 1,
+     "label": "Reaction time with a stopwatch"
+    },
+    {
+     "value": 2,
+     "label": "Worn end of a rule"
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "label": "Number of repeats",
+   "type": "number",
+   "min": 1,
+   "max": 100,
+   "step": 1,
+   "default": 1,
+   "role": "warm"
+  },
+  {
+   "id": "fix",
+   "label": "Apply the fix",
+   "type": "toggle",
+   "default": 0,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "from": [
+    2,
+    6
+   ],
+   "to": [
+    14,
+    6
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "from": [
+    5,
+    4.6
+   ],
+   "to": [
+    5,
+    7.8
+   ],
+   "role": "ok",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "at": [
+    5,
+    8.6
+   ],
+   "text": "true value",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "from": [
+    "5+mean*9",
+    5
+   ],
+   "to": [
+    "5+mean*9",
+    7
+   ],
+   "role": "no",
+   "strokeWidth": 4
+  },
+  {
+   "type": "text",
+   "at": [
+    "5+mean*9",
+    4
+   ],
+   "text": "mean",
+   "role": "no",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    10.8
+   ],
+   "text": "{{if sc==1|random error|systematic error}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    2.2
+   ],
+   "text": "gap from true value = {{mean|=2}}",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.8
+   ],
+   "text": "{{if bias>0|repeating does NOT remove it|repeating makes the gap small}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Reaction time with a stopwatch: one reading can be far from the true value.",
+   "actions": [
+    {
+     "set": {
+      "sc": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "k": 1
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "After 100 repeats the random error almost cancels.",
+   "actions": [
+    {
+     "tween": {
+      "k": 100
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "A zero error of 0.2 mm: even 100 repeats leave the gap.",
+   "actions": [
+    {
+     "set": {
+      "sc": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "k": 100
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Apply the fix (subtract the zero error): the gap goes.",
+   "actions": [
+    {
+     "set": {
+      "fix": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "**Wrong:** averaging to remove a zero error. **Do this:** correct the instrument.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "**Wrong:** one reading only. **Do this:** repeat and average.",
+   "actions": []
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "**Wrong:** calling every error a human mistake. **Do this:** ask if it has the same size and sign every time.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Repeats",
+   "value": "{{k|int}}",
+   "role": "main"
+  },
+  {
+   "label": "Gap of the mean",
+   "value": "{{mean|=2}}",
+   "role": "no"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Will 100 repeats remove a zero error?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes"
+    },
+    {
+     "id": "b",
+     "label": "No"
+    }
+   ],
+   "answer": "b",
+   "hint": "Every reading is shifted the same way.",
+   "explain": "A systematic error stays in the mean. Correct the instrument or subtract the zero error."
+  }
+ ],
+ "takeaways": [
+  "Random error: averaging helps.",
+  "Systematic error: find the cause and correct it."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "bias": "if(fix,0,if(sc==1,0,if(sc==0,0.2,0.3)))",
+  "noise": "if(sc==1,0.4,0.08)/sqrt(k)",
+  "mean": "bias+noise"
+ }
+}

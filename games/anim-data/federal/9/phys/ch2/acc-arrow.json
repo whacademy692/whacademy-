@@ -1,0 +1,332 @@
+{
+ "id": "g9-phys-c2-acc-arrow",
+ "title": "Which way is the acceleration?",
+ "summary": "Set the start and end velocity and see the direction of acceleration.",
+ "alt": "Set the start and end velocity and see the direction of acceleration.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   80
+  ],
+  "y": [
+   0,
+   48
+  ],
+  "ratio": 1.6667,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Axes / frame",
+   "color": "#475569",
+   "text": "Axes / frame",
+   "legend": false
+  },
+  "flow": {
+   "label": "Motion / path",
+   "color": "#0e7c86",
+   "text": "Motion / path",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct / start",
+   "color": "#2e7d32",
+   "text": "Correct / start",
+   "legend": false
+  },
+  "no": {
+   "label": "Arrow / warning",
+   "color": "#c0392b",
+   "text": "Arrow / warning",
+   "legend": false
+  },
+  "hi": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "vi",
+   "label": "Start velocity",
+   "type": "number",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 2,
+   "unit": "m/s"
+  },
+  {
+   "id": "vf",
+   "label": "End velocity",
+   "type": "number",
+   "min": -6,
+   "max": 6,
+   "step": 1,
+   "default": 5,
+   "unit": "m/s"
+  },
+  {
+   "id": "tm",
+   "label": "Time taken",
+   "type": "number",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 1,
+   "unit": "s"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "mid",
+   "from": [
+    40,
+    6
+   ],
+   "to": [
+    40,
+    42
+   ],
+   "role": "grid",
+   "strokeWidth": 1.5
+  },
+  {
+   "type": "text",
+   "id": "lf",
+   "at": [
+    14,
+    45
+   ],
+   "text": "← left",
+   "role": "ink",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "rt",
+   "at": [
+    66,
+    45
+   ],
+   "text": "right →",
+   "role": "ink",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "vector",
+   "id": "v1",
+   "from": [
+    40,
+    36
+   ],
+   "to": [
+    "40+5.5*vi",
+    36
+   ],
+   "role": "flow",
+   "strokeWidth": 4,
+   "visible": "vi!=0"
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "at": [
+    11,
+    39
+   ],
+   "text": "start velocity",
+   "role": "flow",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "vector",
+   "id": "v2",
+   "from": [
+    40,
+    25
+   ],
+   "to": [
+    "40+5.5*vf",
+    25
+   ],
+   "role": "ok",
+   "strokeWidth": 4,
+   "visible": "vf!=0"
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "at": [
+    11,
+    28
+   ],
+   "text": "end velocity",
+   "role": "ok",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "vector",
+   "id": "a1",
+   "from": [
+    40,
+    12
+   ],
+   "to": [
+    "40+min(34,max(-34,2.8*(vf-vi)/tm))",
+    12
+   ],
+   "role": "no",
+   "strokeWidth": 5,
+   "visible": "vf!=vi"
+  },
+  {
+   "type": "text",
+   "id": "t3",
+   "at": [
+    11,
+    15
+   ],
+   "text": "acceleration",
+   "role": "no",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "circle",
+   "id": "ball",
+   "c": [
+    40,
+    36
+   ],
+   "r": 1.4,
+   "role": "hi",
+   "fill": "hi",
+   "fillOpacity": 0.85,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "z",
+   "at": [
+    40,
+    5
+   ],
+   "text": "a = 0: no arrow",
+   "role": "no",
+   "size": "s",
+   "bold": true,
+   "visible": "vf==vi"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Arrows",
+   "text": "Right is positive. The acceleration arrow is (end velocity − start velocity) ÷ time.",
+   "actions": [
+    {
+     "set": {
+      "vi": 2,
+      "vf": 5,
+      "tm": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Predict",
+   "text": "A car moves right at 6 m/s and slows to 2 m/s.",
+   "actions": [
+    {
+     "set": {
+      "vi": 6,
+      "vf": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s2",
+   "title": "Slowing down",
+   "text": "The acceleration points **against** the motion (deceleration).",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Reversing",
+   "text": "Start −2 m/s, end +4 m/s: the body stops and turns back. Acceleration points right all the time.",
+   "actions": [
+    {
+     "set": {
+      "vi": -2,
+      "vf": 4
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict first",
+   "prompt": "Which way is the acceleration?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Right"
+    },
+    {
+     "id": "b",
+     "label": "Left"
+    },
+    {
+     "id": "c",
+     "label": "There is none"
+    },
+    {
+     "id": "d",
+     "label": "Upwards"
+    }
+   ],
+   "answer": "b",
+   "hint": "The velocity is getting smaller.",
+   "explain": "v_f − v_i = 2 − 6 = −4, so it points left."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Now you try",
+   "prompt": "Start 2 m/s, end −2 m/s, time 1 s. Acceleration?",
+   "answer": -4,
+   "unit": "m/s²",
+   "hint": "Use (v_f − v_i) ÷ t with signs.",
+   "explain": "(−2 − 2) ÷ 1 = −4 m/s²"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "a (m/s²)",
+   "value": "{{(vf-vi)/tm|=2}}",
+   "role": "no"
+  }
+ ],
+ "takeaways": [
+  "Acceleration has the direction of the change in velocity."
+ ]
+}

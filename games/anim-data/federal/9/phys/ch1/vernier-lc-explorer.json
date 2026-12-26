@@ -1,0 +1,297 @@
+{
+ "id": "g9-phys-c1-vernier-lc-explorer",
+ "title": "Why the vernier works",
+ "summary": "Least count is 1 MSD - 1 VSD.",
+ "alt": "Why the vernier works: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Slide the jaw to (mm)",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 0.1,
+   "default": 12.3,
+   "role": "warm",
+   "unit": "mm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "vzoom",
+   "x": 1,
+   "y": 5.2,
+   "w": 12.8,
+   "tenths": "x*10",
+   "hit": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11.6
+   ],
+   "text": "1 VSD = 0.9 mm, 1 MSD = 1 mm",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    4.2
+   ],
+   "text": "gap per division = 1 − 0.9 = 0.1 mm",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    2.6
+   ],
+   "text": "line {{vc|int}} has closed {{vc|int}} gaps of 0.1 mm",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    1
+   ],
+   "text": "x = {{msr|int}} + {{vc|int}} × 0.1 = {{x|=1}} mm",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Look at the two scales. 10 vernier divisions cover only 9 mm, so **1 VSD = 0.9 mm**.",
+   "actions": [
+    {
+     "tween": {
+      "x": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Slide the vernier by 0.1 mm. The first pair of lines meets.",
+   "actions": [
+    {
+     "tween": {
+      "x": 0.1
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Slide to 0.2 mm. Now line 2 meets: two gaps of 0.1 mm are closed.",
+   "actions": [
+    {
+     "tween": {
+      "x": 0.2
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "At 0.7 mm line 7 coincides.",
+   "actions": [
+    {
+     "tween": {
+      "x": 0.7
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "At 12.7 mm: main scale reading 12 mm, line 7 coincides.",
+   "actions": [
+    {
+     "tween": {
+      "x": 12.7
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "At 23.4 mm: MSR = 23 mm, VC = 4, reading = 23.4 mm.",
+   "actions": [
+    {
+     "tween": {
+      "x": 23.4
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "**Wrong:** reading the nearest numbered line. **Do this:** find the one line that exactly coincides.",
+   "actions": []
+  },
+  {
+   "id": "s8",
+   "title": "Step 8",
+   "text": "**Wrong:** writing the vernier division 4 as 4 mm. **Do this:** multiply by the least count 0.1 mm.",
+   "actions": []
+  },
+  {
+   "id": "s9",
+   "title": "Step 9",
+   "text": "**Wrong:** taking the main scale mark AFTER the vernier zero. **Do this:** take the mark just BEFORE it.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "MSR",
+   "value": "{{msr|int}} mm",
+   "role": "main"
+  },
+  {
+   "label": "VC",
+   "value": "{{vc|int}}",
+   "role": "main"
+  },
+  {
+   "label": "Reading",
+   "value": "{{x|=1}} mm",
+   "role": "ans"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "x = 12.7 mm. Which vernier line coincides?",
+   "answer": 7,
+   "hint": "Look at the tenths.",
+   "explain": "The fraction 0.7 mm needs 7 gaps of 0.1 mm, so line 7.",
+   "tolerance": 0,
+   "unit": ""
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A vernier has 20 divisions equal to 19 mm. Least count in mm?",
+   "answer": 0.05,
+   "hint": "LC = 1 MSD ÷ number of divisions.",
+   "explain": "1 ÷ 20 = 0.05 mm.",
+   "tolerance": 0.0001,
+   "unit": "mm"
+  }
+ ],
+ "takeaways": [
+  "Least count = 1 MSD − 1 VSD = 0.1 mm.",
+  "The coinciding line counts how many small gaps fit in the extra bit."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "msr": "floor(x+0.001)",
+  "vc": "mod(round(x*10),10)"
+ }
+}

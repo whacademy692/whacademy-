@@ -1,0 +1,337 @@
+{
+ "id": "g9-phys-c1-estimate-then-measure",
+ "title": "Estimate, then measure",
+ "summary": "Reasonable estimates and averaging.",
+ "alt": "Estimate, then measure: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "est",
+   "label": "Your estimate of the door height (m)",
+   "type": "number",
+   "min": 0.5,
+   "max": 4,
+   "step": 0.1,
+   "default": 1.5,
+   "role": "warm",
+   "unit": "m"
+  },
+  {
+   "id": "meas",
+   "label": "Measure it",
+   "type": "toggle",
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "ref",
+   "label": "Reference",
+   "type": "choice",
+   "default": 1,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "Child (1.2 m)"
+    },
+    {
+     "value": 1,
+     "label": "Metre rule (1 m)"
+    },
+    {
+     "value": 2,
+     "label": "Ant (bad choice)"
+    }
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "type": "rect",
+   "x": 3,
+   "y": 1.5,
+   "w": 3,
+   "h": "2.32*3.6",
+   "role": "body",
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    4.5,
+    10.6
+   ],
+   "text": "door",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "rect",
+   "x": 7,
+   "y": 1.5,
+   "w": 0.6,
+   "h": "est*3",
+   "role": "warm",
+   "fillOpacity": 0.6
+  },
+  {
+   "type": "text",
+   "at": [
+    7.3,
+    0.7
+   ],
+   "text": "estimate",
+   "role": "warm",
+   "size": "s"
+  },
+  {
+   "type": "repeat",
+   "count": "if(ref==2,1,2)",
+   "template": {
+    "type": "rect",
+    "x": 9.5,
+    "y": "1.5+i*rh*3.6",
+    "w": 1,
+    "h": "rh*3.6",
+    "role": "water",
+    "fillOpacity": 0.25
+   }
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    0.7
+   ],
+   "text": "reference",
+   "role": "water",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    12.8,
+    4.6
+   ],
+   "text": "{{if meas|2.31, 2.33, 2.32|}}",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    12.8,
+    3.4
+   ],
+   "text": "{{if meas|mean 2.32 m|not measured yet}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    12.8,
+    2.2
+   ],
+   "text": "{{if meas|compare now|}}",
+   "role": "no",
+   "size": "s"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Look at the door. Make an estimate before you measure.",
+   "actions": [
+    {
+     "set": {
+      "meas": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Pick a sensible reference such as a metre rule.",
+   "actions": [
+    {
+     "set": {
+      "ref": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "The reference copies itself up the door: about 2 of them.",
+   "actions": [
+    {
+     "tween": {
+      "est": 2
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Measure three times and take the mean: 2.32 m.",
+   "actions": [
+    {
+     "set": {
+      "meas": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Compare your estimate with the measured value.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "**Wrong:** an ant as a reference for a door. **Do this:** choose a reference of similar size.",
+   "actions": []
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "**Wrong:** an estimate with no unit. **Do this:** write the unit.",
+   "actions": []
+  },
+  {
+   "id": "s8",
+   "title": "Step 8",
+   "text": "**Wrong:** taking an estimate as a measurement. **Do this:** measure when accuracy matters.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Estimate",
+   "value": "{{est|=1}} m",
+   "role": "main"
+  },
+  {
+   "label": "Percent difference from 2.32 m",
+   "value": "{{pd|int}} %",
+   "role": "no"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "Estimate the height of an ordinary door in metres.",
+   "answer": 2.1,
+   "hint": "Compare with a child or a metre rule.",
+   "explain": "About 2 m (anything from 1.8 m to 2.4 m is a good estimate).",
+   "tolerance": 0.3,
+   "unit": "m"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Three readings: 2.31, 2.33, 2.32 m. Mean in m?",
+   "answer": 2.32,
+   "hint": "Add and divide by 3.",
+   "explain": "6.96 ÷ 3 = 2.32 m.",
+   "tolerance": 0.001,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "Estimate first, then measure: it catches silly mistakes.",
+  "Always write the unit."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "pd": "abs(est-2.32)/2.32*100",
+  "rh": "if(ref==0,1.2,if(ref==1,1,0.005))"
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "id": "g9-phys-c1-exp-rule-book",
+ "title": "Measure a notebook with a worn rule",
+ "summary": "Length = end - start, eye straight above. Fixes \"the number at the end is the length\".",
+ "alt": "Measure a notebook with a worn rule: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "s0",
+   "label": "Start mark on the rule (cm)",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "default": 2,
+   "role": "warm"
+  },
+  {
+   "id": "eye",
+   "label": "Eye: left or right of the mark (cm)",
+   "type": "number",
+   "min": -10,
+   "max": 10,
+   "step": 0.5,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "tilt",
+   "label": "Rule tilt (degrees)",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 1,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "unit",
+   "label": "Write the unit",
+   "type": "toggle",
+   "default": 1,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "rect",
+   "x": 2,
+   "y": 6.2,
+   "w": "27.7*0.4",
+   "h": 2.6,
+   "role": "water",
+   "fillOpacity": 0.18
+  },
+  {
+   "type": "text",
+   "at": [
+    7.6,
+    7.5
+   ],
+   "text": "notebook (true length 27.7 cm)",
+   "role": "water",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "mrule",
+   "x": 1,
+   "y": 5.6,
+   "w": 14,
+   "from": 0,
+   "to": 40,
+   "worn": 1
+  },
+  {
+   "type": "segment",
+   "from": [
+    "2",
+    9.2
+   ],
+   "to": [
+    "2",
+    5.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1,
+   "dash": true
+  },
+  {
+   "type": "segment",
+   "from": [
+    "2+27.7*0.4",
+    9.2
+   ],
+   "to": [
+    "2+27.7*0.4",
+    5.6
+   ],
+   "role": "wall",
+   "strokeWidth": 1,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "at": [
+    2,
+    9.7
+   ],
+   "text": "start",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    "13.1",
+    9.7
+   ],
+   "text": "end",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "circle",
+   "c": [
+    "13.08+eye*0.22",
+    11.2
+   ],
+   "r": 0.35,
+   "role": "warm",
+   "fillOpacity": 0.5
+  },
+  {
+   "type": "vector",
+   "from": [
+    "13.08+eye*0.22",
+    10.8
+   ],
+   "to": [
+    "13.08",
+    8.95
+   ],
+   "role": "warm",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "text",
+   "at": [
+    4.2,
+    11.2
+   ],
+   "text": "your eye",
+   "role": "warm",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    3.6
+   ],
+   "text": "end reading = {{e1|=1}} {{if unit|cm|}}",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    2.3
+   ],
+   "text": "start reading = {{s0|=1}} {{if unit|cm|}}",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.9
+   ],
+   "text": "length = {{e1|=1}} − {{s0|=1}} = {{L|=1}} {{if unit|cm|(unit missing!)}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Find the least count: between 0 cm and 1 cm there are 10 equal parts, so L.C. = 1 cm ÷ 10 = 0.1 cm.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Lay the notebook flat. Put the rule along its longer edge, scale side touching the edge.",
+   "actions": [
+    {
+     "tween": {
+      "tilt": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Put one end of the notebook at a clear mark such as 2.0 cm (start reading).",
+   "actions": [
+    {
+     "tween": {
+      "s0": 2
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Keep the eye vertically above the other end and read it (end reading).",
+   "actions": [
+    {
+     "tween": {
+      "eye": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Length = end reading − start reading.",
+   "actions": []
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "Repeat at two other starting marks and take the mean.",
+   "actions": [
+    {
+     "tween": {
+      "s0": 5
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Reading the end mark only (29.7 cm) and calling it the length. **What happens:** answer too big by 2.0 cm. **Do this:** subtract the start reading.",
+   "actions": [
+    {
+     "tween": {
+      "s0": 2,
+      "eye": 0,
+      "tilt": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Eye to one side of the mark. **What happens:** a few mm too big or too small. **Do this:** eye vertically above the mark.",
+   "actions": [
+    {
+     "tween": {
+      "eye": 10
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Rule tilted across the notebook. **What happens:** reading too big. **Do this:** keep the rule parallel to the edge.",
+   "actions": [
+    {
+     "tween": {
+      "eye": 0,
+      "tilt": 10
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** Writing 27.73333 cm. **What happens:** false precision. **Do this:** write 27.7 cm.",
+   "actions": [
+    {
+     "set": {
+      "unit": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "tilt": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Start",
+   "value": "{{s0|=1}} cm",
+   "role": "main"
+  },
+  {
+   "label": "End",
+   "value": "{{e1|=1}} cm",
+   "role": "main"
+  },
+  {
+   "label": "Length = end − start",
+   "value": "{{L|=1}} cm",
+   "role": "ans"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The rule starts at 2.0 cm and ends at 29.7 cm. What is the length in cm?",
+   "answer": 27.7,
+   "hint": "Length = end − start.",
+   "explain": "29.7 − 2.0 = 27.7 cm.",
+   "tolerance": 0.01,
+   "unit": "cm"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Now the start mark is 5.0 cm. What end reading will you see for the same notebook (cm)?",
+   "answer": 32.7,
+   "hint": "End = start + length.",
+   "explain": "5.0 + 27.7 = 32.7 cm.",
+   "tolerance": 0.01,
+   "unit": "cm"
+  }
+ ],
+ "takeaways": [
+  "Length = end reading − start reading.",
+  "Eye vertically above the mark; rule parallel to the edge.",
+  "Least count of a metre rule is 0.1 cm."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "len": "27.7/cos(tilt)",
+  "shift": "eye*0.5/25",
+  "e1": "round((s0+len+shift)*10)/10",
+  "L": "e1-s0"
+ }
+}

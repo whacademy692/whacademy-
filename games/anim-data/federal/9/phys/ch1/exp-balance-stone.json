@@ -1,0 +1,352 @@
+{
+ "id": "g9-phys-c1-exp-balance-stone",
+ "title": "Weigh a stone on a beam balance",
+ "summary": "Levelling, adding masses largest first, arresting the beam, beam balance compares mass.",
+ "alt": "Weigh a stone on a beam balance: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Standard masses on right pan (g)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 0.02,
+   "default": 0,
+   "role": "warm",
+   "unit": "g"
+  },
+  {
+   "id": "up",
+   "label": "Beam raised (weighing)",
+   "type": "toggle",
+   "default": 1,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "balance",
+   "x": 1,
+   "y": 2.3,
+   "w": 14,
+   "tilt": "clamp(diff/3,-1,1)",
+   "right": "m",
+   "left": "stone",
+   "raised": "up"
+  },
+  {
+   "type": "text",
+   "at": [
+    3.4,
+    1.4
+   ],
+   "text": "stone (unknown)",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    12.6,
+    1.4
+   ],
+   "text": "{{m|=2}} g",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.4
+   ],
+   "text": "{{if abs(diff)<0.005|balanced: pointer at the middle|not balanced yet}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11.3
+   ],
+   "text": "beam balance compares masses",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Level the balance with the levelling screws until the plumb line is straight.",
+   "actions": [
+    {
+     "set": {
+      "up": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "m": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "With empty pans lift the beam gently: the pointer must rest or swing equally about the centre.",
+   "actions": [
+    {
+     "set": {
+      "up": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Lower the beam (arrest it). Put the stone in the LEFT pan.",
+   "actions": [
+    {
+     "set": {
+      "up": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "m": 50
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Put standard masses in the right pan with forceps, largest first. Lower the beam before every change.",
+   "actions": [
+    {
+     "tween": {
+      "m": 80
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Close the glass case and check the pointer. Add: 50 + 20 + 10 + 2 g + 500 mg + 200 mg.",
+   "actions": [
+    {
+     "tween": {
+      "m": 82
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "Swap: stone in the right pan, weigh again. Take the mean of the two.",
+   "actions": [
+    {
+     "tween": {
+      "m": 82.72
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Adding or removing masses while the beam is free. **What happens:** balance loses sensitivity. **Do this:** arrest the beam first.",
+   "actions": [
+    {
+     "tween": {
+      "m": 82.72
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Touching masses with fingers. **What happens:** systematic error. **Do this:** use forceps.",
+   "actions": [
+    {
+     "set": {
+      "up": 0
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Reading with the case open under a fan. **What happens:** random swinging. **Do this:** close the glass case.",
+   "actions": []
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** Counting 500 mg as 500 g. **What happens:** huge error. **Do this:** convert to grams before adding.",
+   "actions": []
+  },
+  {
+   "id": "m5",
+   "title": "Mistake 5",
+   "text": "**Wrong:** Calling the result weight. **What happens:** wrong quantity and unit. **Do this:** mass in g or kg; weight in newtons.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Right pan",
+   "value": "{{m|=2}} g",
+   "role": "ans"
+  },
+  {
+   "label": "Balance",
+   "value": "{{if abs(diff)<0.005|level|tilted}}",
+   "role": "main"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Right pan has 80 g and the stone is on the left. Which side goes down?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Stone side"
+    },
+    {
+     "id": "b",
+     "label": "Masses side"
+    },
+    {
+     "id": "c",
+     "label": "Stays level"
+    }
+   ],
+   "answer": "a",
+   "hint": "The stone is more than 80 g.",
+   "explain": "82.72 g > 80 g, so the stone side goes down."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Masses used: 50 + 20 + 10 + 2 + 0.5 + 0.2 g. Total in g?",
+   "answer": 82.7,
+   "hint": "Add them.",
+   "explain": "50 + 20 + 10 + 2 + 0.5 + 0.2 = 82.7 g.",
+   "tolerance": 0.001,
+   "unit": "g"
+  }
+ ],
+ "takeaways": [
+  "Level first; arrest the beam before changing masses.",
+  "Add masses from large to small, with forceps.",
+  "A beam balance gives the same answer on the Moon: it measures mass."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "diff": "m-82.72"
+ },
+ "scene3d": "me-balance"
+}

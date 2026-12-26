@@ -1,0 +1,346 @@
+{
+ "id": "g9-phys-c1-vector-walk",
+ "title": "Walk the vectors",
+ "summary": "Head-to-tail and Pythagoras.",
+ "alt": "Walk the vectors: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "A",
+   "label": "Walk east A (m)",
+   "type": "number",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 4,
+   "role": "warm"
+  },
+  {
+   "id": "B",
+   "label": "Walk north B (m)",
+   "type": "number",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 3,
+   "role": "warm"
+  },
+  {
+   "id": "o",
+   "label": "Order",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "A then B"
+    },
+    {
+     "value": 1,
+     "label": "B then A"
+    }
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "type": "vector",
+   "from": [
+    2,
+    1.5
+   ],
+   "to": [
+    "mx",
+    "my"
+   ],
+   "role": "water",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "vector",
+   "from": [
+    "mx",
+    "my"
+   ],
+   "to": [
+    "ex",
+    "ey"
+   ],
+   "role": "warm",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "vector",
+   "from": [
+    2,
+    1.5
+   ],
+   "to": [
+    "ex",
+    "ey"
+   ],
+   "role": "no",
+   "strokeWidth": 3.5
+  },
+  {
+   "type": "circle",
+   "c": [
+    2,
+    1.5
+   ],
+   "r": 0.2,
+   "role": "main",
+   "fillOpacity": 0.9
+  },
+  {
+   "type": "text",
+   "at": [
+    2,
+    0.7
+   ],
+   "text": "start",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "circle",
+   "c": [
+    "ex",
+    "ey"
+   ],
+   "r": 0.2,
+   "role": "no",
+   "fillOpacity": 0.9
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11.5
+   ],
+   "text": "blue / orange: the walk",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    10.4
+   ],
+   "text": "red: resultant R",
+   "role": "no",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    0.4
+   ],
+   "text": "R = √({{A|int}}² + {{B|int}}²) = {{Rr|=2}} m",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Walk A = 4 m east (first arrow).",
+   "actions": [
+    {
+     "set": {
+      "o": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "A": 4,
+      "B": 3
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Then walk B = 3 m north, starting from the head of A.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "The red arrow from start to end is the resultant R.",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "R = √(4² + 3²) = 5 m, at 36.9° north of east.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Walk B first and then A: you reach the same point.",
+   "actions": [
+    {
+     "set": {
+      "o": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 6",
+   "text": "**Wrong:** R = A + B = 7 m. **Do this:** use Pythagoras for vectors at 90°.",
+   "actions": []
+  },
+  {
+   "id": "s7",
+   "title": "Step 7",
+   "text": "**Wrong:** drawing R from the end back to the start. **Do this:** R goes from the start to the end.",
+   "actions": []
+  },
+  {
+   "id": "s8",
+   "title": "Step 8",
+   "text": "**Wrong:** giving only the size. **Do this:** state the direction too.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Path walked A+B",
+   "value": "{{A+B|int}} m",
+   "role": "main"
+  },
+  {
+   "label": "Displacement R",
+   "value": "{{Rr|=2}} m",
+   "role": "ans"
+  },
+  {
+   "label": "θ north of east",
+   "value": "{{ang|=1}}°",
+   "role": "main"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "A = 3 m east, B = 4 m north. R in m?",
+   "answer": 5,
+   "hint": "Pythagoras.",
+   "explain": "√(9 + 16) = 5 m.",
+   "tolerance": 0.001,
+   "unit": "m"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "A = 5 m and B = 12 m at right angles. R in m?",
+   "answer": 13,
+   "hint": "√(5² + 12²).",
+   "explain": "√169 = 13 m.",
+   "tolerance": 0.001,
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "Join vectors head to tail.",
+  "Vectors at 90° add by Pythagoras, not by simple adding.",
+  "Direction is part of the answer."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "Rr": "sqrt(A*A+B*B)",
+  "ang": "atan2(B,A)",
+  "mx": "if(o,2,2+A*0.85)",
+  "my": "if(o,1.5+B*0.75,1.5)",
+  "ex": "2+A*0.85",
+  "ey": "1.5+B*0.75"
+ }
+}

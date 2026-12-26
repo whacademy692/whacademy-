@@ -1,0 +1,471 @@
+{
+ "id": "g9-phys-c1-exp-vernier-beaker",
+ "title": "Beaker: inner diameter, depth, volume",
+ "summary": "Which part of the vernier does which job; r = d/2.",
+ "alt": "Beaker: inner diameter, depth, volume: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "tool",
+   "label": "Which part are you using?",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "Inside jaws"
+    },
+    {
+     "value": 1,
+     "label": "Depth rod"
+    }
+   ]
+  },
+  {
+   "id": "ang",
+   "label": "Jaws off the diameter (degrees)",
+   "type": "number",
+   "min": -30,
+   "max": 30,
+   "step": 5,
+   "default": 20,
+   "role": "warm"
+  },
+  {
+   "id": "rt",
+   "label": "Depth rod tilt (degrees)",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 1,
+   "default": 0,
+   "role": "warm"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "vernier",
+   "x": 1,
+   "y": 8.3,
+   "w": 14,
+   "open": "if(tool,hr*0.5,dr*0.75)",
+   "ze": 0,
+   "obj": "none"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    11.5
+   ],
+   "text": "{{if tool|depth rod at the right end|inside jaws at the top}}",
+   "role": "warm",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    4,
+    6.6
+   ],
+   "text": "top view",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "c": [
+    4,
+    3.7
+   ],
+   "r": 2.4,
+   "role": "water",
+   "fillOpacity": 0.15
+  },
+  {
+   "type": "segment",
+   "from": [
+    "4-2.4*cos(ang)",
+    "3.7+2.4*sin(ang)"
+   ],
+   "to": [
+    "4+2.4*cos(ang)",
+    "3.7+2.4*sin(ang)"
+   ],
+   "role": "warm",
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "from": [
+    1.6,
+    3.7
+   ],
+   "to": [
+    6.4,
+    3.7
+   ],
+   "role": "ghost",
+   "strokeWidth": 1,
+   "dash": true
+  },
+  {
+   "type": "text",
+   "at": [
+    4,
+    0.7
+   ],
+   "text": "d = {{dr|=1}} mm",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    11.5,
+    6.6
+   ],
+   "text": "side view",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "polyline",
+   "pts": [
+    [
+     9.4,
+     5.9
+    ],
+    [
+     9.4,
+     1.5
+    ],
+    [
+     13.6,
+     1.5
+    ],
+    [
+     13.6,
+     5.9
+    ]
+   ],
+   "role": "wall",
+   "strokeWidth": 2
+  },
+  {
+   "type": "rect",
+   "x": 9.4,
+   "y": 1.5,
+   "w": 4.2,
+   "h": 3.6,
+   "role": "water",
+   "fillOpacity": 0.25
+  },
+  {
+   "type": "vector",
+   "from": [
+    11.5,
+    6.1
+   ],
+   "to": [
+    "11.5+rt*0.12",
+    1.55
+   ],
+   "role": "warm",
+   "strokeWidth": 3
+  },
+  {
+   "type": "text",
+   "at": [
+    11.5,
+    0.7
+   ],
+   "text": "h = {{hr|=1}} mm",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Check the zero with jaws closed.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Put the INSIDE jaws in the beaker and open them until they just touch opposite walls. Rock slightly to find the largest reading (a true diameter).",
+   "actions": [
+    {
+     "set": {
+      "tool": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "ang": 20
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Read MSR + VC × L.C. Repeat in three directions.",
+   "actions": [
+    {
+     "tween": {
+      "ang": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Put the end of the callipers on the rim and slide until the depth probe touches the bottom. Keep it upright. Read three times.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Volume of a cylinder V = π (d/2)² h.",
+   "actions": [
+    {
+     "set": {
+      "tool": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "rt": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Using the outside jaws for the inside. **What happens:** reading impossible or wrong. **Do this:** use the small upper (inside) jaws.",
+   "actions": [
+    {
+     "set": {
+      "tool": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "ang": 30,
+      "rt": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Inside jaws not across the centre. **What happens:** d too small. **Do this:** rock until the reading is largest.",
+   "actions": [
+    {
+     "set": {
+      "tool": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "ang": 0,
+      "rt": 10
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Depth probe tilted. **What happens:** h too big. **Do this:** keep the callipers vertical.",
+   "actions": [
+    {
+     "tween": {
+      "rt": 0
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** Using d instead of d/2 in the formula. **What happens:** volume 4 times too big. **Do this:** r = d ÷ 2.",
+   "actions": [
+    {
+     "set": {
+      "tool": 0
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "d",
+   "value": "{{dr|=1}} mm",
+   "role": "main"
+  },
+  {
+   "label": "h",
+   "value": "{{hr|=1}} mm",
+   "role": "main"
+  },
+  {
+   "label": "V = π(d/2)²h",
+   "value": "{{vol|int}} cm³",
+   "role": "ans"
+  },
+  {
+   "label": "If d is used as radius",
+   "value": "{{vw|int}} cm³",
+   "role": "no"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "At which angle do the inside jaws show the LARGEST reading?",
+   "options": [
+    {
+     "id": "a",
+     "label": "0° (exactly along the diameter)"
+    },
+    {
+     "id": "b",
+     "label": "20°"
+    },
+    {
+     "id": "c",
+     "label": "30°"
+    }
+   ],
+   "answer": "a",
+   "hint": "The longest chord of a circle is the diameter.",
+   "explain": "Rock the jaws and keep the largest reading: that is the diameter."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "d = 48.3 mm and h = 72.6 mm. Volume of the beaker in cm³?",
+   "answer": 133,
+   "hint": "Change to cm, radius = d ÷ 2.",
+   "explain": "V = π × (2.415)² × 7.26 ≈ 133 cm³.",
+   "tolerance": 1,
+   "unit": "cm³"
+  }
+ ],
+ "takeaways": [
+  "Inside jaws: inner diameter (take the largest reading).",
+  "Depth rod: depth, held straight.",
+  "V = π(d/2)²h, with d and h in cm."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "dr": "48.3*cos(ang)",
+  "hr": "72.6/cos(rt)",
+  "vol": "3.14159*(dr/20)*(dr/20)*(hr/10)",
+  "vw": "3.14159*(dr/10)*(dr/10)*(hr/10)"
+ }
+}

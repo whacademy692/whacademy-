@@ -1,0 +1,348 @@
+{
+ "id": "g9-phys-c1-exp-cyl-stone",
+ "title": "Volume of a stone by displacement",
+ "summary": "Water pushed aside equals the submerged volume.",
+ "alt": "Volume of a stone by displacement: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "dep",
+   "label": "Lowering the object (%)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 0,
+   "role": "warm"
+  },
+  {
+   "id": "ob",
+   "label": "Object",
+   "type": "choice",
+   "default": 0,
+   "role": "warm",
+   "options": [
+    {
+     "value": 0,
+     "label": "Stone"
+    },
+    {
+     "value": 1,
+     "label": "Sugar cube (dissolves)"
+    },
+    {
+     "value": 2,
+     "label": "Cork + sinker"
+    }
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "type": "cylinder",
+   "x": 3,
+   "y": 1.2,
+   "w": 3.4,
+   "h": 10,
+   "vmax": 100,
+   "level": "if(ob==1,50+31*sub*(1-clamp((frac-0.85)/0.15,0,1)),v2)",
+   "stone": "frac"
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    9
+   ],
+   "text": "V₁ = 50 cm³",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    7.4
+   ],
+   "text": "V₂ = {{v2|int}} cm³{{if ob==1| ?|}}",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    5.8
+   ],
+   "text": "V = V₂ − V₁ = {{v2-50|int}} cm³",
+   "role": "main",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    4
+   ],
+   "text": "{{if ob==1|sugar dissolves: wrong method!|}}",
+   "role": "no",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    2.8
+   ],
+   "text": "{{if ob==2|cork floats: needs a sinker|}}",
+   "role": "no",
+   "size": "s"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Put about 50 cm³ of water in the cylinder and read V1 at eye level.",
+   "actions": [
+    {
+     "set": {
+      "ob": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "dep": 0
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Tie the stone with a thin thread. Tilt the cylinder slightly and lower the stone slowly so no water splashes.",
+   "actions": [
+    {
+     "tween": {
+      "dep": 40
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Make sure the stone is completely under water, not touching the walls, with no bubbles.",
+   "actions": [
+    {
+     "tween": {
+      "dep": 100
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Read V2.",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Volume of stone V = V2 − V1.",
+   "actions": []
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Stone only partly under water. **What happens:** volume too small. **Do this:** immerse fully.",
+   "actions": [
+    {
+     "tween": {
+      "dep": 65
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Dropping the stone. **What happens:** too small and unsafe. **Do this:** lower by thread.",
+   "actions": [
+    {
+     "tween": {
+      "dep": 100
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Writing V2 as the volume of the stone. **What happens:** 81 instead of 31 cm³. **Do this:** subtract V1.",
+   "actions": [
+    {
+     "tween": {
+      "dep": 100
+     },
+     "at": 0,
+     "dur": 700
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Mistake 4",
+   "text": "**Wrong:** Using this for sugar or salt. **What happens:** meaningless. **Do this:** use for insoluble solids that sink.",
+   "actions": [
+    {
+     "set": {
+      "ob": 1
+     },
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "V₁",
+   "value": "50 cm³",
+   "role": "main"
+  },
+  {
+   "label": "Level now",
+   "value": "{{v2|int}} cm³",
+   "role": "water"
+  },
+  {
+   "label": "Volume of object",
+   "value": "{{v2-50|int}} cm³",
+   "role": "ans"
+  },
+  {
+   "label": "Density = 82.72 ÷ V",
+   "value": "{{if sub>0.99|2.67|…}} g/cm³",
+   "role": "main"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Predict",
+   "prompt": "V₁ = 50 cm³ and the stone has volume 31 cm³. Predict V₂ (cm³).",
+   "answer": 81,
+   "hint": "Water rises by the stone volume.",
+   "explain": "50 + 31 = 81 cm³.",
+   "tolerance": 0,
+   "unit": "cm³"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "V₁ = 42 cm³ and V₂ = 73 cm³. Volume of the object (cm³)?",
+   "answer": 31,
+   "hint": "Subtract.",
+   "explain": "73 − 42 = 31 cm³.",
+   "tolerance": 0,
+   "unit": "cm³"
+  }
+ ],
+ "takeaways": [
+  "Volume of a solid = V₂ − V₁.",
+  "The solid must be fully under water and must not dissolve."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "frac": "clamp(dep/100,0,1)",
+  "sub": "clamp((frac-0.4)/0.45,0,1)",
+  "v2": "50+31*sub"
+ }
+}

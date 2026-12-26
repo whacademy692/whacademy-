@@ -1,0 +1,311 @@
+{
+ "id": "g9-phys-c1-exp-reaction",
+ "title": "Catch the falling ruler",
+ "summary": "Human reaction causes random error.",
+ "alt": "Catch the falling ruler: animated drawing with controls.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   16
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "ratio": 1.3333,
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#475569",
+   "text": "Structure.",
+   "legend": false
+  },
+  "body": {
+   "label": "Object",
+   "color": "#64748b",
+   "text": "Object.",
+   "legend": false
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "Highlight.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Wrong / warning",
+   "color": "#e11d48",
+   "text": "Wrong / warning.",
+   "legend": false
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#b45309",
+   "text": "Answer.",
+   "legend": false
+  },
+  "water": {
+   "label": "Water / flow",
+   "color": "#0e7c86",
+   "text": "Water / flow.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "Comparison.",
+   "legend": false
+  },
+  "main": {
+   "label": "Main",
+   "color": "#1f3a5f",
+   "text": "Main.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "d",
+   "label": "Distance the ruler fell (cm)",
+   "type": "number",
+   "min": 2,
+   "max": 30,
+   "step": 0.5,
+   "default": 19,
+   "role": "warm",
+   "unit": "cm"
+  },
+  {
+   "id": "tt",
+   "label": "Your reaction time in trials",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "default": 1,
+   "role": "warm",
+   "hidden": true
+  }
+ ],
+ "shapes": [
+  {
+   "type": "rect",
+   "x": 5,
+   "y": "11.5-d*0.3-9",
+   "w": 1,
+   "h": 9,
+   "role": "warm",
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    5.5,
+    "11.5-d*0.3-9.6"
+   ],
+   "text": "0 cm end",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "segment",
+   "from": [
+    3,
+    11.5
+   ],
+   "to": [
+    5,
+    11.5
+   ],
+   "role": "body",
+   "strokeWidth": 7
+  },
+  {
+   "type": "text",
+   "at": [
+    2.6,
+    12.4
+   ],
+   "text": "start line",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "segment",
+   "from": [
+    5,
+    11.5
+   ],
+   "to": [
+    7,
+    11.5
+   ],
+   "role": "ghost",
+   "strokeWidth": 1,
+   "dash": true
+  },
+  {
+   "type": "vector",
+   "from": [
+    7.4,
+    11.5
+   ],
+   "to": [
+    7.4,
+    "11.5-d*0.3"
+   ],
+   "role": "no",
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    9.8,
+    "11.5-d*0.15"
+   ],
+   "text": "fell {{d|=1}} cm",
+   "role": "no",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "at": [
+    11.5,
+    4
+   ],
+   "text": "t = √(2d ÷ g)",
+   "role": "main",
+   "size": "s"
+  },
+  {
+   "type": "text",
+   "at": [
+    11.5,
+    2.7
+   ],
+   "text": "t = {{tr|=2}} s",
+   "role": "ans",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Step 1",
+   "text": "Partner holds the rule with 0 cm level with your open finger and thumb.",
+   "actions": [
+    {
+     "tween": {
+      "d": 2
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2",
+   "text": "Without warning the partner lets go. Catch it as fast as you can.",
+   "actions": [
+    {
+     "tween": {
+      "d": 19
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3",
+   "text": "Read the distance fallen. Repeat five times and average.",
+   "actions": [
+    {
+     "tween": {
+      "d": 19
+     },
+     "at": 0,
+     "dur": 900
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 4",
+   "text": "Use t = √(2d ÷ g) with g = 9.8 m/s² (🔷 extension).",
+   "actions": []
+  },
+  {
+   "id": "s5",
+   "title": "Step 5",
+   "text": "Comparison: try to stop a digital stopwatch exactly at 5.00 s five times and note how much you miss.",
+   "actions": []
+  },
+  {
+   "id": "m1",
+   "title": "Mistake 1",
+   "text": "**Wrong:** Guessing when the partner will drop. **What happens:** time looks too short. **Do this:** partner gives no warning.",
+   "actions": []
+  },
+  {
+   "id": "m2",
+   "title": "Mistake 2",
+   "text": "**Wrong:** Using cm in the formula with g = 9.8 m/s². **What happens:** t 10 times too big. **Do this:** convert cm to m.",
+   "actions": []
+  },
+  {
+   "id": "m3",
+   "title": "Mistake 3",
+   "text": "**Wrong:** Believing 0.01 s digits from hand timing. **What happens:** false precision. **Do this:** repeat and average.",
+   "actions": []
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Distance d",
+   "value": "{{d|=1}} cm",
+   "role": "main"
+  },
+  {
+   "label": "Reaction time",
+   "value": "{{tr|=2}} s",
+   "role": "ans"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The rule falls 19 cm. Reaction time in s (g = 9.8)?",
+   "answer": 0.2,
+   "hint": "Change cm to m: 0.19 m.",
+   "explain": "t = √(2 × 0.19 ÷ 9.8) = 0.197 ≈ 0.20 s.",
+   "tolerance": 0.01,
+   "unit": "s"
+  }
+ ],
+ "takeaways": [
+  "Human reaction is about 0.2 s: this is a random error.",
+  "Repeat and take the mean."
+ ],
+ "notes": [
+  "ILLUSTRATIVE teaching model, not to scale."
+ ],
+ "derived": {
+  "tr": "sqrt(2*(d/100)/9.8)"
+ }
+}
