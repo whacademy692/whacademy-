@@ -46,7 +46,7 @@
     window.WHA_Scope.allowedSubjects(scope, window.WHA_ANIMS).forEach(function (subj) {
       (subj.chapters || []).forEach(function (ch) {
         (ch.animations || []).forEach(function (a) {
-          if (a.id === id) hit = { anim: a, chapter: ch, subjectName: subj.name, classLevel: scope.classLevel };
+          if (a.id === id) hit = { anim: a, chapter: ch, subjectKey: subj.key, subjectName: subj.name, classLevel: scope.classLevel };
         });
       });
     });
@@ -74,7 +74,7 @@
 
   function showQuestion(found) {
     var a = found.anim, sec = sectionOf(found);
-    if (backEl && sec) backEl.setAttribute('href', 'animations.html#' + found.chapter.n + '-' + encodeURIComponent(sec.key));
+    if (backEl && sec) backEl.setAttribute('href', 'animations.html#' + found.chapter.n + '-' + encodeURIComponent(sec.key) + '@' + found.subjectKey);
     if (!qBox) return;
     if (!(a.question && a.label)) { qBox.hidden = true; return; }
     T(qLabel, a.label);

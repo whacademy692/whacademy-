@@ -224,7 +224,7 @@
 
   function selectTab(n, key, refocus) {
     tabState[n] = key;
-    try { history.replaceState(null, '', '#' + n + '-' + key); } catch (e) { /* ignore */ }
+    try { history.replaceState(null, '', '#' + n + '-' + key + (openCh && openCh.key ? '@' + openCh.key : '')); } catch (e) { /* ignore */ }
     if (refocus) focusTab = [n, key];
     render();
   }
@@ -253,9 +253,12 @@
   function openChapter(key, n) {
     openCh = { key: key, n: n };
     var sec = tabState[n];
-    try { history.replaceState(null, '', '#' + n + (sec ? '-' + sec : '')); } catch (e) { /* ignore */ }
+    try { history.replaceState(null, '', '#' + n + (sec ? '-' + sec : '') + '@' + key); } catch (e) { /* ignore */ }
     render();
-    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* ignore */ }
+    // another subject's chapter grid can sit above the opened chapter: go to the chapter, not to the page top
+    var head = document.querySelector('#anim-grid .anim-chapterhead');
+    var y = head ? Math.max(0, head.closest('.subject-group').getBoundingClientRect().top + window.pageYOffset - 72) : 0;
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { /* ignore */ }
   }
   function closeChapter() {
     openCh = null;
@@ -413,10 +416,13 @@
   /** "#7-7.1" → open chapter 7 on tab 7.1 (so "Back" from the player lands right). */
   function readHash() {
     var h = window.location.hash || '';
-    var m = /^#(\d+)-(.+)$/.exec(h);
-    if (m) { var n = parseInt(m[1], 10); tabState[n] = decodeURIComponent(m[2]); openCh = { key: null, n: n, sec: tabState[n] }; return; }
-    var m2 = /^#(\d+)$/.exec(h);
-    if (m2) { openCh = { key: null, n: parseInt(m2[1], 10) }; return; }
+    var m = /^#(\d+)(?:-([^@]+))?(?:@([a-z]+))?$/.exec(h);   // "@phys" = which subject's chapter (two subjects share chapter numbers)
+    if (m) {
+      var n = parseInt(m[1], 10), sec = m[2] ? decodeURIComponent(m[2]) : undefined;
+      if (sec) tabState[n] = sec;
+      openCh = { key: m[3] || null, n: n, sec: sec };
+      return;
+    }
     openCh = null;
   }
 
