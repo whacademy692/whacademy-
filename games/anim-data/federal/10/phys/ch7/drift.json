@@ -1,0 +1,492 @@
+{
+ "id": "g10-phys-c7-drift",
+ "title": "What moves in a wire?",
+ "summary": "Close the key and watch: electrons that only wobbled now drift from minus to plus. Current is the same all round the loop.",
+ "alt": "A loop with a cell, a key and a lamp. Dots show electrons.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   13
+  ],
+  "y": [
+   0,
+   10
+  ],
+  "ratio": 1.3,
+  "pad": 6
+ },
+ "roles": {
+  "wire": {
+   "label": "Wire",
+   "color": "#475569",
+   "text": "Wires, components and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Electrons",
+   "color": "#0e7c86",
+   "text": "Electrons moving from minus to plus.",
+   "legend": true
+  },
+  "cur": {
+   "label": "Current",
+   "color": "#dc2626",
+   "text": "Current and ammeter reading.",
+   "legend": true
+  },
+  "volt": {
+   "label": "Voltage",
+   "color": "#7c3aed",
+   "text": "Potential difference.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Warning",
+   "color": "#e11d48",
+   "text": "Wrong or dangerous.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "key",
+   "label": "Key",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Open"
+    },
+    {
+     "value": 1,
+     "label": "Closed"
+    }
+   ]
+  },
+  {
+   "id": "V",
+   "label": "Voltage (V)",
+   "type": "number",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5,
+   "default": 1.5,
+   "role": "volt"
+  },
+  {
+   "id": "tt",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "polyline",
+   "id": "po1",
+   "role": "wire",
+   "pts": [
+    [
+     5.5,
+     7.4
+    ],
+    [
+     1.2,
+     7.4
+    ],
+    [
+     1.2,
+     5.5
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "po2",
+   "role": "wire",
+   "pts": [
+    [
+     1.2,
+     3.9
+    ],
+    [
+     1.2,
+     2.0
+    ],
+    [
+     5.1,
+     2.0
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "polyline",
+   "id": "po3",
+   "role": "wire",
+   "pts": [
+    [
+     6.3,
+     2.0
+    ],
+    [
+     10.2,
+     2.0
+    ],
+    [
+     10.2,
+     7.4
+    ],
+    [
+     5.9,
+     7.4
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "repeat",
+   "id": "re4",
+   "role": "flow",
+   "count": 28,
+   "template": {
+    "type": "point",
+    "id": "dot3",
+    "at": [
+     "(if(mod(i*1.0286+(key*V*1.1*tt),28.8000)<9.0,1.2+mod(i*1.0286+(key*V*1.1*tt),28.8000),if(mod(i*1.0286+(key*V*1.1*tt),28.8000)<14.4,10.2,if(mod(i*1.0286+(key*V*1.1*tt),28.8000)<23.4,10.2-(mod(i*1.0286+(key*V*1.1*tt),28.8000)-14.4),1.2))))+(0.13*(1-key)+0.05)*sin(i*97+tt*700)",
+     "(if(mod(i*1.0286+(key*V*1.1*tt),28.8000)<9.0,7.4,if(mod(i*1.0286+(key*V*1.1*tt),28.8000)<14.4,7.4-(mod(i*1.0286+(key*V*1.1*tt),28.8000)-9.0),if(mod(i*1.0286+(key*V*1.1*tt),28.8000)<23.4,2.0,2.0+(mod(i*1.0286+(key*V*1.1*tt),28.8000)-23.4)))))+(0.13*(1-key)+0.05)*cos(i*53+tt*560)"
+    ],
+    "r": 4,
+    "role": "flow"
+   },
+   "as": "i"
+  },
+  {
+   "type": "segment",
+   "id": "se5",
+   "role": "wire",
+   "from": [
+    5.5,
+    6.7
+   ],
+   "to": [
+    5.5,
+    8.1
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "se6",
+   "role": "wire",
+   "from": [
+    5.9,
+    7.050000000000001
+   ],
+   "to": [
+    5.9,
+    7.75
+   ],
+   "strokeWidth": 8
+  },
+  {
+   "type": "text",
+   "id": "te7",
+   "role": "cur",
+   "at": [
+    4.9,
+    8.15
+   ],
+   "text": "+",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te8",
+   "role": "wire",
+   "at": [
+    6.5,
+    8.15
+   ],
+   "text": "−",
+   "size": "l",
+   "bold": true
+  },
+  {
+   "type": "circle",
+   "id": "ci9",
+   "role": "wire",
+   "c": [
+    1.2,
+    5.5
+   ],
+   "r": 0.12,
+   "strokeWidth": 3
+  },
+  {
+   "type": "circle",
+   "id": "ci10",
+   "role": "wire",
+   "c": [
+    1.2,
+    3.9
+   ],
+   "r": 0.12,
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "se11",
+   "role": "wire",
+   "from": [
+    1.2,
+    5.5
+   ],
+   "to": [
+    "1.2-0.9*(1-key)",
+    "3.9+0.45*(1-key)"
+   ],
+   "strokeWidth": 4
+  },
+  {
+   "type": "circle",
+   "id": "ci12",
+   "role": "warm",
+   "c": [
+    5.7,
+    2.0
+   ],
+   "r": 0.6,
+   "strokeWidth": 3
+  },
+  {
+   "type": "segment",
+   "id": "se13",
+   "role": "warm",
+   "from": [
+    5.28,
+    1.58
+   ],
+   "to": [
+    6.12,
+    2.42
+   ],
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "se14",
+   "role": "warm",
+   "from": [
+    5.28,
+    2.42
+   ],
+   "to": [
+    6.12,
+    1.58
+   ],
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "ci15",
+   "role": "warm",
+   "c": [
+    5.7,
+    2.0
+   ],
+   "r": "0.9+0.25*V",
+   "strokeWidth": 1,
+   "visible": "key>0.5",
+   "fill": "warm",
+   "fillOpacity": 0.18
+  },
+  {
+   "type": "text",
+   "id": "te16",
+   "role": "flow",
+   "at": [
+    5.7,
+    5.3
+   ],
+   "text": "electrons drift − to +",
+   "size": "l",
+   "bold": true,
+   "visible": "key>0.5"
+  },
+  {
+   "type": "text",
+   "id": "te17",
+   "role": "cur",
+   "at": [
+    5.7,
+    4.2
+   ],
+   "text": "current is taken + to −",
+   "size": "s",
+   "bold": true,
+   "visible": "key>0.5"
+  },
+  {
+   "type": "text",
+   "id": "te18",
+   "role": "wire",
+   "at": [
+    5.7,
+    4.8
+   ],
+   "text": "random motion, no current",
+   "size": "l",
+   "bold": true,
+   "visible": "key<0.5"
+  },
+  {
+   "type": "text",
+   "id": "te19",
+   "role": "wire",
+   "at": [
+    5.7,
+    0.7
+   ],
+   "text": "key is on the left side",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "The key is open. Are the free electrons at rest? Look at the dots.",
+   "actions": [
+    {
+     "set": {
+      "key": 0,
+      "V": 1.5
+     },
+     "at": 0
+    },
+    {
+     "startClock": "tt",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Close the key",
+   "text": "An electric field sets up almost at once all along the wire, so the lamp lights immediately. The electrons themselves drift slowly.",
+   "actions": [
+    {
+     "set": {
+      "key": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Double the voltage",
+   "text": "At 3 V the drift is twice as fast as at 1.5 V, so the current is twice as large.",
+   "actions": [
+    {
+     "set": {
+      "V": 3
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Direction",
+   "text": "Electrons drift from the − terminal to the + terminal. Conventional current is taken the opposite way.",
+   "actions": []
+  }
+ ],
+ "formulas": [],
+ "readouts": [
+  {
+   "label": "key (1 = closed)",
+   "value": "{{key|0}}",
+   "role": "warm"
+  },
+  {
+   "label": "drift compared with 1.5 V",
+   "value": "{{key*V/1.5|2}}",
+   "role": "flow"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "With the key open, what do the free electrons do?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Stay completely at rest"
+    },
+    {
+     "id": "b",
+     "label": "Move randomly with no net flow"
+    },
+    {
+     "id": "c",
+     "label": "Drift towards the positive side"
+    }
+   ],
+   "answer": "b",
+   "hint": "Think before you move a control.",
+   "explain": "They move randomly; equal numbers cross each section both ways."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The voltage is raised from 1.5 V to 3 V. How many times larger is the drift speed?",
+   "answer": 2,
+   "tolerance": 0.05,
+   "unit": "",
+   "hint": "Current is proportional to voltage.",
+   "explain": "Twice the p.d. gives twice the current and twice the drift speed."
+  }
+ ],
+ "takeaways": [
+  "No closed path, no current.",
+  "Electrons drift from − to +; conventional current is taken from + to −.",
+  "Current is not used up in the lamp."
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "id": "g10-phys-c7-acdc",
+ "title": "Direct and alternating current",
+ "summary": "Compare a steady d.c., a varying d.c. and an a.c. Watch the electrons and the current–time graph together.",
+ "alt": "A loop with a source and moving electrons above a graph of current against time.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   13
+  ],
+  "y": [
+   0,
+   13
+  ],
+  "ratio": 1.0,
+  "pad": 6
+ },
+ "roles": {
+  "wire": {
+   "label": "Wire",
+   "color": "#475569",
+   "text": "Wires, components and frames.",
+   "legend": false
+  },
+  "flow": {
+   "label": "Electrons",
+   "color": "#0e7c86",
+   "text": "Electrons moving from minus to plus.",
+   "legend": true
+  },
+  "cur": {
+   "label": "Current",
+   "color": "#dc2626",
+   "text": "Current and ammeter reading.",
+   "legend": true
+  },
+  "volt": {
+   "label": "Voltage",
+   "color": "#7c3aed",
+   "text": "Potential difference.",
+   "legend": true
+  },
+  "warm": {
+   "label": "Highlight",
+   "color": "#d97706",
+   "text": "The thing to watch.",
+   "legend": false
+  },
+  "ok": {
+   "label": "Correct",
+   "color": "#16a34a",
+   "text": "Correct.",
+   "legend": false
+  },
+  "no": {
+   "label": "Warning",
+   "color": "#e11d48",
+   "text": "Wrong or dangerous.",
+   "legend": false
+  },
+  "ghost": {
+   "label": "Comparison",
+   "color": "#94a3b8",
+   "text": "A comparison.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "kind",
+   "label": "Type",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    {
+     "value": 0,
+     "label": "Steady d.c."
+    },
+    {
+     "value": 1,
+     "label": "Varying d.c."
+    },
+    {
+     "value": 2,
+     "label": "Alternating"
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "label": "Frequency (Hz, slow motion)",
+   "type": "number",
+   "min": 0.2,
+   "max": 1,
+   "step": 0.2,
+   "default": 0.4,
+   "role": "warm"
+  },
+  {
+   "id": "tt",
+   "label": "time",
+   "type": "clock",
+   "min": 0,
+   "max": 600,
+   "step": 0.01,
+   "default": 0,
+   "speed": 1,
+   "loop": "repeat",
+   "hidden": true,
+   "auto": true
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "polyline",
+   "id": "po20",
+   "role": "wire",
+   "pts": [
+    [
+     1.2,
+     10.4
+    ],
+    [
+     1.2,
+     8.6
+    ],
+    [
+     10.2,
+     8.6
+    ],
+    [
+     10.2,
+     11.4
+    ],
+    [
+     1.2,
+     11.4
+    ],
+    [
+     1.2,
+     10.4
+    ]
+   ],
+   "strokeWidth": 3
+  },
+  {
+   "type": "repeat",
+   "id": "re21",
+   "role": "flow",
+   "count": 24,
+   "template": {
+    "type": "point",
+    "id": "dot20",
+    "at": [
+     "if(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)<9.0,1.2+mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000),if(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)<11.8,10.2,if(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)<20.8,10.2-(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)-11.8),1.2)))",
+     "if(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)<9.0,11.4,if(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)<11.8,11.4-(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)-9.0),if(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)<20.8,8.6,8.6+(mod(i*0.9833+(if(kind<0.5, 2*tt, if(kind<1.5, 2*tt+sin(360*f*tt)/(6.2832*f), -2*cos(360*f*tt)/(6.2832*f)))),23.6000)-20.8))))"
+    ],
+    "r": 4,
+    "role": "flow"
+   },
+   "as": "i"
+  },
+  {
+   "type": "rect",
+   "id": "re22",
+   "role": "wire",
+   "x": 4.7,
+   "y": 8.25,
+   "w": 2,
+   "h": 0.7,
+   "strokeWidth": 3
+  },
+  {
+   "type": "rect",
+   "id": "re23",
+   "role": "warm",
+   "x": 4.7,
+   "y": 11.0,
+   "w": 2,
+   "h": 0.8,
+   "strokeWidth": 3,
+   "fill": "warm",
+   "fillOpacity": 0.25
+  },
+  {
+   "type": "text",
+   "id": "te24",
+   "role": "warm",
+   "at": [
+    5.7,
+    12.2
+   ],
+   "text": "source",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "segment",
+   "id": "se25",
+   "role": "wire",
+   "from": [
+    1.6,
+    3.6
+   ],
+   "to": [
+    11.6,
+    3.6
+   ],
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "se26",
+   "role": "wire",
+   "from": [
+    1.6,
+    0.6
+   ],
+   "to": [
+    1.6,
+    7.0
+   ],
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "te27",
+   "role": "wire",
+   "at": [
+    11.2,
+    3.1
+   ],
+   "text": "time",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "te28",
+   "role": "wire",
+   "at": [
+    2.9,
+    7.3
+   ],
+   "text": "current I",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "id": "pl29",
+   "role": "cur",
+   "fn": "3.6+1.0*(if(kind<0.5, 2, if(kind<1.5, 2+cos(360*f*((x-1.6)/2)), 2*sin(360*f*((x-1.6)/2)))))",
+   "domain": [
+    1.6,
+    11.4
+   ],
+   "samples": 240,
+   "strokeWidth": 4
+  },
+  {
+   "type": "point",
+   "id": "po30",
+   "role": "warm",
+   "at": [
+    "1.6+2*mod(tt,4.9)",
+    "3.6+1.0*(if(kind<0.5, 2, if(kind<1.5, 2+cos(360*f*mod(tt,4.9)), 2*sin(360*f*mod(tt,4.9)))))"
+   ],
+   "r": 7
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Steady d.c.",
+   "text": "A dry cell gives a current of fixed size in one direction.",
+   "actions": [
+    {
+     "set": {
+      "kind": 0
+     },
+     "at": 0
+    },
+    {
+     "startClock": "tt",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Varying d.c.",
+   "text": "The size changes but the graph stays above the time axis, so the direction never changes.",
+   "actions": [
+    {
+     "set": {
+      "kind": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Alternating current",
+   "text": "The graph crosses the axis: the electrons move to and fro. Below the axis means reversed direction.",
+   "actions": [
+    {
+     "set": {
+      "kind": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Mains supply",
+   "text": "In Pakistan the mains frequency is 50 Hz. The picture here is in slow motion.",
+   "actions": []
+  }
+ ],
+ "formulas": [],
+ "readouts": [
+  {
+   "label": "current now (units)",
+   "value": "{{if(kind<0.5, 2, if(kind<1.5, 2+cos(360*f*mod(tt,4.9)), 2*sin(360*f*mod(tt,4.9))))|1}}",
+   "role": "cur"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "The mains frequency is 50 Hz. How many times does the current reverse in one second?",
+   "answer": 100,
+   "tolerance": 0,
+   "unit": "",
+   "hint": "There are two reversals in every cycle.",
+   "explain": "50 cycles each second × 2 = 100 reversals."
+  }
+ ],
+ "takeaways": [
+  "d.c. flows one way only, even if its size changes.",
+  "a.c. reverses its direction again and again.",
+  "50 Hz means 100 reversals each second."
+ ]
+}
