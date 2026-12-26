@@ -1,0 +1,327 @@
+{
+ "id": "g9-phys-c4-tilt",
+ "title": "When will it topple?",
+ "summary": "Base width and height of the CG both decide toppling.",
+ "alt": "Base width and height of the CG both decide toppling.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   -4.5,
+   11
+  ],
+  "y": [
+   0,
+   13
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "b",
+   "label": "Base width b",
+   "type": "number",
+   "min": 0.2,
+   "max": 1,
+   "step": 0.1,
+   "default": 0.4,
+   "unit": "m"
+  },
+  {
+   "id": "h",
+   "label": "Height h",
+   "type": "number",
+   "min": 0.2,
+   "max": 1.6,
+   "step": 0.1,
+   "default": 1.2,
+   "unit": "m"
+  },
+  {
+   "id": "th",
+   "label": "Tilt angle",
+   "type": "number",
+   "min": 0,
+   "max": 80,
+   "step": 0.5,
+   "default": 0,
+   "unit": "°"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "g",
+   "role": "soft",
+   "strokeWidth": 2,
+   "from": [
+    2,
+    1.5
+   ],
+   "to": [
+    10,
+    1.5
+   ]
+  },
+  {
+   "type": "segment",
+   "id": "plat",
+   "role": "wall",
+   "strokeWidth": 5,
+   "from": [
+    2,
+    1.5
+   ],
+   "to": [
+    "2+8*cos(th)",
+    "1.5+8*sin(th)"
+   ]
+  },
+  {
+   "type": "polygon",
+   "id": "blk",
+   "pts": [
+    [
+     "2+3*cos(th)+(0)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))-(0)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))",
+     "1.5+3*sin(th)+(0)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))+(0)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))"
+    ],
+    [
+     "2+3*cos(th)+(4*b)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))-(0)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))",
+     "1.5+3*sin(th)+(4*b)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))+(0)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))"
+    ],
+    [
+     "2+3*cos(th)+(4*b)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))-(4*h)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))",
+     "1.5+3*sin(th)+(4*b)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))+(4*h)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))"
+    ],
+    [
+     "2+3*cos(th)+(0)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))-(4*h)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))",
+     "1.5+3*sin(th)+(0)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))+(4*h)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))"
+    ]
+   ],
+   "role": "dist",
+   "fill": "dist",
+   "fillOpacity": 0.3,
+   "strokeWidth": 2
+  },
+  {
+   "type": "circle",
+   "id": "cg",
+   "c": [
+    "2+3*cos(th)+(2*b)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))-(2*h)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))",
+    "1.5+3*sin(th)+(2*b)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))+(2*h)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))"
+   ],
+   "r": 0.25,
+   "role": "amb",
+   "strokeWidth": 2,
+   "fill": "amb",
+   "fillOpacity": 1
+  },
+  {
+   "type": "segment",
+   "id": "pl",
+   "role": "no",
+   "strokeWidth": 2,
+   "from": [
+    "2+3*cos(th)+(2*b)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))-(2*h)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))",
+    "1.5+3*sin(th)+(2*b)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))+(2*h)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))"
+   ],
+   "to": [
+    "2+3*cos(th)+(2*b)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))-(2*h)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))",
+    "1.5+3*sin(th)+(2*b)*sin(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))+(2*h)*cos(th+if(th>atan(b/h),min(45,(th-atan(b/h))*6),0))-3.5"
+   ],
+   "dashed": true
+  },
+  {
+   "type": "text",
+   "id": "lim",
+   "at": [
+    3,
+    12
+   ],
+   "text": "topples past {{atan(b/h)|1}}°",
+   "role": "no",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "now",
+   "at": [
+    3,
+    10.8
+   ],
+   "text": "tilt {{th|1}}°",
+   "role": "wall",
+   "size": "m",
+   "bold": false
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "Block A is 0.4 m wide and 1.2 m tall. Block B is 0.8 m wide and 0.4 m tall. Which topples first as the board tilts?",
+   "actions": [
+    {
+     "set": {
+      "b": 0.4,
+      "h": 1.2,
+      "th": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Tall block",
+   "text": "The plumb line from the CG leaves the base at **18.4°** and the block topples.",
+   "actions": [
+    {
+     "set": {
+      "b": 0.4,
+      "h": 1.2,
+      "th": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 30
+     },
+     "at": 300,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Low wide block",
+   "text": "This one holds until **63.4°** (if it does not slide).",
+   "actions": [
+    {
+     "set": {
+      "b": 0.8,
+      "h": 0.4,
+      "th": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "th": 55
+     },
+     "at": 300,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Your turn",
+   "text": "What ratio \\(b/h\\) just survives a 40° tilt?",
+   "actions": [
+    {
+     "set": {
+      "b": 0.8,
+      "h": 0.9,
+      "th": 40
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Toppling limit",
+   "tex": "\\tan\\theta = b/h",
+   "text": "Uniform block, no sliding."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which topples first?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The tall narrow block"
+    },
+    {
+     "id": "b",
+     "label": "The low wide block"
+    },
+    {
+     "id": "c",
+     "label": "Both together"
+    }
+   ],
+   "answer": "a",
+   "explain": "Its weight line leaves the base at a smaller angle.",
+   "hint": "Think about it, then check."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "What is the smallest b ÷ h (2 decimals) that survives a 40° tilt?",
+   "answer": 0.84,
+   "explain": "tan 40° = 0.84.",
+   "hint": "tan θ = b ÷ h",
+   "unit": "",
+   "tolerance": 0.006
+  }
+ ],
+ "takeaways": [
+  "A low CG and a wide base give a more stable body."
+ ],
+ "readouts": [],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "id": "g9-phys-c4-hammer",
+ "title": "Thrown hammer and its centre of mass",
+ "summary": "The centre of mass, not the handle, follows the simple curve.",
+ "alt": "The centre of mass, not the handle, follows the simple curve.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   -1.2,
+   16
+  ],
+  "y": [
+   -1.5,
+   9
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "Throw speed",
+   "type": "number",
+   "min": 5,
+   "max": 12,
+   "step": 1,
+   "default": 8,
+   "unit": "m/s"
+  },
+  {
+   "id": "a",
+   "label": "Throw angle",
+   "type": "number",
+   "min": 30,
+   "max": 60,
+   "step": 5,
+   "default": 45,
+   "unit": "°"
+  },
+  {
+   "id": "spin",
+   "label": "Spins each second",
+   "type": "number",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "unit": ""
+  },
+  {
+   "id": "t",
+   "label": "Part of the flight",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "unit": ""
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "g",
+   "role": "soft",
+   "strokeWidth": 2,
+   "from": [
+    -1,
+    0
+   ],
+   "to": [
+    15.5,
+    0
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "pcm",
+   "x": "v*cos(a)*u",
+   "y": "v*sin(a)*u-4.9*u^2",
+   "var": "u",
+   "domain": [
+    0,
+    "(t*(2*v*sin(a)/9.8))"
+   ],
+   "role": "amb",
+   "strokeWidth": 3,
+   "visible": "t>0"
+  },
+  {
+   "type": "plot",
+   "id": "ph",
+   "x": "v*cos(a)*u+0.9*cos(360*spin*u)",
+   "y": "v*sin(a)*u-4.9*u^2+0.9*sin(360*spin*u)",
+   "var": "u",
+   "domain": [
+    0,
+    "(t*(2*v*sin(a)/9.8))"
+   ],
+   "role": "dist",
+   "strokeWidth": 2,
+   "visible": "t>0",
+   "samples": 300
+  },
+  {
+   "type": "segment",
+   "id": "handle",
+   "role": "wall",
+   "strokeWidth": 5,
+   "from": [
+    "v*cos(a)*(t*(2*v*sin(a)/9.8))",
+    "v*sin(a)*(t*(2*v*sin(a)/9.8))-4.9*(t*(2*v*sin(a)/9.8))^2"
+   ],
+   "to": [
+    "v*cos(a)*(t*(2*v*sin(a)/9.8))+0.9*cos(360*spin*(t*(2*v*sin(a)/9.8)))",
+    "v*sin(a)*(t*(2*v*sin(a)/9.8))-4.9*(t*(2*v*sin(a)/9.8))^2+0.9*sin(360*spin*(t*(2*v*sin(a)/9.8)))"
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "cm",
+   "c": [
+    "v*cos(a)*(t*(2*v*sin(a)/9.8))",
+    "v*sin(a)*(t*(2*v*sin(a)/9.8))-4.9*(t*(2*v*sin(a)/9.8))^2"
+   ],
+   "r": 0.28,
+   "role": "amb",
+   "strokeWidth": 2,
+   "fill": "amb",
+   "fillOpacity": 1
+  },
+  {
+   "type": "circle",
+   "id": "end",
+   "c": [
+    "v*cos(a)*(t*(2*v*sin(a)/9.8))+0.9*cos(360*spin*(t*(2*v*sin(a)/9.8)))",
+    "v*sin(a)*(t*(2*v*sin(a)/9.8))-4.9*(t*(2*v*sin(a)/9.8))^2+0.9*sin(360*spin*(t*(2*v*sin(a)/9.8)))"
+   ],
+   "r": 0.2,
+   "role": "dist",
+   "strokeWidth": 2,
+   "fill": "dist",
+   "fillOpacity": 1
+  },
+  {
+   "type": "text",
+   "id": "r",
+   "at": [
+    7,
+    8.2
+   ],
+   "text": "range {{v*v*sin(2*a)/9.8|2}} m   height {{(v*sin(a))^2/19.6|2}} m",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "ex",
+   "at": [
+    7,
+    -0.9
+   ],
+   "text": "handle drawn longer than real",
+   "role": "soft",
+   "size": "s",
+   "bold": false
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "The hammer spins as it flies. Which dot draws a smooth curve: the **centre of mass** (amber) or the **handle end** (teal)?",
+   "actions": [
+    {
+     "set": {
+      "v": 8,
+      "a": 45,
+      "spin": 2,
+      "t": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Watch",
+   "text": "The centre of mass follows a smooth parabola. The handle end draws loops around it.",
+   "actions": [
+    {
+     "set": {
+      "v": 8,
+      "a": 45,
+      "spin": 2,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Numbers",
+   "text": "At 8 m/s and 45° the range is 6.53 m and the greatest height is 1.63 m.",
+   "actions": [
+    {
+     "set": {
+      "v": 8,
+      "a": 45,
+      "spin": 2,
+      "t": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Your turn",
+   "text": "Keep 45°. Find the whole number speed that gives a range of 10.2 m.",
+   "actions": [
+    {
+     "set": {
+      "v": 8,
+      "a": 45,
+      "spin": 2,
+      "t": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Path of the centre of mass",
+   "tex": "x = v\\cos\\theta\\,t,\\quad y = v\\sin\\theta\\,t - 4.9t^2",
+   "text": "Air resistance ignored."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which dot traces a smooth parabola?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Centre of mass"
+    },
+    {
+     "id": "b",
+     "label": "Handle end"
+    },
+    {
+     "id": "c",
+     "label": "Both"
+    }
+   ],
+   "answer": "a",
+   "explain": "Only the centre of mass moves like a simple projectile.",
+   "hint": "Think about it, then check."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "At 45°, what speed (m/s, whole number) gives a range of about 10.2 m?",
+   "answer": 10,
+   "explain": "At 10 m/s the range is 10² ÷ 9.8 = 10.2 m.",
+   "hint": "Range = v² sin 2θ ÷ 9.8",
+   "unit": "m/s"
+  }
+ ],
+ "takeaways": [
+  "The centre of mass behaves as if all the weight acted there."
+ ],
+ "readouts": [],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}

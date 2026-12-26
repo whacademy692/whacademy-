@@ -1,0 +1,385 @@
+{
+ "id": "g9-phys-c4-seesaw",
+ "title": "Balance the seesaw",
+ "summary": "Equal weights are not needed. Equal moments are.",
+ "alt": "Equal weights are not needed. Equal moments are.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12
+  ],
+  "y": [
+   0,
+   10
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "W1",
+   "label": "Left weight W₁",
+   "type": "number",
+   "min": 100,
+   "max": 400,
+   "step": 10,
+   "default": 250,
+   "unit": "N"
+  },
+  {
+   "id": "d1",
+   "label": "Left distance d₁",
+   "type": "number",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 0.6,
+   "unit": "m"
+  },
+  {
+   "id": "W2",
+   "label": "Right weight W₂",
+   "type": "number",
+   "min": 100,
+   "max": 400,
+   "step": 10,
+   "default": 200,
+   "unit": "N"
+  },
+  {
+   "id": "d2",
+   "label": "Right distance d₂",
+   "type": "number",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1.5,
+   "unit": "m"
+  },
+  {
+   "id": "t",
+   "label": "Time",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.02,
+   "default": 1,
+   "unit": "s"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "ground",
+   "role": "soft",
+   "strokeWidth": 2,
+   "from": [
+    0.5,
+    2.2
+   ],
+   "to": [
+    11.5,
+    2.2
+   ]
+  },
+  {
+   "type": "polygon",
+   "id": "fulc",
+   "pts": [
+    [
+     6,
+     3.9
+    ],
+    [
+     5.2,
+     2.2
+    ],
+    [
+     6.8,
+     2.2
+    ]
+   ],
+   "role": "amb",
+   "fill": "amb",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2
+  },
+  {
+   "type": "segment",
+   "id": "beam",
+   "role": "wall",
+   "strokeWidth": 7,
+   "from": [
+    "6+(-5.2)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(0)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+    "4+(-5.2)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(0)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+   ],
+   "to": [
+    "6+(5.2)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(0)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+    "4+(5.2)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(0)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+   ]
+  },
+  {
+   "type": "polygon",
+   "id": "r1",
+   "pts": [
+    [
+     "6+(-d1*2.5-0.5)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(0.15)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+     "4+(-d1*2.5-0.5)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(0.15)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+    ],
+    [
+     "6+(-d1*2.5+0.5)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(0.15)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+     "4+(-d1*2.5+0.5)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(0.15)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+    ],
+    [
+     "6+(-d1*2.5+0.5)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(1.35)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+     "4+(-d1*2.5+0.5)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(1.35)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+    ],
+    [
+     "6+(-d1*2.5-0.5)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(1.35)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+     "4+(-d1*2.5-0.5)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(1.35)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+    ]
+   ],
+   "role": "dist",
+   "fill": "dist",
+   "fillOpacity": 0.45,
+   "strokeWidth": 2
+  },
+  {
+   "type": "polygon",
+   "id": "r2",
+   "pts": [
+    [
+     "6+(d2*2.5-0.5)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(0.15)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+     "4+(d2*2.5-0.5)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(0.15)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+    ],
+    [
+     "6+(d2*2.5+0.5)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(0.15)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+     "4+(d2*2.5+0.5)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(0.15)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+    ],
+    [
+     "6+(d2*2.5+0.5)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(1.35)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+     "4+(d2*2.5+0.5)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(1.35)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+    ],
+    [
+     "6+(d2*2.5-0.5)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)-(1.35)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)",
+     "4+(d2*2.5-0.5)*sin(clamp((W1*d1-W2*d2)/10,-15,15)*t)+(1.35)*cos(clamp((W1*d1-W2*d2)/10,-15,15)*t)"
+    ]
+   ],
+   "role": "ok",
+   "fill": "ok",
+   "fillOpacity": 0.45,
+   "strokeWidth": 2
+  },
+  {
+   "type": "text",
+   "id": "m1",
+   "at": [
+    3,
+    8.2
+   ],
+   "text": "{{W1|int}} × {{d1|2}} = {{W1*d1|int}} N m",
+   "role": "dist",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "m2",
+   "at": [
+    8.2,
+    8.2
+   ],
+   "text": "{{W2|int}} × {{d2|2}} = {{W2*d2|int}} N m",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "bal",
+   "at": [
+    6,
+    7.2
+   ],
+   "text": "BALANCED",
+   "role": "ok",
+   "size": "m",
+   "bold": true,
+   "visible": "abs(W1*d1-W2*d2)<0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "Kamil weighs 250 N and sits 0.60 m from the pivot. Where must Bilal (200 N) sit to balance him?",
+   "actions": [
+    {
+     "set": {
+      "W1": 250,
+      "d1": 0.6,
+      "W2": 200,
+      "d2": 1.5,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 1500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Balance",
+   "text": "Moments: \\(250 \\times 0.60 = 150 = 200 \\times 0.75\\). The beam is level.",
+   "actions": [
+    {
+     "set": {
+      "W1": 250,
+      "d1": 0.6,
+      "W2": 200,
+      "d2": 1.5,
+      "t": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "d2": 0.75
+     },
+     "at": 300,
+     "dur": 2000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Wrong idea",
+   "text": "Comparing weights only says the 250 N side must go down. With Bilal far out, the **lighter** side goes down.",
+   "actions": [
+    {
+     "set": {
+      "W1": 250,
+      "d1": 0.6,
+      "W2": 200,
+      "d2": 1.5,
+      "t": 1
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Your turn",
+   "text": "Now \\(W_2 = 300\\) N sits at 0.50 m. Find \\(d_1\\) for 250 N.",
+   "actions": [
+    {
+     "set": {
+      "W1": 250,
+      "d1": 1,
+      "W2": 300,
+      "d2": 0.5,
+      "t": 1
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Principle of moments",
+   "tex": "W_1 d_1 = W_2 d_2",
+   "text": "Anticlockwise moment = clockwise moment."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Where must the 200 N child sit (distance in m)?",
+   "answer": 0.75,
+   "explain": "250 × 0.6 = 200 × d, so d = 0.75 m.",
+   "hint": "Equate the two moments.",
+   "unit": "m"
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "300 N sits 0.50 m on the right. What distance (m) on the left balances it with 250 N?",
+   "answer": 0.6,
+   "explain": "300 × 0.5 = 250 × d, so d = 0.60 m.",
+   "hint": "Equate the two moments.",
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "A light child can balance a heavy one by sitting farther out."
+ ],
+ "readouts": [
+  {
+   "label": "Left moment (N m)",
+   "value": "{{W1*d1|int}}",
+   "role": "dist"
+  },
+  {
+   "label": "Right moment (N m)",
+   "value": "{{W2*d2|int}}",
+   "role": "ok"
+  }
+ ],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}

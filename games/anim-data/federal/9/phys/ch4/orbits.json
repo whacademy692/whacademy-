@@ -1,0 +1,384 @@
+{
+ "id": "g9-phys-c4-orbits",
+ "title": "Planet race",
+ "summary": "Farther planets move more slowly, not only on longer paths.",
+ "alt": "Farther planets move more slowly, not only on longer paths.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12
+  ],
+  "y": [
+   0,
+   13.6
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "yr",
+   "label": "Time in years",
+   "type": "number",
+   "min": 0,
+   "max": 2,
+   "step": 0.005,
+   "default": 0,
+   "unit": "yr"
+  },
+  {
+   "id": "same",
+   "label": "Wrong idea: same period for all",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "sun",
+   "c": [
+    6,
+    6.5
+   ],
+   "r": 0.55,
+   "role": "amb",
+   "strokeWidth": 2,
+   "fill": "amb",
+   "fillOpacity": 1
+  },
+  {
+   "type": "circle",
+   "id": "oMercury",
+   "c": [
+    6,
+    6.5
+   ],
+   "r": 1.3,
+   "role": "soft",
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "pMercury",
+   "c": [
+    "6+1.3*cos(if(same>0.5,360*yr,360*yr/0.241))",
+    "6.5+1.3*sin(if(same>0.5,360*yr,360*yr/0.241))"
+   ],
+   "r": 0.27,
+   "role": "no",
+   "strokeWidth": 2,
+   "fill": "no",
+   "fillOpacity": 1
+  },
+  {
+   "type": "circle",
+   "id": "oVenus",
+   "c": [
+    6,
+    6.5
+   ],
+   "r": 2.4,
+   "role": "soft",
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "pVenus",
+   "c": [
+    "6+2.4*cos(if(same>0.5,360*yr,360*yr/0.615))",
+    "6.5+2.4*sin(if(same>0.5,360*yr,360*yr/0.615))"
+   ],
+   "r": 0.27,
+   "role": "amb",
+   "strokeWidth": 2,
+   "fill": "amb",
+   "fillOpacity": 1
+  },
+  {
+   "type": "circle",
+   "id": "oEarth",
+   "c": [
+    6,
+    6.5
+   ],
+   "r": 3.6,
+   "role": "soft",
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "pEarth",
+   "c": [
+    "6+3.6*cos(if(same>0.5,360*yr,360*yr/1))",
+    "6.5+3.6*sin(if(same>0.5,360*yr,360*yr/1))"
+   ],
+   "r": 0.27,
+   "role": "dist",
+   "strokeWidth": 2,
+   "fill": "dist",
+   "fillOpacity": 1
+  },
+  {
+   "type": "circle",
+   "id": "oMars",
+   "c": [
+    6,
+    6.5
+   ],
+   "r": 5,
+   "role": "soft",
+   "strokeWidth": 1
+  },
+  {
+   "type": "circle",
+   "id": "pMars",
+   "c": [
+    "6+5*cos(if(same>0.5,360*yr,360*yr/1.88))",
+    "6.5+5*sin(if(same>0.5,360*yr,360*yr/1.88))"
+   ],
+   "r": 0.27,
+   "role": "ok",
+   "strokeWidth": 2,
+   "fill": "ok",
+   "fillOpacity": 1
+  },
+  {
+   "type": "text",
+   "id": "tMercury",
+   "at": [
+    3,
+    13
+   ],
+   "text": "Mercury 47.8 km/s",
+   "role": "no",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "tVenus",
+   "at": [
+    9,
+    13
+   ],
+   "text": "Venus 35.0 km/s",
+   "role": "amb",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "tEarth",
+   "at": [
+    3,
+    12.1
+   ],
+   "text": "Earth 29.8 km/s",
+   "role": "dist",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "tMars",
+   "at": [
+    9,
+    12.1
+   ],
+   "text": "Mars 24.1 km/s",
+   "role": "ok",
+   "size": "s",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "il",
+   "at": [
+    6,
+    0.5
+   ],
+   "text": "circles not to scale",
+   "role": "soft",
+   "size": "s",
+   "bold": false
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "Four planets circle the Sun. Which one moves **fastest**?",
+   "actions": [
+    {
+     "set": {
+      "yr": 0,
+      "same": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "One Earth year",
+   "text": "Mercury goes round about 4 times while the Earth goes round once.",
+   "actions": [
+    {
+     "set": {
+      "yr": 0,
+      "same": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "yr": 1
+     },
+     "at": 300,
+     "dur": 6000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Wrong idea",
+   "text": "If all had the same period they would stay in a line. Real planets do not.",
+   "actions": [
+    {
+     "set": {
+      "yr": 0,
+      "same": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "yr": 1
+     },
+     "at": 300,
+     "dur": 4000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Your turn",
+   "text": "Which planet has a speed near 24 km/s?",
+   "actions": [
+    {
+     "set": {
+      "yr": 1,
+      "same": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Average orbital speed",
+   "tex": "v = \\dfrac{2\\pi r}{T}",
+   "text": "Circular orbit of radius r and period T."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which planet is fastest?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Mars"
+    },
+    {
+     "id": "b",
+     "label": "Earth"
+    },
+    {
+     "id": "c",
+     "label": "Mercury"
+    }
+   ],
+   "answer": "c",
+   "explain": "The nearest planet moves fastest.",
+   "hint": "Think about it, then check."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Which planet moves at about 24 km/s?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Venus"
+    },
+    {
+     "id": "b",
+     "label": "Mars"
+    },
+    {
+     "id": "c",
+     "label": "Earth"
+    }
+   ],
+   "answer": "b",
+   "explain": "Mars: 24.1 km/s.",
+   "hint": "Think about it, then check."
+  }
+ ],
+ "takeaways": [
+  "Speed falls with distance from the Sun."
+ ],
+ "readouts": [],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}

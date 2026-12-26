@@ -1,0 +1,363 @@
+{
+ "id": "g9-phys-c4-door",
+ "title": "Push the door",
+ "summary": "Force alone does not decide turning: distance and angle matter.",
+ "alt": "Force alone does not decide turning: distance and angle matter.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   11
+  ],
+  "y": [
+   -1,
+   12
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "F",
+   "label": "Push force F",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 60,
+   "unit": "N"
+  },
+  {
+   "id": "d",
+   "label": "Distance from hinge d",
+   "type": "number",
+   "min": 0,
+   "max": 0.9,
+   "step": 0.05,
+   "default": 0.4,
+   "unit": "m"
+  },
+  {
+   "id": "ang",
+   "label": "Angle between push and door",
+   "type": "number",
+   "min": 0,
+   "max": 90,
+   "step": 15,
+   "default": 90,
+   "unit": "°"
+  },
+  {
+   "id": "t",
+   "label": "Time",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.02,
+   "default": 0,
+   "unit": "s"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "closed",
+   "role": "soft",
+   "strokeWidth": 2,
+   "from": [
+    1.5,
+    3
+   ],
+   "to": [
+    9.5,
+    3
+   ],
+   "dashed": true
+  },
+  {
+   "type": "segment",
+   "id": "door",
+   "role": "wall",
+   "strokeWidth": 8,
+   "from": [
+    1.5,
+    3
+   ],
+   "to": [
+    "1.5+8*cos(clamp((F*d*sin(ang))*t*2.5,0,80))",
+    "3+8*sin(clamp((F*d*sin(ang))*t*2.5,0,80))"
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "h",
+   "c": [
+    1.5,
+    3
+   ],
+   "r": 0.3,
+   "role": "amb",
+   "strokeWidth": 2,
+   "fill": "amb",
+   "fillOpacity": 1
+  },
+  {
+   "type": "text",
+   "id": "ht",
+   "at": [
+    1.5,
+    2.0
+   ],
+   "text": "hinge",
+   "role": "amb",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "vector",
+   "id": "force",
+   "role": "no",
+   "strokeWidth": 3,
+   "from": [
+    "1.5+d*8.89*cos(clamp((F*d*sin(ang))*t*2.5,0,80))-F*0.03*cos(clamp((F*d*sin(ang))*t*2.5,0,80)+ang)",
+    "3+d*8.89*sin(clamp((F*d*sin(ang))*t*2.5,0,80))-F*0.03*sin(clamp((F*d*sin(ang))*t*2.5,0,80)+ang)"
+   ],
+   "to": [
+    "1.5+d*8.89*cos(clamp((F*d*sin(ang))*t*2.5,0,80))",
+    "3+d*8.89*sin(clamp((F*d*sin(ang))*t*2.5,0,80))"
+   ],
+   "visible": "F>0"
+  },
+  {
+   "type": "circle",
+   "id": "p",
+   "c": [
+    "1.5+d*8.89*cos(clamp((F*d*sin(ang))*t*2.5,0,80))",
+    "3+d*8.89*sin(clamp((F*d*sin(ang))*t*2.5,0,80))"
+   ],
+   "r": 0.2,
+   "role": "no",
+   "strokeWidth": 2,
+   "fill": "no",
+   "fillOpacity": 1
+  },
+  {
+   "type": "text",
+   "id": "tl",
+   "at": [
+    5.5,
+    11.2
+   ],
+   "text": "τ = {{F*d*sin(ang)|1}} N m",
+   "role": "ok",
+   "size": "m",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "Push with the same **60 N** at right angles. At 0.40 m or at 0.20 m from the hinge: which opens the door faster?",
+   "actions": [
+    {
+     "set": {
+      "F": 60,
+      "d": 0.4,
+      "ang": 90,
+      "t": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "At 0.40 m",
+   "text": "\\(\\tau = F d = 60 \\times 0.40 = 24\\) N m. The door swings quickly.",
+   "actions": [
+    {
+     "set": {
+      "F": 60,
+      "d": 0.4,
+      "ang": 90,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "At 0.20 m",
+   "text": "\\(\\tau = 60 \\times 0.20 = 12\\) N m, half as much. The door swings more slowly.",
+   "actions": [
+    {
+     "set": {
+      "F": 60,
+      "d": 0.2,
+      "ang": 90,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "At the hinge",
+   "text": "With \\(d = 0\\) the torque is zero. The door does not move, however hard you push.",
+   "actions": [
+    {
+     "set": {
+      "F": 60,
+      "d": 0,
+      "ang": 90,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "With \\(F = 45\\) N at 90°, find the distance that gives 27 N m.",
+   "actions": [
+    {
+     "set": {
+      "F": 45,
+      "d": 0.4,
+      "ang": 90,
+      "t": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Torque",
+   "tex": "\\tau = F d \\sin\\theta",
+   "text": "At 90° this is F × d."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "Same 60 N at 0.40 m or 0.20 m: which opens faster?",
+   "options": [
+    {
+     "id": "a",
+     "label": "0.40 m"
+    },
+    {
+     "id": "b",
+     "label": "0.20 m"
+    },
+    {
+     "id": "c",
+     "label": "Both the same"
+    }
+   ],
+   "answer": "a",
+   "explain": "Twice the distance gives twice the torque.",
+   "hint": "Think about it, then check."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "F = 45 N at 90°. What d (in m) gives a torque of 27 N m?",
+   "answer": 0.6,
+   "explain": "d = τ ÷ F = 27 ÷ 45 = 0.60 m.",
+   "hint": "d = τ ÷ F",
+   "unit": "m"
+  }
+ ],
+ "takeaways": [
+  "Torque grows with force and with perpendicular distance.",
+  "A force through the hinge gives no torque."
+ ],
+ "readouts": [
+  {
+   "label": "d (m)",
+   "value": "{{d|2}}",
+   "role": "dist"
+  },
+  {
+   "label": "Torque (N m)",
+   "value": "{{F*d*sin(ang)|1}}",
+   "role": "ok"
+  }
+ ],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}

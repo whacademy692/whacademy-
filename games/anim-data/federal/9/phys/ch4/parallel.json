@@ -1,0 +1,330 @@
+{
+ "id": "g9-phys-c4-parallel",
+ "title": "Like and unlike forces",
+ "summary": "Parallel forces do not have to point the same way.",
+ "alt": "Parallel forces do not have to point the same way.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12
+  ],
+  "y": [
+   0,
+   12
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "F1",
+   "label": "Left force F₁ (up is +)",
+   "type": "number",
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "default": 10,
+   "unit": "N"
+  },
+  {
+   "id": "F2",
+   "label": "Right force F₂ (up is +)",
+   "type": "number",
+   "min": -20,
+   "max": 20,
+   "step": 1,
+   "default": 10,
+   "unit": "N"
+  },
+  {
+   "id": "t",
+   "label": "Time",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "step": 0.02,
+   "default": 0,
+   "unit": "s"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "rod",
+   "role": "wall",
+   "strokeWidth": 8,
+   "from": [
+    "6-3*cos((F2-F1)*t*3)",
+    "5.5+(F1+F2)*t*0.08-3*sin((F2-F1)*t*3)"
+   ],
+   "to": [
+    "6+3*cos((F2-F1)*t*3)",
+    "5.5+(F1+F2)*t*0.08+3*sin((F2-F1)*t*3)"
+   ]
+  },
+  {
+   "type": "vector",
+   "id": "f1",
+   "role": "no",
+   "strokeWidth": 3,
+   "from": [
+    "6-3*cos((F2-F1)*t*3)",
+    "5.5+(F1+F2)*t*0.08-3*sin((F2-F1)*t*3)"
+   ],
+   "to": [
+    "6-3*cos((F2-F1)*t*3)",
+    "5.5+(F1+F2)*t*0.08-3*sin((F2-F1)*t*3)+F1*0.12"
+   ]
+  },
+  {
+   "type": "vector",
+   "id": "f2",
+   "role": "ok",
+   "strokeWidth": 3,
+   "from": [
+    "6+3*cos((F2-F1)*t*3)",
+    "5.5+(F1+F2)*t*0.08+3*sin((F2-F1)*t*3)"
+   ],
+   "to": [
+    "6+3*cos((F2-F1)*t*3)",
+    "5.5+(F1+F2)*t*0.08+3*sin((F2-F1)*t*3)+F2*0.12"
+   ]
+  },
+  {
+   "type": "circle",
+   "id": "c",
+   "c": [
+    "6",
+    "5.5+(F1+F2)*t*0.08"
+   ],
+   "r": 0.22,
+   "role": "amb",
+   "strokeWidth": 2,
+   "fill": "amb",
+   "fillOpacity": 0.9
+  },
+  {
+   "type": "text",
+   "id": "lab1",
+   "at": [
+    6,
+    11.4
+   ],
+   "text": "R = {{F1+F2|int}} N    τ = {{(F2-F1)*0.5|1}} N m",
+   "role": "wall",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "k1",
+   "at": [
+    6,
+    0.6
+   ],
+   "text": "LIKE forces (same way)",
+   "role": "dist",
+   "size": "s",
+   "bold": false,
+   "visible": "F2>0 && F1>0"
+  },
+  {
+   "type": "text",
+   "id": "k2",
+   "at": [
+    6,
+    0.6
+   ],
+   "text": "UNLIKE forces (opposite ways)",
+   "role": "no",
+   "size": "s",
+   "bold": false,
+   "visible": "F2<0 && F1>0"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "Two forces act on the ends of a 1 m rod. Set \\(F_1 = 10\\) N up and \\(F_2 = 10\\) N **down**. Will it move away, turn, or stay still?",
+   "actions": [
+    {
+     "set": {
+      "F1": 10,
+      "F2": -10,
+      "t": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Watch",
+   "text": "The resultant is zero, so the centre does not move. The torque is not zero, so the rod **turns on the spot**. This pair is a **couple**.",
+   "actions": [
+    {
+     "set": {
+      "F1": 10,
+      "F2": -10,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Like forces",
+   "text": "Both forces up: **like** parallel forces. They add to 20 N and the torque about the centre is zero, so the rod moves without turning.",
+   "actions": [
+    {
+     "set": {
+      "F1": 10,
+      "F2": 10,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 300,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Your turn",
+   "text": "Choose \\(F_2\\) so that the rod moves without turning.",
+   "actions": [
+    {
+     "set": {
+      "F1": 10,
+      "F2": -10,
+      "t": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Resultant",
+   "tex": "R = F_1 + F_2",
+   "text": "Signed: up is positive."
+  },
+  {
+   "title": "Torque about the centre",
+   "tex": "\\tau = (F_2 - F_1)\\times 0.5",
+   "text": "For a 1 m rod, anticlockwise positive."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "10 N up at the left end, 10 N down at the right end. What happens?",
+   "options": [
+    {
+     "id": "a",
+     "label": "It moves away"
+    },
+    {
+     "id": "b",
+     "label": "It turns on the spot"
+    },
+    {
+     "id": "c",
+     "label": "It stays still"
+    }
+   ],
+   "answer": "b",
+   "explain": "Zero resultant, non-zero torque.",
+   "hint": "Think about it, then check."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "F₁ = 10 N up. What F₂ (N, up is +) makes the rod move without turning?",
+   "answer": 10,
+   "explain": "Equal forces in the same direction give zero torque about the centre.",
+   "hint": "Torque is (F₂ − F₁) × 0.5.",
+   "unit": "N"
+  }
+ ],
+ "takeaways": [
+  "Equal and opposite forces cancel as a resultant but can still turn a body.",
+  "Like forces add; unlike forces subtract."
+ ],
+ "readouts": [
+  {
+   "label": "Resultant (N)",
+   "value": "{{F1+F2|int}}",
+   "role": "no"
+  },
+  {
+   "label": "Torque (N m)",
+   "value": "{{(F2-F1)*0.5|1}}",
+   "role": "ok"
+  }
+ ],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}

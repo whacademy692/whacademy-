@@ -1,0 +1,501 @@
+{
+ "id": "g9-phys-c4-fall",
+ "title": "Skydiver terminal velocity",
+ "summary": "Drag grows with speed. Opening a parachute does not lift the diver.",
+ "alt": "Drag grows with speed. Opening a parachute does not lift the diver.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   0,
+   12
+  ],
+  "y": [
+   0,
+   11
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "Mass of diver",
+   "type": "number",
+   "min": 50,
+   "max": 90,
+   "step": 5,
+   "default": 70,
+   "unit": "kg"
+  },
+  {
+   "id": "to",
+   "label": "Parachute opens at",
+   "type": "number",
+   "min": 5,
+   "max": 35,
+   "step": 1,
+   "default": 35,
+   "unit": "s"
+  },
+  {
+   "id": "t",
+   "label": "Time",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 0.2,
+   "default": 0,
+   "unit": "s"
+  },
+  {
+   "id": "vac",
+   "label": "Vacuum (no air)",
+   "type": "toggle",
+   "default": 0
+  }
+ ],
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "body",
+   "c": [
+    2,
+    5
+   ],
+   "r": 0.55,
+   "role": "wall",
+   "strokeWidth": 2,
+   "fill": "wall",
+   "fillOpacity": 0.6
+  },
+  {
+   "type": "arc",
+   "id": "chute",
+   "c": [
+    2,
+    7.4
+   ],
+   "r": 1.3,
+   "role": "dist",
+   "strokeWidth": 5,
+   "visible": "t>=to && vac<0.5",
+   "from": 0,
+   "to": 180
+  },
+  {
+   "type": "segment",
+   "id": "c1",
+   "role": "dist",
+   "strokeWidth": 1,
+   "from": [
+    0.7,
+    7.4
+   ],
+   "to": [
+    2,
+    5.4
+   ],
+   "visible": "t>=to && vac<0.5"
+  },
+  {
+   "type": "segment",
+   "id": "c2",
+   "role": "dist",
+   "strokeWidth": 1,
+   "from": [
+    3.3,
+    7.4
+   ],
+   "to": [
+    2,
+    5.4
+   ],
+   "visible": "t>=to && vac<0.5"
+  },
+  {
+   "type": "vector",
+   "id": "w",
+   "role": "no",
+   "strokeWidth": 3,
+   "from": [
+    2,
+    4.4
+   ],
+   "to": [
+    2,
+    "4.4-m*0.035"
+   ]
+  },
+  {
+   "type": "vector",
+   "id": "d",
+   "role": "ok",
+   "strokeWidth": 3,
+   "from": [
+    2,
+    5.7
+   ],
+   "to": [
+    2,
+    "5.7+min((m*(9.8-(if(vac>0.5,9.8,if(t<to,9.8*(1-(53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53))/53)^2),-((if(vac>0.5,9.8*(t),if((t)<to,53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53)),8+(53*(1-exp(-2*9.8*(to)/53))/(1+exp(-2*9.8*(to)/53))-8)*exp(-((t)-to)/1.5))))-8)/1.5)))))*0.0037,4.6)"
+   ],
+   "visible": "(m*(9.8-(if(vac>0.5,9.8,if(t<to,9.8*(1-(53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53))/53)^2),-((if(vac>0.5,9.8*(t),if((t)<to,53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53)),8+(53*(1-exp(-2*9.8*(to)/53))/(1+exp(-2*9.8*(to)/53))-8)*exp(-((t)-to)/1.5))))-8)/1.5)))))>5"
+  },
+  {
+   "type": "vector",
+   "id": "ax",
+   "role": "wall",
+   "strokeWidth": 2,
+   "from": [
+    4.6,
+    1.5
+   ],
+   "to": [
+    11.9,
+    1.5
+   ]
+  },
+  {
+   "type": "vector",
+   "id": "ay",
+   "role": "wall",
+   "strokeWidth": 2,
+   "from": [
+    4.6,
+    1.5
+   ],
+   "to": [
+    4.6,
+    9.6
+   ]
+  },
+  {
+   "type": "text",
+   "id": "xl",
+   "at": [
+    10.6,
+    0.7
+   ],
+   "text": "time (s)",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "text",
+   "id": "yl",
+   "at": [
+    6,
+    10.2
+   ],
+   "text": "speed (m/s)",
+   "role": "wall",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "v53",
+   "role": "soft",
+   "strokeWidth": 1,
+   "from": [
+    4.6,
+    "1.5+min(53,60)*0.125"
+   ],
+   "to": [
+    11.6,
+    "1.5+min(53,60)*0.125"
+   ],
+   "dashed": true
+  },
+  {
+   "type": "text",
+   "id": "t53",
+   "at": [
+    5.3,
+    8.6
+   ],
+   "text": "53",
+   "role": "soft",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "segment",
+   "id": "v8",
+   "role": "soft",
+   "strokeWidth": 1,
+   "from": [
+    4.6,
+    "1.5+min(8,60)*0.125"
+   ],
+   "to": [
+    11.6,
+    "1.5+min(8,60)*0.125"
+   ],
+   "dashed": true
+  },
+  {
+   "type": "text",
+   "id": "t8",
+   "at": [
+    11.6,
+    3
+   ],
+   "text": "8",
+   "role": "soft",
+   "size": "s",
+   "bold": false
+  },
+  {
+   "type": "plot",
+   "id": "vg",
+   "x": "4.6+(u)*7/30",
+   "y": "1.5+min(if(vac>0.5,9.8*(u),if((u)<to,53*(1-exp(-2*9.8*(u)/53))/(1+exp(-2*9.8*(u)/53)),8+(53*(1-exp(-2*9.8*(to)/53))/(1+exp(-2*9.8*(to)/53))-8)*exp(-((u)-to)/1.5))),60)*0.125",
+   "var": "u",
+   "domain": [
+    0,
+    "t"
+   ],
+   "role": "dist",
+   "strokeWidth": 3,
+   "visible": "t>0.1",
+   "samples": 200
+  },
+  {
+   "type": "circle",
+   "id": "pt",
+   "c": [
+    "4.6+(t)*7/30",
+    "1.5+min(if(vac>0.5,9.8*(t),if((t)<to,53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53)),8+(53*(1-exp(-2*9.8*(to)/53))/(1+exp(-2*9.8*(to)/53))-8)*exp(-((t)-to)/1.5))),60)*0.125"
+   ],
+   "r": 0.2,
+   "role": "dist",
+   "strokeWidth": 2,
+   "fill": "dist",
+   "fillOpacity": 1
+  },
+  {
+   "type": "text",
+   "id": "rd",
+   "at": [
+    6.5,
+    11
+   ],
+   "text": "v {{if(vac>0.5,9.8*(t),if((t)<to,53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53)),8+(53*(1-exp(-2*9.8*(to)/53))/(1+exp(-2*9.8*(to)/53))-8)*exp(-((t)-to)/1.5)))|1}} m/s   a {{if(vac>0.5,9.8,if(t<to,9.8*(1-(53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53))/53)^2),-((if(vac>0.5,9.8*(t),if((t)<to,53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53)),8+(53*(1-exp(-2*9.8*(to)/53))/(1+exp(-2*9.8*(to)/53))-8)*exp(-((t)-to)/1.5))))-8)/1.5))|1}} m/s²",
+   "role": "wall",
+   "size": "s",
+   "bold": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "A diver falls fast and then opens the parachute. Does she move **up** for a moment?",
+   "actions": [
+    {
+     "set": {
+      "m": 70,
+      "to": 35,
+      "t": 0,
+      "vac": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Speeding up",
+   "text": "Drag starts at zero and grows. Acceleration falls from 9.8 towards 0. Terminal speed is about **53 m/s** and drag = weight = 686 N.",
+   "actions": [
+    {
+     "set": {
+      "m": 70,
+      "to": 35,
+      "t": 0,
+      "vac": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 20
+     },
+     "at": 300,
+     "dur": 5000
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Parachute",
+   "text": "The area becomes large, drag jumps above the weight and she **slows while still falling**, down to about 8 m/s.",
+   "actions": [
+    {
+     "set": {
+      "m": 70,
+      "to": 20,
+      "t": 20,
+      "vac": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 30
+     },
+     "at": 300,
+     "dur": 5000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Vacuum",
+   "text": "Without air there is no drag and \\(v = 9.8t\\). No terminal speed.",
+   "actions": [
+    {
+     "set": {
+      "m": 70,
+      "to": 35,
+      "t": 0,
+      "vac": 1
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 5
+     },
+     "at": 300,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Your turn",
+   "text": "Find the drag on the 70 kg diver at terminal speed.",
+   "actions": [
+    {
+     "set": {
+      "m": 70,
+      "to": 35,
+      "t": 20,
+      "vac": 0
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Falling with drag",
+   "tex": "ma = mg - D",
+   "text": "Terminal speed: D = mg."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "When the parachute opens, the diver:",
+   "options": [
+    {
+     "id": "a",
+     "label": "goes up"
+    },
+    {
+     "id": "b",
+     "label": "keeps falling but slows"
+    },
+    {
+     "id": "c",
+     "label": "stops at once"
+    }
+   ],
+   "answer": "b",
+   "explain": "The net force is upward, so the downward speed decreases.",
+   "hint": "Think about it, then check."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Drag (N) on a 70 kg diver at terminal speed?",
+   "answer": 686,
+   "explain": "D = mg = 70 × 9.8 = 686 N.",
+   "hint": "At terminal speed drag equals weight.",
+   "unit": "N"
+  }
+ ],
+ "takeaways": [
+  "At terminal velocity the net force is zero but the diver is still moving."
+ ],
+ "readouts": [
+  {
+   "label": "Speed (m/s)",
+   "value": "{{if(vac>0.5,9.8*(t),if((t)<to,53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53)),8+(53*(1-exp(-2*9.8*(to)/53))/(1+exp(-2*9.8*(to)/53))-8)*exp(-((t)-to)/1.5)))|1}}",
+   "role": "dist"
+  },
+  {
+   "label": "Drag (N)",
+   "value": "{{m*(9.8-(if(vac>0.5,9.8,if(t<to,9.8*(1-(53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53))/53)^2),-((if(vac>0.5,9.8*(t),if((t)<to,53*(1-exp(-2*9.8*(t)/53))/(1+exp(-2*9.8*(t)/53)),8+(53*(1-exp(-2*9.8*(to)/53))/(1+exp(-2*9.8*(to)/53))-8)*exp(-((t)-to)/1.5))))-8)/1.5))))|int}}",
+   "role": "ok"
+  },
+  {
+   "label": "Weight (N)",
+   "value": "{{m*9.8|int}}",
+   "role": "no"
+  }
+ ],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}

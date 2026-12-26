@@ -1,0 +1,756 @@
+{
+ "id": "g9-phys-c4-plumb",
+ "title": "Plumb-line lab",
+ "summary": "The centre of gravity is found by experiment, not guessed.",
+ "alt": "The centre of gravity is found by experiment, not guessed.",
+ "autoGrid": false,
+ "world": {
+  "x": [
+   -1,
+   13
+  ],
+  "y": [
+   -0.6,
+   12
+  ],
+  "pad": 6
+ },
+ "roles": {
+  "wall": {
+   "label": "Structure",
+   "color": "#1F3A5F",
+   "legend": false,
+   "text": "Structure."
+  },
+  "dist": {
+   "label": "Distance or velocity",
+   "color": "#0E7C86",
+   "legend": true,
+   "text": "Distance or velocity."
+  },
+  "ok": {
+   "label": "Anticlockwise or correct",
+   "color": "#2E7D32",
+   "legend": true,
+   "text": "Anticlockwise or correct."
+  },
+  "no": {
+   "label": "Force or warning",
+   "color": "#C0392B",
+   "legend": true,
+   "text": "Force or warning."
+  },
+  "amb": {
+   "label": "Pivot or centre of mass",
+   "color": "#E8A317",
+   "legend": true,
+   "text": "Pivot or centre of mass."
+  },
+  "soft": {
+   "label": "Surface",
+   "color": "#64748b",
+   "legend": false,
+   "text": "Surface."
+  }
+ },
+ "params": [
+  {
+   "id": "hole",
+   "label": "Pin goes in hole",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    {
+     "value": 1,
+     "label": "Hole 1"
+    },
+    {
+     "value": 2,
+     "label": "Hole 2"
+    },
+    {
+     "value": 3,
+     "label": "Hole 3"
+    }
+   ]
+  },
+  {
+   "id": "nl",
+   "label": "Lines drawn",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "default": 0,
+   "unit": ""
+  },
+  {
+   "id": "show",
+   "label": "Show the CG",
+   "type": "toggle",
+   "default": 0
+  },
+  {
+   "id": "t",
+   "label": "Swing time",
+   "type": "number",
+   "min": 0,
+   "max": 2,
+   "step": 0.02,
+   "default": 2,
+   "unit": "s"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "segment",
+   "id": "plumbline",
+   "role": "no",
+   "strokeWidth": 2,
+   "from": [
+    6,
+    10
+   ],
+   "to": [
+    6,
+    0.8
+   ],
+   "dashed": true
+  },
+  {
+   "type": "group",
+   "id": "sheet1",
+   "translate": [
+    5.359999999999999,
+    4.239999999999999
+   ],
+   "about": [
+    0.64,
+    5.76
+   ],
+   "rotate": "-33.232+35*exp(-3*t)*cos(540*t)",
+   "children": [
+    {
+     "type": "polygon",
+     "id": "L1",
+     "pts": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       6.4,
+       0.0
+      ],
+      [
+       6.4,
+       3.2
+      ],
+      [
+       3.2,
+       3.2
+      ],
+      [
+       3.2,
+       6.4
+      ],
+      [
+       0.0,
+       6.4
+      ]
+     ],
+     "role": "soft",
+     "fill": "soft",
+     "fillOpacity": 0.25,
+     "strokeWidth": 2
+    },
+    {
+     "type": "segment",
+     "id": "ln11",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      0.64,
+      5.76
+     ],
+     "to": [
+      3.781,
+      0.965
+     ],
+     "visible": "nl>=1"
+    },
+    {
+     "type": "circle",
+     "id": "ho11",
+     "c": [
+      0.64,
+      5.76
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "segment",
+     "id": "ln12",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      5.76,
+      0.64
+     ],
+     "to": [
+      0.965,
+      3.781
+     ],
+     "visible": "nl>=2"
+    },
+    {
+     "type": "circle",
+     "id": "ho12",
+     "c": [
+      5.76,
+      0.64
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "segment",
+     "id": "ln13",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      0.64,
+      0.64
+     ],
+     "to": [
+      3.781,
+      3.781
+     ],
+     "visible": "nl>=3"
+    },
+    {
+     "type": "circle",
+     "id": "ho13",
+     "c": [
+      0.64,
+      0.64
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "circle",
+     "id": "cg1",
+     "c": [
+      2.667,
+      2.667
+     ],
+     "r": 0.28,
+     "role": "amb",
+     "strokeWidth": 2,
+     "visible": "show>0.5",
+     "fill": "amb",
+     "fillOpacity": 1
+    }
+   ],
+   "visible": "abs(hole-1)<0.5"
+  },
+  {
+   "type": "group",
+   "id": "sheet2",
+   "translate": [
+    0.23999999999999932,
+    9.36
+   ],
+   "about": [
+    5.76,
+    0.64
+   ],
+   "rotate": "-236.768+35*exp(-3*t)*cos(540*t)",
+   "children": [
+    {
+     "type": "polygon",
+     "id": "L2",
+     "pts": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       6.4,
+       0.0
+      ],
+      [
+       6.4,
+       3.2
+      ],
+      [
+       3.2,
+       3.2
+      ],
+      [
+       3.2,
+       6.4
+      ],
+      [
+       0.0,
+       6.4
+      ]
+     ],
+     "role": "soft",
+     "fill": "soft",
+     "fillOpacity": 0.25,
+     "strokeWidth": 2
+    },
+    {
+     "type": "segment",
+     "id": "ln21",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      0.64,
+      5.76
+     ],
+     "to": [
+      3.781,
+      0.965
+     ],
+     "visible": "nl>=1"
+    },
+    {
+     "type": "circle",
+     "id": "ho21",
+     "c": [
+      0.64,
+      5.76
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "segment",
+     "id": "ln22",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      5.76,
+      0.64
+     ],
+     "to": [
+      0.965,
+      3.781
+     ],
+     "visible": "nl>=2"
+    },
+    {
+     "type": "circle",
+     "id": "ho22",
+     "c": [
+      5.76,
+      0.64
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "segment",
+     "id": "ln23",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      0.64,
+      0.64
+     ],
+     "to": [
+      3.781,
+      3.781
+     ],
+     "visible": "nl>=3"
+    },
+    {
+     "type": "circle",
+     "id": "ho23",
+     "c": [
+      0.64,
+      0.64
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "circle",
+     "id": "cg2",
+     "c": [
+      2.667,
+      2.667
+     ],
+     "r": 0.28,
+     "role": "amb",
+     "strokeWidth": 2,
+     "visible": "show>0.5",
+     "fill": "amb",
+     "fillOpacity": 1
+    }
+   ],
+   "visible": "abs(hole-2)<0.5"
+  },
+  {
+   "type": "group",
+   "id": "sheet3",
+   "translate": [
+    5.359999999999999,
+    9.36
+   ],
+   "about": [
+    0.64,
+    0.64
+   ],
+   "rotate": "-135.000+35*exp(-3*t)*cos(540*t)",
+   "children": [
+    {
+     "type": "polygon",
+     "id": "L3",
+     "pts": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       6.4,
+       0.0
+      ],
+      [
+       6.4,
+       3.2
+      ],
+      [
+       3.2,
+       3.2
+      ],
+      [
+       3.2,
+       6.4
+      ],
+      [
+       0.0,
+       6.4
+      ]
+     ],
+     "role": "soft",
+     "fill": "soft",
+     "fillOpacity": 0.25,
+     "strokeWidth": 2
+    },
+    {
+     "type": "segment",
+     "id": "ln31",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      0.64,
+      5.76
+     ],
+     "to": [
+      3.781,
+      0.965
+     ],
+     "visible": "nl>=1"
+    },
+    {
+     "type": "circle",
+     "id": "ho31",
+     "c": [
+      0.64,
+      5.76
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "segment",
+     "id": "ln32",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      5.76,
+      0.64
+     ],
+     "to": [
+      0.965,
+      3.781
+     ],
+     "visible": "nl>=2"
+    },
+    {
+     "type": "circle",
+     "id": "ho32",
+     "c": [
+      5.76,
+      0.64
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "segment",
+     "id": "ln33",
+     "role": "dist",
+     "strokeWidth": 3,
+     "from": [
+      0.64,
+      0.64
+     ],
+     "to": [
+      3.781,
+      3.781
+     ],
+     "visible": "nl>=3"
+    },
+    {
+     "type": "circle",
+     "id": "ho33",
+     "c": [
+      0.64,
+      0.64
+     ],
+     "r": 0.18,
+     "role": "wall",
+     "strokeWidth": 2,
+     "fill": "wall",
+     "fillOpacity": 0.9
+    },
+    {
+     "type": "circle",
+     "id": "cg3",
+     "c": [
+      2.667,
+      2.667
+     ],
+     "r": 0.28,
+     "role": "amb",
+     "strokeWidth": 2,
+     "visible": "show>0.5",
+     "fill": "amb",
+     "fillOpacity": 1
+    }
+   ],
+   "visible": "abs(hole-3)<0.5"
+  },
+  {
+   "type": "circle",
+   "id": "pin",
+   "c": [
+    6,
+    10
+   ],
+   "r": 0.28,
+   "role": "no",
+   "strokeWidth": 2,
+   "fill": "no",
+   "fillOpacity": 1
+  },
+  {
+   "type": "text",
+   "id": "pt",
+   "at": [
+    6,
+    11.1
+   ],
+   "text": "pin in hole {{hole|int}}",
+   "role": "no",
+   "size": "m",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "id": "cgt",
+   "at": [
+    6,
+    0.2
+   ],
+   "text": "centre of gravity: amber dot",
+   "role": "amb",
+   "size": "s",
+   "bold": false,
+   "visible": "show>0.5"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "Predict",
+   "text": "This L-shaped sheet is made of three equal squares. When it hangs freely from a pin, where is its CG?",
+   "actions": [
+    {
+     "set": {
+      "hole": 1,
+      "nl": 0,
+      "show": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 2
+     },
+     "at": 300,
+     "dur": 2500
+    }
+   ],
+   "challenge": "c1"
+  },
+  {
+   "id": "s1",
+   "title": "Line 1",
+   "text": "The sheet settles with its CG **below the pin**. Draw the line under the pin.",
+   "actions": [
+    {
+     "set": {
+      "hole": 1,
+      "nl": 1,
+      "show": 0,
+      "t": 2
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Line 2",
+   "text": "Hang it from hole 2 and draw again.",
+   "actions": [
+    {
+     "set": {
+      "hole": 2,
+      "nl": 2,
+      "show": 0,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 2
+     },
+     "at": 300,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Line 3",
+   "text": "The third line passes through the same point. The crossing is the CG.",
+   "actions": [
+    {
+     "set": {
+      "hole": 3,
+      "nl": 3,
+      "show": 1,
+      "t": 0
+     },
+     "at": 0
+    },
+    {
+     "tween": {
+      "t": 2
+     },
+     "at": 300,
+     "dur": 2500
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Check",
+   "text": "For these squares of side 1 the CG is at (0.83, 0.83), inside the corner square and not at the middle of the outline.",
+   "actions": [
+    {
+     "set": {
+      "hole": 3,
+      "nl": 3,
+      "show": 1,
+      "t": 2
+     },
+     "at": 0
+    }
+   ],
+   "challenge": "c2"
+  }
+ ],
+ "formulas": [],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "title": "Predict",
+   "prompt": "A sheet hangs freely from a pin. Its CG settles:",
+   "options": [
+    {
+     "id": "a",
+     "label": "beside the pin"
+    },
+    {
+     "id": "b",
+     "label": "vertically below the pin"
+    },
+    {
+     "id": "c",
+     "label": "vertically above the pin"
+    }
+   ],
+   "answer": "b",
+   "explain": "Only then does the weight pass through the pin and have no moment.",
+   "hint": "Think about it, then check."
+  },
+  {
+   "id": "c2",
+   "type": "number",
+   "title": "Challenge",
+   "prompt": "Each square has side 1. How far (2 decimals) is the CG from the left edge?",
+   "answer": 0.83,
+   "explain": "x = (0.5 + 1.5 + 0.5) ÷ 3 = 0.83.",
+   "hint": "Average the x of the three square centres: 0.5, 1.5, 0.5.",
+   "unit": "",
+   "tolerance": 0.006
+  }
+ ],
+ "takeaways": [
+  "A freely hung body rests with its CG below the support.",
+  "Three lines check the result."
+ ],
+ "readouts": [],
+ "notes": [
+  {
+   "title": "Simplified model",
+   "text": "ILLUSTRATIVE: the picture is a simplified model of the real situation."
+  }
+ ]
+}
