@@ -29,7 +29,8 @@
       'Recorded lectures and WhatsApp support',
       'Monthly mock tests',
       'Rechecking of your Boss Battle marking',
-      'Past Papers shelf'
+      'Past Papers shelf',
+      'Medium and Hard Boss Battle papers'
     ],
     Max: [
       'Advanced Games: Neon Racer and Auto Defense',

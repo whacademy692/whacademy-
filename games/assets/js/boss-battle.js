@@ -72,7 +72,26 @@
     return bits.join('  ·  ');
   }
 
+  // The server decides the lock (and refuses to open a locked paper); this only shows why.
+  function lockedPaperCard(paper) {
+    const plan = paper.lock.type === 'plan';
+    const note = plan ? 'Plus and Max plans'
+      : 'Finish the Chapter ' + Number(paper.lock.chapter) + ' course first (' + Number(paper.lock.percent) + '% done)';
+    return '' +
+      '<article class="bb-paper-card bb-paper-card--locked">' +
+        '<div class="bb-paper-card__body">' +
+          '<h4 class="bb-paper-card__title">' + esc(paper.title) + '</h4>' +
+          '<p class="bb-paper-card__meta">' + paperMetaLine(paper) + '</p>' +
+          '<span class="bb-pill bb-pill--locked">🔒 ' + note + '</span>' +
+        '</div>' +
+        '<a class="btn btn--secondary bb-lock-btn" href="' +
+          (plan ? 'upgrade.html">Upgrade to open' : 'courses.html#' + Number(paper.lock.chapter) + '">Go to the course') +
+        '</a>' +
+      '</article>';
+  }
+
   function activePaperCard(paper) {
+    if (paper.lock) return lockedPaperCard(paper);
     const attempted = paper.attempted;
     const btnLabel = !attempted ? 'Enter Battle' : (paper.graded ? 'View result' : 'View submission');
     return '' +
@@ -927,6 +946,12 @@
     if (Router.currentPageName() !== 'boss-battle.html') return;
     const retry = el('bb-retry');
     if (retry) retry.addEventListener('click', loadList);
+
+    // Plan changed while this page is open: redraw the list so the locks follow it.
+    document.addEventListener('wha:plan', () => {
+      const list = el('bb-list-view');
+      if (list && !list.hidden) loadList();
+    });
 
     // Optional deep-link: boss-battle.html?paper=<id> opens straight into it.
     const deep = Router.getQueryParam('paper');
