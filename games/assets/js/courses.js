@@ -26,7 +26,8 @@
     try {
       window.WHA_EXSOL.classes['11'].math.chapters.forEach(function (c) {
         if (c.n !== ch.n) return;
-        c.exercises.forEach(function (e) { if (e.key === g.ex) out = e.theory || []; });
+        var key = g.ex === 'r' ? 'rev' : g.ex; // the review is 'rev' in ex-registry
+        c.exercises.forEach(function (e) { if (e.key === key) out = e.theory || []; });
       });
     } catch (e) { /* no notes links */ }
     return out;
@@ -59,12 +60,20 @@
   }
 
   /* ---- plan ---- */
-  // Basic: the first chapter. Plus and Max: every chapter that is ready (which half Plus gets is set when more are built).
-  function allowed(ch) { return plan !== 'Basic' || ch.n === 1; }
-  function upgradeBox() {
+  // Basic: the first chapter. Plus: the first half (plusUpTo in course-registry.js). Max, or an unknown plan: all
+  // (same rule as Plan in router.js).
+  function allowed(ch, g) {
+    if (plan === 'Basic') return ch.n === 1;
+    if (plan === 'Plus') return ch.n <= g.plusUpTo;
+    return true;
+  }
+  function upgradeBox(g) {
     var box = el('div', { class: 'co-up', role: 'note' }, [
       el('h3', { text: 'Want the full book course?' }),
-      el('p', { text: 'Your Basic plan includes the Chapter 1 course. Upgrade your plan to get more chapters.' })
+      el('p', { text: plan === 'Basic'
+        ? 'Your Basic plan includes the Chapter 1 course. Plus includes Chapters 1 to ' + g.plusUpTo + ', and Max the full book.'
+        : 'Your Plus plan includes Chapters 1 to ' + g.plusUpTo + '. Max includes the full book.' }),
+      el('p', { class: 'co-note', text: 'Chapters are being added one by one. A chapter marked “Coming soon” is not ready on any plan yet.' })
     ]);
     var list = el('ul');
     box.appendChild(list);
@@ -82,14 +91,14 @@
   /* ---- views ---- */
   function home(g) {
     var cards = g.chapters.map(function (ch) {
-      var ready = !!ch.days, open = ready && allowed(ch);
+      var ready = !!ch.days, may = allowed(ch, g), open = ready && may;
       var kids = [
         el('span', { class: 'co-card__n', text: 'Chapter ' + ch.n }),
         el('span', { class: 'co-card__t', text: ch.title }),
         el('span', { class: 'co-card__m', text: ch.weeks + (ch.weeks === 1 ? ' week' : ' weeks') })
       ];
       if (open) kids.push(bar(count(ch.days, ch)));
-      kids.push(el('span', { class: 'co-card__s', text: !allowed(ch) ? '🔒 Upgrade needed' : ready ? 'Open course →' : 'Coming soon' }));
+      kids.push(el('span', { class: 'co-card__s', text: !may ? (ready ? '🔒 Upgrade needed' : '🔒 Upgrade needed · Coming soon') : ready ? 'Open course →' : 'Coming soon' }));
       var card = el('button', { class: 'co-card' + (open ? '' : ' is-off'), type: 'button' }, kids);
       if (open) card.addEventListener('click', function () { location.hash = String(ch.n); });
       else card.disabled = true;
@@ -98,7 +107,7 @@
     return [
       el('h2', { class: 'co-h', text: g.name + ' · Class ' + g.classLevel }),
       el('div', { class: 'co-grid' }, cards),
-      plan === 'Basic' ? upgradeBox() : null
+      g.chapters.some(function (ch) { return !allowed(ch, g); }) ? upgradeBox(g) : null
     ];
   }
   function back(text, hash) {
@@ -242,7 +251,7 @@
     }
     var g = groups[0];
     var m = /^#(\d+)(?:-([dt])(\d+))?$/.exec(location.hash || '');
-    var ch = m ? g.chapters.filter(function (c) { return c.n === Number(m[1]) && c.days && allowed(c); })[0] : null;
+    var ch = m ? g.chapters.filter(function (c) { return c.n === Number(m[1]) && c.days && allowed(c, g); })[0] : null;
     var add = function (nodes) { nodes.forEach(function (n) { if (n) box.appendChild(n); }); };
     if (!ch) add(home(g));
     else if (m[2] === 'd' && ch.days[Number(m[3]) - 1]) day(ch, Number(m[3]), box, token);
@@ -271,7 +280,9 @@
     storeKey = 'wha:course:v1:' + (data.profile.studentId || Storage.getStudentId() || 'me');
     var scope = window.WHA_Scope.parse(data.profile.enrolledScope);
     groups = window.WHA_Scope.allowedSubjects(scope, window.WHA_COURSES).map(function (s) {
-      return { key: s.key, name: s.name, classLevel: scope.classLevel, chapters: s.chapters };
+      var src = window.WHA_COURSES.classes[String(scope.classLevel)][s.key];
+      return { key: s.key, name: s.name, classLevel: scope.classLevel, chapters: s.chapters,
+        plusUpTo: src.plusUpTo || Math.floor(s.chapters.length / 2) };
     });
     render();
     window.addEventListener('hashchange', render);

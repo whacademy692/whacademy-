@@ -38,7 +38,8 @@
 // v213: teacher pen on every tab: small-icon mode, hide sidebar, whiteboard, rubbing eraser, text fonts/resize, Save PDF.
 // v232: PIN set/reset sends the one-time proof token (backend v12.37).
 // v246: new "Courses" tab (Class 11 Maths, Chapter 1).
-const CACHE_VERSION = 'wha-v247'; /* c8m10 + courses */
+// v248: Courses Chapter 2 (Matrices and Determinants); Plus = Chapters 1 to 4.
+const CACHE_VERSION = 'wha-v248'; /* courses ch2 */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

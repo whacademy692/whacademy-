@@ -391,7 +391,403 @@ window.WHA_COURSES = {
      {
       "n": 2,
       "title": "Matrices and Determinants",
-      "weeks": 2
+      "weeks": 2,
+      "game": "chapter.html?ch=11/math/matrices_and_determinants",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "Matrices and Types",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.1",
+          "file": "exercise-data/federal/11/math/ch2/ex2-1.json",
+          "title": "Matrices and Types",
+          "label": "Ex 2.1",
+          "q": [
+           "1:i",
+           "1:ii",
+           "1:iii",
+           "1:iv",
+           "1:v",
+           "1:vi",
+           "2:i",
+           "2:ii",
+           "2:iii",
+           "2:iv",
+           "2:v",
+           "2:vi",
+           "3:i",
+           "3:ii",
+           "3:iii"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "Matrices and Types (continued) + Matrix Algebra",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.1",
+          "file": "exercise-data/federal/11/math/ch2/ex2-1.json",
+          "title": "Matrices and Types",
+          "label": "Ex 2.1",
+          "q": [
+           "3:iv",
+           "3:v",
+           "3:vi",
+           "3:vii",
+           "3:viii",
+           "4:i",
+           "4:ii",
+           "4:iii",
+           "4:iv",
+           "4:v",
+           "4:vi"
+          ]
+         },
+         {
+          "ex": "2.2",
+          "file": "exercise-data/federal/11/math/ch2/ex2-2.json",
+          "title": "Matrix Algebra",
+          "label": "Ex 2.2",
+          "q": [
+           "1:i",
+           "1:ii",
+           "1:iii",
+           "1:iv"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "Matrix Algebra (continued)",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.2",
+          "file": "exercise-data/federal/11/math/ch2/ex2-2.json",
+          "title": "Matrix Algebra",
+          "label": "Ex 2.2",
+          "q": [
+           "2:i",
+           "2:ii",
+           "2:iii",
+           "2:iv",
+           "3:",
+           "4:i",
+           "4:ii",
+           "4:iii",
+           "4:iv",
+           "4:v",
+           "4:vi",
+           "5:",
+           "6:",
+           "7:",
+           "8:",
+           "9:"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "Matrix Algebra (continued) + Determinants, Adjoint and Inverse",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.2",
+          "file": "exercise-data/federal/11/math/ch2/ex2-2.json",
+          "title": "Matrix Algebra",
+          "label": "Ex 2.2",
+          "q": [
+           "10:",
+           "11:",
+           "12:",
+           "13:"
+          ]
+         },
+         {
+          "ex": "2.3",
+          "file": "exercise-data/federal/11/math/ch2/ex2-3.json",
+          "title": "Determinants, Adjoint and Inverse",
+          "label": "Ex 2.3",
+          "q": [
+           "1:i",
+           "1:ii",
+           "1:iii",
+           "1:iv",
+           "2:i",
+           "2:ii",
+           "2:iii",
+           "2:iv",
+           "3:i",
+           "3:ii",
+           "3:iii"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Determinants, Adjoint and Inverse (continued) + Properties of Determinants",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.3",
+          "file": "exercise-data/federal/11/math/ch2/ex2-3.json",
+          "title": "Determinants, Adjoint and Inverse",
+          "label": "Ex 2.3",
+          "q": [
+           "3:iv",
+           "4:i",
+           "4:ii",
+           "4:iii",
+           "4:iv",
+           "5:i",
+           "5:ii",
+           "5:iii",
+           "5:iv",
+           "6:",
+           "7:i",
+           "7:ii",
+           "7:iii",
+           "7:iv"
+          ]
+         },
+         {
+          "ex": "2.4",
+          "file": "exercise-data/federal/11/math/ch2/ex2-4.json",
+          "title": "Properties of Determinants",
+          "label": "Ex 2.4",
+          "q": [
+           "1:i"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Monday",
+        "title": "Properties of Determinants (continued)",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.4",
+          "file": "exercise-data/federal/11/math/ch2/ex2-4.json",
+          "title": "Properties of Determinants",
+          "label": "Ex 2.4",
+          "q": [
+           "1:ii",
+           "1:iii",
+           "1:iv",
+           "1:v",
+           "1:vi",
+           "1:vii",
+           "2:i",
+           "2:ii",
+           "2:iii",
+           "2:iv",
+           "2:v",
+           "2:vi",
+           "2:vii",
+           "2:viii",
+           "2:ix"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Tuesday",
+        "title": "Properties of Determinants (continued) + Echelon Form, Rank and Inverse",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.4",
+          "file": "exercise-data/federal/11/math/ch2/ex2-4.json",
+          "title": "Properties of Determinants",
+          "label": "Ex 2.4",
+          "q": [
+           "2:x"
+          ]
+         },
+         {
+          "ex": "2.5",
+          "file": "exercise-data/federal/11/math/ch2/ex2-5.json",
+          "title": "Echelon Form, Rank and Inverse",
+          "label": "Ex 2.5",
+          "q": [
+           "1:i",
+           "1:ii",
+           "1:iii",
+           "1:iv",
+           "1:v",
+           "1:vi",
+           "2:i",
+           "2:ii",
+           "2:iii",
+           "2:iv",
+           "3:i",
+           "3:ii",
+           "3:iii",
+           "3:iv"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Wednesday",
+        "title": "Systems and Applications",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.6",
+          "file": "exercise-data/federal/11/math/ch2/ex2-6.json",
+          "title": "Systems and Applications",
+          "label": "Ex 2.6",
+          "q": [
+           "1:i",
+           "1:ii",
+           "1:iii",
+           "1:iv",
+           "2:i",
+           "2:ii",
+           "3:i",
+           "3:ii",
+           "3:iii",
+           "3:iv",
+           "4:i",
+           "4:ii",
+           "4:iii",
+           "4:iv",
+           "5:i",
+           "5:ii"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Thursday",
+        "title": "Systems and Applications (continued)",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.6",
+          "file": "exercise-data/federal/11/math/ch2/ex2-6.json",
+          "title": "Systems and Applications",
+          "label": "Ex 2.6",
+          "q": [
+           "5:iii",
+           "5:iv",
+           "6:",
+           "7:",
+           "8:",
+           "9:a",
+           "9:b",
+           "9:c",
+           "10:",
+           "11:",
+           "12:",
+           "13:",
+           "14:i",
+           "14:ii",
+           "14:iii"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Friday",
+        "title": "Systems and Applications (continued) + Review of the chapter",
+        "video": null,
+        "groups": [
+         {
+          "ex": "2.6",
+          "file": "exercise-data/federal/11/math/ch2/ex2-6.json",
+          "title": "Systems and Applications",
+          "label": "Ex 2.6",
+          "q": [
+           "14:iv"
+          ]
+         },
+         {
+          "ex": "r",
+          "file": "exercise-data/federal/11/math/ch2/exrev.json",
+          "title": "Review of the chapter",
+          "label": "Review",
+          "q": [
+           "1:i",
+           "1:ii",
+           "1:iii",
+           "1:iv",
+           "1:v",
+           "1:vi",
+           "1:vii",
+           "1:viii",
+           "1:ix",
+           "1:x",
+           "2:",
+           "3:",
+           "4:",
+           "5:"
+          ]
+         }
+        ]
+       }
+      ],
+      "weekTests": {
+       "1": [
+        {
+         "key": "2",
+         "label": "Test 2",
+         "title": "Matrices and types",
+         "file": "exercise-data/federal/11/math/ch2/tests/test2.json",
+         "count": 16
+        },
+        {
+         "key": "3",
+         "label": "Test 3",
+         "title": "Matrix algebra",
+         "file": "exercise-data/federal/11/math/ch2/tests/test3.json",
+         "count": 16
+        },
+        {
+         "key": "4",
+         "label": "Test 4",
+         "title": "Determinants, adjoint and inverse",
+         "file": "exercise-data/federal/11/math/ch2/tests/test4.json",
+         "count": 16
+        }
+       ],
+       "2": [
+        {
+         "key": "5",
+         "label": "Test 5",
+         "title": "Properties, rank and systems",
+         "file": "exercise-data/federal/11/math/ch2/tests/test5.json",
+         "count": 16
+        },
+        {
+         "key": "1",
+         "label": "Test 1",
+         "title": "Real-life scenarios (whole chapter)",
+         "file": "exercise-data/federal/11/math/ch2/tests/test1.json",
+         "count": 16
+        }
+       ]
+      }
      },
      {
       "n": 3,
@@ -428,7 +824,8 @@ window.WHA_COURSES = {
       "title": "Trigonometric Functions",
       "weeks": 2
      }
-    ]
+    ],
+    "plusUpTo": 4
    }
   }
  }
