@@ -632,16 +632,16 @@ window.WHA_CONTENT = {
           {
             "n": 8,
             "title": "Arc Length and Area of Sector",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-8/math/arc-length-and-area-of-sector.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=8/math/arc_length_and_area_of_sector"
           },
           {
             "n": 9,
             "title": "Volume and Surface Area of Solids",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-8/math/volume-surface-area-solids.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=8/math/volume_and_surface_area_of_solids"
           },
           {
             "n": 10,
@@ -653,23 +653,23 @@ window.WHA_CONTENT = {
           {
             "n": 11,
             "title": "Transformations",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-8/math/transformations.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=8/math/transformations"
           },
           {
             "n": 12,
             "title": "Standard Deviation",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-8/math/standard-deviation.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=8/math/standard_deviation"
           },
           {
             "n": 13,
-            "title": "Probability",
-            "notes": null,
+            "title": "Probability of Combined Events",
+            "notes": "https://whacademypk.com/notes/class-8/math/probability-of-combined-events.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=8/math/probability_of_combined_events"
           }
         ]
       },

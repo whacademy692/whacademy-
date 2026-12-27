@@ -222,14 +222,14 @@
     if (!document.querySelector('link[data-wha-notification-center]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = 'assets/css/notifications-center.css?v=20260925';
+      link.href = 'assets/css/notifications-center.css?v=20261227';
       link.setAttribute('data-wha-notification-center', '1');
       document.head.appendChild(link);
     }
 
     if (!document.querySelector('script[data-wha-notification-center]')) {
       const script = document.createElement('script');
-      script.src = 'assets/js/notifications-center.js?v=20260925';
+      script.src = 'assets/js/notifications-center.js?v=20261227';
       script.async = true;
       script.setAttribute('data-wha-notification-center', '1');
       document.head.appendChild(script);
