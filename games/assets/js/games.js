@@ -210,5 +210,11 @@
     var rows = entitledChapters(ctx.profile, await Plan.get());
     renderGrid(rows, '');
     initSearch(rows);
+    document.addEventListener('wha:plan', function (e) {
+      // same array, so the search box keeps working with the new rows
+      rows.splice.apply(rows, [0, rows.length].concat(entitledChapters(e.detail.data.profile, e.detail.plan)));
+      var box = Utils.qs('#chapter-search');
+      renderGrid(rows, box ? box.value : '');
+    });
   });
 })();

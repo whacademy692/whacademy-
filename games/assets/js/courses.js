@@ -285,13 +285,24 @@
     try { Router.syncCoursesNav(data.profile); } catch (e) { /* menu only */ }
     plan = Plan.normalize(await Plan.get());
     storeKey = 'wha:course:v1:' + (data.profile.studentId || Storage.getStudentId() || 'me');
-    var scope = window.WHA_Scope.parse(data.profile.enrolledScope);
-    groups = window.WHA_Scope.allowedSubjects(scope, window.WHA_COURSES).map(function (s) {
-      var src = window.WHA_COURSES.classes[String(scope.classLevel)][s.key];
-      return { key: s.key, name: s.name, classLevel: scope.classLevel, chapters: s.chapters,
-        plusUpTo: src.plusUpTo || Math.floor(s.chapters.length / 2) };
-    });
+    function build(enrolled) {
+      var scope = window.WHA_Scope.parse(enrolled);
+      groups = window.WHA_Scope.allowedSubjects(scope, window.WHA_COURSES).map(function (s) {
+        var src = window.WHA_COURSES.classes[String(scope.classLevel)][s.key];
+        return { key: s.key, name: s.name, classLevel: scope.classLevel, chapters: s.chapters,
+          plusUpTo: src.plusUpTo || Math.floor(s.chapters.length / 2) };
+      });
+    }
+    build(data.profile.enrolledScope);
     render();
+    document.addEventListener('wha:plan', function (e) {
+      plan = e.detail.plan;
+      build(e.detail.data.profile.enrolledScope);
+      if (/^#\d+-/.test(location.hash)) return; // an open day or test stays as it is
+      var y = window.scrollY;
+      render();
+      window.scrollTo(0, y);
+    });
     window.addEventListener('hashchange', render);
   });
 })();

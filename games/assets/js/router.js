@@ -755,6 +755,9 @@ const Plan = (() => {
 
   async function can(feature) { return allows(await get(), feature); }
 
+  /** A plan change seen while the page is open (app.js). */
+  function set(value) { pending = Promise.resolve(normalize(value)); }
+
   /** Upgrade card (HTML string, static text only). opts: { title, message } */
   function lockHtml(feature, opts) {
     const f = FEATURES[feature] || { min: 'Plus', label: 'This feature' };
@@ -781,5 +784,5 @@ const Plan = (() => {
     window.location.reload();
   });
 
-  return { get, can, allows, lockHtml, normalize, FEATURES };
+  return { get, set, can, allows, lockHtml, normalize, FEATURES };
 })();

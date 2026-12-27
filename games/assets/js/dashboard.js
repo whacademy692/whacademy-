@@ -501,6 +501,9 @@
     renderMySubjects(data.profile);
   }
 
+  // plan changed while the dashboard is open (app.js)
+  document.addEventListener('wha:plan', function (e) { renderAll(e.detail.data); });
+
   async function loadDashboard() {
     const cached = Storage.getCachedDashboard();
     const haveCache = !!(cached && cached.data);

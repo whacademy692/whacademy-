@@ -175,6 +175,8 @@
       const result = await Api.request('auth/verifySession', {});
       if (result && result.isValid === false) {
         await endStudentSession(result);
+      } else if (result) {
+        onSessionPlan(result);
       }
     } catch (err) {
       // auth/verifySession currently returns invalid-session details as data,
@@ -284,74 +286,52 @@
     } catch (e) { /* the page works without the pen */ }
   }
 
-  // Plan sync: only the dashboard used to re-read the plan; every other tab kept the cached copy, so an approved
-  // upgrade or downgrade did not show there. Each tab now re-checks when it opens, when the student comes back to it
-  // and every 2 minutes, and reloads itself when the plan or subjects changed.
-  const PLAN_CHECK_MS = 2 * 60 * 1000;
-  const PLAN_MIN_GAP_MS = 20 * 1000;
-  // Pages with work in progress: reload by itself only if the student has not touched the page yet.
-  const PLAN_WORK_PAGES = ['boss-battle.html', 'revision.html', 'rechecking.html', 'upgrade.html', 'settings.html',
-    'profile.html', 'advanced-games.html', 'anim-player.html'];
+  // Live plan: the session check (every 10 s) also returns the student's plan and subjects. When they change, the
+  // cached copy, the menus and the open page are updated in place. No reload while the student is doing something:
+  // a paper, a game or an open lesson is left exactly as it is, and the new plan applies from the next page or view.
+  let planSeen = null, planBusy = false;
 
-  function planSignature(data) {
-    if (!data || !data.profile) return null;
-    return { plan: Plan.normalize(data.plan), scope: String(data.profile.enrolledScope || '') };
-  }
-  function cachedPlanSignature() {
+  function planSignature(plan, scope) { return Plan.normalize(plan) + '|' + String(scope || ''); }
+  function cachedPlanData() {
     const c = Storage.getCachedDashboard();
-    return planSignature(c && c.data);
+    return c && c.data && c.data.profile ? c.data : null;
   }
 
-  function startPlanSync() {
-    if (!isProtectedStudentPage() || !Storage.getToken() || typeof Plan === 'undefined') return;
-    const page = Router.currentPageName();
-    if (page === 'dashboard.html') return; // it always loads fresh data itself
-    let seen = cachedPlanSignature();      // what this page was drawn with
-    let checkedAt = 0, busy = false, touched = false, done = false;
-    ['pointerdown', 'keydown'].forEach((t) => document.addEventListener(t, () => { touched = true; }, { capture: true, once: true }));
+  function hasTypedInput() {
+    return Array.from(document.querySelectorAll('textarea, input[type="text"], input[type="number"], input:not([type])'))
+      .some((f) => !f.readOnly && !f.disabled && String(f.value || '').trim() !== '');
+  }
 
-    // An empty plan after a named one means the lookup failed, not a change.
-    const differs = (now) => !!(seen && now && ((now.plan && now.plan !== seen.plan) || now.scope !== seen.scope));
+  function applyPlan(data) {
+    const plan = Plan.normalize(data.plan);
+    Plan.set(plan);
+    Storage.set('boss_papers_cache', null);
+    Router.setUpgradePlan(plan, data.profile);
+    Router.syncExerciseNav(data.profile);
+    Router.syncCoursesNav(data.profile);
+    document.dispatchEvent(new CustomEvent('wha:plan', { detail: { plan: plan, data: data } }));
+    // A page that only shows a lock card has nothing to lose, so it can open itself.
+    const lock = Array.from(document.querySelectorAll('.plan-lock')).some((el) => el.offsetParent !== null);
+    if (lock && !hasTypedInput()) window.location.reload();
+  }
 
-    function apply() {
-      if (done) return;
-      done = true;
-      Storage.set('boss_papers_cache', null);
-      let last = 0;
-      try { last = Number(sessionStorage.getItem('wha:planReload')) || 0; } catch (e) { /* ignore */ }
-      if (!(touched && PLAN_WORK_PAGES.includes(page)) && Date.now() - last > 30000) {
-        try { sessionStorage.setItem('wha:planReload', String(Date.now())); } catch (e) { /* ignore */ }
-        window.location.reload();
-        return;
-      }
-      const bar = Utils.createEl('button', {
-        type: 'button', class: 'badge badge--warning', id: 'plan-changed',
-        style: 'position:fixed;top:var(--space-3);left:50%;transform:translateX(-50%);z-index:1160;border:0;cursor:pointer;padding:.6rem 1rem;'
-      }, 'Your plan has changed. Tap to refresh.');
-      bar.addEventListener('click', () => window.location.reload());
-      document.body.appendChild(bar);
-    }
-
-    async function check() {
-      if (done || busy || document.hidden || !navigator.onLine || !Storage.getToken()) return;
-      if (differs(cachedPlanSignature())) return apply(); // another tab already has the new plan
-      if (Date.now() - checkedAt < PLAN_MIN_GAP_MS) return;
-      checkedAt = Date.now();
-      busy = true;
-      try {
-        const data = await Api.dashboard.compose();
-        const now = planSignature(data);
-        if (!now || (seen && seen.plan && !now.plan)) return;
+  async function onSessionPlan(result) {
+    if (typeof Plan === 'undefined' || planBusy || typeof result.plan !== 'string' || !result.plan) return;
+    const now = planSignature(result.plan, result.enrolledScope);
+    let data = cachedPlanData();
+    if (planSeen === null) planSeen = data ? planSignature(data.plan, data.profile.enrolledScope) : now;
+    if (now === planSeen) return;
+    planBusy = true;
+    try {
+      // Another tab may already have fetched the new copy.
+      if (!data || planSignature(data.plan, data.profile.enrolledScope) !== now) {
+        data = await Api.dashboard.compose();
+        if (!data || !data.profile) return;
         Storage.setCachedDashboard(data);
-        if (!seen) seen = now; else if (differs(now)) apply();
-      } catch (e) { /* offline or server busy: try again later */ } finally { busy = false; }
-    }
-
-    check();
-    window.setInterval(check, PLAN_CHECK_MS);
-    window.addEventListener('focus', check);
-    document.addEventListener('visibilitychange', check);
-    window.addEventListener('storage', (e) => { if (e.key === 'wha:dashboard_cache') check(); });
+      }
+      planSeen = planSignature(data.plan, data.profile.enrolledScope);
+      applyPlan(data);
+    } catch (e) { /* offline or server busy: the next check tries again */ } finally { planBusy = false; }
   }
 
   function init() {
@@ -366,9 +346,10 @@
     // On login.html this consumes the one-time safe account-status message.
     // On authenticated pages this starts immediate status/session enforcement.
     showStoredAuthNotice();
+    const drawn = cachedPlanData();
+    if (drawn && typeof Plan !== 'undefined') planSeen = planSignature(drawn.plan, drawn.profile.enrolledScope);
     startStudentSessionHeartbeat();
     startPresenceHeartbeat();
-    startPlanSync();
     loadNotificationCenterAssets();
     loadTeacherPen();
 

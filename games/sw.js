@@ -41,7 +41,8 @@
 // v248: Courses Chapter 2 (Matrices and Determinants); Plus = Chapters 1 to 4.
 // v249: Courses Chapters 3 (Vectors) and 4 (Sequences and Series).
 // v250: every tab re-checks the plan; Courses Chapter 5.
-const CACHE_VERSION = 'wha-v250'; /* plan sync + courses ch5 */
+// v251: plan changes apply live, without reloading a page in use.
+const CACHE_VERSION = 'wha-v251'; /* live plan */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
