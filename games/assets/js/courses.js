@@ -80,7 +80,8 @@
       el('p', { text: plan === 'Basic'
         ? 'Your Basic plan includes the Chapter 1 course. Plus includes Chapters 1 to ' + g.plusUpTo + ', and Max the full book.'
         : 'Your Plus plan includes Chapters 1 to ' + g.plusUpTo + '. Max includes the full book.' }),
-      el('p', { class: 'co-note', text: 'Chapters are being added one by one. A chapter marked “Coming soon” is not ready on any plan yet.' })
+      g.chapters.every(function (ch) { return ch.days; }) ? null
+        : el('p', { class: 'co-note', text: 'Chapters are being added one by one. A chapter marked “Coming soon” is not ready on any plan yet.' })
     ]);
     var list = el('ul');
     box.appendChild(list);
