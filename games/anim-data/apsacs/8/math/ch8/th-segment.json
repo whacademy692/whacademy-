@@ -1,0 +1,372 @@
+{
+ "id": "g8-math-arc-th-segment",
+ "title": "Area of a segment",
+ "summary": "A segment is the sector minus the triangle.",
+ "alt": "Area of a segment: A segment is the sector minus the triangle.",
+ "defaultTab": "values",
+ "autoGrid": false,
+ "uiDefaults": {
+  "grid": false,
+  "angles": false
+ },
+ "world": {
+  "x": [
+   -14,
+   14
+  ],
+  "y": [
+   -13.5,
+   13.5
+  ],
+  "pad": 6,
+  "ratio": 0.96
+ },
+ "roles": {
+  "shade": {
+   "label": "Shaded region",
+   "color": "#38a9cf",
+   "text": "The part we are working on.",
+   "legend": false
+  },
+  "pink": {
+   "label": "Shaded region",
+   "color": "#e8867b",
+   "text": "The part we are working on.",
+   "legend": false
+  },
+  "pale": {
+   "label": "Circle",
+   "color": "#a9c46c",
+   "text": "The rest of the circle.",
+   "legend": false
+  },
+  "bk": {
+   "label": "Figure",
+   "color": "#1b6f8f",
+   "text": "The lines of the figure in the question."
+  },
+  "hi": {
+   "label": "Working on",
+   "color": "#d97706",
+   "text": "The arc, edge or region used in this step."
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The value we are finding."
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Angle at the centre x",
+   "role": "hi",
+   "min": 20,
+   "max": 170,
+   "step": 5,
+   "default": 90,
+   "group": "Segment",
+   "unit": "°"
+  },
+  {
+   "id": "r",
+   "label": "Radius r (cm)",
+   "role": "bk",
+   "min": 2,
+   "max": 20,
+   "step": 1,
+   "default": 7,
+   "group": "Sector"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 10,
+   "role": "pale",
+   "fill": "pale",
+   "fillOpacity": 0.7,
+   "layer": "back",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "sector",
+   "id": "sec",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 10,
+   "from": "270-x/2",
+   "to": "270+x/2",
+   "role": "shade",
+   "fill": "shade",
+   "fillOpacity": 0.8,
+   "strokeWidth": 2
+  },
+  {
+   "type": "polygon",
+   "id": "tri",
+   "pts": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "10*cos(270-x/2)",
+     "10*sin(270-x/2)"
+    ],
+    [
+     "10*cos(270+x/2)",
+     "10*sin(270+x/2)"
+    ]
+   ],
+   "role": "pink",
+   "fill": "pink",
+   "fillOpacity": 1,
+   "strokeWidth": 2.2,
+   "appear": "s2"
+  },
+  {
+   "type": "segment",
+   "id": "oa",
+   "from": [
+    "0",
+    "0"
+   ],
+   "to": [
+    "10*cos(270-x/2)",
+    "10*sin(270-x/2)"
+   ],
+   "role": "bk",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "ob",
+   "from": [
+    "0",
+    "0"
+   ],
+   "to": [
+    "10*cos(270+x/2)",
+    "10*sin(270+x/2)"
+   ],
+   "role": "bk",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "ab",
+   "from": [
+    "10*cos(270-x/2)",
+    "10*sin(270-x/2)"
+   ],
+   "to": [
+    "10*cos(270+x/2)",
+    "10*sin(270+x/2)"
+   ],
+   "role": "bk",
+   "strokeWidth": 3,
+   "appear": "s1"
+  },
+  {
+   "type": "arc",
+   "id": "arc",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 10,
+   "from": "270-x/2",
+   "to": "270+x/2",
+   "role": "hi",
+   "strokeWidth": 5
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    "0",
+    "0"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "O",
+    "off": 0,
+    "dx": 0,
+    "dy": -15,
+    "size": "l"
+   }
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    "10*cos(270-x/2)",
+    "10*sin(270-x/2)"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "A",
+    "off": 0,
+    "dx": -13,
+    "dy": 11,
+    "size": "l"
+   }
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    "10*cos(270+x/2)",
+    "10*sin(270+x/2)"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "B",
+    "off": 0,
+    "dx": 13,
+    "dy": 11,
+    "size": "l"
+   }
+  },
+  {
+   "type": "text",
+   "id": "xl",
+   "at": [
+    "0",
+    "0 - 2.6"
+   ],
+   "text": "{{x|int}}°",
+   "role": "ink",
+   "size": "m",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "sg",
+   "at": [
+    "0",
+    "0 - 11.6"
+   ],
+   "text": "segment",
+   "role": "shade",
+   "size": "m",
+   "layer": "front",
+   "appear": "s3"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "A sector",
+   "narration": "Start with the sector **OAB**.",
+   "actions": [
+    {
+     "tween": {
+      "x": 90
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Draw the chord",
+   "narration": "Join **A** to **B**. The line AB is a **chord**.",
+   "actions": []
+  },
+  {
+   "id": "s2",
+   "title": "Take away the triangle",
+   "narration": "The pink part is **triangle OAB**.",
+   "actions": []
+  },
+  {
+   "id": "s3",
+   "title": "What is left",
+   "narration": "The blue part between the chord and the arc is the **minor segment**.\\[\\text{Segment} = \\text{Sector} - \\text{Triangle}\\]",
+   "actions": []
+  },
+  {
+   "id": "s4",
+   "title": "Change the angle",
+   "narration": "Move the sliders and watch all three areas.",
+   "actions": [
+    {
+     "tween": {
+      "x": 120,
+      "r": 12
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Arc length",
+   "tex": "l = \\frac{x^\\circ}{360^\\circ}\\times 2\\pi r",
+   "text": "An arc is the same fraction of the circumference as its angle is of 360°."
+  },
+  {
+   "title": "Area of a sector",
+   "tex": "A = \\frac{x^\\circ}{360^\\circ}\\times \\pi r^2",
+   "text": "A sector is the same fraction of the circle as its angle is of 360°."
+  },
+  {
+   "title": "Perimeter of a sector",
+   "tex": "P = l + 2r",
+   "text": "Arc length plus the two radii."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "answer": 13,
+   "tol": 0.15,
+   "unit": "cm²",
+   "prompt": "Radius **12 cm**, angle **60°**. The triangle is equilateral with area 62.35 cm². Find the area of the minor segment.",
+   "hint": "Sector first: 60/360 × π × 12².",
+   "explain": "75.40 − 62.35 = 13.0 cm²."
+  }
+ ],
+ "takeaways": [
+  "**Segment = sector − triangle**.",
+  "A **chord** cuts a circle into a minor and a major segment."
+ ],
+ "readouts": [
+  {
+   "label": "Sector",
+   "value": "{{x/360*pi*r^2|1}} cm²",
+   "role": "shade"
+  },
+  {
+   "label": "Triangle",
+   "value": "{{0.5*r^2*sin(x)|1}} cm²",
+   "role": "pink"
+  },
+  {
+   "label": "Segment",
+   "value": "{{x/360*pi*r^2-0.5*r^2*sin(x)|1}} cm²",
+   "role": "hi"
+  }
+ ]
+}

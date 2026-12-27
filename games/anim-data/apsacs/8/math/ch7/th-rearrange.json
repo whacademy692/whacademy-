@@ -1,0 +1,552 @@
+{
+ "id": "g8-math-pyth-th-rearrange",
+ "title": "Why it is true: move four triangles",
+ "summary": "Slide four equal triangles inside one square and see that c² = a² + b².",
+ "alt": "A square of side a + b holds four equal right triangles. Moving three of them changes the empty area from one square of side c into two squares of sides a and b.",
+ "defaultTab": "values",
+ "autoGrid": false,
+ "uiDefaults": {
+  "grid": false
+ },
+ "world": {
+  "x": [
+   "0 - 1.6",
+   "a+b+1.6"
+  ],
+  "y": [
+   "0 - 1.6",
+   "a+b+1.6"
+  ],
+  "pad": 8,
+  "ratio": 1
+ },
+ "roles": {
+  "hyp": {
+   "label": "Hypotenuse",
+   "color": "#059669",
+   "text": "The side opposite the right angle. It is always the longest side."
+  },
+  "legA": {
+   "label": "Shorter side 1",
+   "color": "#2563eb",
+   "text": "One of the two sides that meet at the right angle."
+  },
+  "legB": {
+   "label": "Shorter side 2",
+   "color": "#e11d48",
+   "text": "The other side that meets at the right angle."
+  },
+  "tri": {
+   "label": "Four equal triangles",
+   "color": "#7c3aed",
+   "text": "Each has shorter sides a and b."
+  },
+  "bad": {
+   "label": "a + b",
+   "color": "#dc2626",
+   "text": "The wrong idea: c is not a + b.",
+   "legend": false
+  }
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "Shorter side a",
+   "role": "legA",
+   "min": 2,
+   "max": 6,
+   "step": 1,
+   "default": 3,
+   "group": "Triangle"
+  },
+  {
+   "id": "b",
+   "label": "Shorter side b",
+   "role": "legB",
+   "min": 2,
+   "max": 6,
+   "step": 1,
+   "default": 4,
+   "group": "Triangle"
+  },
+  {
+   "id": "t",
+   "label": "Move the triangles",
+   "role": "tri",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "group": "Move"
+  },
+  {
+   "id": "wrong",
+   "label": "Show the wrong idea c = a + b",
+   "type": "toggle",
+   "default": 0,
+   "group": "Check"
+  }
+ ],
+ "derived": {
+  "s": "a+b",
+  "c": "sqrt(a^2+b^2)",
+  "O": [
+   "0",
+   "0"
+  ],
+  "X": [
+   "s",
+   "0"
+  ],
+  "Y": [
+   "s",
+   "s"
+  ],
+  "Z": [
+   "0",
+   "s"
+  ],
+  "P": [
+   "a",
+   "0"
+  ],
+  "Q": [
+   "s",
+   "a"
+  ],
+  "R": [
+   "b",
+   "s"
+  ],
+  "S": [
+   "0",
+   "b"
+  ],
+  "u1": "clamp(3*t-1,0,1)",
+  "u3": "clamp(3*t-2,0,1)",
+  "u4": "clamp(3*t-0,0,1)",
+  "A1": [
+   "0",
+   "a*u1"
+  ],
+  "A2": [
+   "a",
+   "a*u1"
+  ],
+  "A3": [
+   "0",
+   "b+a*u1"
+  ],
+  "B1": [
+   "s-b*u3",
+   "a"
+  ],
+  "B2": [
+   "s-b*u3",
+   "s"
+  ],
+  "B3": [
+   "b-b*u3",
+   "s"
+  ],
+  "C1": [
+   "b+a*u4",
+   "s-b*u4"
+  ],
+  "C2": [
+   "a*u4",
+   "s-b*u4"
+  ],
+  "C3": [
+   "a*u4",
+   "b-b*u4"
+  ],
+  "K": [
+   "a",
+   "a"
+  ],
+  "L": [
+   "s",
+   "a"
+  ],
+  "M": [
+   "a",
+   "s"
+  ],
+  "asqT": [
+   "0",
+   "a"
+  ],
+  "W": [
+   "(a+b)*a/c",
+   "b-(a+b)*b/c"
+  ]
+ },
+ "shapes": [
+  {
+   "type": "polygon",
+   "id": "csq",
+   "pts": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "role": "hyp",
+   "fill": "hyp",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.4,
+   "visible": "t < 0.001",
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "asq",
+   "pts": [
+    "O",
+    "P",
+    "K",
+    "asqT"
+   ],
+   "role": "legA",
+   "fill": "legA",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.4,
+   "visible": "t > 0.999",
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "bsq",
+   "pts": [
+    "K",
+    "L",
+    "Y",
+    "M"
+   ],
+   "role": "legB",
+   "fill": "legB",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.4,
+   "visible": "t > 0.999",
+   "layer": "back"
+  },
+  {
+   "type": "polygon",
+   "id": "frame",
+   "pts": [
+    "O",
+    "X",
+    "Y",
+    "Z"
+   ],
+   "role": "ink",
+   "fill": false,
+   "fillOpacity": 0.28,
+   "strokeWidth": 3
+  },
+  {
+   "type": "polygon",
+   "id": "t1",
+   "pts": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "role": "tri",
+   "fill": "tri",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "polygon",
+   "id": "t2",
+   "pts": [
+    "P",
+    "X",
+    "Q"
+   ],
+   "role": "tri",
+   "fill": "tri",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "polygon",
+   "id": "t3",
+   "pts": [
+    "B1",
+    "B2",
+    "B3"
+   ],
+   "role": "tri",
+   "fill": "tri",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "polygon",
+   "id": "t4",
+   "pts": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "role": "tri",
+   "fill": "tri",
+   "fillOpacity": 0.28,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "text",
+   "id": "lc",
+   "at": [
+    "s/2",
+    "s/2"
+   ],
+   "text": "c² = {{c^2|int}}",
+   "role": "hyp",
+   "size": "l",
+   "layer": "front",
+   "visible": "t < 0.001"
+  },
+  {
+   "type": "text",
+   "id": "la",
+   "at": [
+    "a/2",
+    "a/2"
+   ],
+   "text": "a²={{a^2|int}}",
+   "role": "legA",
+   "size": "m",
+   "layer": "front",
+   "visible": "t > 0.999"
+  },
+  {
+   "type": "text",
+   "id": "lb",
+   "at": [
+    "a+b/2",
+    "a+b/2"
+   ],
+   "text": "b²={{b^2|int}}",
+   "role": "legB",
+   "size": "m",
+   "layer": "front",
+   "visible": "t > 0.999"
+  },
+  {
+   "type": "text",
+   "id": "ea",
+   "at": [
+    "a/2",
+    "0 - 0.7"
+   ],
+   "text": "a",
+   "role": "legA",
+   "size": "m",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "eb",
+   "at": [
+    "a+b/2",
+    "0 - 0.7"
+   ],
+   "text": "b",
+   "role": "legB",
+   "size": "m",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "fb",
+   "at": [
+    "0 - 0.7",
+    "b/2"
+   ],
+   "text": "b",
+   "role": "legB",
+   "size": "m",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "fa",
+   "at": [
+    "0 - 0.7",
+    "b+a/2"
+   ],
+   "text": "a",
+   "role": "legA",
+   "size": "m",
+   "layer": "front"
+  },
+  {
+   "type": "segment",
+   "id": "wr",
+   "from": "S",
+   "to": "W",
+   "role": "bad",
+   "strokeWidth": 5,
+   "visible": "wrong && t < 0.001",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "wrt",
+   "at": [
+    "s/2",
+    "s+0.8"
+   ],
+   "text": "a+b={{a+b|int}}, but c={{c|2}}",
+   "role": "bad",
+   "size": "m",
+   "layer": "front",
+   "visible": "wrong && t < 0.001"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Blue area",
+   "value": "{{a^2|int}}",
+   "role": "legA"
+  },
+  {
+   "label": "Red area",
+   "value": "{{b^2|int}}",
+   "role": "legB"
+  },
+  {
+   "label": "Blue + red",
+   "value": "{{a^2+b^2|int}}",
+   "role": "tri"
+  },
+  {
+   "label": "Green area",
+   "value": "{{c^2|int}}",
+   "role": "hyp"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "One big square",
+   "narration": "The big square has side **a + b**. Inside it are **four equal right triangles**. The empty part in the middle is a square of side **c**, so its area is **c²**.",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Guess first",
+   "narration": "We will slide three triangles. Nothing is cut, stretched or added. Will the empty area **grow, shrink or stay the same**?",
+   "actions": [
+    {
+     "set": {
+      "t": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Slide the triangles",
+   "narration": "Watch them move. The big square does not change and the triangles do not change.",
+   "actions": [
+    {
+     "tween": {
+      "t": 1
+     },
+     "at": 200,
+     "dur": 3000
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Two squares appear",
+   "narration": "Now the empty part is two squares: one of side **a** and one of side **b**. Their areas are **a²** and **b²**.",
+   "actions": [
+    {
+     "set": {
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "So it is always true",
+   "narration": "Both pictures are the same big square minus the same four triangles. So the empty areas are equal:\\[\\role{hyp}{c^2} = \\role{legA}{a^2} + \\role{legB}{b^2}\\]",
+   "actions": [
+    {
+     "set": {
+      "t": 1
+     }
+    }
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Pythagoras' theorem",
+   "tex": "\\role{hyp}{c^2} = \\role{legA}{a^2} + \\role{legB}{b^2}",
+   "text": "The square on the hypotenuse equals the sum of the squares on the other two sides."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "g",
+   "type": "choice",
+   "title": "Guess",
+   "prompt": "The three triangles slide to new places. What happens to the total empty area?",
+   "answer": "c",
+   "options": [
+    {
+     "id": "a",
+     "label": "It grows"
+    },
+    {
+     "id": "b",
+     "label": "It shrinks"
+    },
+    {
+     "id": "c",
+     "label": "It stays the same"
+    }
+   ],
+   "hint": "What is the empty area? Big square minus triangles.",
+   "explain": "The big square and the four triangles are unchanged, so the empty area is unchanged."
+  },
+  {
+   "id": "n",
+   "type": "number",
+   "title": "Find c",
+   "prompt": "A triangle has shorter sides a = 5 and b = 12. Find c.",
+   "answer": 13,
+   "hint": "Add the two squares, then take the square root.",
+   "explain": "c² = 25 + 144 = 169, so c = 13."
+  },
+  {
+   "id": "m",
+   "type": "number",
+   "title": "Find c²",
+   "prompt": "For a = 3 and b = 4, what is the area of the empty square in the first picture?",
+   "answer": 25,
+   "hint": "Big square 49 minus four triangles of area 6.",
+   "explain": "49 − 4 × 6 = 25 = 3² + 4²."
+  }
+ ],
+ "takeaways": [
+  "c² = a² + b² because the same four triangles leave the same empty area.",
+  "**c is not a + b.** For 3 and 4, c = 5, not 7."
+ ],
+ "intro": "**Pythagoras:** right angle ⇒ c² = a² + b². **The Converse:** c² = a² + b² ⇒ right angle. It lets us check a triangle from its side lengths alone."
+}

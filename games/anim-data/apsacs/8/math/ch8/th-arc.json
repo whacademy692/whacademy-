@@ -1,0 +1,376 @@
+{
+ "id": "g8-math-arc-th-arc",
+ "title": "Length of an arc",
+ "summary": "Change the angle and see that the arc is the same fraction of the circumference.",
+ "alt": "Length of an arc: Change the angle and see that the arc is the same fraction of the circumference.",
+ "defaultTab": "values",
+ "autoGrid": false,
+ "uiDefaults": {
+  "grid": false,
+  "angles": false
+ },
+ "world": {
+  "x": [
+   -14,
+   14
+  ],
+  "y": [
+   -13.5,
+   13.5
+  ],
+  "pad": 6,
+  "ratio": 0.96
+ },
+ "roles": {
+  "shade": {
+   "label": "Shaded region",
+   "color": "#38a9cf",
+   "text": "The part we are working on.",
+   "legend": false
+  },
+  "pink": {
+   "label": "Shaded region",
+   "color": "#e8867b",
+   "text": "The part we are working on.",
+   "legend": false
+  },
+  "pale": {
+   "label": "Circle",
+   "color": "#a9c46c",
+   "text": "The rest of the circle.",
+   "legend": false
+  },
+  "bk": {
+   "label": "Figure",
+   "color": "#1b6f8f",
+   "text": "The lines of the figure in the question."
+  },
+  "hi": {
+   "label": "Working on",
+   "color": "#d97706",
+   "text": "The arc, edge or region used in this step."
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The value we are finding."
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Angle at the centre x",
+   "role": "hi",
+   "min": 20,
+   "max": 340,
+   "step": 5,
+   "default": 60,
+   "group": "Sector",
+   "unit": "°"
+  },
+  {
+   "id": "r",
+   "label": "Radius r (cm)",
+   "role": "bk",
+   "min": 2,
+   "max": 20,
+   "step": 1,
+   "default": 7,
+   "group": "Sector"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 10,
+   "role": "pale",
+   "fill": "pale",
+   "fillOpacity": 0.7,
+   "layer": "back",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "sector",
+   "id": "sec",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 10,
+   "from": "270-x/2",
+   "to": "270+x/2",
+   "role": "shade",
+   "fill": "shade",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "arc",
+   "id": "arc",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 10,
+   "from": "270-x/2",
+   "to": "270+x/2",
+   "role": "hi",
+   "strokeWidth": 6
+  },
+  {
+   "type": "arc",
+   "id": "mk",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 2.2,
+   "from": "270-x/2",
+   "to": "270+x/2",
+   "role": "bk",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "oa",
+   "from": [
+    "0",
+    "0"
+   ],
+   "to": [
+    "10*cos(270-x/2)",
+    "10*sin(270-x/2)"
+   ],
+   "role": "bk",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "ob",
+   "from": [
+    "0",
+    "0"
+   ],
+   "to": [
+    "10*cos(270+x/2)",
+    "10*sin(270+x/2)"
+   ],
+   "role": "bk",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    "0",
+    "0"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "O",
+    "off": 0,
+    "dx": 0,
+    "dy": -15,
+    "size": "l"
+   }
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    "10*cos(270-x/2)",
+    "10*sin(270-x/2)"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "A",
+    "off": 0,
+    "dx": -13,
+    "dy": 11,
+    "size": "l"
+   }
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    "10*cos(270+x/2)",
+    "10*sin(270+x/2)"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "B",
+    "off": 0,
+    "dx": 13,
+    "dy": 11,
+    "size": "l"
+   }
+  },
+  {
+   "type": "text",
+   "id": "xl",
+   "at": [
+    "0",
+    "3.4"
+   ],
+   "text": "x = {{x|int}}°",
+   "role": "ink",
+   "size": "l",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "rl",
+   "at": [
+    "0.5*10*cos(270-x/2) - 1.4",
+    "0.5*10*sin(270-x/2)"
+   ],
+   "text": "r = {{r|int}} cm",
+   "role": "bk",
+   "size": "m",
+   "layer": "front"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The sector",
+   "narration": "**O** is the centre, **OA** and **OB** are radii and the orange curve **AB** is an **arc**.",
+   "actions": [
+    {
+     "tween": {
+      "x": 60,
+      "r": 7
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Half a circle",
+   "narration": "When the angle is **180°** the arc is exactly **half** of the circumference.",
+   "actions": [
+    {
+     "tween": {
+      "x": 180
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A quarter",
+   "narration": "When the angle is **90°** the arc is a **quarter** of the circumference.",
+   "actions": [
+    {
+     "tween": {
+      "x": 90
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Any angle",
+   "narration": "So for an angle of \\(x^\\circ\\) the arc is \\(\\frac{x}{360}\\) of the circumference.\\[\\text{Arc }AB = \\frac{x^\\circ}{360^\\circ}\\times 2\\pi r\\]",
+   "actions": [
+    {
+     "tween": {
+      "x": 60
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Perimeter of a sector",
+   "narration": "The boundary of the sector has **three** parts: the arc and two radii.\\[P = \\text{arc} + r + r\\]",
+   "actions": [
+    {
+     "tween": {
+      "x": 124,
+      "r": 12
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Arc length",
+   "tex": "l = \\frac{x^\\circ}{360^\\circ}\\times 2\\pi r",
+   "text": "An arc is the same fraction of the circumference as its angle is of 360°."
+  },
+  {
+   "title": "Area of a sector",
+   "tex": "A = \\frac{x^\\circ}{360^\\circ}\\times \\pi r^2",
+   "text": "A sector is the same fraction of the circle as its angle is of 360°."
+  },
+  {
+   "title": "Perimeter of a sector",
+   "tex": "P = l + 2r",
+   "text": "Arc length plus the two radii."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "answer": 22,
+   "tol": 0.1,
+   "unit": "cm",
+   "prompt": "Radius **14 cm**, angle **90°**. Find the arc length.",
+   "hint": "A quarter of 2πr.",
+   "explain": "90/360 × 2π × 14 = 22.0 cm."
+  }
+ ],
+ "takeaways": [
+  "Arc length is a **fraction of 2πr**.",
+  "Perimeter of a sector = **arc + 2 radii**."
+ ],
+ "readouts": [
+  {
+   "label": "Fraction of circle",
+   "value": "{{x/360|3}}",
+   "role": "hi"
+  },
+  {
+   "label": "Circumference",
+   "value": "{{2*pi*r|1}} cm",
+   "role": "bk"
+  },
+  {
+   "label": "Arc length",
+   "value": "{{x/360*2*pi*r|1}} cm",
+   "role": "hi"
+  },
+  {
+   "label": "Perimeter of sector",
+   "value": "{{x/360*2*pi*r+2*r|1}} cm",
+   "role": "bk"
+  }
+ ]
+}

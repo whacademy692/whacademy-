@@ -1,0 +1,364 @@
+{
+ "id": "g8-math-arc-th-sector",
+ "title": "Area of a sector",
+ "summary": "Change the angle and see that the sector area is the same fraction of the circle.",
+ "alt": "Area of a sector: Change the angle and see that the sector area is the same fraction of the circle.",
+ "defaultTab": "values",
+ "autoGrid": false,
+ "uiDefaults": {
+  "grid": false,
+  "angles": false
+ },
+ "world": {
+  "x": [
+   -14,
+   14
+  ],
+  "y": [
+   -13.5,
+   13.5
+  ],
+  "pad": 6,
+  "ratio": 0.96
+ },
+ "roles": {
+  "shade": {
+   "label": "Shaded region",
+   "color": "#38a9cf",
+   "text": "The part we are working on.",
+   "legend": false
+  },
+  "pink": {
+   "label": "Shaded region",
+   "color": "#e8867b",
+   "text": "The part we are working on.",
+   "legend": false
+  },
+  "pale": {
+   "label": "Circle",
+   "color": "#a9c46c",
+   "text": "The rest of the circle.",
+   "legend": false
+  },
+  "bk": {
+   "label": "Figure",
+   "color": "#1b6f8f",
+   "text": "The lines of the figure in the question."
+  },
+  "hi": {
+   "label": "Working on",
+   "color": "#d97706",
+   "text": "The arc, edge or region used in this step."
+  },
+  "ans": {
+   "label": "Answer",
+   "color": "#d97706",
+   "text": "The value we are finding."
+  }
+ },
+ "params": [
+  {
+   "id": "x",
+   "label": "Angle at the centre x",
+   "role": "hi",
+   "min": 20,
+   "max": 340,
+   "step": 5,
+   "default": 60,
+   "group": "Sector",
+   "unit": "°"
+  },
+  {
+   "id": "r",
+   "label": "Radius r (cm)",
+   "role": "bk",
+   "min": 2,
+   "max": 20,
+   "step": 1,
+   "default": 7,
+   "group": "Sector"
+  }
+ ],
+ "derived": {},
+ "shapes": [
+  {
+   "type": "circle",
+   "id": "c",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 10,
+   "role": "pale",
+   "fill": "pale",
+   "fillOpacity": 0.7,
+   "layer": "back",
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "sector",
+   "id": "sec",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 10,
+   "from": "270-x/2",
+   "to": "270+x/2",
+   "role": "shade",
+   "fill": "shade",
+   "fillOpacity": 0.75,
+   "strokeWidth": 2.4
+  },
+  {
+   "type": "arc",
+   "id": "mk",
+   "c": [
+    "0",
+    "0"
+   ],
+   "r": 2.2,
+   "from": "270-x/2",
+   "to": "270+x/2",
+   "role": "bk",
+   "strokeWidth": 1.6
+  },
+  {
+   "type": "segment",
+   "id": "oa",
+   "from": [
+    "0",
+    "0"
+   ],
+   "to": [
+    "10*cos(270-x/2)",
+    "10*sin(270-x/2)"
+   ],
+   "role": "bk",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "segment",
+   "id": "ob",
+   "from": [
+    "0",
+    "0"
+   ],
+   "to": [
+    "10*cos(270+x/2)",
+    "10*sin(270+x/2)"
+   ],
+   "role": "bk",
+   "strokeWidth": 2.6
+  },
+  {
+   "type": "point",
+   "id": "o",
+   "at": [
+    "0",
+    "0"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "O",
+    "off": 0,
+    "dx": 0,
+    "dy": -15,
+    "size": "l"
+   }
+  },
+  {
+   "type": "point",
+   "id": "a",
+   "at": [
+    "10*cos(270-x/2)",
+    "10*sin(270-x/2)"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "A",
+    "off": 0,
+    "dx": -13,
+    "dy": 11,
+    "size": "l"
+   }
+  },
+  {
+   "type": "point",
+   "id": "b",
+   "at": [
+    "10*cos(270+x/2)",
+    "10*sin(270+x/2)"
+   ],
+   "r": 3,
+   "role": "ink",
+   "layer": "front",
+   "label": {
+    "text": "B",
+    "off": 0,
+    "dx": 13,
+    "dy": 11,
+    "size": "l"
+   }
+  },
+  {
+   "type": "text",
+   "id": "xl",
+   "at": [
+    "0",
+    "3.4"
+   ],
+   "text": "x = {{x|int}}°",
+   "role": "ink",
+   "size": "l",
+   "layer": "front"
+  },
+  {
+   "type": "text",
+   "id": "rl",
+   "at": [
+    "0.5*10*cos(270-x/2) - 1.4",
+    "0.5*10*sin(270-x/2)"
+   ],
+   "text": "r = {{r|int}} cm",
+   "role": "bk",
+   "size": "m",
+   "layer": "front"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "title": "The sector",
+   "narration": "The blue region **OAB** is a **sector**: two radii and an arc.",
+   "actions": [
+    {
+     "tween": {
+      "x": 60,
+      "r": 7
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Half a circle",
+   "narration": "At **180°** the sector is half of the circle.",
+   "actions": [
+    {
+     "tween": {
+      "x": 180
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A quarter",
+   "narration": "At **90°** it is a quarter of the circle.",
+   "actions": [
+    {
+     "tween": {
+      "x": 90
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Any angle",
+   "narration": "So the area is \\(\\frac{x}{360}\\) of the area of the circle.\\[A = \\frac{x^\\circ}{360^\\circ}\\times \\pi r^2\\]",
+   "actions": [
+    {
+     "tween": {
+      "x": 126,
+      "r": 9
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A second formula",
+   "narration": "The same area can be found from the arc length \\(l\\). Compare the two readouts: they are always equal.\\[A = \\tfrac12 r l\\]",
+   "actions": [
+    {
+     "tween": {
+      "x": 240,
+      "r": 10
+     },
+     "at": 300,
+     "dur": 1600
+    }
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "title": "Arc length",
+   "tex": "l = \\frac{x^\\circ}{360^\\circ}\\times 2\\pi r",
+   "text": "An arc is the same fraction of the circumference as its angle is of 360°."
+  },
+  {
+   "title": "Area of a sector",
+   "tex": "A = \\frac{x^\\circ}{360^\\circ}\\times \\pi r^2",
+   "text": "A sector is the same fraction of the circle as its angle is of 360°."
+  },
+  {
+   "title": "Perimeter of a sector",
+   "tex": "P = l + 2r",
+   "text": "Arc length plus the two radii."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "c1",
+   "type": "number",
+   "title": "Now you try",
+   "answer": 77,
+   "tol": 0.5,
+   "unit": "cm²",
+   "prompt": "Radius **7 cm**, angle **180°**. Find the area of the sector.",
+   "hint": "Half of πr².",
+   "explain": "180/360 × π × 7² = 77.0 cm²."
+  }
+ ],
+ "takeaways": [
+  "Area of a sector is a **fraction of πr²**.",
+  "Also **A = ½ × r × arc**."
+ ],
+ "readouts": [
+  {
+   "label": "Fraction of circle",
+   "value": "{{x/360|3}}",
+   "role": "hi"
+  },
+  {
+   "label": "Area of circle",
+   "value": "{{pi*r^2|1}} cm²",
+   "role": "pale"
+  },
+  {
+   "label": "Area of sector",
+   "value": "{{x/360*pi*r^2|1}} cm²",
+   "role": "shade"
+  },
+  {
+   "label": "Half of r × arc",
+   "value": "{{0.5*r*(x/360*2*pi*r)|1}} cm²",
+   "role": "bk"
+  }
+ ]
+}
