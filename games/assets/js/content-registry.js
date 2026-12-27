@@ -646,9 +646,9 @@ window.WHA_CONTENT = {
           {
             "n": 10,
             "title": "Congruency and Similarity",
-            "notes": null,
+            "notes": "https://whacademypk.com/notes/class-8/math/congruence-similarity-constructions.html",
             "quiz": null,
-            "game": null
+            "game": "https://whacademypk.com/games/chapter.html?ch=8/math/congruence_similarity_and_constructions"
           },
           {
             "n": 11,
