@@ -274,11 +274,12 @@
     window.addEventListener('beforeunload', () => { goOffline(); if (presenceTimer) window.clearInterval(presenceTimer); }, { once: true });
   }
 
-  // Teacher pen + whiteboard: loaded only in a browser where the teacher switched it on (?pen=1). Students load nothing.
+  // Teacher pen + whiteboard: only in a tab opened from the teacher or admin panel. ex-pen.js asks the server first.
   function loadTeacherPen() {
     try {
-      var q = new URLSearchParams(window.location.search).get('pen');
-      if (q !== '1' && localStorage.getItem('wha:exp:on') !== '1') return;
+      // old switch (saved for the whole browser, so students on it saw the pen): removed
+      localStorage.removeItem('wha:exp:on');
+      if (!sessionStorage.getItem('wha:pen:pass')) return;
       if (/login\.html$/.test(window.location.pathname) || document.querySelector('script[src$="ex-pen.js"]')) return;
       var s = document.createElement('script');
       s.src = 'assets/js/ex-pen.js';

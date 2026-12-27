@@ -1,8 +1,8 @@
 /**
  * ex-pen.js - W.H. Academy
- * Teacher pen + whiteboard. Works on every student tab (app.js loads it in a teacher's browser; exercise-solutions.html
+ * Teacher pen + whiteboard. Works on every student tab (app.js loads it in that tab; exercise-solutions.html
  * and chapter.html include it directly).
- * Turned on only in the browser of a teacher (opened from the teacher panel with ?pen=1). Students never see it.
+ * Works only in a tab opened from the teacher or admin panel; the server checks the pass. Students never see it.
  *
  * What it does: a pen icon opens a floating toolbar that can be dragged anywhere. Tools: Hand (scroll / use the page),
  * Select (move, recolour, change thickness, change text size), Pen, Highlighter, Eraser, Shapes, Text.
@@ -17,7 +17,7 @@
   if (window.__whaExPen) return;
   window.__whaExPen = true;
 
-  var KEY_ON = 'wha:exp:on', KEY_POS = 'wha:exp:pos', KEY_MPOS = 'wha:exp:mpos', KEY_PREF = 'wha:exp:pref';
+  var KEY_POS = 'wha:exp:pos', KEY_MPOS = 'wha:exp:mpos', KEY_PREF = 'wha:exp:pref';
   var DB_NAME = 'wha-ex-pen', FALLBACK = 'wha:exp:d:';
   var FONT = 'system-ui, "Segoe UI", Roboto, Arial, sans-serif';
   var COLORS = ['#111827', '#dc2626', '#ea580c', '#d97706', '#16a34a', '#0d9488', '#0891b2', '#2563eb', '#4f46e5', '#7c3aed', '#c026d3', '#db2777', '#ffffff', '#64748b', '#92400e', '#065f46'];
@@ -37,14 +37,18 @@
     '&family=Dancing+Script:wght@400;700&family=Oswald:wght@400;700&family=Roboto+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap';
   var SYMS = ['θ', 'π', 'α', 'β', '∠', '√', '°', '²', '³', '±', '×', '÷', '≤', '≥', '≠', '∞', '∴', '→', '⇒', 'Δ', '∈', '∪', '∩'];
 
-  /* ---------------------------------------------------------------- switch on (teacher only) */
+  /* ---------------------------------------------------------------- switch on (teacher and admin only) */
+  var PASS_KEY = 'wha:pen:pass';
+  // The pass comes from the teacher or admin panel and lives in this tab only. The server decides if it is good.
   function enabled() {
-    try {
-      var q = new URLSearchParams(location.search);
-      if (q.get('pen') === '1') localStorage.setItem(KEY_ON, '1');
-      if (q.get('pen') === '0') localStorage.removeItem(KEY_ON);
-      return localStorage.getItem(KEY_ON) === '1';
-    } catch (e) { return false; }
+    var pass = null;
+    try { pass = sessionStorage.getItem(PASS_KEY); } catch (e) { /* storage blocked */ }
+    if (!pass) return Promise.resolve(false);
+    return Api.request('pen/check', { pass: pass }).then(function (d) {
+      if (d && d.allowed) return true;
+      try { sessionStorage.removeItem(PASS_KEY); } catch (e) { /* ignore */ }
+      return false;
+    }).catch(function () { return false; });
   }
 
   /* ---------------------------------------------------------------- tiny helpers */
@@ -1182,7 +1186,7 @@
       case 'yes-page': objs = []; sel = []; selEdge = -1; commit(); closeConfirm(); invalidate(); refreshBar(); break;
       case 'yes-all': objs = []; sel = []; selEdge = -1; undoSt = []; redoSt = []; lastSnap = '[]'; clearTimeout(saveT); dbClearAll().then(function () { invalidate(); refreshBar(); }); closeConfirm(); invalidate(); refreshBar(); break;
       case 'off': askConfirm('off'); break;
-      case 'yes-off': flush(); document.documentElement.classList.remove('exp-noside'); S.noside = false; savePrefs(); try { localStorage.removeItem(KEY_ON); history.replaceState(null, '', location.pathname + location.hash); } catch (er) { /* ignore */ } window.location.reload(); break;
+      case 'yes-off': flush(); document.documentElement.classList.remove('exp-noside'); S.noside = false; savePrefs(); try { sessionStorage.removeItem(PASS_KEY); } catch (er) { /* ignore */ } window.location.reload(); break;
       case 'no': closeConfirm(); break;
       default: break;
     }
@@ -1342,11 +1346,12 @@
 
   /* ---------------------------------------------------------------- start */
   function init() {
-    if (!enabled()) return;
+    enabled().then(function (yes) { if (yes) start(); });
+  }
+
+  function start() {
     loadPrefs();
     if (!S.open) { S.noside = false; S.mini = false; }
-    /* the address keeps no pen switch, so every link to a page looks the same */
-    try { var u = new URL(location.href); if (u.searchParams.has('pen')) { u.searchParams.delete('pen'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch (e) { /* ignore */ }
     if (!document.querySelector('link[href*="ex-pen.css"]')) document.head.appendChild(h('link', { rel: 'stylesheet', href: 'assets/css/pages/ex-pen.css' }));
     document.head.appendChild(h('link', { rel: 'stylesheet', href: GFONTS }));
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { invalidate(); });

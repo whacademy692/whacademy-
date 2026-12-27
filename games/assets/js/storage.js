@@ -6,6 +6,16 @@
  * high-volume caches) never requires touching call sites.
  */
 
+// Teacher pen: the panel opens the site with #penpass=... Keep it for this tab only (before any redirect to login).
+(function () {
+  try {
+    var m = window.location.hash.match(/^#penpass=([\w.-]+)$/);
+    if (!m) return;
+    window.sessionStorage.setItem('wha:pen:pass', m[1]);
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+  } catch (e) { /* no pen in this tab */ }
+})();
+
 const Storage = (() => {
 
   const NAMESPACE = 'wha';

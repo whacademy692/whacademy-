@@ -44,7 +44,8 @@
 // v251: plan changes apply live, without reloading a page in use.
 // v252: a refresh continues an unfinished game at the same question.
 // v253: Courses Chapters 6 to 9 (the full Class 11 Maths book); student login turns the teacher pen off.
-const CACHE_VERSION = 'wha-v253'; /* courses ch6-9 */
+// v254: the teacher pen needs a pass from the teacher or admin panel, checked by the server.
+const CACHE_VERSION = 'wha-v254'; /* pen pass */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

@@ -109,9 +109,6 @@ const Auth = (() => {
       const result = await Api.auth.login(studentId, pin, rememberMe, captchaToken);
       Storage.setToken(result.token);
       Storage.setStudentId(studentId);
-      // A student signing in never inherits the teacher pen from an earlier visit in this browser.
-      // The teacher turns it on again from the teacher panel (?pen=1).
-      try { localStorage.removeItem('wha:exp:on'); } catch (e) { /* storage blocked */ }
       Notifications.success('Welcome back!');
       const redirect = Router.getQueryParam('redirect') || 'dashboard.html';
       window.location.href = redirect;
