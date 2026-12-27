@@ -28,12 +28,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous" referrerpolicy="no-referrer">
 <!-- Self-hosted KaTeX (CSP default-src 'self'): renders \(...\) and \[...\] in the notes. -->
-<link rel="stylesheet" href="/games/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/games/assets/vendor/katex/katex-0.16.11.min.css">
 <script defer src="/games/assets/vendor/katex/katex.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --primary:#0891b2;--secondary:#0e7490;
+  --primary:#4f46e5;--secondary:#4338ca;
   --bg:#f8faff;--card:#fff;--border:#cbd5e1;
   --text-dark:#0f172a;--text-body:#334155;--text-muted:#475569;
   --font-body:'Plus Jakarta Sans',sans-serif;
@@ -46,90 +46,295 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text-body);li
 nav{background:#fff;border-bottom:1px solid var(--border);padding:0 5%;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
 .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.nav-brand-text{font-family:var(--font-display);font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .nav-back{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--primary);font-weight:600;font-size:.9rem;padding:8px 16px;border:1.5px solid var(--primary);border-radius:50px;transition:all .2s}
 .nav-back:hover{background:var(--primary);color:#fff}
 .breadcrumb{max-width:1200px;margin:0 auto;padding:14px 5%;font-size:.8rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .breadcrumb a{color:var(--primary);text-decoration:none}
 .breadcrumb a:hover{text-decoration:underline}
 .hero{padding:56px 5%;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 90% 50%,rgba(255,255,255,.05),transparent);pointer-events:none}
 .hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:6px 16px;font-size:.78rem;font-weight:700;margin-bottom:18px;backdrop-filter:blur(8px)}
 .hero h1{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:#fff;line-height:1.25;margin-bottom:14px}
-.hero h1 span{color:#a5f3fc}
-.hero-sub{color:rgba(255,255,255,.72);font-size:.96rem;margin-bottom:28px;max-width:580px}
+.hero h1 span{color:#c7d2fe}
+.hero-sub{color:rgba(255,255,255,.72);font-size:.96rem;margin-bottom:28px;max-width:640px}
+main{max-width:1200px;margin:0 auto;padding:44px 5%}
+.section-label{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;color:var(--primary)}
+.section-title{font-family:var(--font-display);font-size:1.55rem;font-weight:800;color:var(--text-dark);margin-bottom:6px}
+.section-title span{color:var(--primary)}
+.section-sub{color:var(--text-muted);font-size:.92rem;margin-bottom:28px}
+.enroll-box{background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:var(--radius);padding:36px;text-align:center;margin-bottom:44px}
+.enroll-box h2{font-family:var(--font-display);font-size:1.4rem;color:#fff;font-weight:800;margin-bottom:8px}
+.enroll-box p{color:rgba(255,255,255,.7);margin-bottom:20px;font-size:.92rem}
+.enroll-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-home{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:50px;text-decoration:none;transition:opacity .2s}
+.btn-home:hover{opacity:.88}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--primary);font-weight:600;font-size:.88rem;padding:10px 22px;border-radius:50px;text-decoration:none;border:1.5px solid var(--primary);transition:all .2s}
+.btn-wa:hover{background:var(--primary);color:#fff}
+.enroll-box .btn-wa{color:#fff;border-color:#fff}
+.enroll-box .btn-wa:hover{background:#fff;color:var(--primary)}
+footer{background:#0a0f1e;padding:28px 5%;text-align:center}
+footer p{color:#64748b;font-size:.81rem}
+footer a{color:#818cf8;text-decoration:none}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 .btn-quiz{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-weight:700;font-size:.93rem;padding:12px 26px;border-radius:50px;text-decoration:none;box-shadow:0 6px 20px rgba(245,158,11,.4);transition:transform .2s}
 .btn-quiz:hover{transform:translateY(-3px)}
 .btn-outline{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:.88rem;padding:11px 22px;border-radius:50px;text-decoration:none;border:1px solid rgba(255,255,255,.3);transition:all .2s}
 .btn-outline:hover{background:rgba(255,255,255,.2)}
-main{max-width:1200px;margin:0 auto;padding:44px 5%}
-.section-label{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
-.section-title{font-family:var(--font-display);font-size:1.55rem;font-weight:800;color:var(--text-dark);margin-bottom:6px}
-.section-title span{color:var(--primary)}
-.section-sub{color:var(--text-muted);font-size:.92rem;margin-bottom:28px}
-.pdf-box{background:linear-gradient(135deg,rgba(8,145,178,.06),rgba(14,116,144,.04));border:1px solid rgba(8,145,178,.2);border-radius:var(--radius);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:44px}
+.pdf-box{background:linear-gradient(135deg,rgba(79,70,229,.06),rgba(67,56,202,.04));border:1px solid rgba(79,70,229,.2);border-radius:var(--radius);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
 .pdf-box-left{display:flex;align-items:center;gap:14px}
 .pdf-box-left .icon{font-size:2.2rem;color:var(--primary)}
 .pdf-box-left h3{font-size:.97rem;font-weight:700;color:var(--text-dark);margin-bottom:3px}
 .pdf-box-left p{font-size:.81rem;color:var(--text-muted)}
-.btn-pdf{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:50px;text-decoration:none;box-shadow:0 5px 16px rgba(8,145,178,.35);transition:transform .2s;white-space:nowrap}
+.btn-pdf{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#4f46e5,#4338ca);color:#fff;font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:50px;text-decoration:none;box-shadow:0 5px 16px rgba(79,70,229,.35);transition:transform .2s;white-space:nowrap}
 .btn-pdf:hover{transform:translateY(-2px)}
-.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:44px}
-.img-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:#fff}
-.img-card img{width:100%;height:auto;display:block;transition:transform .3s}
-.img-card:hover img{transform:scale(1.02)}
-.img-caption{padding:10px 14px;font-size:.78rem;color:var(--text-muted);text-align:center;border-top:1px solid var(--border)}
 .qa-section{margin-bottom:44px}
 .qa-topic-block{margin-bottom:36px}
-.qa-topic-title{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--text-dark);margin-bottom:16px;padding:12px 18px;background:linear-gradient(135deg,rgba(8,145,178,.07),rgba(14,116,144,.04));border-left:4px solid var(--primary);border-radius:0 10px 10px 0;display:flex;align-items:center;gap:10px}
+.qa-topic-title{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--text-dark);margin-bottom:16px;padding:12px 18px;background:linear-gradient(135deg,rgba(79,70,229,.07),rgba(67,56,202,.04));border-left:4px solid var(--primary);border-radius:0 10px 10px 0;display:flex;align-items:center;gap:10px}
 .qa-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:box-shadow .2s}
-.qa-item:hover{box-shadow:0 4px 16px rgba(8,145,178,.1)}
+.qa-item:hover{box-shadow:0 4px 16px rgba(79,70,229,.1)}
 .qa-item summary{font-weight:700;font-size:.94rem;color:var(--text-dark);cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px;list-style:none;user-select:none}
 .qa-item summary::-webkit-details-marker{display:none}
-.qa-toggle{width:28px;height:28px;border-radius:50%;background:rgba(8,145,178,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--primary);font-size:.75rem;transition:all .25s;margin-top:1px}
+.qa-toggle{width:28px;height:28px;border-radius:50%;background:rgba(79,70,229,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--primary);font-size:.75rem;transition:all .25s;margin-top:1px}
 .qa-item[open] .qa-toggle{background:var(--primary);color:#fff;transform:rotate(180deg)}
 .qa-phrasings{padding:0 20px 4px;display:flex;flex-direction:column;gap:3px;border-top:1px dashed var(--border)}
 .qa-phrasing{font-size:.79rem;color:var(--text-muted);font-style:italic;padding-top:6px}
 .qa-answer{padding:14px 20px 18px;font-size:.93rem;color:var(--text-body);line-height:1.8;border-top:1px solid var(--border)}
 .qa-answer strong{color:var(--text-dark)}
-.qa-answer .note{background:#fffbeb;border-left:3px solid #f59e0b;padding:8px 12px;border-radius:0 8px 8px 0;font-size:.85rem;color:#92400e;margin-top:10px}
-.qa-answer .warn{background:#fef2f2;border-left:3px solid #ef4444;padding:8px 12px;border-radius:0 8px 8px 0;font-size:.85rem;color:#991b1b;margin-top:10px}
-.qa-answer .formula{background:#f0faff;border:1px solid rgba(8,145,178,.2);padding:10px 16px;border-radius:8px;font-size:.95rem;margin:8px 0;color:var(--primary);font-weight:600;text-align:center}
-.identities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0}
-.identity-card{background:#f0faff;border:1px solid rgba(8,145,178,.2);border-radius:10px;padding:14px 18px}
-.identity-card .label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--secondary);margin-bottom:6px}
-.identity-card .expr{font-size:.97rem;color:var(--text-dark);font-weight:600}
-.vocab-table{width:100%;border-collapse:collapse;margin-bottom:32px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.vocab-table th{background:var(--primary);color:#fff;padding:12px 16px;text-align:left;font-size:.85rem;font-weight:700}
-.vocab-table td{padding:11px 16px;font-size:.88rem;border-bottom:1px solid var(--border)}
-.vocab-table tr:nth-child(even) td{background:#f8faff}
-.vocab-table td:first-child{font-weight:700;color:var(--text-dark)}
+.qa-answer p+p{margin-top:8px}
+.vocab-table,.cmp-table{width:100%;border-collapse:collapse;margin-bottom:24px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.vocab-table th,.cmp-table th{background:var(--primary);color:#fff;padding:12px 16px;text-align:left;font-size:.85rem;font-weight:700}
+.vocab-table td,.cmp-table td{padding:11px 16px;font-size:.88rem;border-bottom:1px solid var(--border);vertical-align:top}
+.vocab-table tr:nth-child(even) td,.cmp-table tr:nth-child(even) td{background:#f5f5ff}
+.vocab-table td:first-child,.cmp-table td:first-child{font-weight:700;color:var(--text-dark)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:6px}
+.table-wrap .cmp-table{min-width:560px}
+.tbl-cap{font-size:.8rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin:6px 0 8px}
+.callout{display:flex;align-items:flex-start;gap:12px;border-radius:12px;padding:14px 18px;margin-bottom:16px;font-size:.88rem;line-height:1.65}
+.callout i{margin-top:3px;flex-shrink:0;font-size:1.1rem}
+.callout b{display:block;margin-bottom:2px}
+.callout.fyi{background:#eef2ff;border:1px solid #c7d2fe;color:#312e81}
+.callout.fyi i{color:#4f46e5}
+.callout.mis{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.callout.mis i{color:#dc2626}
+.callout.tip{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
+.callout.tip i{color:#d97706}
+.callout.sts{background:#ecfdf5;border:1px solid #a7f3d0;color:#064e3b}
+.callout.sts i{color:#059669}
 .topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:32px}
 .topic-item{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .topic-item i{flex-shrink:0;margin-top:3px}
 .topic-item span{font-size:.88rem;color:var(--text-body);font-weight:500}
-.enroll-box{background:linear-gradient(135deg,#0c4a6e,#0e7490);border-radius:var(--radius);padding:36px;text-align:center;margin-bottom:44px}
-.enroll-box h2{font-family:var(--font-display);font-size:1.4rem;color:#fff;font-weight:800;margin-bottom:8px}
-.enroll-box p{color:rgba(255,255,255,.7);margin-bottom:20px;font-size:.92rem}
-.enroll-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .back-bar{padding:28px 0 0;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.btn-home{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:50px;text-decoration:none;transition:opacity .2s}
-.btn-home:hover{opacity:.88}
-.btn-wa{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--primary);font-weight:600;font-size:.88rem;padding:10px 22px;border-radius:50px;text-decoration:none;border:1.5px solid var(--primary);transition:all .2s}
-.btn-wa:hover{background:var(--primary);color:#fff}
-footer{background:#0a0f1e;padding:28px 5%;text-align:center}
-footer p{color:#64748b;font-size:.81rem}
-footer a{color:#67e8f9;text-decoration:none}
+.slo{display:inline-block;background:#eef2ff;color:#4f46e5;font-size:.7rem;font-weight:800;padding:2px 9px;border-radius:50px;margin-left:8px;letter-spacing:.5px;vertical-align:middle}
 @media(max-width:600px){
   .pdf-box{flex-direction:column;text-align:center}
   .pdf-box-left{flex-direction:column;align-items:center;text-align:center}
   .back-bar{flex-direction:column;align-items:flex-start}
   .hero h1{font-size:1.5rem}
 }
+.quick-notes{background:#fff;border:1px solid var(--border);border-left:4px solid var(--secondary);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.9rem;line-height:1.7}
+.quick-notes .qn-title{display:block;color:var(--text-dark);margin-bottom:4px}
+.quick-notes ul{margin:4px 0 0 20px}.quick-notes li{margin:4px 0}
+.qa-opts{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}
+.qa-opts li{padding:5px 10px;background:#f5f5ff;border:1px solid var(--border);border-radius:8px;font-size:.9rem}
+sup,sub{font-size:.7em;line-height:0}
+
+.qa-answer .formula{background:#eef2ff;border:1px solid #c7d2fe;padding:10px 16px;border-radius:8px;font-size:.95rem;margin:8px 0;color:var(--primary);font-weight:600;text-align:center;overflow-x:auto}
+.qa-answer .note{background:#fffbeb;border-left:3px solid #f59e0b;padding:8px 12px;border-radius:0 8px 8px 0;font-size:.85rem;color:#92400e;margin-top:10px}
+.qa-answer .warn{background:#fef2f2;border-left:3px solid #ef4444;padding:8px 12px;border-radius:0 8px 8px 0;font-size:.85rem;color:#991b1b;margin-top:10px}
+.qa-answer .trick{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fcd34d;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.9rem;color:#78350f}
+.qa-answer .trick>b{display:block;color:#b45309;margin-bottom:4px}
+.qa-answer .trick .cmp-table{min-width:0}
+.qa-answer .calc{background:#f5f5ff;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:.9rem;line-height:2.4;overflow-x:auto}
+.qa-answer ul.steps,.qa-answer ol.steps,.callout ul.steps{margin:6px 0 4px 22px}
+.qa-answer ul.steps li,.qa-answer ol.steps li,.callout ul.steps li{margin:3px 0}
+.qa-answer .cmp-table .katex{font-size:1em}
+.katex-display{margin:6px 0}
+.app-wrap{overflow:auto;max-height:560px;border:1px solid var(--border);border-radius:10px;background:#fff;margin-top:10px}
+.logtbl{border-collapse:collapse;font-size:.74rem;font-variant-numeric:tabular-nums;min-width:860px;width:100%;text-align:center}
+.logtbl th,.logtbl td{padding:3px 5px;border:1px solid #e2e8f0}
+.logtbl thead th{position:sticky;top:0;background:var(--primary);color:#fff;z-index:2}
+.logtbl th.rowh{position:sticky;left:0;background:#eef2ff;color:#312e81;font-weight:800;z-index:1}
+.logtbl thead th.rowh{background:var(--primary);color:#fff;z-index:3}
+.logtbl td.md,.logtbl th.md{background:#fff7ed;color:#9a3412}
+.logtbl thead th.md{background:#ea580c;color:#fff}
+.logtbl tbody tr:nth-child(even) td:not(.md){background:#f5f5ff}
+.callout ul.steps{margin-top:6px}
+.sec-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.sec-nav a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.8rem;font-weight:700;color:var(--primary);background:#eef2ff;border:1px solid #c7d2fe;border-radius:50px;padding:6px 14px}
+.sec-nav a:hover{background:var(--primary);color:#fff}
+
+/* free exercise samples */
+table.vocab-table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ex-h{font-family:var(--font-display);font-size:1.12rem;color:var(--text-dark);margin:26px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ex-h small{font-family:var(--font-body);font-size:.78rem;font-weight:600;color:var(--text-muted)}
+.ex-lv{flex-shrink:0;font-size:.68rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:50px;margin-left:8px}
+.ex-lv.easy{background:#dcfce7;color:#166534}.ex-lv.med{background:#fef3c7;color:#92400e}.ex-lv.hard{background:#fee2e2;color:#991b1b}
+.ex-q{background:#f1f5f9;border-left:4px solid var(--primary);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.ex-item pre.steps{background:#f8fafc;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:8px;padding:12px 14px;margin:8px 0;overflow-x:auto;white-space:pre;font:.88rem/1.65 ui-monospace,Menlo,Consolas,monospace;color:var(--text-dark)}
+.ex-item pre.steps code{font:inherit;background:none;padding:0}
+.ex-item .qa-answer table{border-collapse:collapse;margin:8px 0;max-width:100%;display:block;overflow-x:auto}
+.ex-item .qa-answer th,.ex-item .qa-answer td{border:1px solid var(--border);padding:5px 10px;font-size:.88rem}
+.ex-item .qa-answer ul{margin:6px 0 6px 22px}
+.ex-lock{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1.5px dashed var(--border);border-radius:12px;padding:11px 15px;margin:10px 0 4px;font-size:.86rem;color:var(--text-muted)}
+.ex-lock i{color:var(--primary);margin-top:4px}
+.ex-unlock{margin-top:30px;background:linear-gradient(135deg,#312e81,#4f46e5);border-radius:var(--radius);padding:26px 26px 22px;color:#fff}
+.ex-unlock h3{font-family:var(--font-display);font-size:1.2rem;margin-bottom:6px;color:#fff}
+.ex-unlock p{color:rgba(255,255,255,.82);font-size:.9rem;margin-bottom:12px}
+.ex-unlock ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 18px;margin:0 0 16px}
+.ex-unlock li{font-size:.88rem;color:#fff;display:flex;gap:9px;align-items:flex-start}
+.ex-unlock li i{color:#c7d2fe;margin-top:5px}
+.ex-unlock .acts{display:flex;gap:10px;flex-wrap:wrap}
+.ex-unlock .acts a{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:50px;font-weight:700;font-size:.88rem;text-decoration:none}
+.ex-unlock .acts a.p{background:#fff;color:#312e81}.ex-unlock .acts a.s{border:1.5px solid #c7d2fe;color:#fff}
+
+.callout b{display:inline;margin:0}.callout>div>b:first-child{display:block;margin-bottom:2px}.callout div i{font-size:inherit;margin:0;flex-shrink:initial;color:inherit}.callout p{margin:0 0 6px}
+
+.table-wrap,.qa-answer .formula,.qa-answer .calc,table.vocab-table,.ex-item .qa-answer table,.qa-answer,.topic-item,.callout,.quick-notes,.note,.warn,.trick{position:relative}
+.qa-answer .formula,.qa-answer .calc,.note,.warn,.trick,.callout,.quick-notes{overflow-x:auto;max-width:100%}
+/* interactive diagrams */
+.viz{background:#fff;border:1.5px solid #c7d2fe;border-radius:16px;padding:16px 16px 14px;margin:18px 0 26px;box-shadow:0 6px 22px rgba(79,70,229,.10);max-width:100%;overflow:hidden}
+.viz-t{display:flex;align-items:center;gap:8px;font-weight:800;color:#312e81;font-size:1rem;margin-bottom:4px;font-family:var(--font-display)}
+.viz-t i{color:#4f46e5}
+.viz-cap{font-size:.84rem;color:#475569;margin:0 0 12px;line-height:1.6}
+.viz-body{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
+.viz-svg{width:100%;max-width:400px;height:auto;background:#f8faff;border:1px solid #e2e8f0;border-radius:12px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;display:block}
+.viz-svg.viz-wide{max-width:620px}
+.viz-svg text{pointer-events:none;font-family:inherit}
+.viz-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0 0;align-items:center;justify-content:center}
+.viz-btn{font:700 .8rem var(--font-body);background:#eef2ff;color:#4338ca;border:1.5px solid #c7d2fe;border-radius:50px;padding:7px 15px;cursor:pointer;transition:background .15s,color .15s}
+.viz-btn:hover,.viz-btn.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.viz-sl{font-size:.8rem;font-weight:700;color:#334155;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.viz-sl b{color:#4338ca;min-width:2.2em;display:inline-block}
+.viz input[type=range]{accent-color:#4f46e5;width:140px;height:28px}
+.viz-sel{font:600 .82rem var(--font-body);padding:7px 10px;border:1.5px solid #c7d2fe;border-radius:10px;background:#fff;color:#312e81;max-width:100%}
+.viz-ck{font-size:.82rem;font-weight:700;color:#334155;display:inline-flex;align-items:center;gap:6px}
+.viz-out{margin-top:12px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:9px 13px;font-size:.88rem;color:#1e1b4b;line-height:1.75;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.viz-out b{color:#4338ca}
+.viz-try{font-size:.8rem;color:#78350f;background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 11px;border-radius:0 8px 8px 0;margin-top:10px;line-height:1.6}
+.viz-hd:focus{outline:none}.viz-hd:focus circle:last-child{stroke:#f59e0b}
+.viz-static{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px;margin:16px 0 24px;text-align:center}
+.viz-static svg{max-width:100%;height:auto}
+.viz-static figcaption{font-size:.82rem;color:#475569;margin-top:6px}
+@media(max-width:600px){.viz{padding:12px 10px}.viz input[type=range]{width:120px}}
+@media(prefers-reduced-motion:reduce){.viz *{transition:none!important}}
+
+
+.katex{position:relative}
+.mb{margin:6px 0 10px;overflow-x:auto;max-width:100%;padding:2px 0}
+.mb .katex-display{margin:.4em 0}
+p.add{border-left:3px solid #0891b2;padding:2px 0 2px 12px;margin:10px 0}
+p.add.ext{border-left-color:#d97706}
+p.ans{margin:8px 0;font-weight:600;color:#1e1b4b}
+p{margin:8px 0}
+h4.mini{font-family:var(--font-display);font-size:1rem;color:#312e81;margin:18px 0 8px}
+h4.ex-grp{border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-top:24px}
+.qa-item summary .qn{font-weight:800;color:#4338ca}
+.steps{margin:8px 0 8px 22px}.steps li{margin:3px 0}
+.legend{font-size:.82rem;color:var(--text-muted);margin-top:14px}
+.legend .lg-add,.legend .lg-ext{display:inline-block;width:4px;height:14px;background:#0891b2;vertical-align:-2px;margin-right:4px;border-radius:2px}
+.legend .lg-ext{background:#d97706;margin-left:8px}
+.ex-locked{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f8fafc;border:1.5px dashed var(--border);border-radius:12px;padding:9px 14px;margin:8px 0;font-size:.88rem;color:var(--text-muted)}
+.ex-locked .el-lbl{font-weight:800;color:#475569;flex-shrink:0}
+.ex-locked .el-q{flex:1 1 220px;min-width:0;overflow-x:auto}
+.ex-locked .el-lk{margin-left:auto;font-size:.74rem;font-weight:800;color:#4338ca;background:#eef2ff;border:1px solid #c7d2fe;border-radius:50px;padding:3px 10px;white-space:nowrap}
+.pr-item{display:flex;gap:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:8px 0}
+.pr-n{font-weight:800;color:#4338ca;flex-shrink:0;min-width:2.4em}
+.pr-q{min-width:0;overflow-x:auto;flex:1}
+.pr-f{font-size:.82rem;color:#78350f;background:#fffbeb;border-left:3px solid #f59e0b;padding:4px 10px;margin-top:6px;border-radius:0 8px 8px 0}
+.beyond .qa-topic-title i{color:#d97706}
+figure.viz-static{margin:16px 0 24px}
+figure.viz-static svg{max-width:100%;height:auto}
+.ex-q p{margin:2px 0}
+.ex-item summary>span:first-child{min-width:0;overflow-wrap:anywhere}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:#eef2ff;padding:1px 5px;border-radius:5px}
+@media(max-width:600px){.ex-locked .el-lk{margin-left:0}}
+/* Matrices widgets */
+.mx-area{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;width:100%}
+.mx-wrap{display:inline-flex;flex-direction:column;align-items:center}
+.mx-lab{font-size:.76rem;font-weight:800;color:#4338ca;margin-bottom:2px}
+.mx-sub{font-size:.76rem;color:#64748b}
+.mx{display:inline-block;position:relative;padding:5px 12px;margin:2px 4px}
+.mx:before,.mx:after{content:"";position:absolute;top:0;bottom:0;width:9px;border:2.5px solid #312e81}
+.mx:before{left:0;border-right:none;border-radius:4px 0 0 4px}.mx:after{right:0;border-left:none;border-radius:0 4px 4px 0}
+.mx-g{display:grid;gap:5px 6px}
+.mx-c,.mx-in{min-width:46px;height:38px;padding:0 6px;border-radius:9px;border:1.5px solid transparent;font:700 1rem var(--font-body);color:#0f172a;display:flex;align-items:center;justify-content:center;text-align:center;background:#f8faff;transition:background .15s,border-color .15s,color .15s}
+.mx-in{width:54px;border-color:#c7d2fe;background:#fff;-moz-appearance:textfield}
+.mx-in::-webkit-outer-spin-button,.mx-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mx-in:focus{outline:2px solid #4f46e5;outline-offset:1px}
+.mx-s .mx-c,.mx-s .mx-in{min-width:40px;height:32px;font-size:.92rem}
+.hl-row{background:#ccfbf1!important;border-color:#0e7c86!important}
+.hl-col{background:#ccfbf1!important;border-color:#0e7c86!important}
+.hl-cell{background:#fde68a!important;border-color:#d97706!important;color:#78350f!important}
+.mx-op{font-size:1.5rem;font-weight:800;color:#4338ca;padding:0 2px}
+.mx-k{font-size:1.7rem;font-weight:800;color:#c2410c;padding:0 4px}
+.mx-bad{background:#fee2e2;border:1.5px solid #fca5a5;color:#991b1b;border-radius:12px;padding:12px 16px;font-size:.88rem;text-align:center;line-height:1.5}
+.mx-ban{margin-top:12px;border-radius:10px;padding:8px 13px;font-size:.88rem;line-height:1.6;font-weight:600}
+.mx-ban.good{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.mx-ban.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0;justify-content:center}
+.chip{font-size:.76rem;font-weight:700;padding:4px 11px;border-radius:50px;background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0}
+.chip.on{background:#dcfce7;color:#166534;border-color:#86efac}
+.gr{color:#166534;font-weight:700}.rd{color:#991b1b;font-weight:700}.bad-t{color:#b91c1c;font-weight:700}.am-t{color:#b45309;font-weight:700}
+.viz-chal{margin-top:12px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:10px 13px}
+.viz-chal-t{font-weight:800;color:#4c1d95;font-size:.85rem;margin-bottom:4px}
+.viz-chal-q{font-size:.88rem;line-height:1.6;color:#1e1b4b}
+.viz-chal-r{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;align-items:center}
+.viz-chal-in{font:600 .9rem var(--font-body);padding:7px 10px;border:1.5px solid #c7d2fe;border-radius:10px;width:150px;max-width:100%}
+.viz-chal-fb{font-size:.84rem;font-weight:700;min-height:1.2em}
+.viz-chal-fb.good{color:#166534}.viz-chal-fb.bad{color:#b91c1c}
+.st-area{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;width:100%}
+.st-p{background:#f8faff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.st-t{font-weight:800;font-size:.82rem;color:#312e81;margin-bottom:6px}
+.st-n{font-size:.84rem;line-height:1.7;margin-top:6px;color:#334155}
+.ln-host{display:flex;justify-content:center;width:100%;max-width:400px}
+.ln-eq{display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:190px}
+.ln-e{border-left:5px solid;background:#f8faff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:.95rem}
+.sy-area{display:grid;gap:10px;width:100%}
+.sy-card{background:#f8faff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px}
+.sy-card p{margin:5px 0;font-size:.9rem;line-height:1.7}.sy-card mark{background:#fde68a;border-radius:4px;padding:0 3px}
+.sy-t{font-weight:800;font-size:.82rem;color:#312e81;margin-bottom:4px}
+.sy-card .cmp-table{margin:4px 0}
+.tp-host{width:100%;display:flex;justify-content:center}
+.viz-lab{font-weight:700;font-size:.8rem;color:#475569}
+@media(max-width:600px){.mx-c,.mx-in{min-width:40px}.mx-in{width:46px}.mx-op{font-size:1.2rem}}
+.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex-display>.katex{max-width:none}
+
+/* Quadratic Equations additions: numbered solution steps and widget helpers */
+ol.steps{list-style:none;counter-reset:st;padding-left:0;margin:6px 0 12px}
+ol.steps>li{counter-increment:st;position:relative;padding:5px 0 5px 36px;line-height:1.75}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:7px;width:25px;height:25px;border-radius:50%;background:#eef2ff;color:#4338ca;font-weight:800;font-size:.74rem;display:flex;align-items:center;justify-content:center}
+ol.steps>li ul,ol.steps>li ol{margin:4px 0 4px 4px}
+.sol-h{margin:12px 0 2px}
+.viz-host{margin:14px 0 22px}
+.qv-badge{margin:10px auto 0;padding:7px 14px;border-radius:50px;font-size:.9rem;font-weight:700;text-align:center;max-width:100%;width:fit-content}
+.qv-steps{width:100%;max-width:640px;margin:0 auto}
+.qv-row{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:6px;background:#fff;overflow-x:auto}
+.qv-row.now{background:#fffbeb;border-color:#f59e0b}
+.qv-n{flex:0 0 24px;height:24px;border-radius:50%;background:#eef2ff;color:#4338ca;font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center}
+.qv-m{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.viz-chal-q .katex,.viz-out .katex{font-size:1em}
+
+.katex{position:relative}
+.topic-block,.we-card,.mini-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:12px 0;overflow-wrap:break-word}
+.topic-block h3,.we-card h3,.mini-card h3{font-size:1.02rem;margin:0 0 8px;color:var(--text-dark)}
+.topic-block.warn{border-left:5px solid #dc2626}.topic-block.tip{border-left:5px solid #d97706}
+.we-card{border-left:5px solid #4f46e5}
+.topic-block p,.we-card p,.mini-card p,.qa-answer p,.qa-section>p{margin:6px 0}
+.qa-section ul,.qa-section ol{padding-left:22px;margin:6px 0}
+.qa-section>h3{margin:22px 0 8px;font-size:1.1rem;color:var(--text-dark)}
+.wha-fig{margin:10px auto;max-width:520px;text-align:center}.wha-fig svg{max-width:100%;height:auto}
+.eq{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.ex-sol{margin-top:8px;border-top:1px dashed var(--border);padding-top:8px}
+.wg{background:#fff;border:1.5px solid #c7d2fe;border-radius:14px;padding:16px;margin:14px 0}
+.wg label{display:flex;gap:10px;align-items:center;font-weight:700;margin:6px 0;min-height:44px}
+.wg input[type=range]{flex:1;min-width:0}.wg input[type=number]{width:96px;min-height:44px;font:inherit;padding:6px 10px;border:1px solid var(--border);border-radius:10px}
+.wg output{font-weight:800;min-width:3ch}.wg svg{display:block;width:100%;max-width:420px;height:auto;margin:8px auto}
+.wg .wg-out{background:#eef2ff;border-radius:10px;padding:10px 12px;margin-top:8px;font-weight:600}
+@media(max-width:480px){.qa-section .cmp-table{min-width:0;width:100%}.qa-section .cmp-table th,.qa-section .cmp-table td{padding:8px 8px;font-size:.82rem;white-space:normal}}
 </style>
-    <link rel="stylesheet" href="/assets/brand.css">
+<link rel="stylesheet" href="/assets/brand.css">
 <link rel="stylesheet" href="/assets/public-chrome.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
@@ -142,17 +347,18 @@ footer a{color:#67e8f9;text-decoration:none}
 <nav aria-label="Page navigation">
   <div class="nav-inner">
     <a href="https://whacademypk.com/" class="nav-brand wh-logo" aria-label="W.H. Academy Homepage"><span class="wh-mark">W.H.</span><span class="wh-text"><span class="wh-l1">ACADEMY</span><span class="wh-l2">MATHEMATICS</span></span></a>
-    <a href="https://whacademypk.com/" class="nav-back" aria-label="Back to homepage"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Home</a>
+    <a href="https://whacademypk.com/notes/class-8/math/" class="nav-back" aria-label="Back to Class 8 Mathematics"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Math</a>
   </div>
 </nav>
 
 <nav aria-label="Breadcrumb"><div class="breadcrumb"><a href="https://whacademypk.com/">Home</a><span aria-hidden="true">›</span><a href="https://whacademypk.com/notes/">Notes</a><span aria-hidden="true">›</span><a href="https://whacademypk.com/notes/class-8/">Class 8</a><span aria-hidden="true">›</span><a href="https://whacademypk.com/notes/class-8/math/">Mathematics</a><span aria-hidden="true">›</span><span aria-current="page">Pythagoras Theorem</span></div></nav>
-<header class="wha-hero s-math">
+<header class="wha-hero s-math" style="--a:#a5b4fc;--g1:#12143a;--g2:#232869;--g3:#333b99">
 <div class="wh-in">
 <div class="wh-txt">
 <div class="wh-tags"><span class="wh-badge"><i class="fas fa-shapes" aria-hidden="true"></i> Class 8 · Mathematics · Chapter 7</span></div>
 <h1><span>Pythagoras'</span><small>Theorem</small></h1>
 <p class="wh-sub">Aligned with <strong>APSACS</strong> and <strong>FBISE</strong> syllabus. Full Q&amp;A on the Pythagorean relation, finding a missing side, real-life applications and the converse of the theorem — with worked examples by W.H. Academy.</p>
+<div class="wh-actions"><a class="wh-btn wh-main" href="https://whacademypk.com/games/chapter.html?ch=8/math/pythagoras_theorem" target="_blank" rel="noopener noreferrer"><i class="fas fa-circle-play" aria-hidden="true"></i> Play the Free Game</a><a class="wh-btn wh-alt" href="#s71"><i class="fas fa-book-open" aria-hidden="true"></i> Start Reading</a></div>
 </div>
 <figure class="wh-art">
 <svg viewBox="0 0 440 330" role="img" aria-label="Animated illustration for Pythagoras&#x27;" xmlns="http://www.w3.org/2000/svg"><rect x="170" y="205" width="100" height="100" rx="2" fill="var(--a)" stroke="var(--a)" stroke-width="2" class="" opacity="0.3"><animate attributeName="opacity" values="0.15;0.55;0.15" dur="5s" begin="0s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0;0.5;1.0" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></rect><rect x="95" y="130" width="75" height="75" rx="2" fill="var(--b)" stroke="var(--b)" stroke-width="2" class="" opacity="0.3"><animate attributeName="opacity" values="0.15;0.55;0.15" dur="5s" begin="1.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0;0.5;1.0" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></rect><path d="M170 130L245 30L345 105L270 205Z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" class="" /><path d="M170 205H270L170 130Z" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1" pathLength="1" class="d" /><path d="M170 193h12v12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1" class="" /><text x="220" y="262" font-size="22" fill="#fff" text-anchor="middle" class="" opacity="1">b²</text><text x="132" y="175" font-size="22" fill="#fff" text-anchor="middle" class="" opacity="1">a²</text><text x="260" y="125" font-size="22" fill="#fff" text-anchor="middle" class="" opacity="1">c²</text></svg>
@@ -161,190 +367,545 @@ footer a{color:#67e8f9;text-decoration:none}
 </div>
 </header>
 <main id="main-content">
-
-<section style="margin-bottom:44px">
-  <div class="section-label" style="color:var(--primary)"><i class="fas fa-bullseye" aria-hidden="true"></i> Learning Objectives</div>
-  <h2 class="section-title">Chapter <span>Overview</span></h2>
-  <p class="section-sub">Key skills you will develop by the end of Chapter 7.</p>
-  <div class="topics-grid">
-    <div class="topic-item"><i class="fas fa-check-circle" style="color:#0891b2" aria-hidden="true"></i><span>Identify the hypotenuse and legs of a right-angled triangle</span></div>
-    <div class="topic-item"><i class="fas fa-check-circle" style="color:#0891b2" aria-hidden="true"></i><span>Find the hypotenuse using \(c=\sqrt{a^{2}+b^{2}}\), given both legs</span></div>
-    <div class="topic-item"><i class="fas fa-check-circle" style="color:#0891b2" aria-hidden="true"></i><span>Find a missing leg using \(a=\sqrt{c^{2}-b^{2}}\), given the hypotenuse and one leg</span></div>
-    <div class="topic-item"><i class="fas fa-check-circle" style="color:#0891b2" aria-hidden="true"></i><span>Apply the theorem to real-life problems: ladders, cables, screens, rectangles</span></div>
-    <div class="topic-item"><i class="fas fa-check-circle" style="color:#0891b2" aria-hidden="true"></i><span>Use the converse of the theorem to test whether a triangle is right-angled</span></div>
-    <div class="topic-item"><i class="fas fa-check-circle" style="color:#0891b2" aria-hidden="true"></i><span>Recognise Pythagorean triples and their scaled multiples</span></div>
-  </div>
-  <div style="background:linear-gradient(135deg,#fef9ec,#fff8e1);border:1px solid #f59e0b;border-radius:12px;padding:14px 18px;display:flex;align-items:flex-start;gap:12px;">
-    <i class="fas fa-lightbulb" style="color:#f59e0b;font-size:1.3rem;margin-top:2px;flex-shrink:0;" aria-hidden="true"></i>
-    <p style="margin:0;font-size:0.87rem;color:#78350f;line-height:1.65;"><strong>Please note:</strong> This page is a concise preview of the chapter. The complete notes with all worked examples, exercises and detailed solutions (and 78 fully-labelled diagrams) are available in the PDF. Download it for the full learning material.</p>
-  </div>
+<section style="margin-bottom:44px"><div class="section-label"><i class="fas fa-bullseye" aria-hidden="true"></i> Learning Objectives</div><h2 class="section-title">Chapter <span>Overview</span></h2><p class="section-sub">After this chapter you will be able to do the following.</p><div class="topics-grid"><div class="topic-item"><i class="fas fa-check-circle" style="color:#4f46e5" aria-hidden="true"></i><span>Name the hypotenuse of a right-angled triangle <span class="slo">PT-01</span></span></div><div class="topic-item"><i class="fas fa-check-circle" style="color:#4f46e5" aria-hidden="true"></i><span>State the theorem and explain why it is true <span class="slo">PT-02</span></span></div><div class="topic-item"><i class="fas fa-check-circle" style="color:#4f46e5" aria-hidden="true"></i><span>Find the hypotenuse <span class="slo">PT-03</span></span></div><div class="topic-item"><i class="fas fa-check-circle" style="color:#4f46e5" aria-hidden="true"></i><span>Find a shorter side <span class="slo">PT-04</span></span></div><div class="topic-item"><i class="fas fa-check-circle" style="color:#4f46e5" aria-hidden="true"></i><span>Solve figures made of two or more right triangles <span class="slo">PT-05</span></span></div><div class="topic-item"><i class="fas fa-check-circle" style="color:#4f46e5" aria-hidden="true"></i><span>Model a real situation with a right triangle <span class="slo">PT-06</span></span></div><div class="topic-item"><i class="fas fa-check-circle" style="color:#4f46e5" aria-hidden="true"></i><span>Form and solve an equation from the theorem <span class="slo">PT-07</span></span></div><div class="topic-item"><i class="fas fa-check-circle" style="color:#4f46e5" aria-hidden="true"></i><span>Use the converse to test or prove a right angle <span class="slo">PT-08</span></span></div></div></section>
+<div class="sec-nav" aria-label="Jump to a part"><a href="#guide">Guide</a><a href="#before">Before you start</a><a href="#s71">7.1 Theorem</a><a href="#ex7a">Exercise 7A</a><a href="#s72">7.2 Applications</a><a href="#ex7b">Exercise 7B</a><a href="#s73">7.3 Converse</a><a href="#ex7c">Exercise 7C</a><a href="#practice">Practice Set</a><a href="#cheat">Formula Sheet</a></div>
+<section class="qa-section" style="margin-bottom:44px" id="guide"><div class="section-label"><i class="fas fa-route" aria-hidden="true"></i> Study Guide</div><h2 class="section-title">Chapter <span>Guide</span></h2>
+<div class="table-wrap"><table class="cmp-table">
+<thead>
+<tr>
+<th>Day</th>
+<th>Study</th>
+<th>Then revisit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7.0 and 7.1 theory, Worked Examples 1-3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Exercise 7A Basic</td>
+<td>Day 1 quick check</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Exercise 7A Intermediate and Advanced</td>
+<td>Basic mistakes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7.2, Worked Examples 4-7</td>
+<td>7A Q7-Q9</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Exercise 7B</td>
+<td>7.1 method card</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7.3 and Exercise 7C</td>
+<td>7B mistakes</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Mixed practice set</td>
+<td>Formula sheet</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which method?</strong></p>
+<div class="table-wrap"><table class="cmp-table">
+<thead>
+<tr>
+<th>You know</th>
+<th>You want</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>both shorter sides</td>
+<td>longest side</td>
+<td>add squares, square root</td>
+</tr>
+<tr>
+<td>longest side and one side</td>
+<td>the other side</td>
+<td>subtract squares, square root</td>
+</tr>
+<tr>
+<td>all three sides</td>
+<td>is it right-angled?</td>
+<td>converse: compare (longest)² with the sum</td>
+</tr>
+<tr>
+<td>sides written with \(x\)</td>
+<td>\(x\)</td>
+<td>write the theorem, expand, solve</td>
+</tr>
+<tr>
+<td>no right triangle visible</td>
+<td>a length</td>
+<td>draw a perpendicular to make one</td>
+</tr>
+</tbody>
+</table></div>
 </section>
-
-<section style="margin-bottom:44px">
-  <div class="section-label" style="color:var(--primary)"><i class="fas fa-images" aria-hidden="true"></i> Visual Diagrams</div>
-  <h2 class="section-title">Chapter <span>Diagrams</span></h2>
-  <p class="section-sub">High-quality illustrated diagrams from W.H. Academy Class 8 Mathematics notes.</p>
-  <div class="img-grid">
-    <div class="img-card"><img src="/images/math_class8_ch7_img01.webp" alt="Right angled triangle hypotenuse legs right angle labelled class 8 math" loading="lazy" width="800" height="600"><div class="img-caption">Fig 1: The Hypotenuse, Legs and Right Angle</div></div>
-    <div class="img-card"><img src="/images/math_class8_ch7_img02.webp" alt="Squares on each side of a right triangle a squared plus b squared equals c squared class 8" loading="lazy" width="800" height="600"><div class="img-caption">Fig 2: Why a² + b² = c²</div></div>
-    <div class="img-card"><img src="/images/math_class8_ch7_img03.webp" alt="Ladder against a wall right triangle application class 8 math" loading="lazy" width="800" height="600"><div class="img-caption">Fig 3: A Ladder Against a Wall</div></div>
-    <div class="img-card"><img src="/images/math_class8_ch7_img04.webp" alt="Rectangle diagonal splitting into two right triangles class 8 math" loading="lazy" width="800" height="600"><div class="img-caption">Fig 4: The Diagonal of a Rectangle</div></div>
-    <div class="img-card"><img src="/images/math_class8_ch7_img05.webp" alt="Converse of Pythagorean theorem testing a right angled triangle class 8" loading="lazy" width="800" height="600"><div class="img-caption">Fig 5: Testing a Triangle with the Converse</div></div>
-    <div class="img-card"><img src="/images/math_class8_ch7_img06.webp" alt="Pythagorean triple family 3 4 5 and multiples 6 8 10 9 12 15 class 8" loading="lazy" width="800" height="600"><div class="img-caption">Fig 6: The (3, 4, 5) Family of Triples</div></div>
-    <div class="img-card"><img src="/images/math_class8_ch7_img07.webp" alt="Rhombus diagonals bisecting at right angles forming right triangles class 8" loading="lazy" width="800" height="600"><div class="img-caption">Fig 7: Diagonals of a Rhombus</div></div>
-    <div class="img-card"><img src="/images/math_class8_ch7_img08.webp" alt="Isosceles triangle height from apex bisecting base at right angle class 8" loading="lazy" width="800" height="600"><div class="img-caption">Fig 8: Height of an Isosceles Triangle</div></div>
-  </div>
+<section class="qa-section" style="margin-bottom:44px" id="before"><div class="section-label"><i class="fas fa-seedling" aria-hidden="true"></i> Warm Up</div><h2 class="section-title">Before You <span>Start</span></h2>
+<ul>
+<li><strong>Square:</strong> \(7^2=49\), \((4e)^2=16e^2\) (square the number <strong>and</strong> the letter).</li>
+<li><strong>Square root:</strong> \(\sqrt{169}=13\). A <strong>perfect square</strong> has a whole-number root.</li>
+<li><strong>Expanding:</strong> \((x+9)^2=x^2+18x+81\), not \(x^2+81\).</li>
+<li><strong>Factorising:</strong> \(x^2-4x-32=(x+4)(x-8)\).</li>
+<li><strong>Area of a triangle:</strong> \(\tfrac12\times\text{base}\times\text{perpendicular height}\).</li>
+</ul>
 </section>
-
-<!-- PART 1: Understanding the Theorem -->
-<section class="qa-section" style="margin-bottom:44px">
-  <div class="section-label" style="color:var(--primary)"><i class="fas fa-shapes" aria-hidden="true"></i> Part 1</div>
-  <h2 class="section-title">Understanding <span>the Theorem</span></h2>
-  <p class="section-sub">The hypotenuse, the legs, and the core formula.</p>
-  <div class="qa-topic-block">
-    <details class="qa-item">
-      <summary><span>1. What is Pythagoras' Theorem? State it as an equation.</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• State the Pythagorean theorem</span><span class="qa-phrasing">• What is the formula for the Pythagorean theorem?</span></div>
-      <div class="qa-answer">In any <strong>right-angled triangle</strong>, the square of the hypotenuse is equal to the sum of the squares of the other two sides. If the legs are \(a\) and \(b\) and the hypotenuse is \(c\):<br><br>
-      <div class="formula">\(a^{2} + b^{2} = c^{2}\)</div>
-      It only applies when the triangle has a \(90^\circ\) angle.
-      <div class="note">📝 The theorem is named after Pythagoras, an ancient Greek mathematician — though the relationship was known earlier in other cultures too.</div></div>
-    </details>
-    <details class="qa-item">
-      <summary><span>2. How do I identify the hypotenuse of a right-angled triangle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• Which side is the hypotenuse?</span><span class="qa-phrasing">• Is the hypotenuse always the longest side?</span></div>
-      <div class="qa-answer">The hypotenuse is the side directly <strong>opposite the right angle</strong>, and it is always the <strong>longest side</strong> of the triangle. For example, in \(\triangle ABC\) with \(\angle C = 90^\circ\), the hypotenuse is AB (opposite C), and AC, BC are the two <strong>legs</strong> (also called catheti).
-      <div class="warn">⛔ Common Mistake: don't assume the hypotenuse is whichever side is written last in a problem — always check which side is opposite the right angle.</div></div>
-    </details>
-    <details class="qa-item">
-      <summary><span>3. How do I find the hypotenuse if I know both legs?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• How to calculate the hypotenuse from two sides?</span></div>
-      <div class="qa-answer">Square each leg, add the two results, then take the square root:<br><br>
-      <div class="formula">\(c = \sqrt{a^{2}+b^{2}}\)</div>
-      <strong>Worked example:</strong> In \(\triangle ABC\), \(AC = 5\) cm, \(BC = 12\) cm and \(\angle C = 90^\circ\). Find AB.<br>
-      \(AB^{2} = 5^{2}+12^{2} = 25+144 = 169\), so \(AB = \sqrt{169} = 13\) cm.</div>
-    </details>
-    <details class="qa-item">
-      <summary><span>4. How do I find a missing leg if I know the hypotenuse and the other leg?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• How to find a side when the hypotenuse is given?</span></div>
-      <div class="qa-answer">Subtract the square of the known leg from the square of the hypotenuse, then take the square root:<br><br>
-      <div class="formula">\(a = \sqrt{c^{2}-b^{2}}\)</div>
-      <strong>Worked example:</strong> The hypotenuse is 13 m and one leg is 12 m. Find the other leg.<br>
-      \(\sqrt{13^{2}-12^{2}} = \sqrt{169-144} = \sqrt{25} = 5\) m.
-      <div class="warn">⛔ Common Mistake: when finding a leg you SUBTRACT; when finding the hypotenuse you ADD. Mixing these up is the single most common error in this chapter.</div></div>
-    </details>
-  </div>
+<section class="qa-section" style="margin-bottom:44px" id="s71"><div class="section-label"><i class="fas fa-ruler-combined" aria-hidden="true"></i> Section 7.1</div><h2 class="section-title">Pythagoras' <span>Theorem</span></h2>
+<div class="topic-block"><h3>Real-life hook</h3><p>The ancient Egyptians tied 12 evenly spaced knots in a loop of rope. Pulled into a triangle with 3, 4 and 5 gaps on its sides, it gives a right angle. Builders used this to set out square corners.</p></div>
+<div class="topic-block"><h3>The hypotenuse</h3><p>The longest side of a triangle is opposite its largest angle. In a right-angled triangle the largest angle is \(90^\circ\), so the side <strong>opposite the right angle</strong> is the longest. It is called the <strong>hypotenuse</strong>.</p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 267" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Fig. 7.1: triangle ABC with the right angle at C"><line x1="55.0" y1="227.5" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="227.5" x2="305.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="305.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,217.5 65.0,217.5 65.0,227.5" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="46.0" y="138.8" font-size="14" text-anchor="end" fill="#1F3A5F">b</text><text x="180.0" y="245.5" font-size="14" text-anchor="middle" fill="#1F3A5F">a</text><text x="185.4" y="128.3" font-size="14" text-anchor="start" fill="#1F3A5F">c</text><text x="46.7" y="32.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="319.0" y="237.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="43.0" y="241.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text></svg></div>
+<p><strong>Practise Now.</strong> Identify the hypotenuse of each right-angled triangle. 📖</p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 292" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now (a): right angle at C"><line x1="305.0" y1="40.0" x2="55.0" y2="252.5" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="252.5" x2="305.0" y2="252.5" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="252.5" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="305.0,242.5 295.0,242.5 295.0,252.5" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="312.6" y="32.1" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="41.2" y="263.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="316.4" y="267.2" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text></svg></div>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 148" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now (b): right angle at F"><line x1="55.0" y1="40.0" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="40.0" x2="305.0" y2="109.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="305.0" y2="109.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="295.0,40.0 295.0,50.0 305.0,50.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="40.1" y="42.9" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">D</text><text x="319.5" y="41.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">F</text><text x="318.1" y="121.2" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">E</text></svg></div>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 267" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now (c): right angle at R"><line x1="305.0" y1="40.0" x2="55.0" y2="144.2" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="144.2" x2="180.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><line x1="180.0" y1="227.5" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="185.5,219.2 177.2,213.6 171.7,222.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="316.8" y="35.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">P</text><text x="40.0" y="150.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">Q</text><text x="180.0" y="247.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">R</text></svg></div>
+<p><strong>Solution.</strong><br />
+(a) The right angle is at \(C\), so the hypotenuse is \(AB\).<br />
+(b) The right angle is at \(F\), so the hypotenuse is \(DE\).<br />
+(c) The right angle is at \(R\), so the hypotenuse is \(PQ\).</p></div>
+<div class="topic-block"><h3>The theorem</h3><div class="callout">
+<p><strong>In a right-angled triangle, the square of the length of the hypotenuse is equal to the sum of the squares of the lengths of the other two sides.</strong></p>
+</div>
+<p>In \(\triangle ABC\), if \(\angle C=90^\circ\), then \(AB^2=BC^2+AC^2\), that is \(c^2=a^2+b^2\). 📖</p>
+<p><em>Plain idea:</em> build a square on each side. The big square holds exactly as much area as the two small squares together.</p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Squares on the sides of a 3-4-5 triangle"><line x1="138.2" y1="123.6" x2="221.8" y2="186.4" stroke="#1F3A5F" stroke-width="2"/><line x1="221.8" y1="186.4" x2="138.2" y2="186.4" stroke="#1F3A5F" stroke-width="2"/><line x1="138.2" y1="186.4" x2="138.2" y2="123.6" stroke="#1F3A5F" stroke-width="2"/><line x1="221.8" y1="186.4" x2="221.8" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="221.8" y1="270.0" x2="138.2" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="138.2" y1="270.0" x2="138.2" y2="186.4" stroke="#1F3A5F" stroke-width="2"/><line x1="138.2" y1="186.4" x2="75.5" y2="186.4" stroke="#1F3A5F" stroke-width="2"/><line x1="75.5" y1="186.4" x2="75.5" y2="123.6" stroke="#1F3A5F" stroke-width="2"/><line x1="75.5" y1="123.6" x2="138.2" y2="123.6" stroke="#1F3A5F" stroke-width="2"/><line x1="138.2" y1="123.6" x2="200.9" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="200.9" y1="40.0" x2="284.5" y2="102.7" stroke="#1F3A5F" stroke-width="2"/><line x1="284.5" y1="102.7" x2="221.8" y2="186.4" stroke="#1F3A5F" stroke-width="2"/><polyline points="138.2,176.4 148.2,176.4 148.2,186.4" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="185.4" y="149.6" font-size="14" text-anchor="start" fill="#1F3A5F">c² = 25</text><text x="180.0" y="262.0" font-size="14" text-anchor="middle" fill="#1F3A5F">a² = 16</text><text x="84.5" y="160.0" font-size="14" text-anchor="start" fill="#1F3A5F">b² = 9</text><text x="126.2" y="200.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text><text x="235.8" y="196.7" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="129.9" y="116.1" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text></svg></div></div>
+<div class="topic-block"><h3>D1 — Why it is true: rearrangement </h3><p>Take a big square of side \(a+b\) and put four copies of the triangle in its corners. The hole left in the middle is a square of side \(c\).</p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Four triangles inside a square of side a + b"><line x1="65.0" y1="270.0" x2="196.4" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="196.4" y1="270.0" x2="295.0" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="295.0" y1="270.0" x2="295.0" y2="138.6" stroke="#1F3A5F" stroke-width="2"/><line x1="295.0" y1="138.6" x2="295.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="295.0" y1="40.0" x2="163.6" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="163.6" y1="40.0" x2="65.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="65.0" y1="40.0" x2="65.0" y2="171.4" stroke="#1F3A5F" stroke-width="2"/><line x1="65.0" y1="171.4" x2="65.0" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="196.4" y1="270.0" x2="295.0" y2="138.6" stroke="#1F3A5F" stroke-width="2"/><line x1="295.0" y1="138.6" x2="163.6" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="163.6" y1="40.0" x2="65.0" y2="171.4" stroke="#1F3A5F" stroke-width="2"/><line x1="65.0" y1="171.4" x2="196.4" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><text x="130.7" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">a</text><text x="245.7" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">b</text><text x="304.0" y="209.3" font-size="14" text-anchor="start" fill="#1F3A5F">a</text><text x="304.0" y="94.3" font-size="14" text-anchor="start" fill="#1F3A5F">b</text><text x="229.3" y="32.0" font-size="14" text-anchor="middle" fill="#1F3A5F">a</text><text x="114.3" y="32.0" font-size="14" text-anchor="middle" fill="#1F3A5F">b</text><text x="56.0" y="110.7" font-size="14" text-anchor="end" fill="#1F3A5F">a</text><text x="56.0" y="225.7" font-size="14" text-anchor="end" fill="#1F3A5F">b</text><text x="238.5" y="201.5" font-size="14" text-anchor="end" fill="#1F3A5F">c</text><text x="223.9" y="104.7" font-size="14" text-anchor="end" fill="#1F3A5F">c</text><text x="121.5" y="118.5" font-size="14" text-anchor="start" fill="#1F3A5F">c</text><text x="136.1" y="215.3" font-size="14" text-anchor="start" fill="#1F3A5F">c</text></svg></div>
+<div class="eq">\[\begin{aligned} \text{Big square} &amp;= (a+b)^2 \\ &amp;= a^2+2ab+b^2 \\ \text{Also} &amp;= 4\left(\tfrac12 ab\right) + c^2 = 2ab + c^2 \\ a^2+2ab+b^2 &amp;= 2ab+c^2 \\ a^2+b^2 &amp;= c^2 \end{aligned}\]</div></div>
+<div class="topic-block"><h3>D2 — A second proof: Garfield's trapezium</h3><p>Place two copies of the triangle so that a side \(a\) and a side \(b\) lie on one straight line. They form a trapezium with parallel sides \(a\) and \(b\) and height \(a+b\). The angle between the two hypotenuses is \(90^\circ\).</p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 222" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Garfield trapezium"><line x1="55.0" y1="182.9" x2="162.1" y2="182.9" stroke="#1F3A5F" stroke-width="2"/><line x1="162.1" y1="182.9" x2="305.0" y2="182.9" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="182.9" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="182.9" x2="305.0" y2="75.7" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="162.1" y2="182.9" stroke="#1F3A5F" stroke-width="2"/><line x1="162.1" y1="182.9" x2="305.0" y2="75.7" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="305.0" y2="75.7" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,172.9 65.0,172.9 65.0,182.9" fill="none" stroke="#0E7C86" stroke-width="1.6"/><polyline points="295.0,182.9 295.0,172.9 305.0,172.9" fill="none" stroke="#0E7C86" stroke-width="1.6"/><polyline points="156.1,174.9 164.1,168.9 170.1,176.9" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="108.5" y="200.9" font-size="14" text-anchor="middle" fill="#1F3A5F">b</text><text x="233.6" y="200.9" font-size="14" text-anchor="middle" fill="#1F3A5F">a</text><text x="46.0" y="116.5" font-size="14" text-anchor="end" fill="#1F3A5F">a</text><text x="314.0" y="134.3" font-size="14" text-anchor="start" fill="#1F3A5F">b</text><text x="101.3" y="124.2" font-size="14" text-anchor="end" fill="#1F3A5F">c</text><text x="239.0" y="144.7" font-size="14" text-anchor="start" fill="#1F3A5F">c</text></svg></div>
+<div class="eq">\[\begin{aligned} \text{Trapezium} &amp;= \tfrac12(a+b)(a+b) \\ &amp;= \tfrac12a^2+ab+\tfrac12b^2 \\ \text{3 triangles} &amp;= \tfrac12ab+\tfrac12ab+\tfrac12c^2 \\ &amp;= ab+\tfrac12c^2 \\ \tfrac12a^2+ab+\tfrac12b^2 &amp;= ab+\tfrac12c^2 \\ a^2+b^2 &amp;= c^2 \end{aligned}\]</div></div>
+<div class="topic-block"><h3>Method card: find a side</h3><ol>
+<li>Find the right angle. The side facing it is the hypotenuse.</li>
+<li>Write the theorem with the side names: \(AB^2=BC^2+AC^2\).</li>
+<li>Put in the numbers.</li>
+<li>Unknown is the hypotenuse → <strong>add</strong>. Unknown is a shorter side → <strong>subtract</strong>.</li>
+<li>Square root, keep the positive value, add the unit.</li>
+<li>Sense check: the hypotenuse must be the longest, but shorter than the other two added.</li>
+</ol></div>
+<div class="topic-block tip"><h3>Tips and memory tricks</h3><ul>
+<li>"Longest side alone": the hypotenuse square sits alone on one side of the equation.</li>
+<li>Learn these triples: \((3,4,5)\), \((5,12,13)\), \((8,15,17)\), \((7,24,25)\), \((20,21,29)\), \((9,40,41)\), \((12,35,37)\). Multiples also work: \((6,8,10)\), \((15,36,39)\).</li>
+</ul></div>
+<div class="topic-block warn"><h3>Common mistakes</h3><div class="table-wrap"><table class="cmp-table">
+<thead>
+<tr>
+<th>Wrong</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(AB = AC + BC\)</td>
+<td>\(AB^2 = AC^2 + BC^2\)</td>
+</tr>
+<tr>
+<td>adding when the hypotenuse is already known</td>
+<td>subtract: \(x^2=c^2-a^2\)</td>
+</tr>
+<tr>
+<td>\(\sqrt{a^2+b^2}=a+b\)</td>
+<td>\(\sqrt{9+16}=5\), not \(7\)</td>
+</tr>
+<tr>
+<td>using the theorem in a triangle with no right angle</td>
+<td>only right-angled triangles</td>
+</tr>
+<tr>
+<td>rounding in the middle</td>
+<td>round only the final answer</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="mini-card"><h3>Quick check</h3><ol>
+<li>Legs 9 and 12. Hypotenuse?  </li>
+<li>Hypotenuse 17, one side 8. Other side?  </li>
+<li>Which side of \(\triangle XYZ\) is the hypotenuse if \(\angle Y=90^\circ\)?</li>
+</ol><details class="qa-item"><summary><span class="qa-q">Show answers</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>1) 15  2) 15  3) \(XZ\)</p></div></details></div>
+<div class="topic-block tip"><h3>Exam focus</h3><p>State the right angle, write "Using Pythagoras' Theorem", show the squared line, and give the unit. Each of these usually carries method credit.</p></div>
+<div class="topic-block"><h3>Performance Task</h3><p>Pythagoras (6th century B.C.) is credited with the theorem, but it was known thousands of years earlier. Egyptians used knotted ropes; Babylonians knew <strong>Pythagorean triples</strong> (three positive integers with \(a^2+b^2=c^2\)); in ancient China it was called the <strong>Gougu Theorem</strong>, and reasoning for the 3, 4, 5 triangle appears in a Chinese text of the 1st century B.C. The task: search how the theorem developed, find some well-known proofs and present them to the class.</p>
+<p><em>Model presentation plan ➕:</em> (1) history: Babylon, Egypt, China, Greece; (2) one picture proof (D1); (3) one algebra proof (D2); (4) one use today.</p>
+<p><strong>Information box 📖:</strong> a <em>theorem</em> is a statement that has been proven to be true.</p>
+<p><strong>Story Time 📖 (Pythagoras):</strong> a Greek philosopher and mathematician who also studied music: a string half as long sounds one octave higher (the book words it as the longer string being one octave lower), and other notes come from other fractions of the length.</p></div><div class="wg" id="wg-sides"><h3>Try it: grow the squares</h3><p>Move the two shorter sides. Guess <b>c</b> before you read it.</p>
+<label>a <input type="range" id="wgA" min="1" max="12" step="1" value="3"><output id="wgAo">3</output></label>
+<label>b <input type="range" id="wgB" min="1" max="12" step="1" value="4"><output id="wgBo">4</output></label>
+<svg id="wgSvg" viewBox="0 0 360 360" role="img" aria-label="Right-angled triangle with a square on each side"></svg>
+<div class="wg-out" id="wgOut" aria-live="polite">a² + b² = 9 + 16 = 25, so c = 5.</div></div><h3>Concept questions <small>(31)</small></h3><div class="qa-topic-block"><details class="qa-item"><summary><span><b>Q1.</b> What is a right-angled triangle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A triangle with one angle of exactly \(90^\circ\). The right angle is marked with a small square.</p></div></details><details class="qa-item"><summary><span><b>Q2.</b> What is the hypotenuse?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><div class="qa-phrasings"><div class="qa-phrasing">Also asked: Define the hypotenuse.</div></div><p>The side opposite the right angle. It is the longest side of a right-angled triangle.</p></div></details><details class="qa-item"><summary><span><b>Q3.</b> What are the legs of a right-angled triangle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The two sides that meet at the right angle. They are also called the shorter sides.</p></div></details><details class="qa-item"><summary><span><b>Q4.</b> Why is the hypotenuse always the longest side?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The longest side faces the largest angle. The angles add to \(180^\circ\), so the other two are each less than \(90^\circ\) and the right angle is the largest.</p></div></details><details class="qa-item"><summary><span><b>Q5.</b> Can a right-angled triangle have two right angles?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>No. Two right angles already make \(180^\circ\), which leaves nothing for the third angle.</p></div></details><details class="qa-item"><summary><span><b>Q6.</b> In \(\triangle PQR\), \(\angle Q = 90^\circ\). Name the hypotenuse and the legs.</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Hypotenuse \(PR\) (opposite \(Q\)). Legs \(PQ\) and \(QR\).</p></div></details><details class="qa-item"><summary><span><b>Q7.</b> A triangle is drawn tilted. How do you find its hypotenuse?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Find the small square marking the right angle, then take the side straight across from it. Turning the drawing changes nothing.</p></div></details><details class="qa-item"><summary><span><b>Q8.</b> State Pythagoras' Theorem.</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>In a right-angled triangle, the square of the length of the hypotenuse is equal to the sum of the squares of the lengths of the other two sides.</p></div></details><details class="qa-item"><summary><span><b>Q9.</b> Write the theorem as an equation for \(\triangle ABC\) with \(\angle C = 90^\circ\).</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(AB^2 = BC^2 + AC^2\), that is \(c^2 = a^2 + b^2\).</p></div></details><details class="qa-item"><summary><span><b>Q10.</b> For which triangles is the theorem true?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><div class="qa-phrasings"><div class="qa-phrasing">Also asked: Can it be used in any triangle?</div></div><p>Only for right-angled triangles.</p></div></details><details class="qa-item"><summary><span><b>Q11.</b> What do the squares in the theorem mean in a picture?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Draw a square on each side. The area of the square on the hypotenuse equals the two other square areas added together.</p></div></details><details class="qa-item"><summary><span><b>Q12.</b> How does the four-triangle picture prove the theorem?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A square of side \(a+b\) holds four equal triangles. Placed one way, the empty part is \(c^2\). Placed another way, it is \(a^2\) and \(b^2\). The big square and triangles are the same, so \(c^2=a^2+b^2\).</p></div></details><details class="qa-item"><summary><span><b>Q13.</b> Is \(c = a + b\) for a right-angled triangle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>No. \(c\) is shorter than \(a+b\). With legs 3 and 4, \(c=5\), not 7.</p></div></details><details class="qa-item"><summary><span><b>Q14.</b> What is a theorem?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A statement that has been proven to be true.</p></div></details><details class="qa-item"><summary><span><b>Q15.</b> What was Pythagoras' Theorem called in ancient China?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The Gougu Theorem.</p></div></details><details class="qa-item"><summary><span><b>Q16.</b> How do you find the hypotenuse?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Square both legs, add, then take the square root: \(c=\sqrt{a^2+b^2}\).</p></div></details><details class="qa-item"><summary><span><b>Q17.</b> Why do we keep only the positive square root?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A length cannot be negative.</p></div></details><details class="qa-item"><summary><span><b>Q18.</b> The legs are 6 cm and 8 cm. Find the hypotenuse.</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(\sqrt{36+64}=\sqrt{100}=10\) cm.</p></div></details><details class="qa-item"><summary><span><b>Q19.</b> How do you find a shorter side?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Subtract the known leg's square from the hypotenuse's square, then take the square root: \(a=\sqrt{c^2-b^2}\).</p></div></details><details class="qa-item"><summary><span><b>Q20.</b> When do you add the squares and when do you subtract them?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Add when the hypotenuse is unknown. Subtract when a shorter side is unknown.</p></div></details><details class="qa-item"><summary><span><b>Q21.</b> The hypotenuse is 17 m and one leg is 15 m. Find the other leg.</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(\sqrt{289-225}=\sqrt{64}=8\) m.</p></div></details><details class="qa-item"><summary><span><b>Q22.</b> A student gets a leg longer than the hypotenuse. What went wrong?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The squares were probably added instead of subtracted. A leg is always shorter than the hypotenuse.</p></div></details><details class="qa-item"><summary><span><b>Q23.</b> What is a Pythagorean triple?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Three positive whole numbers with \(a^2+b^2=c^2\), for example \(3,4,5\).</p></div></details><details class="qa-item"><summary><span><b>Q24.</b> Name four Pythagorean triples.</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\((3,4,5)\), \((5,12,13)\), \((8,15,17)\) and \((7,24,25)\).</p></div></details><details class="qa-item"><summary><span><b>Q25.</b> What happens if every number of a triple is multiplied by the same whole number?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The result is again a triple. For example \((3,4,5)\times 3=(9,12,15)\).</p></div></details><details class="qa-item"><summary><span><b>Q26.</b> Does adding the same number to each member of a triple give a triple?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Usually not. \((3,4,5)\) plus 1 gives \((4,5,6)\), and \(16+25\ne36\).</p></div></details><details class="qa-item"><summary><span><b>Q27.</b> How do you solve a figure made of two right-angled triangles?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Start with the triangle that has only one unknown side. Use its answer in the next triangle.</p></div></details><details class="qa-item"><summary><span><b>Q28.</b> Two triangles share a side. Why is that side useful?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>It can be found in one triangle and then used as a known length in the other.</p></div></details><details class="qa-item"><summary><span><b>Q29.</b> Should you round a middle answer before using it again?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>No. Keep the exact value or its square, and round only the final answer.</p></div></details><details class="qa-item"><summary><span><b>Q30.</b> Why is it often enough to find the square of a shared side?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The next step needs that square again, so taking the root first only adds rounding error.</p></div></details><details class="qa-item"><summary><span><b>Q31.</b> A figure looks as if three points are on one line. May you assume it?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>No. Use only the facts given in the question and the marks on the figure.</p></div></details></div><h3>Worked Examples</h3><article class="we-card"><h3>Worked Example 1 — find the hypotenuse</h3><p><strong>Question.</strong>  In \(\triangle ABC\), \(AC=5\) cm, \(BC=12\) cm and \(\angle C=90^\circ\). Calculate the length of \(AB\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 184" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 1"><line x1="305.0" y1="144.2" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="144.2" x2="55.0" y2="144.2" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="40.0" x2="55.0" y2="144.2" stroke="#1F3A5F" stroke-width="2"/><polyline points="305.0,134.2 295.0,134.2 295.0,144.2" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="314.0" y="97.1" font-size="14" text-anchor="start" fill="#1F3A5F">5 cm</text><text x="180.0" y="162.2" font-size="14" text-anchor="middle" fill="#1F3A5F">12 cm</text><text x="316.5" y="35.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="40.3" y="152.3" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="318.8" y="155.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<p>In \(\triangle ABC\), \(\angle C=90^\circ\). Using Pythagoras' Theorem,</p>
+<div class="eq">\[\begin{aligned} AB^2 &amp;= BC^2 + AC^2 \\ &amp;= 12^2 + 5^2 \\ &amp;= 144 + 25 \\ &amp;= 169 \\ AB &amp;= \sqrt{169} \quad (AB&gt;0) \\ &amp;= 13 \text{ cm} \end{aligned}\]</div>
+<p><strong>Answer:</strong> AB = 13 cm</p></article>
+<article class="we-card"><h3>Worked Example 2 — find a shorter side</h3><p><strong>Question.</strong>  In \(\triangle PQR\), \(PQ=20\) m, \(QR=16\) m and \(\angle R=90^\circ\). Calculate the length of \(PR\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 267" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 2"><line x1="55.0" y1="40.0" x2="305.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="227.5" x2="55.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="227.5" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,217.5 65.0,217.5 65.0,227.5" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="185.4" y="128.3" font-size="14" text-anchor="start" fill="#1F3A5F">20 m</text><text x="180.0" y="245.5" font-size="14" text-anchor="middle" fill="#1F3A5F">16 m</text><text x="46.0" y="138.8" font-size="14" text-anchor="end" fill="#1F3A5F">?</text><text x="46.7" y="32.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">P</text><text x="319.0" y="237.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">Q</text><text x="43.0" y="241.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">R</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<p>In \(\triangle PQR\), \(\angle R=90^\circ\). Using Pythagoras' Theorem,</p>
+<div class="eq">\[\begin{aligned} PQ^2 &amp;= QR^2 + PR^2 \\ 20^2 &amp;= 16^2 + PR^2 \\ PR^2 &amp;= 20^2 - 16^2 \\ &amp;= 400 - 256 \\ &amp;= 144 \\ PR &amp;= \sqrt{144} \quad (PR&gt;0) \\ &amp;= 12 \text{ m} \end{aligned}\]</div>
+<p><strong>Answer:</strong> PR = 12 m</p></article>
+<article class="we-card"><h3>Worked Example 3 — two triangles</h3><p><strong>Question.</strong>  In \(\triangle ABC\), \(\angle C=90^\circ\). \(P\) lies on \(BC\) such that \(BP=21\) cm, \(PC=15\) cm and \(AP=25\) cm. Calculate the length of (i) \(AC\), (ii) \(AB\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 218" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 3"><line x1="55.0" y1="178.9" x2="200.8" y2="178.9" stroke="#1F3A5F" stroke-width="2"/><line x1="200.8" y1="178.9" x2="305.0" y2="178.9" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="178.9" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="40.0" x2="200.8" y2="178.9" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="40.0" x2="55.0" y2="178.9" stroke="#1F3A5F" stroke-width="2"/><polyline points="305.0,168.9 295.0,168.9 295.0,178.9" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="127.9" y="196.9" font-size="14" text-anchor="middle" fill="#1F3A5F">21 cm</text><text x="252.9" y="196.9" font-size="14" text-anchor="middle" fill="#1F3A5F">15 cm</text><text x="260.1" y="122.3" font-size="14" text-anchor="start" fill="#1F3A5F">25 cm</text><text x="319.0" y="189.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text><text x="194.6" y="197.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">P</text><text x="40.3" y="187.1" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="314.7" y="33.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<p><strong>(i)</strong> In \(\triangle APC\), \(\angle C=90^\circ\).</p>
+<div class="eq">\[\begin{aligned} AP^2 &amp;= PC^2+AC^2 \\ 25^2 &amp;= 15^2+AC^2 \\ AC^2 &amp;= 625-225 = 400 \\ AC &amp;= \sqrt{400} = 20 \text{ cm} \end{aligned}\]</div>
+<p><strong>(ii)</strong> In \(\triangle ABC\), \(\angle C=90^\circ\), and \(BC=21+15=36\).</p>
+<div class="eq">\[\begin{aligned} AB^2 &amp;= BC^2+AC^2 \\ &amp;= 36^2+20^2 \\ &amp;= 1296+400 = 1696 \\ AB &amp;= \sqrt{1696} = 41.2 \text{ cm (3 s.f.)} \end{aligned}\]</div>
+<p><strong>Answer:</strong> AC = 20 cm, AB = 41.2 cm</p>
+<div class="callout">
+<p>⚠ 📖 \(\triangle ABP\) is not right-angled, so the theorem cannot be used in it.</p>
+</div></article><h3>Practise Now</h3><div class="qa-topic-block"><details class="qa-item ex-item"><summary><span><b>Practise Now 1, Q1</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>In \(\triangle ABC\), \(AC=6\) cm, \(BC=8\) cm and \(\angle C=90^\circ\). Find the length of \(AB\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 267" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now 1 Q1"><line x1="55.0" y1="227.5" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="227.5" x2="305.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="305.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,217.5 65.0,217.5 65.0,227.5" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="46.0" y="138.8" font-size="14" text-anchor="end" fill="#1F3A5F">6 cm</text><text x="180.0" y="245.5" font-size="14" text-anchor="middle" fill="#1F3A5F">8 cm</text><text x="46.7" y="32.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="319.0" y="237.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="43.0" y="241.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text></svg></div><div class="ex-sol"><b>Solution.</b><p>In \(\triangle ABC\), \(\angle C=90^\circ\). Using Pythagoras' Theorem,</p>
+<div class="eq">\[\begin{aligned} AB^2 &amp;= BC^2 + AC^2 \\ &amp;= 8^2 + 6^2 \\ &amp;= 64 + 36 \\ &amp;= 100 \\ AB &amp;= \sqrt{100} \quad (AB&gt;0) \\ &amp;= 10 \text{ cm} \end{aligned}\]</div>
+<p><strong>Answer:</strong> AB = 10 cm</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Practise Now 1, Q2</span><span class="el-q">In \(\triangle ABC\), \(AC=24\) cm, \(BC=7\) cm and \(\angle C=90^\circ\). Find the length of \(AB\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<details class="qa-item ex-item"><summary><span><b>Practise Now 2, Q1</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>In \(\triangle PQR\), \(PQ=15\) m, \(QR=12\) m and \(\angle R=90^\circ\). Find the length of \(PR\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 267" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now 2 Q1"><line x1="55.0" y1="40.0" x2="305.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="227.5" x2="55.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="227.5" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,217.5 65.0,217.5 65.0,227.5" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="185.4" y="128.3" font-size="14" text-anchor="start" fill="#1F3A5F">15 m</text><text x="180.0" y="245.5" font-size="14" text-anchor="middle" fill="#1F3A5F">12 m</text><text x="46.0" y="138.8" font-size="14" text-anchor="end" fill="#1F3A5F">?</text><text x="46.7" y="32.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">P</text><text x="319.0" y="237.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">Q</text><text x="43.0" y="241.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">R</text></svg></div><div class="ex-sol"><b>Solution.</b><p>In \(\triangle PQR\), \(\angle R=90^\circ\). Using Pythagoras' Theorem,</p>
+<div class="eq">\[\begin{aligned} PQ^2 &amp;= QR^2 + PR^2 \\ 15^2 &amp;= 12^2 + PR^2 \\ PR^2 &amp;= 15^2 - 12^2 \\ &amp;= 225 - 144 \\ &amp;= 81 \\ PR &amp;= \sqrt{81} \quad (PR&gt;0) \\ &amp;= 9 \text{ m} \end{aligned}\]</div>
+<p><strong>Answer:</strong> PR = 9 m</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Practise Now 2, Q2</span><span class="el-q">In \(\triangle PQR\), \(PQ=35\) m, \(PR=28\) m and \(\angle R=90^\circ\). Find the length of \(QR\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<details class="qa-item ex-item"><summary><span><b>Practise Now 3, Q1</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>In \(\triangle ABC\), \(AB=3\) cm and \(\angle B=90^\circ\). \(Q\) lies on \(BC\) such that \(BQ=QC\) and \(AQ=5\) cm. Find the length of (i) \(BQ\), (ii) \(AC\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 173" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now 3 Q1"><line x1="55.0" y1="133.8" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="133.8" x2="180.0" y2="133.8" stroke="#1F3A5F" stroke-width="2"/><line x1="180.0" y1="133.8" x2="305.0" y2="133.8" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="180.0" y2="133.8" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="305.0" y2="133.8" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,123.8 65.0,123.8 65.0,133.8" fill="none" stroke="#0E7C86" stroke-width="1.6"/><line x1="117.5" y1="127.8" x2="117.5" y2="139.8" stroke="#C0392B" stroke-width="2"/><line x1="242.5" y1="127.8" x2="242.5" y2="139.8" stroke="#C0392B" stroke-width="2"/><text x="46.0" y="91.9" font-size="14" text-anchor="end" fill="#1F3A5F">3 cm</text><text x="122.9" y="81.5" font-size="14" text-anchor="start" fill="#1F3A5F">5 cm</text><text x="40.4" y="142.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="192.0" y="147.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">Q</text><text x="319.8" y="141.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text><text x="43.0" y="36.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text></svg></div><div class="ex-sol"><b>Solution.</b><p><strong>(i)</strong> In \(\triangle ABQ\):</p>
+<div class="eq">\[\begin{aligned} BQ^2 &amp;= 5^2-3^2 = 16 \\ BQ &amp;= 4 \text{ cm} \end{aligned}\]</div>
+<p><strong>(ii)</strong> \(BC=2\times4=8\). In \(\triangle ABC\):</p>
+<div class="eq">\[\begin{aligned} AC^2 &amp;= 3^2+8^2 = 73 \\ AC &amp;= \sqrt{73} = 8.54 \text{ cm (3 s.f.)} \end{aligned}\]</div>
+<p><strong>Answer:</strong> BQ = 4 cm, AC = 8.54 cm</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Practise Now 3, Q2</span><span class="el-q">In \(\triangle GHI\), \(GH=61\) cm, \(GI=11\) cm and \(\angle I=90^\circ\). \(R\) lies on \(IH\) such that \(RH=21\) cm. Find the length of (i) \(HI\), (ii) \(GR\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Practise Now 3, Q3</span><span class="el-q">In \(\triangle PQR\), \(PQ=33\) cm and \(\angle R=90^\circ\). \(H\) lies on \(PR\) such that \(PH=6\) cm and \(K\) lies on \(QR\) such that \(KR=13\) cm. (\(HK=19\) cm, shown in the figure.) Find the length of (i) \(HR\), (ii) \(QK\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div></div>
 </section>
-
-<!-- PART 2: Applying the Theorem -->
-<section class="qa-section" style="margin-bottom:44px">
-  <div class="section-label" style="color:var(--primary)"><i class="fas fa-road" aria-hidden="true"></i> Part 2</div>
-  <h2 class="section-title">Applying the Theorem <span>to Real Life</span></h2>
-  <p class="section-sub">Ladders, cables, screens, rectangles and algebra.</p>
-  <div class="qa-topic-block">
-    <details class="qa-item">
-      <summary><span>1. How is the theorem used for a ladder leaning against a wall?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• Ladder-against-a-wall Pythagoras problem</span></div>
-      <div class="qa-answer">The ladder is the <strong>hypotenuse</strong>, the height it reaches up the wall is one <strong>leg</strong>, and its distance from the wall's base is the other leg.<br><br>
-      <strong>Worked example:</strong> A ladder's top is 2.4 m above the ground, and its foot is 0.5 m from the wall. Find the ladder's length.<br>
-      \(\sqrt{2.4^{2}+0.5^{2}} = \sqrt{5.76+0.25} = \sqrt{6.01} \approx 2.45\) m.</div>
-    </details>
-    <details class="qa-item">
-      <summary><span>2. How do I find the diagonal of a rectangle using the theorem?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• Diagonal of a rectangle formula</span></div>
-      <div class="qa-answer">A rectangle's diagonal splits it into two right triangles, where the length and breadth are the legs and the diagonal is the hypotenuse:<br><br>
-      <div class="formula">\(\text{diagonal}^{2} = \text{length}^{2}+\text{breadth}^{2}\)</div>
-      <strong>Worked example:</strong> A rectangular field has length 12 m and breadth 9 m. Find its diagonal.<br>
-      \(\sqrt{12^{2}+9^{2}} = \sqrt{144+81} = \sqrt{225} = 15\) m.</div>
-    </details>
-    <details class="qa-item">
-      <summary><span>3. How can algebra be combined with the theorem in word problems?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• Rectangle with algebraic sides, find x</span></div>
-      <div class="qa-answer">Write the sides and diagonal as algebraic expressions, substitute into \(a^{2}+b^{2}=c^{2}\), then solve the resulting equation.<br><br>
-      <strong>Worked example:</strong> A rectangle ABCD has sides \((x+7)\) m and \(x\) m, and diagonal BD \(=(x+9)\) m. Find \(x\).<br>
-      \((x+7)^{2}+x^{2}=(x+9)^{2} \Rightarrow x^{2}-4x-32=0 \Rightarrow (x-8)(x+4)=0\), so \(x=8\) (rejecting the negative root).
-      <div class="note">📝 Always reject a negative solution for a length — a side cannot have negative length.</div></div>
-    </details>
-    <details class="qa-item">
-      <summary><span>4. How do I find the height of an isosceles triangle using the theorem?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• Isosceles triangle height formula</span></div>
-      <div class="qa-answer">The height from the apex <strong>bisects the base</strong> at a right angle, creating a right triangle whose legs are the height and half the base, with one equal side as the hypotenuse.<br><br>
-      <strong>Worked example:</strong> An isosceles triangle has equal sides of 13 cm and a base of 10 cm. Find its height.<br>
-      Half-base \(=5\) cm, so height \(=\sqrt{13^{2}-5^{2}}=\sqrt{169-25}=\sqrt{144}=12\) cm.</div>
-    </details>
-  </div>
+<section class="qa-section" style="margin-bottom:44px" id="ex7a"><div class="section-label"><i class="fas fa-pen-to-square" aria-hidden="true"></i> Exercises</div><h2 class="section-title">Exercise <span>7A</span></h2><p class="section-sub">Samples are solved here step by step. Parts marked with a lock are solved in the W.H. Academy student dashboard.</p>
+<h3 class="ex-h">Exercise 7A</h3><div class="qa-topic-block"><h4 class="mini ex-grp">Q1. Find the value of the unknown in each of the following right-angled triangles.</h4>
+<details class="qa-item ex-item"><summary><span><b>Q1(a)</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Legs 20 cm and 21 cm, hypotenuse \(a\) cm.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7A Q1(a)"><line x1="59.2" y1="270.0" x2="59.2" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="59.2" y1="270.0" x2="300.8" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="59.2" y1="40.0" x2="300.8" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="59.2,260.0 69.2,260.0 69.2,270.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="50.2" y="160.0" font-size="14" text-anchor="end" fill="#1F3A5F">20 cm</text><text x="180.0" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">21 cm</text><text x="186.2" y="150.6" font-size="14" text-anchor="start" fill="#1F3A5F">a cm</text></svg></div><div class="ex-sol"><b>Solution.</b><p>The unknown is the hypotenuse.</p>
+<div class="eq">\[\begin{aligned} a^2 &amp;= 20^2+21^2 \\ &amp;= 841 \\ a &amp;= \sqrt{841} = 29 \end{aligned}\]</div>
+<p><strong>Answer:</strong> a = 29</p></div></div></details>
+<details class="qa-item ex-item"><summary><span><b>Q1(b)</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Legs 35 cm and 12 cm, hypotenuse \(b\) cm.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 165" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7A Q1(b)"><line x1="55.0" y1="125.7" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="125.7" x2="305.0" y2="125.7" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="305.0" y2="125.7" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,115.7 65.0,115.7 65.0,125.7" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="46.0" y="87.8" font-size="14" text-anchor="end" fill="#1F3A5F">12 cm</text><text x="180.0" y="143.7" font-size="14" text-anchor="middle" fill="#1F3A5F">35 cm</text><text x="182.9" y="75.6" font-size="14" text-anchor="middle" fill="#1F3A5F">b cm</text></svg></div><div class="ex-sol"><b>Solution.</b><p>The unknown is the hypotenuse.</p>
+<div class="eq">\[\begin{aligned} b^2 &amp;= 35^2+12^2 \\ &amp;= 1369 \\ b &amp;= \sqrt{1369} = 37 \end{aligned}\]</div>
+<p><strong>Answer:</strong> b = 37</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q1(c)</span><span class="el-q">Legs 10 cm and 12 cm, hypotenuse \(c\) cm.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q1(d)</span><span class="el-q">Legs 23 cm and 29 cm, hypotenuse \(d\) cm.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<h4 class="mini ex-grp">Q2. Find the value of the unknown in each of the following right-angled triangles.</h4>
+<details class="qa-item ex-item"><summary><span><b>Q2(a)</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Hypotenuse 39 m, one leg 15 m, other leg \(a\) m.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 184" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7A Q2(a)"><line x1="55.0" y1="144.2" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="144.2" x2="305.0" y2="144.2" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="305.0" y2="144.2" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,134.2 65.0,134.2 65.0,144.2" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="46.0" y="97.1" font-size="14" text-anchor="end" fill="#1F3A5F">15 m</text><text x="180.0" y="162.2" font-size="14" text-anchor="middle" fill="#1F3A5F">a m</text><text x="183.5" y="85.1" font-size="14" text-anchor="middle" fill="#1F3A5F">39 m</text></svg></div><div class="ex-sol"><b>Solution.</b><p>The unknown is a shorter side.</p>
+<div class="eq">\[\begin{aligned} a^2+15^2 &amp;= 39^2 \\ a^2 &amp;= 1521-225 = 1296 \\ a &amp;= \sqrt{1296} = 36 \end{aligned}\]</div>
+<p><strong>Answer:</strong> a = 36</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q2(b)</span><span class="el-q">Hypotenuse 19 m, one leg 14 m, other leg \(b\) m.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q2(c)</span><span class="el-q">Hypotenuse 9.8 m, one leg 6.5 m, other leg \(c\) m.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q2(d)</span><span class="el-q">Hypotenuse 24.7 m, one leg 14.5 m, other leg \(d\) m.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<details class="qa-item ex-item"><summary><span><b>Q3</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>In \(\triangle ABC\), \(AB=8\) cm, \(BC=15\) cm and \(\angle B=90^\circ\). Find the length of \(AC\).</p><div class="ex-sol"><b>Solution.</b><p>In \(\triangle ABC\), \(\angle B=90^\circ\). Using Pythagoras' Theorem,</p>
+<div class="eq">\[\begin{aligned} AC^2 &amp;= AB^2 + BC^2 \\ &amp;= 8^2 + 15^2 \\ &amp;= 64 + 225 \\ &amp;= 289 \\ AC &amp;= \sqrt{289} \quad (AC&gt;0) \\ &amp;= 17 \text{ cm} \end{aligned}\]</div>
+<p><strong>Answer:</strong> AC = 17 cm</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q4</span><span class="el-q">A triangle \(DEF\) is right-angled at \(E\), with \(DE=6.7\) m and \(EF=5.5\) m. Find the length of \(DF\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q5</span><span class="el-q">In \(\triangle GHI\), \(GH=33\) cm, \(GI=65\) cm and \(\angle H=90^\circ\). Find the length of \(HI\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q6</span><span class="el-q">A triangle \(MNO\) is right-angled at \(N\), with \(NO=11\) m and \(MO=14.2\) m. Find the length of \(MN\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<details class="qa-item ex-item"><summary><span><b>Q7</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>In the figure, \(\angle PQS=\angle QSR=90^\circ\). \(PQ=45\) cm, \(QR=30\) cm and \(PS=53\) cm. Find (i) \(QS\), (ii) \(SR\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 205" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7A Q7"><line x1="55.0" y1="40.0" x2="256.7" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="256.7" y2="165.5" stroke="#1F3A5F" stroke-width="2"/><line x1="256.7" y1="40.0" x2="256.7" y2="165.5" stroke="#1F3A5F" stroke-width="2"/><line x1="256.7" y1="40.0" x2="305.0" y2="165.5" stroke="#1F3A5F" stroke-width="2"/><line x1="256.7" y1="165.5" x2="305.0" y2="165.5" stroke="#1F3A5F" stroke-width="2"/><polyline points="246.7,40.0 246.7,50.0 256.7,50.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><polyline points="256.7,155.5 266.7,155.5 266.7,165.5" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="155.8" y="32.0" font-size="14" text-anchor="middle" fill="#1F3A5F">45 cm</text><text x="151.1" y="118.8" font-size="14" text-anchor="end" fill="#1F3A5F">53 cm</text><text x="289.2" y="103.1" font-size="14" text-anchor="start" fill="#1F3A5F">30 cm</text><text x="264.5" y="183.3" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">S</text><text x="264.5" y="32.2" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">Q</text><text x="41.0" y="39.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">P</text><text x="317.1" y="179.3" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">R</text></svg></div><div class="ex-sol"><b>Solution.</b><p><strong>(i)</strong> In \(\triangle PQS\):</p>
+<div class="eq">\[\begin{aligned} QS^2 &amp;= 53^2-45^2 = 784 \\ QS &amp;= 28 \text{ cm} \end{aligned}\]</div>
+<p><strong>(ii)</strong> In \(\triangle QSR\):</p>
+<div class="eq">\[\begin{aligned} SR^2 &amp;= 30^2-28^2 = 116 \\ SR &amp;= \sqrt{116} = 10.8 \text{ cm} \end{aligned}\]</div>
+<p><strong>Answer:</strong> QS = 28 cm, SR = 10.8 cm</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q8</span><span class="el-q">\(TUV\) is an isosceles triangle with \(TU=TV=9.6\) m and \(UV=15.4\) m. Find the height \(TH\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<h4 class="mini ex-grp">Q9. Find the value of the unknown in each of the following figures.</h4>
+<details class="qa-item ex-item"><summary><span><b>Q9(a)</b></span><span class="ex-lv medium">Intermediate</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(TH\perp UV\), \(UH=TH\) (tick marks), \(TV=34\) cm, \(HV=30\) cm, \(TU=a\) cm.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 166" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7A Q9(a)"><line x1="142.0" y1="40.0" x2="55.0" y2="127.0" stroke="#1F3A5F" stroke-width="2"/><line x1="142.0" y1="40.0" x2="305.0" y2="127.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="127.0" x2="142.0" y2="127.0" stroke="#1F3A5F" stroke-width="2"/><line x1="142.0" y1="127.0" x2="305.0" y2="127.0" stroke="#1F3A5F" stroke-width="2"/><line x1="142.0" y1="40.0" x2="142.0" y2="127.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="142.0,117.0 152.0,117.0 152.0,127.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><line x1="98.5" y1="121.0" x2="98.5" y2="133.0" stroke="#C0392B" stroke-width="2"/><line x1="148.0" y1="83.5" x2="136.0" y2="83.5" stroke="#C0392B" stroke-width="2"/><text x="92.1" y="79.3" font-size="14" text-anchor="end" fill="#1F3A5F">a cm</text><text x="227.7" y="77.0" font-size="14" text-anchor="start" fill="#1F3A5F">34 cm</text><text x="223.5" y="145.0" font-size="14" text-anchor="middle" fill="#1F3A5F">30 cm</text><text x="132.1" y="143.3" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">H</text><text x="137.8" y="30.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">T</text><text x="40.3" y="135.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">U</text><text x="319.8" y="134.2" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">V</text></svg></div><div class="ex-sol"><b>Solution.</b><div class="eq">\[\begin{aligned} TH^2 &amp;= 34^2-30^2 = 256 \\ TH &amp;= 16 = UH \\ a^2 &amp;= 16^2+16^2 = 512 \\ a &amp;= 22.6 \end{aligned}\]</div>
+<p><strong>Answer:</strong> a = 22.6</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q9(b)</span><span class="el-q">\(\angle C=90^\circ\), \(AB=41\) cm, \(BC=9\) cm, \(D\) is the mid-point of \(AC\), \(BD=b\) cm.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q9(c)</span><span class="el-q">\(\angle B=90^\circ\), \(D\) on \(BC\), \(BD=8\) cm, \(DC=6\) cm, \(AC=19\) cm, \(AD=c\) cm.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q9(d)</span><span class="el-q">\(BD\perp AC\), \(AB=30\) cm, \(BC=26\) cm, \(BD=24\) cm, \(AC=d\) cm.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q9(e)</span><span class="el-q">\(BD\perp AC\), \(AB=40\) cm, \(BD=32\) cm, \(AC=55\) cm, \(BC=e\) cm.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<h4 class="mini ex-grp">Q10. Find the value(s) of the unknown(s) in each of the following figures.</h4>
+<div class="ex-locked"><span class="el-lbl">Q10(a)</span><span class="el-q">\(\angle WYZ=\angle PZW=90^\circ\), \(WY=27\) cm, \(YZ=36\) cm, \(PZ=60\) cm. \(X\) is on \(ZW\) with \(ZX=a\), \(XW=2a\), \(PX=b\) cm. Find \(a\) and \(b\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q10(b)</span><span class="el-q">Vertical side split into \(3c\) cm (top) and \(4c\) cm (bottom), base 25 cm, right angle at the foot, outer hypotenuse 39 cm, inner line \(d\) cm. Find \(c\) and \(d\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q10(c)</span><span class="el-q">\(\angle ABD=\angle BDC=\angle ADE=90^\circ\), \(AB=22\) cm, \(AD=27\) cm, \(AE=32\) cm, \(DE=4e\) cm, \(BC=5e\) cm, \(CD=f\) cm. Find \(e\) and \(f\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q10(d)</span><span class="el-q">Four right-angled triangles fan out from one point. Each has a 7 cm side; the first has base \(g\) cm and the outer hypotenuse is 35 cm. Find \(g\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q11</span><span class="el-q">In \(\triangle WXY\), \(WY=24\) m and \(\angle Y=90^\circ\). \(P\) lies on \(WX\) with \(YP\perp WX\), \(WP=18\) m, \(PX=14\) m. \(Q\) lies on \(YX\) with \(QX=9.8\) m. Find (i) \(YQ\), (ii) the area of \(\triangle XPY\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q12</span><span class="el-q">In \(\triangle ABC\), \(AC=43\) cm and \(\angle B=90^\circ\). \(H\) lies on \(AB\) with \(HB=15\) cm and \(K\) lies on \(CB\) with \(CK=19\) cm. Given \(HK=22\) cm, find \(AH\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q13</span><span class="el-q">In the figure, \(\angle DGF=\angle EPF=90^\circ\) with \(P\) on \(DF\). \(DE=31\) m, \(EF=23\) m, \(DG=32\) m and \(PF=13\) m. Find the area of the figure.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div></div>
 </section>
-
-<!-- PART 3: The Converse -->
-<section class="qa-section" style="margin-bottom:44px">
-  <div class="section-label" style="color:var(--primary)"><i class="fas fa-arrows-left-right" aria-hidden="true"></i> Part 3</div>
-  <h2 class="section-title">The Converse <span>of the Theorem</span></h2>
-  <p class="section-sub">Testing whether a triangle is right-angled, from its sides alone.</p>
-  <div class="qa-topic-block">
-    <details class="qa-item">
-      <summary><span>1. What is the converse of the theorem, and how is it used?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• How to test if a triangle is right-angled from its sides?</span></div>
-      <div class="qa-answer">If a triangle's three sides \(a, b, c\) (with \(c\) the longest) satisfy \(a^{2}+b^{2}=c^{2}\), the triangle <strong>must</strong> be right-angled, with the right angle opposite \(c\). If \(a^{2}+b^{2} \neq c^{2}\), it is <strong>not</strong> right-angled — no angle measurement is needed.
-      <div class="note">📝 Always square the longest side separately, then compare it to the sum of the squares of the other two.</div></div>
-    </details>
-    <details class="qa-item">
-      <summary><span>2. Is a triangle with sides 7 cm, 24 cm and 25 cm right-angled?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• Check if 7, 24, 25 is a Pythagorean triple</span></div>
-      <div class="qa-answer">Yes. \(7^{2}+24^{2} = 49+576 = 625 = 25^{2}\), so the converse confirms this triangle is right-angled, with the right angle opposite the 25 cm side.
-      <div class="warn">⛔ Common Mistake: don't just check if the numbers "look close" — the equality a² + b² = c² must hold exactly.</div></div>
-    </details>
-    <details class="qa-item">
-      <summary><span>3. What are Pythagorean triples, and how are new ones made from old ones?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
-      <div class="qa-phrasings"><span class="qa-phrasing">• List of Pythagorean triples</span><span class="qa-phrasing">• Scaling a Pythagorean triple</span></div>
-      <div class="qa-answer">A <strong>Pythagorean triple</strong> is a set of three whole numbers \(a,b,c\) with \(a^{2}+b^{2}=c^{2}\):<br><br>
-      <div class="identities-grid">
-        <div class="identity-card"><div class="label">Smallest</div><div class="expr">\((3, 4, 5)\)</div></div>
-        <div class="identity-card"><div class="label">Common</div><div class="expr">\((5, 12, 13)\)</div></div>
-        <div class="identity-card"><div class="label">Common</div><div class="expr">\((8, 15, 17)\)</div></div>
-      </div>
-      Multiplying every number in a triple by the same positive number always gives another valid triple — for example, doubling \((3,4,5)\) gives \((6,8,10)\).</div>
-    </details>
-  </div>
+<section class="qa-section" style="margin-bottom:44px" id="s72"><div class="section-label"><i class="fas fa-person-hiking" aria-hidden="true"></i> Section 7.2</div><h2 class="section-title">Real-World <span>Applications</span></h2>
+<div class="topic-block"><h3>Hook and plain idea</h3><p>Pythagoras' Theorem is used in civil engineering, architecture and navigation. In real problems the right angle hides in words: <em>vertical</em> and <em>ground</em>, <em>due North</em> then <em>due East</em>, the <em>corner</em> of a rectangle, the <em>diagonals</em> of a rhombus.</p></div>
+<div class="topic-block"><h3>Method card</h3><ol>
+<li>Draw a sketch. Mark every given length.</li>
+<li>Find or create the right angle.</li>
+<li>Name the unknown \(x\).</li>
+<li>Write the theorem, then solve.</li>
+<li>Reject any negative length. Write a sentence with the unit.</li>
+</ol>
+<div class="table-wrap"><table class="cmp-table">
+<thead>
+<tr>
+<th>Words in the question</th>
+<th>Where the right angle is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vertical pole/wall, level ground</td>
+<td>at the foot</td>
+</tr>
+<tr>
+<td>due North then due East</td>
+<td>at the turning point</td>
+</tr>
+<tr>
+<td>rectangle or square, diagonal</td>
+<td>at a corner</td>
+</tr>
+<tr>
+<td>rhombus</td>
+<td>where the diagonals cross (they also cut each other in half)</td>
+</tr>
+<tr>
+<td>two towers of different heights</td>
+<td>draw a horizontal line from the shorter top</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="topic-block warn"><h3>Common mistakes</h3><ul>
+<li>Using a full height when only the <strong>difference</strong> of two heights is the side of the triangle.</li>
+<li>Forgetting to add the eye height back.</li>
+<li>Using time as a distance: first find distance = speed × time.</li>
+<li>Using minutes with km/h: change to hours.</li>
+</ul></div>
+<div class="mini-card"><h3>Quick check</h3><ol>
+<li>A 10 m ladder has its foot 6 m from a wall. How high does it reach?  </li>
+<li>A rectangle is 24 cm by 7 cm. Diagonal?</li>
+</ol><details class="qa-item"><summary><span class="qa-q">Show answers</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>1) 8 m  2) 25 cm</p></div></details></div>
+<div class="topic-block tip"><h3>Exam focus</h3><p>A sketch, the right angle stated, and a final sentence with the unit.</p></div>
+<div class="topic-block"><h3>Story Time</h3><ul>
+<li><strong>Diophantus</strong> (200-284) asked when \(x^n+y^n=z^n\) has positive integer solutions. For \(n=2\) there are many, such as \(3, 4, 5\).</li>
+<li><strong>Fermat</strong> (1601-1665) wrote that he had a proof that there is none for \(n&gt;2\), but the margin was too small. Many later "proofs" were wrong.</li>
+<li><strong>Andrew Wiles</strong> proved Fermat's Last Theorem in 1994, in more than 200 pages (the book's figure). He was over 40, so not eligible for the Fields Medal.</li>
+</ul>
+<p><strong>Problem-solving tip 📖:</strong> sketch a figure to help you see the problem.</p></div><h3>Concept questions <small>(20)</small></h3><div class="qa-topic-block"><details class="qa-item"><summary><span><b>Q32.</b> Name three fields that use Pythagoras' Theorem.</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Civil engineering, architecture and navigation.</p></div></details><details class="qa-item"><summary><span><b>Q33.</b> What are the steps for a word problem?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Sketch, mark the given lengths, find the right angle, name the unknown, write the theorem, solve, and answer with a unit.</p></div></details><details class="qa-item"><summary><span><b>Q34.</b> Where is the right angle for a vertical wall on level ground?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>At the foot of the wall.</p></div></details><details class="qa-item"><summary><span><b>Q35.</b> A ladder leans against a wall. Which length is the hypotenuse?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The ladder.</p></div></details><details class="qa-item"><summary><span><b>Q36.</b> If the foot of a ladder is pulled away from the wall, what happens to the height it reaches?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The height gets smaller, because the ladder length stays the same.</p></div></details><details class="qa-item"><summary><span><b>Q37.</b> A boat sails due north and then due east. Where is the right angle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>At the turning point. The direct distance back to the start is the hypotenuse.</p></div></details><details class="qa-item"><summary><span><b>Q38.</b> Why is the diagonal of a rectangle a hypotenuse?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The corner of a rectangle is \(90^\circ\), and the diagonal lies opposite that corner.</p></div></details><details class="qa-item"><summary><span><b>Q39.</b> Write the diagonal of a square of side \(x\).</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(\sqrt{x^2+x^2}=\sqrt{2x^2}\), about \(1.414x\).</p></div></details><details class="qa-item"><summary><span><b>Q40.</b> How do the diagonals of a rhombus help?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>They cross at right angles and cut each other in half, so each side is the hypotenuse of a triangle with half-diagonals as legs.</p></div></details><details class="qa-item"><summary><span><b>Q41.</b> How do you find the height of an isosceles triangle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The height cuts the base into two equal halves. Then height\(^2 = \) side\(^2 -\) (half base)\(^2\).</p></div></details><details class="qa-item"><summary><span><b>Q42.</b> Two poles have different heights. Which length goes in the triangle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The difference of the heights, after drawing a level line from the top of the shorter pole.</p></div></details><details class="qa-item"><summary><span><b>Q43.</b> A distance depends on speed and time. What do you do first?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Find each distance with distance = speed \(\times\) time, using matching units.</p></div></details><details class="qa-item"><summary><span><b>Q44.</b> Why must both lengths be in the same unit?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Squares of different units cannot be added. Change them to one unit first.</p></div></details><details class="qa-item"><summary><span><b>Q45.</b> How is algebra used with the theorem?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Write each side using \(x\), put them into \(a^2+b^2=c^2\), expand and solve.</p></div></details><details class="qa-item"><summary><span><b>Q46.</b> Expand \((x+9)^2\).</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(x^2+18x+81\). It is not \(x^2+81\).</p></div></details><details class="qa-item"><summary><span><b>Q47.</b> An equation gives \(x=8\) or \(x=-4\) for a side length \(x\). Which do you keep?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(x=8\). A length cannot be negative.</p></div></details><details class="qa-item"><summary><span><b>Q48.</b> Can a negative value of \(x\) ever be kept?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Yes, when \(x\) is not itself a length and every actual side built from it still comes out positive.</p></div></details><details class="qa-item"><summary><span><b>Q49.</b> Why should a final answer be checked against the picture?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The hypotenuse must come out longer than each leg. If it does not, a step is wrong.</p></div></details><details class="qa-item"><summary><span><b>Q50.</b> Who proved Fermat's Last Theorem, and when?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Andrew Wiles, in 1994.</p></div></details><details class="qa-item"><summary><span><b>Q51.</b> What does Fermat's Last Theorem say?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>For a whole number \(n\) greater than 2, \(x^n+y^n=z^n\) has no positive whole number solutions.</p></div></details></div><h3>Worked Examples</h3><article class="we-card"><h3>Worked Example 4 — the ladder</h3><p><strong>Question.</strong>  A construction worker is on a ladder placed against a vertical wall. The top of the ladder is 2.4 m above the ground and its foot is 0.5 m from the wall. Calculate the length of the ladder.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 4"><line x1="204.0" y1="270.0" x2="204.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="156.0" y1="270.0" x2="204.0" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="156.0" y1="270.0" x2="204.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="204.0,260.0 194.0,260.0 194.0,270.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="213.0" y="160.0" font-size="14" text-anchor="start" fill="#1F3A5F">2.4 m</text><text x="180.0" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">0.5 m</text><text x="171.2" y="157.3" font-size="14" text-anchor="end" fill="#1F3A5F">x m</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<p>Let the length of the ladder be \(x\) m.</p>
+<div class="eq">\[\begin{aligned} x^2 &amp;= 2.4^2+0.5^2 \\ &amp;= 6.01 \\ x &amp;= \sqrt{6.01} = 2.45 \text{ } \end{aligned}\]</div>
+<p><strong>Answer:</strong> the ladder is 2.45 m long.</p></article>
+<article class="we-card"><h3>Worked Example 5 — the sliding belt</h3><p><strong>Question.</strong>  A sliding belt \(AB\) is stretched between two vertical columns 4 m apart. The columns are 5 m and 7 m high. Calculate the length of the belt.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 5"><line x1="114.3" y1="270.0" x2="114.3" y2="105.7" stroke="#1F3A5F" stroke-width="2"/><line x1="245.7" y1="270.0" x2="245.7" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="114.3" y1="270.0" x2="245.7" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="114.3" y1="105.7" x2="245.7" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="114.3" y1="105.7" x2="245.7" y2="105.7" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><polyline points="235.7,105.7 235.7,95.7 245.7,95.7" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="105.3" y="192.8" font-size="14" text-anchor="end" fill="#1F3A5F">5 m</text><text x="254.7" y="160.0" font-size="14" text-anchor="start" fill="#1F3A5F">7 m</text><text x="180.0" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">4 m</text><text x="176.0" y="66.2" font-size="14" text-anchor="middle" fill="#1F3A5F">AB</text><text x="105.7" y="287.3" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">E</text><text x="252.1" y="288.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">F</text><text x="101.8" y="102.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="251.8" y="31.3" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="256.3" y="100.1" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<div class="eq">\[\begin{aligned} BC &amp;= 7-5 = 2 \text{ m} \\ AB^2 &amp;= 2^2+4^2 = 20 \\ AB &amp;= 4.47 \text{ m (3 s.f.)} \end{aligned}\]</div>
+<p><strong>Answer:</strong> the belt is 4.47 m long.</p></article>
+<article class="we-card"><h3>Worked Example 6 — the school field</h3><p><strong>Question.</strong>  A rectangular school field \(ABCD\) has sides \((x+7)\) m and \(x\) m, and diagonal \(BD=(x+9)\) m. Calculate \(x\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 213" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 6"><line x1="55.0" y1="173.3" x2="305.0" y2="173.3" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="173.3" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="40.0" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="55.0" y2="173.3" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="173.3" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><polyline points="295.0,173.3 295.0,163.3 305.0,163.3" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="180.0" y="191.3" font-size="14" text-anchor="middle" fill="#1F3A5F">(x+7) m</text><text x="314.0" y="111.7" font-size="14" text-anchor="start" fill="#1F3A5F">x m</text><text x="184.2" y="123.1" font-size="14" text-anchor="start" fill="#1F3A5F">(x+9) m</text><text x="41.8" y="185.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">D</text><text x="318.2" y="185.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text><text x="318.2" y="37.9" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="41.8" y="37.9" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<p>In \(\triangle BCD\), \(\angle C=90^\circ\).</p>
+<div class="eq">\[\begin{aligned} (x+9)^2 &amp;= (x+7)^2+x^2 \\ x^2+18x+81 &amp;= x^2+14x+49+x^2 \\ x^2-4x-32 &amp;= 0 \\ (x+4)(x-8) &amp;= 0 \\ x &amp;= -4 \text{ or } x=8 \end{aligned}\]</div>
+<p><strong>Answer:</strong> x = 8 (a length is positive)</p></article>
+<article class="we-card"><h3>Worked Example 7 — two boats</h3><p><strong>Question.</strong>  Boat A travels due East from Port \(P\) for 3 h to Port \(Q\), then due South for 2 h to Port \(R\). Boat B travels due North from \(P\) for 2 h to Port \(S\), then due East for 3 h to Port \(T\). Speeds are 12 km/h (A) and 18 km/h (B). Find the shortest distance between (i) \(Q\) and \(S\), (ii) \(R\) and \(T\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 7"><line x1="76.5" y1="178.0" x2="214.5" y2="178.0" stroke="#1F3A5F" stroke-width="2"/><line x1="214.5" y1="178.0" x2="214.5" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="76.5" y1="178.0" x2="76.5" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="76.5" y1="40.0" x2="214.5" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="214.5" y1="40.0" x2="283.5" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="214.5" y1="178.0" x2="76.5" y2="40.0" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><line x1="214.5" y1="178.0" x2="214.5" y2="40.0" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><line x1="214.5" y1="270.0" x2="283.5" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="86.5,178.0 86.5,168.0 76.5,168.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><polyline points="204.5,40.0 204.5,50.0 214.5,50.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="145.5" y="196.0" font-size="14" text-anchor="middle" fill="#1F3A5F">36 km</text><text x="223.5" y="229.0" font-size="14" text-anchor="start" fill="#1F3A5F">24 km</text><text x="67.5" y="114.0" font-size="14" text-anchor="end" fill="#1F3A5F">36 km</text><text x="63.2" y="189.9" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">P</text><text x="222.6" y="195.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">Q</text><text x="218.0" y="289.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">R</text><text x="64.9" y="35.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">S</text><text x="295.1" y="35.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">T</text><text x="220.2" y="31.1" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">X</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<p>\(PQ=12\times3=36\), \(QR=12\times2=24\), \(PS=18\times2=36\), \(ST=18\times3=54\) (km).</p>
+<p><strong>(i)</strong> </p>
+<div class="eq">\[\begin{aligned} QS^2 &amp;= 36^2+36^2 = 2592 \\ QS &amp;= 50.9 \text{ km} \end{aligned}\]</div>
+<p><strong>(ii)</strong> Draw \(QX\perp ST\). Then \(TX=54-36=18\) and \(RX=24+36=60\).</p>
+<div class="eq">\[\begin{aligned} RT^2 &amp;= 18^2+60^2 = 3924 \\ RT &amp;= 62.6 \text{ km} \end{aligned}\]</div>
+<p><strong>Answer:</strong> QS = 50.9 km, RT = 62.6 km</p></article><h3>Practise Now</h3><div class="qa-topic-block"><details class="qa-item ex-item"><summary><span><b>Practise Now 4, Q1</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A vertical pole of height 24 m is supported by a taut steel cable from the top of the pole to a point on level ground 14 m from its foot. Find the length of the cable.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now 4 Q1"><line x1="247.1" y1="270.0" x2="247.1" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="112.9" y1="270.0" x2="247.1" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="112.9" y1="270.0" x2="247.1" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="247.1,260.0 237.1,260.0 237.1,270.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="256.1" y="160.0" font-size="14" text-anchor="start" fill="#1F3A5F">24 m</text><text x="180.0" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">14 m</text><text x="172.2" y="153.4" font-size="14" text-anchor="end" fill="#1F3A5F">?</text></svg></div><div class="ex-sol"><b>Solution.</b><div class="eq">\[\begin{aligned} x^2 &amp;= 24^2+14^2 \\ &amp;= 772 \\ x &amp;= \sqrt{772} = 27.8 \text{ m} \end{aligned}\]</div>
+<p><strong>Answer:</strong> the cable is 27.8 m long.</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Practise Now 4, Q2</span><span class="el-q">A ladder of length 2.5 m is placed against a vertical wall with its foot 1.5 m from the base of the wall. How far up the wall does it reach?</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Practise Now 5</span><span class="el-q">Michael stands 10 m from a tree. His eyes are 1.8 m above his feet. The distance from his eyes to the top of the tree is 14 m. Find the height of the tree.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<details class="qa-item ex-item"><summary><span><b>Practise Now 6</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A rectangular dining table \(ABCD\) has sides \((2x+12)\) cm and \(x\) cm, and diagonal \(BD=(2x+18)\) cm. Find \(x\).  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 184" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now 6"><line x1="55.0" y1="144.2" x2="305.0" y2="144.2" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="144.2" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="40.0" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="55.0" y2="144.2" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="144.2" x2="305.0" y2="40.0" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><polyline points="295.0,144.2 295.0,134.2 305.0,134.2" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="180.0" y="162.2" font-size="14" text-anchor="middle" fill="#1F3A5F">(2x+12) cm</text><text x="314.0" y="97.1" font-size="14" text-anchor="start" fill="#1F3A5F">x cm</text><text x="183.5" y="109.1" font-size="14" text-anchor="middle" fill="#1F3A5F">(2x+18) cm</text><text x="41.2" y="155.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">D</text><text x="318.8" y="155.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text><text x="318.8" y="39.2" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="41.2" y="39.2" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text></svg></div><div class="ex-sol"><b>Solution.</b><div class="eq">\[\begin{aligned} (2x+18)^2 &amp;= (2x+12)^2+x^2 \\ 4x^2+72x+324 &amp;= 4x^2+48x+144+x^2 \\ x^2-24x-180 &amp;= 0 \\ (x-30)(x+6) &amp;= 0 \end{aligned}\]</div>
+<p><strong>Answer:</strong> x = 30</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Practise Now 7</span><span class="el-q">A ship travels due South from Port \(A\) for 1.2 h to Port \(B\), then due East for 1.7 h to Jetty \(C\), then due South to Buoy \(D\), 18 km from \(C\). From \(D\) it travels 38 km due West to Island \(E\). Its speed is 10 km/h. Find the shortest distance between (i) \(A\) and \(C\), (ii) \(A\) and \(E\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div></div>
 </section>
-
-<section style="margin-bottom:44px">
-  <div class="section-label" style="color:var(--primary)"><i class="fas fa-book" aria-hidden="true"></i> Vocabulary</div>
-  <h2 class="section-title">Key <span>Terms</span></h2>
-  <p class="section-sub">Quick reference for the important words in this chapter.</p>
-  <table class="vocab-table" aria-label="Key terms">
-    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-    <tbody>
-      <tr><td>Hypotenuse</td><td>The longest side of a right-angled triangle, opposite the right angle.</td></tr>
-      <tr><td>Legs (catheti)</td><td>The two sides of a right-angled triangle that meet at the right angle.</td></tr>
-      <tr><td>Right angle</td><td>An angle measuring exactly \(90^\circ\), marked with a small square in diagrams.</td></tr>
-      <tr><td>Right-angled triangle</td><td>A triangle containing one angle of exactly \(90^\circ\).</td></tr>
-      <tr><td>Pythagorean triple</td><td>Three positive whole numbers a, b, c satisfying \(a^{2}+b^{2}=c^{2}\), such as (3, 4, 5).</td></tr>
-      <tr><td>Converse of the theorem</td><td>Testing whether a triangle is right-angled from its three side lengths alone.</td></tr>
-      <tr><td>Pythagoras</td><td>The ancient Greek mathematician the theorem is named after.</td></tr>
-      <tr><td>Diagonal</td><td>A line joining two non-adjacent corners of a shape, often the hypotenuse of a right triangle inside it.</td></tr>
-    </tbody>
-  </table>
+<section class="qa-section" style="margin-bottom:44px" id="ex7b"><div class="section-label"><i class="fas fa-pen-to-square" aria-hidden="true"></i> Exercises</div><h2 class="section-title">Exercise <span>7B</span></h2><p class="section-sub">Samples are solved here. Locked questions are solved in the student dashboard.</p>
+<h3 class="ex-h">Exercise 7B</h3><div class="qa-topic-block"><details class="qa-item ex-item"><summary><span><b>Q1</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Cables are attached from the top of a vertical post of height 47 m to a point on level ground 18 m from its foot. Find the length of each cable.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7B Q1"><line x1="224.0" y1="270.0" x2="224.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="136.0" y1="270.0" x2="224.0" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="136.0" y1="270.0" x2="224.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="224.0,260.0 214.0,260.0 214.0,270.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="233.0" y="160.0" font-size="14" text-anchor="start" fill="#1F3A5F">47 m</text><text x="180.0" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">18 m</text><text x="171.6" y="155.4" font-size="14" text-anchor="end" fill="#1F3A5F">?</text></svg></div><div class="ex-sol"><b>Solution.</b><div class="eq">\[\begin{aligned} x^2 &amp;= 47^2+18^2 \\ &amp;= 2533 \\ x &amp;= \sqrt{2533} = 50.3 \text{ m} \end{aligned}\]</div>
+<p><strong>Answer:</strong> 50.3 m</p></div></div></details>
+<details class="qa-item ex-item"><summary><span><b>Q2</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Each side of a square field is 50 m. A barricade is placed along the diagonal. Find its length.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7B Q2"><line x1="65.0" y1="270.0" x2="295.0" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="295.0" y1="270.0" x2="295.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="295.0" y1="40.0" x2="65.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="65.0" y1="40.0" x2="65.0" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="65.0" y1="270.0" x2="295.0" y2="40.0" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><polyline points="285.0,270.0 285.0,260.0 295.0,260.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="180.0" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">50 m</text><text x="304.0" y="160.0" font-size="14" text-anchor="start" fill="#1F3A5F">50 m</text><text x="186.4" y="169.2" font-size="14" text-anchor="start" fill="#1F3A5F">?</text><text x="54.4" y="285.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">D</text><text x="305.6" y="285.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text><text x="305.6" y="34.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="54.4" y="34.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text></svg></div><div class="ex-sol"><b>Solution.</b><div class="eq">\[\begin{aligned} d^2 &amp;= 50^2+50^2 \\ &amp;= 5000 \\ d &amp;= \sqrt{5000} = 70.7 \text{ m} \end{aligned}\]</div>
+<p><strong>Answer:</strong> 70.7 m</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q3</span><span class="el-q">A rectangular swimming pool is 50 m long and 30 m broad. Ethan swims from one corner to the opposite corner. Find the distance.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<details class="qa-item ex-item"><summary><span><b>Q4</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A ladder of length 5 m is placed against a vertical wall with its foot 1.8 m from the base. How far up the wall does it reach?  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7B Q4"><line x1="224.4" y1="270.0" x2="224.4" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="135.6" y1="270.0" x2="224.4" y2="270.0" stroke="#1F3A5F" stroke-width="2"/><line x1="135.6" y1="270.0" x2="224.4" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><polyline points="224.4,260.0 214.4,260.0 214.4,270.0" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="233.4" y="160.0" font-size="14" text-anchor="start" fill="#1F3A5F">?</text><text x="180.0" y="288.0" font-size="14" text-anchor="middle" fill="#1F3A5F">1.8 m</text><text x="171.6" y="155.3" font-size="14" text-anchor="end" fill="#1F3A5F">5 m</text></svg></div><div class="ex-sol"><b>Solution.</b><div class="eq">\[\begin{aligned} h^2 &amp;= 5^2-1.8^2 = 21.76 \\ h &amp;= 4.66 \text{ m} \end{aligned}\]</div>
+<p><strong>Answer:</strong> 4.66 m</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q5</span><span class="el-q">Mr Lee buys a 30-inch television (the diagonal). The height of the screen is 18 inches. How wide is the screen?</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q6</span><span class="el-q">Two vertical buildings 30 m and 37 m high are 16 m apart. A taut cable joins their tops. Find its length.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q7</span><span class="el-q">\(\angle AED=\angle ADB=\angle BCD=90^\circ\), \(AE=ED=8\) cm, \(DC=BC=14\) cm. Glue is applied along \(AD\) and \(DB\). Find the total glued length.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<details class="qa-item ex-item"><summary><span><b>Q8</b></span><span class="ex-lv medium">Intermediate</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A rhombus has diagonals 10 cm and 24 cm. Find the length of each side.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 184" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7B Q8"><line x1="55.0" y1="92.1" x2="180.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="180.0" y1="40.0" x2="305.0" y2="92.1" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="92.1" x2="180.0" y2="144.2" stroke="#1F3A5F" stroke-width="2"/><line x1="180.0" y1="144.2" x2="55.0" y2="92.1" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="92.1" x2="180.0" y2="92.1" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><line x1="180.0" y1="92.1" x2="305.0" y2="92.1" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><line x1="180.0" y1="40.0" x2="180.0" y2="92.1" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><line x1="180.0" y1="92.1" x2="180.0" y2="144.2" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="6 5"/><polyline points="170.0,92.1 170.0,82.1 180.0,82.1" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="114.0" y="59.1" font-size="14" text-anchor="middle" fill="#1F3A5F">s</text><text x="117.5" y="110.1" font-size="14" text-anchor="middle" fill="#1F3A5F">12</text><text x="189.0" y="71.0" font-size="14" text-anchor="start" fill="#1F3A5F">5</text></svg></div><div class="ex-sol"><b>Solution.</b><p>The diagonals of a rhombus bisect each other at right angles, so the half-diagonals are 5 cm and 12 cm.</p>
+<div class="eq">\[\begin{aligned} s^2 &amp;= 5^2+12^2 = 169 \\ s &amp;= 13 \text{ cm} \end{aligned}\]</div>
+<p><strong>Answer:</strong> 13 cm</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q9</span><span class="el-q">Spotlights \(P\) and \(Q\) are on a vertical pole \(AB\). Beams reach \(H\) and \(K\) on the ground. \(PQ=12.7\) m, \(KB=17.2\) m, \(PH=39\) m, \(QK=21\) m. Find (i) \(BQ\), (ii) \(HK\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q10</span><span class="el-q">A straight pole \(PR\) leans against a vertical wall \(MQ\). (i) \(PQ=4.2\) m and \(RQ=1.1\) m. Find the length of the pole. (ii) The upper end slides down 0.9 m to \(X\) and the lower end slides to \(Y\). Find \(YR\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q11</span><span class="el-q">A rectangular campsite \(FGHI\) has sides \((3x+6)\) m and \((x+1)\) m and diagonal \(FH=(4x+1)\) m. Find its area.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q12</span><span class="el-q">A triangular cross-section has sides \(x\), \((x+1)\) and \((x+2)\) cm and one angle is \(90^\circ\). Find \(x\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q13</span><span class="el-q">The top of a pouch is a rectangle \(LMNO\) with sides 9 cm and 6 cm. (i) A zip is sewn along \(OH\) where \(H\) is on \(LM\) and \(HM=2\) cm. Find its length. (ii) A second zip \(NK\) is perpendicular from \(N\) to \(OH\). Find its length.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q14</span><span class="el-q">A courier travels due North at 40 km/h for 6 minutes, then 10 km due East, then due South at 30 km/h for 12 minutes. Find the shortest distance from the starting point.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q15</span><span class="el-q">A square and a round tabletop each have perimeter 132 cm. (a) Find (i) the side of the square, (ii) the radius of the circle. (b) Find each area, taking \(\pi=\tfrac{22}{7}\). (c) An equilateral triangular tabletop also has perimeter 132 cm. Find (i) its side, (ii) its area. (d) Which of the three shapes has the greatest area? Justify.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div></div>
 </section>
-
-<section style="margin-bottom:44px">
-  <div class="section-label" style="color:var(--primary)"><i class="fas fa-list-check" aria-hidden="true"></i> Chapter Summary</div>
-  <h2 class="section-title">Finding a Hypotenuse <span>vs a Missing Leg</span></h2>
-  <p class="section-sub">Quick reference — the two calculations side by side.</p>
-  <table class="vocab-table" aria-label="Hypotenuse vs missing leg">
-    <thead><tr><th>Finding the Hypotenuse</th><th>Finding a Missing Leg</th></tr></thead>
-    <tbody>
-      <tr><td>Given: both legs \(a, b\)</td><td>Given: hypotenuse \(c\) and one leg \(b\)</td></tr>
-      <tr><td>\(c = \sqrt{a^{2}+b^{2}}\)</td><td>\(a = \sqrt{c^{2}-b^{2}}\)</td></tr>
-      <tr><td>ADD the squares of the legs</td><td>SUBTRACT the leg's square from the hypotenuse's square</td></tr>
-      <tr><td>Answer is always the largest side</td><td>Answer is always smaller than the hypotenuse</td></tr>
-      <tr><td>Example: legs 9, 12 → hypotenuse 15</td><td>Example: hypotenuse 13, leg 12 → other leg 5</td></tr>
-    </tbody>
-  </table>
+<section class="qa-section" style="margin-bottom:44px" id="s73"><div class="section-label"><i class="fas fa-arrows-rotate" aria-hidden="true"></i> Section 7.3</div><h2 class="section-title">Converse of the <span>Theorem</span></h2>
+<div class="topic-block"><h3>Hook</h3><p>A carpenter wants to know if a frame is square. No protractor: measure the two sides and the diagonal.</p></div>
+<div class="topic-block"><h3>Statement</h3><p>The theorem says: right angle <strong>⇒</strong> \(c^2=a^2+b^2\). The converse runs backwards and is also true:</p>
+<div class="callout">
+<p><strong>If the square of the length of the longest side is equal to the sum of the squares of the lengths of the other two sides, then the angle opposite the longest side is a right angle.</strong></p>
+</div>
+<p>In \(\triangle ABC\), if \(AB^2=BC^2+AC^2\) (that is \(c^2=a^2+b^2\)) then \(\angle C=90^\circ\).</p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 267" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Fig. 7.2: the converse"><line x1="55.0" y1="227.5" x2="55.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="227.5" x2="305.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><line x1="55.0" y1="40.0" x2="305.0" y2="227.5" stroke="#1F3A5F" stroke-width="2"/><polyline points="55.0,217.5 65.0,217.5 65.0,227.5" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="46.0" y="138.8" font-size="14" text-anchor="end" fill="#1F3A5F">b</text><text x="180.0" y="245.5" font-size="14" text-anchor="middle" fill="#1F3A5F">a</text><text x="185.4" y="128.3" font-size="14" text-anchor="start" fill="#1F3A5F">c</text><text x="46.7" y="32.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="319.0" y="237.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="43.0" y="241.5" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text></svg></div></div>
+<div class="topic-block"><h3>D3 — Why the converse is true</h3><p>Let \(\triangle ABC\) have \(c^2=a^2+b^2\). Draw a second triangle with a right angle between sides \(a\) and \(b\); call its hypotenuse \(d\). By the theorem \(d^2=a^2+b^2=c^2\), so \(d=c\). The two triangles have three equal sides, so they are congruent (SSS). Hence \(\angle C=90^\circ\).</p></div>
+<div class="topic-block"><h3>D4 — Acute or obtuse?</h3><p>With \(c\) the longest side: \(c^2&lt;a^2+b^2\) gives an acute-angled triangle; \(c^2&gt;a^2+b^2\) gives an obtuse-angled triangle.</p></div>
+<div class="topic-block"><h3>Method card</h3><ol>
+<li>Pick the longest side.</li>
+<li>Work out its square <strong>alone</strong>.</li>
+<li>Work out the sum of the other two squares <strong>alone</strong>.</li>
+<li>Equal → right-angled, with the right angle <strong>opposite the longest side</strong>. Not equal → not right-angled.</li>
+<li>Write the reason: "by the converse of Pythagoras' Theorem".</li>
+</ol></div>
+<div class="topic-block warn"><h3>Common mistakes</h3><div class="table-wrap"><table class="cmp-table">
+<thead>
+<tr>
+<th>Wrong</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>taking the first-named side as the longest</td>
+<td>compare the three lengths first</td>
+</tr>
+<tr>
+<td>writing \(AB^2=BC^2+AC^2\) before checking</td>
+<td>work out each side separately</td>
+</tr>
+<tr>
+<td>rounding decimals before comparing</td>
+<td>compare exact values</td>
+</tr>
+<tr>
+<td>naming the wrong angle</td>
+<td>the angle <strong>opposite</strong> the longest side</td>
+</tr>
+<tr>
+<td>fractions compared by numerators with different denominators</td>
+<td>use one common denominator</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="mini-card"><h3>Quick check</h3><ol>
+<li>Is 9, 40, 41 right-angled?  2. Is 4, 5, 6?</li>
+</ol><details class="qa-item"><summary><span class="qa-q">Show answers</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>1) yes (\(81+1600=1681\))  2) no (\(36\ne41\))</p></div></details></div>
+<div class="topic-block tip"><h3>Exam focus</h3><p>Show both sides of the comparison, then a "since … by the converse" sentence.</p></div><div class="wg" id="wg-conv"><h3>Try it: is it right-angled?</h3><p>Type three side lengths in the same unit.</p>
+<label>Side 1 <input type="number" id="cvA" min="0" step="any" value="9" inputmode="decimal"></label>
+<label>Side 2 <input type="number" id="cvB" min="0" step="any" value="40" inputmode="decimal"></label>
+<label>Side 3 <input type="number" id="cvC" min="0" step="any" value="41" inputmode="decimal"></label>
+<div class="wg-out" id="cvOut" aria-live="polite">41² = 1681 and 9² + 40² = 1681. They are equal, so the triangle is right-angled, opposite the side 41.</div></div><h3>Concept questions <small>(14)</small></h3><div class="qa-topic-block"><details class="qa-item"><summary><span><b>Q52.</b> State the converse of Pythagoras' Theorem.</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>If the square of the longest side equals the sum of the squares of the other two sides, then the angle opposite the longest side is a right angle.</p></div></details><details class="qa-item"><summary><span><b>Q53.</b> What is the difference between the theorem and its converse?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>The theorem starts with a right angle and gives the equation. The converse starts with the equation and gives the right angle.</p></div></details><details class="qa-item"><summary><span><b>Q54.</b> How do you test whether three lengths form a right-angled triangle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Square the longest. Add the squares of the other two. If the results are equal, it is right-angled.</p></div></details><details class="qa-item"><summary><span><b>Q55.</b> Where is the right angle in a triangle that passes the test?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Opposite the longest side.</p></div></details><details class="qa-item"><summary><span><b>Q56.</b> Is a triangle with sides 4 cm, 5 cm and 6 cm right-angled?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>No. \(16+25=41\), but \(36\ne41\).</p></div></details><details class="qa-item"><summary><span><b>Q57.</b> Is a triangle with sides 9, 40 and 41 right-angled?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Yes. \(81+1600=1681=41^2\).</p></div></details><details class="qa-item"><summary><span><b>Q58.</b> If \(c^2 &gt; a^2 + b^2\), what kind of triangle is it?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Obtuse-angled, when \(c\) is the longest side. This is extra to the exercise.</p></div></details><details class="qa-item"><summary><span><b>Q59.</b> If \(c^2 &lt; a^2 + b^2\), what kind of triangle is it?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Acute-angled, when \(c\) is the longest side. This is extra to the exercise.</p></div></details><details class="qa-item"><summary><span><b>Q60.</b> Why must the two sides of the comparison be worked out separately?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Writing them as equal at the start assumes the answer you are testing.</p></div></details><details class="qa-item"><summary><span><b>Q61.</b> How can a carpenter check that a corner is square without a protractor?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Measure 3 units along one edge and 4 along the other. The corner is square if the diagonal is 5 units.</p></div></details><details class="qa-item"><summary><span><b>Q62.</b> How did rope-stretchers make a right angle?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>A loop with 12 equal parts pulled into sides of 3, 4 and 5 parts gives a right angle.</p></div></details><details class="qa-item"><summary><span><b>Q63.</b> How do you compare sides written as fractions?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>Write them with one common denominator, then square.</p></div></details><details class="qa-item"><summary><span><b>Q64.</b> Do the units matter in the converse test?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>All three sides must be in the same unit.</p></div></details><details class="qa-item"><summary><span><b>Q65.</b> What sentence should end a converse answer?</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>"Since \(AC^2 = AB^2 + BC^2\), by the converse of Pythagoras\' Theorem, \(\angle B = 90^\circ\)."</p></div></details></div><h3>Worked Examples</h3><article class="we-card"><h3>Worked Example 8(a)</h3><p><strong>Question.</strong>  Determine if \(\triangle ABC\) with \(AB=39\) cm, \(BC=15\) cm, \(AC=36\) cm is right-angled. If so, state the right angle.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 168" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 8(a)"><line x1="55.0" y1="128.8" x2="305.0" y2="128.8" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="128.8" x2="268.0" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="268.0" y1="40.0" x2="55.0" y2="128.8" stroke="#1F3A5F" stroke-width="2"/><polyline points="258.8,43.8 262.6,53.1 271.8,49.2" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="180.0" y="146.8" font-size="14" text-anchor="middle" fill="#1F3A5F">39 cm</text><text x="294.8" y="84.4" font-size="14" text-anchor="start" fill="#1F3A5F">15 cm</text><text x="158.0" y="77.4" font-size="14" text-anchor="middle" fill="#1F3A5F">36 cm</text><text x="40.3" y="136.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="319.3" y="138.2" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="278.6" y="34.3" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<p>\(AB\) is the longest side.</p>
+<div class="eq">\[\begin{aligned} AB^2 &amp;= 39^2 = 1521 \\ BC^2+AC^2 &amp;= 15^2+36^2 = 1521 \end{aligned}\]</div>
+<p>Since \(AB^2=BC^2+AC^2\), by the converse of Pythagoras' Theorem \(\triangle ABC\) is right-angled, with \(\angle C=90^\circ\).</p>
+<p><strong>Answer:</strong> right-angled at C</p></article>
+<article class="we-card"><h3>Worked Example 8(b)</h3><p><strong>Question.</strong>  Determine if \(\triangle PQR\) with \(PQ=28\) m, \(QR=20\) m, \(PR=19\) m is right-angled.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 201" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Worked Example 8(b)"><line x1="55.0" y1="161.1" x2="305.0" y2="161.1" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="161.1" x2="173.8" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="173.8" y1="40.0" x2="55.0" y2="161.1" stroke="#1F3A5F" stroke-width="2"/><text x="180.0" y="179.1" font-size="14" text-anchor="middle" fill="#1F3A5F">28 m</text><text x="245.5" y="96.0" font-size="14" text-anchor="start" fill="#1F3A5F">20 m</text><text x="108.0" y="96.4" font-size="14" text-anchor="end" fill="#1F3A5F">19 m</text><text x="40.7" y="170.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">P</text><text x="319.3" y="170.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">Q</text><text x="173.0" y="30.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">R</text></svg></div>
+<p><strong>Solution.</strong>  </p>
+<p>\(PQ\) is the longest side.</p>
+<div class="eq">\[\begin{aligned} PQ^2 &amp;= 28^2 = 784 \\ QR^2+PR^2 &amp;= 20^2+19^2 = 761 \end{aligned}\]</div>
+<p>Since \(PQ^2\ne QR^2+PR^2\), \(\triangle PQR\) is not a right-angled triangle.</p>
+<p><strong>Answer:</strong> not right-angled</p></article><h3>Practise Now</h3><div class="qa-topic-block"><details class="qa-item ex-item"><summary><span><b>Practise Now 8, Q1(a)</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(\triangle ABC\): \(AB=12\) cm, \(BC=10\) cm, \(AC=8\) cm.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 217" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Practise Now 8 Q1(a)"><line x1="55.0" y1="177.8" x2="305.0" y2="177.8" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="177.8" x2="148.8" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="148.8" y1="40.0" x2="55.0" y2="177.8" stroke="#1F3A5F" stroke-width="2"/><text x="180.0" y="195.8" font-size="14" text-anchor="middle" fill="#1F3A5F">12 cm</text><text x="232.9" y="104.2" font-size="14" text-anchor="start" fill="#1F3A5F">10 cm</text><text x="94.5" y="106.6" font-size="14" text-anchor="end" fill="#1F3A5F">8 cm</text><text x="41.1" y="188.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="319.2" y="187.6" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="145.5" y="30.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text></svg></div><div class="ex-sol"><b>Solution.</b><p>\(AB\) is the longest side.</p>
+<div class="eq">\[\begin{aligned} AB^2 &amp;= 12^2 = 144 \\ BC^2+AC^2 &amp;= 10^2+8^2 = 164 \end{aligned}\]</div>
+<p>Since \(AB^2\ne BC^2+AC^2\), \(\triangle ABC\) is not a right-angled triangle.</p>
+<p><strong>Answer:</strong> not right-angled</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Practise Now 8, Q1(b)</span><span class="el-q">\(\triangle PQR\): \(PQ=34\) m, \(QR=16\) m, \(PR=30\) m.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Practise Now 8, Q2</span><span class="el-q">\(XYZ\) is a plot with \(XY=45\) m, \(YZ=24\) m, \(XZ=51\) m. (i) Show that \(\angle XYZ=90^\circ\). (ii) A tree \(T\) is on \(ZY\) with \(ZT=14\) m. Find \(TX\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div></div>
 </section>
-
+<section class="qa-section" style="margin-bottom:44px" id="ex7c"><div class="section-label"><i class="fas fa-pen-to-square" aria-hidden="true"></i> Exercises</div><h2 class="section-title">Exercise <span>7C</span></h2><p class="section-sub">Samples are solved here. Locked questions are solved in the student dashboard.</p>
+<h3 class="ex-h">Exercise 7C</h3><div class="qa-topic-block"><h4 class="mini ex-grp">Q1. Determine if each triangle is right-angled. If so, state the right angle.</h4>
+<details class="qa-item ex-item"><summary><span><b>Q1(a)</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(\triangle ABC\): \(AB=16\) cm, \(BC=63\) cm, \(AC=65\) cm.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 139" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7C Q1(a)"><line x1="55.0" y1="99.6" x2="305.0" y2="99.6" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="99.6" x2="70.1" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="70.1" y1="40.0" x2="55.0" y2="99.6" stroke="#1F3A5F" stroke-width="2"/><polyline points="67.6,49.7 77.3,52.2 79.8,42.5" fill="none" stroke="#0E7C86" stroke-width="1.6"/><text x="180.0" y="117.6" font-size="14" text-anchor="middle" fill="#1F3A5F">65 cm</text><text x="189.8" y="62.2" font-size="14" text-anchor="middle" fill="#1F3A5F">63 cm</text><text x="53.8" y="71.6" font-size="14" text-anchor="end" fill="#1F3A5F">16 cm</text><text x="40.4" y="107.9" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="319.9" y="106.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">C</text><text x="56.9" y="37.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">B</text></svg></div><div class="ex-sol"><b>Solution.</b><p>\(AC\) is the longest side.</p>
+<div class="eq">\[\begin{aligned} AC^2 &amp;= 65^2 = 4225 \\ AB^2+BC^2 &amp;= 16^2+63^2 = 4225 \end{aligned}\]</div>
+<p>Since \(AC^2=AB^2+BC^2\), by the converse of Pythagoras' Theorem \(\triangle ABC\) is right-angled, with \(\angle B=90^\circ\).</p>
+<p><strong>Answer:</strong> right-angled at B</p></div></div></details>
+<details class="qa-item ex-item"><summary><span><b>Q1(b)</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>\(\triangle DEF\): \(DE=24\) cm, \(EF=27\) cm, \(DF=21\) cm.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 245" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7C Q1(b)"><line x1="55.0" y1="205.6" x2="305.0" y2="205.6" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="205.6" x2="156.9" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="156.9" y1="40.0" x2="55.0" y2="205.6" stroke="#1F3A5F" stroke-width="2"/><text x="180.0" y="223.6" font-size="14" text-anchor="middle" fill="#1F3A5F">27 cm</text><text x="237.7" y="119.1" font-size="14" text-anchor="start" fill="#1F3A5F">21 cm</text><text x="98.3" y="121.0" font-size="14" text-anchor="end" fill="#1F3A5F">24 cm</text><text x="41.4" y="217.0" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">E</text><text x="318.8" y="216.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">F</text><text x="154.8" y="30.1" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">D</text></svg></div><div class="ex-sol"><b>Solution.</b><p>\(EF\) is the longest side.</p>
+<div class="eq">\[\begin{aligned} EF^2 &amp;= 27^2 = 729 \\ DE^2+DF^2 &amp;= 24^2+21^2 = 1017 \end{aligned}\]</div>
+<p>Since \(EF^2\ne DE^2+DF^2\), \(\triangle DEF\) is not a right-angled triangle.</p>
+<p><strong>Answer:</strong> not right-angled</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q1(c)</span><span class="el-q">\(\triangle GHI\): \(GH=7.5\) m, \(HI=7.1\) m, \(GI=2.4\) m.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q1(d)</span><span class="el-q">\(\triangle MNO\): \(MN=\tfrac{5}{13}\) m, \(NO=\tfrac{3}{13}\) m, \(MO=\tfrac{4}{13}\) m.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<details class="qa-item ex-item"><summary><span><b>Q2</b></span><span class="ex-lv easy">Basic</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>In \(\triangle PQR\), \(PQ=19\) cm, \(QR=24\) cm, \(PR=30\) cm. Show that it is not right-angled.  </p>
+<div class="wha-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 206" width="100%" style="max-width:420px;height:auto;background:#fff" role="img" aria-label="Ex 7C Q2"><line x1="55.0" y1="166.6" x2="305.0" y2="166.6" stroke="#1F3A5F" stroke-width="2"/><line x1="305.0" y1="166.6" x2="150.1" y2="40.0" stroke="#1F3A5F" stroke-width="2"/><line x1="150.1" y1="40.0" x2="55.0" y2="166.6" stroke="#1F3A5F" stroke-width="2"/><text x="180.0" y="184.6" font-size="14" text-anchor="middle" fill="#1F3A5F">30 cm</text><text x="233.2" y="98.2" font-size="14" text-anchor="start" fill="#1F3A5F">24 cm</text><text x="95.4" y="100.5" font-size="14" text-anchor="end" fill="#1F3A5F">19 cm</text><text x="40.9" y="176.8" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">P</text><text x="319.3" y="176.1" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">R</text><text x="146.7" y="30.4" font-size="15" font-style="italic" font-weight="bold" text-anchor="middle" fill="#111">Q</text></svg></div><div class="ex-sol"><b>Solution.</b><p>\(PR\) is the longest side.</p>
+<div class="eq">\[\begin{aligned} PR^2 &amp;= 30^2 = 900 \\ PQ^2+QR^2 &amp;= 19^2+24^2 = 937 \end{aligned}\]</div>
+<p>Since \(PR^2\ne PQ^2+QR^2\), \(\triangle PQR\) is not a right-angled triangle.</p>
+<p><strong>Answer:</strong> not right-angled</p></div></div></details>
+<div class="ex-locked"><span class="el-lbl">Q3</span><span class="el-q">In \(\triangle STU\), \(ST=\tfrac{7}{12}\) cm, \(TU=\tfrac56\) cm, \(SU=\tfrac13\) cm. Is it right-angled?</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q4</span><span class="el-q">A rectangle \(PQRS\) has sides 40 m and 30 m. A path joins \(S\) and \(Q\). Lamppost \(X\) is on \(SQ\) with \(SX:XQ=16:9\) and \(RX=24\) m. Jun Wei walks along the path and stops at the point nearest to \(R\). Show that he stops at \(X\).</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div>
+<div class="ex-locked"><span class="el-lbl">Q5</span><span class="el-q">The sides of a triangle are \(a=m^2-n^2\), \(b=2mn\), \(c=m^2+n^2\), where \(m\) and \(n\) are positive integers and \(m&gt;n\). Show that the triangle is right-angled.</span><span class="el-lk"><i class="fas fa-lock" aria-hidden="true"></i> Dashboard</span></div></div>
+</section>
+<div class="ex-unlock"><h3>Want every question solved? Enrol in W.H. Academy</h3><p>Concepts are free here. In the student dashboard you also get:</p><ul><li><i class="fas fa-check-circle" aria-hidden="true"></i> Step-by-step walkthroughs of the Practise Now and exercise questions (Max plan)</li><li><i class="fas fa-check-circle" aria-hidden="true"></i> 8 learning games with 2,400 chapter questions, plus XP, coins and ranks</li></ul><p><a class="btn-home" href="https://whacademypk.com/pricing.html">See the plans</a></p></div>
+<section class="qa-section" style="margin-bottom:44px" id="summary"><div class="section-label"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Revision</div><h2 class="section-title">Chapter <span>Summary</span></h2>
+<ol>
+<li>In \(\triangle ABC\) the side \(AB\) opposite the right angle \(C\) is the longest; it is the <strong>hypotenuse</strong>.</li>
+<li><strong>Theorem:</strong> if \(\angle C=90^\circ\) then \(AB^2=BC^2+AC^2\), i.e. \(c^2=a^2+b^2\).</li>
+<li><strong>Converse:</strong> if \(AB^2=BC^2+AC^2\), i.e. \(c^2=a^2+b^2\), then \(\angle C=90^\circ\).</li>
+</ol>
+</section>
+<section class="qa-section" style="margin-bottom:44px" id="beyond"><div class="section-label"><i class="fas fa-rocket" aria-hidden="true"></i> Extension</div><h2 class="section-title">Beyond the <span>Book</span></h2><p class="section-sub">Not required for exams.</p>
+<ul>
+<li><strong>Generating triples:</strong> \((m^2-n^2,\;2mn,\;m^2+n^2)\); \(m=3, n=2\) gives \((5,12,13)\).</li>
+<li><strong>Diagonal of a box:</strong> \(d^2=l^2+w^2+h^2\). A 3 by 4 by 12 box has \(d=13\).</li>
+<li><strong>Distance between two points:</strong> \(d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\).</li>
+<li><strong>Height of an equilateral triangle</strong> of side \(s\): \(\tfrac{\sqrt3}{2}s\).</li>
+</ul>
+</section>
+<section class="qa-section" style="margin-bottom:44px" id="connect"><div class="section-label"><i class="fas fa-link" aria-hidden="true"></i> Big Picture</div><h2 class="section-title">Connecting the <span>Concepts</span></h2>
+<p>Theorem (find a side) ↔ converse (find an angle). Both rest on squares of sides. Word problems are the theorem with a sketch; "equation" problems are the theorem with algebra.</p>
+</section>
+<section class="qa-section" style="margin-bottom:44px" id="practice"><div class="section-label"><i class="fas fa-pen" aria-hidden="true"></i> Practice</div><h2 class="section-title">Practice <span>Set</span></h2><p class="section-sub">New numbers, same skills. Try each, then check the answer key.</p>
+<div class="qa-topic-block"><div class="pr-item"><span class="pr-n">P1</span><div class="pr-q">Legs 16 cm and 30 cm. Find the hypotenuse.<div class="pr-f"><b>Formula to use:</b> c² = a² + b²</div></div></div><div class="pr-item"><span class="pr-n">P2</span><div class="pr-q">Hypotenuse 41 m, one side 9 m. Find the other side.<div class="pr-f"><b>Formula to use:</b> b² = c² − a²</div></div></div><div class="pr-item"><span class="pr-n">P3</span><div class="pr-q">A rectangle is 12 cm by 9 cm. Find its diagonal.<div class="pr-f"><b>Formula to use:</b> d² = l² + w²</div></div></div><div class="pr-item"><span class="pr-n">P4</span><div class="pr-q">A 13 m ladder has its foot 5 m from a wall. How high does it reach?<div class="pr-f"><b>Formula to use:</b> h² = L² − d²</div></div></div><div class="pr-item"><span class="pr-n">P5</span><div class="pr-q">Is a triangle with sides 11, 60, 61 cm right-angled?<div class="pr-f"><b>Formula to use:</b> Converse</div></div></div><div class="pr-item"><span class="pr-n">P6</span><div class="pr-q">Is a triangle with sides 6, 9, 11 cm right-angled?<div class="pr-f"><b>Formula to use:</b> Converse</div></div></div><div class="pr-item"><span class="pr-n">P7</span><div class="pr-q">A square has diagonal 10 cm. Find its area.<div class="pr-f"><b>Formula to use:</b> d² = 2s²</div></div></div><div class="pr-item"><span class="pr-n">P8</span><div class="pr-q">A rhombus has diagonals 16 cm and 30 cm. Find its perimeter.<div class="pr-f"><b>Formula to use:</b> s² = (d₁/2)² + (d₂/2)²</div></div></div><div class="pr-item"><span class="pr-n">P9</span><div class="pr-q">Two poles 6 m and 11 m high are 12 m apart. Find the distance between their tops.<div class="pr-f"><b>Formula to use:</b> Difference of heights</div></div></div><div class="pr-item"><span class="pr-n">P10</span><div class="pr-q">A boat sails 15 km East then 8 km North. How far is it from the start?<div class="pr-f"><b>Formula to use:</b> d² = a² + b²</div></div></div><div class="pr-item"><span class="pr-n">P11</span><div class="pr-q">An isosceles triangle has sides 13, 13 and 10 cm. Find its area.<div class="pr-f"><b>Formula to use:</b> h² = 13² − 5²</div></div></div><div class="pr-item"><span class="pr-n">P12</span><div class="pr-q">Sides are x, x + 7 and x + 8 with a right angle. Find x.<div class="pr-f"><b>Formula to use:</b> (x+8)² = x² + (x+7)²</div></div></div><div class="pr-item"><span class="pr-n">P13</span><div class="pr-q">A box is 2 m by 3 m by 6 m. Find the longest straight rod that fits.<div class="pr-f"><b>Formula to use:</b> d² = l² + w² + h²</div></div></div><div class="pr-item"><span class="pr-n">P14</span><div class="pr-q">Find the distance between (1, 2) and (7, 10).<div class="pr-f"><b>Formula to use:</b> Distance formula</div></div></div><div class="pr-item"><span class="pr-n">P15</span><div class="pr-q">A triangle has sides 2.5 cm, 6 cm and 6.5 cm. Show whether it is right-angled.<div class="pr-f"><b>Formula to use:</b> Converse</div></div></div><div class="pr-item"><span class="pr-n">P16</span><div class="pr-q">A 25 m kite string is taut and the kite is 20 m above the hand. Find the horizontal distance.<div class="pr-f"><b>Formula to use:</b> x² = 25² − 20²</div></div></div></div><details class="qa-item"><summary><span class="qa-q">Show the answer key</span><span class="qa-toggle"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary><div class="qa-answer"><p>P1: 34 cm · P2: 40 m · P3: 15 cm · P4: 12 m · P5: yes · P6: no · P7: 50 cm² · P8: 68 cm · P9: 13 m · P10: 17 km · P11: 60 cm² · P12: 5 · P13: 7 m · P14: 10 · P15: yes · P16: 15 m</p></div></details>
+</section>
+<section class="qa-section" style="margin-bottom:44px" id="cheat"><div class="section-label"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Cheat Sheet</div><h2 class="section-title">Formula Sheet and <span>Exam Tips</span></h2><p class="section-sub">Read this just before the exam.</p>
+<div class="table-wrap"><table class="cmp-table">
+<thead>
+<tr>
+<th>Use</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hypotenuse</td>
+<td>\(c=\sqrt{a^2+b^2}\)</td>
+</tr>
+<tr>
+<td>shorter side</td>
+<td>\(a=\sqrt{c^2-b^2}\)</td>
+</tr>
+<tr>
+<td>converse</td>
+<td>\(c^2=a^2+b^2 \Rightarrow \angle C=90^\circ\)</td>
+</tr>
+<tr>
+<td>area of right triangle</td>
+<td>\(\tfrac12ab\)</td>
+</tr>
+<tr>
+<td>height to the hypotenuse</td>
+<td>\(\dfrac{ab}{c}\)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Memory tricks:</strong> longest side alone · "add for long, subtract for short" · converse: check the longest first.
+<strong>Top mistakes:</strong> forgetting the square root · rounding early · using the theorem without a right angle.</p>
+</section>
 <section style="margin-bottom:44px;background:linear-gradient(135deg,#0c4a6e,#0891b2);border-radius:var(--radius);padding:36px;text-align:center">
   <h2 style="font-family:var(--font-display);color:#fff;font-size:1.4rem;margin-bottom:10px">Test Yourself</h2>
-  <p style="color:rgba(255,255,255,.72);margin-bottom:24px;font-size:.93rem">Chapter-wise practice aligned with APSACS and FBISE syllabus. No login required. Instant results.</p>
+  <p style="color:rgba(255,255,255,.72);margin-bottom:24px;font-size:.93rem">2,400 questions in 8 game modes on this chapter. No login required. Instant results.</p>
   <div style="margin-top:16px">
     <a href="https://whacademypk.com/games/chapter.html?ch=8/math/pythagoras_theorem" target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Play the learning game" style="border-color:#a5f3fc;color:#fff">
       <i class="fas fa-gamepad" aria-hidden="true"></i> Play the Learning Game
@@ -354,14 +915,14 @@ footer a{color:#67e8f9;text-decoration:none}
 
 <div class="enroll-box">
   <h2>Need Help with <span style="color:#a5f3fc">Pythagoras' Theorem?</span></h2>
-  <p>Join W.H. Academy: Live tutoring, recorded lectures and full chapter solutions for APSACS and FBISE students in Rawalpindi and online across Pakistan.</p>
+  <p>Join W.H. Academy: Live tutoring and chapter solutions for APSACS and FBISE students in Rawalpindi and online across Pakistan.</p>
   <div class="enroll-actions">
     <a href="https://whacademypk.com/pricing.html" target="_blank" rel="noopener noreferrer" class="btn-home"><i class="fas fa-pen-to-square" aria-hidden="true"></i> Enroll Free</a>
     <a href="https://wa.me/923295215703" target="_blank" rel="noopener noreferrer" class="btn-wa"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
   </div>
 </div>
 <div class="back-bar">
-  <a href="https://whacademypk.com/" class="btn-home"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Home</a>
+  <a href="https://whacademypk.com/notes/class-8/math/" class="btn-home"><i class="fas fa-arrow-left" aria-hidden="true"></i> All Class 8 Math Chapters</a>
   </div>
 </main>
 <footer role="contentinfo">
@@ -396,23 +957,44 @@ footer a{color:#67e8f9;text-decoration:none}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 </script>
+
+<script src="/assets/hero.js?v=1" defer></script>
 <script>
-/* If a diagram image has not been uploaded yet, hide that card (and the whole section when none load) instead of showing broken-image boxes. */
+/* Chapter 7 diagrams: self-contained, CSP-safe, no libraries. */
 (function(){
-  var grid=document.querySelector('.img-grid');
-  if(!grid) return;
-  function check(){
-    var any=false;
-    Array.prototype.forEach.call(grid.querySelectorAll('.img-card'),function(c){ if(c.style.display!=='none') any=true; });
-    if(!any){ var sec=grid.closest('section'); if(sec) sec.style.display='none'; }
+  var NS='http://www.w3.org/2000/svg';
+  function $(id){return document.getElementById(id);}
+  function fmt(n){return String(Math.round(n*100)/100);}
+  var svg=$('wgSvg');
+  function poly(p,fill,stroke){var e=document.createElementNS(NS,'polygon');e.setAttribute('points',p.map(function(q){return q.join(',');}).join(' '));e.setAttribute('fill',fill);e.setAttribute('stroke',stroke);e.setAttribute('stroke-width','2');svg.appendChild(e);}
+  function text(x,y,s){var e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor','middle');e.setAttribute('dominant-baseline','middle');e.setAttribute('font-size','14');e.setAttribute('font-weight','700');e.setAttribute('fill','#0f172a');e.textContent=s;svg.appendChild(e);}
+  function draw(){
+    var a=+$('wgA').value,b=+$('wgB').value,c=Math.sqrt(a*a+b*b);
+    $('wgAo').textContent=a;$('wgBo').textContent=b;
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    /* C at origin, a runs right, b runs up; squares sit outward. World box: x from -b to a+b, y from -a to a+b. */
+    var s=330/(a+2*b>2*a+b?a+2*b:2*a+b),W=a+2*b,H=2*a+b;
+    var ox=(360-W*s)/2+b*s,oy=(360-H*s)/2+(a+b)*s;
+    function P(x,y){return [ox+x*s,oy-y*s];}
+    poly([P(0,0),P(a,0),P(a,-a),P(0,-a)],'#dbeafe','#1d4ed8');
+    poly([P(0,0),P(0,b),P(-b,b),P(-b,0)],'#dcfce7','#15803d');
+    poly([P(a,0),P(0,b),P(b,a+b),P(a+b,a)],'#fef3c7','#b45309');
+    poly([P(0,0),P(a,0),P(0,b)],'#e0e7ff','#1F3A5F');
+    var m=P(a/2,-a/2);text(m[0],m[1],'a²');m=P(-b/2,b/2);text(m[0],m[1],'b²');m=P((a+b)/2,(a+b)/2);text(m[0],m[1],'c²');
+    var r=Math.round(c),exact=r*r===a*a+b*b;
+    $('wgOut').textContent='a² + b² = '+a*a+' + '+b*b+' = '+(a*a+b*b)+', so c '+(exact?'= '+r:'≈ '+c.toFixed(2))+'.';
   }
-  Array.prototype.forEach.call(grid.querySelectorAll('.img-card img'),function(img){
-    function hide(){ var c=img.closest('.img-card'); if(c) c.style.display='none'; check(); }
-    img.addEventListener('error',hide);
-    if(img.complete && img.naturalWidth===0 && img.currentSrc) hide();
-  });
+  if(svg){$('wgA').addEventListener('input',draw);$('wgB').addEventListener('input',draw);draw();}
+  function test(){
+    var v=['cvA','cvB','cvC'].map(function(i){return parseFloat($(i).value);}),out=$('cvOut');
+    if(v.some(function(x){return !(x>0);})){out.textContent='Enter three lengths greater than 0.';return;}
+    v.sort(function(x,y){return x-y;});var a=v[0],b=v[1],c=v[2];
+    if(a+b<=c){out.textContent='These three lengths cannot make a triangle.';return;}
+    var l=c*c,r=a*a+b*b,eq=Math.abs(l-r)<1e-9*l;
+    out.textContent=fmt(c)+'² = '+fmt(l)+' and '+fmt(a)+'² + '+fmt(b)+'² = '+fmt(r)+'. '+(eq?'They are equal, so the triangle is right-angled, opposite the side '+fmt(c)+'.':'They are not equal, so the triangle is not right-angled.');
+  }
+  if($('cvA'))['cvA','cvB','cvC'].forEach(function(i){$(i).addEventListener('input',test);});
 })();
 </script>
-<script src="/assets/hero.js?v=1" defer></script>
 </body>
 </html>
