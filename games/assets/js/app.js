@@ -284,6 +284,76 @@
     } catch (e) { /* the page works without the pen */ }
   }
 
+  // Plan sync: only the dashboard used to re-read the plan; every other tab kept the cached copy, so an approved
+  // upgrade or downgrade did not show there. Each tab now re-checks when it opens, when the student comes back to it
+  // and every 2 minutes, and reloads itself when the plan or subjects changed.
+  const PLAN_CHECK_MS = 2 * 60 * 1000;
+  const PLAN_MIN_GAP_MS = 20 * 1000;
+  // Pages with work in progress: reload by itself only if the student has not touched the page yet.
+  const PLAN_WORK_PAGES = ['boss-battle.html', 'revision.html', 'rechecking.html', 'upgrade.html', 'settings.html',
+    'profile.html', 'advanced-games.html', 'anim-player.html'];
+
+  function planSignature(data) {
+    if (!data || !data.profile) return null;
+    return { plan: Plan.normalize(data.plan), scope: String(data.profile.enrolledScope || '') };
+  }
+  function cachedPlanSignature() {
+    const c = Storage.getCachedDashboard();
+    return planSignature(c && c.data);
+  }
+
+  function startPlanSync() {
+    if (!isProtectedStudentPage() || !Storage.getToken() || typeof Plan === 'undefined') return;
+    const page = Router.currentPageName();
+    if (page === 'dashboard.html') return; // it always loads fresh data itself
+    let seen = cachedPlanSignature();      // what this page was drawn with
+    let checkedAt = 0, busy = false, touched = false, done = false;
+    ['pointerdown', 'keydown'].forEach((t) => document.addEventListener(t, () => { touched = true; }, { capture: true, once: true }));
+
+    // An empty plan after a named one means the lookup failed, not a change.
+    const differs = (now) => !!(seen && now && ((now.plan && now.plan !== seen.plan) || now.scope !== seen.scope));
+
+    function apply() {
+      if (done) return;
+      done = true;
+      Storage.set('boss_papers_cache', null);
+      let last = 0;
+      try { last = Number(sessionStorage.getItem('wha:planReload')) || 0; } catch (e) { /* ignore */ }
+      if (!(touched && PLAN_WORK_PAGES.includes(page)) && Date.now() - last > 30000) {
+        try { sessionStorage.setItem('wha:planReload', String(Date.now())); } catch (e) { /* ignore */ }
+        window.location.reload();
+        return;
+      }
+      const bar = Utils.createEl('button', {
+        type: 'button', class: 'badge badge--warning', id: 'plan-changed',
+        style: 'position:fixed;top:var(--space-3);left:50%;transform:translateX(-50%);z-index:1160;border:0;cursor:pointer;padding:.6rem 1rem;'
+      }, 'Your plan has changed. Tap to refresh.');
+      bar.addEventListener('click', () => window.location.reload());
+      document.body.appendChild(bar);
+    }
+
+    async function check() {
+      if (done || busy || document.hidden || !navigator.onLine || !Storage.getToken()) return;
+      if (differs(cachedPlanSignature())) return apply(); // another tab already has the new plan
+      if (Date.now() - checkedAt < PLAN_MIN_GAP_MS) return;
+      checkedAt = Date.now();
+      busy = true;
+      try {
+        const data = await Api.dashboard.compose();
+        const now = planSignature(data);
+        if (!now || (seen && seen.plan && !now.plan)) return;
+        Storage.setCachedDashboard(data);
+        if (!seen) seen = now; else if (differs(now)) apply();
+      } catch (e) { /* offline or server busy: try again later */ } finally { busy = false; }
+    }
+
+    check();
+    window.setInterval(check, PLAN_CHECK_MS);
+    window.addEventListener('focus', check);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('storage', (e) => { if (e.key === 'wha:dashboard_cache') check(); });
+  }
+
   function init() {
     applySettings();
     if (!Router.guardAuthenticatedPage()) return;
@@ -298,6 +368,7 @@
     showStoredAuthNotice();
     startStudentSessionHeartbeat();
     startPresenceHeartbeat();
+    startPlanSync();
     loadNotificationCenterAssets();
     loadTeacherPen();
 

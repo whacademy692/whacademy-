@@ -1732,7 +1732,193 @@ window.WHA_COURSES = {
      {
       "n": 5,
       "title": "Division of Polynomials",
-      "weeks": 1
+      "weeks": 1,
+      "game": "chapter.html?ch=11/math/division_of_polynomials",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "Remainder, Zeros and Factors",
+        "video": null,
+        "groups": [
+         {
+          "ex": "5.1",
+          "file": "exercise-data/federal/11/math/ch5/ex5-1.json",
+          "title": "Remainder, Zeros and Factors",
+          "label": "Ex 5.1",
+          "q": [
+           "1:i",
+           "1:ii",
+           "2:",
+           "3:",
+           "4:",
+           "5:",
+           "6:",
+           "7:"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "Remainder, Zeros and Factors (continued) + Factorization of a Cubic",
+        "video": null,
+        "groups": [
+         {
+          "ex": "5.1",
+          "file": "exercise-data/federal/11/math/ch5/ex5-1.json",
+          "title": "Remainder, Zeros and Factors",
+          "label": "Ex 5.1",
+          "q": [
+           "8:",
+           "9:",
+           "10:"
+          ]
+         },
+         {
+          "ex": "5.2",
+          "file": "exercise-data/federal/11/math/ch5/ex5-2.json",
+          "title": "Factorization of a Cubic",
+          "label": "Ex 5.2",
+          "q": [
+           "1:",
+           "2:",
+           "3:",
+           "4:",
+           "5:"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "Factorization of a Cubic (continued) + Applications",
+        "video": null,
+        "groups": [
+         {
+          "ex": "5.2",
+          "file": "exercise-data/federal/11/math/ch5/ex5-2.json",
+          "title": "Factorization of a Cubic",
+          "label": "Ex 5.2",
+          "q": [
+           "6:",
+           "7:",
+           "8:"
+          ]
+         },
+         {
+          "ex": "5.3",
+          "file": "exercise-data/federal/11/math/ch5/ex5-3.json",
+          "title": "Applications",
+          "label": "Ex 5.3",
+          "q": [
+           "1:",
+           "2:",
+           "3:",
+           "4:",
+           "5:"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "Applications (continued) + Review of the chapter",
+        "video": null,
+        "groups": [
+         {
+          "ex": "5.3",
+          "file": "exercise-data/federal/11/math/ch5/ex5-3.json",
+          "title": "Applications",
+          "label": "Ex 5.3",
+          "q": [
+           "6:"
+          ]
+         },
+         {
+          "ex": "r",
+          "file": "exercise-data/federal/11/math/ch5/exrev.json",
+          "title": "Review of the chapter",
+          "label": "Review",
+          "q": [
+           "1:i",
+           "1:ii",
+           "1:iii",
+           "1:iv",
+           "1:v",
+           "1:vi",
+           "1:vii"
+          ]
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Review of the chapter (continued)",
+        "video": null,
+        "groups": [
+         {
+          "ex": "r",
+          "file": "exercise-data/federal/11/math/ch5/exrev.json",
+          "title": "Review of the chapter",
+          "label": "Review",
+          "q": [
+           "1:viii",
+           "2:",
+           "3:",
+           "4:",
+           "5:",
+           "6:",
+           "7:",
+           "8:"
+          ]
+         }
+        ]
+       }
+      ],
+      "weekTests": {
+       "1": [
+        {
+         "key": "2",
+         "label": "Test 2",
+         "title": "Division and Remainder Theorem",
+         "file": "exercise-data/federal/11/math/ch5/tests/test2.json",
+         "count": 16
+        },
+        {
+         "key": "3",
+         "label": "Test 3",
+         "title": "Factor Theorem and unknown constants",
+         "file": "exercise-data/federal/11/math/ch5/tests/test3.json",
+         "count": 16
+        },
+        {
+         "key": "4",
+         "label": "Test 4",
+         "title": "Zeros and cubic factorisation",
+         "file": "exercise-data/federal/11/math/ch5/tests/test4.json",
+         "count": 16
+        },
+        {
+         "key": "5",
+         "label": "Test 5",
+         "title": "Applications and review",
+         "file": "exercise-data/federal/11/math/ch5/tests/test5.json",
+         "count": 16
+        },
+        {
+         "key": "1",
+         "label": "Test 1",
+         "title": "Real-life scenarios (whole chapter)",
+         "file": "exercise-data/federal/11/math/ch5/tests/test1.json",
+         "count": 16
+        }
+       ]
+      }
      },
      {
       "n": 6,
