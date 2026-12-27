@@ -1576,6 +1576,33 @@
     } catch (e) { return null; }
   }
 
+  // ---- Unfinished game persistence ----------------------------------------
+  // A refresh in the middle of a game continues at the same question. The saved position moves on as soon as a
+  // question is answered, so an answered question is not asked (or scored) a second time.
+  var SERIES_PREFIX = 'wha:series:';
+  var SERIES_KEEP_MS = 24 * 60 * 60 * 1000;
+
+  function seriesKey(kind) {
+    var sid = '';
+    try { sid = Storage.getCachedDashboard().data.profile.studentId || ''; } catch (e) { sid = ''; }
+    return SERIES_PREFIX + sid + ':' + content.chapterRef + ':' + kind;
+  }
+  function idsOf(questions) { return questions.map(function (q) { return q.id; }); }
+  function loadSeries(kind) {
+    try {
+      var d = JSON.parse(localStorage.getItem(seriesKey(kind)) || 'null');
+      return (d && isNonEmptyArray(d.ids) && Date.now() - d.at < SERIES_KEEP_MS) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSeries(kind, ids, index, bankId) {
+    try {
+      localStorage.setItem(seriesKey(kind), JSON.stringify({ ids: ids, index: index, bankId: bankId, at: Date.now() }));
+    } catch (e) { /* private mode: no resume, not fatal */ }
+  }
+  function clearSeries(kind) {
+    try { localStorage.removeItem(seriesKey(kind)); } catch (e) { /* ignore */ }
+  }
+
   function main() { return Utils.qs('#chapter-stage-content'); }
 
   function fullQuestionId(localId) {
@@ -2034,7 +2061,7 @@
     console.warn('[chapter-engine] ' + reason);
   }
 
-  function renderQuestion(question, container, onComplete, submitOptions) {
+  function renderQuestion(question, container, onComplete, submitOptions, onAnswered) {
     var card = el('div', { class: 'card card--question anim-fade-in-up' });
     if (question.difficulty) {
       card.appendChild(el('span', { class: 'badge badge--' + difficultyBadgeClass(question.difficulty), text: question.difficulty }));
@@ -2083,6 +2110,7 @@
         answered = true;
         var merged = meta || {};
         merged.hintsUsed = hintsUsed;
+        if (onAnswered) onAnswered();
         var info = submitAttempt(question, isCorrect, merged, submitOptions);
         // priorWrongCount >= 1 means this question was already wrong before, so
         // getting it wrong again is a REPEAT wrong (2nd time or more).
@@ -2106,13 +2134,21 @@
   function runQuestionSeries(questions, container, onDone, labelFn, submitOptions, opts) {
     opts = opts || {};
     var index = 0;
+    var kind = opts.resumeKind;
+    var ids = kind ? idsOf(questions) : null;
+    var reached = 0;   // questions already answered, so "Previous" never moves the saved position back
+    if (kind) {
+      var saved = loadSeries(kind);
+      if (saved && saved.ids.join('|') === ids.join('|')) index = reached = Math.min(saved.index || 0, questions.length);
+      saveSeries(kind, ids, index, opts.bankId);
+    }
 
     function toolbar() {
       if (!opts.onExit && !opts.allowBack) return null;
       var bar = el('div', { class: 'q-toolbar' });
       if (opts.onExit) {
         var exit = el('button', { class: 'btn', type: 'button', text: '\u2190 ' + (opts.exitLabel || 'Exit') });
-        exit.addEventListener('click', function () { opts.onExit(); });
+        exit.addEventListener('click', function () { if (kind) clearSeries(kind); opts.onExit(); });
         bar.appendChild(exit);
       }
       if (opts.allowBack) {
@@ -2125,14 +2161,17 @@
 
     function step() {
       container.innerHTML = '';
-      if (index >= questions.length) { onDone(); return; }
+      if (index >= questions.length) { if (kind) clearSeries(kind); onDone(); return; }
       var bar = toolbar();
       if (bar) container.appendChild(bar);
       if (opts.renderStatus) opts.renderStatus(container);
       if (labelFn) {
         container.appendChild(el('p', { class: 'text-caption', text: labelFn(index, questions.length) }));
       }
-      renderQuestion(questions[index], container, function () { index++; step(); }, submitOptions);
+      renderQuestion(questions[index], container, function () { index++; step(); }, submitOptions, kind ? function () {
+        reached = Math.max(reached, index + 1);
+        saveSeries(kind, ids, reached, opts.bankId);
+      } : null);
     }
     step();
   }
@@ -2456,8 +2495,8 @@
       });
     }
 
-    function runPracticeLoaded(bank) {
-      var picked = pickPracticeQuestions(bank.questions, content.chapterRef, bank.mechanicId, PRACTICE_PER_TYPE);
+    function runPracticeLoaded(bank, resumed) {
+      var picked = resumed || pickPracticeQuestions(bank.questions, content.chapterRef, bank.mechanicId, PRACTICE_PER_TYPE);
       if (!picked.length) {
         Notifications.info('No questions available for this type yet.');
         return;
@@ -2503,6 +2542,8 @@
       }, submitOptions, {
         // In-question toolbar: exit back to the cards, and step to previous.
         onExit: refreshAndRender,
+        resumeKind: 'practice',
+        bankId: bank.mechanicId,
         exitLabel: 'Back to Games',
         allowBack: true,
         renderStatus: function (host) {
@@ -2517,14 +2558,30 @@
       });
     }
 
-    refreshAndRender();
+    // Back into the game that was open before the page was refreshed or closed.
+    function resumePractice() {
+      var saved = loadSeries('practice');
+      var bank = saved && banks.filter(function (b) { return b.mechanicId === saved.bankId; })[0];
+      if (!bank) return false;
+      breakdown = readCachedBreakdown();
+      container.innerHTML = '';
+      loadBankQuestions(bank).then(function () {
+        if (stages[stageIndex] !== 'practice') return;
+        var picked = saved.ids.map(function (id) { return bank.questions.filter(function (q) { return q.id === id; })[0]; });
+        if (picked.every(Boolean)) runPracticeLoaded(bank, picked);
+        else { clearSeries('practice'); refreshAndRender(); }        // the chapter's questions changed since
+      }).catch(function () { refreshAndRender(); });                 // offline: keep the saved game for later
+      return true;
+    }
+
+    if (!resumePractice()) refreshAndRender();
   }
 
   function renderMiniGames(container) {
     var games = miniGames();
     runQuestionSeries(games, container, function () { advance('games'); }, function (index, total) {
       return total > 1 ? 'Mini game ' + (index + 1) + ' of ' + total : null;
-    });
+    }, undefined, { resumeKind: 'mini' });
   }
 
   function renderBossBattle(container) {
@@ -2556,7 +2613,7 @@
         go.addEventListener('click', function () { advance('boss-battle'); });
         card.appendChild(go);
         container.appendChild(card);
-      });
+      }, undefined, undefined, { resumeKind: 'boss' });
     }
 
     // Show a brief loading state, then unlock or lock based on backend XP.

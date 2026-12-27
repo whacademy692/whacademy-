@@ -21,6 +21,7 @@ import { badgeSVG } from '../engine/ui/badge.js';
 import { themeForRank } from '../racer/themes.js';
 import { icon } from '../engine/ui/icons.js';
 import { PAINTS, GLOWS, TRAILS, resolveGarage, isUnlocked, needRank, coinsForRun } from '../racer/garage.js';
+import { RunSaver, studentOf, packRules, unpackRules } from '../engine/ui/resume.js';
 import { loadPrefs, savePrefs } from '../engine/ui/prefs.js';
 import { drawScene, geom as sceneGeom, muzzle, DRONE_COLORS, TL } from './scene.js';
 
@@ -44,6 +45,8 @@ const store = new ProfileStore(LOCAL ? { key: 'wha_adv_defense_v1' } : { storage
 if (LOCAL && qs.get('class')) store.setClass(Number(qs.get('class')));
 let nick = '', hydrated = false, ticket = null, snapshot = null, starting = false, resultNote = '', syncTimer = 0;
 const clone = (x) => JSON.parse(JSON.stringify(x));
+const saver = new RunSaver('defense', studentOf(server ? findStudentToken(safeStorages()) : null));
+let startedAt = 0, ending = false;
 let settings = store.profile.settings;
 let phase = 'menu';          // menu | ask | result | rankup | pause | over
 let phaseT = 0;
@@ -136,6 +139,7 @@ async function startRun(mode) {
   beginRun(mode);
 }
 function beginRun(mode) {
+  startedAt = Date.now(); ending = false;
   pool = new QuestionPool(normalizeAll(rawQuestions(store.profile.cls)));
   if (!pool.size) { toast('No questions available', '#ff4d6d'); return; }
   const prog = store.prog;
@@ -164,6 +168,7 @@ function nextQuestion() {
   phase = 'ask'; phaseT = 0; fired = false;
   D.phase = 'ask'; D.p = 0; D.sel = -1; D.result = null; D.plan = null; D.rt = 0; D.beams.length = 0; D.hidden = [];
   renderQuestion();
+  persist();
 }
 function renderQuestion() {
   setMath($('q'), q.stem);
@@ -181,7 +186,7 @@ function renderQuestion() {
     box.appendChild(b);
   });
   fitQuestionUi($('q'), box);
-  renderPowerups(); setHud(); measureUi();
+  renderPowerups(); setHud(); measureUi(); persist();
 }
 function renderPowerups() {
   const box = $('pw'); box.innerHTML = '';
@@ -204,7 +209,7 @@ function usePower(name) {
   if (name === 'freeze') { fx.flash('#7fd6ff', 0.25); toast(`FREEZE +${u.extraMs / 1000}s`, '#7fd6ff'); }
   if (name === 'heal') base.damage = Math.max(0, base.damage - 1);
   if (name === 'skip') { nextQuestion(); return; }
-  renderPowerups(); setHud();
+  renderPowerups(); setHud(); persist();
 }
 function resetBase() {
   base.damage = 0; base.shieldFlash = 0; base.aim = [-Math.PI / 2, -Math.PI / 2, -Math.PI / 2]; base.recoil = [0, 0, 0]; base.flash = [0, 0, 0];
@@ -249,6 +254,7 @@ function lock(i) {
   }
   if (res.healed) { sfx.play('heart'); toast(`+1 ${icon('heart', { size: 30 })}`, '#ff4d6d'); base.damage = Math.max(0, base.damage - 1); }
   score = rules.score;
+  persist();
   setHud();
 }
 const lockPos = (g, k) => ({ x: g.colX(k), y: g.y0 + (g.y1 - g.y0) * Math.max(0, Math.min(1, D.pLock)) });
@@ -302,8 +308,42 @@ function killMinions() {
   for (const m of minions) if (!m.dead) { m.dead = true; m.dt = 0; parts.burst(m.x, g.baseY + 6 * g.bs, 8, 120, 0.5, 2.6, 30, 80); }
 }
 
+// ---------- continue an unfinished run ----------
+function persist() {
+  if (!rules || !run || !pool || phase === 'menu' || phase === 'over') return;
+  saver.save({ startedAt, ended: ending, cls: store.profile.cls, ticket, start: snapshot, prog: store.prog, run, rules: packRules(rules), used: [...pool.used], lane: 0, damage: base.damage });
+}
+async function restoreRun() {
+  const d = saver.load();
+  if (!d) return;
+  if (d.cls !== store.profile.cls || !!d.ticket !== !!server) { saver.clear(); return; }
+  if (!(await ensureQuestions())) return;                    // offline: the saved run stays for the next try
+  beginRun(d.run.mode);
+  if (!rules) return;
+  startedAt = d.startedAt; ticket = d.ticket; snapshot = d.start;
+  Object.assign(store.prog, d.prog);
+  unpackRules(rules, d.rules);
+  run = d.run; score = d.rules.score; pool.used = new Set(d.used);
+  base.damage = d.damage;
+  lastResult = null; q = rules.q; phaseT = 0;
+  if (d.ended || rules.over || (!q && run.mode === 'placement' && run.asked >= PLACEMENT_QUESTIONS)) { endRun(); return; }
+  if (!q) nextQuestion();                                    // the last answer was already counted
+  else {
+    phase = 'ask';
+    D.phase = 'ask'; D.p = 0; D.sel = -1; D.result = null; D.plan = null; D.rt = 0; D.beams.length = 0; D.hidden = [];
+    renderQuestion();
+    document.querySelectorAll('.opt').forEach((b) => { if (rules.hidden.includes(+b.dataset.i)) b.classList.add('hide'); });
+  }
+  persist();
+  showPause();                                               // the clock waits until the student taps Resume
+}
+setInterval(persist, 1000);
+addEventListener('pagehide', persist);
+document.addEventListener('visibilitychange', persist);
+
 async function endRun() {
   if (!rules) return;
+  ending = true; persist();
   const rep = rules.over && lastResult && lastResult.report ? lastResult.report : rules.finish();
   phase = 'over'; $('hud').classList.remove('on');
   sfx.play('gameover');
@@ -311,6 +351,7 @@ async function endRun() {
   let placed = null, coins = 0;
   resultNote = '';
   if (!server) {
+    saver.clear();
     if (run.mode === 'placement') {
       placed = placementLevel(run.history);
       const prog = store.prog;
@@ -326,7 +367,7 @@ async function endRun() {
   // Server mode: the server replays the answer log and decides level / rank / coins. Its answer wins.
   const answers = answersFromLog(rep.log);
   const restore = () => { if (snapshot) store.setProg(clone(snapshot)); run.rankUps = 0; };
-  if (!answers.length) { restore(); showResult(rep, 0, wasGateRun, null); return; }
+  if (!answers.length) { saver.clear(); restore(); showResult(rep, 0, wasGateRun, null); return; }
   showMsg('Saving your run…', '', null);
   const extra = { trafficHits: run.hits, healsUsed: Math.max(0, 1 - (rules.charges.heal || 0)), score: Math.round(score) };
   try {
@@ -335,6 +376,7 @@ async function endRun() {
       try { res = await server.submitRun(ticket, answers, extra); }
       catch (e) { if (!e.network || attempt === 2) throw e; await new Promise((r) => setTimeout(r, 900 * (attempt + 1))); }
     }
+    saver.clear();                                           // the server has answered for this run
     if (res.accepted) {
       store.setProg(clone(res.state));
       run.rankUps = (res.events || []).filter((e) => e.type === 'rankUp').length;
@@ -350,8 +392,9 @@ async function endRun() {
       if (res.state) store.setProg(clone(res.state));
     }
   } catch (e) {
+    if (!e.network) saver.clear();                           // no connection: it is sent again next time the game opens
     restore(); coins = 0;
-    resultNote = e.auth ? 'Your session ended. Please log in again; this run was not saved.' : (e.network ? 'No connection. This run was not saved.' : 'This run could not be saved, so your progress was not changed.');
+    resultNote = e.auth ? 'Your session ended. Please log in again; this run was not saved.' : (e.network ? 'No connection. Open the game again later to save this run.' : 'This run could not be saved, so your progress was not changed.');
     try { hydrate(await server.profile()); } catch (e2) { /* keep the restored state */ }
   }
   showResult(rep, coins, wasGateRun, placed);
@@ -591,7 +634,7 @@ const NAV_LINKS = [['Dashboard', 'dashboard.html', 'home'], ['Chapters', 'games.
   ['Badges', 'badges.html', 'medal'], ['Revision', 'revision.html', 'target'], ['Ranks', 'leaderboard.html', 'trophy'], ['Advanced Games', 'advanced-games.html', 'bolt'],
   ['Advanced Ranks', 'advanced-ranks.html', 'star'], ['Support & Rechecking', 'rechecking.html', 'flag'], ['My Progress', 'progress.html', 'gauge'], ['Guide', 'guide.html', 'check'],
   ['Fee', 'fee.html', 'coin'], ['Profile', 'profile.html', 'user'], ['Upgrade Plan', 'upgrade.html', 'up']];
-const leaveOk = () => curScreen !== 'pause' || !run || confirm('Leave now? This run will not be saved.');   // only a paused run can be abandoned from the menu
+const leaveOk = () => curScreen !== 'pause' || !run || confirm('Leave now? You can continue this run when you come back.');   // only a paused run can be abandoned from the menu
 function buildNav() {
   const box = $('nav-list'); box.innerHTML = '';
   const sec = (t) => { const h = document.createElement('div'); h.className = 'navsec'; h.textContent = t; box.appendChild(h); };
@@ -707,6 +750,7 @@ async function bootServer() {
       return;
     }
     hydrate(p); renderHome(); showScreen('home');
+    await restoreRun();
   } catch (e) {
     if (e.network) showMsg('Could not connect', e.message, 'Try again', () => bootServer());
     else failMsg(e);
@@ -719,7 +763,7 @@ loop = new GameLoop({ update, render });
 loop.autoPause(() => { if (phase === 'ask' || phase === 'result') showPause(); });
 loop.start();
 showScreen('home');
-if (server) bootServer();
+if (server) bootServer(); else restoreRun();
 
 window.__defense = {
   get state() { return { phase, hearts: rules && rules.hearts, over: rules && rules.over, level: store.prog.level, meter: store.prog.meter, streak: rules ? rules.streak : 0, score, fps: perf.fps, quality: perf.preset.name, timeScale: loop.timeScale, qcorrect: q && q.correct, question: q ? { id: q.id, stem: q.stem, subject: q.subject, chapter: q.chapter, options: q.options } : null, inGate: rules && rules.inGate, cls: store.profile.cls, track: store.profile.track, rank: rankIdx(store.prog), asked: run && run.asked, env, damage: base.damage, p: D.p, sel: D.sel, hidden: rules ? rules.hidden.slice() : [], mode: server ? 'server' : 'local', nick, coins: store.profile.coins, minions: minions.length }; },

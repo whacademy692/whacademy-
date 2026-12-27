@@ -42,7 +42,8 @@
 // v249: Courses Chapters 3 (Vectors) and 4 (Sequences and Series).
 // v250: every tab re-checks the plan; Courses Chapter 5.
 // v251: plan changes apply live, without reloading a page in use.
-const CACHE_VERSION = 'wha-v251'; /* live plan */
+// v252: a refresh continues an unfinished game at the same question.
+const CACHE_VERSION = 'wha-v252'; /* game resume */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
