@@ -35,6 +35,13 @@
   function dayNotes(ch, d) {
     var seen = {}, out = [];
     d.groups.forEach(function (g) { theoryOf(ch, g).forEach(function (t) { if (!seen[t.href]) { seen[t.href] = 1; out.push(t); } }); });
+    if (!out.length) { // a review day with no section links: offer the whole chapter's notes
+      try {
+        window.WHA_EXSOL.classes['11'].math.chapters.forEach(function (c) {
+          if (c.n === ch.n && c.notes) out.push({ label: 'Chapter notes', href: c.notes });
+        });
+      } catch (e) { /* no notes links */ }
+    }
     return out;
   }
   function count(days, ch) {

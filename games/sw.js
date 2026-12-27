@@ -39,7 +39,8 @@
 // v232: PIN set/reset sends the one-time proof token (backend v12.37).
 // v246: new "Courses" tab (Class 11 Maths, Chapter 1).
 // v248: Courses Chapter 2 (Matrices and Determinants); Plus = Chapters 1 to 4.
-const CACHE_VERSION = 'wha-v248'; /* courses ch2 */
+// v249: Courses Chapters 3 (Vectors) and 4 (Sequences and Series).
+const CACHE_VERSION = 'wha-v249'; /* courses ch3-4 */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
