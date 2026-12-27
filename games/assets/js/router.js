@@ -166,6 +166,36 @@ const Router = (() => {
    * reports the profile (setUpgradePlan(plan, profile)) or a cached dashboard has one. Menu-only filter, the page
    * itself still checks scope.js.
    */
+  /** "Courses" item: only for Federal Class 11 students with Maths (the only course so far). Fail closed. */
+  function scopeHasCourse(scope) {
+    const toks = String(scope || '').toUpperCase().split(/[\s,;]+/).filter(Boolean);
+    return toks.some((t) => t === 'FULL-C11' || t === 'SUBJ-MATH-C11') && !toks.some((t) => t.indexOf('BOARD-') === 0);
+  }
+  function syncCoursesNav(profile) {
+    let scope = profile && profile.enrolledScope;
+    if (!scope) {
+      try {
+        const c = Storage.getCachedDashboard();
+        scope = c && c.data && c.data.profile && c.data.profile.enrolledScope;
+      } catch (e) { scope = ''; }
+    }
+    const on = scopeHasCourse(scope);
+    document.querySelectorAll('[data-nav-page="courses.html"]').forEach((el) => { el.style.display = on ? '' : 'none'; });
+  }
+  function injectCoursesNav() {
+    const sidebar = document.querySelector('.sidebar__nav');
+    if (sidebar && !sidebar.querySelector('[data-nav-page="courses.html"]')) {
+      const a = document.createElement('a');
+      a.className = 'sidebar__item';
+      a.href = 'courses.html';
+      a.setAttribute('data-nav-page', 'courses.html');
+      a.textContent = 'Courses';
+      const first = sidebar.querySelector('[data-nav-page="dashboard.html"]');
+      sidebar.insertBefore(a, first ? first.nextSibling : sidebar.firstChild);
+    }
+    syncCoursesNav();
+  }
+
   function scopeHasMath(scope) {
     const toks = String(scope || '').toUpperCase().split(/[\s,;]+/).filter(Boolean);
     return toks.some((t) => /^FULL-C\d+/.test(t) || /^SUBJ-MATH(-|$)/.test(t));
@@ -351,6 +381,7 @@ const Router = (() => {
   /** Shows / labels the button for a plan name ('' = unknown -> hidden). */
   function setUpgradePlan(plan, profile) {
     syncExerciseNav(profile);
+    syncCoursesNav(profile);
     if (typeof advNavPlanHook === 'function') { try { advNavPlanHook(plan); } catch (e) {} }
     const tier = (typeof Plan !== 'undefined' && Plan.normalize) ? Plan.normalize(plan) : String(plan || '');
     const known = tier === 'Basic' || tier === 'Plus' || tier === 'Max';
@@ -479,6 +510,7 @@ const Router = (() => {
     // 3. Hamburger drawer — everything else.
     if (!document.querySelector('.wha-drawer')) {
       const items = [
+        drawerLink('courses.html', 'Courses', NAV_SVG.guide),
         drawerLink('animations.html', 'Animate', NAV_SVG.animate),
         drawerLink('exercise-solutions.html', 'Exercise Solutions', NAV_SVG.solutions),
         drawerLink('boss-battle.html', 'Boss Battle', NAV_SVG.boss),
@@ -561,10 +593,12 @@ const Router = (() => {
     injectGuideNav();
     injectAnimationsNav();
     injectExerciseNav();
+    injectCoursesNav();
     injectFeeNav();
     buildMobileShell();   // phone 3-tab bar + drawer; before upgrade so its drawer item exists
     injectUpgradeNav();
     syncExerciseNav();    // drawer item exists now
+    syncCoursesNav();
     injectAdvNav();       // Max-only Advanced Games / Advanced Ranks (separate from Ranks)
     injectSidebarFooter();
     const page = currentPageName();
@@ -648,7 +682,7 @@ const Router = (() => {
   }
 
   return {
-    currentPageName, guardAuthenticatedPage, highlightActiveNav, setUpgradePlan, syncExerciseNav,
+    currentPageName, guardAuthenticatedPage, highlightActiveNav, setUpgradePlan, syncExerciseNav, syncCoursesNav,
     renderBreadcrumb, showStep, getQueryParam, goTo, logoutAndRedirect
   };
 })();

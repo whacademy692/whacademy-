@@ -1,0 +1,279 @@
+/**
+ * courses.js - W.H. Academy - the "Courses" tab engine.
+ *   courses.html            chapter cards of the student's course
+ *   courses.html#1          chapter 1: weeks, days, week tests
+ *   courses.html#1-d3       study day 3: notes, video, questions with solutions, game
+ *   courses.html#1-t2       a week test (opens when that week's steps are done)
+ * Content is data only (course-registry.js). Questions and solutions come from the Exercise Solutions files and are
+ * drawn by ex-hub.js (window.WHAExRender). Progress is kept on this device, per student; server sync comes later.
+ */
+(function () {
+  'use strict';
+  var groups = [], plan = '', store = { s: {}, n: {} }, storeKey = '', renderNo = 0;
+
+  function el(tag, attrs, kids) { return Utils.createEl(tag, attrs || {}, (kids || []).filter(Boolean)); }
+  function load() {
+    try { store = JSON.parse(localStorage.getItem(storeKey) || '') || {}; } catch (e) { store = {}; }
+    store.s = store.s || {}; store.n = store.n || {};
+  }
+  function save() { try { localStorage.setItem(storeKey, JSON.stringify(store)); } catch (e) { /* private mode */ } }
+
+  /* ---- progress ---- */
+  function qid(g, q) { return g.ex + ':' + q; }
+  function dayQ(ch, d) { var out = []; d.groups.forEach(function (g) { g.q.forEach(function (q) { out.push(ch.n + '/' + qid(g, q)); }); }); return out; }
+  function theoryOf(ch, g) {
+    var out = [];
+    try {
+      window.WHA_EXSOL.classes['11'].math.chapters.forEach(function (c) {
+        if (c.n !== ch.n) return;
+        c.exercises.forEach(function (e) { if (e.key === g.ex) out = e.theory || []; });
+      });
+    } catch (e) { /* no notes links */ }
+    return out;
+  }
+  function dayNotes(ch, d) {
+    var seen = {}, out = [];
+    d.groups.forEach(function (g) { theoryOf(ch, g).forEach(function (t) { if (!seen[t.href]) { seen[t.href] = 1; out.push(t); } }); });
+    return out;
+  }
+  function count(days, ch) {
+    var total = 0, done = 0, notes = {};
+    days.forEach(function (d) {
+      dayQ(ch, d).forEach(function (k) { total++; if (store.s[k]) done++; });
+      dayNotes(ch, d).forEach(function (t) { notes[t.href] = 1; });
+    });
+    Object.keys(notes).forEach(function (h) { total++; if (store.n[h]) done++; });
+    return { total: total, done: done, pc: total ? Math.floor(100 * done / total) : 0 };
+  }
+  function weekDays(ch, w) { return ch.days.filter(function (d) { return d.week === w; }); }
+  function bar(c) {
+    return el('div', { class: 'co-bar' }, [
+      el('span', { class: 'co-bar__track', 'aria-hidden': 'true' }, [el('span', { class: 'co-bar__fill', style: 'width:' + c.pc + '%' })]),
+      el('span', { class: 'co-bar__t', text: c.pc + '% done' })
+    ]);
+  }
+  function link(text, href, cls, newTab) {
+    var a = el('a', { class: 'co-btn ' + (cls || ''), href: href, text: text });
+    if (newTab) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+
+  /* ---- plan ---- */
+  // Basic: the first chapter. Plus and Max: every chapter that is ready (which half Plus gets is set when more are built).
+  function allowed(ch) { return plan !== 'Basic' || ch.n === 1; }
+  function upgradeBox() {
+    var box = el('div', { class: 'co-up', role: 'note' }, [
+      el('h3', { text: 'Want the full book course?' }),
+      el('p', { text: 'Your Basic plan includes the Chapter 1 course. Upgrade your plan to get more chapters.' })
+    ]);
+    var list = el('ul');
+    box.appendChild(list);
+    box.appendChild(link('See upgrade options', 'upgrade.html', 'co-btn--go'));
+    var money = function (n) { return '₨' + Number(n || 0).toLocaleString('en-US'); };
+    Api.request('student/upgradeStatus', {}).then(function (s) {
+      (s.options || []).filter(function (o) { return o.direction === 'up'; }).forEach(function (o) {
+        var more = Number(o.newFee) - Number(s.currentFee);
+        list.appendChild(el('li', { text: o.tier + ': ' + money(more) + ' more a month, new fee ' + money(o.newFee) + '. Pay now ' + money(o.dueNow) + '.' }));
+      });
+    }).catch(function () { /* the upgrade page shows the fees */ });
+    return box;
+  }
+
+  /* ---- views ---- */
+  function home(g) {
+    var cards = g.chapters.map(function (ch) {
+      var ready = !!ch.days, open = ready && allowed(ch);
+      var kids = [
+        el('span', { class: 'co-card__n', text: 'Chapter ' + ch.n }),
+        el('span', { class: 'co-card__t', text: ch.title }),
+        el('span', { class: 'co-card__m', text: ch.weeks + (ch.weeks === 1 ? ' week' : ' weeks') })
+      ];
+      if (open) kids.push(bar(count(ch.days, ch)));
+      kids.push(el('span', { class: 'co-card__s', text: !allowed(ch) ? '🔒 Upgrade needed' : ready ? 'Open course →' : 'Coming soon' }));
+      var card = el('button', { class: 'co-card' + (open ? '' : ' is-off'), type: 'button' }, kids);
+      if (open) card.addEventListener('click', function () { location.hash = String(ch.n); });
+      else card.disabled = true;
+      return card;
+    });
+    return [
+      el('h2', { class: 'co-h', text: g.name + ' · Class ' + g.classLevel }),
+      el('div', { class: 'co-grid' }, cards),
+      plan === 'Basic' ? upgradeBox() : null
+    ];
+  }
+  function back(text, hash) {
+    var b = el('button', { class: 'co-back', type: 'button', text: '← ' + text });
+    b.addEventListener('click', function () { location.hash = hash; });
+    return b;
+  }
+  function chapter(ch) {
+    var all = count(ch.days, ch);
+    var out = [
+      back('All chapters', ''),
+      el('h2', { class: 'co-h', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
+      bar(all),
+      el('p', { class: 'co-note', text: 'About 2 hours a day, Monday to Friday. Saturday is for tests. You may study on any day and go faster.' }),
+      el('div', { class: 'co-row' }, [
+        link('Basic games', ch.game, ''),
+        (plan !== 'Basic' && plan !== 'Plus') ? link('Advanced games', 'advanced-games.html', '') : null
+      ])
+    ];
+    var weeks = [];
+    ch.days.forEach(function (d) { if (weeks.indexOf(d.week) === -1) weeks.push(d.week); });
+    weeks.forEach(function (w) {
+      var c = count(weekDays(ch, w), ch);
+      out.push(el('h3', { class: 'co-wk', text: 'Week ' + w }));
+      out.push(el('div', { class: 'co-days' }, weekDays(ch, w).map(function (d) {
+        var i = ch.days.indexOf(d) + 1, dc = count([d], ch);
+        var b = el('button', { class: 'co-day' + (dc.pc === 100 ? ' is-done' : ''), type: 'button' }, [
+          el('span', { class: 'co-day__d', text: 'Day ' + i + ' · ' + d.day }),
+          el('span', { class: 'co-day__t', text: d.title }),
+          el('span', { class: 'co-day__m', text: dayQ(ch, d).length + ' questions · ' + (dc.pc === 100 ? 'Done ✓' : dc.pc + '% done') })
+        ]);
+        b.addEventListener('click', function () { location.hash = ch.n + '-d' + i; });
+        return b;
+      })));
+      out.push(el('div', { class: 'co-tests' }, [el('p', { class: 'co-tests__h', text: 'Saturday: Week ' + w + ' tests' })].concat(
+        (ch.weekTests[String(w)] || []).map(function (t) {
+          var open = c.done === c.total;
+          var b = el('button', { class: 'co-btn' + (open ? ' co-btn--go' : ''), type: 'button', text: (open ? '' : '🔒 ') + t.title + ' (' + t.count + ' MCQs)' });
+          if (open) b.addEventListener('click', function () { location.hash = ch.n + '-t' + t.key; });
+          else b.disabled = true;
+          return b;
+        }),
+        c.done === c.total ? [] : [el('p', { class: 'co-note', text: 'Opens after you read this week’s notes and open the solution of every question (' + (c.total - c.done) + ' steps left).' })]
+      )));
+    });
+    var complete = all.done === all.total;
+    out.push(el('div', { class: 'co-up' }, [
+      el('h3', { text: 'Chapter Boss Battle' }),
+      el('p', { text: (complete || plan === 'Basic') ? 'Take the chapter paper when you are ready.' : 'Finish every step of this chapter first. Then take the Easy, Medium and Hard papers.' }),
+      (complete || plan === 'Basic') ? link('Go to Boss Battle', 'boss-battle.html', 'co-btn--go') : null
+    ]));
+    return out;
+  }
+  function day(ch, i, box, token) {
+    var d = ch.days[i - 1], R = window.WHAExRender;
+    var prog = el('div', {}, [bar(count([d], ch))]);
+    function refresh() { prog.textContent = ''; prog.appendChild(bar(count([d], ch))); }
+    var notes = el('div', { class: 'co-row' }, dayNotes(ch, d).map(function (t) {
+      var a = link((store.n[t.href] ? '✓ ' : '') + t.label, t.href, 'co-btn--note', true);
+      a.addEventListener('click', function () { store.n[t.href] = 1; save(); a.textContent = '✓ ' + t.label; refresh(); });
+      return a;
+    }));
+    var video = d.video && /^https:\/\/(www\.youtube\.com|youtu\.be)\//.test(d.video)
+      ? link('▶ Watch the lecture', d.video, 'co-btn--go', true)
+      : el('p', { class: 'co-note', text: 'Video lecture coming soon.' });
+    var list = el('div', { class: 'ex-list' }, [el('p', { class: 'co-note', text: 'Loading questions…' })]);
+    var nav = el('div', { class: 'co-row' }, [
+      i > 1 ? link('← Day ' + (i - 1), '#' + ch.n + '-d' + (i - 1), '') : null,
+      i < ch.days.length ? link('Day ' + (i + 1) + ' →', '#' + ch.n + '-d' + (i + 1), 'co-btn--go') : link('Back to the chapter', '#' + ch.n, 'co-btn--go')
+    ]);
+    [back('Chapter ' + ch.n, String(ch.n)),
+      el('h2', { class: 'co-h', text: 'Day ' + i + ' · Week ' + d.week + ' ' + d.day }),
+      el('p', { class: 'co-note', text: d.title }), prog,
+      el('h3', { class: 'co-wk', text: '1. Watch' }), video,
+      el('h3', { class: 'co-wk', text: '2. Read the notes' }), notes,
+      el('h3', { class: 'co-wk', text: '3. Solve, then open the solution' }), list,
+      el('h3', { class: 'co-wk', text: '4. Play' }), el('div', { class: 'co-row' }, [link('Play a chapter game', ch.game, '')]),
+      nav].forEach(function (n) { box.appendChild(n); });
+
+    Promise.all(d.groups.map(function (g) { return R.loadExercise(g.file); })).then(function (files) {
+      if (token !== renderNo) return;
+      list.textContent = '';
+      d.groups.forEach(function (g, gi) {
+        list.appendChild(el('h4', { class: 'co-ex', text: g.label }));
+        files[gi].questions.forEach(function (qq) {
+          qq.parts.forEach(function (p) {
+            var id = qq.n + ':' + (p.part || '');
+            if (g.q.indexOf(id) === -1) return;
+            var card = R.partCard(qq, p, 'Q' + qq.n + (p.part || ''));
+            card.id = 'co-' + g.ex + '-' + id.replace(/[^A-Za-z0-9]/g, '-');
+            var chip = card.querySelector('.ex-q__chip');
+            if (chip) chip.textContent = 'Q' + qq.n + (p.part ? ' (' + p.part + ')' : '');
+            var sol = card.querySelector('details.ex-sol');
+            sol.open = false;
+            sol.addEventListener('toggle', function () {
+              if (!sol.open) return;
+              store.s[ch.n + '/' + qid(g, id)] = 1; save(); refresh();
+            });
+            list.appendChild(card);
+          });
+        });
+      });
+    }).catch(function () {
+      if (token !== renderNo) return;
+      list.textContent = '';
+      var b = el('button', { class: 'co-btn co-btn--go', type: 'button', text: 'Try again' });
+      b.addEventListener('click', render);
+      list.appendChild(el('p', { class: 'co-note', text: 'Could not load the questions. Check your connection.' }));
+      list.appendChild(b);
+    });
+  }
+  function test(g, ch, key, box, token) {
+    var t = null, week = null;
+    Object.keys(ch.weekTests).forEach(function (w) { ch.weekTests[w].forEach(function (x) { if (x.key === key) { t = x; week = Number(w); } }); });
+    if (!t) return false;
+    var c = count(weekDays(ch, week), ch);
+    if (c.done !== c.total) return false;
+    box.appendChild(back('Chapter ' + ch.n, String(ch.n)));
+    var holder = el('div', {}, [el('p', { class: 'co-note', text: 'Loading test…' })]);
+    box.appendChild(holder);
+    window.WHAExRender.loadExercise(t.file).then(function (data) {
+      if (token !== renderNo) return;
+      holder.textContent = '';
+      window.WHAExRender.testView(g, ch, t, data).slice(1).forEach(function (n) { if (n) holder.appendChild(n); });
+    }).catch(function () { holder.textContent = 'Could not load the test. Check your connection and reload.'; });
+    return true;
+  }
+
+  function render() {
+    var box = Utils.qs('#co-root');
+    if (!box) return;
+    var token = ++renderNo;
+    box.textContent = '';
+    load();
+    if (!groups.length) {
+      box.appendChild(el('div', { class: 'empty-state' }, [
+        el('p', { class: 'empty-state__title', text: 'No course for your class yet' }),
+        el('p', { text: 'Courses start with Class 11 Mathematics (Federal Board).' })
+      ]));
+      return;
+    }
+    var g = groups[0];
+    var m = /^#(\d+)(?:-([dt])(\d+))?$/.exec(location.hash || '');
+    var ch = m ? g.chapters.filter(function (c) { return c.n === Number(m[1]) && c.days && allowed(c); })[0] : null;
+    var add = function (nodes) { nodes.forEach(function (n) { if (n) box.appendChild(n); }); };
+    if (!ch) add(home(g));
+    else if (m[2] === 'd' && ch.days[Number(m[3]) - 1]) day(ch, Number(m[3]), box, token);
+    else if (!(m[2] === 't' && test(g, ch, m[3], box, token))) add(chapter(ch));
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('wha:ready', async function () {
+    if (Router.currentPageName() !== 'courses.html') return;
+    var box = Utils.qs('#co-root');
+    var data = null;
+    try { data = Storage.getCachedDashboard(); data = data && data.data; } catch (e) { data = null; }
+    try {
+      if (!data || !data.profile || !data.profile.enrolledScope) {
+        data = await Api.dashboard.compose();
+        Storage.setCachedDashboard(data);
+      }
+    } catch (e) { data = null; }
+    if (!data || !data.profile) {
+      box.textContent = '';
+      box.appendChild(el('p', { class: 'co-note', text: 'Could not check your account. Check your connection and reload the page.' }));
+      return;
+    }
+    try { Router.syncCoursesNav(data.profile); } catch (e) { /* menu only */ }
+    plan = Plan.normalize(await Plan.get());
+    storeKey = 'wha:course:v1:' + (data.profile.studentId || Storage.getStudentId() || 'me');
+    var scope = window.WHA_Scope.parse(data.profile.enrolledScope);
+    groups = window.WHA_Scope.allowedSubjects(scope, window.WHA_COURSES).map(function (s) {
+      return { key: s.key, name: s.name, classLevel: scope.classLevel, chapters: s.chapters };
+    });
+    render();
+    window.addEventListener('hashchange', render);
+  });
+})();

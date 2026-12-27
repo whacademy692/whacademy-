@@ -37,7 +37,8 @@
 // v207: Exercise Solutions: Class 11 Maths Unit 2, Exercises 2.5, 2.6 and the Review Exercise (Unit 2 complete).
 // v213: teacher pen on every tab: small-icon mode, hide sidebar, whiteboard, rubbing eraser, text fonts/resize, Save PDF.
 // v232: PIN set/reset sends the one-time proof token (backend v12.37).
-const CACHE_VERSION = 'wha-v246'; /* c8m10 */
+// v246: new "Courses" tab (Class 11 Maths, Chapter 1).
+const CACHE_VERSION = 'wha-v246';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -68,6 +69,7 @@ const STATIC_ASSETS = [
   'assets/css/pages/adv.css', 'assets/js/adv-games.js', 'assets/js/adv-ranks.js',
   'animations.html', 'anim-player.html', 'exercise-solutions.html', 'upgrade.html', 'fee.html',
   'assets/css/pages/ex.css', 'assets/js/ex-registry.js', 'assets/js/ex-registry-ch8.js', 'assets/js/ex-fig.js', 'assets/js/ex-graph.js', 'assets/js/ex-hub.js', 'assets/css/pages/ex-pen.css', 'assets/js/ex-pen.js', 'assets/js/ex-pdf.js',
+  'courses.html', 'assets/css/pages/courses.css', 'assets/js/course-registry.js', 'assets/js/courses.js',
   'assets/css/pages/upgrade.css', 'assets/js/upgrade.js',
   'assets/css/pages/requests.css', 'assets/js/requests.js',
   'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',

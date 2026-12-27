@@ -581,6 +581,9 @@
     return sec;
   }
 
+  // the Courses tab draws the same question and test cards
+  window.WHAExRender = { partCard: partCard, testView: testView, loadExercise: loadExercise };
+
   document.addEventListener('wha:ready', async function () {
     if (Router.currentPageName() !== 'exercise-solutions.html') return;
     var box = Utils.qs('#ex-grid');
