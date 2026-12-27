@@ -45,7 +45,8 @@
 // v252: a refresh continues an unfinished game at the same question.
 // v253: Courses Chapters 6 to 9 (the full Class 11 Maths book); student login turns the teacher pen off.
 // v254: the teacher pen needs a pass from the teacher or admin panel, checked by the server.
-const CACHE_VERSION = 'wha-v254'; /* pen pass */
+// v255: course progress is saved on the server.
+const CACHE_VERSION = 'wha-v255'; /* course progress sync */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

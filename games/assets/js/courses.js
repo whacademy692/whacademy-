@@ -5,18 +5,54 @@
  *   courses.html#1-d3       study day 3: notes, video, questions with solutions, game
  *   courses.html#1-t2       a week test (opens when that week's steps are done)
  * Content is data only (course-registry.js). Questions and solutions come from the Exercise Solutions files and are
- * drawn by ex-hub.js (window.WHAExRender). Progress is kept on this device, per student; server sync comes later.
+ * drawn by ex-hub.js (window.WHAExRender). Progress is kept on this device and synced to the account (student/courseProgress).
  */
 (function () {
   'use strict';
   var groups = [], plan = '', store = { s: {}, n: {} }, storeKey = '', renderNo = 0;
+  var owner = '', course = '', onServer = {}, syncTimer = 0, syncing = false, shown = '';
 
   function el(tag, attrs, kids) { return Utils.createEl(tag, attrs || {}, (kids || []).filter(Boolean)); }
   function load() {
     try { store = JSON.parse(localStorage.getItem(storeKey) || '') || {}; } catch (e) { store = {}; }
     store.s = store.s || {}; store.n = store.n || {};
   }
-  function save() { try { localStorage.setItem(storeKey, JSON.stringify(store)); } catch (e) { /* private mode */ } }
+  function write() { try { localStorage.setItem(storeKey, JSON.stringify(store)); } catch (e) { /* private mode */ } }
+  function save() { write(); syncSoon(2000); }
+
+  /* ---- keep the same progress on every device ---- */
+  function unsent() {
+    var out = [];
+    ['s', 'n'].forEach(function (t) {
+      Object.keys(store[t]).forEach(function (k) { if (!onServer[t + ':' + k]) out.push(t + ':' + k); });
+    });
+    return out;
+  }
+  function syncSoon(ms) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, ms); }
+  // Sends what the server does not have yet and takes what other devices added. Offline or an error: the course
+  // keeps working from this device and the next sync sends it.
+  function sync() {
+    if (!course || syncing) return;
+    syncing = true;
+    var add = unsent();
+    Api.request('student/courseProgress', { course: course, owner: owner, add: add }).then(function (d) {
+      syncing = false;
+      if (!d || !d.items || d.mismatch) return;
+      add.forEach(function (x) { onServer[x] = 1; }); // sent once per visit, even one the server would not keep
+      load();
+      var news = false;
+      d.items.forEach(function (x) {
+        onServer[x] = 1;
+        var t = x.charAt(0), k = x.slice(2);
+        if ((t === 's' || t === 'n') && !store[t][k]) { store[t][k] = 1; news = true; }
+      });
+      if (news) {
+        write();
+        if (shown === 'list') { var y = window.scrollY; render(); window.scrollTo(0, y); } // an open day or test stays
+      }
+      if (add.length && unsent().length) syncSoon(2000); // marked while the request was on its way
+    }).catch(function () { syncing = false; });
+  }
 
   /* ---- progress ---- */
   function qid(g, q) { return g.ex + ':' + q; }
@@ -261,9 +297,11 @@
     var m = /^#(\d+)(?:-([dt])(\d+))?$/.exec(location.hash || '');
     var ch = m ? g.chapters.filter(function (c) { return c.n === Number(m[1]) && c.days && allowed(c, g); })[0] : null;
     var add = function (nodes) { nodes.forEach(function (n) { if (n) box.appendChild(n); }); };
+    shown = 'list';
     if (!ch) add(home(g));
-    else if (m[2] === 'd' && ch.days[Number(m[3]) - 1]) day(ch, Number(m[3]), box, token);
-    else if (!(m[2] === 't' && test(g, ch, m[3], box, token))) add(chapter(ch));
+    else if (m[2] === 'd' && ch.days[Number(m[3]) - 1]) { shown = 'day'; day(ch, Number(m[3]), box, token); }
+    else if (m[2] === 't' && test(g, ch, m[3], box, token)) shown = 'test';
+    else add(chapter(ch));
     window.scrollTo(0, 0);
   }
 
@@ -295,7 +333,12 @@
       });
     }
     build(data.profile.enrolledScope);
+    owner = String(data.profile.studentId || Storage.getStudentId() || '');
+    course = groups.length ? groups[0].classLevel + ':' + groups[0].key : '';
     render();
+    sync();
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && unsent().length) sync(); else if (document.visibilityState === 'visible') sync(); });
+    window.addEventListener('online', sync);
     document.addEventListener('wha:plan', function (e) {
       plan = e.detail.plan;
       build(e.detail.data.profile.enrolledScope);
