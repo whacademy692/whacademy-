@@ -149,11 +149,12 @@
       '</details>';
   }
 
-  function levelLane(levelKey, papers) {
+  function levelLane(levelKey, papers, data) {
     const meta = LEVEL_META[levelKey];
-    const inner = papers.length
+    const soon = window.WHABossMissing ? window.WHABossMissing.html(levelKey, papers, data) : '';
+    const inner = (papers.length
       ? groupPapers(levelKey, papers).map(chapterGroup).join('')
-      : '<div class="bb-empty-lane">No active paper for this level yet. Check back soon.</div>';
+      : '<div class="bb-empty-lane">No active paper for this level yet. Check back soon.</div>') + soon;
     return '' +
       '<section class="bb-lane bb-lane--' + meta.cls + '">' +
         '<div class="bb-lane__head">' +
@@ -211,16 +212,17 @@
         '<button class="btn btn--secondary btn--sm bb-board-btn" id="bb-open-board" type="button">🏆 Battle Bosses</button>' +
       '</div>' +
       '<div class="bb-lanes">' +
-        levelLane('L1', byLevel.L1) +
-        levelLane('L2', byLevel.L2) +
-        levelLane('L3', byLevel.L3) +
+        levelLane('L1', byLevel.L1, activeData) +
+        levelLane('L2', byLevel.L2, activeData) +
+        levelLane('L3', byLevel.L3, activeData) +
       '</div>' +
       pastPapersSection((pastData && pastData.papers) || []);
 
     Utils.qsa('.bb-open-btn', view).forEach((btn) => {
       btn.addEventListener('click', () => openPaper(btn.getAttribute('data-paper-id')));
     });
-    Utils.qsa('.bb-group', view).forEach((d) => {
+    if (window.WHABossMissing) window.WHABossMissing.bind(view);
+    Utils.qsa('.bb-group[data-group]', view).forEach((d) => {
       d.addEventListener('toggle', () => {
         if (d.open) openGroups.add(d.getAttribute('data-group')); else openGroups.delete(d.getAttribute('data-group'));
       });

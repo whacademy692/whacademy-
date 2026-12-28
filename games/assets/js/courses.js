@@ -168,7 +168,8 @@
       el('p', { class: 'co-note', text: 'About 2 hours a day, Monday to Friday. Saturday is for tests. You may study on any day and go faster.' }),
       el('div', { class: 'co-row' }, [
         link('Basic games', ch.game, ''),
-        (plan !== 'Basic' && plan !== 'Plus') ? link('Advanced games', 'advanced-games.html', '') : null
+        (plan !== 'Basic' && plan !== 'Plus') ? link('Advanced games', 'advanced-games.html', '')
+          : link('🔒 Advanced games (Max plan): upgrade', 'upgrade.html', '')
       ])
     ];
     var weeks = [];
