@@ -183,7 +183,7 @@
     stop();
     var sid = (data.student && data.student.studentId) || 'me';
     var key = PFX + sid + ':' + data.paper.paperId + (data.attempt ? ':' + data.attempt : '');
-    var d = lsGet(key) || { started: 0, ans: {}, steps: {}, pick: {}, tab: 'A', pending: false };
+    var d = lsGet(key) || { started: 0, ans: {}, steps: {}, pick: {}, pending: false };
     S = { data: data, paper: data.paper, hooks: hooks, mount: mount, key: key, d: d };
     S.online = function () { if (S && S.d.pending) submit(true); };
     global.addEventListener('online', S.online);
@@ -285,17 +285,53 @@
     });
     return { a: a, b: done.B, c: done.C };
   }
-  function tabsHtml() {
-    var c = counts();
-    return [['A', 'A · ' + c.a + '/' + total('A')], ['B', 'B · ' + c.b + '/' + total('B')], ['C', 'C · ' + c.c + '/' + total('C')]].map(function (t) {
-      return '<button type="button" role="tab" aria-selected="' + (S.d.tab === t[0]) + '" data-tab="' + t[0] + '">Section ' + t[1] + '</button>';
-    }).join('');
-  }
-  function paintPanel(keep) {
-    var y = window.scrollY;
-    S.mount.querySelector('#fbm-panel').innerHTML = S.d.tab === 'A' ? panelA() : panelPairs(S.d.tab);
-    S.mount.querySelector('.fbm-tabs').innerHTML = tabsHtml();
+  // Sections A, B and C sit one under another. Only the section that changed is redrawn.
+  function paintPanel(keep, only) {
+    var y = window.scrollY, c = counts(), done = { A: c.a, B: c.b, C: c.c };
+    ['A', 'B', 'C'].forEach(function (k) {
+      var box = S.mount.querySelector('[data-sec="' + k + '"]');
+      if ((only && only !== k) || !total(k)) return;
+      var shut = !!(S.d.min && S.d.min[k]);
+      box.className = 'fbm-sec' + (shut ? ' is-shut' : '');
+      box.innerHTML = '<button type="button" class="fbm-sec__head" data-min="' + k + '" aria-expanded="' + !shut + '">' +
+        '<span>Section ' + k + ' \u00b7 ' + done[k] + '/' + total(k) + ' done</span><span>' + (shut ? 'Open \u25bc' : 'Minimize \u25b2') + '</span></button>' +
+        (shut ? '' : (k === 'A' ? panelA() : panelPairs(k)) +
+          '<button type="button" class="btn btn--secondary fbm-big" data-min="' + k + '">Minimize Section ' + k + ' \u25b2</button>');
+    });
     if (keep) window.scrollTo(0, y);
+  }
+  // Shop-shutter effect over the part of the card that is on screen: down = closing, up = opening.
+  function shutter(box, down, done) {
+    var bar = S.mount.querySelector('.fbm-bar').getBoundingClientRect(), r = box.getBoundingClientRect();
+    var top = Math.max(r.top, bar.bottom), h = Math.min(r.bottom, window.innerHeight) - top;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || h < 40 || !box.animate) { done(); return; }
+    var wrap = document.createElement('div'), door = document.createElement('div');
+    wrap.className = 'fbm-shutter';
+    wrap.style.cssText = 'top:' + top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + h + 'px';
+    wrap.appendChild(door);
+    document.body.appendChild(wrap);
+    var up = 'translateY(-100%)', flat = 'translateY(0)', finished = false;
+    function end() { if (finished) return; finished = true; wrap.remove(); done(); }
+    door.animate([{ transform: down ? up : flat }, { transform: down ? flat : up }], { duration: 450, easing: 'ease-in-out', fill: 'forwards' }).onfinish = end;
+    setTimeout(end, 700); // in case the finish event never comes (tab in background)
+  }
+  // Close or open one section card, then keep its heading in view below the timer bar.
+  function toggleSec(k) {
+    if (S.moving) return;
+    var session = S, box = S.mount.querySelector('[data-sec="' + k + '"]');
+    S.d.min = S.d.min || {};
+    var closing = !S.d.min[k];
+    function redraw() {
+      session.d.min[k] = closing;
+      save();
+      paintPanel(false, k);
+      var over = box.getBoundingClientRect().top - session.mount.querySelector('.fbm-bar').getBoundingClientRect().bottom - 8;
+      if (over < 0) window.scrollBy(0, over);
+    }
+    S.moving = true;
+    if (closing) shutter(box, true, function () { session.moving = false; if (S === session) redraw(); });
+    else { redraw(); shutter(box, false, function () { session.moving = false; }); }
   }
   function clock() {
     if (!S) return;
@@ -311,7 +347,7 @@
     S.mount.innerHTML = '<div class="bb-paper-sheet fbm">' +
       '<div class="fbm-bar"><button type="button" class="btn btn--tertiary btn--sm" data-act="exit">‹ Exit</button><span id="fbm-clock" role="timer"></span>' +
       '<button type="button" class="btn btn--primary btn--sm" data-act="submit">Submit</button></div>' +
-      '<div class="fbm-tabs" role="tablist"></div><div id="fbm-panel"></div>' +
+      '<div data-sec="A"></div><div data-sec="B"></div><div data-sec="C"></div>' +
       '<button type="button" class="btn btn--primary fbm-big" data-act="submit">Submit paper</button></div>';
     S.mount.onclick = onClick;
     // keep the timer bar just below the app's own sticky header
@@ -327,27 +363,29 @@
   }
   function onClick(e) {
     var b = e.target.closest('button'); if (!b || !S) return;
-    if (S.d.pending && b.dataset.act !== 'exit' && b.dataset.act !== 'submit' && !b.dataset.tab) return; // time is up / waiting to send
+    if (S.d.pending && b.dataset.act !== 'exit' && b.dataset.act !== 'submit' && !b.dataset.min) return; // time is up / waiting to send
     if (b.dataset.act === 'exit') { var h = S.hooks; save(); stop(); h.onBack(); return; }
     if (b.dataset.act === 'submit') { submit(false); return; }
-    if (b.dataset.tab) { S.d.tab = b.dataset.tab; save(); paintPanel(); window.scrollTo(0, 0); return; }
+    if (b.dataset.min) { toggleSec(b.dataset.min); return; }
+    var sec = b.closest('[data-sec]');
+    sec = sec && sec.getAttribute('data-sec');
     if (b.dataset.mcq) {
       var q = b.dataset.mcq;
       if (String(S.d.ans[q]) === b.dataset.i) delete S.d.ans[q]; else S.d.ans[q] = Number(b.dataset.i);
-      save(); paintPanel(true); return;
+      save(); paintPanel(true, sec); return;
     }
-    if (b.dataset.pick) { S.d.pick[b.dataset.pick] = b.dataset.alt; save(); paintPanel(true); return; }
+    if (b.dataset.pick) { S.d.pick[b.dataset.pick] = b.dataset.alt; save(); paintPanel(true, sec); return; }
     if (b.dataset.op) {
       var box = b.closest('.fbm-steps'), qid = box.dataset.qid;
       var question = S.paper.questions.filter(function (x) { return x.qId === qid; })[0];
       var st = stepsState(question), li = b.closest('li'), id = li && li.dataset.sid, op = b.dataset.op;
       var i = st.order.indexOf(id);
-      if (op === 'clear') { delete S.d.steps[qid]; save(); paintPanel(true); return; }
+      if (op === 'clear') { delete S.d.steps[qid]; save(); paintPanel(true, sec); return; }
       if (op === 'up' && i > 0) st.order.splice(i - 1, 0, st.order.splice(i, 1)[0]);
       if (op === 'down' && i >= 0 && i < st.order.length - 1) st.order.splice(i + 1, 0, st.order.splice(i, 1)[0]);
       if (op === 'del' && i >= 0) { st.order.splice(i, 1); st.removed.push(id); }
       if (op === 'restore') { st.removed.splice(st.removed.indexOf(id), 1); st.order.push(id); }
-      st.touched = true; S.d.steps[qid] = st; save(); paintPanel(true);
+      st.touched = true; S.d.steps[qid] = st; save(); paintPanel(true, sec);
     }
   }
 
