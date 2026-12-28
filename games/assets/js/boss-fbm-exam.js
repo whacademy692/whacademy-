@@ -1,5 +1,5 @@
 /**
- * boss-fbm-exam.js — Federal (FBISE) HSSC Maths board-pattern Boss paper, and the Courses week test
+ * boss-fbm-exam.js — Federal (FBISE) Maths board-pattern Boss paper (Class 9 and 11), and the Courses week test
  * (timing.variant 'week': 30 marks, no OR choice, can be retaken; the caller passes hooks.submit).
  * Section A MCQs (straight + scenario), Sections B/C "A OR B" arrange-the-steps.
  * 3-hour wall-clock timer, device autosave, one submit. Answer keys and solutions
@@ -21,6 +21,20 @@
   function total(section) { // questions of a section (an OR pair counts once)
     if (section === 'A') return S.paper.questions.filter(function (q) { return q.type === 'mcq'; }).length;
     return pairs(S.paper.questions, section).length;
+  }
+  function secMarks(qs, section) {
+    if (section === 'A') return altMarks(qs.filter(function (q) { return q.type === 'mcq'; }));
+    return pairs(qs, section).reduce(function (a, p) { return a + altMarks(p.alts.A); }, 0);
+  }
+  function patternRows() {
+    var qs = S.paper.questions, mcq = total('A'), scen = qs.filter(function (q) { return q.type === 'mcq' && q.split; }).length * 4;
+    function row(k, what) { return '<tr><td>' + k + '</td><td>' + what + '</td><td>' + secMarks(qs, k) + '</td></tr>'; }
+    function subj(k, word) {
+      var list = pairs(qs, k), each = list.length ? altMarks(list[0].alts.A) : 0;
+      return row(k, list.length + ' ' + word + ' questions, each with an OR choice (' + each + ' each)');
+    }
+    var one = (qs.filter(function (q) { return q.type === 'mcq'; })[0] || {}).marks;
+    return row('A', (mcq - scen) + ' MCQs + ' + scen + ' scenario MCQs (' + one + ' each)') + subj('B', 'short') + subj('C', 'long') + '</table>';
   }
   function duration() { return isWeek(S.paper) ? mins() + ' minutes' : '3 hours'; }
   function chosen(p, key) { return S.d.pick[key] || (p.alts.B.length ? '' : 'A'); }
@@ -86,12 +100,58 @@
     }).join('');
     return '<figure class="fbm-fig fbm-fig--plot"><svg viewBox="0 0 340 230" role="img" aria-label="Graph">' + g + curves + '</svg></figure>';
   }
+  /* [[table:h1|h2;a|b]]  [[venn:onlyA;both;onlyB;outside]]  [[map:x,y,Name;...]]  [[cuboids:l,b,h;L,B,H]] */
+  function tex(v) { return window.MathText ? MathText.toHtml(v) : esc(v); }
+  function table(spec) {
+    return '<table class="fbm-pattern">' + spec.split(';').map(function (r, i) {
+      var t = i ? 'td' : 'th';
+      return '<tr>' + r.split('|').map(function (c) { return '<' + t + '>' + tex(c) + '</' + t + '>'; }).join('') + '</tr>';
+    }).join('') + '</table>';
+  }
+  function fig(w, h, label, body) { return '<figure class="fbm-fig fbm-fig--plot"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + label + '">' + body + '</svg></figure>'; }
+  function txt(x, y, v, anchor) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="14" fill="#0f172a">' + esc(v) + '</text>'; }
+  function venn(spec) {
+    var v = spec.split(';');
+    return fig(340, 220, 'Venn diagram of sets A and B',
+      '<rect x="8" y="8" width="324" height="204" fill="none" stroke="#334155"/>' +
+      '<circle cx="130" cy="108" r="80" fill="none" stroke="#4f46e5" stroke-width="2"/><circle cx="210" cy="108" r="80" fill="none" stroke="#db2777" stroke-width="2"/>' +
+      txt(92, 48, 'A') + txt(248, 48, 'B') + txt(24, 28, 'U') +
+      txt(90, 112, v[0] || '') + txt(170, 112, v[1] || '') + txt(250, 112, v[2] || '') + txt(170, 204, v[3] || ''));
+  }
+  function map(spec) {
+    var pts = spec.split(';').map(function (p) { var a = p.split(','); return { x: Number(a[0]), y: Number(a[1]), l: a[2] || '' }; })
+      .filter(function (p) { return isFinite(p.x) && isFinite(p.y); });
+    if (!pts.length) return '';
+    var n = Math.ceil(Math.max.apply(null, pts.map(function (p) { return Math.max(p.x, p.y); }))) + 1, u = 280 / n, g = '', i;
+    for (i = 0; i <= n; i++) {
+      g += '<path class="fbm-grid" d="M' + (30 + i * u) + ' 20V300M30 ' + (300 - i * u) + 'H310"/>';
+      if (n <= 14 || i % 2 === 0) g += '<text class="fbm-tick" x="' + (30 + i * u) + '" y="315" text-anchor="middle">' + i + '</text><text class="fbm-tick" x="24" y="' + (304 - i * u) + '" text-anchor="end">' + i + '</text>';
+    }
+    pts.forEach(function (p) {
+      var x = 30 + p.x * u, y = 300 - p.y * u;
+      g += '<circle class="fbm-dot fbm-c0" cx="' + x + '" cy="' + y + '" r="4"/>' + txt(x + (p.x > n / 2 ? -7 : 7), y + (p.x > n / 2 ? 18 : -7), p.l + ' (' + p.x + ', ' + p.y + ')', p.x > n / 2 ? 'end' : 'start');
+    });
+    return fig(340, 330, 'Map on a coordinate grid', g);
+  }
+  function cuboids(spec) {
+    var list = spec.split(';').map(function (p) { return p.split(','); });
+    function box(x, y, w, h, d, v) {
+      var o = d * 0.6;
+      return '<g fill="#e0e7ff" stroke="#3730a3"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/>' +
+        '<path d="M' + x + ' ' + y + 'l' + o + ' ' + (-o) + 'h' + w + 'l' + (-o) + ' ' + o + 'Z"/><path d="M' + (x + w) + ' ' + y + 'l' + o + ' ' + (-o) + 'v' + h + 'l' + (-o) + ' ' + o + 'Z"/></g>' +
+        txt(x + w / 2, y + h + 17, v[0]) + txt(x + w + o / 2 + 8, y + h - o / 2 + 8, v[1], 'start') + txt(x - 6, y + h / 2 + 4, v[2], 'end');
+    }
+    var a = list[0] || [], b = list[1] || [];
+    return fig(360, 210, 'Two similar cuboids', box(52, 90, 70, 60, 35, a) + box(192, 60, 105, 90, 52, b));
+  }
   function html(t) {
-    return String(t == null ? '' : t).split(/(\[\[(?:argand|plot):[^\]]*\]\])/).map(function (part) {
+    return String(t == null ? '' : t).split(/(\[\[(?:argand|plot|table|venn|map|cuboids):[^\]]*\]\])/).map(function (part) {
       var f = /^\[\[argand:([^\]]*)\]\]$/.exec(part);
       if (f) return figure(f[1]);
       f = /^\[\[plot:([^\]]*)\]\]$/.exec(part);
       if (f) return plot(f[1]);
+      f = /^\[\[(table|venn|map|cuboids):([^\]]*)\]\]$/.exec(part);
+      if (f) return { table: table, venn: venn, map: map, cuboids: cuboids }[f[1]](f[2]);
       return window.MathText ? MathText.toHtml(part) : esc(part);
     }).join('');
   }
@@ -142,9 +202,7 @@
       '<table class="fbm-pattern"><tr><th>Section</th><th>Questions</th><th>Marks</th></tr>' +
       (isWeek(S.paper)
         ? '<tr><td>A</td><td>16 MCQs (1 each)</td><td>16</td></tr><tr><td>B</td><td>4 short questions (2 each)</td><td>8</td></tr><tr><td>C</td><td>1 long question</td><td>6</td></tr></table>'
-        : '<tr><td>A</td><td>40 MCQs + 24 scenario MCQs (0.75 each)</td><td>48</td></tr>' +
-          '<tr><td>B</td><td>7 short questions, each with an OR choice (4 each)</td><td>28</td></tr>' +
-          '<tr><td>C</td><td>3 long questions, each with an OR choice (8 each)</td><td>24</td></tr></table>') +
+        : patternRows()) +
       '<ul class="fbm-rules"><li><b>Time: ' + duration() + '.</b> The clock keeps running even if you close the app. At 0:00 the paper is submitted automatically.</li>' +
       '<li>Sections B and C: ' + (isWeek(S.paper) ? '' : 'choose ONE question of each OR pair. ') + 'Delete the wrong or extra steps, then put the correct steps in order.</li>' +
       '<li>A correct step in the correct order earns marks. Every wrong step you leave in cuts marks at the same rate.</li>' +
@@ -334,7 +392,7 @@
   function renderResult(sub, paper, mount, hooks) {
     if (isWeek(paper)) return renderWeekResult(sub, paper, mount, hooks);
     var by = {}; (sub.items || []).forEach(function (it) { by[it.qId] = it; });
-    var sec = { A: [0, 48], B: [0, 28], C: [0, 24] };
+    var sec = { A: [0, secMarks(paper.questions, 'A')], B: [0, secMarks(paper.questions, 'B')], C: [0, secMarks(paper.questions, 'C')] };
     paper.questions.forEach(function (q) { var it = by[q.qId]; if (it && it.awardedMarks != null && sec[q.section]) sec[q.section][0] += Number(it.awardedMarks); });
     var head = '<div class="bb-paper-sheet fbm"><button type="button" class="btn btn--tertiary btn--sm" data-act="back">‹ Back to Arena</button>' +
       '<h2 class="fbm-title">' + esc(paper.title) + '</h2>';
