@@ -200,8 +200,10 @@
     var complete = all.done === all.total;
     out.push(el('div', { class: 'co-up' }, [
       el('h3', { text: 'Chapter Boss Battle' }),
-      el('p', { text: (complete || plan === 'Basic') ? 'Take the chapter paper when you are ready.' : 'Finish every step of this chapter first. Then take the Easy, Medium and Hard papers.' }),
-      (complete || plan === 'Basic') ? link('Go to Boss Battle', 'boss-battle.html', 'co-btn--go') : null
+      el('p', { text: plan === 'Basic' ? 'Take the Easy paper when you are ready.'
+        : complete ? 'Your Easy, Medium and Hard papers are open.'
+        : 'The Easy paper is open now. Finish every step of this chapter to open the Medium and Hard papers.' }),
+      link('Go to Boss Battle', 'boss-battle.html', 'co-btn--go')
     ]));
     return out;
   }
