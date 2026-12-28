@@ -6134,6 +6134,2982 @@ window.WHA_COURSES = {
       ]
      }
     ]
+   },
+   "phys": {
+    "name": "Physics",
+    "code": "PHYS",
+    "chapters": [
+     {
+      "n": 1,
+      "title": "Physical Quantities and Measurement",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/physical_quantities_and_measurement",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "1.1 INTRODUCTION TO PHYSICS, 1.2 PHYSICAL AND NON-PHYSICAL QUANTITIES, 1.3 INTERNATIONAL SYSTEM OF UNITS (SI) + Experiments",
+        "video": null,
+        "read": [
+         {
+          "label": "1.1 INTRODUCTION TO PHYSICS",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-1"
+         },
+         {
+          "label": "1.2 PHYSICAL AND NON-PHYSICAL QUANTITIES",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-2"
+         },
+         {
+          "label": "1.3 INTERNATIONAL SYSTEM OF UNITS (SI)",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-3"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c1-vernier-lc-explorer",
+          "label": "Lab 1: Why the vernier works"
+         },
+         {
+          "id": "g9-phys-c1-zero-error-doctor",
+          "label": "Lab 2: Zero error doctor"
+         },
+         {
+          "id": "g9-phys-c1-sci-notation",
+          "label": "Lab 3: Hop the decimal point"
+         },
+         {
+          "id": "g9-phys-c1-prefix-ladder",
+          "label": "Lab 4: Prefix ladder"
+         },
+         {
+          "id": "g9-phys-c1-exp-rule-book",
+          "label": "Experiment 1: Measure a notebook with a worn rule"
+         },
+         {
+          "id": "g9-phys-c1-exp-tape-table",
+          "label": "Experiment 2: Tape a table and find its area"
+         },
+         {
+          "id": "g9-phys-c1-exp-vernier-sphere",
+          "label": "Experiment 3: Sphere diameter with vernier (positive zero error)"
+         },
+         {
+          "id": "g9-phys-c1-exp-vernier-beaker",
+          "label": "Experiment 4: Beaker: inner diameter, depth, volume"
+         },
+         {
+          "id": "g9-phys-c1-exp-screw-wire",
+          "label": "Experiment 5: Wire diameter with a screw gauge"
+         },
+         {
+          "id": "g9-phys-c1-exp-screw-paper",
+          "label": "Experiment 6: One sheet of paper from fifty"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "1.4 SCIENTIFIC NOTATION (STANDARD FORM), 1.5 PREFIXES, 1.6 SCALARS AND VECTORS + Experiments",
+        "video": null,
+        "read": [
+         {
+          "label": "1.4 SCIENTIFIC NOTATION (STANDARD FORM)",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-4"
+         },
+         {
+          "label": "1.5 PREFIXES",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-5"
+         },
+         {
+          "label": "1.6 SCALARS AND VECTORS",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-6"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c1-vector-walk",
+          "label": "Lab 5: Walk the vectors"
+         },
+         {
+          "id": "g9-phys-c1-darts-precision",
+          "label": "Lab 6: Precision and accuracy range"
+         },
+         {
+          "id": "g9-phys-c1-error-detective",
+          "label": "Lab 7: Which error is it?"
+         },
+         {
+          "id": "g9-phys-c1-exp-balance-stone",
+          "label": "Experiment 7: Weigh a stone on a beam balance"
+         },
+         {
+          "id": "g9-phys-c1-exp-balance-water",
+          "label": "Experiment 8: Mass of water by taring"
+         },
+         {
+          "id": "g9-phys-c1-exp-cyl-liquid",
+          "label": "Experiment 9: Read a measuring cylinder"
+         },
+         {
+          "id": "g9-phys-c1-exp-cyl-stone",
+          "label": "Experiment 10: Volume of a stone by displacement"
+         },
+         {
+          "id": "g9-phys-c1-exp-pendulum",
+          "label": "Experiment 11: Time period of a pendulum"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "1.6A ESTIMATION AND AVERAGE (SLO A-11, A-15), 1.7 MEASURING INSTRUMENTS, 1.7X PRACTICAL LAB: 12 EXPERIMENTS WITH REAL MEASUREMENTS + Experiments, Multiple choice, Short questions",
+        "video": null,
+        "read": [
+         {
+          "label": "1.6A ESTIMATION AND AVERAGE (SLO A-11, A-15)",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-6a"
+         },
+         {
+          "label": "1.7 MEASURING INSTRUMENTS",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-7"
+         },
+         {
+          "label": "1.7X PRACTICAL LAB: 12 EXPERIMENTS WITH REAL MEASUREMENTS",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-7x"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c1-sigfig-machine",
+          "label": "Lab 8: Significant figures and rounding machine"
+         },
+         {
+          "id": "g9-phys-c1-least-count-anyscale",
+          "label": "Lab 9: Find the least count of any scale"
+         },
+         {
+          "id": "g9-phys-c1-estimate-then-measure",
+          "label": "Lab 10: Estimate, then measure"
+         },
+         {
+          "id": "g9-phys-c1-exp-reaction",
+          "label": "Experiment 12: Catch the falling ruler"
+         },
+         {
+          "id": "g9-phys-c1-ex-mcq",
+          "label": "MCQs"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-1",
+          "label": "Short 1"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-2",
+          "label": "Short 2"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-3",
+          "label": "Short 3"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-4",
+          "label": "Short 4"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-5",
+          "label": "Short 5"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-6",
+          "label": "Short 6"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-7",
+          "label": "Short 7"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-8",
+          "label": "Short 8"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-9",
+          "label": "Short 9"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "1.8 ERRORS, 1.9 PRECISION AND ACCURACY, 1.10 SIGNIFICANT FIGURES + Short questions, Long questions",
+        "video": null,
+        "read": [
+         {
+          "label": "1.8 ERRORS",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-8"
+         },
+         {
+          "label": "1.9 PRECISION AND ACCURACY",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-9"
+         },
+         {
+          "label": "1.10 SIGNIFICANT FIGURES",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-10"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c1-d1",
+          "label": "Derivation 1: Resultant of two perpendicular vectors"
+         },
+         {
+          "id": "g9-phys-c1-d2",
+          "label": "Derivation 2: Least count of a vernier calliper"
+         },
+         {
+          "id": "g9-phys-c1-d3",
+          "label": "Derivation 3: Why \"MSR + VC × L.C.\" works"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-10",
+          "label": "Short 10"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-11",
+          "label": "Short 11"
+         },
+         {
+          "id": "g9-phys-c1-ex-short-12",
+          "label": "Short 12"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-1",
+          "label": "Long 1"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-2",
+          "label": "Long 2"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-3",
+          "label": "Long 3"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-4",
+          "label": "Long 4"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-5",
+          "label": "Long 5"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-6",
+          "label": "Long 6"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-7",
+          "label": "Long 7"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-8",
+          "label": "Long 8"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Summary, Key points and formula sheet + Long questions, Numericals",
+        "video": null,
+        "read": [
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-summary"
+         },
+         {
+          "label": "Key points and formula sheet",
+          "href": "../notes/class-9/physics/physical-quantities.html#s-formulas"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c1-d4",
+          "label": "Derivation 4: Least count of a screw gauge"
+         },
+         {
+          "id": "g9-phys-c1-d5",
+          "label": "Derivation 5: Volume by displacement"
+         },
+         {
+          "id": "g9-phys-c1-d6",
+          "label": "Derivation 6: Why time many oscillations"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-9",
+          "label": "Long 9"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-10",
+          "label": "Long 10"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-11",
+          "label": "Long 11"
+         },
+         {
+          "id": "g9-phys-c1-ex-long-12",
+          "label": "Long 12"
+         },
+         {
+          "id": "g9-phys-c1-ex-num-1",
+          "label": "Numerical 1"
+         },
+         {
+          "id": "g9-phys-c1-ex-num-2",
+          "label": "Numerical 2"
+         },
+         {
+          "id": "g9-phys-c1-ex-num-3",
+          "label": "Numerical 3"
+         },
+         {
+          "id": "g9-phys-c1-ex-num-4",
+          "label": "Numerical 4"
+         },
+         {
+          "id": "g9-phys-c1-ex-num-5",
+          "label": "Numerical 5"
+         },
+         {
+          "id": "g9-phys-c1-ex-num-6",
+          "label": "Numerical 6"
+         },
+         {
+          "id": "g9-phys-c1-ex-num-7",
+          "label": "Numerical 7"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "title": "Kinematics",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/kinematics",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "2.0 Prerequisites, 2.1 Rest And Motion + Worked examples, Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "2.0 Prerequisites",
+          "href": "../notes/class-9/physics/kinematics.html#s2-0"
+         },
+         {
+          "label": "2.1 Rest And Motion",
+          "href": "../notes/class-9/physics/kinematics.html#s2-1"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c2-relative",
+          "label": "Lab 1: Who is moving?"
+         },
+         {
+          "id": "g9-phys-c2-path",
+          "label": "Lab 2: Path versus arrow"
+         },
+         {
+          "id": "g9-phys-c2-speedo",
+          "label": "Lab 3: Average and instantaneous speed"
+         },
+         {
+          "id": "g9-phys-c2-we-2-1",
+          "label": "Example 2.1: Reaction time of a batsman"
+         },
+         {
+          "id": "g9-phys-c2-we-2-2",
+          "label": "Example 2.2: Maglev train"
+         },
+         {
+          "id": "g9-phys-c2-we-2-3",
+          "label": "Example 2.3: Velocity of a car"
+         },
+         {
+          "id": "g9-phys-c2-we-2-4",
+          "label": "Example 2.4: Cheetah"
+         },
+         {
+          "id": "g9-phys-c2-we-2-5",
+          "label": "Example 2.5 (gravity): Dropped block"
+         },
+         {
+          "id": "g9-phys-c2-we-2-5g",
+          "label": "Example 2.5 (graph): Peshawar to Islamabad"
+         },
+         {
+          "id": "g9-phys-c2-we-2-6",
+          "label": "Example 2.6: Speed up, cruise, stop"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-01",
+          "label": "MCQ 1"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-02",
+          "label": "MCQ 2"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "2.2 Distance And Displacement, 2.3 Speed And Velocity + Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "2.2 Distance And Displacement",
+          "href": "../notes/class-9/physics/kinematics.html#s2-2"
+         },
+         {
+          "label": "2.3 Speed And Velocity",
+          "href": "../notes/class-9/physics/kinematics.html#s2-3"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c2-gaps",
+          "label": "Lab 4: Uniform or variable speed"
+         },
+         {
+          "id": "g9-phys-c2-orbit",
+          "label": "Lab 5: Same speed, new velocity"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-03",
+          "label": "MCQ 3"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-04",
+          "label": "MCQ 4"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-05",
+          "label": "MCQ 5"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-06",
+          "label": "MCQ 6"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-07",
+          "label": "MCQ 7"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-08",
+          "label": "MCQ 8"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-09",
+          "label": "MCQ 9"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-10",
+          "label": "MCQ 10"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-11",
+          "label": "MCQ 11"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "2.4 Acceleration, 2.5 Motion Due To Gravity + Multiple choice questions, Short questions",
+        "video": null,
+        "read": [
+         {
+          "label": "2.4 Acceleration",
+          "href": "../notes/class-9/physics/kinematics.html#s2-4"
+         },
+         {
+          "label": "2.5 Motion Due To Gravity",
+          "href": "../notes/class-9/physics/kinematics.html#s2-5"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c2-acc-arrow",
+          "label": "Lab 6: Which way is the acceleration?"
+         },
+         {
+          "id": "g9-phys-c2-fall",
+          "label": "Lab 7: Coin and paper"
+         },
+         {
+          "id": "g9-phys-c2-throw",
+          "label": "Lab 8: Ball thrown up, with its graph"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-12",
+          "label": "MCQ 12"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-13",
+          "label": "MCQ 13"
+         },
+         {
+          "id": "g9-phys-c2-ex-mcq-14",
+          "label": "MCQ 14"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-01",
+          "label": "Short Q1"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-02",
+          "label": "Short Q2"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-03",
+          "label": "Short Q3"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-04",
+          "label": "Short Q4"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-05",
+          "label": "Short Q5"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-06",
+          "label": "Short Q6"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "2.6 Graphical Analysis Of Motion, Summary + Short questions, Long questions",
+        "video": null,
+        "read": [
+         {
+          "label": "2.6 Graphical Analysis Of Motion",
+          "href": "../notes/class-9/physics/kinematics.html#s2-6"
+         },
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/kinematics.html#s-summary"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c2-st-lab",
+          "label": "Lab 9: Distance-time graph lab"
+         },
+         {
+          "id": "g9-phys-c2-vt-slope",
+          "label": "Lab 10: Speed-time slope lab"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-07",
+          "label": "Short Q7"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-08",
+          "label": "Short Q8"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-09",
+          "label": "Short Q9"
+         },
+         {
+          "id": "g9-phys-c2-ex-sq-10",
+          "label": "Short Q10"
+         },
+         {
+          "id": "g9-phys-c2-ex-lq-01",
+          "label": "Long Q1"
+         },
+         {
+          "id": "g9-phys-c2-ex-lq-02",
+          "label": "Long Q2"
+         },
+         {
+          "id": "g9-phys-c2-ex-lq-03",
+          "label": "Long Q3"
+         },
+         {
+          "id": "g9-phys-c2-ex-lq-04",
+          "label": "Long Q4"
+         },
+         {
+          "id": "g9-phys-c2-ex-lq-05",
+          "label": "Long Q5"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Key points and formula sheet + Long questions, Numerical problems",
+        "video": null,
+        "read": [
+         {
+          "label": "Key points and formula sheet",
+          "href": "../notes/class-9/physics/kinematics.html#s-formulas"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c2-area-fill",
+          "label": "Lab 11: Area under the graph is distance"
+         },
+         {
+          "id": "g9-phys-c2-match",
+          "label": "Lab 12: Story to graph game"
+         },
+         {
+          "id": "g9-phys-c2-ex-lq-06",
+          "label": "Long Q6"
+         },
+         {
+          "id": "g9-phys-c2-ex-lq-07",
+          "label": "Long Q7"
+         },
+         {
+          "id": "g9-phys-c2-ex-lq-08",
+          "label": "Long Q8"
+         },
+         {
+          "id": "g9-phys-c2-ex-np-01",
+          "label": "Numerical 1"
+         },
+         {
+          "id": "g9-phys-c2-ex-np-02",
+          "label": "Numerical 2"
+         },
+         {
+          "id": "g9-phys-c2-ex-np-03",
+          "label": "Numerical 3"
+         },
+         {
+          "id": "g9-phys-c2-ex-np-04",
+          "label": "Numerical 4"
+         },
+         {
+          "id": "g9-phys-c2-ex-np-05",
+          "label": "Numerical 5"
+         },
+         {
+          "id": "g9-phys-c2-ex-np-06",
+          "label": "Numerical 6"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "title": "Dynamics - I",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/dynamics_1",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "3.0 Before You Start, 3.1 Force + Worked examples, Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "3.0 Before You Start",
+          "href": "../notes/class-9/physics/dynamics-1.html#sec-5"
+         },
+         {
+          "label": "3.1 Force",
+          "href": "../notes/class-9/physics/dynamics-1.html#sec-6"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c3-fma",
+          "label": "A1: F = ma lab"
+         },
+         {
+          "id": "g9-phys-c3-resultant",
+          "label": "A2: Force adder"
+         },
+         {
+          "id": "g9-phys-c3-bus",
+          "label": "A3: Bus inertia"
+         },
+         {
+          "id": "g9-phys-c3-pairs",
+          "label": "A4: Find the partner"
+         },
+         {
+          "id": "g9-phys-c3-ex-planet",
+          "label": "Unknown planet: Example: unknown planet"
+         },
+         {
+          "id": "g9-phys-c3-ex-3-1",
+          "label": "Ex 3.1: Example 3.1: bus and car"
+         },
+         {
+          "id": "g9-phys-c3-ex-3-2",
+          "label": "Ex 3.2: Example 3.2: school bag"
+         },
+         {
+          "id": "g9-phys-c3-ex-3-4",
+          "label": "Ex 3.4: Example 3.4: golf ball"
+         },
+         {
+          "id": "g9-phys-c3-ex-3-5",
+          "label": "Ex 3.5: Example 3.5: harder to stop"
+         },
+         {
+          "id": "g9-phys-c3-ex-3-6",
+          "label": "Ex 3.6: Example 3.6: rifle recoil"
+         },
+         {
+          "id": "g9-phys-c3-mcq-1",
+          "label": "MCQ 1"
+         },
+         {
+          "id": "g9-phys-c3-mcq-2",
+          "label": "MCQ 2"
+         },
+         {
+          "id": "g9-phys-c3-mcq-3",
+          "label": "MCQ 3"
+         },
+         {
+          "id": "g9-phys-c3-mcq-4",
+          "label": "MCQ 4"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "3.2 Newton's Laws of Motion, 3.3 Mass and Weight + Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "3.2 Newton's Laws of Motion",
+          "href": "../notes/class-9/physics/dynamics-1.html#sec-7"
+         },
+         {
+          "label": "3.3 Mass and Weight",
+          "href": "../notes/class-9/physics/dynamics-1.html#sec-8"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c3-weigh",
+          "label": "A5: Weigh it anywhere"
+         },
+         {
+          "id": "g9-phys-c3-lift",
+          "label": "A6: Lift scale"
+         },
+         {
+          "id": "g9-phys-c3-impulse",
+          "label": "A7: Soft catch"
+         },
+         {
+          "id": "g9-phys-c3-recoil",
+          "label": "A8: Recoil"
+         },
+         {
+          "id": "g9-phys-c3-mcq-5",
+          "label": "MCQ 5"
+         },
+         {
+          "id": "g9-phys-c3-mcq-6",
+          "label": "MCQ 6"
+         },
+         {
+          "id": "g9-phys-c3-mcq-7",
+          "label": "MCQ 7"
+         },
+         {
+          "id": "g9-phys-c3-mcq-8",
+          "label": "MCQ 8"
+         },
+         {
+          "id": "g9-phys-c3-mcq-9",
+          "label": "MCQ 9"
+         },
+         {
+          "id": "g9-phys-c3-mcq-10",
+          "label": "MCQ 10"
+         },
+         {
+          "id": "g9-phys-c3-mcq-12",
+          "label": "MCQ 12"
+         },
+         {
+          "id": "g9-phys-c3-mcq-13",
+          "label": "MCQ 13"
+         },
+         {
+          "id": "g9-phys-c3-mcq-14",
+          "label": "MCQ 14"
+         },
+         {
+          "id": "g9-phys-c3-mcq-15",
+          "label": "MCQ 15"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "3.4 Gravitational Field + Multiple choice questions, Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "3.4 Gravitational Field",
+          "href": "../notes/class-9/physics/dynamics-1.html#sec-9"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c3-collide",
+          "label": "A9: Trolley collisions"
+         },
+         {
+          "id": "g9-phys-c3-skydiver",
+          "label": "A10: Skydiver forces"
+         },
+         {
+          "id": "g9-phys-c3-d1",
+          "label": "D1: D1. Getting F=ma from the two proportions"
+         },
+         {
+          "id": "g9-phys-c3-d2",
+          "label": "D2: D2. First law as a special case of the second"
+         },
+         {
+          "id": "g9-phys-c3-mcq-16",
+          "label": "MCQ 16"
+         },
+         {
+          "id": "g9-phys-c3-s1",
+          "label": "Short Q1"
+         },
+         {
+          "id": "g9-phys-c3-s2",
+          "label": "Short Q2"
+         },
+         {
+          "id": "g9-phys-c3-s3",
+          "label": "Short Q3"
+         },
+         {
+          "id": "g9-phys-c3-s4",
+          "label": "Short Q4"
+         },
+         {
+          "id": "g9-phys-c3-s5",
+          "label": "Short Q5"
+         },
+         {
+          "id": "g9-phys-c3-s6",
+          "label": "Short Q6"
+         },
+         {
+          "id": "g9-phys-c3-s7",
+          "label": "Short Q7"
+         },
+         {
+          "id": "g9-phys-c3-s8",
+          "label": "Short Q8"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "3.5 Momentum, Summary + Short response questions, Long response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "3.5 Momentum",
+          "href": "../notes/class-9/physics/dynamics-1.html#sec-10"
+         },
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/dynamics-1.html#sec-12"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c3-d3",
+          "label": "D3: D3. Weight from the second law"
+         },
+         {
+          "id": "g9-phys-c3-d4",
+          "label": "D4: D4. Show that N s = kg m/s"
+         },
+         {
+          "id": "g9-phys-c3-d5",
+          "label": "D5: D5. Second law in terms of momentum"
+         },
+         {
+          "id": "g9-phys-c3-d6",
+          "label": "D6: D6. Impulse–momentum relation"
+         },
+         {
+          "id": "g9-phys-c3-s9",
+          "label": "Short Q9"
+         },
+         {
+          "id": "g9-phys-c3-s10",
+          "label": "Short Q10"
+         },
+         {
+          "id": "g9-phys-c3-l1",
+          "label": "Long Q1"
+         },
+         {
+          "id": "g9-phys-c3-l2",
+          "label": "Long Q2"
+         },
+         {
+          "id": "g9-phys-c3-l3",
+          "label": "Long Q3"
+         },
+         {
+          "id": "g9-phys-c3-l4",
+          "label": "Long Q4"
+         },
+         {
+          "id": "g9-phys-c3-l5",
+          "label": "Long Q5"
+         },
+         {
+          "id": "g9-phys-c3-l6",
+          "label": "Long Q6"
+         },
+         {
+          "id": "g9-phys-c3-l7",
+          "label": "Long Q7"
+         },
+         {
+          "id": "g9-phys-c3-l8",
+          "label": "Long Q8"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Key Points and Formula Sheet + Long response questions, Numerical problems",
+        "video": null,
+        "read": [
+         {
+          "label": "Key Points and Formula Sheet",
+          "href": "../notes/class-9/physics/dynamics-1.html#sec-17"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c3-d7",
+          "label": "D7: D7. From the second law"
+         },
+         {
+          "id": "g9-phys-c3-d8",
+          "label": "D8: D8. Two colliding bodies, from the third law"
+         },
+         {
+          "id": "g9-phys-c3-d9",
+          "label": "D9: D9. Recoil of a gun"
+         },
+         {
+          "id": "g9-phys-c3-l9",
+          "label": "Long Q9"
+         },
+         {
+          "id": "g9-phys-c3-l10",
+          "label": "Long Q10"
+         },
+         {
+          "id": "g9-phys-c3-l11",
+          "label": "Long Q11"
+         },
+         {
+          "id": "g9-phys-c3-l12",
+          "label": "Long Q12"
+         },
+         {
+          "id": "g9-phys-c3-l13",
+          "label": "Long Q13"
+         },
+         {
+          "id": "g9-phys-c3-np-1",
+          "label": "Numerical 1"
+         },
+         {
+          "id": "g9-phys-c3-np-2",
+          "label": "Numerical 2"
+         },
+         {
+          "id": "g9-phys-c3-np-3",
+          "label": "Numerical 3"
+         },
+         {
+          "id": "g9-phys-c3-np-4",
+          "label": "Numerical 4"
+         },
+         {
+          "id": "g9-phys-c3-np-5",
+          "label": "Numerical 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "title": "Dynamics - II",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/dynamics_2",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "4.0 Before You Start, 4.1 Forces On Bodies, 4.2 Moment Of A Force (Torque) + Worked examples, Derivations, Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "4.0 Before You Start",
+          "href": "../notes/class-9/physics/dynamics-2.html#s1"
+         },
+         {
+          "label": "4.1 Forces On Bodies",
+          "href": "../notes/class-9/physics/dynamics-2.html#s2"
+         },
+         {
+          "label": "4.2 Moment Of A Force (Torque)",
+          "href": "../notes/class-9/physics/dynamics-2.html#s3"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c4-parallel",
+          "label": "Lab 1: Like and unlike forces"
+         },
+         {
+          "id": "g9-phys-c4-door",
+          "label": "Lab 2: Push the door"
+         },
+         {
+          "id": "g9-phys-c4-hammer",
+          "label": "Lab 3: Thrown hammer and its centre of mass"
+         },
+         {
+          "id": "g9-phys-c4-we-1",
+          "label": "Example 4.1: Example 4.1 · Torque on a door"
+         },
+         {
+          "id": "g9-phys-c4-we-2",
+          "label": "Example 4.2: Example 4.2 · Seesaw"
+         },
+         {
+          "id": "g9-phys-c4-we-3",
+          "label": "Example 4.3: Example 4.3 · Hammer throw"
+         },
+         {
+          "id": "g9-phys-c4-we-4",
+          "label": "Example 4.4: Example 4.4 · Orbital speed of the Earth"
+         },
+         {
+          "id": "g9-phys-c4-d-1",
+          "label": "Derivation 1: Torque when the force makes an angle"
+         },
+         {
+          "id": "g9-phys-c4-d-2",
+          "label": "Derivation 2: Balancing distance on a seesaw"
+         },
+         {
+          "id": "g9-phys-c4-d-3",
+          "label": "Derivation 3: Acceleration of a falling body with drag"
+         },
+         {
+          "id": "g9-phys-c4-d-4",
+          "label": "Derivation 4: Centripetal acceleration a = v²/r"
+         },
+         {
+          "id": "g9-phys-c4-d-5",
+          "label": "Derivation 5: Average orbital speed"
+         },
+         {
+          "id": "g9-phys-c4-d-6",
+          "label": "Derivation 6: Orbital speed from gravity"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-01",
+          "label": "MCQ 1"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "4.3 Centre Of Mass And Centre Of Gravity, 4.4 Equilibrium + Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "4.3 Centre Of Mass And Centre Of Gravity",
+          "href": "../notes/class-9/physics/dynamics-2.html#s4"
+         },
+         {
+          "label": "4.4 Equilibrium",
+          "href": "../notes/class-9/physics/dynamics-2.html#s5"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c4-plumb",
+          "label": "Lab 4: Plumb-line lab"
+         },
+         {
+          "id": "g9-phys-c4-seesaw",
+          "label": "Lab 5: Balance the seesaw"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-02",
+          "label": "MCQ 2"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-03",
+          "label": "MCQ 3"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-04",
+          "label": "MCQ 4"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-05",
+          "label": "MCQ 5"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-06",
+          "label": "MCQ 6"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-07",
+          "label": "MCQ 7"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-08",
+          "label": "MCQ 8"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-09",
+          "label": "MCQ 9"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-10",
+          "label": "MCQ 10"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-11",
+          "label": "MCQ 11"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-12",
+          "label": "MCQ 12"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "4.5 Stability, 4.6 Friction, 4.7 Centripetal Force + Multiple choice questions, Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "4.5 Stability",
+          "href": "../notes/class-9/physics/dynamics-2.html#s6"
+         },
+         {
+          "label": "4.6 Friction",
+          "href": "../notes/class-9/physics/dynamics-2.html#s7"
+         },
+         {
+          "label": "4.7 Centripetal Force",
+          "href": "../notes/class-9/physics/dynamics-2.html#s8"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c4-states",
+          "label": "Lab 6: Three states of equilibrium"
+         },
+         {
+          "id": "g9-phys-c4-tilt",
+          "label": "Lab 7: When will it topple?"
+         },
+         {
+          "id": "g9-phys-c4-micro",
+          "label": "Lab 8: Rough surfaces close up"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-13",
+          "label": "MCQ 13"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-14",
+          "label": "MCQ 14"
+         },
+         {
+          "id": "g9-phys-c4-ex-mcq-15",
+          "label": "MCQ 15"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-01",
+          "label": "SQ 1"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-02",
+          "label": "SQ 2"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-03",
+          "label": "SQ 3"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-04",
+          "label": "SQ 4"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-05",
+          "label": "SQ 5"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-06",
+          "label": "SQ 6"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-07",
+          "label": "SQ 7"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "4.8 Orbital Motion, 4.9 Planetary Data + Short response questions, Comprehensive questions",
+        "video": null,
+        "read": [
+         {
+          "label": "4.8 Orbital Motion",
+          "href": "../notes/class-9/physics/dynamics-2.html#s9"
+         },
+         {
+          "label": "4.9 Planetary Data",
+          "href": "../notes/class-9/physics/dynamics-2.html#s10"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c4-fall",
+          "label": "Lab 9: Skydiver terminal velocity"
+         },
+         {
+          "id": "g9-phys-c4-circle",
+          "label": "Lab 10: Cut the string"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-08",
+          "label": "SQ 8"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-09",
+          "label": "SQ 9"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-10",
+          "label": "SQ 10"
+         },
+         {
+          "id": "g9-phys-c4-ex-sq-11",
+          "label": "SQ 11"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-01",
+          "label": "LQ 1"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-02",
+          "label": "LQ 2"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-03",
+          "label": "LQ 3"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-04",
+          "label": "LQ 4"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-05",
+          "label": "LQ 5"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-06",
+          "label": "LQ 6"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-07",
+          "label": "LQ 7"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Summary, Key Points And Formula Sheet + Comprehensive questions, Numerical problems",
+        "video": null,
+        "read": [
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/dynamics-2.html#s11"
+         },
+         {
+          "label": "Key Points And Formula Sheet",
+          "href": "../notes/class-9/physics/dynamics-2.html#s17"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c4-cannon",
+          "label": "Lab 11: Launch a satellite"
+         },
+         {
+          "id": "g9-phys-c4-orbits",
+          "label": "Lab 12: Planet race"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-08",
+          "label": "LQ 8"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-09",
+          "label": "LQ 9"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-10",
+          "label": "LQ 10"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-11",
+          "label": "LQ 11"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-12",
+          "label": "LQ 12"
+         },
+         {
+          "id": "g9-phys-c4-ex-lq-13",
+          "label": "LQ 13"
+         },
+         {
+          "id": "g9-phys-c4-ex-np-01",
+          "label": "NP 1"
+         },
+         {
+          "id": "g9-phys-c4-ex-np-02",
+          "label": "NP 2"
+         },
+         {
+          "id": "g9-phys-c4-ex-np-03",
+          "label": "NP 3"
+         },
+         {
+          "id": "g9-phys-c4-ex-np-04",
+          "label": "NP 4"
+         },
+         {
+          "id": "g9-phys-c4-ex-np-05",
+          "label": "NP 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "title": "Pressure and Deformation in Solids",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/pressure_and_deformation",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "5.0 Basics you need first, 5.1 Elasticity, 5.1.1 Hooke's law, 5.1.2 Applications of Hooke's law + Worked examples, Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "5.0 Basics you need first",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-5"
+         },
+         {
+          "label": "5.1 Elasticity",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-6"
+         },
+         {
+          "label": "5.1.1 Hooke's law",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-7"
+         },
+         {
+          "label": "5.1.2 Applications of Hooke's law",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-8"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c5-spring",
+          "label": "A1: Spring lab"
+         },
+         {
+          "id": "g9-phys-c5-stress",
+          "label": "A2: Stretch till it breaks"
+         },
+         {
+          "id": "g9-phys-c5-feet",
+          "label": "A3: Feet on the floor"
+         },
+         {
+          "id": "g9-phys-c5-blade",
+          "label": "A4: Sharp or blunt"
+         },
+         {
+          "id": "g9-phys-c5-ex-5-1",
+          "label": "Ex 5.1: Example 5.1: spring constant of a spring chair"
+         },
+         {
+          "id": "g9-phys-c5-ex-5-2",
+          "label": "Ex 5.2: Example 5.2: weight as pressure on the ground"
+         },
+         {
+          "id": "g9-phys-c5-ex-5-3",
+          "label": "Ex 5.3: Example 5.3: limits on submarine depth"
+         },
+         {
+          "id": "g9-phys-c5-ex-5-4",
+          "label": "Ex 5.4: Example 5.4: Pascal's principle"
+         },
+         {
+          "id": "g9-phys-c5-mcq-1",
+          "label": "MCQ 1"
+         },
+         {
+          "id": "g9-phys-c5-mcq-2",
+          "label": "MCQ 2"
+         },
+         {
+          "id": "g9-phys-c5-mcq-3",
+          "label": "MCQ 3"
+         },
+         {
+          "id": "g9-phys-c5-mcq-4",
+          "label": "MCQ 4"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "5.1.3 Stress-strain curve, 5.2 Pressure, 5.3 Atmospheric pressure, 5.3.1 Measurement: the liquid barometer + Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "5.1.3 Stress-strain curve",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-9"
+         },
+         {
+          "label": "5.2 Pressure",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-10"
+         },
+         {
+          "label": "5.3 Atmospheric pressure",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-11"
+         },
+         {
+          "label": "5.3.1 Measurement: the liquid barometer",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-12"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c5-can",
+          "label": "A5: Crush the can"
+         },
+         {
+          "id": "g9-phys-c5-barometer",
+          "label": "A6: Barometer"
+         },
+         {
+          "id": "g9-phys-c5-altitude",
+          "label": "A7: Climb the mountain"
+         },
+         {
+          "id": "g9-phys-c5-isobar",
+          "label": "A8: Isobar wind"
+         },
+         {
+          "id": "g9-phys-c5-mcq-5",
+          "label": "MCQ 5"
+         },
+         {
+          "id": "g9-phys-c5-mcq-6",
+          "label": "MCQ 6"
+         },
+         {
+          "id": "g9-phys-c5-mcq-7",
+          "label": "MCQ 7"
+         },
+         {
+          "id": "g9-phys-c5-mcq-8",
+          "label": "MCQ 8"
+         },
+         {
+          "id": "g9-phys-c5-mcq-9",
+          "label": "MCQ 9"
+         },
+         {
+          "id": "g9-phys-c5-mcq-10",
+          "label": "MCQ 10"
+         },
+         {
+          "id": "g9-phys-c5-mcq-11",
+          "label": "MCQ 11"
+         },
+         {
+          "id": "g9-phys-c5-mcq-12",
+          "label": "MCQ 12"
+         },
+         {
+          "id": "g9-phys-c5-mcq-13",
+          "label": "MCQ 13"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "5.3.2 Atmospheric pressure and height, 5.3.3 Atmospheric pressure and weather, 5.3.4 Applications of atmospheric pressure + Multiple choice questions, Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "5.3.2 Atmospheric pressure and height",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-13"
+         },
+         {
+          "label": "5.3.3 Atmospheric pressure and weather",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-14"
+         },
+         {
+          "label": "5.3.4 Applications of atmospheric pressure",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-15"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c5-depth",
+          "label": "A9: Deep tank"
+         },
+         {
+          "id": "g9-phys-c5-mano",
+          "label": "A10: Manometer"
+         },
+         {
+          "id": "g9-phys-c5-lift",
+          "label": "A11: Hydraulic lift"
+         },
+         {
+          "id": "g9-phys-c5-brake",
+          "label": "A12: Car brakes"
+         },
+         {
+          "id": "g9-phys-c5-mcq-14",
+          "label": "MCQ 14"
+         },
+         {
+          "id": "g9-phys-c5-mcq-15",
+          "label": "MCQ 15"
+         },
+         {
+          "id": "g9-phys-c5-s1",
+          "label": "Short Q1"
+         },
+         {
+          "id": "g9-phys-c5-s2",
+          "label": "Short Q2"
+         },
+         {
+          "id": "g9-phys-c5-s3",
+          "label": "Short Q3"
+         },
+         {
+          "id": "g9-phys-c5-s4",
+          "label": "Short Q4"
+         },
+         {
+          "id": "g9-phys-c5-s5",
+          "label": "Short Q5"
+         },
+         {
+          "id": "g9-phys-c5-s6",
+          "label": "Short Q6"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "5.4 Liquid pressure, 5.5 Manometer, 5.6 Pascal's principle, 5.7.1 Hydraulic lift + Short response questions, Long response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "5.4 Liquid pressure",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-16"
+         },
+         {
+          "label": "5.5 Manometer",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-17"
+         },
+         {
+          "label": "5.6 Pascal's principle",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-18"
+         },
+         {
+          "label": "5.7.1 Hydraulic lift",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-19"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c5-d1",
+          "label": "D1: D1. Spring constant from the load-extension graph"
+         },
+         {
+          "id": "g9-phys-c5-d3",
+          "label": "D3: D3. Barometer: atmospheric pressure from the column"
+         },
+         {
+          "id": "g9-phys-c5-d2",
+          "label": "D2: D2. Liquid pressure P = ρgh"
+         },
+         {
+          "id": "g9-phys-c5-d4",
+          "label": "D4: D4. Gas pressure from a U-tube manometer"
+         },
+         {
+          "id": "g9-phys-c5-s7",
+          "label": "Short Q7"
+         },
+         {
+          "id": "g9-phys-c5-s8",
+          "label": "Short Q8"
+         },
+         {
+          "id": "g9-phys-c5-s9",
+          "label": "Short Q9"
+         },
+         {
+          "id": "g9-phys-c5-s10",
+          "label": "Short Q10"
+         },
+         {
+          "id": "g9-phys-c5-l1",
+          "label": "Long Q1"
+         },
+         {
+          "id": "g9-phys-c5-l2",
+          "label": "Long Q2"
+         },
+         {
+          "id": "g9-phys-c5-l3",
+          "label": "Long Q3"
+         },
+         {
+          "id": "g9-phys-c5-l4",
+          "label": "Long Q4"
+         },
+         {
+          "id": "g9-phys-c5-l5",
+          "label": "Long Q5"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "5.7.2 Hydraulic car brakes, Summary, Key Points and Formula Sheet + Long response questions, Numerical problems",
+        "video": null,
+        "read": [
+         {
+          "label": "5.7.2 Hydraulic car brakes",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-20"
+         },
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-21"
+         },
+         {
+          "label": "Key Points and Formula Sheet",
+          "href": "../notes/class-9/physics/pressure-and-deformation.html#sec-26"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c5-d5",
+          "label": "D5: D5. Hydraulic lift"
+         },
+         {
+          "id": "g9-phys-c5-d6",
+          "label": "D6: D6. Distance moved by the pistons"
+         },
+         {
+          "id": "g9-phys-c5-d7",
+          "label": "D7: D7. Cutting a spring in half"
+         },
+         {
+          "id": "g9-phys-c5-l6",
+          "label": "Long Q6"
+         },
+         {
+          "id": "g9-phys-c5-l7",
+          "label": "Long Q7"
+         },
+         {
+          "id": "g9-phys-c5-l8",
+          "label": "Long Q8"
+         },
+         {
+          "id": "g9-phys-c5-np-1",
+          "label": "Numerical 1"
+         },
+         {
+          "id": "g9-phys-c5-np-2",
+          "label": "Numerical 2"
+         },
+         {
+          "id": "g9-phys-c5-np-3",
+          "label": "Numerical 3"
+         },
+         {
+          "id": "g9-phys-c5-np-4",
+          "label": "Numerical 4"
+         },
+         {
+          "id": "g9-phys-c5-np-5",
+          "label": "Numerical 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "title": "Work and Energy",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/work_and_energy",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "6.0 Before You Start, 6.1 Work + Worked examples, Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "6.0 Before You Start",
+          "href": "../notes/class-9/physics/work-and-energy.html#sec-5"
+         },
+         {
+          "label": "6.1 Work",
+          "href": "../notes/class-9/physics/work-and-energy.html#sec-6"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c6-work",
+          "label": "A1: Push and measure"
+         },
+         {
+          "id": "g9-phys-c6-angle",
+          "label": "A2: Angle of pull"
+         },
+         {
+          "id": "g9-phys-c6-speed",
+          "label": "A3: Speed squared"
+         },
+         {
+          "id": "g9-phys-c6-lift",
+          "label": "A4: Lift and store"
+         },
+         {
+          "id": "g9-phys-c6-fall",
+          "label": "A5: Falling ball energy"
+         },
+         {
+          "id": "g9-phys-c6-ex-6-1",
+          "label": "Ex 6.1: Example 6.1: pushing a box"
+         },
+         {
+          "id": "g9-phys-c6-ex-6-2",
+          "label": "Ex 6.2: Example 6.2: speed from kinetic energy"
+         },
+         {
+          "id": "g9-phys-c6-ex-6-3",
+          "label": "Ex 6.3: Example 6.3: lifting a body"
+         },
+         {
+          "id": "g9-phys-c6-ex-6-4",
+          "label": "Ex 6.4: Example 6.4: ball thrown up"
+         },
+         {
+          "id": "g9-phys-c6-ex-6-5",
+          "label": "Ex 6.5: Example 6.5: power"
+         },
+         {
+          "id": "g9-phys-c6-ex-6-6",
+          "label": "Ex 6.6: Example 6.6: efficiency"
+         },
+         {
+          "id": "g9-phys-c6-mcq-1",
+          "label": "MCQ 1"
+         },
+         {
+          "id": "g9-phys-c6-mcq-2",
+          "label": "MCQ 2"
+         },
+         {
+          "id": "g9-phys-c6-mcq-3",
+          "label": "MCQ 3"
+         },
+         {
+          "id": "g9-phys-c6-mcq-4",
+          "label": "MCQ 4"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "6.2 Energy and Its Forms, 6.3 Major Energy Resources + Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "6.2 Energy and Its Forms",
+          "href": "../notes/class-9/physics/work-and-energy.html#sec-7"
+         },
+         {
+          "label": "6.3 Major Energy Resources",
+          "href": "../notes/class-9/physics/work-and-energy.html#sec-8"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c6-pendulum",
+          "label": "A6: Swinging energy"
+         },
+         {
+          "id": "g9-phys-c6-perpetual",
+          "label": "A7: The free-energy trap"
+         },
+         {
+          "id": "g9-phys-c6-dam",
+          "label": "A8: Dam power"
+         },
+         {
+          "id": "g9-phys-c6-city",
+          "label": "A9: Run a city"
+         },
+         {
+          "id": "g9-phys-c6-mcq-5",
+          "label": "MCQ 5"
+         },
+         {
+          "id": "g9-phys-c6-mcq-6",
+          "label": "MCQ 6"
+         },
+         {
+          "id": "g9-phys-c6-mcq-7",
+          "label": "MCQ 7"
+         },
+         {
+          "id": "g9-phys-c6-mcq-8",
+          "label": "MCQ 8"
+         },
+         {
+          "id": "g9-phys-c6-mcq-9",
+          "label": "MCQ 9"
+         },
+         {
+          "id": "g9-phys-c6-mcq-10",
+          "label": "MCQ 10"
+         },
+         {
+          "id": "g9-phys-c6-mcq-11",
+          "label": "MCQ 11"
+         },
+         {
+          "id": "g9-phys-c6-mcq-12",
+          "label": "MCQ 12"
+         },
+         {
+          "id": "g9-phys-c6-mcq-13",
+          "label": "MCQ 13"
+         },
+         {
+          "id": "g9-phys-c6-mcq-14",
+          "label": "MCQ 14"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "6.4 Power + Multiple choice questions, Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "6.4 Power",
+          "href": "../notes/class-9/physics/work-and-energy.html#sec-9"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c6-power",
+          "label": "A10: Stair race"
+         },
+         {
+          "id": "g9-phys-c6-meter",
+          "label": "A10: Bill meter"
+         },
+         {
+          "id": "g9-phys-c6-eff",
+          "label": "A11: Where did the joules go?"
+         },
+         {
+          "id": "g9-phys-c6-chain",
+          "label": "A12: From coal to light"
+         },
+         {
+          "id": "g9-phys-c6-d1",
+          "label": "D1: D1. Work when the force is at an angle"
+         },
+         {
+          "id": "g9-phys-c6-mcq-15",
+          "label": "MCQ 15"
+         },
+         {
+          "id": "g9-phys-c6-s1",
+          "label": "Short Q1"
+         },
+         {
+          "id": "g9-phys-c6-s2",
+          "label": "Short Q2"
+         },
+         {
+          "id": "g9-phys-c6-s3",
+          "label": "Short Q3"
+         },
+         {
+          "id": "g9-phys-c6-s4",
+          "label": "Short Q4"
+         },
+         {
+          "id": "g9-phys-c6-s5",
+          "label": "Short Q5"
+         },
+         {
+          "id": "g9-phys-c6-s6",
+          "label": "Short Q6"
+         },
+         {
+          "id": "g9-phys-c6-s7",
+          "label": "Short Q7"
+         },
+         {
+          "id": "g9-phys-c6-s8",
+          "label": "Short Q8"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "6.5 Efficiency, Summary + Short response questions, Long response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "6.5 Efficiency",
+          "href": "../notes/class-9/physics/work-and-energy.html#sec-10"
+         },
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/work-and-energy.html#sec-11"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c6-d2",
+          "label": "D2: D2. Work from a force–displacement graph"
+         },
+         {
+          "id": "g9-phys-c6-d3",
+          "label": "D3: D3. Prove that Ek=1/2 mv²"
+         },
+         {
+          "id": "g9-phys-c6-d4",
+          "label": "D4: D4. Work–kinetic energy theorem"
+         },
+         {
+          "id": "g9-phys-c6-d5",
+          "label": "D5: D5. Prove that Ep = mgh"
+         },
+         {
+          "id": "g9-phys-c6-s9",
+          "label": "Short Q9"
+         },
+         {
+          "id": "g9-phys-c6-s10",
+          "label": "Short Q10"
+         },
+         {
+          "id": "g9-phys-c6-l1",
+          "label": "Long Q1"
+         },
+         {
+          "id": "g9-phys-c6-l2",
+          "label": "Long Q2"
+         },
+         {
+          "id": "g9-phys-c6-l3",
+          "label": "Long Q3"
+         },
+         {
+          "id": "g9-phys-c6-l4",
+          "label": "Long Q4"
+         },
+         {
+          "id": "g9-phys-c6-l5",
+          "label": "Long Q5"
+         },
+         {
+          "id": "g9-phys-c6-l6",
+          "label": "Long Q6"
+         },
+         {
+          "id": "g9-phys-c6-l7",
+          "label": "Long Q7"
+         },
+         {
+          "id": "g9-phys-c6-l8",
+          "label": "Long Q8"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Key Points and Formula Sheet + Long response questions, Numerical problems",
+        "video": null,
+        "read": [
+         {
+          "label": "Key Points and Formula Sheet",
+          "href": "../notes/class-9/physics/work-and-energy.html#sec-16"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c6-d6",
+          "label": "D6: D6. Conservation for a freely falling ball"
+         },
+         {
+          "id": "g9-phys-c6-d7",
+          "label": "D7: D7. Power of a moving force"
+         },
+         {
+          "id": "g9-phys-c6-d8",
+          "label": "D8: D8. The kilowatt-hour"
+         },
+         {
+          "id": "g9-phys-c6-d9",
+          "label": "D9: D9. Efficiency of a chain"
+         },
+         {
+          "id": "g9-phys-c6-l9",
+          "label": "Long Q9"
+         },
+         {
+          "id": "g9-phys-c6-l10",
+          "label": "Long Q10"
+         },
+         {
+          "id": "g9-phys-c6-l11",
+          "label": "Long Q11"
+         },
+         {
+          "id": "g9-phys-c6-np-1",
+          "label": "Numerical 1"
+         },
+         {
+          "id": "g9-phys-c6-np-2",
+          "label": "Numerical 2"
+         },
+         {
+          "id": "g9-phys-c6-np-3",
+          "label": "Numerical 3"
+         },
+         {
+          "id": "g9-phys-c6-np-4",
+          "label": "Numerical 4"
+         },
+         {
+          "id": "g9-phys-c6-np-5",
+          "label": "Numerical 5"
+         },
+         {
+          "id": "g9-phys-c6-np-6",
+          "label": "Numerical 6"
+         },
+         {
+          "id": "g9-phys-c6-np-7",
+          "label": "Numerical 7"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "title": "Density and Temperature",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/density_and_temperature",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "7.0 Before You Start, 7.1 Density, 7.2 Measuring Densities of Different Substances + Worked examples, Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "7.0 Before You Start",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-5"
+         },
+         {
+          "label": "7.1 Density",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-6"
+         },
+         {
+          "label": "7.2 Measuring Densities of Different Substances",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-7"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c7-two-weighing",
+          "label": "A1: Two weighings, one density"
+         },
+         {
+          "id": "g9-phys-c7-displacement",
+          "label": "A2: Lower the stone"
+         },
+         {
+          "id": "g9-phys-c7-particle-box",
+          "label": "A3: Solid, liquid, gas"
+         },
+         {
+          "id": "g9-phys-c7-absolute-zero",
+          "label": "A4: Cooling to absolute zero"
+         },
+         {
+          "id": "g9-phys-c7-gas-thermometer",
+          "label": "A5: Constant-volume gas thermometer"
+         },
+         {
+          "id": "g9-phys-c7-we-1",
+          "label": "Example 7.1: Density of a cube"
+         },
+         {
+          "id": "g9-phys-c7-we-2",
+          "label": "Example 7.2: Density of a liquid"
+         },
+         {
+          "id": "g9-phys-c7-we-3",
+          "label": "Example 7.3: Density of a brick"
+         },
+         {
+          "id": "g9-phys-c7-we-4",
+          "label": "Example 7.4: Density of an irregular solid"
+         },
+         {
+          "id": "g9-phys-c7-mcq-1",
+          "label": "MCQ 1"
+         },
+         {
+          "id": "g9-phys-c7-mcq-2",
+          "label": "MCQ 2"
+         },
+         {
+          "id": "g9-phys-c7-mcq-3",
+          "label": "MCQ 3"
+         },
+         {
+          "id": "g9-phys-c7-mcq-4",
+          "label": "MCQ 4"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "7.3 States of Matter, 7.4 Plasma: The Fourth State of Matter, 7.5 Motion of Particles and Temperature + Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "7.3 States of Matter",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-8"
+         },
+         {
+          "label": "7.4 Plasma: The Fourth State of Matter",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-9"
+         },
+         {
+          "label": "7.5 Motion of Particles and Temperature",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-10"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c7-bimetal",
+          "label": "A6: The bending strip"
+         },
+         {
+          "id": "g9-phys-c7-calibration",
+          "label": "A7: Make your own scale"
+         },
+         {
+          "id": "g9-phys-c7-thermometer-designer",
+          "label": "A8: Design a thermometer"
+         },
+         {
+          "id": "g9-phys-c7-thermocouple",
+          "label": "A9: Voltage from heat"
+         },
+         {
+          "id": "g9-phys-c7-mcq-5",
+          "label": "MCQ 5"
+         },
+         {
+          "id": "g9-phys-c7-mcq-6",
+          "label": "MCQ 6"
+         },
+         {
+          "id": "g9-phys-c7-mcq-7",
+          "label": "MCQ 7"
+         },
+         {
+          "id": "g9-phys-c7-mcq-8",
+          "label": "MCQ 8"
+         },
+         {
+          "id": "g9-phys-c7-mcq-9",
+          "label": "MCQ 9"
+         },
+         {
+          "id": "g9-phys-c7-mcq-10",
+          "label": "MCQ 10"
+         },
+         {
+          "id": "g9-phys-c7-mcq-11",
+          "label": "MCQ 11"
+         },
+         {
+          "id": "g9-phys-c7-mcq-12",
+          "label": "MCQ 12"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "7.6 Internal Energy and Temperature, 7.8 Physical Properties That Measure Temperature, 7.9 Fixed Points In Calibration + Multiple choice questions, Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "7.6 Internal Energy and Temperature",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-11"
+         },
+         {
+          "label": "7.8 Physical Properties That Measure Temperature",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-12"
+         },
+         {
+          "label": "7.9 Fixed Points In Calibration",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-13"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c7-layers",
+          "label": "A10: Which floats?"
+         },
+         {
+          "id": "g9-phys-c7-lattice3d",
+          "label": "M1: Three states in 3D"
+         },
+         {
+          "id": "g9-phys-c7-cavity3d",
+          "label": "M2: Where did the iron go?"
+         },
+         {
+          "id": "g9-phys-c7-d1",
+          "label": "D1: D1. Converting g/cm³ into kg/m³"
+         },
+         {
+          "id": "g9-phys-c7-mcq-13",
+          "label": "MCQ 13"
+         },
+         {
+          "id": "g9-phys-c7-mcq-14",
+          "label": "MCQ 14"
+         },
+         {
+          "id": "g9-phys-c7-mcq-15",
+          "label": "MCQ 15"
+         },
+         {
+          "id": "g9-phys-c7-s1",
+          "label": "Short Q1"
+         },
+         {
+          "id": "g9-phys-c7-s2",
+          "label": "Short Q2"
+         },
+         {
+          "id": "g9-phys-c7-s3",
+          "label": "Short Q3"
+         },
+         {
+          "id": "g9-phys-c7-s4",
+          "label": "Short Q4"
+         },
+         {
+          "id": "g9-phys-c7-s5",
+          "label": "Short Q5"
+         },
+         {
+          "id": "g9-phys-c7-s6",
+          "label": "Short Q6"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "7.10 Sensitivity, Range and Linearity, 7.11 Liquid-In-Glass and Thermocouple Thermometers, 7.12 Structure of A Liquid-In-Glass Thermometer + Short response questions, Long response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "7.10 Sensitivity, Range and Linearity",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-14"
+         },
+         {
+          "label": "7.11 Liquid-In-Glass and Thermocouple Thermometers",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-15"
+         },
+         {
+          "label": "7.12 Structure of A Liquid-In-Glass Thermometer",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-16"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c7-d2",
+          "label": "D2: D2. Density from two balance readings"
+         },
+         {
+          "id": "g9-phys-c7-d3",
+          "label": "D3: D3. Finding absolute zero from the pressure graph"
+         },
+         {
+          "id": "g9-phys-c7-d4",
+          "label": "D4: D4. Celsius and Kelvin"
+         },
+         {
+          "id": "g9-phys-c7-d5",
+          "label": "D5: D5. Temperature from a constant-volume gas thermometer"
+         },
+         {
+          "id": "g9-phys-c7-s7",
+          "label": "Short Q7"
+         },
+         {
+          "id": "g9-phys-c7-s8",
+          "label": "Short Q8"
+         },
+         {
+          "id": "g9-phys-c7-s9",
+          "label": "Short Q9"
+         },
+         {
+          "id": "g9-phys-c7-s10",
+          "label": "Short Q10"
+         },
+         {
+          "id": "g9-phys-c7-s11",
+          "label": "Short Q11"
+         },
+         {
+          "id": "g9-phys-c7-l1",
+          "label": "Long Q1"
+         },
+         {
+          "id": "g9-phys-c7-l2",
+          "label": "Long Q2"
+         },
+         {
+          "id": "g9-phys-c7-l3",
+          "label": "Long Q3"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Summary, Key Points and Formula Sheet + Long response questions, Numerical problems",
+        "video": null,
+        "read": [
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-17"
+         },
+         {
+          "label": "Key Points and Formula Sheet",
+          "href": "../notes/class-9/physics/density-and-temperature.html#sec-22"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c7-d6",
+          "label": "D6: D6. Reading an unmarked thermometer"
+         },
+         {
+          "id": "g9-phys-c7-d7",
+          "label": "D7: D7. Celsius and Fahrenheit"
+         },
+         {
+          "id": "g9-phys-c7-d8",
+          "label": "D8: D8. Length moved per degree"
+         },
+         {
+          "id": "g9-phys-c7-d9",
+          "label": "D9: D9. Mass of a cavity object"
+         },
+         {
+          "id": "g9-phys-c7-l4",
+          "label": "Long Q4"
+         },
+         {
+          "id": "g9-phys-c7-l5",
+          "label": "Long Q5"
+         },
+         {
+          "id": "g9-phys-c7-np-1",
+          "label": "Numerical 1"
+         },
+         {
+          "id": "g9-phys-c7-np-2",
+          "label": "Numerical 2"
+         },
+         {
+          "id": "g9-phys-c7-np-3",
+          "label": "Numerical 3"
+         },
+         {
+          "id": "g9-phys-c7-np-4",
+          "label": "Numerical 4"
+         },
+         {
+          "id": "g9-phys-c7-np-5",
+          "label": "Numerical 5"
+         },
+         {
+          "id": "g9-phys-c7-np-6",
+          "label": "Numerical 6"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": 8,
+      "title": "Magnetism",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/magnetism",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "8.0 Before You Start, 8.1 Domain Theory of Magnetism + Worked examples, Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "8.0 Before You Start",
+          "href": "../notes/class-9/physics/magnetism.html#sec-5"
+         },
+         {
+          "label": "8.1 Domain Theory of Magnetism",
+          "href": "../notes/class-9/physics/magnetism.html#sec-6"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c8-domains",
+          "label": "A1: Line up the domains"
+         },
+         {
+          "id": "g9-phys-c8-compass",
+          "label": "A2: Compass explorer"
+         },
+         {
+          "id": "g9-phys-c8-shield",
+          "label": "A3: Shield it"
+         },
+         {
+          "id": "g9-phys-c8-ex-8-1",
+          "label": "Ex 8.1: Example 8.1: field of a solenoid"
+         },
+         {
+          "id": "g9-phys-c8-mcq-1",
+          "label": "MCQ 1"
+         },
+         {
+          "id": "g9-phys-c8-mcq-2",
+          "label": "MCQ 2"
+         },
+         {
+          "id": "g9-phys-c8-mcq-3",
+          "label": "MCQ 3"
+         },
+         {
+          "id": "g9-phys-c8-mcq-4",
+          "label": "MCQ 4"
+         },
+         {
+          "id": "g9-phys-c8-mcq-5",
+          "label": "MCQ 5"
+         },
+         {
+          "id": "g9-phys-c8-mcq-6",
+          "label": "MCQ 6"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "8.2 Magnetic Field, 8.3 Induced Magnetism + Multiple choice questions, Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "8.2 Magnetic Field",
+          "href": "../notes/class-9/physics/magnetism.html#sec-7"
+         },
+         {
+          "label": "8.3 Induced Magnetism",
+          "href": "../notes/class-9/physics/magnetism.html#sec-8"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c8-electromagnet",
+          "label": "A4: Build an electromagnet"
+         },
+         {
+          "id": "g9-phys-c8-speaker",
+          "label": "A5: Inside the speaker"
+         },
+         {
+          "id": "g9-phys-c8-mcq-7",
+          "label": "MCQ 7"
+         },
+         {
+          "id": "g9-phys-c8-mcq-8",
+          "label": "MCQ 8"
+         },
+         {
+          "id": "g9-phys-c8-mcq-9",
+          "label": "MCQ 9"
+         },
+         {
+          "id": "g9-phys-c8-mcq-10",
+          "label": "MCQ 10"
+         },
+         {
+          "id": "g9-phys-c8-s1",
+          "label": "Short Q1"
+         },
+         {
+          "id": "g9-phys-c8-s2",
+          "label": "Short Q2"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "8.4 Types of Magnetic Materials + Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "8.4 Types of Magnetic Materials",
+          "href": "../notes/class-9/physics/magnetism.html#sec-9"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c8-materials",
+          "label": "A6: Dia, para or ferro?"
+         },
+         {
+          "id": "g9-phys-c8-solarwind",
+          "label": "A7: Solar wind shield"
+         },
+         {
+          "id": "g9-phys-c8-s3",
+          "label": "Short Q3"
+         },
+         {
+          "id": "g9-phys-c8-s4",
+          "label": "Short Q4"
+         },
+         {
+          "id": "g9-phys-c8-s5",
+          "label": "Short Q5"
+         },
+         {
+          "id": "g9-phys-c8-s6",
+          "label": "Short Q6"
+         },
+         {
+          "id": "g9-phys-c8-s7",
+          "label": "Short Q7"
+         },
+         {
+          "id": "g9-phys-c8-s8",
+          "label": "Short Q8"
+         },
+         {
+          "id": "g9-phys-c8-s9",
+          "label": "Short Q9"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "8.5 Earth's Magnetic Field, Summary + Short response questions, Long response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "8.5 Earth's Magnetic Field",
+          "href": "../notes/class-9/physics/magnetism.html#sec-10"
+         },
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/magnetism.html#sec-11"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c8-grip",
+          "label": "M1: Solenoid and right hand"
+         },
+         {
+          "id": "g9-phys-c8-earth",
+          "label": "M2: Spinning Earth and its magnet"
+         },
+         {
+          "id": "g9-phys-c8-s10",
+          "label": "Short Q10"
+         },
+         {
+          "id": "g9-phys-c8-s11",
+          "label": "Short Q11"
+         },
+         {
+          "id": "g9-phys-c8-l1",
+          "label": "Long Q1"
+         },
+         {
+          "id": "g9-phys-c8-l2",
+          "label": "Long Q2"
+         },
+         {
+          "id": "g9-phys-c8-l3",
+          "label": "Long Q3"
+         },
+         {
+          "id": "g9-phys-c8-l4",
+          "label": "Long Q4"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Key Points and Formula Sheet + Long response questions, Numerical problems",
+        "video": null,
+        "read": [
+         {
+          "label": "Key Points and Formula Sheet",
+          "href": "../notes/class-9/physics/magnetism.html#sec-16"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c8-d1",
+          "label": "D1: D1. Field of a straight wire in a handy form"
+         },
+         {
+          "id": "g9-phys-c8-d2",
+          "label": "D2: D2. Solenoid field from turns and length"
+         },
+         {
+          "id": "g9-phys-c8-l5",
+          "label": "Long Q5"
+         },
+         {
+          "id": "g9-phys-c8-l6",
+          "label": "Long Q6"
+         },
+         {
+          "id": "g9-phys-c8-l7",
+          "label": "Long Q7"
+         },
+         {
+          "id": "g9-phys-c8-l8",
+          "label": "Long Q8"
+         },
+         {
+          "id": "g9-phys-c8-l9",
+          "label": "Long Q9"
+         },
+         {
+          "id": "g9-phys-c8-l10",
+          "label": "Long Q10"
+         },
+         {
+          "id": "g9-phys-c8-np-1",
+          "label": "Numerical 1"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": 9,
+      "title": "Nature of Science and Physics",
+      "weeks": 1,
+      "game": "chapter.html?ch=9/phys/nature_of_science_and_physics",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "9.0 Science and its Branches, 9.1 Objectives of Physics + Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "9.0 Science and its Branches",
+          "href": "../notes/class-9/physics/nature-of-science-and-physics.html#sec-5"
+         },
+         {
+          "label": "9.1 Objectives of Physics",
+          "href": "../notes/class-9/physics/nature-of-science-and-physics.html#sec-6"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c9-gps3d",
+          "label": "M1: Spheres that locate you"
+         },
+         {
+          "id": "g9-phys-c9-newton-einstein",
+          "label": "A1: Newton or Einstein?"
+         },
+         {
+          "id": "g9-phys-c9-mcq-1",
+          "label": "MCQ 1"
+         },
+         {
+          "id": "g9-phys-c9-mcq-2",
+          "label": "MCQ 2"
+         },
+         {
+          "id": "g9-phys-c9-mcq-3",
+          "label": "MCQ 3"
+         },
+         {
+          "id": "g9-phys-c9-mcq-4",
+          "label": "MCQ 4"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "9.2 Fields of Physics + Multiple choice questions",
+        "video": null,
+        "read": [
+         {
+          "label": "9.2 Fields of Physics",
+          "href": "../notes/class-9/physics/nature-of-science-and-physics.html#sec-7"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c9-gps2d",
+          "label": "A2: Find yourself with GPS"
+         },
+         {
+          "id": "g9-phys-c9-mcq-5",
+          "label": "MCQ 5"
+         },
+         {
+          "id": "g9-phys-c9-mcq-6",
+          "label": "MCQ 6"
+         },
+         {
+          "id": "g9-phys-c9-mcq-7",
+          "label": "MCQ 7"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "9.3 Hypothesis, Theory and Law, 9.4 Science, Technology and Engineering + Multiple choice questions, Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "9.3 Hypothesis, Theory and Law",
+          "href": "../notes/class-9/physics/nature-of-science-and-physics.html#sec-8"
+         },
+         {
+          "label": "9.4 Science, Technology and Engineering",
+          "href": "../notes/class-9/physics/nature-of-science-and-physics.html#sec-9"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c9-field-sort",
+          "label": "A3: Send it to the right lab"
+         },
+         {
+          "id": "g9-phys-c9-falsify-sort",
+          "label": "A5: Can it fail?"
+         },
+         {
+          "id": "g9-phys-c9-mcq-8",
+          "label": "MCQ 8"
+         },
+         {
+          "id": "g9-phys-c9-s1",
+          "label": "Short Q1 (a)"
+         },
+         {
+          "id": "g9-phys-c9-s2",
+          "label": "Short Q1 (b)"
+         },
+         {
+          "id": "g9-phys-c9-s3",
+          "label": "Short Q2"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "Summary + Short response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "Summary",
+          "href": "../notes/class-9/physics/nature-of-science-and-physics.html#sec-10"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c9-ste-sort",
+          "label": "A6: Science, technology or engineering?"
+         },
+         {
+          "id": "g9-phys-c9-s4",
+          "label": "Short Q3"
+         },
+         {
+          "id": "g9-phys-c9-s5",
+          "label": "Short Q4"
+         },
+         {
+          "id": "g9-phys-c9-s6",
+          "label": "Short Q5"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Key Points and Formula Sheet + Long response questions",
+        "video": null,
+        "read": [
+         {
+          "label": "Key Points and Formula Sheet",
+          "href": "../notes/class-9/physics/nature-of-science-and-physics.html#sec-15"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g9-phys-c9-drop-test",
+          "label": "A4: Test the hypothesis"
+         },
+         {
+          "id": "g9-phys-c9-l1",
+          "label": "Long Q1"
+         },
+         {
+          "id": "g9-phys-c9-l2",
+          "label": "Long Q2"
+         },
+         {
+          "id": "g9-phys-c9-l3",
+          "label": "Long Q3"
+         },
+         {
+          "id": "g9-phys-c9-l4",
+          "label": "Long Q4"
+         }
+        ]
+       }
+      ]
+     }
+    ]
    }
   },
   "11": {

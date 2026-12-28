@@ -10,51 +10,68 @@
  */
 (function () {
   'use strict';
-  var groups = [], plan = '', store = { s: {}, n: {} }, storeKey = '', renderNo = 0;
+  var groups = [], cur = null, plan = '', store = { s: {}, n: {} }, storeKey = '', baseKey = '', renderNo = 0;
   var weekPapers = []; // week test papers on the server (30 marks, 40 minutes)
-  var owner = '', course = '', onServer = {}, syncTimer = 0, syncing = false, shown = '';
+  var owner = '', syncTimer = 0, shown = '';
+  // Each subject keeps its own progress, on this device and on the account.
+  var subs = {}, SERVER = { math: 'math', phys: 'physics' };
 
   function el(tag, attrs, kids) { return Utils.createEl(tag, attrs || {}, (kids || []).filter(Boolean)); }
-  function load() {
-    try { store = JSON.parse(localStorage.getItem(storeKey) || '') || {}; } catch (e) { store = {}; }
-    store.s = store.s || {}; store.n = store.n || {};
+  function read(key) {
+    var v;
+    try { v = JSON.parse(localStorage.getItem(key) || '') || {}; } catch (e) { v = {}; }
+    v.s = v.s || {}; v.n = v.n || {};
+    return v;
   }
-  function write() { try { localStorage.setItem(storeKey, JSON.stringify(store)); } catch (e) { /* private mode */ } }
+  function load() { store = read(storeKey); }
+  function put(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  function write() { put(storeKey, store); }
+  // Math keeps the old key, so progress saved before other subjects arrived is still there.
+  function sub(g) {
+    subs[g.key] = subs[g.key] || { course: g.classLevel + ':' + SERVER[g.key], key: baseKey + (g.key === 'math' ? '' : ':' + g.key), onServer: {}, syncing: false };
+    return subs[g.key];
+  }
+  function use(g) { cur = g; storeKey = sub(g).key; load(); }
+  // address prefix: the first subject needs none, so old links keep working
+  function pre() { return cur === groups[0] ? '' : cur.key + '-'; }
   function save() { write(); syncSoon(2000); }
 
   /* ---- keep the same progress on every device ---- */
-  function unsent() {
-    var out = [];
+  function unsent(u) {
+    var out = [], v = read(u.key);
     ['s', 'n'].forEach(function (t) {
-      Object.keys(store[t]).forEach(function (k) { if (!onServer[t + ':' + k]) out.push(t + ':' + k); });
+      Object.keys(v[t]).forEach(function (k) { if (!u.onServer[t + ':' + k]) out.push(t + ':' + k); });
     });
     return out;
   }
   function syncSoon(ms) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, ms); }
   // Sends what the server does not have yet and takes what other devices added. Offline or an error: the course
   // keeps working from this device and the next sync sends it.
-  function sync() {
-    if (!course || syncing) return;
-    syncing = true;
-    var add = unsent();
-    Api.request('student/courseProgress', { course: course, owner: owner, add: add }).then(function (d) {
-      syncing = false;
+  function sync() { groups.forEach(syncOne); }
+  function syncOne(g) {
+    var u = sub(g);
+    if (u.syncing) return;
+    u.syncing = true;
+    var add = unsent(u);
+    Api.request('student/courseProgress', { course: u.course, owner: owner, add: add }).then(function (d) {
+      u.syncing = false;
       if (!d || !d.items || d.mismatch) return;
-      add.forEach(function (x) { onServer[x] = 1; }); // sent once per visit, even one the server would not keep
-      load();
-      var news = false;
+      add.forEach(function (x) { u.onServer[x] = 1; }); // sent once per visit, even one the server would not keep
+      var v = read(u.key), news = false;
       d.items.forEach(function (x) {
-        onServer[x] = 1;
+        u.onServer[x] = 1;
         var t = x.charAt(0), k = x.slice(2);
-        if ((t === 's' || t === 'n') && !store[t][k]) { store[t][k] = 1; news = true; }
+        if ((t === 's' || t === 'n') && !v[t][k]) { v[t][k] = 1; news = true; }
       });
       if (news) {
-        write();
+        put(u.key, v);
+        if (storeKey === u.key) load();
         if (shown === 'list') { var y = window.scrollY; render(); window.scrollTo(0, y); } // an open day or test stays
       }
-      if (add.length && unsent().length) syncSoon(2000); // marked while the request was on its way
-    }).catch(function () { syncing = false; });
+      if (add.length && unsent(u).length) syncSoon(2000); // marked while the request was on its way
+    }).catch(function () { u.syncing = false; });
   }
+  function anyUnsent() { return groups.some(function (g) { return unsent(sub(g)).length > 0; }); }
 
   /* ---- progress ---- */
   function qid(g, q) { return g.ex + ':' + q; }
@@ -120,12 +137,14 @@
     if (plan === 'Plus') return ch.n <= g.plusUpTo;
     return true;
   }
-  function upgradeBox(g) {
+  function upgradeBox() {
+    var g = groups[0], two = groups.length > 1;
+    var half = groups.map(function (x) { return (two ? x.name + ': ' : '') + 'Chapters 1 to ' + x.plusUpTo; }).join(', ');
     var box = el('div', { class: 'co-up', role: 'note' }, [
       el('h3', { text: 'Want the full book course?' }),
       el('p', { text: plan === 'Basic'
-        ? 'Your Basic plan includes the Chapter 1 course. Plus includes Chapters 1 to ' + g.plusUpTo + ', and Max the full book.'
-        : 'Your Plus plan includes Chapters 1 to ' + g.plusUpTo + '. Max includes the full book.' }),
+        ? 'Your Basic plan includes the Chapter 1 course. Plus includes ' + half + ', and Max the full book.'
+        : 'Your Plus plan includes ' + half + '. Max includes the full book.' }),
       g.chapters.every(function (ch) { return ch.days; }) ? null
         : el('p', { class: 'co-note', text: 'Chapters are being added one by one. A chapter marked “Coming soon” is not ready on any plan yet.' })
     ]);
@@ -143,7 +162,13 @@
   }
 
   /* ---- views ---- */
-  function home(g) {
+  function home() {
+    var out = [];
+    groups.forEach(function (g) { use(g); out = out.concat(section(g)); });
+    if (groups.some(function (g) { return g.chapters.some(function (ch) { return !allowed(ch, g); }); })) out.push(upgradeBox());
+    return out;
+  }
+  function section(g) {
     var cards = g.chapters.map(function (ch) {
       var ready = !!ch.days, may = allowed(ch, g), open = ready && may;
       var kids = [
@@ -154,14 +179,14 @@
       if (open) kids.push(bar(count(ch.days, ch)));
       kids.push(el('span', { class: 'co-card__s', text: !may ? (ready ? '🔒 Upgrade needed' : '🔒 Upgrade needed · Coming soon') : ready ? 'Open course →' : 'Coming soon' }));
       var card = el('button', { class: 'co-card' + (open ? '' : ' is-off'), type: 'button' }, kids);
-      if (open) card.addEventListener('click', function () { location.hash = String(ch.n); });
+      var to = (g === groups[0] ? '' : g.key + '-') + ch.n;
+      if (open) card.addEventListener('click', function () { location.hash = to; });
       else card.disabled = true;
       return card;
     });
     return [
       el('h2', { class: 'co-h', text: g.name + ' · Class ' + g.classLevel }),
-      el('div', { class: 'co-grid' }, cards),
-      g.chapters.some(function (ch) { return !allowed(ch, g); }) ? upgradeBox(g) : null
+      el('div', { class: 'co-grid' }, cards)
     ];
   }
   function back(text, hash) {
@@ -173,7 +198,7 @@
     var all = count(ch.days, ch);
     var out = [
       back('All chapters', ''),
-      el('h2', { class: 'co-h', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
+      el('h2', { class: 'co-h', text: (groups.length > 1 ? cur.name + ' · ' : '') + 'Chapter ' + ch.n + ' · ' + ch.title }),
       bar(all),
       el('p', { class: 'co-note', text: 'About 2 hours a day, Monday to Friday. Saturday is for ' + (ch.weekTests ? 'tests' : 'revision') + '. You may study on any day and go faster.' }),
       el('div', { class: 'co-row' }, [
@@ -194,10 +219,10 @@
           el('span', { class: 'co-day__t', text: d.title }),
           el('span', { class: 'co-day__m', text: (d.anims ? dayNotes(ch, d).length + ' to read · ' + d.anims.length + ' animations' + (canAnim() ? '' : ' 🔒') : dayQ(ch, d).length + ' questions') + ' · ' + (dc.pc === 100 ? 'Done ✓' : dc.pc + '% done') })
         ]);
-        b.addEventListener('click', function () { location.hash = ch.n + '-d' + i; });
+        b.addEventListener('click', function () { location.hash = pre() + ch.n + '-d' + i; });
         return b;
       })));
-      weekPapers.filter(function (p) { return p.chapter === ch.n && p.week === w; }).forEach(function (p) { out.push(paperCard(ch, p, c)); });
+      (ch.weekTests ? weekPapers : []).filter(function (p) { return p.chapter === ch.n && p.week === w; }).forEach(function (p) { out.push(paperCard(ch, p, c)); });
       if (ch.weekTests) out.push(el('div', { class: 'co-tests' }, [el('p', { class: 'co-tests__h', text: 'Saturday: Week ' + w + ' practice MCQs' })].concat(
         (ch.weekTests[String(w)] || []).map(function (t) {
           var open = c.done === c.total;
@@ -247,10 +272,10 @@
       }))
     ] : [];
     var nav = el('div', { class: 'co-row' }, [
-      i > 1 ? link('← Day ' + (i - 1), '#' + ch.n + '-d' + (i - 1), '') : null,
-      i < ch.days.length ? link('Day ' + (i + 1) + ' →', '#' + ch.n + '-d' + (i + 1), 'co-btn--go') : link('Back to the chapter', '#' + ch.n, 'co-btn--go')
+      i > 1 ? link('← Day ' + (i - 1), '#' + pre() + ch.n + '-d' + (i - 1), '') : null,
+      i < ch.days.length ? link('Day ' + (i + 1) + ' →', '#' + pre() + ch.n + '-d' + (i + 1), 'co-btn--go') : link('Back to the chapter', '#' + pre() + ch.n, 'co-btn--go')
     ]);
-    [back('Chapter ' + ch.n, String(ch.n)),
+    [back('Chapter ' + ch.n, pre() + ch.n),
       el('h2', { class: 'co-h', text: 'Day ' + i + ' · Week ' + d.week + ' ' + d.day }),
       el('p', { class: 'co-note', text: d.title }), prog,
       el('h3', { class: 'co-wk', text: '1. Watch' }), video,
@@ -365,16 +390,18 @@
     if (!groups.length) {
       box.appendChild(el('div', { class: 'empty-state' }, [
         el('p', { class: 'empty-state__title', text: 'No course for your class yet' }),
-        el('p', { text: 'Courses are ready for Class 9 and Class 11 Mathematics (Federal Board).' })
+        el('p', { text: 'Courses are ready for Class 9 Mathematics and Physics, and Class 11 Mathematics (Federal Board).' })
       ]));
       return;
     }
-    var g = groups[0];
-    var m = /^#(\d+)(?:-([dtpr])(\d+))?$/.exec(location.hash || '');
+    var h = /^#(?:([a-z]+)-)?(\d+)(?:-([dtpr])(\d+))?$/.exec(location.hash || '');
+    var g = (h && h[1] && groups.filter(function (x) { return x.key === h[1]; })[0]) || groups[0];
+    use(g);
+    var m = h && (!h[1] || h[1] === g.key) ? [h[0], h[2], h[3], h[4]] : null;
     var ch = m ? g.chapters.filter(function (c) { return c.n === Number(m[1]) && c.days && allowed(c, g); })[0] : null;
     var add = function (nodes) { nodes.forEach(function (n) { if (n) box.appendChild(n); }); };
     shown = 'list';
-    if (!ch) add(home(g));
+    if (!ch) add(home());
     else if (m[2] === 'd' && ch.days[Number(m[3]) - 1]) { shown = 'day'; day(ch, Number(m[3]), box, token); }
     else if (m[2] === 't' && test(g, ch, m[3], box, token)) shown = 'test';
     else if ((m[2] === 'p' || m[2] === 'r') && paper(ch, Number(m[3]), m[2], box, token)) shown = 'paper';
@@ -400,7 +427,7 @@
     }
     try { Router.syncCoursesNav(data.profile); } catch (e) { /* menu only */ }
     plan = Plan.normalize(await Plan.get());
-    storeKey = 'wha:course:v1:' + (data.profile.studentId || Storage.getStudentId() || 'me');
+    baseKey = 'wha:course:v1:' + (data.profile.studentId || Storage.getStudentId() || 'me');
     function build(enrolled) {
       var scope = window.WHA_Scope.parse(enrolled);
       groups = window.WHA_Scope.allowedSubjects(scope, window.WHA_COURSES).map(function (s) {
@@ -411,16 +438,15 @@
     }
     build(data.profile.enrolledScope);
     owner = String(data.profile.studentId || Storage.getStudentId() || '');
-    course = groups.length ? groups[0].classLevel + ':' + groups[0].key : '';
-    if (course === '11:math') await loadPapers();
+    if (groups.some(function (g) { return g.key === 'math' && String(g.classLevel) === '11'; })) await loadPapers();
     render();
     sync();
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && unsent().length) sync(); else if (document.visibilityState === 'visible') sync(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && anyUnsent()) sync(); else if (document.visibilityState === 'visible') sync(); });
     window.addEventListener('online', sync);
     document.addEventListener('wha:plan', function (e) {
       plan = e.detail.plan;
       build(e.detail.data.profile.enrolledScope);
-      if (/^#\d+-/.test(location.hash)) return; // an open day or test stays as it is
+      if (/^#(?:[a-z]+-)?\d+-/.test(location.hash)) return; // an open day or test stays as it is
       var y = window.scrollY;
       render();
       window.scrollTo(0, y);
