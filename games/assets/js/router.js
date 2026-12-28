@@ -166,10 +166,10 @@ const Router = (() => {
    * reports the profile (setUpgradePlan(plan, profile)) or a cached dashboard has one. Menu-only filter, the page
    * itself still checks scope.js.
    */
-  /** "Courses" item: only for Federal Class 11 students with Maths (the only course so far). Fail closed. */
+  /** "Courses" item: only for Federal Class 9 and 11 students with Maths (the courses so far). Fail closed. */
   function scopeHasCourse(scope) {
     const toks = String(scope || '').toUpperCase().split(/[\s,;]+/).filter(Boolean);
-    return toks.some((t) => t === 'FULL-C11' || t === 'SUBJ-MATH-C11') && !toks.some((t) => t.indexOf('BOARD-') === 0);
+    return toks.some((t) => /^(FULL|SUBJ-MATH)-C(09|9|11)$/.test(t)) && !toks.some((t) => t.indexOf('BOARD-') === 0);
   }
   function syncCoursesNav(profile) {
     let scope = profile && profile.enrolledScope;

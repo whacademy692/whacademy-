@@ -3,6 +3,7 @@
  *   courses.html            chapter cards of the student's course
  *   courses.html#1          chapter 1: weeks, days, week tests
  *   courses.html#1-d3       study day 3: notes, video, questions with solutions, game
+ * A day has `groups` (questions from Exercise Solutions), or `read` (notes sections) and `anims` (animations).
  *   courses.html#1-t2       a week test (opens when that week's steps are done)
  * Content is data only (course-registry.js). Questions and solutions come from the Exercise Solutions files and are
  * drawn by ex-hub.js (window.WHAExRender). Progress is kept on this device and synced to the account (student/courseProgress).
@@ -57,7 +58,14 @@
 
   /* ---- progress ---- */
   function qid(g, q) { return g.ex + ':' + q; }
-  function dayQ(ch, d) { var out = []; d.groups.forEach(function (g) { g.q.forEach(function (q) { out.push(ch.n + '/' + qid(g, q)); }); }); return out; }
+  // Animations are a Max-plan feature: other plans see them locked, and they are not counted in progress.
+  function canAnim() { return plan !== 'Basic' && plan !== 'Plus'; }
+  function dayQ(ch, d) {
+    var out = [];
+    (d.groups || []).forEach(function (g) { g.q.forEach(function (q) { out.push(ch.n + '/' + qid(g, q)); }); });
+    if (canAnim()) (d.anims || []).forEach(function (a) { out.push(ch.n + '/a:' + a.id); });
+    return out;
+  }
   function theoryOf(ch, g) {
     var out = [];
     try {
@@ -71,6 +79,7 @@
   }
   function dayNotes(ch, d) {
     var seen = {}, out = [];
+    if (d.read) return d.read;
     d.groups.forEach(function (g) { theoryOf(ch, g).forEach(function (t) { if (!seen[t.href]) { seen[t.href] = 1; out.push(t); } }); });
     if (!out.length) { // a review day with no section links: offer the whole chapter's notes
       try {
@@ -166,7 +175,7 @@
       back('All chapters', ''),
       el('h2', { class: 'co-h', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
       bar(all),
-      el('p', { class: 'co-note', text: 'About 2 hours a day, Monday to Friday. Saturday is for tests. You may study on any day and go faster.' }),
+      el('p', { class: 'co-note', text: 'About 2 hours a day, Monday to Friday. Saturday is for ' + (ch.weekTests ? 'tests' : 'revision') + '. You may study on any day and go faster.' }),
       el('div', { class: 'co-row' }, [
         link('Basic games', ch.game, ''),
         (plan !== 'Basic' && plan !== 'Plus') ? link('Advanced games', 'advanced-games.html', '')
@@ -183,13 +192,13 @@
         var b = el('button', { class: 'co-day' + (dc.pc === 100 ? ' is-done' : ''), type: 'button' }, [
           el('span', { class: 'co-day__d', text: 'Day ' + i + ' · ' + d.day }),
           el('span', { class: 'co-day__t', text: d.title }),
-          el('span', { class: 'co-day__m', text: dayQ(ch, d).length + ' questions · ' + (dc.pc === 100 ? 'Done ✓' : dc.pc + '% done') })
+          el('span', { class: 'co-day__m', text: (d.anims ? dayNotes(ch, d).length + ' to read · ' + d.anims.length + ' animations' + (canAnim() ? '' : ' 🔒') : dayQ(ch, d).length + ' questions') + ' · ' + (dc.pc === 100 ? 'Done ✓' : dc.pc + '% done') })
         ]);
         b.addEventListener('click', function () { location.hash = ch.n + '-d' + i; });
         return b;
       })));
       weekPapers.filter(function (p) { return p.chapter === ch.n && p.week === w; }).forEach(function (p) { out.push(paperCard(ch, p, c)); });
-      out.push(el('div', { class: 'co-tests' }, [el('p', { class: 'co-tests__h', text: 'Saturday: Week ' + w + ' practice MCQs' })].concat(
+      if (ch.weekTests) out.push(el('div', { class: 'co-tests' }, [el('p', { class: 'co-tests__h', text: 'Saturday: Week ' + w + ' practice MCQs' })].concat(
         (ch.weekTests[String(w)] || []).map(function (t) {
           var open = c.done === c.total;
           var b = el('button', { class: 'co-btn' + (open ? ' co-btn--go' : ''), type: 'button', text: (open ? '' : '🔒 ') + t.title + ' (' + t.count + ' MCQs)' });
@@ -203,7 +212,8 @@
     var complete = all.done === all.total;
     out.push(el('div', { class: 'co-up' }, [
       el('h3', { text: 'Chapter Boss Battle' }),
-      el('p', { text: plan === 'Basic' ? 'Take the Easy paper when you are ready.'
+      el('p', { text: !ch.weekTests ? 'Test yourself on this chapter in Boss Battle.'
+        : plan === 'Basic' ? 'Take the Easy paper when you are ready.'
         : weekPapers.some(function (p) { return p.chapter === ch.n && !p.passed; }) ? 'The Easy paper is open. To open Medium and Hard, finish every step of this chapter and pass its week tests.'
         : complete ? 'Your Easy, Medium and Hard papers are open.'
         : 'The Easy paper is open now. Finish every step of this chapter to open the Medium and Hard papers.' }),
@@ -223,7 +233,19 @@
     var video = d.video && /^https:\/\/(www\.youtube\.com|youtu\.be)\//.test(d.video)
       ? link('▶ Watch the lecture', d.video, 'co-btn--go', true)
       : el('p', { class: 'co-note', text: 'Video lecture coming soon.' });
-    var list = el('div', { class: 'ex-list' }, [el('p', { class: 'co-note', text: 'Loading questions…' })]);
+    var groups = d.groups || [];
+    var list = el('div', { class: 'ex-list' }, groups.length ? [el('p', { class: 'co-note', text: 'Loading questions…' })] : []);
+    var solved = d.anims && d.anims.length ? [
+      el('h3', { class: 'co-wk', text: '3. Watch it solved, step by step' }),
+      canAnim() ? null : el('p', { class: 'co-note', text: 'Animations are part of the Max plan. Your progress counts the notes.' }),
+      el('div', { class: 'co-row' }, d.anims.map(function (x) {
+        if (!canAnim()) return link('🔒 ' + x.label, 'upgrade.html', '');
+        var key = ch.n + '/a:' + x.id;
+        var a = link((store.s[key] ? '✓ ' : '') + x.label, 'anim-player.html?a=' + encodeURIComponent(x.id), 'co-btn--note', true);
+        a.addEventListener('click', function () { store.s[key] = 1; save(); a.textContent = '✓ ' + x.label; refresh(); });
+        return a;
+      }))
+    ] : [];
     var nav = el('div', { class: 'co-row' }, [
       i > 1 ? link('← Day ' + (i - 1), '#' + ch.n + '-d' + (i - 1), '') : null,
       i < ch.days.length ? link('Day ' + (i + 1) + ' →', '#' + ch.n + '-d' + (i + 1), 'co-btn--go') : link('Back to the chapter', '#' + ch.n, 'co-btn--go')
@@ -233,14 +255,14 @@
       el('p', { class: 'co-note', text: d.title }), prog,
       el('h3', { class: 'co-wk', text: '1. Watch' }), video,
       el('h3', { class: 'co-wk', text: '2. Read the notes' }), notes,
-      el('h3', { class: 'co-wk', text: '3. Solve, then open the solution' }), list,
+      groups.length ? el('h3', { class: 'co-wk', text: '3. Solve, then open the solution' }) : null, list].concat(solved, [
       el('h3', { class: 'co-wk', text: '4. Play' }), el('div', { class: 'co-row' }, [link('Play a chapter game', ch.game, '')]),
-      nav].forEach(function (n) { box.appendChild(n); });
+      nav]).forEach(function (n) { if (n) box.appendChild(n); });
 
-    Promise.all(d.groups.map(function (g) { return R.loadExercise(g.file); })).then(function (files) {
+    if (groups.length) Promise.all(groups.map(function (g) { return R.loadExercise(g.file); })).then(function (files) {
       if (token !== renderNo) return;
       list.textContent = '';
-      d.groups.forEach(function (g, gi) {
+      groups.forEach(function (g, gi) {
         list.appendChild(el('h4', { class: 'co-ex', text: g.label }));
         files[gi].questions.forEach(function (qq) {
           qq.parts.forEach(function (p) {
@@ -271,7 +293,7 @@
   }
   function test(g, ch, key, box, token) {
     var t = null, week = null;
-    Object.keys(ch.weekTests).forEach(function (w) { ch.weekTests[w].forEach(function (x) { if (x.key === key) { t = x; week = Number(w); } }); });
+    Object.keys(ch.weekTests || {}).forEach(function (w) { ch.weekTests[w].forEach(function (x) { if (x.key === key) { t = x; week = Number(w); } }); });
     if (!t) return false;
     var c = count(weekDays(ch, week), ch);
     if (c.done !== c.total) return false;
@@ -343,7 +365,7 @@
     if (!groups.length) {
       box.appendChild(el('div', { class: 'empty-state' }, [
         el('p', { class: 'empty-state__title', text: 'No course for your class yet' }),
-        el('p', { text: 'Courses start with Class 11 Mathematics (Federal Board).' })
+        el('p', { text: 'Courses are ready for Class 9 and Class 11 Mathematics (Federal Board).' })
       ]));
       return;
     }
