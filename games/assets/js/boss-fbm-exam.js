@@ -1,5 +1,6 @@
 /**
- * boss-fbm-exam.js — Federal (FBISE) HSSC Maths board-pattern Boss paper.
+ * boss-fbm-exam.js — Federal (FBISE) HSSC Maths board-pattern Boss paper, and the Courses week test
+ * (timing.variant 'week': 30 marks, no OR choice, can be retaken; the caller passes hooks.submit).
  * Section A MCQs (straight + scenario), Sections B/C "A OR B" arrange-the-steps.
  * 3-hour wall-clock timer, device autosave, one submit. Answer keys and solutions
  * are never sent by the server before submission; the database grades on insert.
@@ -16,6 +17,13 @@
   function toast(m, k) { try { Notifications.toast(m, k || 'info'); } catch (e) { /* ignore */ } }
 
   function isPaper(p) { return !!(p && p.layout && p.layout.timing && p.layout.timing.variant === 'fbm'); }
+  function isWeek(p) { return !!(p && p.layout && p.layout.timing && p.layout.timing.variant === 'week'); }
+  function total(section) { // questions of a section (an OR pair counts once)
+    if (section === 'A') return S.paper.questions.filter(function (q) { return q.type === 'mcq'; }).length;
+    return pairs(S.paper.questions, section).length;
+  }
+  function duration() { return isWeek(S.paper) ? mins() + ' minutes' : '3 hours'; }
+  function chosen(p, key) { return S.d.pick[key] || (p.alts.B.length ? '' : 'A'); }
   function isResult(data) { return !!(data && isPaper(data.paper)); }
   function cardNote() { return '<p class="bb-paper-card__meta">📝 Board pattern · 3 hours · auto-checked · solutions unlock after you submit</p>'; }
 
@@ -114,7 +122,7 @@
   function start(data, hooks, mount) {
     stop();
     var sid = (data.student && data.student.studentId) || 'me';
-    var key = PFX + sid + ':' + data.paper.paperId;
+    var key = PFX + sid + ':' + data.paper.paperId + (data.attempt ? ':' + data.attempt : '');
     var d = lsGet(key) || { started: 0, ans: {}, steps: {}, pick: {}, tab: 'A', pending: false };
     S = { data: data, paper: data.paper, hooks: hooks, mount: mount, key: key, d: d };
     S.online = function () { if (S && S.d.pending) submit(true); };
@@ -132,15 +140,18 @@
       '<button type="button" class="btn btn--tertiary btn--sm" data-act="back">‹ Back to Arena</button>' +
       '<h2 class="fbm-title">' + esc(S.paper.title) + '</h2>' +
       '<table class="fbm-pattern"><tr><th>Section</th><th>Questions</th><th>Marks</th></tr>' +
-      '<tr><td>A</td><td>40 MCQs + 24 scenario MCQs (0.75 each)</td><td>48</td></tr>' +
-      '<tr><td>B</td><td>7 short questions, each with an OR choice (4 each)</td><td>28</td></tr>' +
-      '<tr><td>C</td><td>3 long questions, each with an OR choice (8 each)</td><td>24</td></tr></table>' +
-      '<ul class="fbm-rules"><li><b>Time: 3 hours.</b> The clock keeps running even if you close the app. At 0:00 the paper is submitted automatically.</li>' +
-      '<li>Sections B and C: choose ONE question of each OR pair. Delete the wrong or extra steps, then put the correct steps in order.</li>' +
+      (isWeek(S.paper)
+        ? '<tr><td>A</td><td>16 MCQs (1 each)</td><td>16</td></tr><tr><td>B</td><td>4 short questions (2 each)</td><td>8</td></tr><tr><td>C</td><td>1 long question</td><td>6</td></tr></table>'
+        : '<tr><td>A</td><td>40 MCQs + 24 scenario MCQs (0.75 each)</td><td>48</td></tr>' +
+          '<tr><td>B</td><td>7 short questions, each with an OR choice (4 each)</td><td>28</td></tr>' +
+          '<tr><td>C</td><td>3 long questions, each with an OR choice (8 each)</td><td>24</td></tr></table>') +
+      '<ul class="fbm-rules"><li><b>Time: ' + duration() + '.</b> The clock keeps running even if you close the app. At 0:00 the paper is submitted automatically.</li>' +
+      '<li>Sections B and C: ' + (isWeek(S.paper) ? '' : 'choose ONE question of each OR pair. ') + 'Delete the wrong or extra steps, then put the correct steps in order.</li>' +
       '<li>A correct step in the correct order earns marks. Every wrong step you leave in cuts marks at the same rate.</li>' +
       '<li>A question you never touch gets 0. Your answers are saved on this device; finish on the same device.</li>' +
-      '<li>Marks and solutions appear only after you submit. You cannot attempt again.</li></ul>' +
-      '<button type="button" class="btn btn--primary fbm-big" data-act="begin">Start paper (3 hours)</button></div>';
+      (isWeek(S.paper) ? '<li>Pass mark: 18 out of 30. Solutions open when you pass. You can try again.</li></ul>'
+        : '<li>Marks and solutions appear only after you submit. You cannot attempt again.</li></ul>') +
+      '<button type="button" class="btn btn--primary fbm-big" data-act="begin">Start paper (' + duration() + ')</button></div>';
     S.mount.onclick = function (e) {
       var a = e.target.closest('[data-act]'); if (!a) return;
       if (a.dataset.act === 'back') { var h = S.hooks; stop(); h.onBack(); }
@@ -192,15 +203,15 @@
   }
   function panelPairs(section) {
     return pairs(S.paper.questions, section).map(function (p) {
-      var key = section + p.no, pick = S.d.pick[key];
+      var key = section + p.no, pick = chosen(p, key), either = p.alts.B.length > 0;
       function choice(a) {
         var list = p.alts[a];
         return '<div class="fbm-choice' + (pick === a ? ' is-on' : '') + '">' +
           list.map(function (q) { return '<div class="fbm-qtext">' + (subOf(q) ? '<b>(' + esc(subOf(q)) + ')</b> ' : '') + html(q.text) + (list.length > 1 ? ' <em>[' + q.marks + ']</em>' : '') + '</div>'; }).join('') +
-          '<button type="button" class="btn ' + (pick === a ? 'btn--primary' : 'btn--secondary') + '" data-pick="' + key + '" data-alt="' + a + '">' + (pick === a ? '✔ Chosen' : 'Solve this one') + '</button></div>';
+          (either ? '<button type="button" class="btn ' + (pick === a ? 'btn--primary' : 'btn--secondary') + '" data-pick="' + key + '" data-alt="' + a + '">' + (pick === a ? '✔ Chosen' : 'Solve this one') + '</button>' : '') + '</div>';
       }
       return '<section class="fbm-q" id="fbm-' + key + '"><h3 class="fbm-qno">Q' + p.no + ' · ' + altMarks(p.alts.A) + ' marks</h3>' +
-        choice('A') + '<p class="fbm-or">OR</p>' + choice('B') +
+        choice('A') + (either ? '<p class="fbm-or">OR</p>' + choice('B') : '') +
         (pick ? p.alts[pick].map(function (q) { return (subOf(q) ? '<h4>Part (' + esc(subOf(q)) + ')</h4>' : '') + stepsHtml(q); }).join('') : '') +
         '</section>';
     }).join('');
@@ -210,7 +221,7 @@
     var a = Object.keys(S.d.ans).length, done = { B: 0, C: 0 };
     ['B', 'C'].forEach(function (s) {
       pairs(S.paper.questions, s).forEach(function (p) {
-        var pick = S.d.pick[s + p.no];
+        var pick = chosen(p, s + p.no);
         if (pick && p.alts[pick].some(function (q) { return S.d.steps[q.qId] && S.d.steps[q.qId].touched; })) done[s]++;
       });
     });
@@ -218,7 +229,7 @@
   }
   function tabsHtml() {
     var c = counts();
-    return [['A', 'A · ' + c.a + '/64'], ['B', 'B · ' + c.b + '/7'], ['C', 'C · ' + c.c + '/3']].map(function (t) {
+    return [['A', 'A · ' + c.a + '/' + total('A')], ['B', 'B · ' + c.b + '/' + total('B')], ['C', 'C · ' + c.c + '/' + total('C')]].map(function (t) {
       return '<button type="button" role="tab" aria-selected="' + (S.d.tab === t[0]) + '" data-tab="' + t[0] + '">Section ' + t[1] + '</button>';
     }).join('');
   }
@@ -287,7 +298,7 @@
     Object.keys(S.d.ans).forEach(function (k) { out[k] = S.d.ans[k]; });
     ['B', 'C'].forEach(function (s) {
       pairs(S.paper.questions, s).forEach(function (p) {
-        var pick = S.d.pick[s + p.no];
+        var pick = chosen(p, s + p.no);
         if (!pick) return;
         p.alts[pick].forEach(function (q) { var st = S.d.steps[q.qId]; if (st && st.touched && st.order.length) out[q.qId] = st.order; });
       });
@@ -298,11 +309,12 @@
     if (!S || S.sending) return;
     if (!auto) {
       var c = counts();
-      if (!window.confirm('Attempted: Section A ' + c.a + '/64, B ' + c.b + '/7, C ' + c.c + '/3.\nSubmit now? You cannot change your answers afterwards.')) return;
+      if (!window.confirm('Attempted: Section A ' + c.a + '/' + total('A') + ', B ' + c.b + '/' + total('B') + ', C ' + c.c + '/' + total('C') + '.\nSubmit now? You cannot change these answers afterwards.')) return;
     }
     S.sending = true;
     var paperId = S.paper.paperId, hooks = S.hooks, key = S.key;
-    Api.bossBattle.submit(paperId, answers()).then(function () {
+    var send = hooks.submit || Api.bossBattle.submit;
+    send(paperId, answers()).then(function () {
       lsDel(key); lsDel(PFX + 'data:' + paperId); stop(); toast('Paper submitted. Your result is ready.', 'success'); hooks.onDone(paperId);
     }).catch(function (err) {
       if (!S) return;
@@ -320,16 +332,29 @@
 
   /* ---------- result: marks first, then the unlocked solutions ---------- */
   function renderResult(sub, paper, mount, hooks) {
+    if (isWeek(paper)) return renderWeekResult(sub, paper, mount, hooks);
     var by = {}; (sub.items || []).forEach(function (it) { by[it.qId] = it; });
     var sec = { A: [0, 48], B: [0, 28], C: [0, 24] };
     paper.questions.forEach(function (q) { var it = by[q.qId]; if (it && it.awardedMarks != null && sec[q.section]) sec[q.section][0] += Number(it.awardedMarks); });
-    function r2(x) { return Math.round(x * 100) / 100; }
     var head = '<div class="bb-paper-sheet fbm"><button type="button" class="btn btn--tertiary btn--sm" data-act="back">‹ Back to Arena</button>' +
       '<h2 class="fbm-title">' + esc(paper.title) + '</h2>';
     if (!sub.graded) {
       mount.innerHTML = head + '<p class="fbm-scenario">Your paper is submitted. The result is not ready yet; your teacher will check it.</p></div>';
     } else {
       var pct = Math.round(Number(sub.awardedMarks) / Number(sub.totalMarks || 100) * 100);
+      var body = solutions(paper, by);
+      mount.innerHTML = head +
+        '<div class="fbm-score"><strong>' + r2(sub.awardedMarks) + '</strong> / ' + esc(sub.totalMarks) + ' <span>' + pct + '%</span></div><span class="bb-result-score" hidden></span>' +
+        '<table class="fbm-pattern"><tr><th>Section A</th><th>Section B</th><th>Section C</th></tr><tr>' +
+        ['A', 'B', 'C'].map(function (k) { return '<td>' + r2(sec[k][0]) + ' / ' + sec[k][1] + '</td>'; }).join('') + '</tr></table>' +
+        (sub.overallFeedback ? '<div class="fbm-why">' + html(sub.overallFeedback) + '</div>' : '') +
+        body + '</div>';
+    }
+    mount.onclick = function (e) { if (e.target.closest('[data-act="back"]')) hooks.onBack(); };
+    hooks.showView('bb-result-view');
+  }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function solutions(paper, by) {
       var body = '', n = 0;
       sorted(paper.questions).forEach(function (q) {
         var it = by[q.qId]; if (!it) return;
@@ -356,14 +381,22 @@
             '<details class="fbm-sol"><summary>Show correct solution</summary><ol class="fbm-list">' + sol.map(function (l) { return '<li class="fbm-step"><div class="fbm-step__text">' + html(l) + '</div></li>'; }).join('') + '</ol></details></div>';
         }
       });
-      mount.innerHTML = head +
-        '<div class="fbm-score"><strong>' + r2(sub.awardedMarks) + '</strong> / ' + esc(sub.totalMarks) + ' <span>' + pct + '%</span></div><span class="bb-result-score" hidden></span>' +
-        '<table class="fbm-pattern"><tr><th>Section A</th><th>Section B</th><th>Section C</th></tr><tr>' +
-        ['A', 'B', 'C'].map(function (k) { return '<td>' + r2(sec[k][0]) + ' / ' + sec[k][1] + '</td>'; }).join('') + '</tr></table>' +
-        (sub.overallFeedback ? '<div class="fbm-why">' + html(sub.overallFeedback) + '</div>' : '') +
-        body + '</div>';
-    }
-    mount.onclick = function (e) { if (e.target.closest('[data-act="back"]')) hooks.onBack(); };
+      return body;
+  }
+  function renderWeekResult(sub, paper, mount, hooks) {
+    var sec = sub.sections || {}, by = {};
+    (sub.items || []).forEach(function (it) { by[it.qId] = it; });
+    mount.innerHTML = '<div class="bb-paper-sheet fbm"><button type="button" class="btn btn--tertiary btn--sm" data-act="back">‹ Back to the chapter</button>' +
+      '<h2 class="fbm-title">' + esc(paper.title) + '</h2>' +
+      '<div class="fbm-score"><strong>' + r2(sub.awardedMarks) + '</strong> / ' + esc(sub.totalMarks) + ' <span>' + (sub.passed ? 'Passed ✓' : 'Not passed') + '</span></div>' +
+      '<table class="fbm-pattern"><tr><th>Section A</th><th>Section B</th><th>Section C</th></tr><tr><td>' + r2(sec.A || 0) + ' / 16</td><td>' + r2(sec.B || 0) + ' / 8</td><td>' + r2(sec.C || 0) + ' / 6</td></tr></table>' +
+      (sub.hidden ? '<p class="fbm-scenario">You need ' + esc(sub.passMarks) + ' marks to pass. Revise this week and try again. Solutions open when you pass.</p>' : '') +
+      (!sub.passed && hooks.onRetake ? '<button type="button" class="btn btn--primary fbm-big" data-act="retake">Try again</button>' : '') +
+      solutions(paper, by) + '</div>';
+    mount.onclick = function (e) {
+      if (e.target.closest('[data-act="back"]')) hooks.onBack();
+      else if (e.target.closest('[data-act="retake"]')) hooks.onRetake();
+    };
     hooks.showView('bb-result-view');
   }
   function discard(sid, pid) { lsDel(PFX + sid + ':' + pid); lsDel(PFX + 'data:' + pid); }

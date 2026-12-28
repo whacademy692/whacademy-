@@ -10,6 +10,7 @@
 (function () {
   'use strict';
   var groups = [], plan = '', store = { s: {}, n: {} }, storeKey = '', renderNo = 0;
+  var weekPapers = []; // week test papers on the server (30 marks, 40 minutes)
   var owner = '', course = '', onServer = {}, syncTimer = 0, syncing = false, shown = '';
 
   function el(tag, attrs, kids) { return Utils.createEl(tag, attrs || {}, (kids || []).filter(Boolean)); }
@@ -187,7 +188,8 @@
         b.addEventListener('click', function () { location.hash = ch.n + '-d' + i; });
         return b;
       })));
-      out.push(el('div', { class: 'co-tests' }, [el('p', { class: 'co-tests__h', text: 'Saturday: Week ' + w + ' tests' })].concat(
+      weekPapers.filter(function (p) { return p.chapter === ch.n && p.week === w; }).forEach(function (p) { out.push(paperCard(ch, p, c)); });
+      out.push(el('div', { class: 'co-tests' }, [el('p', { class: 'co-tests__h', text: 'Saturday: Week ' + w + ' practice MCQs' })].concat(
         (ch.weekTests[String(w)] || []).map(function (t) {
           var open = c.done === c.total;
           var b = el('button', { class: 'co-btn' + (open ? ' co-btn--go' : ''), type: 'button', text: (open ? '' : '🔒 ') + t.title + ' (' + t.count + ' MCQs)' });
@@ -202,6 +204,7 @@
     out.push(el('div', { class: 'co-up' }, [
       el('h3', { text: 'Chapter Boss Battle' }),
       el('p', { text: plan === 'Basic' ? 'Take the Easy paper when you are ready.'
+        : weekPapers.some(function (p) { return p.chapter === ch.n && !p.passed; }) ? 'The Easy paper is open. To open Medium and Hard, finish every step of this chapter and pass its week tests.'
         : complete ? 'Your Easy, Medium and Hard papers are open.'
         : 'The Easy paper is open now. Finish every step of this chapter to open the Medium and Hard papers.' }),
       link('Go to Boss Battle', 'boss-battle.html', 'co-btn--go')
@@ -283,10 +286,58 @@
     return true;
   }
 
+  /* ---- week test paper ---- */
+  function paperCard(ch, p, c) {
+    var ready = c.done === c.total || p.attempts > 0;
+    var go = el('button', { class: 'co-btn' + (ready ? ' co-btn--go' : ''), type: 'button',
+      text: !ready ? '🔒 Start the week test' : p.attempts ? (p.passed ? 'See result and solutions' : 'See result / try again') : 'Start the week test' });
+    if (ready) go.addEventListener('click', function () { location.hash = ch.n + (p.attempts ? '-r' : '-p') + p.week; });
+    else go.disabled = true;
+    return el('div', { class: 'co-up' }, [
+      el('h3', { text: 'Week ' + p.week + ' test paper' }),
+      el('p', { text: '30 marks · 40 minutes · 16 MCQs, 4 short, 1 long. Pass mark 18.' }),
+      p.attempts ? el('p', { class: 'co-note', text: 'Best: ' + p.best + ' / 30 · ' + (p.passed ? 'Passed ✓' : 'Not passed yet') }) : null,
+      ready ? null : el('p', { class: 'co-note', text: 'Opens after you finish this week’s steps.' }),
+      go
+    ]);
+  }
+  function loadPapers() {
+    return Api.request('student/weekTest/list', {}).then(function (d) { weekPapers = (d && d.papers) || []; }).catch(function () { /* no papers shown */ });
+  }
+  function paper(ch, week, mode, box, token) {
+    var p = weekPapers.filter(function (x) { return x.chapter === ch.n && x.week === week; })[0];
+    if (!p || p.lock || !window.BossFbmExam) return false;
+    var mount = el('div', {}, [el('p', { class: 'co-note', text: 'Loading test…' })]);
+    box.appendChild(mount);
+    var attempt = 0;
+    var hooks = {
+      showView: function () { window.scrollTo(0, 0); },
+      onBack: function () { location.hash = String(ch.n); },
+      onRetake: function () { location.hash = ch.n + '-p' + week; },
+      submit: function (id, answers) { return Api.request('student/weekTest/submit', { paperId: id, attempt: attempt, answers: answers }); },
+      onDone: function () { loadPapers().then(function () { location.hash = ch.n + '-r' + week; }); }
+    };
+    var op = mode === 'r' ? 'student/weekTest/result' : 'student/weekTest/paper';
+    Api.request(op, { paperId: p.paperId }).then(function (d) {
+      if (token !== renderNo) return;
+      mount.textContent = '';
+      if (mode === 'r') { window.BossFbmExam.renderResult(d.submission, d.paper, mount, hooks); return; }
+      attempt = d.attempt;
+      window.BossFbmExam.start(d, hooks, mount);
+    }).catch(function (e) {
+      if (token !== renderNo) return;
+      mount.textContent = '';
+      mount.appendChild(back('Chapter ' + ch.n, String(ch.n)));
+      mount.appendChild(el('p', { class: 'co-note', text: (e && e.message) || 'Could not load the test. Check your connection.' }));
+    });
+    return true;
+  }
+
   function render() {
     var box = Utils.qs('#co-root');
     if (!box) return;
     var token = ++renderNo;
+    if (window.BossFbmExam) window.BossFbmExam.stop(); // the answers stay saved on this device
     box.textContent = '';
     load();
     if (!groups.length) {
@@ -297,13 +348,14 @@
       return;
     }
     var g = groups[0];
-    var m = /^#(\d+)(?:-([dt])(\d+))?$/.exec(location.hash || '');
+    var m = /^#(\d+)(?:-([dtpr])(\d+))?$/.exec(location.hash || '');
     var ch = m ? g.chapters.filter(function (c) { return c.n === Number(m[1]) && c.days && allowed(c, g); })[0] : null;
     var add = function (nodes) { nodes.forEach(function (n) { if (n) box.appendChild(n); }); };
     shown = 'list';
     if (!ch) add(home(g));
     else if (m[2] === 'd' && ch.days[Number(m[3]) - 1]) { shown = 'day'; day(ch, Number(m[3]), box, token); }
     else if (m[2] === 't' && test(g, ch, m[3], box, token)) shown = 'test';
+    else if ((m[2] === 'p' || m[2] === 'r') && paper(ch, Number(m[3]), m[2], box, token)) shown = 'paper';
     else add(chapter(ch));
     window.scrollTo(0, 0);
   }
@@ -338,6 +390,7 @@
     build(data.profile.enrolledScope);
     owner = String(data.profile.studentId || Storage.getStudentId() || '');
     course = groups.length ? groups[0].classLevel + ':' + groups[0].key : '';
+    if (course === '11:math') await loadPapers();
     render();
     sync();
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && unsent().length) sync(); else if (document.visibilityState === 'visible') sync(); });

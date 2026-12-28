@@ -76,6 +76,7 @@
   function lockedPaperCard(paper) {
     const plan = paper.lock.type === 'plan';
     const note = plan ? 'Plus and Max plans'
+      : paper.lock.type === 'week' ? 'Pass the Chapter ' + Number(paper.lock.chapter) + ' week test first'
       : 'Finish the Chapter ' + Number(paper.lock.chapter) + ' course first (' + Number(paper.lock.percent) + '% done)';
     return '' +
       '<article class="bb-paper-card bb-paper-card--locked">' +
