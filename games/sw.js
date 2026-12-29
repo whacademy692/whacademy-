@@ -46,7 +46,7 @@
 // v253: Courses Chapters 6 to 9 (the full Class 11 Maths book); student login turns the teacher pen off.
 // v254: the teacher pen needs a pass from the teacher or admin panel, checked by the server.
 // v255: course progress is saved on the server.
-const CACHE_VERSION = 'wha-v268'; /* Smooth tabs, subject cards, chapter list, theme colours */
+const CACHE_VERSION = 'wha-v269'; /* Class 11 Maths Summative / Formative labels */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -76,7 +76,7 @@ const STATIC_ASSETS = [
   'progress.html', 'guide.html', 'advanced-games.html', 'advanced-ranks.html',
   'assets/css/pages/adv.css', 'assets/js/adv-games.js', 'assets/js/adv-ranks.js',
   'animations.html', 'anim-player.html', 'exercise-solutions.html', 'upgrade.html', 'fee.html',
-  'assets/css/pages/ex.css', 'assets/js/ex-registry.js', 'assets/js/ex-registry-ch8.js', 'assets/js/ex-fig.js', 'assets/js/ex-graph.js', 'assets/js/ex-hub.js', 'assets/css/pages/ex-pen.css', 'assets/js/ex-pen.js', 'assets/js/ex-pdf.js',
+  'assets/css/pages/ex.css', 'assets/js/ex-registry.js', 'assets/js/ex-registry-ch8.js', 'assets/js/ex-fig.js', 'assets/js/ex-graph.js', 'assets/js/ex-slo.js', 'assets/js/ex-hub.js', 'assets/css/pages/ex-pen.css', 'assets/js/ex-pen.js', 'assets/js/ex-pdf.js',
   'courses.html', 'assets/css/pages/courses.css', 'assets/js/course-registry.js', 'assets/js/courses.js',
   'assets/css/pages/upgrade.css', 'assets/js/upgrade.js',
   'assets/css/pages/requests.css', 'assets/js/requests.js',

@@ -43,6 +43,19 @@
     return profile;
   }
 
+  /** official board category chips: Class 11 Mathematics only (ex-slo.js) */
+  function sloOn(g) { return !!window.WHA_SLO && !!g && g.key === 'math' && String(g.classLevel) === '11'; }
+  function sloChip(code, long) {
+    if (!code) return null;
+    return el('span', { class: 'ex-slo ex-slo--' + code, title: window.WHA_SLO.LONG[code], text: (long ? window.WHA_SLO.LONG : window.WHA_SLO.LABEL)[code] });
+  }
+  function sloNote() {
+    return el('p', { class: 'ex-slo__note' }, [
+      el('span', { text: 'Summative topics are asked in the final exam. Formative topics are not asked directly, but they build the base. Labels: ' }),
+      el('a', { href: window.WHA_SLO.URL, target: '_blank', rel: 'noopener', text: window.WHA_SLO.REF })
+    ]);
+  }
+
   function accentStyle(key) {
     var a = ACCENT[key];
     return a ? '--subject-accent: var(--subject-' + a + '-primary); --subject-accent-tint: var(--subject-' + a + '-secondary);' : '';
@@ -190,6 +203,7 @@
       ]),
       el('h4', { class: 'ex-card__title', text: e.title || e.label })
     ];
+    if (sloOn(group)) kids.push(sloChip(window.WHA_SLO.exercise(ch.n, e.key), true));
     if (ready) {
       var open = el('button', { class: 'ex-btn ex-btn--primary', type: 'button' }, [el('span', { text: 'Open solutions' }), el('span', { 'aria-hidden': 'true', text: ' →' })]);
       open.addEventListener('click', function () { go(ch.n, e.key); });
@@ -213,6 +227,7 @@
       window.WHAHub.chapterBar(group.chapters, ch.n, function () { go(null, null, group.key); }, function (n) { go(n, null, group.key); }),
       el('h3', { class: 'anim-chapterhead', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
       el('p', { class: 'anim-chhint', text: 'Pick an exercise. Each question is shown exactly as in the book, with its solution step by step.' }),
+      sloOn(group) ? sloNote() : null,
       el('div', { class: 'ex-grid' }, ch.exercises.map(function (e) { return exerciseCard(group, ch, e); }))
     ].concat((ch.tests || []).length ? [
       el('h4', { class: 'ex-tests__h', text: 'Scenario tests and practice' }),
@@ -226,6 +241,7 @@
     return el('article', { class: 'ex-card ex-card--test', style: '--acc:' + chapterAccent(group, ch) + ';' }, [
       el('div', { class: 'ex-card__top' }, [el('span', { class: 'ex-card__chip', text: e.label }), el('span', { class: 'ex-card__count', text: e.count + ' MCQs' })]),
       el('h4', { class: 'ex-card__title', text: e.title }),
+      sloOn(group) ? sloChip(window.WHA_SLO.exercise(ch.n, e.key), true) : null,
       el('p', { class: 'ex-card__lead', text: e.about || '' }), open
     ]);
   }
@@ -291,7 +307,7 @@
     if (p.miss) out.push(hint('miss', '⚠️ Common mistake', p.miss));
     return out;
   }
-  function partCard(g, p, qLabel) {
+  function partCard(g, p, qLabel, slo) {
     var chipText = p.part ? '(' + p.part + ')' : 'Q' + g.n;
     var stmt = statement('ex-q__text', p.q, p.qn);
     var sol = el('details', { class: 'ex-sol' });
@@ -304,7 +320,8 @@
     return el('article', { class: 'ex-q', id: 'q-' + qLabel.replace(/[^A-Za-z0-9]/g, '') }, [
       el('div', { class: 'ex-q__head' }, [
         el('span', { class: 'ex-q__chip', text: chipText }),
-        p.level ? el('span', { class: 'ex-q__lvl ex-q__lvl--' + String(p.level).toLowerCase(), text: p.level }) : null
+        p.level ? el('span', { class: 'ex-q__lvl ex-q__lvl--' + String(p.level).toLowerCase(), text: p.level }) : null,
+        sloChip(slo)
       ]),
       stmt, sol
     ]);
@@ -404,7 +421,7 @@
         var sol = el('div', { class: 'ex-mq__sol' }); sol.hidden = true;
         var opts = el('div', { class: 'ex-opts', role: 'group', 'aria-label': 'Answer options' }, q.opts.map(optNode));
         var node = el('article', { class: 'ex-q ex-mq', id: 'mq-' + q.n }, [
-          el('div', { class: 'ex-q__head' }, [el('span', { class: 'ex-q__chip', text: 'Q' + q.n })]), stmt, opts, res, sol
+          el('div', { class: 'ex-q__head' }, [el('span', { class: 'ex-q__chip', text: 'Q' + q.n }), sloOn(group) ? sloChip(window.WHA_SLO.question(ch.n, e.key, q.n)) : null]), stmt, opts, res, sol
         ]);
         var c = { q: q, node: node, res: res, sol: sol };
         cards.push(c);
@@ -431,6 +448,7 @@
         el('p', { class: 'ex-bar__meta', text: total + (data.plain ? ' MCQs' : ' scenario-based MCQs') + ' · pick an option to see the solution' })
       ])]),
       data.blurb ? el('p', { class: 'anim-chhint', text: data.blurb }) : null,
+      sloOn(group) ? sloNote() : null,
       colourKey(),
       el('div', { class: 'ex-tbar' }, [el('div', { class: 'ex-tbar__top' }, [scoreT, reset]), el('span', { class: 'ex-tbar__track', 'aria-hidden': 'true' }, [fill])]),
       body, done
@@ -474,6 +492,7 @@
         ]),
         el('div', { class: 'ex-bar__btns' }, tools.concat(an.solved ? [btnLink('Watch animated', 'animations.html#' + ch.n + '-' + e.key, 'ex-btn--anim')] : []))
       ]),
+      sloOn(group) ? sloNote() : null,
       colourKey(), jump, wrap
     ];
 
@@ -490,7 +509,7 @@
           gh.push(tl);
         }
         box.appendChild(el('div', { class: 'ex-group__head' }, gh));
-        g.parts.forEach(function (p) { box.appendChild(partCard(g, p, 'Q' + g.n + (p.part || ''))); });
+        g.parts.forEach(function (p) { box.appendChild(partCard(g, p, 'Q' + g.n + (p.part || ''), sloOn(group) ? window.WHA_SLO.question(ch.n, e.key, g.n, p.part) : null)); });
         wrap.appendChild(box);
       }
       if (queue.length) setTimeout(next, 0);
