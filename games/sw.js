@@ -46,7 +46,7 @@
 // v253: Courses Chapters 6 to 9 (the full Class 11 Maths book); student login turns the teacher pen off.
 // v254: the teacher pen needs a pass from the teacher or admin panel, checked by the server.
 // v255: course progress is saved on the server.
-const CACHE_VERSION = 'wha-v266'; /* Board paper: answer all before submit; Class 9 course lock */
+const CACHE_VERSION = 'wha-v267'; /* Week tests for Class 9 Mathematics */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

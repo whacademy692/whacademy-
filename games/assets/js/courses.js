@@ -12,6 +12,11 @@
   'use strict';
   var groups = [], cur = null, plan = '', store = { s: {}, n: {} }, storeKey = '', baseKey = '', renderNo = 0;
   var weekPapers = []; // week test papers on the server (30 marks, 40 minutes)
+  // Classes whose Mathematics course has week papers. Class 9 opens without finishing the week's steps
+  // while the papers are being tested (Rehan's rule: add a lock only when he asks).
+  var WEEK_CLASSES = { '9': { open: true }, '11': { open: false } };
+  function weekRule() { return cur && cur.key === 'math' ? WEEK_CLASSES[String(cur.classLevel)] : null; }
+  function weekOf(ch, w) { return weekRule() ? weekPapers.filter(function (p) { return p.chapter === ch.n && (!w || p.week === w); }) : []; }
   var owner = '', syncTimer = 0, shown = '';
   // Each subject keeps its own progress, on this device and on the account.
   var subs = {}, SERVER = { math: 'math', phys: 'physics' };
@@ -200,7 +205,7 @@
       back('All chapters', ''),
       el('h2', { class: 'co-h', text: (groups.length > 1 ? cur.name + ' · ' : '') + 'Chapter ' + ch.n + ' · ' + ch.title }),
       bar(all),
-      el('p', { class: 'co-note', text: 'About 2 hours a day, Monday to Friday. Saturday is for ' + (ch.weekTests ? 'tests' : 'revision') + '. You may study on any day and go faster.' }),
+      el('p', { class: 'co-note', text: 'About 2 hours a day, Monday to Friday. Saturday is for ' + (ch.weekTests || weekOf(ch).length ? 'tests' : 'revision') + '. You may study on any day and go faster.' }),
       el('div', { class: 'co-row' }, [
         link('Basic games', ch.game, ''),
         (plan !== 'Basic' && plan !== 'Plus') ? link('Advanced games', 'advanced-games.html', '')
@@ -222,7 +227,7 @@
         b.addEventListener('click', function () { location.hash = pre() + ch.n + '-d' + i; });
         return b;
       })));
-      (ch.weekTests ? weekPapers : []).filter(function (p) { return p.chapter === ch.n && p.week === w; }).forEach(function (p) { out.push(paperCard(ch, p, c)); });
+      weekOf(ch, w).forEach(function (p) { out.push(paperCard(ch, p, c)); });
       if (ch.weekTests) out.push(el('div', { class: 'co-tests' }, [el('p', { class: 'co-tests__h', text: 'Saturday: Week ' + w + ' practice MCQs' })].concat(
         (ch.weekTests[String(w)] || []).map(function (t) {
           var open = c.done === c.total;
@@ -335,10 +340,10 @@
 
   /* ---- week test paper ---- */
   function paperCard(ch, p, c) {
-    var ready = c.done === c.total || p.attempts > 0;
+    var ready = (weekRule() || {}).open || c.done === c.total || p.attempts > 0;
     var go = el('button', { class: 'co-btn' + (ready ? ' co-btn--go' : ''), type: 'button',
       text: !ready ? '🔒 Start the week test' : p.attempts ? (p.passed ? 'See result and solutions' : 'See result / try again') : 'Start the week test' });
-    if (ready) go.addEventListener('click', function () { location.hash = ch.n + (p.attempts ? '-r' : '-p') + p.week; });
+    if (ready) go.addEventListener('click', function () { location.hash = pre() + ch.n + (p.attempts ? '-r' : '-p') + p.week; });
     else go.disabled = true;
     return el('div', { class: 'co-up' }, [
       el('h3', { text: 'Week ' + p.week + ' test paper' }),
@@ -352,17 +357,17 @@
     return Api.request('student/weekTest/list', {}).then(function (d) { weekPapers = (d && d.papers) || []; }).catch(function () { /* no papers shown */ });
   }
   function paper(ch, week, mode, box, token) {
-    var p = weekPapers.filter(function (x) { return x.chapter === ch.n && x.week === week; })[0];
+    var p = weekOf(ch, week)[0];
     if (!p || p.lock || !window.BossFbmExam) return false;
     var mount = el('div', {}, [el('p', { class: 'co-note', text: 'Loading test…' })]);
     box.appendChild(mount);
     var attempt = 0;
     var hooks = {
       showView: function () { window.scrollTo(0, 0); },
-      onBack: function () { location.hash = String(ch.n); },
-      onRetake: function () { location.hash = ch.n + '-p' + week; },
+      onBack: function () { location.hash = pre() + ch.n; },
+      onRetake: function () { location.hash = pre() + ch.n + '-p' + week; },
       submit: function (id, answers) { return Api.request('student/weekTest/submit', { paperId: id, attempt: attempt, answers: answers }); },
-      onDone: function () { loadPapers().then(function () { location.hash = ch.n + '-r' + week; }); }
+      onDone: function () { loadPapers().then(function () { location.hash = pre() + ch.n + '-r' + week; }); }
     };
     var op = mode === 'r' ? 'student/weekTest/result' : 'student/weekTest/paper';
     Api.request(op, { paperId: p.paperId }).then(function (d) {
@@ -438,7 +443,7 @@
     }
     build(data.profile.enrolledScope);
     owner = String(data.profile.studentId || Storage.getStudentId() || '');
-    if (groups.some(function (g) { return g.key === 'math' && String(g.classLevel) === '11'; })) await loadPapers();
+    if (groups.some(function (g) { return g.key === 'math' && !!WEEK_CLASSES[String(g.classLevel)]; })) await loadPapers();
     render();
     sync();
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && anyUnsent()) sync(); else if (document.visibilityState === 'visible') sync(); });
