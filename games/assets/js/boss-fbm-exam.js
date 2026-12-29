@@ -27,7 +27,7 @@
     return pairs(qs, section).reduce(function (a, p) { return a + altMarks(p.alts.A); }, 0);
   }
   function patternRows() {
-    var qs = S.paper.questions, mcq = total('A'), scen = qs.filter(function (q) { return q.type === 'mcq' && q.split; }).length * 4;
+    var qs = S.paper.questions, mcq = total('A'), scen = qs.filter(function (q) { return q.type === 'mcq' && q.split; }).map(function (q) { return q.split; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length * 4;
     function row(k, what) { return '<tr><td>' + k + '</td><td>' + what + '</td><td>' + secMarks(qs, k) + '</td></tr>'; }
     function subj(k, word) {
       var list = pairs(qs, k), each = list.length ? altMarks(list[0].alts.A) : 0;
@@ -245,11 +245,11 @@
   }
 
   function panelA() {
-    var out = '', n = 0;
+    var out = '', n = 0, last = '';
     sorted(S.paper.questions).forEach(function (q) {
       if (q.type !== 'mcq') return;
       n++;
-      if (q.split) out += '<div class="fbm-scenario">' + html(q.split) + '</div>';
+      if (q.split && q.split !== last) { last = q.split; out += '<div class="fbm-scenario">' + html(q.split) + '</div>'; }
       out += '<fieldset class="fbm-q"><legend class="fbm-qno">Q' + n + '</legend><div class="fbm-qtext">' + html(q.text) + '</div>' +
         q.options.map(function (o, i) {
           var on = String(S.d.ans[q.qId]) === String(i);

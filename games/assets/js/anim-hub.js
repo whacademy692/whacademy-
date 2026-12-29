@@ -26,6 +26,7 @@
   var query = '';
   var tabState = {};                 // chapter number → open section key
   var focusTab = null;               // [chapter number, key] to re-focus after a tab re-render
+  var openSubj = null;               // subject whose chapter cards are shown; null = subject cards
   var openCh = null;                 // {key, n} of the chapter the student opened, or null (show chapter cards)
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -252,37 +253,17 @@
   }
   function openChapter(key, n) {
     openCh = { key: key, n: n };
+    openSubj = key;
     var sec = tabState[n];
-    try { history.replaceState(null, '', '#' + n + (sec ? '-' + sec : '') + '@' + key); } catch (e) { /* ignore */ }
+    try { history.pushState(null, '', '#' + n + (sec ? '-' + sec : '') + '@' + key); } catch (e) { /* ignore */ }
     render();
-    // another subject's chapter grid can sit above the opened chapter: go to the chapter, not to the page top
-    var head = document.querySelector('#anim-grid .anim-chapterhead');
-    var y = head ? Math.max(0, head.closest('.subject-group').getBoundingClientRect().top + window.pageYOffset - 72) : 0;
-    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { /* ignore */ }
+    window.WHAHub.toTop();
   }
-  function closeChapter() {
-    openCh = null;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+  function showSubject(key) {
+    openCh = null; openSubj = key;
+    try { history.pushState(null, '', key ? '#s-' + key : location.pathname + location.search); } catch (e) { /* ignore */ }
     render();
-  }
-  /** the little picture at the top of a chapter card (pure SVG, animated in CSS) */
-  function chapterArt(ch, group) {
-    if (group && group.key === 'chem') {
-      // a little skeletal formula that draws itself: zig-zag chain, a C=C double bond and an –OH branch
-      return '<svg viewBox="0 0 150 96" class="anim-chart anim-chart__mol" focusable="false">' +
-        '<polyline class="anim-chart__a" points="14,76 42,52 70,76 98,52"/>' +
-        '<polyline class="anim-chart__b" points="98,52 126,76"/><polyline class="anim-chart__b" points="104,46 132,70"/>' +
-        '<polyline class="anim-chart__c" points="42,52 42,26"/>' +
-        '<text x="42" y="18" text-anchor="middle" class="anim-chart__t">OH</text></svg>';
-    }
-    if (/pythag/i.test(ch.title || '')) {
-      return '<svg viewBox="0 0 150 96" class="anim-chart" focusable="false">' +
-        '<polygon class="anim-chart__fill" points="22,80 112,80 112,22"/>' +
-        '<polyline class="anim-chart__a" points="22,80 112,80"/><polyline class="anim-chart__b" points="112,80 112,22"/><polyline class="anim-chart__c" points="22,80 112,22"/>' +
-        '<polyline class="anim-chart__ra" points="100,80 100,68 112,68"/>' +
-        '<text x="67" y="93" class="anim-chart__t">a</text><text x="122" y="55" class="anim-chart__t">b</text><text x="56" y="44" class="anim-chart__t">c</text></svg>';
-    }
-    return '<svg viewBox="0 0 150 96" class="anim-chart" focusable="false"><polygon class="anim-chart__s1" points="30,74 62,74 46,44"/><circle class="anim-chart__s2" cx="92" cy="56" r="17"/><rect class="anim-chart__s3" x="104" y="26" width="28" height="28" rx="4"/></svg>';
+    window.WHAHub.toTop();
   }
   function ring(pct) {
     var C = 2 * Math.PI * 16, off = (C * (1 - pct / 100)).toFixed(1);
@@ -310,9 +291,7 @@
     var art = Utils.createEl('span', { class: 'anim-chcard__art', 'aria-hidden': 'true' }, [
       Utils.createEl('span', { class: 'anim-chcard__n', text: 'Ch ' + ch.n })
     ]);
-    var pic = Utils.createEl('span', { class: 'anim-chcard__pic' }); pic.innerHTML = chapterArt(ch, group); art.appendChild(pic);
-    if (/pythag/i.test(ch.title || '')) art.appendChild(Utils.createEl('span', { class: 'anim-chcard__eq', text: 'a² + b² = c²' }));
-    else if (group.key === 'chem') art.appendChild(Utils.createEl('span', { class: 'anim-chcard__eq', text: 'CₙH₂ₙ₊₂' }));
+    var pic = Utils.createEl('span', { class: 'anim-chcard__pic' }); pic.innerHTML = window.WHAHub.chapterArt(ch.title, group.key); art.appendChild(pic);
     var rg = Utils.createEl('span', { class: 'anim-chcard__ring', title: pct + '% done' }); rg.innerHTML = ring(pct); art.appendChild(rg);
     var card = Utils.createEl('button', { class: 'anim-chcard' + (done === total && total ? ' is-done' : ''), type: 'button', style: accentStyle(group.key) + '--acc:' + chapterAccent(group, ch) + ';', 'aria-label': 'Chapter ' + ch.n + ' · ' + ch.title + ' — ' + total + ' animations, ' + done + ' done' }, [
       art,
@@ -354,12 +333,8 @@
     // Did the student open one of this group's chapters?
     var opened = group.chapters.filter(function (ch) { return isOpen(group, ch); })[0];
     if (opened) {
-      var back = Utils.createEl('button', { class: 'anim-chback', type: 'button' }, [
-        Utils.createEl('span', { 'aria-hidden': 'true', text: '← ' }),
-        Utils.createEl('span', { text: 'All chapters' })
-      ]);
-      back.addEventListener('click', closeChapter);
-      kids.push(back);
+      kids = [window.WHAHub.chapterBar(group.chapters, opened.n,
+        function () { showSubject(group.key); }, function (n) { openChapter(group.key, n); })];
       kids.push(Utils.createEl('h3', { class: 'anim-chapterhead', text: 'Chapter ' + opened.n + ' · ' + opened.title }));
       if (opened.sections && opened.sections.length) kids.push(chapterTabs(group, opened));
       else kids.push(Utils.createEl('div', { class: 'card-grid' }, opened.rows.map(card)));
@@ -405,7 +380,24 @@
       return;
     }
     // with a search word the chapter shows its matches only; the tabbed view needs ALL rows of the chapter
-    group(q ? hits : rows).forEach(function (g) { box.appendChild(section(g)); });
+    var groups = group(q ? hits : rows);
+    var chapterGroup = q ? null : groups.filter(function (g) { return g.chapters.some(function (ch) { return isOpen(g, ch); }); })[0];
+    var subject = q || chapterGroup ? null : groups.filter(function (g) { return g.key === openSubj; })[0];
+    window.WHAHub.setMode(!!chapterGroup);
+    if (q) groups.forEach(function (g) { box.appendChild(section(g)); });
+    else if (chapterGroup) box.appendChild(section(chapterGroup));
+    else if (subject) {
+      var back = Utils.createEl('button', { class: 'anim-chback', type: 'button', text: '← All subjects' });
+      back.addEventListener('click', function () { showSubject(null); });
+      box.appendChild(back);
+      box.appendChild(section(subject));
+    } else {
+      box.appendChild(Utils.createEl('p', { class: 'anim-chhint', text: 'Pick a subject.' }));
+      box.appendChild(window.WHAHub.subjectCards(groups.map(function (g) {
+        return { name: g.name, icon: ICON[g.key] || '🎬', meta: 'Class ' + g.classLevel + ' · ' + g.count + ' animations', note: g.chapters.length + ' chapters',
+          style: accentStyle(g.key) + '--acc:var(--subject-accent, var(--color-brand-ink));', open: function () { showSubject(g.key); } };
+      })));
+    }
     if (focusTab) {
       var el = document.getElementById('anim-tab-' + focusTab[0] + '-' + focusTab[1]);
       focusTab = null;
@@ -416,14 +408,18 @@
   /** "#7-7.1" → open chapter 7 on tab 7.1 (so "Back" from the player lands right). */
   function readHash() {
     var h = window.location.hash || '';
+    var s = /^#s-([a-z]+)$/.exec(h);
+    if (s) { openCh = null; openSubj = s[1]; return; }
     var m = /^#(\d+)(?:-([^@]+))?(?:@([a-z]+))?$/.exec(h);   // "@phys" = which subject's chapter (two subjects share chapter numbers)
     if (m) {
       var n = parseInt(m[1], 10), sec = m[2] ? decodeURIComponent(m[2]) : undefined;
       if (sec) tabState[n] = sec;
       openCh = { key: m[3] || null, n: n, sec: sec };
+      openSubj = m[3] || openSubj;
       return;
     }
     openCh = null;
+    openSubj = null;
   }
 
   document.addEventListener('wha:ready', async function () {
@@ -455,13 +451,12 @@
     allRows = entitledRows(profile);
     readHash();
     render();
-    // scroll to the returned chapter
-    var back = openCh && openCh.key && document.querySelector('#anim-grid .anim-chapterhead');
-    if (back) window.scrollTo(0, Math.max(0, back.closest('.subject-group').getBoundingClientRect().top + window.pageYOffset - 72));
+    if (openCh) window.WHAHub.toTop();   // back from a lesson: the chapter starts at the top
     var input = Utils.qs('#anim-search');
     if (input) input.addEventListener('input', Utils.debounce(function (e) { query = e.target.value || ''; render(); }, 200));
     var search = Utils.qs('#anim-searchwrap');
     if (search && !allRows.length) search.hidden = true;
     window.addEventListener('hashchange', function () { readHash(); if (!query) render(); });
+    window.addEventListener('popstate', function () { readHash(); if (!query) render(); });
   });
 })();

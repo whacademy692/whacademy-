@@ -569,3 +569,9 @@
 
 /* Sidebar logo subtitle: the shared brand.css dims it to .72 at 8px, which fails contrast on bright themes. */
 .sidebar .wh-logo .wh-l2, .sidebar .wh-l2 { opacity: 1; font-weight: 600; font-size: .54rem; }
+
+/* Smooth change between tabs: the side menu stays still, the page fades. */
+@view-transition { navigation: auto; }
+@media (min-width: 1024px) { .sidebar { view-transition-name: wha-sidebar; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

@@ -46,7 +46,7 @@
 // v253: Courses Chapters 6 to 9 (the full Class 11 Maths book); student login turns the teacher pen off.
 // v254: the teacher pen needs a pass from the teacher or admin panel, checked by the server.
 // v255: course progress is saved on the server.
-const CACHE_VERSION = 'wha-v267'; /* Week tests for Class 9 Mathematics */
+const CACHE_VERSION = 'wha-v268'; /* Smooth tabs, subject cards, chapter list, theme colours */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -80,7 +80,7 @@ const STATIC_ASSETS = [
   'courses.html', 'assets/css/pages/courses.css', 'assets/js/course-registry.js', 'assets/js/courses.js',
   'assets/css/pages/upgrade.css', 'assets/js/upgrade.js',
   'assets/css/pages/requests.css', 'assets/js/requests.js',
-  'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js',
+  'assets/css/pages/anim.css', 'assets/js/anim-registry.js', 'assets/js/anim-text.js', 'assets/js/anim-hub.js', 'assets/js/anim-player.js', 'assets/js/hub-common.js', 'assets/js/nav-boot.js',
   'assets/js/anim-expr.js', 'assets/js/anim-engine.js', 'assets/js/anim-shapes.js', 'assets/js/anim-ui.js',
   'assets/js/anim-controls.js', 'assets/js/anim-scenes.js', 'assets/js/anim-fluid.js', 'assets/js/anim-solid.js', 'assets/js/anim-heat.js', 'assets/js/anim-field.js', 'assets/js/anim-house.js', 'assets/js/anim-wave.js', 'assets/js/anim-electro.js', 'assets/js/anim-measure.js', 'assets/css/pages/anim-scenes.css',
   'assets/css/pages/boss-battle.css', 'assets/js/boss-battle.js', 'assets/js/badges.js',

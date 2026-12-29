@@ -209,10 +209,8 @@
     return el('article', { class: 'ex-card' + (ready ? '' : ' is-soon'), style: '--acc:' + chapterAccent(group, ch) + ';' }, kids);
   }
   function chapterView(group, ch) {
-    var back = el('button', { class: 'anim-chback', type: 'button' }, [el('span', { 'aria-hidden': 'true', text: '← ' }), el('span', { text: 'All chapters' })]);
-    back.addEventListener('click', function () { go(null, null); });
     return [
-      back,
+      window.WHAHub.chapterBar(group.chapters, ch.n, function () { go(null, null, group.key); }, function (n) { go(n, null, group.key); }),
       el('h3', { class: 'anim-chapterhead', text: 'Chapter ' + ch.n + ' · ' + ch.title }),
       el('p', { class: 'anim-chhint', text: 'Pick an exercise. Each question is shown exactly as in the book, with its solution step by step.' }),
       el('div', { class: 'ex-grid' }, ch.exercises.map(function (e) { return exerciseCard(group, ch, e); }))
@@ -501,15 +499,20 @@
   }
 
   /* ---------------------------------------------------------------- routing + page */
-  function go(n, exKey) {
-    view = { n: n, ex: exKey };
-    try { history.pushState(null, '', n == null ? location.pathname : '#' + n + (exKey ? '-' + exKey : '')); } catch (e) { /* ignore */ }
+  /* address: "#s-math" = a subject's chapters, "#3@math" = a chapter, "#3-3.1@math" = an exercise ("#3-3.1" still works) */
+  function go(n, exKey, subj) {
+    var s = subj !== undefined ? subj : view.subj;
+    view = { n: n, ex: exKey, subj: s };
+    var twice = n != null && groups.filter(function (g) { return g.chapters.some(function (c) { return c.n === n; }); }).length > 1;   // add "@subject" only when two subjects share the number
+    var hash = n != null ? '#' + n + (exKey ? '-' + exKey : '') + (twice && s ? '@' + s : '') : (s ? '#s-' + s : '');
+    try { history.pushState(null, '', hash || location.pathname); } catch (e) { /* ignore */ }
     render();
-    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* ignore */ }
+    window.WHAHub.toTop();
   }
   function readHash() {
-    var m = /^#(\d+)(?:-(.+))?$/.exec(window.location.hash || '');
-    view = m ? { n: parseInt(m[1], 10), ex: m[2] ? decodeURIComponent(m[2]) : null } : { n: null, ex: null };
+    var h = window.location.hash || '', s = /^#s-([a-z]+)$/.exec(h);
+    var m = /^#(\d+)(?:-([^@]+))?(?:@([a-z]+))?$/.exec(h);
+    view = m ? { n: parseInt(m[1], 10), ex: m[2] ? decodeURIComponent(m[2]) : null, subj: m[3] || null } : { n: null, ex: null, subj: s ? s[1] : null };
   }
 
   /** one plain line saying WHY the list is empty for this account (class / board / subjects) and what exists today */
@@ -539,7 +542,27 @@
       box.appendChild(el('div', { class: 'empty-state' }, kids));
       return;
     }
-    groups.forEach(function (g) { box.appendChild(await_section(g)); });
+    // the subject of the open chapter: named in the address, else the first one that has that chapter
+    var has = function (g) { return g.chapters.some(function (c) { return c.n === view.n; }); };
+    var subject = groups.filter(function (g) { return view.subj ? g.key === view.subj : (view.n != null && has(g)); })[0];
+    var inChapter = !!subject && view.n != null && has(subject);
+    window.WHAHub.setMode(inChapter);
+    if (!subject) {
+      box.appendChild(el('p', { class: 'anim-chhint', text: 'Pick a subject.' }));
+      box.appendChild(window.WHAHub.subjectCards(groups.map(function (g) {
+        var total = g.chapters.reduce(function (t, c) { return t + countQ(c); }, 0);
+        return { name: g.name, icon: ICON[g.key] || '📘', meta: 'Class ' + g.classLevel + ' · ' + total + ' solved questions', note: g.chapters.length + ' chapters',
+          style: accentStyle(g.key) + '--acc:var(--subject-accent, var(--color-brand-ink));', open: function () { go(null, null, g.key); } };
+      })));
+      return;
+    }
+    view.subj = subject.key;
+    if (!inChapter) {
+      var back = el('button', { class: 'anim-chback', type: 'button', text: '← All subjects' });
+      back.addEventListener('click', function () { go(null, null, null); });
+      box.appendChild(back);
+    }
+    box.appendChild(await_section(subject));
   }
 
   function groupHead(g) {
@@ -553,8 +576,8 @@
     ]);
   }
   function await_section(g) {
-    var sec = el('section', { class: 'subject-group', style: accentStyle(g.key) }, [groupHead(g)]);
     var ch = view.n != null ? g.chapters.filter(function (c) { return c.n === view.n; })[0] : null;
+    var sec = el('section', { class: 'subject-group', style: accentStyle(g.key) }, ch ? [] : [groupHead(g)]);
     if (!ch) {
       sec.appendChild(el('p', { class: 'anim-chhint', text: 'Pick a chapter to open its exercise solutions.' }));
       sec.appendChild(el('div', { class: 'anim-chgrid' }, g.chapters.map(function (c) { return chapterCard(g, c); })));

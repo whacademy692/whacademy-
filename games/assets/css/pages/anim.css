@@ -793,3 +793,29 @@
   .anim-sheet__grip { display: none; }
   .anim-sheet__hint { display: none; }
 }
+
+/* ---- hub: subject cards, chapter list bar, chapter pictures ------------------------------- */
+.hub-subject__ico { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 56px; }
+.hub-bar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin: 0 0 8px; }
+.hub-jump { position: relative; }
+.hub-jump > summary { list-style: none; }
+.hub-jump > summary::-webkit-details-marker { display: none; }
+.hub-jump__list { position: absolute; left: 0; top: 100%; z-index: 30; width: min(360px, 84vw); max-height: 60vh; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; border-radius: 14px; border: 1px solid var(--color-border-strong); background: var(--color-bg-surface-solid); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.25); }
+.hub-jump__item { flex: none; text-align: left; padding: 10px 12px; min-height: 42px; cursor: pointer; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-bg-app); color: var(--color-text-primary); font: var(--type-button-md); }
+.hub-jump__item:hover { border-color: var(--color-brand-ink); background: var(--color-brand-ink-tint); }
+.hub-jump__item[aria-current="true"] { background: var(--color-brand-ink); border-color: var(--color-brand-ink); color: var(--color-bg-surface-solid); }
+.hub-inchapter > .container > h1, .hub-inchapter .anim-hub__intro, .hub-inchapter #anim-searchwrap:not(:focus-within) { display: none; }
+.hub-inchapter > .container { padding-top: var(--space-4); }
+.hub-art__eq { fill: #fff; font: 800 13px var(--font-body); text-anchor: middle; }
+.hub-art__t { fill: #fff; font: 800 14px var(--font-body); text-anchor: middle; }
+.anim-chart .hub-art__axis { stroke: rgba(255, 255, 255, 0.6); stroke-width: 2; fill: none; }
+.hub-art__float { animation: anim-chbob 3.2s ease-in-out infinite alternate; }
+.hub-art__plot { animation: anim-chbob 4s ease-in-out 0.6s infinite alternate-reverse; }
+.anim-chcard:has(.hub-art) .anim-chcard__pic { transform: translate(-40%, -50%); width: 168px; height: 118px; }
+@media (prefers-reduced-motion: reduce) { .hub-art__float, .hub-art__plot { animation: none; } }
+/* Readable exercise labels in every theme (tint follows the surface colour). */
+.anim-qrow__chip, .anim-ctab:not(.is-on) .anim-ctab__n {
+  background: color-mix(in srgb, var(--subject-accent, var(--color-brand-ink)) 20%, var(--color-bg-surface-solid));
+  color: var(--color-text-primary);
+}
+.anim-chback { align-self: flex-start; width: max-content; max-width: 100%; }
