@@ -111,7 +111,13 @@ const Auth = (() => {
       Storage.setStudentId(studentId);
       Notifications.success('Welcome back!');
       const redirect = Router.getQueryParam('redirect') || 'dashboard.html';
-      window.location.href = redirect;
+      // Only follow links that stay on this site; anything else goes to the dashboard.
+      let target = 'dashboard.html';
+      try {
+        const next = new URL(redirect, window.location.href);
+        if (next.protocol === window.location.protocol && next.host === window.location.host) target = next.href;
+      } catch (e) { /* bad link: keep the dashboard */ }
+      window.location.href = target;
     } catch (err) {
       Notifications.error(err.message || 'Login failed. Please check your Student ID and PIN.');
     } finally {
