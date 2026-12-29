@@ -75,9 +75,10 @@
   // The server decides the lock (and refuses to open a locked paper); this only shows why.
   function lockedPaperCard(paper) {
     const plan = paper.lock.type === 'plan';
-    const note = plan ? 'Plus and Max plans'
+    const ch = Number(paper.lock.chapter) || 0; // 0 = the whole course (Full Book papers)
+    const note = plan ? (paper.lock.max ? 'Max plan' : 'Plus and Max plans')
       : paper.lock.type === 'week' ? 'Pass the Chapter ' + Number(paper.lock.chapter) + ' week test first'
-      : 'Finish the Chapter ' + Number(paper.lock.chapter) + ' course first (' + Number(paper.lock.percent) + '% done)';
+      : (ch ? 'Finish the Chapter ' + ch + ' course' : 'Finish the whole course') + ' first (' + Number(paper.lock.percent) + '% done)';
     return '' +
       '<article class="bb-paper-card bb-paper-card--locked">' +
         '<div class="bb-paper-card__body">' +
@@ -86,7 +87,7 @@
           '<span class="bb-pill bb-pill--locked">🔒 ' + note + '</span>' +
         '</div>' +
         '<a class="btn btn--secondary bb-lock-btn" href="' +
-          (plan ? 'upgrade.html">Upgrade to open' : 'courses.html#' + Number(paper.lock.chapter) + '">Go to the course') +
+          (plan ? 'upgrade.html">Upgrade to open' : 'courses.html' + (ch ? '#' + ch : '') + '">Go to the course') +
         '</a>' +
       '</article>';
   }

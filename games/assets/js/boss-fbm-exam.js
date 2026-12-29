@@ -206,7 +206,7 @@
       '<ul class="fbm-rules"><li><b>Time: ' + duration() + '.</b> The clock keeps running even if you close the app. At 0:00 the paper is submitted automatically.</li>' +
       '<li>Sections B and C: ' + (isWeek(S.paper) ? '' : 'choose ONE question of each OR pair. ') + 'Delete the wrong or extra steps, then put the correct steps in order.</li>' +
       '<li>A correct step in the correct order earns marks. Every wrong step you leave in cuts marks at the same rate.</li>' +
-      '<li>A question you never touch gets 0. Your answers are saved on this device; finish on the same device.</li>' +
+      '<li>You can submit only after answering every question. A question still empty when the time ends gets 0. Your answers are saved on this device; finish on the same device.</li>' +
       (isWeek(S.paper) ? '<li>Pass mark: 18 out of 30. Solutions open when you pass. You can try again.</li></ul>'
         : '<li>Marks and solutions appear only after you submit. You cannot attempt again.</li></ul>') +
       '<button type="button" class="btn btn--primary fbm-big" data-act="begin">Start paper (' + duration() + ')</button></div>';
@@ -401,10 +401,42 @@
     });
     return out;
   }
+  // The first question the student has not answered: an MCQ, or a B/C question (all parts of the chosen OR side).
+  function firstLeft() {
+    var list = sorted(S.paper.questions).filter(function (q) { return q.type === 'mcq'; });
+    for (var i = 0; i < list.length; i++) {
+      if (S.d.ans[list[i].qId] === undefined) return { sec: 'A', find: '[data-mcq="' + list[i].qId + '"]', name: 'Section A, Q' + (i + 1) };
+    }
+    var out = null;
+    ['B', 'C'].forEach(function (s) {
+      pairs(S.paper.questions, s).forEach(function (p) {
+        var pick = chosen(p, s + p.no);
+        if (!out && !(pick && p.alts[pick].every(function (q) { var st = S.d.steps[q.qId]; return st && st.touched && st.order.length; }))) {
+          out = { sec: s, find: '#fbm-' + s + p.no, name: 'Section ' + s + ', Q' + p.no };
+        }
+      });
+    });
+    return out;
+  }
+  // Opens that section if it is shut and brings the question under the timer bar.
+  function goTo(t) {
+    if (S.d.min && S.d.min[t.sec]) { S.d.min[t.sec] = false; save(); paintPanel(false, t.sec); }
+    var el = S.mount.querySelector(t.find);
+    if (!el) return;
+    el = el.closest('.fbm-q') || el;
+    window.scrollBy(0, el.getBoundingClientRect().top - S.mount.querySelector('.fbm-bar').getBoundingClientRect().bottom - 8);
+  }
   function submit(auto) {
     if (!S || S.sending) return;
     if (!auto) {
       var c = counts();
+      // When time is up the paper still goes as it is (auto); before that every question must be answered.
+      var todo = left() > 0 && firstLeft();
+      if (todo) {
+        toast('Answer all questions first. Left: ' + todo.name + ' (done: A ' + c.a + '/' + total('A') + ', B ' + c.b + '/' + total('B') + ', C ' + c.c + '/' + total('C') + ').', 'error');
+        goTo(todo);
+        return;
+      }
       if (!window.confirm('Attempted: Section A ' + c.a + '/' + total('A') + ', B ' + c.b + '/' + total('B') + ', C ' + c.c + '/' + total('C') + '.\nSubmit now? You cannot change these answers afterwards.')) return;
     }
     S.sending = true;
