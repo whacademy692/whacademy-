@@ -394,7 +394,7 @@
     } else {
       box.appendChild(Utils.createEl('p', { class: 'anim-chhint', text: 'Pick a subject.' }));
       box.appendChild(window.WHAHub.subjectCards(groups.map(function (g) {
-        return { name: g.name, icon: ICON[g.key] || '🎬', meta: 'Class ' + g.classLevel + ' · ' + g.count + ' animations', note: g.chapters.length + ' chapters',
+        return { name: g.name, key: g.key, meta: 'Class ' + g.classLevel + ' · ' + g.count + ' animations', note: g.chapters.length + ' chapters',
           style: accentStyle(g.key) + '--acc:var(--subject-accent, var(--color-brand-ink));', open: function () { showSubject(g.key); } };
       })));
     }

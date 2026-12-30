@@ -575,3 +575,28 @@
 @media (min-width: 1024px) { .sidebar { view-transition-name: wha-sidebar; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Upgrade / Change Plan button and Advanced tab icons. Kept here (not injected by router.js) so they are
+   styled when nav-boot.js paints the saved menu; without this the arrow showed as a huge black triangle. */
+.wha-upg[hidden]{display:none!important}
+.wha-upg{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;text-decoration:none;font-weight:800;letter-spacing:.01em;white-space:nowrap;cursor:pointer;color:#3b2300!important;text-shadow:none!important;background:linear-gradient(135deg,#fde68a,#f59e0b 62%,#f97316);border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 16px rgba(245,158,11,.35),inset 0 1px 0 rgba(255,255,255,.55);transition:filter .15s ease,box-shadow .15s ease}
+.wha-upg:hover{filter:brightness(1.06);box-shadow:0 8px 20px rgba(245,158,11,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+.wha-upg:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wha-upg__icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:2.4}
+.wha-upg--side{width:100%;min-height:49px;padding:10px 13px;border-radius:13px;font-size:1rem;margin-bottom:4px}
+.wha-upg--pill{padding:7px 12px;border-radius:999px;font-size:.78rem;line-height:1}
+.wha-upg--pill .wha-upg__icon{width:14px;height:14px;flex-basis:14px}
+.wha-upg-strip{display:flex;justify-content:flex-end;padding:10px 16px 0}
+.wha-upg-strip[hidden]{display:none!important}
+@media(min-width:1024px){.wha-upg-strip{display:none!important}}
+@media(max-width:400px){.wha-upg--pill{padding:6px 10px;font-size:.72rem}
+.wha-upg--pill .wha-upg__icon{display:none}}
+.wha-upg--promo{position:relative;isolation:isolate}
+.wha-upg--promo::after{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;background:linear-gradient(90deg,#fbbf24,#ffffff,#f97316,#fde68a,#fbbf24);background-size:300% 100%;animation:wha-upg-slide 2.6s linear infinite;filter:saturate(1.1)}
+.wha-upg--promo.wha-upg--pill::after{inset:-2px}
+@keyframes wha-upg-slide{to{background-position:300% 0}}
+.wha-upg--max{background:linear-gradient(135deg,#eef2ff,#e0e7ff)!important;color:#3730a3!important;border:1px solid rgba(79,70,229,.22)!important;box-shadow:0 2px 8px rgba(79,70,229,.14),inset 0 1px 0 rgba(255,255,255,.6)!important}
+.wha-upg--max:hover{filter:brightness(1.02);box-shadow:0 3px 10px rgba(79,70,229,.2)!important}
+@media(prefers-reduced-motion:reduce){.wha-upg--promo::after{animation:none}}
+.sidebar .sidebar__item[data-nav-page="advanced-games.html"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.8L13.5 2Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.8L13.5 2Z'/%3E%3C/svg%3E")}
+.sidebar .sidebar__item[data-nav-page="advanced-ranks.html"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 6.5 7.6 10 12 3.5 16.4 10 21 6.5 19.2 18H4.8L3 6.5ZM5 20h14v2H5v-2Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 6.5 7.6 10 12 3.5 16.4 10 21 6.5 19.2 18H4.8L3 6.5ZM5 20h14v2H5v-2Z'/%3E%3C/svg%3E")}

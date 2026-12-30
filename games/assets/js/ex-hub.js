@@ -570,7 +570,7 @@
       box.appendChild(el('p', { class: 'anim-chhint', text: 'Pick a subject.' }));
       box.appendChild(window.WHAHub.subjectCards(groups.map(function (g) {
         var total = g.chapters.reduce(function (t, c) { return t + countQ(c); }, 0);
-        return { name: g.name, icon: ICON[g.key] || '📘', meta: 'Class ' + g.classLevel + ' · ' + total + ' solved questions', note: g.chapters.length + ' chapters',
+        return { name: g.name, key: g.key, meta: 'Class ' + g.classLevel + ' · ' + total + ' solved questions', note: g.chapters.length + ' chapters',
           style: accentStyle(g.key) + '--acc:var(--subject-accent, var(--color-brand-ink));', open: function () { go(null, null, g.key); } };
       })));
       return;

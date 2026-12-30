@@ -228,20 +228,7 @@ const Router = (() => {
     { page: 'advanced-ranks.html', label: 'Advanced Ranks', feature: 'advRanks',
       icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zM5 21h14"/>' }
   ];
-  /** Sidebar icons are CSS masks keyed by href suffix; "advanced-games.html" would wrongly match the Chapters (games.html) rule, so give both new items their own icons. */
-  function ensureAdvNavStyle() {
-    if (document.getElementById('wha-adv-nav-style')) return;
-    const mask = (d) => 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\'%3E%3Cpath fill=\'black\' d=\'' + d + '\'/%3E%3C/svg%3E")';
-    const bolt = mask('M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.8L13.5 2Z');
-    const star = mask('M3 6.5 7.6 10 12 3.5 16.4 10 21 6.5 19.2 18H4.8L3 6.5ZM5 20h14v2H5v-2Z');   // crown (kept the old name)
-    const rule = (page, img) => '.sidebar .sidebar__item[data-nav-page="' + page + '"]::before{-webkit-mask-image:' + img + ';mask-image:' + img + '}';
-    const st = document.createElement('style');
-    st.id = 'wha-adv-nav-style';
-    st.textContent = rule('advanced-games.html', bolt) + rule('advanced-ranks.html', star);
-    document.head.appendChild(st);
-  }
   function addAdvNavItems() {
-    try { ensureAdvNavStyle(); } catch (e) { /* icons only */ }
     const page = currentPageName();
     const place = (container, make, anchorSel, fallbackSel) => {
       if (!container) return;
@@ -322,50 +309,12 @@ const Router = (() => {
   /**
    * "Upgrade Plan" button. Sits at the very top of the sidebar (above Dashboard)
    * and as a small pill in the phone top bar, on every page that has the app
-   * shell. Injected from here so no page's markup has to change, and its style is
-   * injected too so it works on pages that do not load upgrade.css.
+   * shell. Injected from here so no page's markup has to change. Its style is in
+   * layout.css, so it is ready before nav-boot.js paints the saved menu.
    * It stays hidden until the plan is known: a student with no plan on file keeps
    * full access and has nothing to upgrade. Max students see "Change Plan"
    * because the only thing left for them is a lower plan.
    */
-  function ensureUpgradeStyle() {
-    if (document.getElementById('wha-upg-style')) return;
-    const st = document.createElement('style');
-    st.id = 'wha-upg-style';
-    st.textContent =
-      '.wha-upg[hidden]{display:none!important}' +
-      '.wha-upg{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;' +
-        'text-decoration:none;font-weight:800;letter-spacing:.01em;white-space:nowrap;cursor:pointer;' +
-        'color:#3b2300!important;text-shadow:none!important;' +
-        'background:linear-gradient(135deg,#fde68a,#f59e0b 62%,#f97316);' +
-        'border:1px solid rgba(255,255,255,.55);' +
-        'box-shadow:0 6px 16px rgba(245,158,11,.35),inset 0 1px 0 rgba(255,255,255,.55);' +
-        'transition:filter .15s ease,box-shadow .15s ease}' +
-      '.wha-upg:hover{filter:brightness(1.06);box-shadow:0 8px 20px rgba(245,158,11,.5),inset 0 1px 0 rgba(255,255,255,.55)}' +
-      '.wha-upg:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-      '.wha-upg__icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:2.4}' +
-      '.wha-upg--side{width:100%;min-height:49px;padding:10px 13px;border-radius:13px;font-size:1rem;margin-bottom:4px}' +
-      '.wha-upg--pill{padding:7px 12px;border-radius:999px;font-size:.78rem;line-height:1}' +
-      '.wha-upg--pill .wha-upg__icon{width:14px;height:14px;flex-basis:14px}' +
-      '.wha-upg-strip{display:flex;justify-content:flex-end;padding:10px 16px 0}' +
-      '.wha-upg-strip[hidden]{display:none!important}' +
-      '@media(min-width:1024px){.wha-upg-strip{display:none!important}}' +
-      '@media(max-width:400px){.wha-upg--pill{padding:6px 10px;font-size:.72rem}.wha-upg--pill .wha-upg__icon{display:none}}' +
-      // Basic/Plus: keep the bright gold AND run a moving gradient along the border to pull the eye.
-      '.wha-upg--promo{position:relative;isolation:isolate}' +
-      '.wha-upg--promo::after{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;' +
-        'background:linear-gradient(90deg,#fbbf24,#ffffff,#f97316,#fde68a,#fbbf24);background-size:300% 100%;' +
-        'animation:wha-upg-slide 2.6s linear infinite;filter:saturate(1.1)}' +
-      '.wha-upg--promo.wha-upg--pill::after{inset:-2px}' +
-      '@keyframes wha-upg-slide{to{background-position:300% 0}}' +
-      // Max: nothing left to push, so a calm, light style (no animation, no shout).
-      '.wha-upg--max{background:linear-gradient(135deg,#eef2ff,#e0e7ff)!important;color:#3730a3!important;' +
-        'border:1px solid rgba(79,70,229,.22)!important;box-shadow:0 2px 8px rgba(79,70,229,.14),inset 0 1px 0 rgba(255,255,255,.6)!important}' +
-      '.wha-upg--max:hover{filter:brightness(1.02);box-shadow:0 3px 10px rgba(79,70,229,.2)!important}' +
-      '@media(prefers-reduced-motion:reduce){.wha-upg--promo::after{animation:none}}';
-    document.head.appendChild(st);
-  }
-
   function makeUpgradeLink(kind) {
     const a = document.createElement('a');
     a.className = 'wha-upg ' + kind;
@@ -404,7 +353,6 @@ const Router = (() => {
     const side = document.querySelector('.sidebar__nav');
     const top = document.querySelector('.top-bar.hide-desktop');
     if (!side && !top) return;
-    ensureUpgradeStyle();
     if (side && !side.querySelector('[data-upgrade-nav]')) {
       side.insertBefore(makeUpgradeLink('wha-upg--side'), side.firstChild);
     }
