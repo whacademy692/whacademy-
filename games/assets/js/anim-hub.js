@@ -292,6 +292,7 @@
       Utils.createEl('span', { class: 'anim-chcard__n', text: 'Ch ' + ch.n })
     ]);
     var pic = Utils.createEl('span', { class: 'anim-chcard__pic' }); pic.innerHTML = window.WHAHub.chapterArt(ch.title, group.key); art.appendChild(pic);
+    if (window.WHAChapterArt) window.WHAChapterArt.watch(pic);
     var rg = Utils.createEl('span', { class: 'anim-chcard__ring', title: pct + '% done' }); rg.innerHTML = ring(pct); art.appendChild(rg);
     var card = Utils.createEl('button', { class: 'anim-chcard' + (done === total && total ? ' is-done' : ''), type: 'button', style: accentStyle(group.key) + '--acc:' + chapterAccent(group, ch) + ';', 'aria-label': 'Chapter ' + ch.n + ' · ' + ch.title + ' — ' + total + ' animations, ' + done + ' done' }, [
       art,
