@@ -32754,10 +32754,24 @@ window.WHA_ANIMS = {
                 "question": "How do we find A · B and the angle between A and B from their components?"
               },
               {
+                "id": "g11-phys-c2-th-distributive",
+                "title": "Distributive law: A · (B + C) = A · B + A · C",
+                "topic": "Vectors",
+                "summary": "Join B and C head to tail: their shadows on A add, and so do their heights, which gives the law for both products.",
+                "file": "anim-data/federal/11/phys/ch2/th-distributive.json",
+                "minutes": 5,
+                "level": "Core",
+                "icon": "🧩",
+                "section": "theory",
+                "group": "Dot product",
+                "label": "Distributive law",
+                "question": "Why does a product spread over a sum of vectors?"
+              },
+              {
                 "id": "g11-phys-c2-th-work",
                 "title": "Work as a dot product: W = F · d",
                 "topic": "Vectors",
-                "summary": "Pull a block with a slanted rope: only the part of the force along the motion does work, W = F d cos θ.",
+                "summary": "Pull a block with a slanted rope: only the part of the force along the motion does work, W = F d cos θ, which turns negative past 90°.",
                 "file": "anim-data/federal/11/phys/ch2/th-work.json",
                 "minutes": 5,
                 "level": "Core",
@@ -32794,6 +32808,20 @@ window.WHA_ANIMS = {
                 "group": "Cross product",
                 "label": "î × ĵ = k̂ and friends",
                 "question": "What are the cross products of the unit vectors î, ĵ and k̂?"
+              },
+              {
+                "id": "g11-phys-c2-th-components",
+                "title": "Components: which unit-vector terms survive",
+                "topic": "Vectors",
+                "summary": "Expand the two products into nine terms: three survive in the dot product and six in the cross product.",
+                "file": "anim-data/federal/11/phys/ch2/th-components.json",
+                "minutes": 5,
+                "level": "Core",
+                "icon": "🔲",
+                "section": "theory",
+                "group": "Cross product",
+                "label": "Nine terms",
+                "question": "Which unit-vector terms survive in each product?"
               },
               {
                 "id": "g11-phys-c2-th-area",
