@@ -12952,7 +12952,587 @@ window.WHA_COURSES = {
      {
       "n": 3,
       "title": "Translatory Motion",
-      "weeks": 2
+      "weeks": 3,
+      "game": "chapter.html?ch=11/phys/translatory_motion",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "Motion basics and the first equation",
+        "video": null,
+        "read": [
+         {
+          "label": "Motion, kinematics and dynamics",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-0"
+         },
+         {
+          "label": "Equations of motion: assumptions",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-1"
+         },
+         {
+          "label": "First equation",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-1-1"
+         },
+         {
+          "label": "Derivation 1: first equation",
+          "href": "../notes/class-11/physics/translatory-motion.html#d1"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-vt-eq1",
+          "label": "First equation of motion: v_f = v_i + at"
+         },
+         {
+          "id": "g11-phys-c3-we-3-1",
+          "label": "Example 3.1 · Velocity of an accelerating bus"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-01",
+          "label": "Short Question 3.1 · Conditions for the equations of motion"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "Second and third equations of motion",
+        "video": null,
+        "read": [
+         {
+          "label": "Second equation",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-1-2"
+         },
+         {
+          "label": "Third equation",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-1-3"
+         },
+         {
+          "label": "Derivation 2: distance",
+          "href": "../notes/class-11/physics/translatory-motion.html#d2"
+         },
+         {
+          "label": "Derivation 3: without time",
+          "href": "../notes/class-11/physics/translatory-motion.html#d3"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-vt-eq2",
+          "label": "Second equation of motion: S = v_i t + ½ a t²"
+         },
+         {
+          "id": "g11-phys-c3-th-eq3-stopping",
+          "label": "Third equation of motion: stopping distance of a braking car"
+         },
+         {
+          "id": "g11-phys-c3-we-3-2",
+          "label": "Example 3.2 · Distance covered while accelerating"
+         },
+         {
+          "id": "g11-phys-c3-as-3-1a",
+          "label": "Assignment 3.1 (1) · A slowing train"
+         },
+         {
+          "id": "g11-phys-c3-as-3-1b",
+          "label": "Assignment 3.1 (2) · Acceleration and time"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "Graphs of accelerated motion",
+        "video": null,
+        "read": [
+         {
+          "label": "Equations of motion in full",
+          "href": "../notes/class-11/physics/translatory-motion.html#dd-eq"
+         },
+         {
+          "label": "Graphs: questions and answers",
+          "href": "../notes/class-11/physics/translatory-motion.html#s-uam-graphs"
+         },
+         {
+          "label": "Derivation 4: from the v-t graph",
+          "href": "../notes/class-11/physics/translatory-motion.html#d4"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-graphs-uam",
+          "label": "Graphs of uniformly accelerated motion: s–t, v–t and a–t"
+         },
+         {
+          "id": "g11-phys-c3-ex-cq-01",
+          "label": "Comprehensive Question 3.1 · Derivation of the equations of motion"
+         },
+         {
+          "id": "g11-phys-c3-ex-np-01",
+          "label": "Numerical Problem 3.1 · Stopping distance on dry and wet concrete"
+         },
+         {
+          "id": "g11-phys-c3-ex-np-03",
+          "label": "Numerical Problem 3.3 · Landing a jet on a short runway"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "Free fall",
+        "video": null,
+        "read": [
+         {
+          "label": "Free fall in full",
+          "href": "../notes/class-11/physics/translatory-motion.html#dd-ff"
+         },
+         {
+          "label": "Free fall: questions and answers",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-1-4"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-free-fall",
+          "label": "Free fall: a dropped ball"
+         },
+         {
+          "id": "g11-phys-c3-we-3-3a",
+          "label": "Example 3.3 (a) · Take-off speed of the kangaroo"
+         },
+         {
+          "id": "g11-phys-c3-we-3-3b",
+          "label": "Example 3.3 (b) · Time in the air"
+         },
+         {
+          "id": "g11-phys-c3-as-3-2a",
+          "label": "Assignment 3.2 (a) · Height of the tower"
+         },
+         {
+          "id": "g11-phys-c3-as-3-2b",
+          "label": "Assignment 3.2 (b) · Speed at the ground"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Thrown up, and practice on the equations",
+        "video": null,
+        "read": [
+         {
+          "label": "Solved examples on the equations",
+          "href": "../notes/class-11/physics/translatory-motion.html#s-eq-ex"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-free-rise",
+          "label": "A ball thrown straight up: slowing, stopping and returning"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-02",
+          "label": "Short Question 3.2 · v and a of a ball thrown up"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Monday",
+        "title": "Projectile motion: two independent motions",
+        "video": null,
+        "read": [
+         {
+          "label": "Projectile motion in full",
+          "href": "../notes/class-11/physics/translatory-motion.html#dd-proj"
+         },
+         {
+          "label": "What a projectile is",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-2"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-proj-independent",
+          "label": "Two balls: one dropped, one thrown sideways"
+         },
+         {
+          "id": "g11-phys-c3-ex-mcq-04",
+          "label": "MCQ 4 · Definition of projectile motion"
+         },
+         {
+          "id": "g11-phys-c3-ex-mcq-08",
+          "label": "MCQ 8 · Force on a projectile in flight"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-03",
+          "label": "Short Question 3.3 · Can v or a be zero?"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-05",
+          "label": "Short Question 3.5 · Why the bomb misses the target"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Tuesday",
+        "title": "Horizontal launch",
+        "video": null,
+        "read": [
+         {
+          "label": "Horizontal launch",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-2-1"
+         },
+         {
+          "label": "Derivation 5: the path is a parabola",
+          "href": "../notes/class-11/physics/translatory-motion.html#d5"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-proj-horizontal",
+          "label": "Horizontal projectile: time of flight and range"
+         },
+         {
+          "id": "g11-phys-c3-we-3-4",
+          "label": "Example 3.4 · Horizontal launch from a building"
+         },
+         {
+          "id": "g11-phys-c3-ex-np-05",
+          "label": "Numerical Problem 3.5 · Launch speed from a cliff"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Wednesday",
+        "title": "Launch at an angle",
+        "video": null,
+        "read": [
+         {
+          "label": "Launch at an angle",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-2-2"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-proj-angle",
+          "label": "Projectile at an angle: components, height, time and range"
+         },
+         {
+          "id": "g11-phys-c3-th-proj-vectors",
+          "label": "Velocity vectors along a projectile path"
+         },
+         {
+          "id": "g11-phys-c3-ex-mcq-01",
+          "label": "MCQ 1 · When are v and a perpendicular?"
+         },
+         {
+          "id": "g11-phys-c3-ex-mcq-05",
+          "label": "MCQ 5 · Where is v_y smallest?"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-04",
+          "label": "Short Question 3.4 · v and a along the path"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Thursday",
+        "title": "Maximum height and time of flight",
+        "video": null,
+        "read": [
+         {
+          "label": "Derivation 6: maximum height",
+          "href": "../notes/class-11/physics/translatory-motion.html#d6"
+         },
+         {
+          "label": "Derivation 7: time of flight",
+          "href": "../notes/class-11/physics/translatory-motion.html#d7"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-we-3-5a",
+          "label": "Example 3.5 (a) · Time of flight"
+         },
+         {
+          "id": "g11-phys-c3-we-3-5b",
+          "label": "Example 3.5 (b) · Peak height"
+         },
+         {
+          "id": "g11-phys-c3-ex-np-04",
+          "label": "Numerical Problem 3.4 · A projectile at 21.8 m/s and 35°"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Friday",
+        "title": "Range, 45 degrees and complementary angles",
+        "video": null,
+        "read": [
+         {
+          "label": "Derivation 8: range",
+          "href": "../notes/class-11/physics/translatory-motion.html#d8"
+         },
+         {
+          "label": "Derivation 9: R = 4H",
+          "href": "../notes/class-11/physics/translatory-motion.html#d9"
+         },
+         {
+          "label": "Solved projectile examples",
+          "href": "../notes/class-11/physics/translatory-motion.html#s-proj-ex"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-proj-range-angle",
+          "label": "Range and angle: complementary angles give the same range"
+         },
+         {
+          "id": "g11-phys-c3-we-3-5c",
+          "label": "Example 3.5 (c) · Range"
+         },
+         {
+          "id": "g11-phys-c3-as-3-3",
+          "label": "Assignment 3.3 · Height, time and range"
+         },
+         {
+          "id": "g11-phys-c3-ex-mcq-09",
+          "label": "MCQ 9 · Angle for maximum range"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-11",
+          "label": "Short Question 3.11 · Show that R_max = 4H"
+         },
+         {
+          "id": "g11-phys-c3-ex-np-02",
+          "label": "Numerical Problem 3.2 · Angle for which H = R"
+         }
+        ]
+       },
+       {
+        "week": 3,
+        "day": "Monday",
+        "title": "Air resistance and projectile graphs",
+        "video": null,
+        "read": [
+         {
+          "label": "Air resistance",
+          "href": "../notes/class-11/physics/translatory-motion.html#s-air"
+         },
+         {
+          "label": "Projectile graphs",
+          "href": "../notes/class-11/physics/translatory-motion.html#s-proj-graphs"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-air-resistance",
+          "label": "Projectile with and without air resistance (illustration)"
+         },
+         {
+          "id": "g11-phys-c3-th-proj-graphs",
+          "label": "Projectile graphs: x–t, y–t, v_x–t and v_y–t"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-06",
+          "label": "Short Question 3.6 · Air resistance and projectiles"
+         },
+         {
+          "id": "g11-phys-c3-ex-cq-04",
+          "label": "Comprehensive Question 3.4 · Motion of a projectile (no air resistance)"
+         },
+         {
+          "id": "g11-phys-c3-ex-cq-05",
+          "label": "Comprehensive Question 3.5 · Derivation of H, T and R"
+         }
+        ]
+       },
+       {
+        "week": 3,
+        "day": "Tuesday",
+        "title": "Momentum and its conservation",
+        "video": null,
+        "read": [
+         {
+          "label": "Momentum and collisions in full",
+          "href": "../notes/class-11/physics/translatory-motion.html#dd-mom"
+         },
+         {
+          "label": "Law of conservation",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-3"
+         },
+         {
+          "label": "Applications",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-3-1"
+         },
+         {
+          "label": "Derivation 10: conservation of momentum",
+          "href": "../notes/class-11/physics/translatory-motion.html#d10"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-momentum",
+          "label": "Momentum p = m v and kinetic energy KE = p²/2m"
+         },
+         {
+          "id": "g11-phys-c3-th-explosion",
+          "label": "Explosion: a body at rest splits and the pieces fly apart"
+         },
+         {
+          "id": "g11-phys-c3-we-3-6",
+          "label": "Example 3.6 · Tennis-ball cannon"
+         },
+         {
+          "id": "g11-phys-c3-as-3-4",
+          "label": "Assignment 3.4 · Recoil of the gun"
+         },
+         {
+          "id": "g11-phys-c3-ex-mcq-02",
+          "label": "MCQ 2 · Momentum when the mass is doubled"
+         },
+         {
+          "id": "g11-phys-c3-ex-mcq-03",
+          "label": "MCQ 3 · Change in momentum"
+         },
+         {
+          "id": "g11-phys-c3-ex-mcq-06",
+          "label": "MCQ 6 · Speed from momentum"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-07",
+          "label": "Short Question 3.7 · Truck and bullet"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-12",
+          "label": "Short Question 3.12 · Bat and ball"
+         },
+         {
+          "id": "g11-phys-c3-ex-cq-02",
+          "label": "Comprehensive Question 3.2 · Conservation of momentum and the handball"
+         },
+         {
+          "id": "g11-phys-c3-ex-np-08",
+          "label": "Numerical Problem 3.8 · Bullet in the barrel"
+         }
+        ]
+       },
+       {
+        "week": 3,
+        "day": "Wednesday",
+        "title": "Elastic collisions",
+        "video": null,
+        "read": [
+         {
+          "label": "Elastic and inelastic collisions",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-4"
+         },
+         {
+          "label": "Elastic collision in one dimension",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-4-1"
+         },
+         {
+          "label": "Derivation 11: approach and separation",
+          "href": "../notes/class-11/physics/translatory-motion.html#d11"
+         },
+         {
+          "label": "Derivation 12: final velocities",
+          "href": "../notes/class-11/physics/translatory-motion.html#d12"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-th-collision-1d",
+          "label": "One-dimensional collisions: elastic and perfectly inelastic"
+         },
+         {
+          "id": "g11-phys-c3-th-elastic-cases",
+          "label": "Elastic collisions: the four special cases"
+         },
+         {
+          "id": "g11-phys-c3-we-3-7",
+          "label": "Example 3.7 · One-dimensional elastic collision"
+         },
+         {
+          "id": "g11-phys-c3-ex-cq-03",
+          "label": "Comprehensive Question 3.3 · Relative speed in an elastic collision"
+         },
+         {
+          "id": "g11-phys-c3-ex-np-07",
+          "label": "Numerical Problem 3.7 · Light ball hits a heavy ball at rest"
+         }
+        ]
+       },
+       {
+        "week": 3,
+        "day": "Thursday",
+        "title": "Sticking together, kinetic energy, two dimensions",
+        "video": null,
+        "read": [
+         {
+          "label": "Collisions in two dimensions",
+          "href": "../notes/class-11/physics/translatory-motion.html#s-2d"
+         },
+         {
+          "label": "Momentum and kinetic energy",
+          "href": "../notes/class-11/physics/translatory-motion.html#s3-5"
+         },
+         {
+          "label": "Derivation 13: lost kinetic energy",
+          "href": "../notes/class-11/physics/translatory-motion.html#d13"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c3-ex-mcq-07",
+          "label": "MCQ 7 · Kinetic energy of the heavier fragment"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-08",
+          "label": "Short Question 3.8 · Elastic and inelastic collisions"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-09",
+          "label": "Short Question 3.9 · Same momentum, which has more KE?"
+         },
+         {
+          "id": "g11-phys-c3-ex-sq-10",
+          "label": "Short Question 3.10 · Momentum of the parts, momentum of the system"
+         },
+         {
+          "id": "g11-phys-c3-ex-cq-06",
+          "label": "Comprehensive Question 3.6 · Why kinetic energy can change"
+         },
+         {
+          "id": "g11-phys-c3-ex-np-06",
+          "label": "Numerical Problem 3.6 · Two carts couple together"
+         }
+        ]
+       },
+       {
+        "week": 3,
+        "day": "Friday",
+        "title": "Revision and self-test",
+        "video": null,
+        "read": [
+         {
+          "label": "All 13 derivations",
+          "href": "../notes/class-11/physics/translatory-motion.html#derivations"
+         },
+         {
+          "label": "Exercise samples",
+          "href": "../notes/class-11/physics/translatory-motion.html#exercise-samples"
+         }
+        ],
+        "anims": []
+       }
+      ]
      },
      {
       "n": 4,

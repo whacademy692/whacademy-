@@ -33631,6 +33631,20 @@ window.WHA_ANIMS = {
                 "question": "A kangaroo can jump over an object 2.50 m high. Considering just its vertical motion, calculate its vertical speed when it leaves the ground."
               },
               {
+                "id": "g11-phys-c3-we-3-3b",
+                "title": "Example 3.3 (b) · Time in the air",
+                "topic": "Translatory Motion",
+                "summary": "Time up comes from 0 = 7 − 9.8t; the total time is twice that.",
+                "file": "anim-data/federal/11/phys/ch3/we-3-3b.json",
+                "minutes": 4,
+                "level": "Core",
+                "icon": "🚀",
+                "section": "examples",
+                "group": "Worked examples",
+                "label": "Example 3.3 (b)",
+                "question": "How long is the kangaroo in the air? (It takes off at 7 m s⁻¹.)"
+              },
+              {
                 "id": "g11-phys-c3-as-3-2a",
                 "title": "Assignment 3.2 (a) · Height of the tower",
                 "topic": "Translatory Motion",
@@ -33701,6 +33715,20 @@ window.WHA_ANIMS = {
                 "question": "For the same projectile (200.0 m s⁻¹ at 30°) determine the peak height."
               },
               {
+                "id": "g11-phys-c3-we-3-5c",
+                "title": "Example 3.5 (c) · Range",
+                "topic": "Translatory Motion",
+                "summary": "R = v² sin2θ / g for 200 m/s at 30°.",
+                "file": "anim-data/federal/11/phys/ch3/we-3-5c.json",
+                "minutes": 4,
+                "level": "Core",
+                "icon": "🚀",
+                "section": "examples",
+                "group": "Worked examples",
+                "label": "Example 3.5 (c)",
+                "question": "Find the range of a projectile launched at 200.0 m s⁻¹ and 30°."
+              },
+              {
                 "id": "g11-phys-c3-as-3-3",
                 "title": "Assignment 3.3 · Height, time and range",
                 "topic": "Translatory Motion",
@@ -33727,6 +33755,20 @@ window.WHA_ANIMS = {
                 "group": "Assignments",
                 "label": "Assignment 3.4",
                 "question": "A bullet of mass 20 g is fired from a gun with a muzzle velocity of 100 m s⁻¹. Find the recoil of the gun if its mass is 5 kg."
+              },
+              {
+                "id": "g11-phys-c3-we-3-6",
+                "title": "Example 3.6 · Tennis-ball cannon",
+                "topic": "Translatory Motion",
+                "summary": "Total momentum stays zero.",
+                "file": "anim-data/federal/11/phys/ch3/we-3-6.json",
+                "minutes": 4,
+                "level": "Core",
+                "icon": "🚀",
+                "section": "examples",
+                "group": "Worked examples",
+                "label": "Example 3.6",
+                "question": "A 46 g tennis ball is fired from a 1.35 kg cannon that recoils at 2.1 m s⁻¹. Find the muzzle speed of the ball."
               },
               {
                 "id": "g11-phys-c3-we-3-7",
@@ -33769,6 +33811,20 @@ window.WHA_ANIMS = {
                 "group": "Multiple choice questions",
                 "label": "MCQ 2",
                 "question": "MCQ 2 — A truck driving along a highway has a large amount of momentum. If it moves at the same speed but has twice as much mass, its momentum is ______. A. zero  B. quadrupled  C. doubled  D. unchanged"
+              },
+              {
+                "id": "g11-phys-c3-ex-mcq-03",
+                "title": "MCQ 3 · Change in momentum",
+                "topic": "Translatory Motion",
+                "summary": "Change in momentum = m (v_f − v_i).",
+                "file": "anim-data/federal/11/phys/ch3/ex-mcq-03.json",
+                "minutes": 4,
+                "level": "Core",
+                "icon": "📝",
+                "section": "exercise",
+                "group": "Multiple choice questions",
+                "label": "MCQ 3",
+                "question": "MCQ 3 — A 5 N force is applied to a 3 kg ball to change its velocity from 9 m s⁻¹ to 3 m s⁻¹. This impulse causes the momentum change of the ball to be ___ kg m s⁻¹.  A. −2.5  B. −10  C. −18  D. −45"
               },
               {
                 "id": "g11-phys-c3-ex-mcq-04",
@@ -33923,6 +33979,20 @@ window.WHA_ANIMS = {
                 "group": "Short questions",
                 "label": "Short Question 3.5",
                 "question": "Short Question 3.5 — An aeroplane while flying horizontally drops a bomb when it reaches exactly above the target, but misses it. Explain why."
+              },
+              {
+                "id": "g11-phys-c3-ex-sq-06",
+                "title": "Short Question 3.6 · Air resistance and projectiles",
+                "topic": "Translatory Motion",
+                "summary": "Air resistance lowers speed, height and range.",
+                "file": "anim-data/federal/11/phys/ch3/ex-sq-06.json",
+                "minutes": 4,
+                "level": "Core",
+                "icon": "📝",
+                "section": "exercise",
+                "group": "Short questions",
+                "label": "Short Q 3.6",
+                "question": "How does air resistance affect projectile motion?"
               },
               {
                 "id": "g11-phys-c3-ex-sq-07",
@@ -34189,6 +34259,20 @@ window.WHA_ANIMS = {
                 "group": "Numerical problems",
                 "label": "Numerical Problem 3.7",
                 "question": "Numerical Problem 3.7 — A 0.5 kg ball travelling at a speed of 4 m s⁻¹ to the right collides elastically with another ball of 3.5 kg which is initially at rest. Find the velocities of both balls after the collision."
+              },
+              {
+                "id": "g11-phys-c3-ex-np-08",
+                "title": "Numerical Problem 3.8 · Bullet in the barrel",
+                "topic": "Translatory Motion",
+                "summary": "Time from average velocity, then force, impulse and momentum.",
+                "file": "anim-data/federal/11/phys/ch3/ex-np-08.json",
+                "minutes": 4,
+                "level": "Core",
+                "icon": "📝",
+                "section": "exercise",
+                "group": "Numerical problems",
+                "label": "Numerical 3.8",
+                "question": "A 17.5 g bullet leaves an 8.0 kg gun at 582 m s⁻¹; the barrel is 75.0 cm long. Find (a) the time in the barrel, (b) the force, (c) the impulse, (d) the momentum on leaving."
               }
             ]
           },
