@@ -122,14 +122,19 @@
       const base = String(p.chapterRef || p.subject || '').replace(/-(easy|hard)$/, '');
       const key = levelKey + '|' + (p.subject || '') + '|' + base;
       if (!groups.has(key)) {
-        const titled = String(p.title || '').match(/^Ch\s*(\d+)\s+(.*?)\s+-\s+/);
+        // Titles differ by subject ("Ch 2 Vectors - ...", "... Chapter 2 Vectors · Easy"), so the
+        // chapter number also comes from the paper ID (-CH2-); without it the chapter lands in an unnumbered card.
+        const titled = String(p.title || '').match(/^Ch\s*(\d+)\s+(.*?)\s+-\s+/) ||
+          String(p.title || '').match(/\bChapter\s+(\d+)\s+(.*?)\s*(?:·|$)/i);
+        const idNo = /-CH(\d+)(?:-[A-Z0-9]+)?$/i.exec(p.paperId || '');
         const slug = base.split('/').pop().replace(/^fbise-/, '').replace(/[-_]+/g, ' ')
           .replace(/\b[a-z]/g, (c) => c.toUpperCase());
         const full = /full.?book/i.test(base);
+        const chNo = levelKey === 'L1' && !full ? (titled ? Number(titled[1]) : (idNo ? Number(idNo[1]) : 0)) : 0;
         groups.set(key, {
           key: key,
-          no: titled ? Number(titled[1]) : 999,
-          name: full ? (p.subject || 'Subject') + ' · Full book' : (titled ? 'Ch ' + titled[1] + ' · ' + titled[2] : (slug || p.subject || 'Papers')),
+          no: chNo || 999,
+          name: full ? (p.subject || 'Subject') + ' · Full book' : (chNo ? 'Ch ' + chNo + ' · ' + (titled ? titled[2] : slug) : (slug || p.subject || 'Papers')),
           sub: p.subject || '',
           papers: []
         });

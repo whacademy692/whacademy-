@@ -436,7 +436,7 @@
             : '<ul class="kx-intro__secs">' + secs + '</ul>') +
           '<div class="kx-intro__clock">' +
             '<div><b>' + fmt(T.mcq) + '</b><span>Section A (MCQs) first</span></div>' +
-            '<div><b>' + fmt(T.subj) + '</b><span>Sections B &amp; C (3 hours in all)</span></div>' +
+            '<div><b>' + fmt(T.subj) + '</b><span>Sections B &amp; C (' + fmtHM(Math.round((T.mcq + T.subj) / 60000)) + ' in all)</span></div>' +
           '</div>' +
           '<ul class="kx-rules">' +
             '<li><strong>First fill your Roll Number</strong> in the circles (one circle in every column), exactly like the board OMR sheet. Then ' + (stacked(L) ? 'tap your answer in each MCQ; tap it again to clear it. Each section can be minimised.' : 'do the MCQs by filling the circle of your answer; tap the same circle again to clear it.') + '</li>' +
