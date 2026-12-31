@@ -395,7 +395,7 @@
     if (!groups.length) {
       box.appendChild(el('div', { class: 'empty-state' }, [
         el('p', { class: 'empty-state__title', text: 'No course for your class yet' }),
-        el('p', { text: 'Courses are ready for Class 9 Mathematics and Physics, and Class 11 Mathematics (Federal Board).' })
+        el('p', { text: 'Courses are ready for Class 9 and Class 11 Mathematics and Physics (Federal Board).' })
       ]));
       return;
     }

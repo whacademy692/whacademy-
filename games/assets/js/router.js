@@ -169,7 +169,7 @@ const Router = (() => {
   /** "Courses" item: only for Federal Class 9 (Maths, Physics) and 11 (Maths) students. Fail closed. */
   function scopeHasCourse(scope) {
     const toks = String(scope || '').toUpperCase().split(/[\s,;]+/).filter(Boolean);
-    return toks.some((t) => /^((FULL|SUBJ-MATH)-C(09|9|11)|SUBJ-PHYS-C(09|9))$/.test(t)) && !toks.some((t) => t.indexOf('BOARD-') === 0);
+    return toks.some((t) => /^((FULL|SUBJ-MATH)-C(09|9|11)|SUBJ-PHYS-C(09|9|11))$/.test(t)) && !toks.some((t) => t.indexOf('BOARD-') === 0);
   }
   function syncCoursesNav(profile) {
     let scope = profile && profile.enrolledScope;

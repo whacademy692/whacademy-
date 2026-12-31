@@ -12503,6 +12503,513 @@ window.WHA_COURSES = {
      }
     ],
     "plusUpTo": 4
+   },
+   "phys": {
+    "name": "Physics",
+    "code": "PHYS",
+    "plusUpTo": 7,
+    "chapters": [
+     {
+      "n": 1,
+      "title": "Physical Quantities and Measurements",
+      "weeks": 1
+     },
+     {
+      "n": 2,
+      "title": "Vectors",
+      "weeks": 2,
+      "game": "chapter.html?ch=11/phys/vectors",
+      "days": [
+       {
+        "week": 1,
+        "day": "Monday",
+        "title": "Scalars, vectors, unit and position vectors",
+        "video": null,
+        "read": [
+         {
+          "label": "Scalars, vectors and arrows",
+          "href": "../notes/class-11/physics/vectors.html#topic-01"
+         },
+         {
+          "label": "Unit, null and position vectors",
+          "href": "../notes/class-11/physics/vectors.html#topic-02"
+         },
+         {
+          "label": "Basics: questions and answers",
+          "href": "../notes/class-11/physics/vectors.html#s2-0"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-th-scalar-vector",
+          "label": "Distance is a scalar, displacement is a vector"
+         },
+         {
+          "id": "g11-phys-c2-th-unit",
+          "label": "Position vector and unit vector"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-09",
+          "label": "Ex SQ 2.9 · Units of î, ĵ and k̂"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Tuesday",
+        "title": "Splitting a vector into components",
+        "video": null,
+        "read": [
+         {
+          "label": "Vector resolution",
+          "href": "../notes/class-11/physics/vectors.html#topic-03"
+         },
+         {
+          "label": "Sizes of the components",
+          "href": "../notes/class-11/physics/vectors.html#topic-04"
+         },
+         {
+          "label": "Resolution: questions and answers",
+          "href": "../notes/class-11/physics/vectors.html#s2-1"
+         },
+         {
+          "label": "Derivation 1: Ax and Ay",
+          "href": "../notes/class-11/physics/vectors.html#d1"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-th-resolve",
+          "label": "Resolving a vector into x and y components"
+         },
+         {
+          "id": "g11-phys-c2-we-2-1",
+          "label": "Example 2.1 · Components of the trolley force"
+         },
+         {
+          "id": "g11-phys-c2-ex-mcq-01",
+          "label": "Ex MCQ 1 · Perpendicular components of a 2-D force"
+         },
+         {
+          "id": "g11-phys-c2-ex-mcq-03",
+          "label": "Ex MCQ 3 · x-component of a 10 N force at 30°"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-06",
+          "label": "Ex SQ 2.6 · Rectangular components and how to find them"
+         },
+         {
+          "id": "g11-phys-c2-ex-np-02",
+          "label": "Ex NP 2.2 · Find the force from its horizontal component"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Wednesday",
+        "title": "Rebuilding a vector: magnitude, direction, quadrant",
+        "video": null,
+        "read": [
+         {
+          "label": "Rebuilding the vector",
+          "href": "../notes/class-11/physics/vectors.html#topic-05"
+         },
+         {
+          "label": "Resolution on real problems",
+          "href": "../notes/class-11/physics/vectors.html#topic-06"
+         },
+         {
+          "label": "Derivation 2: magnitude",
+          "href": "../notes/class-11/physics/vectors.html#d2"
+         },
+         {
+          "label": "Derivation 3: direction",
+          "href": "../notes/class-11/physics/vectors.html#d3"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-th-compose",
+          "label": "From components back to the vector: A and θ"
+         },
+         {
+          "id": "g11-phys-c2-th-quadrants",
+          "label": "Signs of the components in the four quadrants"
+         },
+         {
+          "id": "g11-phys-c2-as-2-1",
+          "label": "Assignment 2.1 · Force from its components"
+         },
+         {
+          "id": "g11-phys-c2-ex-mcq-04",
+          "label": "Ex MCQ 4 · Resultant of 3 N and 4 N at right angles"
+         },
+         {
+          "id": "g11-phys-c2-ex-cq-01",
+          "label": "Ex CQ 2.1 · Resolution of a vector in 2-D"
+         },
+         {
+          "id": "g11-phys-c2-ex-np-05",
+          "label": "Ex NP 2.5 · Components of a 200 N force"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Thursday",
+        "title": "Dot product: meaning and uses",
+        "video": null,
+        "read": [
+         {
+          "label": "Dot product: meaning",
+          "href": "../notes/class-11/physics/vectors.html#topic-07"
+         },
+         {
+          "label": "Two products of vectors",
+          "href": "../notes/class-11/physics/vectors.html#s2-2"
+         },
+         {
+          "label": "Dot product: questions and answers",
+          "href": "../notes/class-11/physics/vectors.html#s2-2-1"
+         },
+         {
+          "label": "Derivation 4: projection",
+          "href": "../notes/class-11/physics/vectors.html#d4"
+         },
+         {
+          "label": "Derivation 5: commutative law",
+          "href": "../notes/class-11/physics/vectors.html#d5"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-th-dot",
+          "label": "The dot product: A · B = AB cos θ"
+         },
+         {
+          "id": "g11-phys-c2-th-work",
+          "label": "Work as a dot product: W = F · d"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-03",
+          "label": "Ex SQ 2.3 · Scalar product is commutative"
+         }
+        ]
+       },
+       {
+        "week": 1,
+        "day": "Friday",
+        "title": "Dot product: properties, components and angle",
+        "video": null,
+        "read": [
+         {
+          "label": "Properties and component form",
+          "href": "../notes/class-11/physics/vectors.html#topic-08"
+         },
+         {
+          "label": "Derivation 6: distributive law",
+          "href": "../notes/class-11/physics/vectors.html#d6"
+         },
+         {
+          "label": "Derivation 7: components",
+          "href": "../notes/class-11/physics/vectors.html#d7"
+         },
+         {
+          "label": "Derivation 8: angle between vectors",
+          "href": "../notes/class-11/physics/vectors.html#d8"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-th-distributive",
+          "label": "Distributive law: A · (B + C) = A · B + A · C"
+         },
+         {
+          "id": "g11-phys-c2-th-dot-comp",
+          "label": "Dot product from components and the angle between vectors"
+         },
+         {
+          "id": "g11-phys-c2-ex-mcq-05",
+          "label": "Ex MCQ 5 · Finding the angle between two vectors"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-02",
+          "label": "Ex SQ 2.2 · Dot product of unit vectors at 0° and 90°"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-08",
+          "label": "Ex SQ 2.8 · A · B in components"
+         },
+         {
+          "id": "g11-phys-c2-ex-cq-02",
+          "label": "Ex CQ 2.2 · Dot product and its properties"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Monday",
+        "title": "Power, projection and angle problems",
+        "video": null,
+        "read": [
+         {
+          "label": "Power, projection and angle problems",
+          "href": "../notes/class-11/physics/vectors.html#topic-09"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-we-2-2",
+          "label": "Example 2.2 · Power from F · v"
+         },
+         {
+          "id": "g11-phys-c2-as-2-2",
+          "label": "Assignment 2.2 · Projections of A on B and B on A"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Tuesday",
+        "title": "Cross product: definition and direction",
+        "video": null,
+        "read": [
+         {
+          "label": "Cross product and right-hand rule",
+          "href": "../notes/class-11/physics/vectors.html#topic-10"
+         },
+         {
+          "label": "Cross product: questions and answers",
+          "href": "../notes/class-11/physics/vectors.html#s2-2-2"
+         },
+         {
+          "label": "Derivation 9: order matters",
+          "href": "../notes/class-11/physics/vectors.html#d9"
+         },
+         {
+          "label": "Derivation 10: distributive law",
+          "href": "../notes/class-11/physics/vectors.html#d10"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-th-cross",
+          "label": "The cross product: A × B = AB sin θ n̂"
+         },
+         {
+          "id": "g11-phys-c2-th-cyclic",
+          "label": "î, ĵ, k̂ cross products: the cyclic rule"
+         },
+         {
+          "id": "g11-phys-c2-th-anticomm",
+          "label": "Order matters for ×, not for ·"
+         },
+         {
+          "id": "g11-phys-c2-th-torque",
+          "label": "Torque is a cross product: τ = r × F"
+         },
+         {
+          "id": "g11-phys-c2-ex-mcq-02",
+          "label": "Ex MCQ 2 · ĵ × î"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-01",
+          "label": "Ex SQ 2.1 · Cross product vanishes"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Wednesday",
+        "title": "Cross product in components and area",
+        "video": null,
+        "read": [
+         {
+          "label": "Properties and determinant",
+          "href": "../notes/class-11/physics/vectors.html#topic-11"
+         },
+         {
+          "label": "Area of a parallelogram",
+          "href": "../notes/class-11/physics/vectors.html#topic-12"
+         },
+         {
+          "label": "Derivation 11: determinant form",
+          "href": "../notes/class-11/physics/vectors.html#d11"
+         },
+         {
+          "label": "Derivation 12: area",
+          "href": "../notes/class-11/physics/vectors.html#d12"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-th-components",
+          "label": "Components: which unit-vector terms survive"
+         },
+         {
+          "id": "g11-phys-c2-th-area",
+          "label": "Why |A × B| is the area of the parallelogram"
+         },
+         {
+          "id": "g11-phys-c2-we-2-3",
+          "label": "Example 2.3 · Area of a parallelogram from A × B"
+         },
+         {
+          "id": "g11-phys-c2-as-2-3",
+          "label": "Assignment 2.3 · Magnitude of a cross product"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-04",
+          "label": "Ex SQ 2.4 · Triple products of unit vectors"
+         },
+         {
+          "id": "g11-phys-c2-ex-cq-03",
+          "label": "Ex CQ 2.3 · Cross product and its properties"
+         },
+         {
+          "id": "g11-phys-c2-ex-cq-04",
+          "label": "Ex CQ 2.4 · Geometric meaning of the cross product"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Thursday",
+        "title": "Dot or cross? The whole chapter together",
+        "video": null,
+        "read": [
+         {
+          "label": "Choosing dot or cross",
+          "href": "../notes/class-11/physics/vectors.html#topic-13"
+         },
+         {
+          "label": "One triangle, the whole unit",
+          "href": "../notes/class-11/physics/vectors.html#topic-14"
+         },
+         {
+          "label": "Dot and cross side by side",
+          "href": "../notes/class-11/physics/vectors.html#s2-3"
+         },
+         {
+          "label": "Connecting the concepts",
+          "href": "../notes/class-11/physics/vectors.html#s2-4"
+         },
+         {
+          "label": "Derivation 13: one identity",
+          "href": "../notes/class-11/physics/vectors.html#d13"
+         }
+        ],
+        "anims": [
+         {
+          "id": "g11-phys-c2-th-dot-vs-cross",
+          "label": "Dot vs cross: cos θ and sin θ side by side"
+         },
+         {
+          "id": "g11-phys-c2-ex-mcq-06",
+          "label": "Ex MCQ 6 · When is |A · B| = |A × B|?"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-05",
+          "label": "Ex SQ 2.5 · Both products zero"
+         },
+         {
+          "id": "g11-phys-c2-ex-sq-07",
+          "label": "Ex SQ 2.7 · Examples of scalar and vector products"
+         },
+         {
+          "id": "g11-phys-c2-ex-np-01",
+          "label": "Ex NP 2.1 · Cross product = √3 × dot product"
+         },
+         {
+          "id": "g11-phys-c2-ex-np-03",
+          "label": "Ex NP 2.3 · Dot and cross product of F and r"
+         },
+         {
+          "id": "g11-phys-c2-ex-np-04",
+          "label": "Ex NP 2.4 · Angle from the dot and cross magnitudes"
+         }
+        ]
+       },
+       {
+        "week": 2,
+        "day": "Friday",
+        "title": "Revision and self-test",
+        "video": null,
+        "read": [
+         {
+          "label": "Extra solved questions",
+          "href": "../notes/class-11/physics/vectors.html#extra-qa"
+         },
+         {
+          "label": "Practice: 12 new questions",
+          "href": "../notes/class-11/physics/vectors.html#practice"
+         }
+        ],
+        "anims": []
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "title": "Translatory Motion",
+      "weeks": 2
+     },
+     {
+      "n": 4,
+      "title": "Rotational and Circular Motion",
+      "weeks": 3
+     },
+     {
+      "n": 5,
+      "title": "Work and Kinetic Energy",
+      "weeks": 1
+     },
+     {
+      "n": 6,
+      "title": "Fluid Mechanics",
+      "weeks": 2
+     },
+     {
+      "n": 7,
+      "title": "Physics of Solids",
+      "weeks": 1
+     },
+     {
+      "n": 8,
+      "title": "Heat and Thermodynamics",
+      "weeks": 3
+     },
+     {
+      "n": 9,
+      "title": "Waves",
+      "weeks": 3
+     },
+     {
+      "n": 10,
+      "title": "Electrostatics",
+      "weeks": 2
+     },
+     {
+      "n": 11,
+      "title": "Electricity",
+      "weeks": 2
+     },
+     {
+      "n": 12,
+      "title": "Magnetism",
+      "weeks": 2
+     },
+     {
+      "n": 13,
+      "title": "Relativity",
+      "weeks": 1
+     },
+     {
+      "n": 14,
+      "title": "Particle Physics",
+      "weeks": 2
+     }
+    ]
    }
   }
  }
