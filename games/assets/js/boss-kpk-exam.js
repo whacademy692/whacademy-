@@ -146,6 +146,72 @@
       return '<tr class="kx-scen-row"><td colspan="' + cols + '"><div class="kx-scen"><b>Scenario ' + esc(c.n) + ' · Questions ' + esc(r[0]) + ' to ' + esc(r[r.length - 1]) + '</b><p>' + mathHtml(c.s) + '</p></div></td></tr>';
     };
   }
+  // FBISE papers: sections one under another, each opens and closes (same look as the Maths board paper).
+  function stacked(L) { return !!L && L.board === 'FBISE'; }
+  function secHtml(k, title, body) {
+    return '<div class="fbm-sec" data-sec="' + k + '"><button type="button" class="fbm-sec__head" data-min="' + k + '" aria-expanded="true">' +
+      '<span>' + title + '</span><span class="kx-min-t">Minimize ▲</span></button><div class="fbm-sec__body">' + body +
+      '<button type="button" class="btn btn--secondary fbm-big" data-min="' + k + '">Minimize Section ' + k + ' ▲</button></div></div>';
+  }
+  function paintSec(box, shut, locked) {
+    box.classList.toggle('is-shut', shut || locked); box.classList.toggle('is-locked', locked);
+    var h = box.querySelector('.fbm-sec__head'), t = h.querySelector('.kx-min-t');
+    h.setAttribute('aria-expanded', String(!(shut || locked)));
+    t.textContent = locked ? 'After MCQs' : shut ? 'Open ▼' : 'Minimize ▲';
+  }
+  // Smooth open/close of a section body. Only the part on screen is animated, so long sections stay smooth.
+  function slide(body, open, done) {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var h = Math.min(body.getBoundingClientRect().height, window.innerHeight);
+    if (still || !body.animate || h < 8) { done(); return; }
+    var ended = false, from = { height: '0px', opacity: 0 }, to = { height: h + 'px', opacity: 1 };
+    body.style.overflow = 'hidden';
+    function end() { if (ended) return; ended = true; done(); body.style.overflow = ''; anim.cancel(); }
+    var anim = body.animate(open ? [from, to] : [to, from], { duration: open ? 420 : 340, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    anim.onfinish = end;
+    setTimeout(end, 800); // in case the finish event never comes (tab in background)
+  }
+  function keepHead(box) {
+    var bar = box.parentNode.querySelector('.kx-bar'), over = box.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 8;
+    if (over < 0) global.scrollBy(0, over);
+  }
+  function setSec(box, shut) {
+    if (box.classList.contains('is-shut') === shut || box.getAttribute('data-moving')) return;
+    var body = box.querySelector('.fbm-sec__body');
+    function settle() { box.removeAttribute('data-moving'); paintSec(box, shut, false); if (shut) keepHead(box); }
+    box.setAttribute('data-moving', '1');
+    if (shut) slide(body, false, settle);
+    else { paintSec(box, false, false); slide(body, true, function () { box.removeAttribute('data-moving'); }); }
+  }
+  function cardOpts(q, attrs) {
+    return (q.options || []).map(function (o, k) { return attrs(o, k, String.fromCharCode(65 + k)); }).join('');
+  }
+  function cardScen(list, numOf) {
+    var nums = {}; list.forEach(function (q, i) { var c = scen(q.text); if (c.n) (nums[c.n] = nums[c.n] || []).push(numOf(q, i)); });
+    var last = '';
+    return function (q) {
+      var c = scen(q.text); if (!c.n || c.n === last) return '';
+      last = c.n; var r = nums[c.n];
+      return '<div class="fbm-scenario"><small>Scenario ' + esc(c.n) + ' · Questions ' + esc(r[0]) + ' to ' + esc(r[r.length - 1]) + '</small><br>' + mathHtml(c.s) + '</div>';
+    };
+  }
+  function cardsA(mcq) {
+    var s = sectionDef('A'), head = cardScen(mcq, function (q, i) { return q.num != null ? q.num : i + 1; });
+    return '<p class="kx-hint">' + esc(s.of || mcq.length) + ' questions · ' + esc(s.marksEach) + ' mark each · tap your answer, tap it again to clear it.</p>' +
+      mcq.map(function (q, i) {
+        var no = q.num != null ? q.num : i + 1;
+        return head(q) + '<fieldset class="fbm-q" data-row="' + esc(q.qId) + '"><legend class="fbm-qno">Q' + esc(no) + '</legend><div class="fbm-qtext">' + mathHtml(scen(q.text).q) + '</div>' +
+          cardOpts(q, function (o, k, L) {
+            return '<button type="button" class="fbm-opt kx-opt" data-q="' + esc(q.qId) + '" data-i="' + k + '" aria-pressed="false"><b>' + L + '</b><span>' + mathHtml(o) + '</span></button>';
+          }) + '</fieldset>';
+      }).join('') +
+      '<div class="kx-nav"><button class="btn btn--primary fbm-big" id="kx-to-bc" type="button">Go to Sections B &amp; C →</button></div>';
+  }
+  // "A. … OR B. …" shown as two choice boxes
+  function pairHtml(text) {
+    var parts = String(text == null ? '' : text).split('\n\nOR\n\n');
+    return parts.map(function (t) { return '<div class="fbm-choice fbm-qtext kx-pre">' + mathHtml(t) + '</div>'; }).join('<p class="fbm-or">OR</p>');
+  }
   function timing(layout) {
     var t = (layout && layout.timing) || {};
     return { mcq: (Number(t.mcqMinutes) || 20) * 60000, subj: (Number(t.subjectiveMinutes) || 160) * 60000 };
@@ -303,13 +369,17 @@
           '<h2 class="kx-intro__title">' + esc(p.title) + '</h2>' +
           '<p class="kx-intro__exam">' + esc(L.examName || '') + '</p>' +
           (p.description ? '<p class="kx-intro__desc">' + esc(p.description) + '</p>' : '') +
-          '<ul class="kx-intro__secs">' + secs + '</ul>' +
+          (stacked(L)
+            ? '<table class="fbm-pattern"><tr><th>Section</th><th>Questions</th><th>Marks</th></tr>' + (L.sections || []).map(function (s) {
+                return '<tr><td>' + esc(s.id) + '</td><td>' + esc(s.of) + (s.id === 'A' ? ' MCQs' : s.id === 'B' ? ' short, A OR B' : ' long, A OR B') + ' (' + esc(s.marksEach) + ' each)</td><td>' + esc(Number(s.of) * Number(s.marksEach)) + '</td></tr>';
+              }).join('') + '</table>'
+            : '<ul class="kx-intro__secs">' + secs + '</ul>') +
           '<div class="kx-intro__clock">' +
             '<div><b>' + fmt(T.mcq) + '</b><span>Section A (MCQs) first</span></div>' +
             '<div><b>' + fmt(T.subj) + '</b><span>Sections B &amp; C (3 hours in all)</span></div>' +
           '</div>' +
           '<ul class="kx-rules">' +
-            '<li><strong>First fill your Roll Number</strong> in the circles (one circle in every column), exactly like the board OMR sheet. Then do the MCQs by filling the circle of your answer; tap the same circle again to clear it.</li>' +
+            '<li><strong>First fill your Roll Number</strong> in the circles (one circle in every column), exactly like the board OMR sheet. Then ' + (stacked(L) ? 'tap your answer in each MCQ; tap it again to clear it. Each section can be minimised.' : 'do the MCQs by filling the circle of your answer; tap the same circle again to clear it.') + '</li>' +
             '<li>The timer is always shown at the top-right corner of your screen, even when you scroll.</li>' +
             '<li>Finished Section A early? Use <em>Go to Sections B &amp; C</em>. You can come back to Section A any time; nothing you wrote is lost.</li>' +
             '<li>In Sections B and C <strong>write neatly</strong>: for every long question start with a proper <strong>heading</strong>, then your points or paragraphs. Use <b>bold</b>, <u>underline</u>, <i>italic</i> and colours to make key words stand out. Short answers: up to 2000 characters. Long answers: up to 6000 characters.</li>' +
@@ -326,6 +396,7 @@
       S.draft.phase = 'A'; S.draft.tab = 'A'; S.draft.startedAt = now; S.draft.mcqDeadline = now + S.T.mcq;
       saveDraftNow();
       renderShell(); startTicking();
+      if (stacked(S.layout) && S.mount.scrollIntoView) S.mount.scrollIntoView({ block: 'start' });
     });
     document.getElementById('kx-intro-back').addEventListener('click', function () { var h = S.hooks; stop(); h.onBack(); });
   }
@@ -357,27 +428,32 @@
   }
 
   function renderShell() {
-    var mcq = qsOf('A');
+    var mcq = qsOf('A'), st = stacked(S.layout);
     ensureClock();
     S.mount.innerHTML =
-      '<div class="bb-paper-sheet kx-sheet">' +
+      '<div class="bb-paper-sheet kx-sheet' + (st ? ' fbm kx-stack' : '') + '">' +
         '<div class="kx-bar" id="kx-bar">' +
           '<div class="kx-bar__row">' +
             '<button class="btn btn--tertiary btn--sm" id="kx-exit" type="button">‹ Save &amp; leave</button>' +
             '<div class="kx-save" id="kx-save"></div>' +
             '<button class="btn btn--primary btn--sm" id="kx-submit" type="button">Submit paper</button>' +
           '</div>' +
-          '<div class="kx-tabs" role="tablist">' +
+          (st ? '' : '<div class="kx-tabs" role="tablist">' +
             '<button class="kx-tab" data-tab="A" role="tab" type="button">A · MCQs <small id="kx-cnt-A"></small></button>' +
             '<button class="kx-tab" data-tab="B" role="tab" type="button">B · Short <small id="kx-cnt-B"></small></button>' +
             '<button class="kx-tab" data-tab="C" role="tab" type="button">C · Long <small id="kx-cnt-C"></small></button>' +
-          '</div>' +
+          '</div>') +
         '</div>' +
         '<div class="kx-banner" id="kx-banner" hidden></div>' +
         '<h2 class="bb-paper-head__title kx-title">' + esc(S.paper.title) + '</h2>' +
-        '<section class="kx-panel" data-panel="A">' + rollPanel() + panelA(mcq) + '</section>' +
-        '<section class="kx-panel" data-panel="B" hidden>' + panelB() + '</section>' +
-        '<section class="kx-panel" data-panel="C" hidden>' + panelC() + '</section>' +
+        (st
+          ? secHtml('A', 'Section A · MCQs · <small id="kx-cnt-A"></small>', rollPanel() + cardsA(mcq)) +
+            secHtml('B', 'Section B · Short · <small id="kx-cnt-B"></small>', panelB()) +
+            secHtml('C', 'Section C · Long · <small id="kx-cnt-C"></small>', panelC()) +
+            '<button type="button" class="btn btn--primary fbm-big" id="kx-submit2">Submit paper</button>'
+          : '<section class="kx-panel" data-panel="A">' + rollPanel() + panelA(mcq) + '</section>' +
+            '<section class="kx-panel" data-panel="B" hidden>' + panelB() + '</section>' +
+            '<section class="kx-panel" data-panel="C" hidden>' + panelC() + '</section>') +
       '</div>';
     wire();
     applyAnswersToDom();
@@ -466,10 +542,11 @@
   }
   function qBlock(q, label, hint) {
     var lim = limitOf(q);
-    return '<div class="kx-q" data-qwrap="' + esc(q.qId) + '">' +
-      '<div class="bb-q__head"><span class="kx-q__label">' + esc(label) + '</span>' +
-        '<div class="bb-q__text">' + mathHtml(q.text) + '</div>' +
-        '<span class="bb-q__marks">' + esc(q.marks) + '</span></div>' +
+    return '<div class="kx-q' + (stacked(S.layout) ? ' fbm-q' : '') + '" data-qwrap="' + esc(q.qId) + '">' +
+      (stacked(S.layout)
+        ? '<h3 class="fbm-qno">Q' + esc(q.num) + ' · ' + esc(q.marks) + ' marks</h3>' + pairHtml(q.text)
+        : '<div class="bb-q__head"><span class="kx-q__label">' + esc(label) + '</span><div class="bb-q__text">' + mathHtml(q.text) + '</div>' +
+          '<span class="bb-q__marks">' + esc(q.marks) + '</span></div>') +
       (q.split ? '<p class="kx-split">Marks split: ' + esc(q.split) + '</p>' : '') +
       (hint ? '<p class="kx-tip">' + hint + '</p>' : '') +
       toolbar(q.qId) +
@@ -505,7 +582,7 @@
       '<p class="kx-limit" id="kx-limit-C"></p></div>' + gs +
       '<div class="kx-nav"><button class="btn btn--tertiary" data-go="B" type="button">← Section B</button>' +
       '<button class="btn btn--tertiary" data-go="A" type="button">← Back to MCQs</button>' +
-      '<button class="btn btn--primary" id="kx-submit2" type="button">Submit paper</button></div>';
+      (stacked(S.layout) ? '' : '<button class="btn btn--primary" id="kx-submit2" type="button">Submit paper</button>') + '</div>';
   }
 
   // ---- events ---------------------------------------------------------------------------------
@@ -565,7 +642,16 @@
         if (ed && ed.getAttribute('contenteditable') === 'true') runCmd(ed, tb.getAttribute('data-cmd'), tb.getAttribute('data-arg'));
         return;
       }
-      var b = e.target.closest ? e.target.closest('.kx-bubble') : null;
+      var mn = e.target.closest ? e.target.closest('[data-min]') : null;
+      if (mn) {
+        var box = S.mount.querySelector('[data-sec="' + mn.getAttribute('data-min') + '"]');
+        if (box.classList.contains('is-locked')) { toast('Sections B and C open when you press “Go to Sections B & C” or when the MCQ time ends.', 'info'); return; }
+        if (box.getAttribute('data-moving')) return;
+        var k = box.getAttribute('data-sec'), shut = !box.classList.contains('is-shut');
+        S.draft.min = S.draft.min || {}; S.draft.min[k] = shut; scheduleSave();
+        setSec(box, shut); return;
+      }
+      var b = e.target.closest ? e.target.closest('.kx-bubble, .kx-opt') : null;
       if (!b || S.draft.submitPending) return;
       if (b.hasAttribute('data-rc')) { // roll number grid
         var c = Number(b.getAttribute('data-rc')), d = String(b.getAttribute('data-rd'));
@@ -599,11 +685,12 @@
 
   function paintMcq(qid) {
     var v = S.draft.answers[qid];
-    Array.prototype.forEach.call(S.mount.querySelectorAll('.kx-bubble[data-q="' + qid + '"]'), function (b) {
+    Array.prototype.forEach.call(S.mount.querySelectorAll('.kx-bubble[data-q="' + qid + '"], .kx-opt[data-q="' + qid + '"]'), function (b) {
       var on = (v !== undefined && Number(b.getAttribute('data-i')) === Number(v));
-      b.classList.toggle('kx-bubble--on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (b.classList.contains('kx-opt')) { b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+      else { b.classList.toggle('kx-bubble--on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); }
     });
-    var row = S.mount.querySelector('tr[data-row="' + qid + '"]');
+    var row = S.mount.querySelector('[data-row="' + qid + '"]');
     if (row) row.classList.toggle('kx-row--done', v !== undefined);
   }
   function applyAnswersToDom() {
@@ -662,6 +749,14 @@
       tab = 'A';
     }
     S.draft.tab = tab;
+    if (stacked(S.layout)) {
+      ['A', 'B', 'C'].forEach(function (k) {
+        var box = S.mount.querySelector('[data-sec="' + k + '"]'), locked = k !== 'A' && S.draft.phase === 'A';
+        paintSec(box, !!(S.draft.min && S.draft.min[k]) && !(k === tab && !silent), locked);
+      });
+      if (!silent) { if (S.draft.min) S.draft.min[tab] = false; S.mount.querySelector('[data-sec="' + tab + '"]').scrollIntoView({ block: 'start' }); }
+      scheduleSave(); return;
+    }
     ['A', 'B', 'C'].forEach(function (id) {
       var p = S.mount.querySelector('[data-panel="' + id + '"]'); if (p) p.hidden = (id !== tab);
       var b = S.mount.querySelector('.kx-tab[data-tab="' + id + '"]');
@@ -686,7 +781,8 @@
     S.draft.phase = 'BC'; S.draft.subjDeadline = at + S.T.subj; S.draft.tab = 'B';
     saveDraftNow();
     var btn = S.mount.querySelector('#kx-to-bc'); if (btn) btn.hidden = true;
-    showTab('B', false);
+    if (stacked(S.layout)) { S.draft.min = { A: true, B: false, C: false }; showTab('B', true); var bx = S.mount.querySelector('[data-sec="B"]'); if (bx.scrollIntoView) bx.scrollIntoView({ block: 'start' }); saveDraftNow(); }
+    else showTab('B', false);
     toast(auto ? 'MCQ time is over. Sections B and C are open now.' : 'Sections B and C are open. Your ' + fmtHM(Math.round(S.T.subj / 60000)) + ' timer has started.', 'info');
     tick();
   }
@@ -797,7 +893,7 @@
   }
 
   // ---- result view ----------------------------------------------------------------------------
-  function renderResult(sub, mount, hooks) {
+  function renderResult(sub, mount, hooks, paper) {
     removeClock();
     var items = sub.items || [], graded = !!sub.graded;
     var mcq = items.filter(function (i) { return i.type === 'mcq'; });
@@ -818,8 +914,19 @@
         (sub.roll.assigned ? (okRoll ? ' ✓ matches your roll number' : ' — your roll number is <b>' + esc(sub.roll.assigned) + '</b>') : '') + '</p>';
     }
 
-    var omr = '';
-    if (mcq.length) {
+    var omr = '', st = stacked(paper && paper.layout);
+    if (mcq.length && st) {
+      var cs = cardScen(mcq, function (it, i) { return i + 1; });
+      omr = mcq.map(function (it, i) {
+        var picked = (it.yourAnswer === '' || it.yourAnswer == null) ? null : Number(it.yourAnswer), right = it.correctIndex == null ? null : Number(it.correctIndex);
+        var L = function (n) { return n == null ? '—' : String.fromCharCode(65 + n); };
+        var body = (it.options && it.options.length)
+          ? cardOpts(it, function (o, k, l) { return '<div class="fbm-opt' + (k === right ? ' is-right' : k === picked ? ' is-wrong' : '') + '"><b>' + l + '</b><span>' + mathHtml(o) + '</span>' + (k === picked ? '<i>your answer</i>' : '') + '</div>'; })
+          : '<div class="fbm-opt ' + (it.autoCorrect ? 'is-right' : 'is-wrong') + '"><span>Your answer: <b>' + L(picked) + '</b> · Correct: <b>' + L(right) + '</b></span></div>';
+        return cs(it) + '<div class="fbm-q"><h3 class="fbm-qno">Q' + (i + 1) + ' · ' + (it.autoCorrect ? esc(it.marks) : 0) + ' / ' + esc(it.marks) + '</h3><div class="fbm-qtext">' + mathHtml(scen(it.text).q) + '</div>' + body + '</div>';
+      }).join('');
+      omr = secHtml('A', 'Section A · MCQs · ' + esc(auto.awarded) + ' / ' + esc(auto.total), omr);
+    } else if (mcq.length) {
       var resHeading = scenRows(mcq, function (it, i) { return i + 1; }, 4);
       omr = '<div class="kx-sec-head"><h3>Section A — your OMR sheet <span>' + esc(auto.awarded) + ' / ' + esc(auto.total) + '</span></h3></div>' +
         '<div class="kx-omr-wrap"><table class="kx-omr kx-omr--result"><thead><tr><th class="kx-omr__no">#</th><th class="kx-omr__stmt">Statement</th>' +
@@ -836,7 +943,7 @@
     function written(sec, title) {
       var list = items.filter(function (i) { return i.section === sec; });
       if (!list.length) return '';
-      return '<div class="kx-sec-head"><h3>' + esc(title) + '</h3></div>' + list.map(function (it) {
+      var cards = list.map(function (it) {
         var ans = it.attempted ? '<div class="kx-rich">' + richHtml(it.yourAnswer) + '</div>' : '<em class="bb-muted-note">Not attempted</em>';
         var g = graded && it.attempted
           ? '<div class="bb-result-q__graded"><span class="bb-pill bb-pill--graded">' + (it.awardedMarks == null ? '—' : esc(it.awardedMarks)) + ' / ' + esc(it.marks) + '</span>' +
@@ -852,14 +959,20 @@
           '<div class="bb-q__text">' + mathHtml(it.text) + '</div><span class="bb-q__marks">' + esc(it.marks) + '</span></div>' +
           '<div class="bb-result-q__ans"><span class="bb-result-q__label">Your answer</span><div class="bb-result-q__ansbody">' + ans + '</div></div>' + g + model + '</div>';
       }).join('');
+      return st ? secHtml(sec, esc(title), cards) : '<div class="kx-sec-head"><h3>' + esc(title) + '</h3></div>' + cards;
     }
     var overall = (graded && sub.overallFeedback) ? '<div class="bb-result-overall"><span class="bb-result-overall__label">Overall feedback</span><p class="bb-result-overall__body">' +
       esc(sub.overallFeedback).replace(/\n/g, '<br>') + '</p></div>' : '';
-    mount.innerHTML = '<div class="bb-paper-sheet kx-sheet"><div class="bb-paper-topbar"><button class="btn btn--tertiary btn--sm" id="kx-res-back" type="button">‹ Back to Arena</button></div>' +
+    mount.innerHTML = '<div class="bb-paper-sheet kx-sheet' + (st ? ' fbm kx-stack' : '') + '"><div class="bb-paper-topbar"><button class="btn btn--tertiary btn--sm" id="kx-res-back" type="button">‹ Back to Arena</button></div>' +
       '<h2 class="bb-paper-head__title" style="margin-bottom:var(--space-4);">' + esc(sub.paperTitle || 'Your submission') + '</h2>' +
       head + rollLine + overall + omr + written('B', 'Section B — Short questions') + written('C', 'Section C — Long questions') + '</div>';
     if (global.MathText) global.MathText.render(mount);
     mount.querySelector('#kx-res-back').addEventListener('click', function () { hooks.onBack(); });
+    mount.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-min]') : null; if (!b) return;
+      var box = mount.querySelector('[data-sec="' + b.getAttribute('data-min') + '"]');
+      setSec(box, !box.classList.contains('is-shut'));
+    };
     hooks.showView('bb-result-view');
   }
 

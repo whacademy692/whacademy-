@@ -295,26 +295,22 @@
       box.className = 'fbm-sec' + (shut ? ' is-shut' : '');
       box.innerHTML = '<button type="button" class="fbm-sec__head" data-min="' + k + '" aria-expanded="' + !shut + '">' +
         '<span>Section ' + k + ' \u00b7 ' + done[k] + '/' + total(k) + ' done</span><span>' + (shut ? 'Open \u25bc' : 'Minimize \u25b2') + '</span></button>' +
-        (shut ? '' : (k === 'A' ? panelA() : panelPairs(k)) +
-          '<button type="button" class="btn btn--secondary fbm-big" data-min="' + k + '">Minimize Section ' + k + ' \u25b2</button>');
+        (shut ? '' : '<div class="fbm-sec__body">' + (k === 'A' ? panelA() : panelPairs(k)) +
+          '<button type="button" class="btn btn--secondary fbm-big" data-min="' + k + '">Minimize Section ' + k + ' \u25b2</button></div>');
     });
     if (keep) window.scrollTo(0, y);
   }
-  // Shop-shutter effect over the part of the card that is on screen: down = closing, up = opening.
-  function shutter(box, down, done) {
-    var bar = S.mount.querySelector('.fbm-bar').getBoundingClientRect(), r = box.getBoundingClientRect();
-    var top = Math.max(r.top, bar.bottom), h = Math.min(r.bottom, window.innerHeight) - top;
+  // Smooth open/close of a section body. Only the part on screen is animated, so long sections stay smooth.
+  function slide(body, open, done) {
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (still || h < 40 || !box.animate) { done(); return; }
-    var wrap = document.createElement('div'), door = document.createElement('div');
-    wrap.className = 'fbm-shutter';
-    wrap.style.cssText = 'top:' + top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + h + 'px';
-    wrap.appendChild(door);
-    document.body.appendChild(wrap);
-    var up = 'translateY(-100%)', flat = 'translateY(0)', finished = false;
-    function end() { if (finished) return; finished = true; wrap.remove(); done(); }
-    door.animate([{ transform: down ? up : flat }, { transform: down ? flat : up }], { duration: 450, easing: 'ease-in-out', fill: 'forwards' }).onfinish = end;
-    setTimeout(end, 700); // in case the finish event never comes (tab in background)
+    var h = Math.min(body.getBoundingClientRect().height, window.innerHeight);
+    if (still || !body.animate || h < 8) { done(); return; }
+    var ended = false, from = { height: '0px', opacity: 0 }, to = { height: h + 'px', opacity: 1 };
+    body.style.overflow = 'hidden';
+    function end() { if (ended) return; ended = true; done(); body.style.overflow = ''; anim.cancel(); }
+    var anim = body.animate(open ? [from, to] : [to, from], { duration: open ? 420 : 340, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    anim.onfinish = end;
+    setTimeout(end, 800); // in case the finish event never comes (tab in background)
   }
   // Close or open one section card, then keep its heading in view below the timer bar.
   function toggleSec(k) {
@@ -329,9 +325,10 @@
       var over = box.getBoundingClientRect().top - session.mount.querySelector('.fbm-bar').getBoundingClientRect().bottom - 8;
       if (over < 0) window.scrollBy(0, over);
     }
+    function free() { session.moving = false; }
     S.moving = true;
-    if (closing) shutter(box, true, function () { session.moving = false; if (S === session) redraw(); });
-    else { redraw(); shutter(box, false, function () { session.moving = false; }); }
+    if (closing) slide(box.querySelector('.fbm-sec__body'), false, function () { free(); if (S === session) redraw(); });
+    else { redraw(); slide(box.querySelector('.fbm-sec__body'), true, free); }
   }
   function clock() {
     if (!S) return;

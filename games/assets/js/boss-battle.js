@@ -889,7 +889,7 @@
       if (data.submission) {
         if (kx && data.submission.boardExam) {
           kx.discard(paperId);
-          kx.renderResult(data.submission, el('bb-result-view'), kxHooks);
+          kx.renderResult(data.submission, el('bb-result-view'), kxHooks, data.paper);
           return;
         }
         renderResult(data.submission, data.paper.title);
