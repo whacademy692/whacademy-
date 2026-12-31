@@ -131,6 +131,21 @@
   // ---- state of the exam currently on screen --------------------------------------------------
   var S = null;
 
+  // "[Scenario n]text[/Scenario] question": the shared text is shown once, above its questions.
+  function scen(text) {
+    var m = /^\[Scenario (\d+)\]([\s\S]*?)\[\/Scenario\]\s*([\s\S]*)$/.exec(String(text == null ? '' : text));
+    return m ? { n: m[1], s: m[2].trim(), q: m[3] } : { n: '', s: '', q: text };
+  }
+  // one heading row per scenario; nums = the question numbers that belong to each
+  function scenRows(list, numOf, cols) {
+    var nums = {}; list.forEach(function (q, i) { var c = scen(q.text); if (c.n) (nums[c.n] = nums[c.n] || []).push(numOf(q, i)); });
+    var last = '';
+    return function (q) {
+      var c = scen(q.text); if (!c.n || c.n === last) return '';
+      last = c.n; var r = nums[c.n];
+      return '<tr class="kx-scen-row"><td colspan="' + cols + '"><div class="kx-scen"><b>Scenario ' + esc(c.n) + ' · Questions ' + esc(r[0]) + ' to ' + esc(r[r.length - 1]) + '</b><p>' + mathHtml(c.s) + '</p></div></td></tr>';
+    };
+  }
   function timing(layout) {
     var t = (layout && layout.timing) || {};
     return { mcq: (Number(t.mcqMinutes) || 20) * 60000, subj: (Number(t.subjectiveMinutes) || 160) * 60000 };
@@ -412,6 +427,7 @@
     var head = '<tr><th class="kx-omr__no">#</th><th class="kx-omr__stmt">MCQ statement &amp; options</th>';
     for (var c = 0; c < cols; c++) head += '<th class="kx-omr__col">' + String.fromCharCode(65 + c) + '</th>';
     head += '</tr>';
+    var heading = scenRows(mcq, function (q, i) { return q.num != null ? q.num : i + 1; }, cols + 2);
     var rows = mcq.map(function (q, i) {
       var opts = (q.options || []).map(function (o, k) {
         return '<li><span class="kx-optl">' + String.fromCharCode(65 + k) + '</span> ' + mathHtml(o) + '</li>';
@@ -423,8 +439,8 @@
             '" data-l="' + String.fromCharCode(65 + c2) + '" role="radio" aria-checked="false" aria-label="Question ' + (i + 1) + ', option ' + String.fromCharCode(65 + c2) + '"></button></td>'
           : '<td class="kx-omr__col"></td>';
       }
-      return '<tr data-row="' + esc(q.qId) + '"><td class="kx-omr__no">' + esc(q.num != null ? q.num : i + 1) + '</td>' +
-        '<td class="kx-omr__stmt"><div class="kx-omr__q">' + mathHtml(q.text) + '</div><ol class="kx-omr__opts">' + opts + '</ol></td>' + bubbles + '</tr>';
+      return heading(q) + '<tr data-row="' + esc(q.qId) + '"><td class="kx-omr__no">' + esc(q.num != null ? q.num : i + 1) + '</td>' +
+        '<td class="kx-omr__stmt"><div class="kx-omr__q">' + mathHtml(scen(q.text).q) + '</div><ol class="kx-omr__opts">' + opts + '</ol></td>' + bubbles + '</tr>';
     }).join('');
     return '<div class="kx-sec-head"><h3>Step 2 — Section A · Multiple choice <span>' + esc(s.of || mcq.length) + ' questions · ' +
       esc(s.marksEach) + ' mark each · compulsory</span></h3>' +
@@ -662,8 +678,8 @@
       var A = qsOf('A'), left = A.filter(function (q) { return S.draft.answers[q.qId] === undefined; }).length;
       var rs = rollStatus();
       var msg = (rs.ok ? '' : 'Your Roll Number is not filled correctly yet. You can fix it later from Section A.\n\n') +
-        (left ? 'You have ' + left + ' MCQ(s) unanswered. You can still come back to Section A later. Move to Sections B & C now? The 2 h 40 min timer will start.'
-        : 'All MCQs answered. Move to Sections B & C now? The 2 h 40 min timer will start.');
+        (left ? 'You have ' + left + ' MCQ(s) unanswered. You can still come back to Section A later. Move to Sections B & C now? The ' + fmtHM(Math.round(S.T.subj / 60000)) + ' timer will start.'
+        : 'All MCQs answered. Move to Sections B & C now? The ' + fmtHM(Math.round(S.T.subj / 60000)) + ' timer will start.');
       if (!global.confirm(msg)) return;
     }
     var at = auto ? Math.min(Date.now(), S.draft.mcqDeadline) : Date.now();
@@ -671,7 +687,7 @@
     saveDraftNow();
     var btn = S.mount.querySelector('#kx-to-bc'); if (btn) btn.hidden = true;
     showTab('B', false);
-    toast(auto ? 'MCQ time is over. Sections B and C are open now.' : 'Sections B and C are open. Your 2 h 40 min timer has started.', 'info');
+    toast(auto ? 'MCQ time is over. Sections B and C are open now.' : 'Sections B and C are open. Your ' + fmtHM(Math.round(S.T.subj / 60000)) + ' timer has started.', 'info');
     tick();
   }
   function startTicking() {
@@ -804,14 +820,15 @@
 
     var omr = '';
     if (mcq.length) {
+      var resHeading = scenRows(mcq, function (it, i) { return i + 1; }, 4);
       omr = '<div class="kx-sec-head"><h3>Section A — your OMR sheet <span>' + esc(auto.awarded) + ' / ' + esc(auto.total) + '</span></h3></div>' +
         '<div class="kx-omr-wrap"><table class="kx-omr kx-omr--result"><thead><tr><th class="kx-omr__no">#</th><th class="kx-omr__stmt">Statement</th>' +
         '<th class="kx-omr__col">Your answer</th><th class="kx-omr__col">Correct</th></tr></thead><tbody>' +
         mcq.map(function (it, i) {
           var picked = (it.yourAnswer === '' || it.yourAnswer == null) ? null : Number(it.yourAnswer);
           var L = function (n) { return n == null ? '—' : String.fromCharCode(65 + n); };
-          return '<tr class="' + (it.autoCorrect ? 'kx-row--ok' : 'kx-row--bad') + '"><td class="kx-omr__no">' + (i + 1) + '</td>' +
-            '<td class="kx-omr__stmt"><div class="kx-omr__q">' + mathHtml(it.text) + '</div></td>' +
+          return resHeading(it) + '<tr class="' + (it.autoCorrect ? 'kx-row--ok' : 'kx-row--bad') + '"><td class="kx-omr__no">' + (i + 1) + '</td>' +
+            '<td class="kx-omr__stmt"><div class="kx-omr__q">' + mathHtml(scen(it.text).q) + '</div></td>' +
             '<td class="kx-omr__col"><span class="kx-mark ' + (it.autoCorrect ? 'kx-mark--ok' : 'kx-mark--bad') + '">' + L(picked) + '</span></td>' +
             '<td class="kx-omr__col"><span class="kx-mark kx-mark--key">' + L(it.correctIndex == null ? null : Number(it.correctIndex)) + '</span></td></tr>';
         }).join('') + '</tbody></table></div>';
