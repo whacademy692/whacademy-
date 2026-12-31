@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var esc = function (v) { return Utils.escapeHtml(v == null ? '' : String(v)); };
-  var asked = {}, open = {};
+  var asked = {};
 
   function slug(v) {
     return String(v || '').toLowerCase().replace(/\.html.*$/, '').split('/').pop()
@@ -54,21 +54,15 @@
   }
 
   window.WHABossMissing = {
-    html: function (level, papers, data) {
+    // Papers not uploaded yet for one level: [{subject, chapter, what}].
+    list: function (level, papers, data) {
       asked = {};
       ((data && data.paperRequests) || []).concat(window.WHABossMissing.sent).forEach(function (r) { asked[key(r.level, r.subject, r.chapter)] = 1; });
-      var list = missing(level, papers, data && data.student && data.student.enrolledScope);
-      if (!list.length) return '';
-      return '<details class="bb-group" data-missing="' + level + '"' + (open[level] ? ' open' : '') + '>' +
-        '<summary class="bb-group__head"><span class="bb-group__name">Coming soon</span>' +
-        '<span class="bb-group__count">' + list.length + ' not added yet</span></summary>' +
-        '<div class="bb-group__body">' + list.map(function (m) { return row(level, m); }).join('') + '</div></details>';
+      return missing(level, papers, data && data.student && data.student.enrolledScope);
     },
+    row: row,
     sent: [],
     bind: function (view) {
-      Utils.qsa('details[data-missing]', view).forEach(function (d) {
-        d.addEventListener('toggle', function () { open[d.getAttribute('data-missing')] = d.open; });
-      });
       Utils.qsa('.bb-ask', view).forEach(function (b) {
         b.addEventListener('click', function () {
           var req = { level: b.getAttribute('data-level'), subject: b.getAttribute('data-subject'), chapter: b.getAttribute('data-chapter') };

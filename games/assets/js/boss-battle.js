@@ -102,7 +102,7 @@
           '<h4 class="bb-paper-card__title">' + esc(paper.title) + '</h4>' +
           '<p class="bb-paper-card__meta">' + paperMetaLine(paper) + '</p>' +
           statusPill(paper) +
-          (window.BossFbmExam && paper.timing && paper.timing.variant === 'fbm' ? window.BossFbmExam.cardNote() :
+          (window.BossFbmExam && paper.timing && paper.timing.variant === 'fbm' ? window.BossFbmExam.cardNote(paper) :
             (window.BossKpkExam ? window.BossKpkExam.cardNote(paper) : '')) +
         '</div>' +
         '<button class="btn ' + (attempted ? 'btn--secondary' : 'btn--primary') + ' bb-open-btn" ' +
@@ -110,8 +110,7 @@
       '</article>';
   }
 
-  // Papers are listed chapter-wise (L2/L3: book-wise); tapping a name opens its papers.
-  const openGroups = new Set();
+  // Papers are grouped chapter-wise (L2/L3: book-wise).
   const TIER_ORDER = { easy: 0, medium: 1, hard: 2 };
   function tierRank(p) {
     const m = String(p.chapterRef || '').match(/-(easy|hard)$/);
@@ -141,33 +140,110 @@
     list.forEach((g) => g.papers.sort((a, b) => tierRank(a) - tierRank(b) || String(a.title).localeCompare(String(b.title))));
     return list.sort((a, b) => a.sub.localeCompare(b.sub) || a.no - b.no || a.name.localeCompare(b.name));
   }
-  function chapterGroup(g) {
-    const done = g.papers.filter((p) => p.attempted).length;
-    return '' +
-      '<details class="bb-group" data-group="' + esc(g.key) + '"' + (openGroups.has(g.key) ? ' open' : '') + '>' +
-        '<summary class="bb-group__head"><span class="bb-group__name">' + esc(g.name) + '</span>' +
-          '<span class="bb-group__count">' + (done ? done + '/' + g.papers.length + ' done' : g.papers.length + (g.papers.length === 1 ? ' paper' : ' papers')) + '</span></summary>' +
-        '<div class="bb-group__body">' + g.papers.map(activePaperCard).join('') + '</div>' +
-      '</details>';
+  function chapterKey(name) { const m = /^Ch\s*(\d+)/i.exec(name || ''); return m ? 'ch' + Number(m[1]) : ''; }
+  // Level -> subjects -> chapters (or full book), built from the papers plus the "coming soon" rows.
+  function buildTree(levelKey, papers, data) {
+    const subjects = new Map();
+    function subject(name) {
+      const k = String(name || '').trim().toLowerCase();
+      if (!subjects.has(k)) subjects.set(k, { key: k, name: name || 'Whole class', chapters: new Map() });
+      return subjects.get(k);
+    }
+    groupPapers(levelKey, papers).forEach((g) => {
+      const key = levelKey === 'L1' ? (chapterKey(g.name) || g.key) : 'book';
+      const s = subject(g.sub);
+      if (!s.chapters.has(key)) s.chapters.set(key, { key: key, no: g.no, name: levelKey === 'L1' ? g.name : 'Full book', papers: [], missing: null });
+      const c = s.chapters.get(key);
+      c.papers = c.papers.concat(g.papers);
+    });
+    const soon = window.WHABossMissing ? window.WHABossMissing.list(levelKey, papers, data) : [];
+    soon.forEach((m) => {
+      // A whole-class (L3) request has no subject: show it only when the level has no subject yet.
+      if (!m.subject && subjects.size) return;
+      const s = subject(m.subject);
+      const key = levelKey === 'L1' ? (chapterKey(m.chapter) || m.chapter) : 'book';
+      if (!s.chapters.has(key)) {
+        const n = chapterKey(m.chapter);
+        s.chapters.set(key, { key: key, no: n ? Number(n.slice(2)) : 999, name: m.chapter, papers: [], missing: null });
+      }
+      s.chapters.get(key).missing = m;
+    });
+    return subjects;
   }
 
-  function levelLane(levelKey, papers, data) {
-    const meta = LEVEL_META[levelKey];
-    const soon = window.WHABossMissing ? window.WHABossMissing.html(levelKey, papers, data) : '';
-    const inner = (papers.length
-      ? groupPapers(levelKey, papers).map(chapterGroup).join('')
-      : '<div class="bb-empty-lane">No active paper for this level yet. Check back soon.</div>') + soon;
-    return '' +
-      '<section class="bb-lane bb-lane--' + meta.cls + '">' +
-        '<div class="bb-lane__head">' +
-          '<div class="bb-lane__badge" aria-hidden="true">' + meta.label.split(' ')[1] + '</div>' +
-          '<div>' +
-            '<h3 class="bb-lane__title">' + esc(meta.label) + ' <span class="bb-lane__tag">' + esc(meta.tag) + '</span></h3>' +
-            '<p class="bb-lane__blurb">' + esc(meta.blurb) + '</p>' +
-          '</div>' +
-        '</div>' +
-        '<div class="bb-lane__papers">' + inner + '</div>' +
-      '</section>';
+  const SUBJECT_CLS = { mathematics: 'math', math: 'math', physics: 'physics', chemistry: 'chemistry', biology: 'biology', computer: 'computer', 'computer science': 'computer' };
+  function paperCount(list) {
+    const done = list.filter((p) => p.attempted).length;
+    if (!list.length) return 'Coming soon';
+    return list.length + (list.length === 1 ? ' paper' : ' papers') + (done ? ' · ' + done + ' done' : '');
+  }
+  function navCard(cls, goKey, goValue, mark, title, sub, soon) {
+    return '<button type="button" class="bb-card bb-card--' + cls + (soon ? ' bb-card--soon' : '') + '" data-go="' + goKey + '" data-value="' + esc(goValue) + '">' +
+      '<span class="bb-card__mark" aria-hidden="true">' + esc(mark) + '</span>' +
+      '<span class="bb-card__text"><span class="bb-card__title">' + esc(title) + '</span><span class="bb-card__sub">' + esc(sub) + '</span></span>' +
+      '<span class="bb-card__arrow" aria-hidden="true">›</span></button>';
+  }
+  function grid(cards) {
+    return cards.length ? '<div class="bb-cards">' + cards.join('') + '</div>'
+      : '<div class="bb-empty-lane">No active paper here yet. Check back soon.</div>';
+  }
+
+  // Where the student is in the cards. Kept while the list is refreshed or a paper is closed.
+  const nav = { level: '', subject: null, chapter: '' };
+
+  function navHtml(byLevel, data) {
+    if (!nav.level) {
+      return grid(Object.keys(LEVEL_META).map((k) => navCard(LEVEL_META[k].cls, 'level', k, k.slice(1),
+        LEVEL_META[k].label + ' · ' + LEVEL_META[k].tag, LEVEL_META[k].blurb + ' ' + (byLevel[k].length ? paperCount(byLevel[k]) : ''), false)));
+    }
+    const meta = LEVEL_META[nav.level];
+    const tree = buildTree(nav.level, byLevel[nav.level], data);
+    const subject = nav.subject === null ? null : tree.get(nav.subject);
+    if (!subject) { nav.subject = null; nav.chapter = ''; }
+    const chapter = subject && nav.chapter ? subject.chapters.get(nav.chapter) : null;
+    if (subject && !chapter) nav.chapter = '';
+    const trail = [meta.label + ' · ' + meta.tag].concat(subject ? [subject.name] : [], chapter ? [chapter.name] : []);
+    const top = '<div class="bb-trail"><button type="button" class="btn btn--tertiary btn--sm" data-go="up">‹ Back</button>' +
+      '<h3 class="bb-trail__path">' + trail.map(esc).join(' <span aria-hidden="true">›</span> ') + '</h3></div>';
+    if (chapter) {
+      return top + '<div class="bb-papers">' + chapter.papers.map(activePaperCard).join('') +
+        (chapter.missing ? window.WHABossMissing.row(nav.level, chapter.missing) : '') + '</div>';
+    }
+    if (subject) {
+      const list = Array.from(subject.chapters.values()).sort((a, b) => a.no - b.no || a.name.localeCompare(b.name));
+      return top + grid(list.map((c) => navCard(SUBJECT_CLS[subject.key] || 'math', 'chapter', c.key,
+        c.no < 999 && nav.level === 'L1' ? c.no : '★', c.name, paperCount(c.papers), !c.papers.length)));
+    }
+    return top + grid(Array.from(tree.values()).sort((a, b) => a.name.localeCompare(b.name)).map((s) => {
+      const all = [].concat.apply([], Array.from(s.chapters.values()).map((c) => c.papers));
+      return navCard(SUBJECT_CLS[s.key] || 'math', 'subject', s.key, s.name.charAt(0), s.name, paperCount(all), !all.length);
+    }));
+  }
+
+  function renderNav(byLevel, data) {
+    const host = el('bb-nav');
+    if (!host) return;
+    host.innerHTML = navHtml(byLevel, data);
+    const past = el('bb-past-wrap');
+    if (past) past.hidden = !!nav.level;
+    Utils.qsa('.bb-open-btn', host).forEach((btn) => {
+      btn.addEventListener('click', () => openPaper(btn.getAttribute('data-paper-id')));
+    });
+    if (window.WHABossMissing) window.WHABossMissing.bind(host);
+    Utils.qsa('[data-go]', host).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const go = btn.getAttribute('data-go'), value = btn.getAttribute('data-value');
+        if (go === 'level') { nav.level = value; nav.subject = null; nav.chapter = ''; }
+        else if (go === 'subject') { nav.subject = value; nav.chapter = ''; }
+        else if (go === 'chapter') nav.chapter = value;
+        else if (nav.chapter) nav.chapter = '';
+        else if (nav.subject !== null) nav.subject = null;
+        else nav.level = '';
+        renderNav(byLevel, data);
+        const top = el('bb-nav').getBoundingClientRect().top;
+        if (top < 0) window.scrollBy(0, top - 80);
+      });
+    });
   }
 
   // Past Papers shelf is a Plus/Max feature; set at the top of loadList().
@@ -213,22 +289,13 @@
         '<div id="bb-my-badges" class="bb-mybadges"></div>' +
         '<button class="btn btn--secondary btn--sm bb-board-btn" id="bb-open-board" type="button">🏆 Battle Bosses</button>' +
       '</div>' +
-      '<div class="bb-lanes">' +
-        levelLane('L1', byLevel.L1, activeData) +
-        levelLane('L2', byLevel.L2, activeData) +
-        levelLane('L3', byLevel.L3, activeData) +
-      '</div>' +
-      pastPapersSection((pastData && pastData.papers) || []);
+      '<div id="bb-nav" class="bb-nav"></div>' +
+      '<div id="bb-past-wrap">' + pastPapersSection((pastData && pastData.papers) || []) + '</div>';
 
-    Utils.qsa('.bb-open-btn', view).forEach((btn) => {
+    Utils.qsa('#bb-past-wrap .bb-open-btn', view).forEach((btn) => {
       btn.addEventListener('click', () => openPaper(btn.getAttribute('data-paper-id')));
     });
-    if (window.WHABossMissing) window.WHABossMissing.bind(view);
-    Utils.qsa('.bb-group[data-group]', view).forEach((d) => {
-      d.addEventListener('toggle', () => {
-        if (d.open) openGroups.add(d.getAttribute('data-group')); else openGroups.delete(d.getAttribute('data-group'));
-      });
-    });
+    renderNav(byLevel, activeData);
     const boardBtn = el('bb-open-board');
     if (boardBtn) boardBtn.addEventListener('click', loadBoard);
 
@@ -414,7 +481,8 @@
     const drag = (readOnly || orderMatters === false) ? '' : ' draggable="true"';
     return '' +
       '<li class="bb-step-card" data-sid="' + esc(step.sId) + '"' + drag + '>' +
-        '<span class="bb-step-card__grip" aria-hidden="true">\u2630</span>' +
+        (drag ? '<input type="number" class="ek-pos" inputmode="numeric" min="1" aria-label="Position of this step">' : '') +
+        '<span class="bb-step-card__grip' + (drag ? ' ek-grip' : '') + '" aria-hidden="true">\u2630</span>' +
         '<span class="bb-step-card__text" data-math="' + esc(step.text) + '"></span>' +
         controls +
       '</li>';
@@ -450,7 +518,7 @@
       '</div>';
 
     const hint = orderMatters
-      ? 'Delete the steps that don\u2019t belong, then drag or use \u2191\u2193 to put the rest in order.'
+      ? 'Delete the steps that don\u2019t belong, then put the rest in order: drag, use \u2191\u2193, or type the position number.'
       : 'Delete the steps that don\u2019t belong — the order does not matter here.';
     const inner =
       '<div class="bb-steps" data-qid="' + esc(q.qId) + '">' +
@@ -552,7 +620,10 @@
         submitBar +
       '</div>';
 
-    el('bb-back').addEventListener('click', loadList);
+    el('bb-back').addEventListener('click', () => {
+      if (!readOnly && !window.confirm('Skip this paper? Your answers are not saved and nothing is submitted.')) return;
+      loadList();
+    });
 
     // Render any LaTeX (steps cards + steps question text) now that it's in the DOM.
     if (window.MathText) MathText.render(el('bb-attempt-view'));
@@ -606,16 +677,54 @@
   }
 
   // Wires every steps question in the attempt view: delete → tray, restore,
-  // ↑/↓ reorder, and native drag-and-drop on desktop. `onChange` refreshes the
+  // ↑/↓ reorder, and drag-and-drop (exam-kit.js). `onChange` refreshes the
   // answered-count. All moves are DOM node moves, so already-rendered KaTeX is
   // preserved (no re-render needed).
-  function wireSteps(view, onChange) {
+  function wireSteps(view, notify) {
+    // Drag a step (mouse, or hold on a phone) and drop it where the line shows.
+    if (window.ExamKit) window.ExamKit.dragSort(view, {
+      item: '.bb-step-card',
+      canDrag: function (card) { return card.getAttribute('draggable') === 'true'; },
+      onDrop: function (card, index) {
+        const list = card.parentNode;
+        const rest = Utils.qsa('.bb-step-card', list).filter((c) => c !== card);
+        list.insertBefore(card, rest[index] || null);
+        list.dispatchEvent(new CustomEvent('bb:reordered', { bubbles: true }));
+      }
+    });
     Utils.qsa('.bb-steps', view).forEach((box) => {
       const qid = box.getAttribute('data-qid');
       const list = box.querySelector('.bb-steps__list');
       const tray = box.querySelector('.bb-steps__tray');
       const trash = tray ? tray.querySelector('.bb-steps__trash') : null;
       if (!list) return;
+
+      // Keep the position boxes in step with the list; removed steps have no position.
+      const renumber = () => {
+        const cards = Utils.qsa('.bb-step-card', list);
+        cards.forEach((c, i) => {
+          const pos = c.querySelector('.ek-pos');
+          if (pos) { pos.hidden = false; pos.value = i + 1; pos.max = cards.length; }
+        });
+        if (trash) Utils.qsa('.ek-pos', trash).forEach((pos) => { pos.hidden = true; });
+      };
+      const onChange = () => { renumber(); notify(); };
+      box.addEventListener('bb:reordered', onChange);
+      box.addEventListener('change', (e) => {
+        const pos = e.target.closest('.ek-pos');
+        if (!pos) return;
+        const card = pos.closest('.bb-step-card');
+        const cards = Utils.qsa('.bb-step-card', list);
+        const to = Number(pos.value);
+        if (!Number.isInteger(to) || to < 1 || to > cards.length) {
+          Notifications.toast('Type a number from 1 to ' + cards.length + '.', 'error');
+          renumber();
+          return;
+        }
+        list.insertBefore(card, cards.filter((c) => c !== card)[to - 1] || null);
+        onChange();
+      });
+      renumber();
 
       const refreshTray = () => {
         if (!tray) return;
@@ -672,43 +781,8 @@
         }
       });
 
-      // Desktop drag-and-drop (optional; ↑/↓ works everywhere including mobile).
-      let dragging = null;
-      list.addEventListener('dragstart', (e) => {
-        const card = e.target.closest('.bb-step-card');
-        if (!card) return;
-        dragging = card;
-        card.classList.add('bb-step-card--dragging');
-        if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
-      });
-      list.addEventListener('dragend', () => {
-        if (dragging) dragging.classList.remove('bb-step-card--dragging');
-        dragging = null;
-      });
-      list.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        if (!dragging) return;
-        const after = dragAfterElement(list, e.clientY);
-        if (after == null) list.appendChild(dragging);
-        else list.insertBefore(dragging, after);
-      });
-      list.addEventListener('drop', (e) => { e.preventDefault(); onChange(); });
-
       refreshTray();
     });
-  }
-
-  // Finds the card the dragged one should be inserted before, by cursor Y.
-  function dragAfterElement(list, y) {
-    const cards = Utils.qsa('.bb-step-card:not(.bb-step-card--dragging)', list);
-    let closest = null;
-    let closestOffset = Number.NEGATIVE_INFINITY;
-    cards.forEach((card) => {
-      const box = card.getBoundingClientRect();
-      const offset = y - box.top - box.height / 2;
-      if (offset < 0 && offset > closestOffset) { closestOffset = offset; closest = card; }
-    });
-    return closest;
   }
 
   function collectAnswers(paper) {

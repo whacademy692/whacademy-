@@ -282,10 +282,12 @@
     if (!paper || !paper.boardExam) return '';
     var t = paper.timing || {};
     var txt = '📝 Board exam · ' + (Number(t.mcqMinutes) || 20) + ' min MCQs + ' + fmtHM((Number(t.subjectiveMinutes) || 160)) + ' written';
-    var resume = (!paper.attempted && hasDraft(paper.paperId)) ? ' <span class="bb-pill bb-pill--pending">In progress · resume</span>' : '';
+    var saved = lsGet(dKey(paper.paperId));
+    var resume = (!paper.attempted && hasDraft(paper.paperId)) ? ' <span class="bb-pill bb-pill--pending">' + (saved && saved.pausedAt ? 'Paused' : 'In progress') + ' · resume</span>' : '';
     return '<p class="kx-card-note">' + esc(txt) + resume + '</p>';
   }
-  function discard(pid) { lsDel(dKey(pid)); lsDel(pKey(pid)); }
+  function discard(pid) { lsDel(dKey(pid)); lsDel(pKey(pid)); lsDel(cKey(pid)); }
+  function cKey(pid, who) { return PFX + 'pc:' + sid(who) + ':' + pid; } // pauses used: kept even when a paper is skipped
 
   // ---- entry points ---------------------------------------------------------------------------
   function start(data, hooks) {
@@ -318,14 +320,61 @@
       var old = Array.isArray(S.draft.roll) ? S.draft.roll : [];
       S.draft.roll = []; for (var i = 0; i < cols; i++) S.draft.roll.push(old[i] || '');
     }
+    draft.pauses = Math.max(Number(draft.pauses) || 0, Number(lsGet(cKey(paper.paperId, who))) || 0);
     bindLifecycle();
     hooks.showView('bb-attempt-view');
     if (draft.submitPending) { renderShell(); submit(true, true); return; }
+    if (draft.pausedAt) { showPaused(); return; }
     if (draft.phase === 'intro') renderIntro(); else { renderShell(); startTicking(); }
   }
+  function showPaused() {
+    if (S.tickId) { clearInterval(S.tickId); S.tickId = null; }
+    removeClock();
+    if (global.ExamKit) global.ExamKit.closeDialog();
+    var d = S.draft, max = global.ExamKit ? global.ExamKit.MAX_PAUSES : 3;
+    var rest = d.phase === 'A' ? d.mcqDeadline - d.pausedAt : d.subjDeadline - d.pausedAt;
+    S.mount.innerHTML = '<div class="bb-paper-sheet kx-sheet ek-paused"><h2 class="kx-intro__title">' + esc(S.paper.title) + '</h2>' +
+      '<p><b>Paused.</b> The clock is stopped. Time left in ' + (d.phase === 'A' ? 'Section A' : 'Sections B &amp; C') + ': ' + Math.max(0, Math.ceil(rest / 60000)) + ' minutes.</p>' +
+      '<p>Pauses left after this one: ' + Math.max(0, max - d.pauses) + ' of ' + max + '.</p>' +
+      '<button type="button" class="btn btn--primary" data-act="resume">Resume paper</button>' +
+      '<button type="button" class="btn btn--tertiary" data-act="back">‹ Back</button></div>';
+    S.mount.onmousedown = null;
+    S.mount.onclick = function (e) {
+      var a = e.target.closest('[data-act]'); if (!a || !S) return;
+      if (a.getAttribute('data-act') === 'back') { var h = S.hooks; stop(); h.onBack(); return; }
+      var gone = Date.now() - S.draft.pausedAt;
+      ['startedAt', 'mcqDeadline', 'subjDeadline'].forEach(function (k) { if (S.draft[k]) S.draft[k] += gone; });
+      delete S.draft.pausedAt;
+      saveDraftNow(); renderShell(); startTicking();
+    };
+  }
+  function exitPaper() {
+    var h = S.hooks, session = S;
+    if (!global.ExamKit || S.draft.submitPending) { stop(); h.onBack(); return; }
+    flush();
+    global.ExamKit.askExit(S.draft.pauses, {
+      pause: function () {
+        if (S !== session || S.submitting) return;
+        S.draft.pauses += 1; S.draft.pausedAt = Date.now(); lsSet(cKey(S.paper.paperId, S.who), S.draft.pauses); stop(); h.onBack();
+        toast('Paper paused. The clock is stopped.', 'info');
+      },
+      skip: function () {
+        if (S !== session || S.submitting) return;
+        var pid = S.paper.paperId, who = S.who; stop(); lsDel(dKey(pid, who)); lsDel(pKey(pid, who)); h.onBack();
+        toast('Paper skipped. Your answers were deleted.', 'info');
+      },
+      submit: function () { if (S === session) submit(true, false); }
+    });
+  }
+  // Paused from another tab: this tab must pause too.
+  global.addEventListener('storage', function (e) {
+    if (!S || !e.newValue || S.draft.pausedAt || e.key !== dKey(S.paper.paperId, S.who)) return;
+    var d = lsGet(e.key); if (d && d.pausedAt) { if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; } S.draft = d; showPaused(); }
+  });
   function removeClock() { var c = document.getElementById('kx-clock'); if (c && c.parentNode) c.parentNode.removeChild(c); }
   function stop() {
     if (!S) { removeClock(); return; }
+    if (global.ExamKit) global.ExamKit.closeDialog();
     flush();
     if (S.tickId) clearInterval(S.tickId);
     if (S.retryId) clearInterval(S.retryId);
@@ -341,6 +390,7 @@
     if (document.visibilityState === 'hidden') { flush(); return; }
     // Coming back to this tab: if another tab changed the same draft meanwhile, load the newer one.
     var d = lsGet(dKey(S.paper.paperId, S.who));
+    if (S.draft.pausedAt) return;
     if (d && d.v === 1 && d.updatedAt > S.lastSaved && !S.saveTimer && !S.submitting && !d.submitPending && d.phase !== 'intro') {
       S.draft = d; S.lastSaved = d.updatedAt;
       var cols = rollCols(); if (!Array.isArray(S.draft.roll) || S.draft.roll.length !== cols) { S.draft.roll = []; for (var i = 0; i < cols; i++) S.draft.roll.push(''); }
@@ -398,6 +448,7 @@
             '<li>Your answers are saved on this device automatically. Power cut, no internet, phone off or page closed — open the paper again on the <strong>same device and browser</strong> and carry on.</li>' +
             '<li>Your paper is sent to your teacher <strong>only when you press Submit</strong>. You can submit before the time ends; if you do not, it is submitted automatically when the clock reaches zero.</li>' +
             '<li>The clock keeps running even if you close the page, just like in the real exam hall.</li>' +
+            (global.ExamKit ? '<li><strong>Pause and skip:</strong> ' + global.ExamKit.RULE + '</li>' : '') +
             '<li>Once submitted, answers cannot be changed. Section A is checked automatically; Sections B and C are marked by your teacher.</li>' +
           '</ul>' +
           '<button class="btn btn--primary btn--lg" id="kx-begin" type="button">Start exam — the Section A timer begins</button>' +
@@ -446,7 +497,7 @@
       '<div class="bb-paper-sheet kx-sheet' + (st ? ' fbm kx-stack' : '') + '">' +
         '<div class="kx-bar" id="kx-bar">' +
           '<div class="kx-bar__row">' +
-            '<button class="btn btn--tertiary btn--sm" id="kx-exit" type="button">‹ Save &amp; leave</button>' +
+            '<button class="btn btn--tertiary btn--sm" id="kx-exit" type="button">‹ Exit</button>' +
             '<div class="kx-save" id="kx-save"></div>' +
             '<button class="btn btn--primary btn--sm" id="kx-submit" type="button">Submit paper</button>' +
           '</div>' +
@@ -629,10 +680,7 @@
 
   function wire() {
     var m = S.mount;
-    m.querySelector('#kx-exit').addEventListener('click', function () {
-      if (!global.confirm('Leave the paper? Your answers stay saved on this device and the clock keeps running.')) return;
-      var h = S.hooks; stop(); h.onBack();
-    });
+    m.querySelector('#kx-exit').addEventListener('click', exitPaper);
     m.querySelector('#kx-submit').addEventListener('click', function () { submit(false, false); });
     var s2 = m.querySelector('#kx-submit2'); if (s2) s2.addEventListener('click', function () { submit(false, false); });
     var toBc = m.querySelector('#kx-to-bc'); if (toBc) toBc.addEventListener('click', function () { goToBC(false); });

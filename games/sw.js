@@ -46,7 +46,7 @@
 // v253: Courses Chapters 6 to 9 (the full Class 11 Maths book); student login turns the teacher pen off.
 // v254: the teacher pen needs a pass from the teacher or admin panel, checked by the server.
 // v255: course progress is saved on the server.
-const CACHE_VERSION = 'wha-v277'; /* FBISE papers: MCQ lock when the paper asks for it */
+const CACHE_VERSION = 'wha-v278'; /* Boss Battle cards; drag steps; pause or skip a paper */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).
@@ -87,6 +87,7 @@ const STATIC_ASSETS = [
   'assets/css/pages/boss-steps.css', 'assets/css/pages/boss-badges.css', 'assets/js/katex-render.js',
   'assets/css/pages/boss-kpk-exam.css', 'assets/js/boss-kpk-exam.js',
   'assets/css/pages/boss-fbm-exam.css', 'assets/js/boss-fbm-exam.js',
+  'assets/css/pages/exam-kit.css', 'assets/js/exam-kit.js',
   'assets/vendor/katex/katex.min.js', 'assets/vendor/katex/katex.min.css',
   'assets/css/variables.css', 'assets/css/main.css', 'assets/css/layout.css',
   'assets/css/components.css', 'assets/css/animations.css', 'assets/css/responsive.css',

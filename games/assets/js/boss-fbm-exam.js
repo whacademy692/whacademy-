@@ -39,7 +39,21 @@
   function duration() { return isWeek(S.paper) ? mins() + ' minutes' : '3 hours'; }
   function chosen(p, key) { return S.d.pick[key] || (p.alts.B.length ? '' : 'A'); }
   function isResult(data) { return !!(data && isPaper(data.paper)); }
-  function cardNote() { return '<p class="bb-paper-card__meta">📝 Board pattern · 3 hours · auto-checked · solutions unlock after you submit</p>'; }
+  function pausedOnDevice(pid) {
+    try {
+      for (var i = 0; i < global.localStorage.length; i++) {
+        var k = global.localStorage.key(i);
+        if (k.indexOf(PFX) === 0 && k.indexOf(PFX + 'pc:') !== 0 && k.indexOf(PFX + 'data:') !== 0 && k.split(':').indexOf(pid) >= 0) {
+          var d = lsGet(k); if (d && d.pausedAt) return true;
+        }
+      }
+    } catch (e) { /* private mode */ }
+    return false;
+  }
+  function cardNote(paper) {
+    return '<p class="bb-paper-card__meta">📝 Board pattern · 3 hours · auto-checked · solutions unlock after you submit' +
+      (paper && pausedOnDevice(paper.paperId) ? ' <span class="bb-pill bb-pill--pending">Paused · resume</span>' : '') + '</p>';
+  }
 
   /* ---------- text: $math$ + [[argand:...]] and [[plot:...]] animated figures ---------- */
   function figure(spec) {
@@ -176,7 +190,9 @@
   function stop() {
     if (!S) return;
     clearInterval(S.tick); clearTimeout(S.retry);
+    if (global.ExamKit) { global.ExamKit.cancelDrag(); global.ExamKit.closeDialog(); }
     global.removeEventListener('online', S.online);
+    global.removeEventListener('storage', S.other);
     S = null;
   }
   function start(data, hooks, mount) {
@@ -187,10 +203,53 @@
     S = { data: data, paper: data.paper, hooks: hooks, mount: mount, key: key, d: d };
     S.online = function () { if (S && S.d.pending) submit(true); };
     global.addEventListener('online', S.online);
+    // Pauses are remembered even after the paper is skipped.
+    S.pcKey = PFX + 'pc:' + key.slice(PFX.length);
+    d.pauses = Math.max(Number(d.pauses) || 0, Number(lsGet(S.pcKey)) || 0);
+    // Paused from another tab: this tab must pause too.
+    S.other = function (e) {
+      if (!S || e.key !== S.key || !e.newValue) return;
+      var n = lsGet(S.key); if (n && n.pausedAt && !S.d.pausedAt) { S.d = n; showPaused(); }
+    };
+    global.addEventListener('storage', S.other);
     if (d.started) lsSet(PFX + 'data:' + data.paper.paperId, data); // for resuming without internet
     S.mount = mount;
     hooks.showView('bb-attempt-view');
-    if (d.started) run(); else intro();
+    if (d.pausedAt) showPaused(); else if (d.started) run(); else intro();
+  }
+  function showPaused() {
+    if (S.tick) clearInterval(S.tick);
+    if (global.ExamKit) { global.ExamKit.cancelDrag(); global.ExamKit.closeDialog(); }
+    var max = global.ExamKit ? global.ExamKit.MAX_PAUSES : 3, rest = Math.max(0, mins() * 60000 - (S.d.pausedAt - S.d.started));
+    S.mount.innerHTML = '<div class="bb-paper-sheet fbm ek-paused"><h2 class="fbm-title">' + esc(S.paper.title) + '</h2>' +
+      '<p><b>Paused.</b> The clock is stopped. Time left: ' + Math.ceil(rest / 60000) + ' minutes.</p>' +
+      '<p>Pauses left after this one: ' + Math.max(0, max - S.d.pauses) + ' of ' + max + '.</p>' +
+      '<button type="button" class="btn btn--primary" data-act="resume">Resume paper</button>' +
+      '<button type="button" class="btn btn--tertiary" data-act="back">‹ Back</button></div>';
+    S.mount.onclick = function (e) {
+      var a = e.target.closest('[data-act]'); if (!a || !S) return;
+      if (a.dataset.act === 'back') { var h = S.hooks; stop(); h.onBack(); }
+      if (a.dataset.act === 'resume') { S.d.started += Date.now() - S.d.pausedAt; delete S.d.pausedAt; save(); run(); }
+    };
+  }
+  function exitPaper() {
+    var h = S.hooks;
+    // Time already over (waiting to send): nothing to pause or delete.
+    if (!global.ExamKit || S.d.pending || left() <= 0) { save(); stop(); h.onBack(); return; }
+    var session = S;
+    global.ExamKit.askExit(S.d.pauses, {
+      pause: function () {
+        if (S !== session || S.sending) return;
+        S.d.pauses += 1; S.d.pausedAt = Date.now(); lsSet(S.pcKey, S.d.pauses); save(); stop(); h.onBack();
+        toast('Paper paused. The clock is stopped.', 'info');
+      },
+      skip: function () {
+        if (S !== session || S.sending) return;
+        var key = S.key, pid = S.paper.paperId; stop(); lsDel(key); lsDel(PFX + 'data:' + pid); h.onBack();
+        toast('Paper skipped. Your answers were deleted.', 'info');
+      },
+      submit: function () { if (S === session) submit(true); }
+    });
   }
   function mins() { var t = S.paper.layout.timing; return Number(t.totalMinutes) || 180; }
   function left() { return S.d.started + mins() * 60000 - Date.now(); }
@@ -204,7 +263,8 @@
         ? '<tr><td>A</td><td>16 MCQs (1 each)</td><td>16</td></tr><tr><td>B</td><td>4 short questions (2 each)</td><td>8</td></tr><tr><td>C</td><td>1 long question</td><td>6</td></tr></table>'
         : patternRows()) +
       '<ul class="fbm-rules"><li><b>Time: ' + duration() + '.</b> The clock keeps running even if you close the app. At 0:00 the paper is submitted automatically.</li>' +
-      '<li>Sections B and C: ' + (isWeek(S.paper) ? '' : 'choose ONE question of each OR pair. ') + 'Delete the wrong or extra steps, then put the correct steps in order.</li>' +
+      (global.ExamKit ? '<li>' + global.ExamKit.RULE + '</li>' : '') +
+      '<li>Sections B and C: ' + (isWeek(S.paper) ? '' : 'choose ONE question of each OR pair. ') + 'Delete the wrong or extra steps, then put the correct steps in order: drag a step (on a phone, hold it) and drop it where the line shows, use the arrows, or type the position number in the box on the step.</li>' +
       '<li>A correct step in the correct order earns marks. Every wrong step you leave in cuts marks at the same rate.</li>' +
       '<li>You can submit only after answering every question. A question still empty when the time ends gets 0. Your answers are saved on this device; finish on the same device.</li>' +
       (isWeek(S.paper) ? '<li>Pass mark: 18 out of 30. Solutions open when you pass. You can try again.</li></ul>'
@@ -231,7 +291,7 @@
       return '<li class="fbm-step' + (gone ? ' fbm-step--gone' : '') + '" data-sid="' + esc(id) + '">' +
         '<div class="fbm-step__text">' + html(by[id].text) + '</div><div class="fbm-step__btns">' +
         (gone ? '<button type="button" data-op="restore">↩ Bring back</button>'
-          : '<span class="fbm-step__no">' + (i + 1) + '</span><button type="button" data-op="up" aria-label="Move up">↑</button>' +
+          : '<input type="number" class="ek-pos" inputmode="numeric" min="1" max="' + st.order.length + '" value="' + (i + 1) + '" data-was="' + (i + 1) + '" aria-label="Position of this step, 1 to ' + st.order.length + '"><span class="ek-grip" aria-hidden="true">⠿<b class="ek-word">&nbsp;Drag</b></span><button type="button" data-op="up" aria-label="Move up">↑</button>' +
             '<button type="button" data-op="down" aria-label="Move down">↓</button><button type="button" data-op="del" class="fbm-del">✕ Delete</button>') +
         '</div></li>';
     }
@@ -347,6 +407,21 @@
       '<div data-sec="A"></div><div data-sec="B"></div><div data-sec="C"></div>' +
       '<button type="button" class="btn btn--primary fbm-big" data-act="submit">Submit paper</button></div>';
     S.mount.onclick = onClick;
+    S.mount.onchange = onPosition;
+    if (global.ExamKit) global.ExamKit.dragSort(S.mount, {
+      item: '.fbm-step',
+      canDrag: function (li) { return !!S && !S.d.pending && !S.sending && !li.classList.contains('fbm-step--gone') && !!li.closest('.fbm-steps'); },
+      onDrop: function (li, index) {
+        if (!S || S.d.pending || S.sending) return;
+        var qid = li.closest('.fbm-steps').dataset.qid, id = li.dataset.sid;
+        var q = S.paper.questions.filter(function (x) { return x.qId === qid; })[0];
+        var st = stepsState(q), at = st.order.indexOf(id);
+        if (at < 0 || at === index) return;
+        st.order.splice(at, 1); st.order.splice(index, 0, id);
+        st.touched = true; S.d.steps[qid] = st; save();
+        paintPanel(true, li.closest('[data-sec]').getAttribute('data-sec'));
+      }
+    });
     // keep the timer bar just below the app's own sticky header
     var bar = S.mount.querySelector('.fbm-bar');
     var head = [].filter.call(document.querySelectorAll('header, .topbar, .app-header, .navbar'), function (h) {
@@ -361,7 +436,7 @@
   function onClick(e) {
     var b = e.target.closest('button'); if (!b || !S) return;
     if (S.d.pending && b.dataset.act !== 'exit' && b.dataset.act !== 'submit' && !b.dataset.min) return; // time is up / waiting to send
-    if (b.dataset.act === 'exit') { var h = S.hooks; save(); stop(); h.onBack(); return; }
+    if (b.dataset.act === 'exit') { exitPaper(); return; }
     if (b.dataset.act === 'submit') { submit(false); return; }
     if (b.dataset.min) { toggleSec(b.dataset.min); return; }
     var sec = b.closest('[data-sec]');
@@ -386,6 +461,22 @@
     }
   }
 
+  // A step number typed in its box moves the step to that position.
+  function onPosition(e) {
+    var box = e.target;
+    if (!S || !box.classList || !box.classList.contains('ek-pos')) return;
+    if (S.d.pending || S.sending) { box.value = box.dataset.was; return; }
+    var qid = box.closest('.fbm-steps').dataset.qid, id = box.closest('li').dataset.sid;
+    var q = S.paper.questions.filter(function (x) { return x.qId === qid; })[0];
+    var st = stepsState(q), at = st.order.indexOf(id), to = Number(box.value), n = st.order.length;
+    if (!Number.isInteger(to) || to < 1 || to > n) { box.value = box.dataset.was; toast('Type a number from 1 to ' + n + '.', 'error'); return; }
+    if (at < 0 || to - 1 === at) return;
+    st.order.splice(at, 1); st.order.splice(to - 1, 0, id);
+    st.touched = true; S.d.steps[qid] = st; save();
+    var sec = box.closest('[data-sec]').getAttribute('data-sec'), session = S;
+    // Redraw a moment later, so a tap on another button that ended the typing is not lost.
+    setTimeout(function () { if (S === session) paintPanel(true, sec); }, 250);
+  }
   function answers() {
     var out = {};
     Object.keys(S.d.ans).forEach(function (k) { out[k] = S.d.ans[k]; });
@@ -437,10 +528,10 @@
       if (!window.confirm('Attempted: Section A ' + c.a + '/' + total('A') + ', B ' + c.b + '/' + total('B') + ', C ' + c.c + '/' + total('C') + '.\nSubmit now? You cannot change these answers afterwards.')) return;
     }
     S.sending = true;
-    var paperId = S.paper.paperId, hooks = S.hooks, key = S.key;
+    var paperId = S.paper.paperId, hooks = S.hooks, key = S.key, pcKey = S.pcKey;
     var send = hooks.submit || Api.bossBattle.submit;
     send(paperId, answers()).then(function () {
-      lsDel(key); lsDel(PFX + 'data:' + paperId); stop(); toast('Paper submitted. Your result is ready.', 'success'); hooks.onDone(paperId);
+      lsDel(key); lsDel(pcKey); lsDel(PFX + 'data:' + paperId); stop(); toast('Paper submitted. Your result is ready.', 'success'); hooks.onDone(paperId);
     }).catch(function (err) {
       if (!S) return;
       S.sending = false;
@@ -524,7 +615,7 @@
     };
     hooks.showView('bb-result-view');
   }
-  function discard(sid, pid) { lsDel(PFX + sid + ':' + pid); lsDel(PFX + 'data:' + pid); }
+  function discard(sid, pid) { lsDel(PFX + sid + ':' + pid); lsDel(PFX + 'pc:' + sid + ':' + pid); lsDel(PFX + 'data:' + pid); }
   function tryOffline(paperId, hooks, mount) {
     var data = lsGet(PFX + 'data:' + paperId);
     if (!data) return false;
