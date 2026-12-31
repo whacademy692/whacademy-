@@ -46,7 +46,7 @@
 // v253: Courses Chapters 6 to 9 (the full Class 11 Maths book); student login turns the teacher pen off.
 // v254: the teacher pen needs a pass from the teacher or admin panel, checked by the server.
 // v255: course progress is saved on the server.
-const CACHE_VERSION = 'wha-v276'; /* FBISE board papers: stacked sections, theme colours, smooth open/close */
+const CACHE_VERSION = 'wha-v277'; /* FBISE papers: MCQ lock when the paper asks for it */
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Network fetch with ONE quick retry (a cold/failed connection usually works the second time).

@@ -148,6 +148,14 @@
   }
   // FBISE papers: sections one under another, each opens and closes (same look as the Maths board paper).
   function stacked(L) { return !!L && L.board === 'FBISE'; }
+  // FBISE papers with allowBackToMcq:false: MCQ answers are frozen once Sections B & C open (like the board).
+  function mcqLocks(L) { return stacked(L) && !!L.timing && L.timing.allowBackToMcq === false; }
+  var LOCK_MSG = 'Your MCQs are locked. Sections B and C have started, so answers in Section A cannot be changed.';
+  function lockMcq() {
+    if (!mcqLocks(S.layout) || S.draft.phase === 'A') return;
+    Array.prototype.forEach.call(S.mount.querySelectorAll('.kx-opt'), function (b) { b.disabled = true; });
+    var n = S.mount.querySelector('#kx-mcq-locked'); if (n) n.hidden = false;
+  }
   function secHtml(k, title, body) {
     return '<div class="fbm-sec" data-sec="' + k + '"><button type="button" class="fbm-sec__head" data-min="' + k + '" aria-expanded="true">' +
       '<span>' + title + '</span><span class="kx-min-t">Minimize ▲</span></button><div class="fbm-sec__body">' + body +
@@ -198,6 +206,8 @@
   function cardsA(mcq) {
     var s = sectionDef('A'), head = cardScen(mcq, function (q, i) { return q.num != null ? q.num : i + 1; });
     return '<p class="kx-hint">' + esc(s.of || mcq.length) + ' questions · ' + esc(s.marksEach) + ' mark each · tap your answer, tap it again to clear it.</p>' +
+      (mcqLocks(S.layout) ? '<p class="fbm-scenario">Answer carefully: your MCQs are <b>locked</b> once Sections B &amp; C open.</p>' +
+        '<p class="fbm-scenario" id="kx-mcq-locked" hidden>🔒 ' + LOCK_MSG + '</p>' : '') +
       mcq.map(function (q, i) {
         var no = q.num != null ? q.num : i + 1;
         return head(q) + '<fieldset class="fbm-q" data-row="' + esc(q.qId) + '"><legend class="fbm-qno">Q' + esc(no) + '</legend><div class="fbm-qtext">' + mathHtml(scen(q.text).q) + '</div>' +
@@ -381,7 +391,9 @@
           '<ul class="kx-rules">' +
             '<li><strong>First fill your Roll Number</strong> in the circles (one circle in every column), exactly like the board OMR sheet. Then ' + (stacked(L) ? 'tap your answer in each MCQ; tap it again to clear it. Each section can be minimised.' : 'do the MCQs by filling the circle of your answer; tap the same circle again to clear it.') + '</li>' +
             '<li>The timer is always shown at the top-right corner of your screen, even when you scroll.</li>' +
-            '<li>Finished Section A early? Use <em>Go to Sections B &amp; C</em>. You can come back to Section A any time; nothing you wrote is lost.</li>' +
+            (mcqLocks(L)
+              ? '<li><strong>MCQs get locked:</strong> when Sections B and C open (after ' + fmtHM(Math.round(T.mcq / 60000)) + ', or earlier if you press <em>Go to Sections B &amp; C</em>) you can see your MCQ answers but cannot change them.</li>'
+              : '<li>Finished Section A early? Use <em>Go to Sections B &amp; C</em>. You can come back to Section A any time; nothing you wrote is lost.</li>') +
             '<li>In Sections B and C <strong>write neatly</strong>: for every long question start with a proper <strong>heading</strong>, then your points or paragraphs. Use <b>bold</b>, <u>underline</u>, <i>italic</i> and colours to make key words stand out. Short answers: up to 2000 characters. Long answers: up to 6000 characters.</li>' +
             '<li>Your answers are saved on this device automatically. Power cut, no internet, phone off or page closed — open the paper again on the <strong>same device and browser</strong> and carry on.</li>' +
             '<li>Your paper is sent to your teacher <strong>only when you press Submit</strong>. You can submit before the time ends; if you do not, it is submitted automatically when the clock reaches zero.</li>' +
@@ -659,6 +671,7 @@
         paintRoll(); scheduleSave(); return;
       }
       var q = b.getAttribute('data-q'), i = Number(b.getAttribute('data-i'));
+      if (mcqLocks(S.layout) && S.draft.phase !== 'A') { toast(LOCK_MSG, 'info'); return; }
       if (S.draft.answers[q] === i) delete S.draft.answers[q]; else S.draft.answers[q] = i;
       paintMcq(q); refreshAll(); scheduleSave();
     };
@@ -754,6 +767,7 @@
         var box = S.mount.querySelector('[data-sec="' + k + '"]'), locked = k !== 'A' && S.draft.phase === 'A';
         paintSec(box, !!(S.draft.min && S.draft.min[k]) && !(k === tab && !silent), locked);
       });
+      lockMcq();
       if (!silent) { if (S.draft.min) S.draft.min[tab] = false; S.mount.querySelector('[data-sec="' + tab + '"]').scrollIntoView({ block: 'start' }); }
       scheduleSave(); return;
     }
@@ -773,7 +787,8 @@
       var A = qsOf('A'), left = A.filter(function (q) { return S.draft.answers[q.qId] === undefined; }).length;
       var rs = rollStatus();
       var msg = (rs.ok ? '' : 'Your Roll Number is not filled correctly yet. You can fix it later from Section A.\n\n') +
-        (left ? 'You have ' + left + ' MCQ(s) unanswered. You can still come back to Section A later. Move to Sections B & C now? The ' + fmtHM(Math.round(S.T.subj / 60000)) + ' timer will start.'
+        (mcqLocks(S.layout) ? 'After this your MCQ answers are LOCKED and cannot be changed.\n\n' : '') +
+        (left ? 'You have ' + left + ' MCQ(s) unanswered.' + (mcqLocks(S.layout) ? '' : ' You can still come back to Section A later.') + ' Move to Sections B & C now? The ' + fmtHM(Math.round(S.T.subj / 60000)) + ' timer will start.'
         : 'All MCQs answered. Move to Sections B & C now? The ' + fmtHM(Math.round(S.T.subj / 60000)) + ' timer will start.');
       if (!global.confirm(msg)) return;
     }
