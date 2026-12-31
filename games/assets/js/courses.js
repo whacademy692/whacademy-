@@ -1,6 +1,7 @@
 /**
  * courses.js - W.H. Academy - the "Courses" tab engine.
- *   courses.html            chapter cards of the student's course
+ *   courses.html            one card for each enrolled subject
+ *   courses.html#s-phys     chapter cards of that subject
  *   courses.html#1          chapter 1: weeks, days, week tests
  *   courses.html#1-d3       study day 3: notes, video, questions with solutions, game
  * A day has `groups` (questions from Exercise Solutions), or `read` (notes sections) and `anims` (animations).
@@ -167,10 +168,34 @@
   }
 
   /* ---- views ---- */
+  // First screen: one card for each enrolled subject (the same cards as Animations and Exercise Solutions).
+  // "#s-phys" opens that subject's chapters.
+  function hasLocked(g) { return g.chapters.some(function (ch) { return !allowed(ch, g); }); }
+  function subjectHash(g) { return window.WHAHub ? 's-' + g.key : ''; }
+  function subjectList() {
+    return window.WHAHub.subjectCards(groups.map(function (g) {
+      use(g);
+      var ready = g.chapters.filter(function (ch) { return ch.days; });
+      var days = [], total = 0, done = 0;
+      ready.filter(function (ch) { return allowed(ch, g); }).forEach(function (ch) {
+        var c = count(ch.days, ch); total += c.total; done += c.done; days.push(ch.n);
+      });
+      var a = { math: 'math', phys: 'physics', chem: 'chemistry', bio: 'biology' }[g.key];
+      return {
+        key: g.key, name: g.name,
+        meta: 'Class ' + g.classLevel + ' · ' + ready.length + (ready.length === 1 ? ' chapter ready' : ' chapters ready'),
+        note: !ready.length ? 'Coming soon' : !days.length ? '🔒 Upgrade needed' : (total ? Math.floor(100 * done / total) : 0) + '% done',
+        style: (a ? '--subject-accent: var(--subject-' + a + '-primary); --subject-accent-tint: var(--subject-' + a + '-secondary);' : '') + '--acc:var(--subject-accent, var(--color-brand-ink));',
+        open: function () { location.hash = 's-' + g.key; }
+      };
+    }));
+  }
   function home() {
-    var out = [];
-    groups.forEach(function (g) { use(g); out = out.concat(section(g)); });
-    if (groups.some(function (g) { return g.chapters.some(function (ch) { return !allowed(ch, g); }); })) out.push(upgradeBox());
+    var picked = groups.filter(function (g) { return location.hash === '#s-' + g.key; })[0];
+    if (!picked && window.WHAHub) return [el('p', { class: 'co-note', text: 'Pick a subject.' }), subjectList()];
+    var out = picked ? [back('All subjects', '')] : [];
+    (picked ? [picked] : groups).forEach(function (g) { use(g); out = out.concat(section(g)); });
+    if ((picked ? [picked] : groups).some(hasLocked)) out.push(upgradeBox());
     return out;
   }
   function section(g) {
@@ -202,7 +227,7 @@
   function chapter(ch) {
     var all = count(ch.days, ch);
     var out = [
-      back('All chapters', ''),
+      back('All chapters', subjectHash(cur)),
       el('h2', { class: 'co-h', text: (groups.length > 1 ? cur.name + ' · ' : '') + 'Chapter ' + ch.n + ' · ' + ch.title }),
       bar(all),
       el('p', { class: 'co-note', text: 'About 2 hours a day, Monday to Friday. Saturday is for ' + (ch.weekTests || weekOf(ch).length ? 'tests' : 'revision') + '. You may study on any day and go faster.' }),
